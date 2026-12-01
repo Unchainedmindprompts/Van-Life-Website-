@@ -100,9 +100,9 @@ export default function ComparePage() {
             alt=""
             fill
             sizes="100vw"
-            className="object-cover object-center opacity-35"
+            className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-charcoal-950/75 via-charcoal-950/65 to-charcoal-950/90" />
+          <div className="absolute inset-0 bg-gradient-to-b from-charcoal-950/45 via-charcoal-950/30 to-charcoal-950/65" />
           <div className="relative z-10 max-w-7xl mx-auto">
             <nav className="flex items-center gap-2 text-xs text-sand-400 mb-6">
               <Link href="/" className="hover:text-earth-300 transition-colors">

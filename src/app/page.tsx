@@ -104,44 +104,47 @@ export default function HomePage() {
           <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-charcoal-950 md:hidden" />
         </div>
 
-        {/* High-contrast multi-stop scrim so white & earth-gold copy clears WCAG AA over the white Sprinter body */}
+        {/* Light edge gradient keeps the coastal photo bright while grounding nav & section transition */}
         <div
           aria-hidden
-          className="absolute inset-0 hidden md:block bg-gradient-to-b from-charcoal-950/80 via-charcoal-950/68 to-charcoal-950/88"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 hidden md:block bg-[radial-gradient(ellipse_at_center,rgba(13,13,13,0.72)_0%,rgba(13,13,13,0.25)_70%)]"
+          className="absolute inset-0 hidden md:block bg-gradient-to-b from-charcoal-950/35 via-charcoal-950/12 to-charcoal-950/55"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-4xl px-6 py-12 text-center md:py-24">
-          <p className="font-display text-earth-300 text-xs md:text-sm font-bold tracking-[0.3em] uppercase mb-5 drop-shadow">
-            Manufacturer-Verified Class B Buyer Guide
-          </p>
-          <h1 className="font-display font-black text-4xl md:text-6xl lg:text-7xl text-sand-100 leading-[1.05] tracking-tight mb-6 drop-shadow-[0_2px_16px_rgba(0,0,0,0.75)]">
-            Find Your
-            <br />
-            <span className="text-earth-300">Perfect Van.</span>
-          </h1>
-          <p className="text-sand-100 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10 drop-shadow-[0_1px_10px_rgba(0,0,0,0.8)]">
-            Every specification checked against the manufacturer. Every price
-            conflict and four-season compromise stated in plain English—written
-            by a {BUSINESS.founder.vanOwned} owner so you buy the right rig the
-            first time.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/compare"
-              className="px-8 py-4 font-display font-bold text-sm tracking-widest uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors shadow-lg shadow-black/40"
-            >
-              Compare Vans Side-by-Side
-            </Link>
-            <Link
-              href="/find-my-van"
-              className="px-8 py-4 font-display font-bold text-sm tracking-widest uppercase bg-charcoal-950/80 border border-sand-200/50 hover:border-earth-300 text-sand-100 hover:text-earth-300 rounded transition-colors backdrop-blur-xs"
-            >
-              Take the 8-Question Quiz
-            </Link>
+          {/* Soft, tightly feathered local cushion behind text only—leaves the surrounding Sprinter, bikes & hillside bright */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -inset-x-6 -inset-y-4 hidden md:block bg-[radial-gradient(ellipse_at_center,rgba(13,13,13,0.48)_0%,rgba(13,13,13,0.2)_50%,transparent_75%)]"
+          />
+          <div className="relative">
+            <p className="font-display text-earth-300 text-xs md:text-sm font-bold tracking-[0.3em] uppercase mb-5 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+              Manufacturer-Verified Class B Buyer Guide
+            </p>
+            <h1 className="font-display font-black text-4xl md:text-6xl lg:text-7xl text-sand-100 leading-[1.05] tracking-tight mb-6 drop-shadow-[0_3px_18px_rgba(0,0,0,0.85)]">
+              Find Your
+              <br />
+              <span className="text-earth-300">Perfect Van.</span>
+            </h1>
+            <p className="text-sand-100 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+              Every specification checked against the manufacturer. Every price
+              conflict and four-season compromise stated in plain English—written
+              by a {BUSINESS.founder.vanOwned} owner so you buy the right rig the
+              first time.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                href="/compare"
+                className="px-8 py-4 font-display font-bold text-sm tracking-widest uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors shadow-lg shadow-black/45"
+              >
+                Compare Vans Side-by-Side
+              </Link>
+              <Link
+                href="/find-my-van"
+                className="px-8 py-4 font-display font-bold text-sm tracking-widest uppercase bg-charcoal-950/65 border border-sand-100/60 hover:border-earth-300 text-sand-100 hover:text-earth-300 rounded transition-colors backdrop-blur-xs shadow-lg shadow-black/35"
+              >
+                Take the 8-Question Quiz
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -408,7 +411,7 @@ export default function HomePage() {
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-gradient-to-b from-charcoal-950/75 via-charcoal-950/70 to-charcoal-950/85"
+          className="absolute inset-0 bg-gradient-to-b from-charcoal-950/45 via-charcoal-950/35 to-charcoal-950/60"
         />
         <div className="relative z-10 max-w-3xl mx-auto text-center">
           <h2 className="font-display font-black text-3xl md:text-5xl text-sand-100 leading-tight mb-6 drop-shadow">
