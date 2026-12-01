@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { BUSINESS } from "@/lib/business";
-import type { InquiryTopic } from "@/lib/inquiry-validation";
+import { validateInquiry, type InquiryTopic } from "@/lib/inquiry-validation";
+import { getWeb3FormsKey, submitWeb3Forms } from "@/lib/web3forms";
 
 const TOPICS: { value: InquiryTopic; label: string }[] = [
   { value: "general", label: "Class B Buying Question" },
@@ -20,7 +21,7 @@ export default function ContactForm() {
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState<InquiryTopic>("general");
   const [message, setMessage] = useState("");
-  const [website, setWebsite] = useState(""); // honeypot
+  const [website, setWebsite] = useState(""); // honeypot / botcheck
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">(
     "idle"
   );
@@ -28,9 +29,47 @@ export default function ContactForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setStatus("sending");
     setErrorText("");
+
+    const checked = validateInquiry({ name, email, topic, message, website });
+    if (!checked.ok) {
+      setStatus("error");
+      setErrorText(checked.error);
+      return;
+    }
+
+    setStatus("sending");
+    const web3Key = (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "").trim() || getWeb3FormsKey();
+    const topicLabel =
+      TOPICS.find((t) => t.value === checked.data.topic)?.label ??
+      checked.data.topic;
+
     try {
+      if (web3Key) {
+        const result = await submitWeb3Forms({
+          accessKey: web3Key,
+          subject: `Starry Van Contact (${topicLabel}): ${checked.data.name}`,
+          name: checked.data.name,
+          email: checked.data.email,
+          botcheck: website,
+          fields: {
+            topic: topicLabel,
+            message: checked.data.message,
+          },
+        });
+
+        if (result.ok) {
+          setStatus("done");
+        } else {
+          setStatus("error");
+          setErrorText(
+            `${result.error} Please email ${BUSINESS.email} directly.`
+          );
+        }
+        return;
+      }
+
+      // Fallback when NEXT_PUBLIC_WEB3FORMS_KEY is unset
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -50,7 +89,7 @@ export default function ContactForm() {
     } catch {
       setStatus("error");
       setErrorText(
-        `Could not reach the server. Please email ${BUSINESS.email} directly.`
+        `Could not reach the delivery service. Please email ${BUSINESS.email} directly.`
       );
     }
   }
@@ -62,9 +101,9 @@ export default function ContactForm() {
           Message sent.
         </p>
         <p className="text-sand-300 text-sm leading-relaxed max-w-md mx-auto">
-          Thanks, {name}. Mark reads every message personally from{" "}
+          Thanks, {name.trim()}. Mark reads every message personally from{" "}
           {BUSINESS.address.display} and will follow up at{" "}
-          <strong className="text-sand-100">{email}</strong>.
+          <strong className="text-sand-100">{email.trim()}</strong>.
         </p>
       </div>
     );
@@ -81,9 +120,10 @@ export default function ContactForm() {
       {/* Hidden honeypot for automated bots */}
       <div aria-hidden="true" className="hidden">
         <label>
-          Website
+          Botcheck
           <input
             type="text"
+            name="botcheck"
             tabIndex={-1}
             autoComplete="off"
             value={website}
@@ -174,7 +214,7 @@ export default function ContactForm() {
           {errorText}{" "}
           <a
             href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent(
-              `Starry Van Inquiry (${topic})`
+              `Starry Van Contact (${topic})`
             )}`}
             className="underline text-earth-400 hover:text-earth-300 font-medium"
           >

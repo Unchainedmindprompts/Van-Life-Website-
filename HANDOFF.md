@@ -18,17 +18,21 @@ Both visible JSX components (`Nav`, `Footer`, `/about`, `/contact`, `/privacy`),
 2. Register the model in `src/lib/vans.ts`, `src/lib/model-pages.ts`, `src/lib/entities.ts`, and mark `verified: true` in `src/lib/market.ts` (or add a new post to `src/lib/posts.ts` and `src/lib/post-content.ts`).
 3. `src/app/sitemap.ts` and `src/lib/markdown.ts` automatically pick up new entries. Update `public/llms.txt` and `public/llms-full.txt` when shipping major model additions, then run `npm test && npm run typecheck && npm run lint && npm run build`.
 
-## 3. Forms, Validation & Live Email Safeguard (Resend)
-- **Server-Side Inquiry Validation:** `src/lib/inquiry-validation.ts`
-- **API Endpoints:**
-  - `POST /api/contact` — `/contact` general inquiries & spec update reports
-  - `POST /api/subscribe` — `/find-my-van` optional match breakdown & Used Class B Van Alert sign-ups
-  - `POST /api/compare-request` — `/market` unverified model comparison queue requests
-- **Environment Variables (Vercel Project Settings):**
-  - `RESEND_API_KEY` *(Required for live form delivery; when unset, endpoints safely return HTTP `503` with a direct `mailto:mark@kodecite.ai` fallback—never a fake `200`)*
+## 3. Forms, Validation & Delivery (`NEXT_PUBLIC_WEB3FORMS_KEY` + Resend Fallback)
+- **Browser-Direct Web3Forms Transport (`src/lib/web3forms.ts`):**
+  - Web3Forms' free tier blocks server-side Vercel data-center IPs (`403`) and requires `POST https://api.web3forms.com/submit` (`Content-Type: application/json`, `Accept: application/json`) directly from the visitor's browser.
+  - When `NEXT_PUBLIC_WEB3FORMS_KEY` is set (linked via Vercel Shared Environment Variables), all three client forms (`src/components/ContactForm.tsx`, `src/components/quiz/Quiz.tsx`, and `src/components/CompareRequest.tsx`) validate inputs cleanly in the client, screen bots via `botcheck: ""`, and submit directly to Web3Forms with `from_name: "Starry Van Website"` and clear subject prefixes (`Starry Van Contact`, `Starry Van Quiz Match / Used Van Alert`, `Starry Van Comparison Request`).
+- **Server-Side Fallback Endpoints (`src/lib/inquiry-validation.ts`):**
+  - Used automatically only when `NEXT_PUBLIC_WEB3FORMS_KEY` is unset:
+    - `POST /api/contact` — `/contact` general inquiries & spec update reports
+    - `POST /api/subscribe` — `/find-my-van` optional match breakdown & Used Class B Van Alert sign-ups
+    - `POST /api/compare-request` — `/market` unverified model comparison queue requests
+- **Environment Variables (Vercel Project / Shared Settings):**
+  - `NEXT_PUBLIC_WEB3FORMS_KEY` *(Primary browser-direct form transport across `/contact`, `/find-my-van`, and `/market`)*
+  - `RESEND_API_KEY` *(Optional server-side fallback for `/api/*`; when unset and `NEXT_PUBLIC_WEB3FORMS_KEY` is also unset, `/api/*` safely returns HTTP `503` with a direct `mailto:mark@kodecite.ai` fallback—never a fake `200`)*
   - `RESEND_FROM_EMAIL` *(Optional; defaults to `Starry Van Website <inquiries@contact.kodecite.com>`)*
   - `RESEND_TO_EMAIL` *(Optional; defaults to `mark@kodecite.ai`)*
-  - `RESEND_AUDIENCE_ID` *(Optional; stores quiz and comparison queue contacts in Resend Audiences when set)*
+  - `RESEND_AUDIENCE_ID` *(Optional; stores quiz and comparison queue contacts in Resend Audiences when using `/api/*`)*
 
 ## 4. Schema `@graph`, Agent Discovery & Verification Gates
 - **Unified JSON-LD:** `src/lib/schema.ts` (`0` scripts in `src/app/layout.tsx`; `1` unified `@graph` per route with `512×512` `/logo.png`, `#organization` with `PostalAddress` + `ContactPoint`, `#website`, and `#founder`).

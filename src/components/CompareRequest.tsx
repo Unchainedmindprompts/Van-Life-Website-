@@ -5,13 +5,21 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MARKET, findModel } from "@/lib/market";
 import { BUSINESS } from "@/lib/business";
+import {
+  getWeb3FormsKey,
+  isValidEmail,
+  submitWeb3Forms,
+} from "@/lib/web3forms";
 
 export default function CompareRequest() {
   const router = useRouter();
   const [vanA, setVanA] = useState("");
   const [vanB, setVanB] = useState("");
   const [email, setEmail] = useState("");
-  const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [botcheck, setBotcheck] = useState("");
+  const [state, setState] = useState<"idle" | "sending" | "done" | "error">(
+    "idle"
+  );
   const [errorMsg, setErrorMsg] = useState("");
 
   const a = vanA ? findModel(vanA) : undefined;
@@ -49,13 +57,54 @@ export default function CompareRequest() {
       return;
     }
 
+    const cleanEmail = email.trim();
+    if (!isValidEmail(cleanEmail)) {
+      setState("error");
+      setErrorMsg("Please enter a valid email address.");
+      return;
+    }
+    if (botcheck.trim() !== "") {
+      setState("error");
+      setErrorMsg(`Unable to submit. Please email ${BUSINESS.email} directly.`);
+      return;
+    }
+
     setState("sending");
     setErrorMsg("");
+    const web3Key =
+      (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "").trim() || getWeb3FormsKey();
+
     try {
+      if (web3Key) {
+        const result = await submitWeb3Forms({
+          accessKey: web3Key,
+          subject: `Starry Van Comparison Request: ${a.brand} ${a.name} vs. ${b.brand} ${b.name}`,
+          email: cleanEmail,
+          botcheck,
+          fields: {
+            form_source: "Market Index Comparison Queue",
+            first_van: `${a.brand} ${a.name} (${a.id}${a.verified ? " · Verified" : " · Listed"})`,
+            second_van: `${b.brand} ${b.name} (${b.id}${b.verified ? " · Verified" : " · Listed"})`,
+            message: `Comparison queue request from /market:\n- First Van: ${a.brand} ${a.name} (${a.id})\n- Second Van: ${b.brand} ${b.name} (${b.id})\n- Notify Email: ${cleanEmail}`,
+          },
+        });
+
+        if (result.ok) {
+          setState("done");
+        } else {
+          setState("error");
+          setErrorMsg(
+            `${result.error} Please email ${BUSINESS.email} directly.`
+          );
+        }
+        return;
+      }
+
+      // Fallback when NEXT_PUBLIC_WEB3FORMS_KEY is unset
       const res = await fetch("/api/compare-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, vanA, vanB }),
+        body: JSON.stringify({ email: cleanEmail, vanA, vanB }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
@@ -96,6 +145,20 @@ export default function CompareRequest() {
       onSubmit={submit}
       className="border border-charcoal-600 bg-charcoal-800 rounded-xl p-6"
     >
+      <div aria-hidden="true" className="hidden">
+        <label>
+          Botcheck
+          <input
+            type="text"
+            name="botcheck"
+            tabIndex={-1}
+            autoComplete="off"
+            value={botcheck}
+            onChange={(e) => setBotcheck(e.target.value)}
+          />
+        </label>
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <label className="block">
           <span className="block text-xs font-display font-bold tracking-widest uppercase text-sand-400 mb-2">
@@ -142,8 +205,14 @@ export default function CompareRequest() {
       {bothVerified && !same && a && b && (
         <div className="border border-earth-700 bg-earth-900/25 rounded-lg p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <p className="text-sand-200 text-sm">
-            Both <strong className="text-sand-100">{a.brand} {a.name}</strong>{" "}
-            and <strong className="text-sand-100">{b.brand} {b.name}</strong>{" "}
+            Both{" "}
+            <strong className="text-sand-100">
+              {a.brand} {a.name}
+            </strong>{" "}
+            and{" "}
+            <strong className="text-sand-100">
+              {b.brand} {b.name}
+            </strong>{" "}
             carry full manufacturer-verified spec ledgers.
           </p>
           <Link
@@ -202,6 +271,7 @@ export default function CompareRequest() {
             <input
               type="email"
               required
+              maxLength={254}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"

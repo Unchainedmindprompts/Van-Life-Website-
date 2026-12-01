@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { validateInquiry } from "../src/lib/inquiry-validation.ts";
+import {
+  WEB3FORMS_ENDPOINT,
+  WEB3FORMS_FROM_NAME,
+  buildWeb3FormsPayload,
+  isValidEmail,
+} from "../src/lib/web3forms.ts";
 
 test("accepts valid inquiry payloads", () => {
   const res = validateInquiry({
@@ -70,4 +76,32 @@ test("rejects CRLF header injection, honeypot spam, unsafe URL schemes, and over
   });
   assert.equal(oversized.ok, false);
   if (!oversized.ok) assert.equal(oversized.status, 400);
+});
+
+test("buildWeb3FormsPayload formats browser-direct Web3Forms payload cleanly", () => {
+  assert.equal(WEB3FORMS_ENDPOINT, "https://api.web3forms.com/submit");
+  assert.equal(isValidEmail("buyer@example.com"), true);
+  assert.equal(isValidEmail("bad\r\n@example.com"), false);
+  assert.equal(isValidEmail(""), false);
+
+  const payload = buildWeb3FormsPayload({
+    accessKey: "test-key-123",
+    subject: "Starry Van Quiz Match / Used Van Alert: Winnebago Revel",
+    email: "buyer@example.com",
+    fields: {
+      top_match: "Winnebago Revel ($223,495+)",
+      used_class_b_van_alert: "Yes",
+    },
+  });
+
+  assert.equal(payload.access_key, "test-key-123");
+  assert.equal(payload.from_name, WEB3FORMS_FROM_NAME);
+  assert.equal(
+    payload.subject,
+    "Starry Van Quiz Match / Used Van Alert: Winnebago Revel"
+  );
+  assert.equal(payload.botcheck, "");
+  assert.equal(payload.email, "buyer@example.com");
+  assert.equal(payload.replyto, "buyer@example.com");
+  assert.equal(payload.top_match, "Winnebago Revel ($223,495+)");
 });

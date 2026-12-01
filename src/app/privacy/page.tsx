@@ -149,8 +149,9 @@ export default function PrivacyPage() {
               <strong className="text-sand-100">Vercel</strong> (United States),
               which logs standard HTTP request metadata (IP address, user agent,
               and requested URL) for security, DDoS protection, and content
-              delivery. Transactional messages and optional alert subscriptions
-              are processed through{" "}
+              delivery. Optional form submissions and alert requests are
+              processed through{" "}
+              <strong className="text-sand-100">Web3Forms</strong> and/or{" "}
               <strong className="text-sand-100">Resend</strong> solely to
               deliver messages you requested and manage unsubscribe preferences.
             </p>

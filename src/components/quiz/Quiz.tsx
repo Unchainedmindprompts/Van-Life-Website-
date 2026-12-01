@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import { steps, rankVans, buildReasons } from "@/lib/quiz";
-import { BUSINESS } from "@/lib/business";
+import { BUSINESS, ORIGIN } from "@/lib/business";
+import {
+  getWeb3FormsKey,
+  isValidEmail,
+  submitWeb3Forms,
+} from "@/lib/web3forms";
 
 export default function Quiz() {
   const [step, setStep] = useState(0); // 0 = intro, 1..8 = questions, 9 = result
@@ -11,8 +16,11 @@ export default function Quiz() {
   const [selected, setSelected] = useState<string | null>(null);
 
   const [email, setEmail] = useState("");
+  const [botcheck, setBotcheck] = useState("");
   const [alerts, setAlerts] = useState(true);
-  const [subState, setSubState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [subState, setSubState] = useState<
+    "idle" | "sending" | "done" | "error"
+  >("idle");
   const [subError, setSubError] = useState("");
 
   const isIntro = step === 0;
@@ -42,26 +50,91 @@ export default function Quiz() {
     setAnswers({});
     setSelected(null);
     setEmail("");
+    setBotcheck("");
     setSubState("idle");
     setSubError("");
   }
 
   async function handleSubscribe(e: React.FormEvent) {
     e.preventDefault();
-    if (!email.includes("@")) return;
+    const cleanEmail = email.trim();
+    if (!isValidEmail(cleanEmail)) {
+      setSubState("error");
+      setSubError("Please enter a valid email address.");
+      return;
+    }
+    if (botcheck.trim() !== "") {
+      setSubState("error");
+      setSubError(`Unable to submit. Please email ${BUSINESS.email} directly.`);
+      return;
+    }
+
     setSubState("sending");
     setSubError("");
+
+    const ranked = rankVans(answers);
+    const winner = ranked[0]?.van;
+    const runnerUp = ranked[1]?.van;
+    const web3Key =
+      (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "").trim() || getWeb3FormsKey();
+
     try {
-      const ranked = rankVans(answers);
+      if (web3Key && winner && runnerUp) {
+        const answerSummary = steps
+          .map((s) => {
+            const ansId = answers[s.id];
+            const opt = s.options.find((o) => o.id === ansId);
+            return `${s.question}: ${opt ? `${opt.label} (${opt.sub})` : "Not answered"}`;
+          })
+          .join("\n");
+
+        const compareUrl = `${ORIGIN}/compare?vans=${winner.id},${runnerUp.id}`;
+        const result = await submitWeb3Forms({
+          accessKey: web3Key,
+          subject: `Starry Van Quiz Match${alerts ? " / Used Van Alert" : ""}: ${winner.maker} ${winner.name}`,
+          email: cleanEmail,
+          botcheck,
+          fields: {
+            form_source: "Find My Van 8-Question Quiz",
+            top_match: `${winner.maker} ${winner.name} (${winner.priceRange})`,
+            runner_up: `${runnerUp.maker} ${runnerUp.name} (${runnerUp.priceRange})`,
+            used_class_b_van_alert: alerts
+              ? "Yes — notify me when vetted used matches become available"
+              : "No — match breakdown only",
+            comparison_link: compareUrl,
+            message: [
+              `Top Match: ${winner.maker} ${winner.name} (${ORIGIN}/models/${winner.id})`,
+              `Runner-Up: ${runnerUp.maker} ${runnerUp.name} (${ORIGIN}/models/${runnerUp.id})`,
+              `Side-by-Side Comparison: ${compareUrl}`,
+              `Used Class B Van Alert Opt-In: ${alerts ? "Yes" : "No"}`,
+              "",
+              "Buyer Quiz Answers:",
+              answerSummary,
+            ].join("\n"),
+          },
+        });
+
+        if (result.ok) {
+          setSubState("done");
+        } else {
+          setSubState("error");
+          setSubError(
+            `${result.error} You can compare your top two matches above or email ${BUSINESS.email} directly.`
+          );
+        }
+        return;
+      }
+
+      // Fallback when NEXT_PUBLIC_WEB3FORMS_KEY is unset
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email,
+          email: cleanEmail,
           alerts,
           answers,
-          matchId: ranked[0]?.van.id,
-          runnerUpId: ranked[1]?.van.id,
+          matchId: winner?.id,
+          runnerUpId: runnerUp?.id,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -347,14 +420,28 @@ export default function Quiz() {
             {subState === "done" ? (
               <p className="text-forest-400 font-semibold text-sm">
                 Saved. We have logged your {winner.maker} {winner.name} match
-                preferences for {email}.
+                preferences for {email.trim()}.
               </p>
             ) : (
               <form onSubmit={handleSubscribe} className="space-y-3">
+                <div aria-hidden="true" className="hidden">
+                  <label>
+                    Botcheck
+                    <input
+                      type="text"
+                      name="botcheck"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={botcheck}
+                      onChange={(e) => setBotcheck(e.target.value)}
+                    />
+                  </label>
+                </div>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <input
                     type="email"
                     required
+                    maxLength={254}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
