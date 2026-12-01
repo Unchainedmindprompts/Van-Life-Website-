@@ -1,15 +1,15 @@
-import revelFacts from "../../data/facts/winnebago-revel.json";
-import travatoFacts from "../../data/facts/winnebago-travato.json";
-import solisFacts from "../../data/facts/winnebago-solis.json";
-import sequenceFacts from "../../data/facts/thor-sequence.json";
-import tellaroFacts from "../../data/facts/thor-tellaro.json";
-import storytellerModeFacts from "../../data/facts/storyteller-overland-mode.json";
-import fridayFacts from "../../data/facts/remote-vans-friday.json";
-import aegisFacts from "../../data/facts/remote-vans-aegis.json";
-import novaFacts from "../../data/facts/coachmen-nova.json";
-import galleriaFacts from "../../data/facts/coachmen-galleria.json";
-import terrenoFacts from "../../data/facts/grech-terreno.json";
-import interstateFacts from "../../data/facts/airstream-interstate-24glx.json";
+import revelFacts from "../../data/facts/winnebago-revel.json" with { type: "json" };
+import travatoFacts from "../../data/facts/winnebago-travato.json" with { type: "json" };
+import solisFacts from "../../data/facts/winnebago-solis.json" with { type: "json" };
+import sequenceFacts from "../../data/facts/thor-sequence.json" with { type: "json" };
+import tellaroFacts from "../../data/facts/thor-tellaro.json" with { type: "json" };
+import storytellerModeFacts from "../../data/facts/storyteller-overland-mode.json" with { type: "json" };
+import fridayFacts from "../../data/facts/remote-vans-friday.json" with { type: "json" };
+import aegisFacts from "../../data/facts/remote-vans-aegis.json" with { type: "json" };
+import novaFacts from "../../data/facts/coachmen-nova.json" with { type: "json" };
+import galleriaFacts from "../../data/facts/coachmen-galleria.json" with { type: "json" };
+import terrenoFacts from "../../data/facts/grech-terreno.json" with { type: "json" };
+import interstateFacts from "../../data/facts/airstream-interstate-24glx.json" with { type: "json" };
 
 /**
  * Model pages: the /models/<slug> guides. Display specs come from

@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-
 import { steps, rankVans, buildReasons } from "@/lib/quiz";
-
-/* ─── Component ──────────────────────────────────────────── */
+import { BUSINESS } from "@/lib/business";
 
 export default function Quiz() {
   const [step, setStep] = useState(0); // 0 = intro, 1..8 = questions, 9 = result
@@ -15,6 +13,7 @@ export default function Quiz() {
   const [email, setEmail] = useState("");
   const [alerts, setAlerts] = useState(true);
   const [subState, setSubState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [subError, setSubError] = useState("");
 
   const isIntro = step === 0;
   const isDone = step > steps.length;
@@ -44,12 +43,14 @@ export default function Quiz() {
     setSelected(null);
     setEmail("");
     setSubState("idle");
+    setSubError("");
   }
 
   async function handleSubscribe(e: React.FormEvent) {
     e.preventDefault();
     if (!email.includes("@")) return;
     setSubState("sending");
+    setSubError("");
     try {
       const ranked = rankVans(answers);
       const res = await fetch("/api/subscribe", {
@@ -63,9 +64,22 @@ export default function Quiz() {
           runnerUpId: ranked[1]?.van.id,
         }),
       });
-      setSubState(res.ok ? "done" : "error");
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok) {
+        setSubState("done");
+      } else {
+        setSubState("error");
+        setSubError(
+          typeof data.error === "string"
+            ? data.error
+            : `Email delivery is temporarily unavailable. You can compare your top two matches above or email ${BUSINESS.email} directly.`
+        );
+      }
     } catch {
       setSubState("error");
+      setSubError(
+        `Something went wrong sending that request. Please email ${BUSINESS.email} directly.`
+      );
     }
   }
 
@@ -74,28 +88,30 @@ export default function Quiz() {
     return (
       <div className="pt-20 min-h-screen bg-charcoal-900 flex items-center justify-center px-6 py-16">
         <div className="max-w-xl text-center">
-          <span className="inline-block font-display text-[10px] font-bold tracking-[0.3em] uppercase text-earth-500 bg-earth-900/40 px-3 py-1.5 rounded mb-8">
-            8 Questions
+          <span className="inline-block font-display text-[10px] font-bold tracking-[0.3em] uppercase text-earth-400 bg-earth-900/40 px-3 py-1.5 rounded mb-8">
+            8 Questions · No Email Gate
           </span>
           <h1 className="font-display font-black text-4xl md:text-5xl text-sand-100 leading-tight mb-5">
             Find Your
             <br />
             <span className="text-earth-400">Perfect Van.</span>
           </h1>
-          <p className="text-sand-400 text-lg leading-relaxed mb-8">
-            Answer eight questions about how you travel, where you go, and what you value,
-            and we will match you against every major Class B in the segment, with the
-            trade-offs stated plainly.
+          <p className="text-sand-300 text-lg leading-relaxed mb-8">
+            Answer eight honest questions about your terrain, sleeping needs,
+            cold-weather camping, bathroom non-negotiables, and budget to see
+            your top Class B matches instantly—grounded in manufacturer-verified
+            specifications.
           </p>
           <button
+            type="button"
             onClick={() => setStep(1)}
             className="px-8 py-4 font-display font-bold text-sm tracking-widest uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
           >
             Start the Questionnaire
           </button>
           <p className="text-sand-500 text-xs mt-4">
-            Takes about a minute. Every price and spec we use is checked against the
-            manufacturer; where sources disagree, we say so.
+            Takes about a minute. Results appear immediately with zero required
+            sign-up; trade-offs and price conflicts are stated plainly.
           </p>
         </div>
       </div>
@@ -110,8 +126,12 @@ export default function Quiz() {
     const winnerOver = ranked[0].tier > 0 ? ranked[0].overBy : 0;
     const runnerUpOver = ranked[1].tier > 0 ? ranked[1].overBy : 0;
     const reasons = buildReasons(winner, ranked[0].byStep, answers);
-    const budgetLabel = steps.find((s) => s.id === "budget")?.options.find((o) => o.id === answers["budget"])?.label;
-    const timelineLabel = steps.find((s) => s.id === "timeline")?.options.find((o) => o.id === answers["timeline"])?.label;
+    const budgetLabel = steps
+      .find((s) => s.id === "budget")
+      ?.options.find((o) => o.id === answers["budget"])?.label;
+    const timelineLabel = steps
+      .find((s) => s.id === "timeline")
+      ?.options.find((o) => o.id === answers["timeline"])?.label;
 
     return (
       <div className="pt-20 min-h-screen bg-charcoal-900 px-6 py-16">
@@ -123,68 +143,102 @@ export default function Quiz() {
             We matched you with:
           </h1>
           {(budgetLabel || timelineLabel) && (
-            <p className="text-sand-500 text-sm text-center mb-2">
-              Based on your answers{budgetLabel ? `: ${budgetLabel}` : ""}{timelineLabel ? ` / ${timelineLabel}` : ""}
+            <p className="text-sand-400 text-sm text-center mb-2">
+              Based on your answers
+              {budgetLabel ? `: ${budgetLabel}` : ""}
+              {timelineLabel ? ` · ${timelineLabel}` : ""}
             </p>
           )}
 
           {winnerOver > 0 && (
             <div className="mt-6 bg-charcoal-800 border border-yellow-600/60 rounded-xl px-6 py-4">
               <p className="text-yellow-400 font-semibold text-sm">
-                Honest note: this match is ${winnerOver.toLocaleString()} over the budget you set.
+                Honest note: this match starts ${winnerOver.toLocaleString()} over
+                the new-van budget you set.
               </p>
-              <p className="text-sand-400 text-sm mt-1">
-                Nothing inside your budget fit your other answers, so this is the closest
-                stretch. Every van inside your budget ranks below it, and your full match
-                report will show both.
+              <p className="text-sand-300 text-sm mt-1">
+                Nothing inside your budget met every hard requirement you chose,
+                so this is the closest factory stretch—and a prime candidate to
+                watch on the late-model used market.
               </p>
             </div>
           )}
 
           <div className="mt-8 bg-charcoal-800 border-2 border-earth-600 rounded-xl overflow-hidden">
-            <div className="bg-earth-900/30 px-6 py-4 border-b border-earth-800">
-              <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-500 mb-0.5">
-                {winner.maker}
+            <div className="bg-earth-900/30 px-6 py-5 border-b border-earth-800">
+              <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-0.5">
+                Top Match · {winner.maker}
               </p>
-              <h2 className="font-display font-black text-2xl text-sand-100">{winner.name}</h2>
-              <p className="text-sand-400 text-sm">{winner.chassis}</p>
+              <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100">
+                <Link
+                  href={`/models/${winner.id}`}
+                  className="hover:text-earth-300 underline decoration-earth-700 underline-offset-4 transition-colors"
+                >
+                  {winner.maker} {winner.name}
+                </Link>
+              </h2>
+              <p className="text-sand-300 text-sm mt-1">{winner.chassis}</p>
             </div>
 
             <div className="p-6 grid grid-cols-2 gap-4 border-b border-charcoal-700">
               <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-charcoal-600 mb-1">Starting Price</p>
-                <p className="text-earth-300 font-semibold text-sm">{winner.priceRange}</p>
+                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
+                  Starting Price
+                </p>
+                <p className="text-earth-300 font-semibold text-sm">
+                  {winner.priceRange}
+                </p>
               </div>
               <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-charcoal-600 mb-1">Drive</p>
-                <p className="text-sand-200 font-semibold text-sm">{winner.drive}</p>
+                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
+                  Drive
+                </p>
+                <p className="text-sand-200 font-semibold text-sm">
+                  {winner.drive}
+                </p>
               </div>
               <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-charcoal-600 mb-1">Sleeps</p>
+                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
+                  Sleeps
+                </p>
                 <p className="text-sand-200 font-semibold text-sm">
                   {winner.sleepsDisplay}
                 </p>
               </div>
               <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-charcoal-600 mb-1">Bathroom</p>
-                <p className="text-sand-200 font-semibold text-sm">{winner.bathroom}</p>
+                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
+                  Bathroom
+                </p>
+                <p className="text-sand-200 font-semibold text-sm">
+                  {winner.bathroom}
+                </p>
               </div>
               <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-charcoal-600 mb-1">Cold-Weather Rating</p>
-                <p className="text-sand-200 font-semibold text-sm">{winner.winterRating}</p>
+                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
+                  Cold-Weather Rating
+                </p>
+                <p className="text-sand-200 font-semibold text-sm">
+                  {winner.winterRating}
+                </p>
               </div>
               <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-charcoal-600 mb-1">Build Quality</p>
-                <p className="text-earth-400 font-semibold text-sm">{winner.buildQuality}</p>
+                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
+                  Build Quality
+                </p>
+                <p className="text-earth-400 font-semibold text-sm">
+                  {winner.buildQuality}
+                </p>
               </div>
             </div>
 
             <div className="p-6 border-b border-charcoal-700">
-              <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-600 mb-3">Why this van, for you</p>
+              <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-3">
+                Why this van fits your answers
+              </p>
               <ul className="space-y-2">
                 {reasons.map((r) => (
-                  <li key={r} className="flex gap-2 text-sm text-sand-300">
-                    <span className="text-earth-500 mt-0.5 shrink-0">+</span>
+                  <li key={r} className="flex gap-2 text-sm text-sand-200">
+                    <span className="text-earth-400 mt-0.5 shrink-0">+</span>
                     {r}
                   </li>
                 ))}
@@ -192,68 +246,108 @@ export default function Quiz() {
             </div>
 
             <div className="p-6 border-b border-charcoal-700">
-              <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-3">Trade-offs to know</p>
+              <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-400 mb-3">
+                Trade-offs to know before touring one
+              </p>
               <ul className="space-y-2">
                 {winner.considerations.map((c) => (
                   <li key={c} className="flex gap-2 text-sm text-sand-400">
-                    <span className="text-sand-500 mt-0.5 shrink-0">-</span>
+                    <span className="text-sand-500 mt-0.5 shrink-0">&ndash;</span>
                     {c}
                   </li>
                 ))}
               </ul>
               <p className="text-sand-500 text-xs mt-4">
-                Price basis: {winner.priceNote} Specs verified {winner.verifiedDate} against{" "}
-                <a href={winner.sourceUrl} target="_blank" rel="noreferrer" className="underline hover:text-earth-300">
-                  the manufacturer
+                Price basis: {winner.priceNote} Specs verified{" "}
+                {winner.verifiedDate} against{" "}
+                <a
+                  href={winner.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-earth-300"
+                >
+                  {winner.maker}
                 </a>
                 .
               </p>
             </div>
 
+            {/* Primary & Comparison CTAs */}
             <div className="p-6 flex flex-col sm:flex-row gap-3">
               <Link
-                href="/compare"
-                className="flex-1 text-center px-6 py-3 font-display font-bold text-sm tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
+                href={`/models/${winner.id}`}
+                className="flex-1 text-center px-5 py-3.5 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
               >
-                See Full Comparison
+                Read Full {winner.name} Guide &rarr;
               </Link>
-              <button
-                onClick={handleRestart}
-                className="flex-1 px-6 py-3 font-display font-bold text-sm tracking-wider uppercase border border-charcoal-600 hover:border-earth-600 text-sand-300 hover:text-earth-300 rounded transition-colors"
+              <Link
+                href={`/compare?vans=${winner.id},${runnerUp.id}`}
+                className="flex-1 text-center px-5 py-3.5 font-display font-bold text-xs tracking-wider uppercase border border-earth-600 bg-earth-900/30 hover:bg-earth-900/50 text-earth-300 rounded transition-colors"
               >
-                Start Over
-              </button>
+                Compare Winner vs. Runner-Up
+              </Link>
             </div>
           </div>
 
           {/* Runner-up */}
           <div className="mt-6 bg-charcoal-800 border border-charcoal-600 rounded-xl p-6">
-            <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
-              Closest alternative
-            </p>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+              <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-400">
+                Runner-Up Alternative
+              </p>
+              <Link
+                href={`/models/${runnerUp.id}`}
+                className="text-xs font-display font-bold tracking-wider uppercase text-earth-400 hover:text-earth-300"
+              >
+                View {runnerUp.name} Specs &rarr;
+              </Link>
+            </div>
             <p className="font-display font-black text-xl text-sand-100">
-              {runnerUp.maker} {runnerUp.name} <span className="text-earth-300 text-base font-semibold">{runnerUp.priceRange}</span>
+              <Link
+                href={`/models/${runnerUp.id}`}
+                className="hover:text-earth-300 underline decoration-charcoal-600 underline-offset-4"
+              >
+                {runnerUp.maker} {runnerUp.name}
+              </Link>{" "}
+              <span className="text-earth-300 text-base font-semibold">
+                {runnerUp.priceRange}
+              </span>
               {runnerUpOver > 0 && (
-                <span className="text-yellow-400 text-sm font-semibold"> (over your budget by ${runnerUpOver.toLocaleString()})</span>
+                <span className="text-yellow-400 text-sm font-semibold">
+                  {" "}
+                  (over your budget by ${runnerUpOver.toLocaleString()})
+                </span>
               )}
             </p>
             <p className="text-sand-400 text-sm mt-2">
-              Worth a look if {runnerUp.bestFor[0].toLowerCase()} sounds like you. Its main
-              trade-off: {runnerUp.considerations[0].toLowerCase()}
+              Worth cross-shopping if {runnerUp.bestFor[0].toLowerCase()} sounds
+              like your trips. Its main trade-off:{" "}
+              {runnerUp.considerations[0].toLowerCase()}.
             </p>
           </div>
 
-          {/* Email capture */}
-          <div className="mt-6 bg-earth-900/30 border border-earth-800 rounded-xl p-6">
-            <h3 className="font-display font-black text-xl text-sand-100 mb-2">Get your full match report</h3>
-            <p className="text-sand-400 text-sm mb-4">
-              Your top two vans compared head to head, the verified spec sheets with
-              sources, and what to check in person before you buy. Built from your answers,
-              not a generic brochure.
+          {/* Stage-1 Buyer Value & Used Class B Van Alert Capture */}
+          <div className="mt-6 bg-earth-900/25 border border-earth-800 rounded-xl p-6">
+            <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-1">
+              Optional · Save Breakdown &amp; Used Rig Alerts
+            </p>
+            <h3 className="font-display font-black text-xl text-sand-100 mb-2">
+              Save your match breakdown + Used Class B Van Alert
+            </h3>
+            <p className="text-sand-300 text-sm leading-relaxed mb-4">
+              Have us email your{" "}
+              <strong className="text-sand-100">
+                {winner.name} vs. {runnerUp.name}
+              </strong>{" "}
+              spec comparison and in-person inspection notes—plus opt in to our{" "}
+              <strong className="text-sand-100">Used Class B Van Alert</strong>{" "}
+              when vetted factory or pro-upfitted rigs matching your specs come
+              up for sale.
             </p>
             {subState === "done" ? (
               <p className="text-forest-400 font-semibold text-sm">
-                You are in. Your match report is on its way to {email}.
+                Saved. We have logged your {winner.maker} {winner.name} match
+                preferences for {email}.
               </p>
             ) : (
               <form onSubmit={handleSubscribe} className="space-y-3">
@@ -269,30 +363,62 @@ export default function Quiz() {
                   <button
                     type="submit"
                     disabled={subState === "sending"}
-                    className="px-6 py-3 font-display font-bold text-sm tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors disabled:opacity-50"
+                    className="px-6 py-3 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors disabled:opacity-50 shrink-0"
                   >
-                    {subState === "sending" ? "Sending..." : "Send My Report"}
+                    {subState === "sending"
+                      ? "Saving…"
+                      : "Save Match & Alert"}
                   </button>
                 </div>
-                <label className="flex items-center gap-2 text-sand-400 text-xs cursor-pointer">
+                <label className="flex items-start gap-2.5 text-sand-300 text-xs cursor-pointer leading-relaxed">
                   <input
                     type="checkbox"
                     checked={alerts}
                     onChange={(e) => setAlerts(e.target.checked)}
-                    className="accent-earth-500"
+                    className="accent-earth-500 mt-0.5"
                   />
-                  Also send me price-change alerts for the {winner.maker} {winner.name}
+                  <span>
+                    Include{" "}
+                    <strong className="text-sand-100">
+                      Used Class B Van Alerts
+                    </strong>{" "}
+                    when vetted used {winner.maker} {winner.name} or{" "}
+                    {runnerUp.maker} {runnerUp.name} builds matching my budget
+                    and drivetrain become available.
+                  </span>
                 </label>
                 {subState === "error" && (
-                  <p className="text-red-400 text-xs">Something went wrong. Please try again.</p>
+                  <p className="text-earth-300 bg-charcoal-900 border border-earth-700/60 rounded p-3 text-xs leading-relaxed">
+                    {subError}{" "}
+                    <a
+                      href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent(
+                        `Starry Van Match Alert: ${winner.maker} ${winner.name}`
+                      )}`}
+                      className="underline text-earth-400 hover:text-earth-300"
+                    >
+                      Email {BUSINESS.email}
+                    </a>
+                  </p>
                 )}
               </form>
             )}
           </div>
 
-          <p className="text-sand-500 text-xs text-center mt-6">
-            This is a starting point, not a verdict. Compare all models to see the full picture.
-          </p>
+          <div className="flex items-center justify-center gap-6 mt-8">
+            <button
+              type="button"
+              onClick={handleRestart}
+              className="text-xs font-display font-bold tracking-widest uppercase text-sand-400 hover:text-earth-300 underline underline-offset-4"
+            >
+              Retake Questionnaire
+            </button>
+            <Link
+              href="/compare"
+              className="text-xs font-display font-bold tracking-widest uppercase text-earth-400 hover:text-earth-300 underline underline-offset-4"
+            >
+              Browse All 12 Verified Models &rarr;
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -325,12 +451,13 @@ export default function Quiz() {
         <h1 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-2 leading-tight">
           {currentStep.question}
         </h1>
-        <p className="text-sand-500 text-sm mb-8">{currentStep.hint}</p>
+        <p className="text-sand-400 text-sm mb-8">{currentStep.hint}</p>
 
         <div className="space-y-3 mb-8">
           {currentStep.options.map((option) => (
             <button
               key={option.id}
+              type="button"
               onClick={() => setSelected(option.id)}
               className={`w-full text-left p-5 rounded-lg border transition-all ${
                 selected === option.id
@@ -341,13 +468,19 @@ export default function Quiz() {
               <div className="flex items-start gap-4">
                 <div
                   className={`mt-0.5 w-4 h-4 rounded-full border-2 shrink-0 flex items-center justify-center transition-all ${
-                    selected === option.id ? "border-earth-500 bg-earth-500" : "border-charcoal-600"
+                    selected === option.id
+                      ? "border-earth-500 bg-earth-500"
+                      : "border-charcoal-600"
                   }`}
                 >
-                  {selected === option.id && <div className="w-1.5 h-1.5 rounded-full bg-charcoal-900" />}
+                  {selected === option.id && (
+                    <div className="w-1.5 h-1.5 rounded-full bg-charcoal-900" />
+                  )}
                 </div>
                 <div>
-                  <p className="font-display font-bold text-base text-sand-100 mb-0.5">{option.label}</p>
+                  <p className="font-display font-bold text-base text-sand-100 mb-0.5">
+                    {option.label}
+                  </p>
                   <p className="text-sand-400 text-sm">{option.sub}</p>
                 </div>
               </div>
@@ -357,16 +490,20 @@ export default function Quiz() {
 
         <div className="flex gap-3">
           <button
+            type="button"
             onClick={handleBack}
             className="px-6 py-3 font-display font-bold text-sm tracking-wider uppercase border border-charcoal-600 hover:border-charcoal-500 text-sand-400 hover:text-sand-300 rounded transition-colors"
           >
             Back
           </button>
           <button
+            type="button"
             onClick={handleNext}
             disabled={!selected}
             className={`flex-1 px-6 py-3 font-display font-bold text-sm tracking-wider uppercase rounded transition-colors ${
-              selected ? "bg-earth-600 hover:bg-earth-500 text-sand-100" : "bg-charcoal-700 text-charcoal-600 cursor-not-allowed"
+              selected
+                ? "bg-earth-600 hover:bg-earth-500 text-sand-100"
+                : "bg-charcoal-700 text-charcoal-600 cursor-not-allowed"
             }`}
           >
             {step === steps.length ? "Get My Recommendation" : "Next"}

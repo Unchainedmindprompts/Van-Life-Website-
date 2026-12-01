@@ -2,9 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { posts } from "@/lib/posts";
-import { postContent } from "@/lib/post-content";
-import { SITE_URL, resolveReference } from "@/lib/entities";
-import type { ContentBlock } from "@/lib/post-content";
+import { postContent, type ContentBlock } from "@/lib/post-content";
+import { resolveReference } from "@/lib/entities";
+import { BUSINESS, ORIGIN } from "@/lib/business";
+import {
+  absoluteImageUrl,
+  buildPageGraph,
+  buildPageMetadata,
+  founderRef,
+  organizationRef,
+  serializeJsonLd,
+  toUtcIso8601,
+  websiteRef,
+} from "@/lib/schema";
+import RichText from "@/components/RichText";
+import { stripInlineMarkdown } from "@/lib/text-utils";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -18,52 +30,26 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
   if (!post) return {};
-  return {
+  return buildPageMetadata({
     title: `${post.title} | Starry Van`,
     description: post.schema.description,
+    path: `/blog/${post.slug}`,
+    image: post.image.src,
+    imageAlt: post.image.alt,
+    type: "article",
+    publishedTime: post.date,
+    modifiedTime: post.updated ?? post.date,
     keywords: post.schema.keywords,
-    openGraph: {
-      title: post.title,
-      description: post.schema.description,
-      type: "article",
-      publishedTime: post.date,
-      modifiedTime: post.updated ?? post.date,
-      images: [{ url: post.image.src, alt: post.image.alt }],
-    },
-  };
-}
-
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
   });
 }
 
-/* Renders text with inline markdown-style links:
-   [label](/internal-path) or [label](https://external.example) */
-function RichText({ text }: { text?: string }) {
-  if (!text) return null;
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
-  return (
-    <>
-      {parts.map((part, i) => {
-        const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (!m) return <span key={i}>{part}</span>;
-        const [, label, href] = m;
-        return href.startsWith("/") ? (
-          <Link key={i} href={href} className="text-earth-400 underline hover:text-earth-300">
-            {label}
-          </Link>
-        ) : (
-          <a key={i} href={href} target="_blank" rel="noreferrer" className="text-earth-400 underline hover:text-earth-300">
-            {label}
-          </a>
-        );
-      })}
-    </>
-  );
+function formatDate(dateStr: string) {
+  return new Date(`${dateStr}T12:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 }
 
 function RenderBlock({ block }: { block: ContentBlock }) {
@@ -72,10 +58,12 @@ function RenderBlock({ block }: { block: ContentBlock }) {
       return (
         <div className="mt-10 mb-4">
           <h2 className="font-display font-black text-2xl text-sand-100">
-            {block.heading}
+            <RichText text={block.heading} />
           </h2>
           {block.text && (
-            <p className="text-sand-300 leading-relaxed mt-3"><RichText text={block.text} /></p>
+            <p className="text-sand-300 leading-relaxed mt-3">
+              <RichText text={block.text} />
+            </p>
           )}
         </div>
       );
@@ -84,17 +72,21 @@ function RenderBlock({ block }: { block: ContentBlock }) {
       return (
         <div className="mt-7 mb-3">
           <h3 className="font-display font-bold text-lg text-sand-200">
-            {block.heading}
+            <RichText text={block.heading} />
           </h3>
           {block.text && (
-            <p className="text-sand-300 leading-relaxed mt-2"><RichText text={block.text} /></p>
+            <p className="text-sand-300 leading-relaxed mt-2">
+              <RichText text={block.text} />
+            </p>
           )}
         </div>
       );
 
     case "p":
       return (
-        <p className="text-sand-300 leading-relaxed my-4"><RichText text={block.text} /></p>
+        <p className="text-sand-300 leading-relaxed my-4">
+          <RichText text={block.text} />
+        </p>
       );
 
     case "ul":
@@ -102,14 +94,19 @@ function RenderBlock({ block }: { block: ContentBlock }) {
         <div className="my-4">
           {block.heading && (
             <p className="font-display font-bold text-sm tracking-wider text-earth-400 uppercase mb-2">
-              {block.heading}
+              <RichText text={block.heading} />
             </p>
           )}
           <ul className="space-y-2">
             {block.items?.map((item, i) => (
-              <li key={i} className="flex gap-3 text-sand-300 text-sm leading-relaxed">
+              <li
+                key={i}
+                className="flex gap-3 text-sand-300 text-sm leading-relaxed"
+              >
                 <span className="text-earth-500 mt-1 shrink-0">+</span>
-                <span><RichText text={item} /></span>
+                <span>
+                  <RichText text={item} />
+                </span>
               </li>
             ))}
           </ul>
@@ -121,16 +118,21 @@ function RenderBlock({ block }: { block: ContentBlock }) {
         <div className="my-4">
           {block.heading && (
             <p className="font-display font-bold text-sm tracking-wider text-earth-400 uppercase mb-2">
-              {block.heading}
+              <RichText text={block.heading} />
             </p>
           )}
           <ol className="space-y-2 list-none">
             {block.items?.map((item, i) => (
-              <li key={i} className="flex gap-3 text-sand-300 text-sm leading-relaxed">
+              <li
+                key={i}
+                className="flex gap-3 text-sand-300 text-sm leading-relaxed"
+              >
                 <span className="font-display font-bold text-earth-500 shrink-0 w-5">
                   {i + 1}.
                 </span>
-                <span><RichText text={item} /></span>
+                <span>
+                  <RichText text={item} />
+                </span>
               </li>
             ))}
           </ol>
@@ -140,7 +142,9 @@ function RenderBlock({ block }: { block: ContentBlock }) {
     case "callout":
       return (
         <div className="my-6 border-l-4 border-earth-600 bg-earth-900/20 rounded-r-lg px-5 py-4">
-          <p className="text-sand-200 text-sm leading-relaxed italic"><RichText text={block.text} /></p>
+          <p className="text-sand-200 text-sm leading-relaxed italic">
+            <RichText text={block.text} />
+          </p>
         </div>
       );
 
@@ -157,9 +161,9 @@ function RenderBlock({ block }: { block: ContentBlock }) {
                 className="bg-charcoal-800 border border-charcoal-700 rounded-lg p-5"
               >
                 <h3 className="font-display font-bold text-base text-sand-100 mb-2">
-                  {faq.question}
+                  <RichText text={faq.question} />
                 </h3>
-                <p className="text-sand-400 text-sm leading-relaxed">
+                <p className="text-sand-300 text-sm leading-relaxed">
                   <RichText text={faq.answer} />
                 </p>
               </div>
@@ -180,7 +184,7 @@ function RenderBlock({ block }: { block: ContentBlock }) {
           />
           {block.caption && (
             <figcaption className="text-sand-500 text-xs mt-2 text-center">
-              {block.caption}
+              <RichText text={block.caption} />
             </figcaption>
           )}
         </figure>
@@ -215,111 +219,91 @@ export default async function BlogPostPage({
     .map((s) => posts.find((p) => p.slug === s))
     .filter(Boolean);
 
-  // ── Structured data: one @graph generator for every article ──
-  // WebPage + BlogPosting + ImageObject + BreadcrumbList, plus an FAQPage
-  // generated from the article's own FAQ section when it has one. The
-  // author is the site's Person entity; about/mentions resolve from the
-  // entity registry (src/lib/entities.ts). Single source of truth: the
-  // visible content. No per-article hand-written schema.
-  const pageUrl = `${SITE_URL}/blog/${post.slug}`;
+  const pageUrl = `${ORIGIN}/blog/${post.slug}`;
+  const fullImageUrl = absoluteImageUrl(post.image.src);
+  const publishedIso = toUtcIso8601(post.date);
+  const modifiedIso = toUtcIso8601(post.updated ?? post.date);
   const faqs = content.blocks.find((b) => b.type === "faq-group")?.faqs ?? [];
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": pageUrl,
-        url: pageUrl,
-        name: post.title,
-        isPartOf: { "@id": `${SITE_URL}/#website` },
-        primaryImageOfPage: { "@id": `${pageUrl}#image` },
-        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
-        mainEntity: { "@id": `${pageUrl}#article` },
+
+  const jsonLd = buildPageGraph([
+    {
+      "@type": "WebPage",
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: post.title,
+      description: post.schema.description,
+      isPartOf: websiteRef,
+      primaryImageOfPage: { "@id": `${pageUrl}#image` },
+      breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+      mainEntity: { "@id": `${pageUrl}#article` },
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": `${pageUrl}#article`,
+      headline: post.schema.headline,
+      description: stripInlineMarkdown(post.schema.description),
+      image: { "@id": `${pageUrl}#image` },
+      datePublished: publishedIso,
+      dateModified: modifiedIso,
+      author: founderRef,
+      publisher: organizationRef,
+      mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+      keywords: post.schema.keywords.join(", "),
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["h1", ".article-intro"],
       },
-      {
-        "@type": "BlogPosting",
-        "@id": `${pageUrl}#article`,
-        headline: post.schema.headline,
-        description: post.schema.description,
-        image: { "@id": `${pageUrl}#image` },
-        datePublished: post.date,
-        dateModified: post.updated ?? post.date,
-        author: { "@id": `${SITE_URL}/#mark-abplanalp` },
-        publisher: { "@id": `${SITE_URL}/#organization` },
-        mainEntityOfPage: { "@id": pageUrl },
-        keywords: post.schema.keywords.join(", "),
-        speakable: {
-          "@type": "SpeakableSpecification",
-          cssSelector: ["h1", ".article-intro"],
+      about: post.about.map(resolveReference),
+      ...(post.mentions.length > 0
+        ? { mentions: post.mentions.map(resolveReference) }
+        : {}),
+    },
+    {
+      "@type": "ImageObject",
+      "@id": `${pageUrl}#image`,
+      url: fullImageUrl,
+      caption: post.image.caption,
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: ORIGIN },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Articles",
+          item: `${ORIGIN}/blog`,
         },
-        about: post.about.map(resolveReference),
-        ...(post.mentions.length > 0
-          ? { mentions: post.mentions.map(resolveReference) }
-          : {}),
-      },
-      {
-        "@type": "ImageObject",
-        "@id": `${pageUrl}#image`,
-        url: `${SITE_URL}${post.image.src}`,
-        caption: post.image.caption,
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
-          { "@type": "ListItem", position: 3, name: post.title, item: pageUrl },
-        ],
-      },
-      ...(faqs.length > 0
-        ? [
-            {
-              "@type": "FAQPage",
-              "@id": `${pageUrl}#faq`,
-              mainEntity: faqs.map((f) => ({
-                "@type": "Question",
-                name: f.question,
-                acceptedAnswer: { "@type": "Answer", text: f.answer },
-              })),
-            },
-          ]
-        : []),
-      {
-        "@type": "Person",
-        "@id": `${SITE_URL}/#mark-abplanalp`,
-        name: "Mark Abplanalp",
-        url: `${SITE_URL}/about`,
-        jobTitle: "Class B camper van owner and buyer's guide author",
-        homeLocation: { "@type": "Place", name: "Post Falls, Idaho" },
-      },
-      {
-        "@type": "Organization",
-        "@id": `${SITE_URL}/#organization`,
-        name: "Starry Van",
-        url: SITE_URL,
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: "Starry Van",
-        publisher: { "@id": `${SITE_URL}/#organization` },
-      },
-    ],
-  };
+        { "@type": "ListItem", position: 3, name: post.title, item: pageUrl },
+      ],
+    },
+    ...(faqs.length > 0
+      ? [
+          {
+            "@type": "FAQPage",
+            "@id": `${pageUrl}#faq`,
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: stripInlineMarkdown(f.question),
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: stripInlineMarkdown(f.answer),
+              },
+            })),
+          },
+        ]
+      : []),
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <div className="pt-20 bg-charcoal-900 min-h-screen">
-        {/* Header: solid background, title never sits on top of the hero image.
-            The hero renders as a full figure below the header (see below), so
-            any image, photo or data chart, displays whole and legible. */}
         <header className="relative border-b border-charcoal-700 py-16 px-6 bg-gradient-to-b from-charcoal-950 to-charcoal-900">
           <div className="relative z-10 max-w-3xl mx-auto">
             {/* Breadcrumb */}
@@ -328,42 +312,65 @@ export default async function BlogPostPage({
                 Home
               </Link>
               <span>/</span>
-              <Link href="/blog" className="hover:text-earth-400 transition-colors">
+              <Link
+                href="/blog"
+                className="hover:text-earth-400 transition-colors"
+              >
                 Articles
               </Link>
               <span>/</span>
-              <span className="text-sand-400 truncate max-w-[200px]">{post.title}</span>
+              <span className="text-sand-400 truncate max-w-[220px]">
+                {post.title}
+              </span>
             </nav>
 
             <div className="flex items-center gap-3 mb-4">
-              <span
+              <Link
+                href={`/blog?category=${encodeURIComponent(post.category)}`}
                 className={`font-display text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded ${
-                  categoryColors[post.category] ?? "text-sand-400 bg-charcoal-700"
+                  categoryColors[post.category] ??
+                  "text-sand-400 bg-charcoal-700"
                 }`}
               >
                 {post.category}
+              </Link>
+              <span className="text-xs text-sand-500">
+                {post.readTime} read
               </span>
-              <span className="text-xs text-sand-500">{post.readTime} read</span>
             </div>
 
             <h1 className="font-display font-black text-3xl md:text-4xl text-sand-100 leading-tight mb-4">
               {post.title}
             </h1>
-            <time dateTime={post.date} className="text-sm text-sand-500">
-              {formatDate(post.date)}
-            </time>
-            {post.updated && post.updated !== post.date && (
-              <span className="text-sm text-sand-500">
-                {" "}
-                · Updated{" "}
-                <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-sand-400">
+              <span>
+                By{" "}
+                <Link
+                  href="/about"
+                  className="text-sand-200 underline decoration-charcoal-600 underline-offset-4 hover:text-earth-300"
+                >
+                  {BUSINESS.founder.name}
+                </Link>
               </span>
-            )}
+              <span>·</span>
+              <time dateTime={publishedIso}>{formatDate(post.date)}</time>
+              {post.updated && post.updated !== post.date && (
+                <>
+                  <span>·</span>
+                  <span>
+                    Updated{" "}
+                    <time dateTime={modifiedIso}>
+                      {formatDate(post.updated)}
+                    </time>
+                  </span>
+                </>
+              )}
+            </div>
           </div>
         </header>
 
-        {/* Hero figure: the post image shown whole, never cropped, never
-            behind text. Wider than the text column so charts stay legible. */}
+        {/* Hero figure */}
         <figure className="max-w-5xl mx-auto px-6 pt-10">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -380,45 +387,50 @@ export default async function BlogPostPage({
 
         {/* Article body */}
         <div className="max-w-3xl mx-auto px-6 py-12">
-          {/* Intro */}
           <p className="article-intro text-sand-200 text-lg leading-relaxed border-l-4 border-earth-700 pl-5 mb-8">
-            {content.intro}
+            <RichText text={content.intro} />
           </p>
 
-          {/* Content blocks */}
           <article className="prose-custom">
-
             {content.blocks.map((block, i) => (
               <RenderBlock key={i} block={block} />
             ))}
           </article>
 
-          {/* Divider */}
           <hr className="border-charcoal-700 my-12" />
 
           {/* Compare CTA */}
           <div className="bg-charcoal-800 border border-charcoal-600 rounded-lg p-6 mb-12">
-            <p className="font-display font-bold text-xs tracking-[0.2em] uppercase text-earth-500 mb-2">
-              Ready to Compare?
+            <p className="font-display font-bold text-xs tracking-[0.2em] uppercase text-earth-400 mb-2">
+              Side-by-Side Spec Engine
             </p>
             <h3 className="font-display font-black text-xl text-sand-100 mb-2">
-              See all Class B vans side-by-side.
+              Compare verified Class B models head to head.
             </h3>
-            <p className="text-sand-400 text-sm mb-4">
-              Price, AWD and 4x4 capability, sleeping capacity, build quality — all in one place.
+            <p className="text-sand-300 text-sm mb-4">
+              Starting prices, AWD/4x4 drivetrains, water tanks, toilet setups,
+              lithium batteries, and four-season hardware—side by side.
             </p>
-            <Link
-              href="/compare"
-              className="inline-block px-6 py-3 font-display font-bold text-sm tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
-            >
-              Compare Vans &rarr;
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/compare"
+                className="inline-block px-6 py-3 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
+              >
+                Compare Vans &rarr;
+              </Link>
+              <Link
+                href="/find-my-van"
+                className="inline-block px-6 py-3 font-display font-bold text-xs tracking-wider uppercase border border-charcoal-600 hover:border-earth-500 text-sand-200 hover:text-earth-300 rounded transition-colors"
+              >
+                Take the 8-Question Match Quiz
+              </Link>
+            </div>
           </div>
 
           {/* Related posts */}
           {related.length > 0 && (
             <div>
-              <h2 className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-500 mb-6">
+              <h2 className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-400 mb-6">
                 Related Articles
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -431,7 +443,8 @@ export default async function BlogPostPage({
                     >
                       <span
                         className={`font-display text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded w-fit mb-3 ${
-                          categoryColors[rel.category] ?? "text-sand-400 bg-charcoal-700"
+                          categoryColors[rel.category] ??
+                          "text-sand-400 bg-charcoal-700"
                         }`}
                       >
                         {rel.category}

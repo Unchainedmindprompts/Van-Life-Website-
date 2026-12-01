@@ -1,63 +1,87 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SITE_URL } from "@/lib/entities";
+import { BUSINESS, ORIGIN } from "@/lib/business";
+import {
+  buildPageGraph,
+  buildPageMetadata,
+  founderRef,
+  serializeJsonLd,
+  websiteRef,
+} from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "About Mark Abplanalp | Starry Van",
-  description:
-    "Mark Abplanalp is a Class B camper van owner in Post Falls, Idaho. He writes Starry Van, a buyer's guide built on manufacturer-verified facts, from years of traveling the American West in his Sportsmobile Sprinter.",
-  openGraph: {
-    title: "About Mark Abplanalp | Starry Van",
-    description:
-      "The person behind Starry Van: a Class B owner in Post Falls, Idaho, writing the buyer's guide he wished existed.",
-    type: "profile",
-    images: [{ url: "/DSC_0795.jpeg", alt: "Mark Abplanalp's Sportsmobile Sprinter at a coastal campsite" }],
+const PAGE_TITLE =
+  "About Mark Abplanalp & Our Verification Standard | Starry Van";
+const PAGE_DESCRIPTION =
+  "Mark Abplanalp is a Class B camper van owner in Post Falls, Idaho (2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile) writing Starry Van on strict manufacturer-verified specification rules.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: "/about",
+  image: "/DSC_0795.jpeg",
+  imageAlt:
+    "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van at a coastal campsite",
+  type: "profile",
+});
+
+const jsonLd = buildPageGraph([
+  {
+    "@type": ["AboutPage", "ProfilePage"],
+    "@id": `${ORIGIN}/about#webpage`,
+    url: `${ORIGIN}/about`,
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    isPartOf: websiteRef,
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${ORIGIN}/DSC_0795.jpeg`,
+    },
+    mainEntity: founderRef,
+    breadcrumb: { "@id": `${ORIGIN}/about#breadcrumb` },
   },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfilePage",
-      "@id": `${SITE_URL}/about`,
-      url: `${SITE_URL}/about`,
-      name: "About Mark Abplanalp",
-      isPartOf: { "@id": `${SITE_URL}/#website` },
-      mainEntity: { "@id": `${SITE_URL}/#mark-abplanalp` },
-    },
-    {
-      "@type": "Person",
-      "@id": `${SITE_URL}/#mark-abplanalp`,
-      name: "Mark Abplanalp",
-      url: `${SITE_URL}/about`,
-      jobTitle: "Class B camper van owner and buyer's guide author",
-      homeLocation: { "@type": "Place", name: "Post Falls, Idaho" },
-      image: `${SITE_URL}/DSC_0795.jpeg`,
-      description:
-        "Owner of a 2013 Sportsmobile Sprinter camper van. Writes Starry Van, a Class B buyer's guide whose specifications are cross-checked against manufacturer sources.",
-    },
-  ],
-};
+  {
+    "@type": "BreadcrumbList",
+    "@id": `${ORIGIN}/about#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: ORIGIN },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "About",
+        item: `${ORIGIN}/about`,
+      },
+    ],
+  },
+]);
 
 export default function AboutPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <div className="pt-20 bg-charcoal-900 min-h-screen">
         <div className="max-w-3xl mx-auto px-6 py-16">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <nav className="flex items-center gap-2 text-xs text-sand-500 mb-8">
+            <Link href="/" className="hover:text-earth-400 transition-colors">
+              Home
+            </Link>
+            <span>/</span>
+            <span className="text-sand-300">About</span>
+          </nav>
+
+          <Image
             src="/images/logo-sv-lockup.png"
             alt="Starry Van logo: the SV monogram with two stars and a camper van"
-            className="h-40 w-auto mb-10"
+            width={160}
+            height={212}
+            className="h-36 w-auto mb-10"
           />
-          <p className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-500 mb-4">
-            About
+
+          <p className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-400 mb-4">
+            About {BUSINESS.name}
           </p>
           <h1 className="font-display font-black text-3xl md:text-4xl text-sand-100 leading-tight mb-8">
             The guide is written by someone who sleeps in the product.
@@ -66,8 +90,9 @@ export default function AboutPage() {
           <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-charcoal-700 mb-10">
             <Image
               src="/DSC_0795.jpeg"
-              alt="Mark Abplanalp's Sportsmobile Sprinter camper van at a coastal campsite"
+              alt="Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van at a coastal campsite"
               fill
+              sizes="(max-width: 768px) 100vw, 768px"
               className="object-cover"
               priority
             />
@@ -75,76 +100,93 @@ export default function AboutPage() {
 
           <div className="space-y-5 text-sand-300 leading-relaxed">
             <p>
-              I&apos;m Mark Abplanalp. I live in Post Falls, Idaho with my wife and our
-              rescue dog Roxy, and I own a 2013 Sportsmobile Sprinter van that has
-              carried us across the American West for years. Starry Van exists because
-              buying a Class B was harder than it should have been: glossy brochures,
-              contradictory spec sheets, and reviews written by people who had never
-              spent a night in the vehicle.
+              I&apos;m {BUSINESS.founder.name}. I live in{" "}
+              {BUSINESS.address.display} with my wife Shirin and our rescue dog
+              Roxy, and we travel the American West in a{" "}
+              <strong className="text-sand-100">
+                {BUSINESS.founder.vanOwned}
+              </strong>
+              . Starry Van exists because buying a Class B camper van was harder
+              than it ever should have been: glossy brochures, contradictory
+              dealer spec sheets, and surface-level roundups written by people
+              who had never spent a cold night in the vehicle.
             </p>
+
             <h2 className="font-display font-bold text-2xl text-sand-100 pt-4">
               Why Starry Van exists
             </h2>
             <p>
-              A decade ago I started looking for a van with zero experience in the
-              RV world. I didn&apos;t grow up camping, and I didn&apos;t have an
-              unlimited budget. There were so many choices, and I had no idea where
-              to start.
+              A decade ago I started looking for a van with zero experience in
+              the RV world. I didn&apos;t grow up camping, and I didn&apos;t
+              have an unlimited budget. My first van was a Ford Transit that
+              doubled as my work van—I built a simple platform bed, added a
+              Rixen heater, a 50 Ah lithium battery, and a portable toilet, and
+              called it good.
             </p>
             <p>
-              My first van was a Ford Transit that doubled as my work van. I built
-              a platform bed, added a Rixen petrol heater, a 50 amp-hour lithium
-              battery and a portable toilet, and called it good. It worked for a
-              couple of years, but my wife and I wanted something that wasn&apos;t a
-              work van, with more space.
+              When my wife and I decided we wanted a dedicated camper with real
+              standing height and travel space, two years of research followed.
+              I&apos;d find a model I liked, dig into owner reports, and
+              discover cabinets stapled together or water lines routed underneath
+              the floor where the first mountain freeze would end the trip. In
+              2019 we found our 2013 Mercedes-Benz Sprinter 170 EXT built by
+              Sportsmobile with 54,000 miles on it, and it has delivered years
+              of unforgettable weekend and multi-week trips ever since.
             </p>
             <p>
-              What followed was two years of investigation, mostly because I was
-              disappointed in what I found. I&apos;d see a van I liked, then read
-              the customer reviews and half of them were horrific. Cabinets stapled
-              together. Water lines run on the outside of the van, which matters a
-              great deal if you want to use it three or four seasons. Water
-              capacity, power, on and on. Just so many options, and no straight
-              answers.
+              We aren&apos;t full-time influencers selling a hashtag. We&apos;re
+              real owners who built Starry Van to be the honest, verifiable
+              reference I wished existed when we started shopping—whether you
+              are comparing a factory Winnebago, Storyteller, Thor, Coachmen,
+              Grech, or Airstream off the lot, pricing a custom Sportsmobile
+              build, or inspecting a late-model used Class B.
             </p>
+
+            <h2 className="font-display font-bold text-2xl text-sand-100 pt-6">
+              Our Fact-Ledger &amp; Editorial Independence Rules
+            </h2>
             <p>
-              In 2019 we pulled the trigger on a 2013 Mercedes Sprinter 170 EXT
-              built by Sportsmobile. It had only 54,000 miles on it when we bought
-              it, and it has been amazing ever since.
+              Every model page and comparison on Starry Van runs on four strict
+              rules you can check yourself:
             </p>
+            <ul className="space-y-3 bg-charcoal-800 border border-charcoal-700 rounded-xl p-6 my-4">
+              {BUSINESS.editorialRules.map((rule, idx) => (
+                <li
+                  key={idx}
+                  className="flex gap-3 text-sm text-sand-200 leading-relaxed"
+                >
+                  <span className="text-earth-400 font-bold shrink-0">
+                    {idx + 1}.
+                  </span>
+                  <span>{rule}</span>
+                </li>
+              ))}
+            </ul>
+
             <p>
-              Starry Van exists to be an easy way to explore the options, whether
-              that&apos;s a custom bespoke builder, a factory brand off the lot, or
-              something in the middle, and whether you&apos;re buying new or used.
-              Van life has brought my wife and me so much joy and so many amazing
-              experiences. We don&apos;t live in our van. We&apos;re weekend
-              warriors, and we&apos;re thrilled to share what we&apos;ve learned: a
-              comprehensive guide to help you through the van purchasing journey,
-              the guide I wished existed when I started.
-            </p>
-            <p>
-              So this site runs on a rule I can be held to. Every specification
-              published here is cross-checked and documented, and where a fact
-              matters, it links to the manufacturer&apos;s own page so you can
-              corroborate it yourself. When sources disagree, the manufacturer&apos;s
-              figure is the one we publish, and the disagreement is recorded rather
-              than hidden. When a model is discontinued, the page says so.
-            </p>
-            <p>
-              Start with the{" "}
-              <Link href="/find-my-van" className="text-earth-400 underline hover:text-earth-300">
-                match quiz
+              Start with our{" "}
+              <Link
+                href="/find-my-van"
+                className="text-earth-400 underline hover:text-earth-300"
+              >
+                8-question match quiz
               </Link>{" "}
-              if you want a recommendation shaped by your budget and how you actually
-              travel, or{" "}
-              <Link href="/compare" className="text-earth-400 underline hover:text-earth-300">
-                compare the current models
+              for a recommendation shaped by your actual budget and travel
+              style, put two or three models into the{" "}
+              <Link
+                href="/compare"
+                className="text-earth-400 underline hover:text-earth-300"
+              >
+                side-by-side spec engine
+              </Link>
+              , or{" "}
+              <Link
+                href="/contact"
+                className="text-earth-400 underline hover:text-earth-300"
+              >
+                send me a note
               </Link>{" "}
-              side by side. The{" "}
-              <Link href="/blog" className="text-earth-400 underline hover:text-earth-300">
-                guides and reviews
-              </Link>{" "}
-              go deeper on the decisions in between.
+              if you spot a manufacturer spec change we should verify next.
             </p>
           </div>
         </div>

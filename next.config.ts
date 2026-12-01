@@ -1,16 +1,57 @@
 import type { NextConfig } from "next";
 
+const ORIGIN = "https://starryvan.com";
+const DISCOVERY_LINK_HEADER = `<${ORIGIN}/llms.txt>; rel="llms-txt", <${ORIGIN}/.well-known/agent.json>; rel="service-desc"`;
+const HTML_VARY_HEADER =
+  "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept";
+
 const nextConfig: NextConfig = {
   experimental: {
     turbopackUseSystemTlsCerts: true,
   },
   images: {
-    remotePatterns: [
+    formats: ["image/webp"],
+    minimumCacheTTL: 86400,
+    qualities: [75, 80, 85],
+  },
+  async rewrites() {
+    return [
       {
-        protocol: "https",
-        hostname: "images.unsplash.com",
+        source: "/.well-known/agent.json",
+        destination: "/agent.json",
       },
-    ],
+      {
+        source: "/agents.json",
+        destination: "/agent.json",
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source:
+          "/((?!api|_next/static|_next/image|images|favicon\\.ico|icon\\.png|apple-icon\\.png|logo\\.png|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|agent\\.json|agents\\.json|.*\\.(?:jpg|jpeg|png|webp|svg)).*)",
+        headers: [
+          {
+            key: "Vary",
+            value: HTML_VARY_HEADER,
+          },
+          {
+            key: "Link",
+            value: DISCOVERY_LINK_HEADER,
+          },
+        ],
+      },
+    ];
   },
 };
 

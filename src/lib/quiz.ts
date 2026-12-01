@@ -298,7 +298,10 @@ export function rankVans(answers: Record<string, string>): RankedVan[] {
   const pool = eligible.length > 0 ? eligible : ranked;
   return pool
     .sort((a, b) => a.tier - b.tier || b.total - a.total)
-    .map(({ hardExcluded, ...rest }) => rest);
+    .map(({ hardExcluded: _hardExcluded, ...rest }) => {
+      void _hardExcluded;
+      return rest;
+    });
 }
 
 export function buildReasons(

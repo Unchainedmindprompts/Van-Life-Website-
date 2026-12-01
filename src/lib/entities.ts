@@ -1,11 +1,13 @@
-/* ─── Entity registry ────────────────────────────────────────
-   The site's @id library (SPEC.md, Section 3). Articles name entities
-   by key in posts.ts; the article template resolves them into the
-   JSON-LD @graph so every page refers to the same entities the same
-   way. When the custom domain is chosen, change SITE_URL here and
-   every @id follows. */
+import { ORIGIN } from "./business";
 
-export const SITE_URL = "https://starryvan.com";
+/* ─── Entity registry ────────────────────────────────────────
+   The site's @id library. Articles name entities by key in posts.ts;
+   route schema builders resolve them into the unified JSON-LD @graph
+   so every page refers to the same entities consistently.
+   Third-party manufacturers use `@type: "Brand"` so `#organization`
+   remains the sole first-party `Organization` node on every page. */
+
+export const SITE_URL = ORIGIN;
 
 export interface EntityDef {
   "@type": string;
@@ -30,7 +32,10 @@ export const ENTITIES: Record<string, EntityDef> = {
     name: "Ram ProMaster",
     sameAs: ["https://en.wikipedia.org/wiki/Ram_ProMaster"],
   },
-  "model:storyteller-overland-mode": { "@type": "Product", name: "Storyteller Overland MODE" },
+  "model:storyteller-overland-mode": {
+    "@type": "Product",
+    name: "Storyteller Overland MODE",
+  },
   "model:winnebago-boldt": { "@type": "Product", name: "Winnebago Boldt" },
   "model:winnebago-revel": { "@type": "Product", name: "Winnebago Revel" },
   "model:winnebago-solis": { "@type": "Product", name: "Winnebago Solis" },
@@ -40,60 +45,93 @@ export const ENTITIES: Record<string, EntityDef> = {
   "model:coachmen-beyond": { "@type": "Product", name: "Coachmen Beyond" },
   "model:thor-palladium": { "@type": "Product", name: "Thor Palladium" },
   "model:thor-talavera": { "@type": "Product", name: "Thor Talavera" },
-  "model:entegra-expanse": { "@type": "Product", name: "Entegra Coach Expanse" },
-  "model:forest-river-lucent": { "@type": "Product", name: "Forest River Lucent" },
+  "model:entegra-expanse": {
+    "@type": "Product",
+    name: "Entegra Coach Expanse",
+  },
+  "model:forest-river-lucent": {
+    "@type": "Product",
+    name: "Forest River Lucent",
+  },
   "model:vandoit-moov": { "@type": "Product", name: "VanDOit MOOV" },
   "model:modvans-cv1": { "@type": "Product", name: "ModVans CV1" },
   "org:thor-motor-coach": {
-    "@type": "Organization",
+    "@type": "Brand",
     name: "Thor Motor Coach",
     sameAs: ["https://www.thormotorcoach.com"],
   },
   "org:storyteller-overland": {
-    "@type": "Organization",
+    "@type": "Brand",
     name: "Storyteller Overland",
     sameAs: ["https://storytelleroverland.com"],
   },
   "org:winnebago": {
-    "@type": "Organization",
+    "@type": "Brand",
     name: "Winnebago",
     sameAs: ["https://www.winnebago.com"],
   },
   "org:sportsmobile": {
-    "@type": "Organization",
+    "@type": "Brand",
     name: "Sportsmobile",
-    sameAs: ["https://sportsmobile.com", "https://en.wikipedia.org/wiki/Sportsmobile"],
+    sameAs: [
+      "https://sportsmobile.com",
+      "https://en.wikipedia.org/wiki/Sportsmobile",
+    ],
   },
-  "model:sportsmobile-penthouse": { "@type": "Product", name: "Sportsmobile Penthouse Pop Top" },
-  "model:sportsmobile-classic": { "@type": "Product", name: "Sportsmobile Classic 4x4" },
+  "model:sportsmobile-penthouse": {
+    "@type": "Product",
+    name: "Sportsmobile Penthouse Pop Top",
+  },
+  "model:sportsmobile-classic": {
+    "@type": "Product",
+    name: "Sportsmobile Classic 4x4",
+  },
   "org:remote-vans": {
-    "@type": "Organization",
+    "@type": "Brand",
     name: "Remote Vans",
     sameAs: ["https://remotevans.com"],
   },
-  "model:remote-vans-t45": { "@type": "Product", name: "Remote Vans T-45 Series" },
-  "model:remote-vans-friday": { "@type": "Product", name: "Remote Vans Friday Series" },
-  "model:remote-vans-oasis": { "@type": "Product", name: "Remote Vans Oasis Series" },
-  "model:remote-vans-aegis": { "@type": "Product", name: "Remote Vans Aegis Series" },
+  "model:remote-vans-t45": {
+    "@type": "Product",
+    name: "Remote Vans T-45 Series",
+  },
+  "model:remote-vans-friday": {
+    "@type": "Product",
+    name: "Remote Vans Friday Series",
+  },
+  "model:remote-vans-oasis": {
+    "@type": "Product",
+    name: "Remote Vans Oasis Series",
+  },
+  "model:remote-vans-aegis": {
+    "@type": "Product",
+    name: "Remote Vans Aegis Series",
+  },
   "org:coachmen": {
-    "@type": "Organization",
+    "@type": "Brand",
     name: "Coachmen",
     sameAs: ["https://coachmenrv.com"],
   },
   "model:coachmen-nova": { "@type": "Product", name: "Coachmen Nova" },
-  "model:coachmen-galleria": { "@type": "Product", name: "Coachmen Galleria" },
+  "model:coachmen-galleria": {
+    "@type": "Product",
+    name: "Coachmen Galleria",
+  },
   "org:grech-rv": {
-    "@type": "Organization",
+    "@type": "Brand",
     name: "Grech RV",
     sameAs: ["https://grechrv.com"],
   },
   "model:grech-terreno": { "@type": "Product", name: "Grech Terreno" },
   "org:airstream": {
-    "@type": "Organization",
+    "@type": "Brand",
     name: "Airstream",
     sameAs: ["https://www.airstream.com"],
   },
-  "model:airstream-interstate-24glx": { "@type": "Product", name: "Airstream Interstate 24GLX" },
+  "model:airstream-interstate-24glx": {
+    "@type": "Product",
+    name: "Airstream Interstate 24GLX",
+  },
   "topic:lifepo4": {
     "@type": "Thing",
     name: "Lithium iron phosphate battery",
@@ -105,7 +143,7 @@ export function entityId(key: string): string {
   const [kind, slug] = key.includes(":") ? key.split(":", 2) : ["topic", key];
   if (kind === "model") return `${SITE_URL}/models/${slug}`;
   if (kind === "chassis") return `${SITE_URL}/chassis/${slug}`;
-  if (kind === "org") return `${SITE_URL}/organizations/${slug}`;
+  if (kind === "org") return `${SITE_URL}/brands/${slug}`;
   return `${SITE_URL}/topics/${slug ?? key}`;
 }
 
@@ -120,13 +158,6 @@ export function resolveEntity(key: string) {
   };
 }
 
-/* Reference form for entities named on a page about something else
-   (an article's about/mentions). Product-typed entities are emitted as
-   Thing here: the canonical Product node — with description, brand and
-   the manufacturer's offer — lives on the model's own page under the
-   same @id, and a name-only Product node is invalid for Google's
-   product rich results. Identity is the @id, so graph consumers still
-   merge the reference with the full node. */
 export function resolveReference(key: string) {
   const def = ENTITIES[key];
   if (def && def["@type"] === "Product") {

@@ -1,0 +1,111 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import {
+  isNegotiablePath,
+  prefersMarkdown,
+  renderMarkdownForPath,
+} from "../src/lib/markdown.ts";
+import { MODEL_PAGE_SLUGS } from "../src/lib/model-pages.ts";
+import { posts } from "../src/lib/posts.ts";
+
+const ROOT = process.cwd();
+
+const ALL_INDEXABLE_ROUTES = [
+  "/",
+  "/compare",
+  "/market",
+  "/find-my-van",
+  "/blog",
+  "/about",
+  "/contact",
+  "/privacy",
+  ...MODEL_PAGE_SLUGS.map((s) => `/models/${s}`),
+  ...posts.map((p) => `/blog/${p.slug}`),
+];
+
+test("all 43 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+  assert.equal(
+    ALL_INDEXABLE_ROUTES.length,
+    43,
+    "expected 43 indexable routes (8 core/trust + 12 models + 23 blog posts)"
+  );
+
+  for (const route of ALL_INDEXABLE_ROUTES) {
+    assert.equal(isNegotiablePath(route), true, `${route} must be negotiable`);
+    const res = renderMarkdownForPath(route);
+    assert.equal(res.status, 200, `${route} returned status ${res.status}`);
+    assert.ok(
+      res.body.startsWith("---\n"),
+      `${route} missing YAML frontmatter start`
+    );
+    assert.ok(
+      res.body.includes("\ncanonical: "),
+      `${route} missing canonical frontmatter`
+    );
+    assert.ok(/\n# [^\n]+/.test(res.body), `${route} missing Markdown H1`);
+    assert.ok(
+      res.body.length > 350,
+      `${route} Markdown body too short (${res.body.length} chars)`
+    );
+  }
+});
+
+test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
+  for (const mirror of [
+    "/index.md",
+    "/compare.md",
+    "/market.md",
+    "/about.md",
+    "/contact.md",
+    "/privacy.md",
+    "/models/winnebago-revel.md",
+    "/blog/revel-vs-travato.md",
+  ]) {
+    assert.equal(isNegotiablePath(mirror), true, `${mirror} must be negotiable`);
+    const res = renderMarkdownForPath(mirror);
+    assert.equal(res.status, 200, `${mirror} must return 200`);
+    assert.ok(res.body.length > 350);
+  }
+});
+
+test("unknown routes return 404 Markdown directory (>= 200 chars) with discovery links", () => {
+  const missing = renderMarkdownForPath("/nonexistent-van-probe");
+  assert.equal(missing.status, 404);
+  assert.ok(missing.body.length >= 200);
+  assert.ok(missing.body.includes("/llms.txt"));
+  assert.ok(missing.body.includes("/llms-full.txt"));
+  assert.ok(missing.body.includes("/.well-known/agent.json"));
+  assert.ok(missing.body.includes("/sitemap.xml"));
+});
+
+test("prefersMarkdown honors RFC 9110 Accept quality weights", () => {
+  assert.equal(prefersMarkdown("text/markdown"), true);
+  assert.equal(prefersMarkdown("text/markdown, text/html;q=0.8"), true);
+  assert.equal(
+    prefersMarkdown(
+      "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+    ),
+    false
+  );
+  assert.equal(prefersMarkdown("text/html;q=0.9, text/markdown;q=0.5"), false);
+  assert.equal(prefersMarkdown("text/markdown;q=0"), false);
+  assert.equal(prefersMarkdown(null), false);
+});
+
+test("llms.txt and llms-full.txt publish When to use and When NOT to use sections", () => {
+  for (const file of ["public/llms.txt", "public/llms-full.txt"]) {
+    const text = fs.readFileSync(path.join(ROOT, file), "utf8");
+    assert.ok(
+      text.includes("## When to use StarryVan (Agent instructions)"),
+      `${file} missing When to use heading`
+    );
+    assert.ok(
+      text.includes("### When NOT to use StarryVan"),
+      `${file} missing When NOT to use heading`
+    );
+    assert.ok(text.includes("https://starryvan.com/contact"));
+    assert.ok(text.includes("https://starryvan.com/privacy"));
+  }
+});

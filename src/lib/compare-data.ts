@@ -1,0 +1,333 @@
+import { vans, type VanModel } from "./vans";
+import { getModelPage, MODEL_PAGE_SLUGS, type FactAttribute } from "./model-pages";
+
+export interface CompareSpecValue {
+  text: string;
+  subtext?: string;
+  unpublished?: boolean;
+}
+
+export interface CompareVanProfile {
+  van: VanModel;
+  modelYear: number;
+  tagline: string;
+  hasGuide: boolean;
+  specs: {
+    startingPrice: CompareSpecValue;
+    chassis: CompareSpecValue;
+    drivetrain: CompareSpecValue;
+    suspensionAndTires: CompareSpecValue;
+    groundClearance: CompareSpecValue;
+    offRoadRating: CompareSpecValue;
+    exteriorLength: CompareSpecValue;
+    exteriorHeight: CompareSpecValue;
+    interiorHeight: CompareSpecValue;
+    gvwr: CompareSpecValue;
+    fuelCapacity: CompareSpecValue;
+    sleepingCapacity: CompareSpecValue;
+    bathroomAndToilet: CompareSpecValue;
+    freshWater: CompareSpecValue;
+    grayWater: CompareSpecValue;
+    wasteCapacity: CompareSpecValue;
+    houseBattery: CompareSpecValue;
+    inverter: CompareSpecValue;
+    solarAndCharging: CompareSpecValue;
+    connectivity: CompareSpecValue;
+    winterCapability: CompareSpecValue;
+    buildAndWarranty: CompareSpecValue;
+  };
+}
+
+export interface ComparePreset {
+  id: string;
+  label: string;
+  sub: string;
+  vans: string[];
+}
+
+export const COMPARE_PRESETS: ComparePreset[] = [
+  {
+    id: "revel-vs-mode",
+    label: "Revel vs. Storyteller MODE",
+    sub: "Sprinter 144 AWD Overland Benchmark",
+    vans: ["winnebago-revel", "storyteller-overland-mode"],
+  },
+  {
+    id: "revel-vs-travato",
+    label: "Revel vs. Travato",
+    sub: "Sprinter AWD Diesel vs. ProMaster FWD Gas",
+    vans: ["winnebago-revel", "winnebago-travato"],
+  },
+  {
+    id: "solis-vs-sequence",
+    label: "Solis vs. Sequence",
+    sub: "Sub-$160k ProMaster Value Matchup",
+    vans: ["winnebago-solis", "thor-sequence"],
+  },
+  {
+    id: "sprinter-awd-trio",
+    label: "Revel vs. MODE vs. Friday",
+    sub: "3-Way Sprinter 144 AWD Showdown",
+    vans: ["winnebago-revel", "storyteller-overland-mode", "remote-vans-friday"],
+  },
+  {
+    id: "chassis-use-trio",
+    label: "Sprinter AWD vs. ProMaster Tour vs. Pop-Top",
+    sub: "Revel vs. Travato vs. Solis 59P",
+    vans: ["winnebago-revel", "winnebago-travato", "winnebago-solis"],
+  },
+  {
+    id: "luxury-170-trio",
+    label: "Terreno vs. Interstate vs. Galleria",
+    sub: "3-Way 170\" Luxury Sprinter Coaches",
+    vans: ["grech-terreno", "airstream-interstate-24glx", "coachmen-galleria"],
+  },
+];
+
+function formatLedgerAttr(attr?: FactAttribute): string | undefined {
+  if (!attr) return undefined;
+  if (attr.status === "not-published") return undefined;
+  if (typeof attr.value === "number") {
+    const num = attr.value.toLocaleString("en-US");
+    return attr.unit ? `${num} ${attr.unit}` : num;
+  }
+  const str = String(attr.value).trim();
+  // Avoid duplicating trailing unit if already in string
+  if (attr.unit && !str.toLowerCase().endsWith(attr.unit.toLowerCase()) && attr.unit !== "USD") {
+    return `${str} ${attr.unit}`;
+  }
+  return str;
+}
+
+function notPublished(maker: string, hint?: string): CompareSpecValue {
+  return {
+    text: `Not published by ${maker}`,
+    subtext: hint,
+    unpublished: true,
+  };
+}
+
+export const COMPARE_PROFILES: CompareVanProfile[] = vans.map((van) => {
+  const page = getModelPage(van.id);
+  const attrs = page?.ledger.attributes ?? [];
+  const getAttr = (key: string) => attrs.find((a) => a.attribute === key);
+
+  const chassisVal = formatLedgerAttr(getAttr("chassis")) ?? van.chassis;
+  const drivetrainVal = formatLedgerAttr(getAttr("drivetrain")) ?? van.drive;
+
+  const suspLedger = formatLedgerAttr(getAttr("suspension"));
+  const tiresLedger = formatLedgerAttr(getAttr("tires"));
+  const suspensionCombined = [suspLedger ?? van.suspensionOptions, tiresLedger ? `Tires: ${tiresLedger}` : ""]
+    .filter(Boolean)
+    .join(" · ");
+
+  const clearanceVal = formatLedgerAttr(getAttr("groundClearance"));
+  const extLengthVal = formatLedgerAttr(getAttr("exteriorLength"));
+  const extHeightVal = formatLedgerAttr(getAttr("exteriorHeight"));
+  const intHeightVal = formatLedgerAttr(getAttr("interiorHeight"));
+  const gvwrVal = formatLedgerAttr(getAttr("gvwr"));
+  const fuelVal = formatLedgerAttr(getAttr("fuelGal"));
+
+  const bathVal = formatLedgerAttr(getAttr("bathroom")) ?? van.bathroom;
+  const wetBathDim = formatLedgerAttr(getAttr("wetBath"));
+
+  const freshVal = formatLedgerAttr(getAttr("freshWaterGal"));
+  const grayVal = formatLedgerAttr(getAttr("grayWaterGal"));
+  const blackVal = formatLedgerAttr(getAttr("blackWaterGal"));
+  const cassetteVal = formatLedgerAttr(getAttr("cassetteToiletGal"));
+
+  let wasteSpec: CompareSpecValue;
+  if (cassetteVal && blackVal) {
+    wasteSpec = { text: `Cassette (${cassetteVal}) or Black tank (${blackVal})` };
+  } else if (cassetteVal) {
+    wasteSpec = {
+      text: `${cassetteVal} cassette`,
+      subtext:
+        van.id === "thor-tellaro" || van.id === "thor-sequence"
+          ? "Cassette on 20U; gravity-flush black tank on 20L & 20Y"
+          : "No plumbed black-water tank required",
+    };
+  } else if (blackVal) {
+    wasteSpec = {
+      text: `${blackVal.replace(/\s+gal\s+gal$/i, " gal")} black tank`,
+      subtext: "Plumbed flush toilet (dump station / macerator)",
+    };
+  } else if (bathVal.toLowerCase().includes("portable")) {
+    wasteSpec = {
+      text: "Portable cassette / cartridge toilet",
+      subtext: "No fixed black-water tank",
+    };
+  } else {
+    wasteSpec = notPublished(van.maker);
+  }
+
+  const batteryVal = formatLedgerAttr(getAttr("battery"));
+  const batteryWarranty = formatLedgerAttr(getAttr("batteryWarranty"));
+  const inverterVal = formatLedgerAttr(getAttr("inverter"));
+  const solarVal = formatLedgerAttr(getAttr("solar"))?.replace(/\s+W\s+W$/i, " W");
+  const altVal = formatLedgerAttr(getAttr("alternatorCharging"));
+
+  const solarParts = [
+    solarVal ? `Solar: ${solarVal}` : "",
+    altVal ? `Alternator: ${altVal}` : "",
+  ].filter(Boolean);
+
+  const starlinkVal = formatLedgerAttr(getAttr("starlink"));
+  const workspaceVal = formatLedgerAttr(getAttr("workspace"));
+  const acVal = formatLedgerAttr(getAttr("airConditioner"));
+  const connParts = [
+    starlinkVal ?? "",
+    workspaceVal ?? "",
+    acVal ? `A/C: ${acVal}` : "",
+  ].filter(Boolean);
+
+  const winterHardware = formatLedgerAttr(getAttr("winter")) ?? van.winterNote;
+  const warrantyVal = formatLedgerAttr(getAttr("warranty"));
+
+  return {
+    van,
+    modelYear: page?.ledger.modelYear ?? 2026,
+    tagline: page?.tagline ?? `${van.maker} ${van.name}`,
+    hasGuide: MODEL_PAGE_SLUGS.includes(van.id),
+    specs: {
+      startingPrice: {
+        text: van.priceRange,
+        subtext: `${van.msrp} — ${van.priceNote}`,
+      },
+      chassis: {
+        text: chassisVal,
+      },
+      drivetrain: {
+        text: drivetrainVal,
+        subtext: van.has4x4 ? "AWD / 4x4 equipped or available" : "Front-wheel drive (2WD)",
+      },
+      suspensionAndTires: {
+        text: suspensionCombined,
+      },
+      groundClearance: clearanceVal
+        ? { text: clearanceVal }
+        : notPublished(van.maker, "Check chassis + tire spec with dealer"),
+      offRoadRating: {
+        text: van.offRoadCapability,
+        subtext: van.offroadNote,
+      },
+      exteriorLength: extLengthVal
+        ? { text: extLengthVal }
+        : notPublished(van.maker),
+      exteriorHeight: extHeightVal
+        ? {
+            text: extHeightVal,
+            subtext: "Exceeds standard 7–8 ft residential garage doors",
+          }
+        : notPublished(
+            van.maker,
+            "High-roof Class B (~9.5–11+ ft typical with roof A/C; exceeds 7–8 ft home garages)"
+          ),
+      interiorHeight: intHeightVal
+        ? { text: intHeightVal }
+        : notPublished(van.maker),
+      gvwr: gvwrVal ? { text: gvwrVal } : notPublished(van.maker),
+      fuelCapacity: fuelVal ? { text: fuelVal } : notPublished(van.maker),
+      sleepingCapacity: {
+        text: van.sleepsDisplay,
+        subtext: van.sleepsNote,
+      },
+      bathroomAndToilet: {
+        text: bathVal,
+        subtext: wetBathDim ? `Wet bath footprint: ${wetBathDim}` : undefined,
+      },
+      freshWater: freshVal ? { text: freshVal } : notPublished(van.maker),
+      grayWater: grayVal ? { text: grayVal } : notPublished(van.maker),
+      wasteCapacity: wasteSpec,
+      houseBattery: batteryVal
+        ? {
+            text: batteryVal,
+            subtext: batteryWarranty ? `Battery warranty: ${batteryWarranty}` : undefined,
+          }
+        : notPublished(van.maker),
+      inverter: inverterVal ? { text: inverterVal } : notPublished(van.maker),
+      solarAndCharging:
+        solarParts.length > 0
+          ? { text: solarParts.join(" · ") }
+          : notPublished(van.maker, "See manufacturer floorplan options"),
+      connectivity:
+        connParts.length > 0
+          ? { text: connParts.join(" · ") }
+          : notPublished(van.maker, "No factory Starlink / desk package listed in base ledger"),
+      winterCapability: {
+        text: van.winterRating,
+        subtext: winterHardware,
+      },
+      buildAndWarranty: {
+        text: `${van.buildQuality} tier`,
+        subtext: warrantyVal ?? `Warranty figure not listed in summary ledger; verify on ${van.maker} spec sheet`,
+      },
+    },
+  };
+});
+
+export interface SpecRowDefinition {
+  key: keyof CompareVanProfile["specs"];
+  label: string;
+}
+
+export interface SpecGroupDefinition {
+  id: string;
+  title: string;
+  rows: SpecRowDefinition[];
+}
+
+export const COMPARE_SPEC_GROUPS: SpecGroupDefinition[] = [
+  {
+    id: "pricing",
+    title: "Pricing & Positioning",
+    rows: [
+      { key: "startingPrice", label: "Verified Starting Price" },
+      { key: "buildAndWarranty", label: "Build Tier & Warranty" },
+    ],
+  },
+  {
+    id: "chassis",
+    title: "Chassis, Drivetrain & Off-Road",
+    rows: [
+      { key: "chassis", label: "Chassis & Wheelbase" },
+      { key: "drivetrain", label: "Drivetrain & Engine" },
+      { key: "suspensionAndTires", label: "Suspension & Tires" },
+      { key: "groundClearance", label: "Ground Clearance" },
+      { key: "offRoadRating", label: "Off-Road Capability" },
+    ],
+  },
+  {
+    id: "dimensions",
+    title: "Dimensions, Garage Clearance & Weight",
+    rows: [
+      { key: "exteriorLength", label: "Exterior Length" },
+      { key: "exteriorHeight", label: "Exterior Height / Garage Clearance" },
+      { key: "interiorHeight", label: "Interior Standing Height" },
+      { key: "gvwr", label: "GVWR (Gross Vehicle Weight Rating)" },
+      { key: "fuelCapacity", label: "Fuel Tank Capacity" },
+    ],
+  },
+  {
+    id: "living",
+    title: "Sleeping, Bathroom & Holding Tanks",
+    rows: [
+      { key: "sleepingCapacity", label: "Sleeping Capacity" },
+      { key: "bathroomAndToilet", label: "Bathroom & Shower Setup" },
+      { key: "freshWater", label: "Fresh Water Capacity" },
+      { key: "grayWater", label: "Gray Water Capacity" },
+      { key: "wasteCapacity", label: "Toilet / Black Tank Capacity" },
+    ],
+  },
+  {
+    id: "power",
+    title: "Lithium Power, Connectivity & 4-Season",
+    rows: [
+      { key: "houseBattery", label: "House Battery Bank" },
+      { key: "inverter", label: "Inverter" },
+      { key: "solarAndCharging", label: "Solar & Alternator Charging" },
+      { key: "connectivity", label: "Connectivity, Desk & A/C Notes" },
+      { key: "winterCapability", label: "4-Season / Cold-Weather Hardware" },
+    ],
+  },
+];

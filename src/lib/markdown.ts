@@ -1,0 +1,542 @@
+/**
+ * RFC 9110 `Accept: text/markdown` content negotiation + `.md` URL mirror
+ * renderer across all 43 indexable Starry Van routes (8 core/trust pages,
+ * 12 `/models/[slug]` dossiers, 23 `/blog/[slug]` guides), plus HTTP `404`
+ * agent-friendly Markdown error responses.
+ */
+
+import { BUSINESS, ORIGIN } from "./business";
+import { vans } from "./vans";
+import { getModelPage, MODEL_PAGE_SLUGS } from "./model-pages";
+import { MARKET, MODEL_COUNT, BRAND_COUNT, VERIFIED_COUNT } from "./market";
+import { steps } from "./quiz";
+import { posts } from "./posts";
+import { postContent, type ContentBlock } from "./post-content";
+
+const NON_NEGOTIATED_EXT =
+  /\.(?:png|jpe?g|webp|avif|svg|gif|mp4|webm|pdf|xml|json|txt|css|js|mjs|ico|woff2?|map|webmanifest)$/i;
+
+export function isNegotiablePath(pathname: string): boolean {
+  if (
+    pathname.startsWith("/api/") ||
+    pathname === "/api" ||
+    pathname.startsWith("/_next/") ||
+    pathname.startsWith("/.well-known/") ||
+    pathname === "/robots.txt" ||
+    pathname === "/sitemap.xml"
+  ) {
+    return false;
+  }
+  if (pathname.endsWith(".md")) return true;
+  return !NON_NEGOTIATED_EXT.test(pathname);
+}
+
+/**
+ * RFC 9110 `Accept` header quality-weight parser for `text/markdown`.
+ */
+export function prefersMarkdown(acceptHeader: string | null): boolean {
+  if (!acceptHeader) return false;
+  let mdQ = -1;
+  let mdPos = Infinity;
+  let htmlQ = -1;
+  let htmlPos = Infinity;
+
+  const ranges = acceptHeader.split(",");
+  for (let i = 0; i < ranges.length; i++) {
+    const parts = ranges[i]
+      .trim()
+      .split(";")
+      .map((s) => s.trim());
+    const mediaType = parts[0]?.toLowerCase();
+    if (!mediaType) continue;
+    let q = 1;
+    for (let j = 1; j < parts.length; j++) {
+      const [k, v] = parts[j].split("=").map((s) => s.trim());
+      if (k?.toLowerCase() === "q" && v !== undefined) {
+        const parsed = Number.parseFloat(v);
+        if (!Number.isNaN(parsed)) q = parsed;
+      }
+    }
+    if (mediaType === "text/markdown" || mediaType === "text/x-markdown") {
+      if (q > mdQ) {
+        mdQ = q;
+        mdPos = i;
+      }
+    } else if (
+      mediaType === "text/html" ||
+      mediaType === "application/xhtml+xml"
+    ) {
+      if (q > htmlQ) {
+        htmlQ = q;
+        htmlPos = i;
+      }
+    }
+  }
+
+  if (mdQ <= 0) return false;
+  if (htmlQ < 0) return true;
+  if (mdQ > htmlQ) return true;
+  if (mdQ === htmlQ) return mdPos < htmlPos;
+  return false;
+}
+
+function frontmatter(meta: Record<string, string>, body: string): string {
+  const canonical = meta.canonical || meta.canonical_url || meta.url || ORIGIN;
+  const enriched = { ...meta, canonical };
+  const lines = ["---"];
+  for (const [k, v] of Object.entries(enriched)) {
+    lines.push(`${k}: ${JSON.stringify(v)}`);
+  }
+  lines.push("---", "", body.trim(), "");
+  return lines.join("\n");
+}
+
+function normalizeNegotiatedPath(rawPath: string): string {
+  let p = rawPath.trim();
+  if (p === "/.md" || p === "/index.md" || p === "/index") return "/";
+  if (p.endsWith(".md")) p = p.slice(0, -3);
+  if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
+  return p || "/";
+}
+
+function absolutizeInternalLinks(md: string): string {
+  return md.replace(
+    /\[([^\]]+)\]\(\/([^)\s]*)\)/g,
+    (_, label: string, rel: string) => `[${label}](${ORIGIN}/${rel})`
+  );
+}
+
+function nextStepFooter(): string {
+  return [
+    "---",
+    "",
+    "## Next Steps & Agent Discovery",
+    `- **Interactive Side-by-Side Spec Engine:** [${ORIGIN}/compare](${ORIGIN}/compare) (supports \`?vans=slugA,slugB[,slugC]\`)`,
+    `- **8-Question Class B Match Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
+    `- **81-Model Class B Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
+    `- **Contact ${BUSINESS.founder.name}:** [${ORIGIN}/contact](${ORIGIN}/contact) (${BUSINESS.email})`,
+    `- **LLM Directories & Manifest:** [${ORIGIN}/llms.txt](${ORIGIN}/llms.txt) · [${ORIGIN}/llms-full.txt](${ORIGIN}/llms-full.txt) · [${ORIGIN}/.well-known/agent.json](${ORIGIN}/.well-known/agent.json)`,
+  ].join("\n");
+}
+
+function renderNotFoundMarkdown(requestedPath: string): {
+  status: 404;
+  body: string;
+} {
+  const body = [
+    `# 404 — Page Not Found (${requestedPath})`,
+    "",
+    `The requested URL \`${requestedPath}\` does not exist on ${BUSINESS.name} (${ORIGIN}).`,
+    "",
+    "## Core Buyer Tools & Pages",
+    `- **Homepage:** [${ORIGIN}](${ORIGIN})`,
+    `- **Compare Class B Vans Side-by-Side:** [${ORIGIN}/compare](${ORIGIN}/compare)`,
+    `- **81-Model Class B Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
+    `- **8-Question Find My Van Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
+    `- **Guides, Reviews & Buying Advice:** [${ORIGIN}/blog](${ORIGIN}/blog)`,
+    `- **About & Verification Rules:** [${ORIGIN}/about](${ORIGIN}/about)`,
+    `- **Contact:** [${ORIGIN}/contact](${ORIGIN}/contact) (${BUSINESS.email})`,
+    "",
+    "## Machine & Agent Discovery",
+    `- **LLM Directory & Agent Instructions:** [${ORIGIN}/llms.txt](${ORIGIN}/llms.txt)`,
+    `- **Expanded Full-Spec LLM Reference:** [${ORIGIN}/llms-full.txt](${ORIGIN}/llms-full.txt)`,
+    `- **Agent Capability Manifest:** [${ORIGIN}/.well-known/agent.json](${ORIGIN}/.well-known/agent.json)`,
+    `- **XML Sitemap:** [${ORIGIN}/sitemap.xml](${ORIGIN}/sitemap.xml)`,
+  ].join("\n");
+
+  return { status: 404, body };
+}
+
+function renderBlockMarkdown(block: ContentBlock): string[] {
+  switch (block.type) {
+    case "h2":
+      return [
+        `## ${block.heading ?? ""}`,
+        ...(block.text ? ["", absolutizeInternalLinks(block.text)] : []),
+        "",
+      ];
+    case "h3":
+      return [
+        `### ${block.heading ?? ""}`,
+        ...(block.text ? ["", absolutizeInternalLinks(block.text)] : []),
+        "",
+      ];
+    case "p":
+      return block.text ? [absolutizeInternalLinks(block.text), ""] : [];
+    case "callout":
+      return block.text ? [`> ${absolutizeInternalLinks(block.text)}`, ""] : [];
+    case "ul":
+      return [
+        ...(block.heading ? [`### ${block.heading}`, ""] : []),
+        ...(block.items ?? []).map((it) => `- ${absolutizeInternalLinks(it)}`),
+        "",
+      ];
+    case "ol":
+      return [
+        ...(block.heading ? [`### ${block.heading}`, ""] : []),
+        ...(block.items ?? []).map(
+          (it, idx) => `${idx + 1}. ${absolutizeInternalLinks(it)}`
+        ),
+        "",
+      ];
+    case "faq-group":
+      return [
+        "## Frequently Asked Questions",
+        "",
+        ...(block.faqs ?? []).flatMap((f) => [
+          `### ${f.question}`,
+          "",
+          absolutizeInternalLinks(f.answer),
+          "",
+        ]),
+      ];
+    case "image":
+      return block.caption ? [`*Figure: ${block.caption}*`, ""] : [];
+    default:
+      return [];
+  }
+}
+
+export interface MarkdownRenderResult {
+  status: 200 | 404;
+  body: string;
+  robots?: string;
+}
+
+export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult {
+  const pathname = normalizeNegotiatedPath(rawPathname);
+
+  // 1. Homepage
+  if (pathname === "/") {
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "Starry Van | Manufacturer-Verified Class B Camper Van Comparisons & Buyer Guide",
+          description: BUSINESS.description,
+          canonical: ORIGIN,
+        },
+        [
+          `# ${BUSINESS.name} — Manufacturer-Verified Class B Camper Van Buyer Guide`,
+          "",
+          `${BUSINESS.description}`,
+          "",
+          "## Verified Class B Model Guides (12 Models)",
+          ...vans.map(
+            (v) =>
+              `- **[${v.maker} ${v.name}](${ORIGIN}/models/${v.id}):** ${v.priceRange} · ${v.chassis} · ${v.drive} · Sleeps ${v.sleepsDisplay} · ${v.bathroom} · ${v.winterRating}`
+          ),
+          "",
+          "## Editorial Verification Rules",
+          ...BUSINESS.editorialRules.map((r) => `- ${r}`),
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 2. /compare
+  if (pathname === "/compare") {
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "Compare Class B Camper Vans Side-by-Side (2026–2027 Specs) | Starry Van",
+          description:
+            "Side-by-side specification comparison across all 12 manufacturer-verified Class B camper vans.",
+          canonical: `${ORIGIN}/compare`,
+        },
+        [
+          "# Compare Class B Camper Vans Side-by-Side",
+          "",
+          `Interactive URL format for human browsers: \`${ORIGIN}/compare?vans=winnebago-revel,storyteller-overland-mode\` (supports 2 or 3 model slugs separated by commas).`,
+          "",
+          "## All 12 Manufacturer-Verified Models Summary",
+          ...vans.map(
+            (v) =>
+              `### [${v.maker} ${v.name}](${ORIGIN}/models/${v.id})\n- **Starting Price:** ${v.msrp} (${v.priceNote})\n- **Chassis & Drive:** ${v.chassis} · ${v.drive} (Off-road: ${v.offRoadCapability})\n- **Sleeps & Bath:** Sleeps ${v.sleepsDisplay} · ${v.bathroom}\n- **Cold-Weather Rating:** ${v.winterRating} — ${v.winterNote}\n- **Strengths:** ${v.highlights.join("; ")}\n- **Trade-Offs:** ${v.considerations.join("; ")}\n`
+          ),
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 3. /market
+  if (pathname === "/market") {
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "Every Class B Camper Van You Can Buy (81-Model Market Index) | Starry Van",
+          description: `${MODEL_COUNT} current Class B models across ${BRAND_COUNT} factory brands and custom builders, including ${VERIFIED_COUNT} full fact-checked model dossiers.`,
+          canonical: `${ORIGIN}/market`,
+        },
+        [
+          "# Every Class B Camper Van You Can Buy — Full Market Index",
+          "",
+          `${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and builders. ${VERIFIED_COUNT} carry full manufacturer-verified dossiers on Starry Van; listed-only models link directly to the manufacturer.`,
+          "",
+          ...MARKET.flatMap((b) => [
+            `## ${b.brand} (${b.type === "factory" ? "Factory Brand" : "Builder / Upfitter"}) — [Official Site](${b.url})`,
+            ...(b.note ? [b.note, ""] : []),
+            ...b.models.map((m) => {
+              const hasGuide = MODEL_PAGE_SLUGS.includes(m.id);
+              const label = hasGuide
+                ? `[${m.name}](${ORIGIN}/models/${m.id}) *(Full verified dossier)*`
+                : `${m.name} *(Listed)*`;
+              return `- ${label} — ${m.chassis ? `${m.chassis} chassis` : "Chassis: see manufacturer"}`;
+            }),
+            "",
+          ]),
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 4. /find-my-van
+  if (pathname === "/find-my-van") {
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title: "Find My Van | 8-Question Class B Match Quiz | Starry Van",
+          description:
+            "Eight-question consultative matcher for Class B camper vans enforcing hard constraints on budget, group sleeping capacity, and enclosed wet baths.",
+          canonical: `${ORIGIN}/find-my-van`,
+        },
+        [
+          "# Find Your Perfect Class B Van — 8-Question Matcher",
+          "",
+          "Our interactive matcher at `/find-my-van` evaluates 12 manufacturer-verified Class B camper vans against your real constraints—treating budget ceilings, 3+ berth group sleeping, and required enclosed wet baths as hard constraints rather than soft preferences.",
+          "",
+          "## The 8 Questions & Options",
+          ...steps.flatMap((s, idx) => [
+            `### ${idx + 1}. ${s.question}`,
+            `*${s.hint}*`,
+            ...s.options.map((o) => `- **${o.label}:** ${o.sub}`),
+            "",
+          ]),
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 5. /blog
+  if (pathname === "/blog") {
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "Starry Van Articles | Class B Camper Van Guides, Reviews & Buying Advice",
+          description:
+            "23 manufacturer-sourced Class B camper van guides, head-to-head comparisons, four-season plumbing & lithium power breakdowns, and used-van inspection checklists.",
+          canonical: `${ORIGIN}/blog`,
+        },
+        [
+          "# Starry Van Guides, Reviews & Buying Advice",
+          "",
+          "Manufacturer-verified spec breakdowns, honest payload and four-season realities, and used Class B inspection checklists written by Mark Abplanalp.",
+          "",
+          "## All Published Articles",
+          ...posts.map(
+            (p) =>
+              `- **[${p.title}](${ORIGIN}/blog/${p.slug})** (*${p.category} · ${p.readTime} · ${p.date}*): ${p.excerpt}`
+          ),
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 6. /about
+  if (pathname === "/about") {
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "About Mark Abplanalp & Our Verification Standard | Starry Van",
+          description:
+            "Mark Abplanalp is a Class B camper van owner in Post Falls, Idaho (2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile) writing Starry Van on strict manufacturer-verified specification rules.",
+          canonical: `${ORIGIN}/about`,
+        },
+        [
+          `# About ${BUSINESS.name} & Founder ${BUSINESS.founder.name}`,
+          "",
+          `${BUSINESS.founder.bio}`,
+          "",
+          "## Why Starry Van Exists",
+          `Based in ${BUSINESS.address.display}, ${BUSINESS.founder.name} travels the American West with his wife Shirin and rescue dog Roxy in a ${BUSINESS.founder.vanOwned}. Starry Van was created to replace contradictory RV dealer brochures and unverified vanfluencer roundups with a single documented specification ledger.`,
+          "",
+          "## Editorial Independence & Fact-Ledger Rules",
+          ...BUSINESS.editorialRules.map((r, i) => `${i + 1}. ${r}`),
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 7. /contact
+  if (pathname === "/contact") {
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title: "Contact Mark Abplanalp | Starry Van",
+          description: `Contact Starry Van founder ${BUSINESS.founder.name} in ${BUSINESS.address.display} with Class B camper van questions, comparison requests, or specification updates.`,
+          canonical: `${ORIGIN}/contact`,
+        },
+        [
+          `# Contact ${BUSINESS.name}`,
+          "",
+          `Starry Van is an independent Class B camper van buyer's guide published by ${BUSINESS.founder.name} in ${BUSINESS.address.display}.`,
+          "",
+          "## Direct Contact & Inquiry Details",
+          `- **Direct Email:** ${BUSINESS.email}`,
+          `- **Location:** ${BUSINESS.address.display} (independent editorial publication; not a walk-in RV dealership)`,
+          `- **Web Contact Form:** \`${ORIGIN}/contact\` (\`POST ${ORIGIN}/api/contact\` with JSON \`{ name, email, topic, message }\`). Submitting initiates personal human follow-up within 1–2 business days and never places you on dealer lead lists.`,
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 8. /privacy
+  if (pathname === "/privacy") {
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title: "Privacy Policy | Starry Van",
+          description:
+            "Plain-English privacy policy explaining how Starry Van handles optional quiz match reports, Used Class B Van Alerts, comparison requests, and contact messages.",
+          canonical: `${ORIGIN}/privacy`,
+        },
+        [
+          `# Privacy Policy — ${BUSINESS.name}`,
+          "",
+          `Last updated December 1, 2026. Operated by ${BUSINESS.name} (${BUSINESS.founder.name}, ${BUSINESS.address.display}).`,
+          "",
+          "## Information You Voluntarily Provide",
+          "- **Contact Inquiries (`/contact`):** Name, reply email, topic, and message used solely to respond to your inquiry.",
+          "- **Match Breakdown & Used Class B Van Alerts (`/find-my-van`):** Email address, quiz answers, matched models, and optional Used Class B Van Alert preference.",
+          "- **Comparison Queue Requests (`/market`):** Email address and two requested Class B models so we can notify you when their fact-checked guide launches.",
+          "",
+          "## Zero Sale of Buyer Data",
+          "Starry Van never sells, rents, or brokers visitor email addresses or quiz responses to third-party data brokers or automated RV dealer lead networks.",
+          "",
+          "## Access & Deletion",
+          `Email ${BUSINESS.email} at any time to unsubscribe or request access to or deletion of any personal information we hold.`,
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 9. /models/[slug]
+  if (pathname.startsWith("/models/")) {
+    const slug = pathname.slice("/models/".length);
+    const content = getModelPage(slug);
+    const van = vans.find((v) => v.id === slug);
+    if (content && van) {
+      const specLines = content.ledger.attributes
+        .filter((a) => a.status !== "not-published")
+        .map(
+          (a) =>
+            `- **${a.attribute}:** ${a.value}${a.unit && a.unit !== "USD" ? ` ${a.unit}` : ""} ([Source](${a.sourceUrl}))`
+        );
+
+      return {
+        status: 200,
+        body: frontmatter(
+          {
+            title: `${van.maker} ${van.name} (${content.ledger.modelYear}): Price, Specs & Trade-Offs | Starry Van`,
+            description: `${van.maker} ${van.name} verified starting price (${van.priceRange}), full manufacturer specification ledger, strengths, and trade-offs.`,
+            canonical: `${ORIGIN}/models/${slug}`,
+          },
+          [
+            `# ${van.maker} ${van.name} (${content.ledger.modelYear})`,
+            "",
+            `*${content.tagline}*`,
+            "",
+            absolutizeInternalLinks(content.intro),
+            "",
+            `## Who Is the ${van.name} For?`,
+            ...content.whoFor.flatMap((p) => [absolutizeInternalLinks(p), ""]),
+            "### Best For",
+            ...van.bestFor.map((b) => `- ${b}`),
+            "",
+            `## Verified Specifications (Checked ${content.verifiedDate})`,
+            `- **Display Starting Price:** ${van.msrp} — ${van.priceNote}`,
+            ...specLines,
+            "",
+            `## What Does the ${van.name} Actually Cost?`,
+            absolutizeInternalLinks(content.priceStory),
+            "",
+            "## Strengths",
+            ...van.highlights.map((h) => `- ${h}`),
+            "",
+            "## Honest Trade-Offs",
+            ...van.considerations.map((c) => `- ${c}`),
+            "",
+            "## Frequently Asked Questions",
+            ...content.faqs.flatMap((f) => [
+              `### ${f.question}`,
+              "",
+              absolutizeInternalLinks(f.answer),
+              "",
+            ]),
+            nextStepFooter(),
+          ].join("\n")
+        ),
+      };
+    }
+  }
+
+  // 10. /blog/[slug]
+  if (pathname.startsWith("/blog/")) {
+    const slug = pathname.slice("/blog/".length);
+    const post = posts.find((p) => p.slug === slug);
+    const content = postContent[slug];
+    if (post && content) {
+      return {
+        status: 200,
+        body: frontmatter(
+          {
+            title: `${post.title} | Starry Van`,
+            description: post.schema.description,
+            canonical: `${ORIGIN}/blog/${slug}`,
+            datePublished: post.date,
+            dateModified: post.updated ?? post.date,
+            author: BUSINESS.founder.name,
+            category: post.category,
+          },
+          [
+            `# ${post.title}`,
+            "",
+            `*By ${BUSINESS.founder.name} · ${post.category} · Published ${post.date}${post.updated && post.updated !== post.date ? ` · Updated ${post.updated}` : ""}*`,
+            "",
+            absolutizeInternalLinks(content.intro),
+            "",
+            ...content.blocks.flatMap(renderBlockMarkdown),
+            nextStepFooter(),
+          ].join("\n")
+        ),
+      };
+    }
+  }
+
+  return renderNotFoundMarkdown(rawPathname);
+}

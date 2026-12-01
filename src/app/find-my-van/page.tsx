@@ -1,46 +1,72 @@
 import type { Metadata } from "next";
 import Quiz from "@/components/quiz/Quiz";
-import { SITE_URL } from "@/lib/entities";
+import { ORIGIN } from "@/lib/business";
+import {
+  buildPageGraph,
+  buildPageMetadata,
+  serializeJsonLd,
+  websiteRef,
+} from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: "Find My Van | Class B Match Questionnaire",
-  description:
-    "Answer eight questions about how you travel and get matched to the right Class B van. Every price and spec is verified against the manufacturer, with trade-offs stated plainly.",
-};
+const PAGE_TITLE = "Find My Van | 8-Question Class B Match Quiz | Starry Van";
+const PAGE_DESCRIPTION =
+  "Answer eight questions about how you travel, sleep, camp in winter, and set your budget to get matched with the right Class B camper van—using manufacturer-verified prices and specs.";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": `${SITE_URL}/find-my-van#webpage`,
-      url: `${SITE_URL}/find-my-van`,
-      name: "Find My Van | Class B Match Questionnaire",
-      description:
-        "An eight-question consultative questionnaire that matches buyers to Class B camper vans using manufacturer-verified prices and specifications.",
-      isPartOf: { "@id": `${SITE_URL}/#website` },
+export const metadata: Metadata = buildPageMetadata({
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
+  path: "/find-my-van",
+  image: "/DSC_0795.jpeg",
+});
+
+const jsonLd = buildPageGraph([
+  {
+    "@type": "WebPage",
+    "@id": `${ORIGIN}/find-my-van#webpage`,
+    url: `${ORIGIN}/find-my-van`,
+    name: PAGE_TITLE,
+    description: PAGE_DESCRIPTION,
+    isPartOf: websiteRef,
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${ORIGIN}/DSC_0795.jpeg`,
     },
-    {
-      "@type": "Quiz",
-      "@id": `${SITE_URL}/find-my-van#quiz`,
-      name: "Find Your Perfect Van",
-      description:
-        "Eight questions covering usage, terrain, sleeping capacity, winter use, bathroom needs, budget, buying timeline, and priorities. Matches are drawn from a pool of current Class B models with fact-checked prices and specs.",
-      about: {
-        "@type": "Thing",
-        name: "Class B camper vans",
+    breadcrumb: { "@id": `${ORIGIN}/find-my-van#breadcrumb` },
+    mainEntity: { "@id": `${ORIGIN}/find-my-van#quiz` },
+  },
+  {
+    "@type": "Quiz",
+    "@id": `${ORIGIN}/find-my-van#quiz`,
+    name: "Find Your Perfect Class B Camper Van",
+    description:
+      "Eight-question consultative matcher covering usage, terrain, sleeping capacity, winter camping, bathroom requirements, budget ceiling, timeline, and priorities across 12 manufacturer-verified Class B models.",
+    about: {
+      "@type": "Thing",
+      name: "Class B camper vans",
+    },
+    mainEntityOfPage: { "@id": `${ORIGIN}/find-my-van#webpage` },
+  },
+  {
+    "@type": "BreadcrumbList",
+    "@id": `${ORIGIN}/find-my-van#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: ORIGIN },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Find My Van",
+        item: `${ORIGIN}/find-my-van`,
       },
-      mainEntityOfPage: { "@id": `${SITE_URL}/find-my-van#webpage` },
-    },
-  ],
-};
+    ],
+  },
+]);
 
 export default function FindMyVanPage() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <Quiz />
     </>

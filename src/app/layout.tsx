@@ -1,22 +1,34 @@
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { BUSINESS, ORIGIN } from "@/lib/business";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Starry Van | Find Your Perfect Class B Adventure Van",
+  metadataBase: new URL(ORIGIN),
+  title: {
+    default: "Starry Van | Manufacturer-Verified Class B Camper Van Guide",
+    template: "%s",
+  },
   description:
-    "A consultative resource for people discovering and buying Class B adventure vans. Compare models, explore the lifestyle, and find your perfect van.",
+    "Compare Class B camper and adventure vans with manufacturer-verified specs, honest payload and four-season realities, and zero sponsored vanfluencer fluff.",
   keywords: [
-    "Class B van",
-    "van life",
-    "adventure van",
-    "camper van",
-    "van conversion",
-    "Sprinter conversion",
-    "Winnebago Boldt",
+    "Class B camper van",
+    "Class B adventure van",
+    "compare Class B vans",
+    "Mercedes Sprinter AWD camper van",
+    "Ram ProMaster camper van",
+    "Winnebago Revel",
+    "Storyteller Overland MODE",
+    "Sportsmobile Sprinter",
     "Airstream Interstate",
   ],
+  authors: [{ name: BUSINESS.founder.name, url: `${ORIGIN}/about` }],
+  openGraph: {
+    siteName: BUSINESS.name,
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

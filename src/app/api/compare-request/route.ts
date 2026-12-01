@@ -1,67 +1,110 @@
 import { NextResponse } from "next/server";
 import { findModel } from "@/lib/market";
+import { BUSINESS } from "@/lib/business";
 
-/**
- * Comparison requests from the market index (/market).
- *
- * A shopper picks any two models from the full market list. If both already
- * have fact ledgers, the client sends them to /compare instead and never
- * calls this route. Otherwise the request is stored as a Resend contact
- * (source: compare-request, with the two model names in contact data) so
- * demand decides which models get fact-checked next.
- *
- * Required env to go live: RESEND_API_KEY, RESEND_AUDIENCE_ID.
- * Without them the route runs in preview mode: validates and logs.
- */
+const EMAIL_RE = /^[^\s@<>\r\n]+@[^\s@<>\r\n]+\.[^\s@<>\r\n]+$/;
+
 export async function POST(req: Request) {
-  let body: { email?: string; vanA?: string; vanB?: string };
+  let body: { email?: unknown; vanA?: unknown; vanB?: unknown };
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: "Invalid JSON request." },
+      { status: 400 }
+    );
   }
 
-  const email = (body.email ?? "").trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return NextResponse.json({ ok: false, error: "invalid_email" }, { status: 400 });
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
+    return NextResponse.json(
+      { ok: false, error: "Please enter a valid email address." },
+      { status: 400 }
+    );
   }
 
-  const a = body.vanA ? findModel(body.vanA) : undefined;
-  const b = body.vanB ? findModel(body.vanB) : undefined;
+  const vanA = typeof body.vanA === "string" ? body.vanA.trim() : "";
+  const vanB = typeof body.vanB === "string" ? body.vanB.trim() : "";
+  const a = vanA ? findModel(vanA) : undefined;
+  const b = vanB ? findModel(vanB) : undefined;
+
   if (!a || !b) {
-    return NextResponse.json({ ok: false, error: "unknown_model" }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: "Please choose two recognized Class B models." },
+      { status: 400 }
+    );
   }
   if (a.id === b.id) {
-    return NextResponse.json({ ok: false, error: "same_model" }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: "Please select two different Class B models." },
+      { status: 400 }
+    );
   }
-
-  const contactData: Record<string, string> = {
-    source: "compare-request",
-    van_a: `${a.brand} ${a.name}`,
-    van_b: `${b.brand} ${b.name}`,
-  };
 
   const apiKey = process.env.RESEND_API_KEY;
-  const audienceId = process.env.RESEND_AUDIENCE_ID;
-
-  if (!apiKey || !audienceId) {
-    console.log("[compare-request:preview]", JSON.stringify({ email, ...contactData }));
-    return NextResponse.json({ ok: true, mode: "preview" });
+  if (!apiKey) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: `Comparison request delivery is temporarily unavailable. Please email ${BUSINESS.email} with the two models you want fact-checked.`,
+      },
+      { status: 503 }
+    );
   }
 
-  const res = await fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
+  const audienceId = process.env.RESEND_AUDIENCE_ID;
+  const from = process.env.RESEND_FROM_EMAIL || BUSINESS.resendFromDefault;
+  const to = process.env.RESEND_TO_EMAIL || BUSINESS.email;
+
+  if (audienceId) {
+    await fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email,
+        unsubscribed: false,
+        data: {
+          source: "compare-request",
+          van_a: `${a.brand} ${a.name}`,
+          van_b: `${b.brand} ${b.name}`,
+        },
+      }),
+    }).catch(() => null);
+  }
+
+  const emailRes = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ email, unsubscribed: false, data: contactData }),
+    body: JSON.stringify({
+      from,
+      to: [to],
+      reply_to: email,
+      subject: `Comparison Queue Request: ${a.brand} ${a.name} vs. ${b.brand} ${b.name}`,
+      text: [
+        "STARRY VAN FACT-LEDGER COMPARISON REQUEST",
+        "──────────────────────────────────────────",
+        `Requester Email: ${email}`,
+        `First Model: ${a.brand} ${a.name} (${a.id})`,
+        `Second Model: ${b.brand} ${b.name} (${b.id})`,
+      ].join("\n"),
+    }),
   });
 
-  if (!res.ok) {
-    console.error("[compare-request] Resend error", res.status, await res.text());
-    return NextResponse.json({ ok: false, error: "provider_error" }, { status: 502 });
+  if (!emailRes.ok) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: `Could not complete request delivery right now. Please email ${BUSINESS.email} directly.`,
+      },
+      { status: 502 }
+    );
   }
 
-  return NextResponse.json({ ok: true, mode: "live" });
+  return NextResponse.json({ ok: true });
 }

@@ -1,0 +1,42 @@
+# Starry Van (`https://starryvan.com`) — Engineering & Owner Handoff
+
+## 1. Canonical Brand & Editorial Facts
+All brand, founder, location (`Post Falls, Idaho`), ownership (`2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile`), contact (`mark@kodecite.ai`), editorial verification rules, and footer topic links live in **one** module:
+- `src/lib/business.ts`
+
+Both visible JSX components (`Nav`, `Footer`, `/about`, `/contact`, `/privacy`), unified JSON-LD (`src/lib/schema.ts`), and RFC 9110 Markdown negotiation (`src/lib/markdown.ts`) read from `src/lib/business.ts` so copy and machine data never drift.
+
+## 2. Specification Ledgers, Models & Articles
+- **Primary Manufacturer Fact Ledgers:** `data/facts/<slug>.json`
+- **12 Verified Comparison Models:** `src/lib/vans.ts`, `src/lib/model-pages.ts`, and `src/lib/compare-data.ts`
+- **81-Model Class B Market Census:** `src/lib/market.ts`
+- **8-Question Buyer Matching Engine:** `src/lib/quiz.ts` + `src/components/quiz/Quiz.tsx`
+- **23 Owner-Led Guides & Comparisons:** `src/lib/posts.ts` + `src/lib/post-content.ts` (rendered via `src/components/RichText.tsx` and sanitized via `src/lib/text-utils.ts` so raw `[label](url)` Markdown never leaks into HTML or JSON-LD)
+
+### How to Add a Verified Model or Article
+1. Add the verified manufacturer JSON ledger under `data/facts/<slug>.json`.
+2. Register the model in `src/lib/vans.ts`, `src/lib/model-pages.ts`, `src/lib/entities.ts`, and mark `verified: true` in `src/lib/market.ts` (or add a new post to `src/lib/posts.ts` and `src/lib/post-content.ts`).
+3. `src/app/sitemap.ts` and `src/lib/markdown.ts` automatically pick up new entries. Update `public/llms.txt` and `public/llms-full.txt` when shipping major model additions, then run `npm test && npm run typecheck && npm run lint && npm run build`.
+
+## 3. Forms, Validation & Live Email Safeguard (Resend)
+- **Server-Side Inquiry Validation:** `src/lib/inquiry-validation.ts`
+- **API Endpoints:**
+  - `POST /api/contact` — `/contact` general inquiries & spec update reports
+  - `POST /api/subscribe` — `/find-my-van` optional match breakdown & Used Class B Van Alert sign-ups
+  - `POST /api/compare-request` — `/market` unverified model comparison queue requests
+- **Environment Variables (Vercel Project Settings):**
+  - `RESEND_API_KEY` *(Required for live form delivery; when unset, endpoints safely return HTTP `503` with a direct `mailto:mark@kodecite.ai` fallback—never a fake `200`)*
+  - `RESEND_FROM_EMAIL` *(Optional; defaults to `Starry Van Website <inquiries@contact.kodecite.com>`)*
+  - `RESEND_TO_EMAIL` *(Optional; defaults to `mark@kodecite.ai`)*
+  - `RESEND_AUDIENCE_ID` *(Optional; stores quiz and comparison queue contacts in Resend Audiences when set)*
+
+## 4. Schema `@graph`, Agent Discovery & Verification Gates
+- **Unified JSON-LD:** `src/lib/schema.ts` (`0` scripts in `src/app/layout.tsx`; `1` unified `@graph` per route with `512×512` `/logo.png`, `#organization` with `PostalAddress` + `ContactPoint`, `#website`, and `#founder`).
+- **Markdown Negotiation:** `src/proxy.ts` + `src/lib/markdown.ts` + `next.config.ts` (`Accept: text/markdown` + `.md` URL mirrors + `404` Markdown directory).
+- **Discovery Files:** `src/app/robots.ts`, `src/app/sitemap.ts`, `public/llms.txt`, `public/llms-full.txt`, and `public/agent.json` (rewritten at `/.well-known/agent.json`).
+- **Automated Verification:** `npm test` (Node `--test` suite in `tests/*.test.mjs`), `npm run typecheck`, `npm run lint`, and `npm run build`.
+
+## 5. Ownership & Deployment
+- **Canonical Production Domain:** `https://starryvan.com` (`www.starryvan.com` redirects to `https://starryvan.com`)
+- **GitHub Repository:** `Unchainedmindprompts/Van-Life-Website-` (Owner: Mark Abplanalp)
+- **Hosting:** Vercel (auto-deploys production branch)

@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "name": "Starry Van",
+  "alternate_name": "StarryVan",
+  "description": "Independent Class B camper and adventure van buyer's guide founded by Mark Abplanalp in Post Falls, Idaho. Provides manufacturer-verified Class B model specifications, side-by-side comparisons, an 81-model market index, an 8-question buyer matching quiz, and owner-led buying guides grounded in real ownership of a 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile.",
+  "url": "https://starryvan.com",
+  "contact": {
+    "name": "Mark Abplanalp",
+    "title": "Founder & Class B Van Owner",
+    "email": "mark@kodecite.ai",
+    "location": "Post Falls, ID 83854, US",
+    "url": "https://starryvan.com/contact"
+  },
+  "markdown_negotiation": {
+    "supported": true,
+    "accept_header": "text/markdown",
+    "dot_md_mirrors": true,
+    "llms_txt": "https://starryvan.com/llms.txt",
+    "llms_full_txt": "https://starryvan.com/llms-full.txt",
+    "sitemap": "https://starryvan.com/sitemap.xml"
+  },
+  "capabilities": [
+    {
+      "name": "Compare Class B Camper Vans Side-by-Side",
+      "description": "Interactive 2-or-3 van specification matrix comparing 12 manufacturer-verified Class B models across starting price, chassis, drivetrain, water capacities, toilet setup, lithium battery capacity, and cold-weather hardware. Supports shareable ?vans=slugA,slugB[,slugC] URLs.",
+      "url": "https://starryvan.com/compare",
+      "type": "tool",
+      "cost": "free"
+    },
+    {
+      "name": "Find My Van — 8-Question Class B Matcher",
+      "description": "Ungated 8-question buyer matching engine enforcing hard constraints on budget ceiling, 3+ berth sleeping capacity, and enclosed wet baths across 12 verified Class B models.",
+      "url": "https://starryvan.com/find-my-van",
+      "type": "tool",
+      "cost": "free"
+    },
+    {
+      "name": "81-Model Class B Market Index",
+      "description": "Complete census of 81 current Class B camper vans across 27 factory brands and custom upfitters, filterable by chassis (Sprinter, Transit, ProMaster), drivetrain, and verification status.",
+      "url": "https://starryvan.com/market",
+      "type": "directory",
+      "cost": "free"
+    },
+    {
+      "name": "Submit Editorial Inquiry or Spec Update",
+      "description": "Send a Class B buying question, comparison request, or manufacturer spec update to founder Mark Abplanalp. Initiates personal human email follow-up; requires explicit user consent before an AI agent submits.",
+      "url": "https://starryvan.com/contact",
+      "execution_url": "https://starryvan.com/api/contact",
+      "type": "request",
+      "direct_booking": false,
+      "requires_human_follow_up": true,
+      "submission_enabled": true,
+      "cost": "free"
+    }
+  ],
+  "verified_models": [
+    { "id": "thor-tellaro", "name": "Thor Motor Coach Tellaro", "url": "https://starryvan.com/models/thor-tellaro" },
+    { "id": "thor-sequence", "name": "Thor Motor Coach Sequence", "url": "https://starryvan.com/models/thor-sequence" },
+    { "id": "winnebago-solis", "name": "Winnebago Solis 59P", "url": "https://starryvan.com/models/winnebago-solis" },
+    { "id": "coachmen-nova", "name": "Coachmen Nova", "url": "https://starryvan.com/models/coachmen-nova" },
+    { "id": "winnebago-travato", "name": "Winnebago Travato", "url": "https://starryvan.com/models/winnebago-travato" },
+    { "id": "storyteller-overland-mode", "name": "Storyteller Overland Classic MODE OG", "url": "https://starryvan.com/models/storyteller-overland-mode" },
+    { "id": "remote-vans-friday", "name": "Remote Vans Friday Series", "url": "https://starryvan.com/models/remote-vans-friday" },
+    { "id": "winnebago-revel", "name": "Winnebago Revel", "url": "https://starryvan.com/models/winnebago-revel" },
+    { "id": "coachmen-galleria", "name": "Coachmen Galleria", "url": "https://starryvan.com/models/coachmen-galleria" },
+    { "id": "remote-vans-aegis", "name": "Remote Vans Aegis Series", "url": "https://starryvan.com/models/remote-vans-aegis" },
+    { "id": "grech-terreno", "name": "Grech RV Terreno-ion AWD", "url": "https://starryvan.com/models/grech-terreno" },
+    { "id": "airstream-interstate-24glx", "name": "Airstream Interstate 24GLX", "url": "https://starryvan.com/models/airstream-interstate-24glx" }
+  ]
+}

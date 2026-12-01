@@ -1,58 +1,55 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+
+const NAV_LINKS = [
+  { href: "/compare", label: "Compare" },
+  { href: "/market", label: "All Vans" },
+  { href: "/blog", label: "Articles" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+] as const;
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-charcoal-950/90 backdrop-blur-sm border-b border-charcoal-700">
-      <nav className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-charcoal-950/92 backdrop-blur-md border-b border-charcoal-700">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center gap-2 group"
+          className="flex items-center gap-2.5 group shrink-0"
           aria-label="Starry Van Home"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo-sv-header.png" alt="" className="h-16 w-auto" />
-          <span
-            className="font-display font-bold text-xl tracking-widest text-sand-200 uppercase group-hover:text-earth-300 transition-colors"
-          >
+          <Image
+            src="/images/logo-sv-header.png"
+            alt=""
+            width={64}
+            height={60}
+            className="h-11 lg:h-13 w-auto shrink-0"
+          />
+          <span className="font-display font-bold text-base lg:text-xl tracking-[0.16em] lg:tracking-widest text-sand-200 uppercase whitespace-nowrap group-hover:text-earth-300 transition-colors">
             STARRY VAN
           </span>
         </Link>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-8">
-          <Link
-            href="/compare"
-            className="text-sm font-medium tracking-wider text-sand-300 hover:text-earth-300 uppercase transition-colors"
-          >
-            Compare Vans
-          </Link>
-<Link
-            href="/market"
-            className="text-sm font-medium tracking-wider text-sand-300 hover:text-earth-300 uppercase transition-colors"
-          >
-            All Vans
-          </Link>
-          <Link
-            href="/blog"
-            className="text-sm font-medium tracking-wider text-sand-300 hover:text-earth-300 uppercase transition-colors"
-          >
-            Articles
-          </Link>
-<Link
-            href="/about"
-            className="text-sm font-medium tracking-wider text-sand-300 hover:text-earth-300 uppercase transition-colors"
-          >
-            About
-          </Link>
+        {/* Desktop & Tablet links — non-wrapping across 768px–1280px+ */}
+        <div className="hidden md:flex items-center gap-3.5 lg:gap-7 shrink-0">
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-xs lg:text-sm font-medium tracking-wide lg:tracking-wider text-sand-300 hover:text-earth-300 uppercase whitespace-nowrap transition-colors"
+            >
+              {item.label}
+            </Link>
+          ))}
           <Link
             href="/find-my-van"
-            className="px-5 py-2 text-sm font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
+            className="px-3.5 lg:px-5 py-2 text-xs lg:text-sm font-display font-bold tracking-wide lg:tracking-wider uppercase whitespace-nowrap bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
           >
             Find My Van
           </Link>
@@ -60,18 +57,39 @@ export default function Nav() {
 
         {/* Mobile menu toggle */}
         <button
-          className="md:hidden text-sand-200 hover:text-earth-300 transition-colors"
+          type="button"
+          className="md:hidden text-sand-200 hover:text-earth-300 transition-colors p-2 -mr-2"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
         >
           {menuOpen ? (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
             </svg>
           ) : (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 6h16M4 12h16M4 18h16"
+              />
             </svg>
           )}
         </button>
@@ -80,37 +98,19 @@ export default function Nav() {
       {/* Mobile menu */}
       {menuOpen && (
         <div className="md:hidden bg-charcoal-950 border-t border-charcoal-700 px-6 py-6 flex flex-col gap-5">
-          <Link
-            href="/compare"
-            className="text-sm font-medium tracking-wider text-sand-300 hover:text-earth-300 uppercase transition-colors"
-            onClick={() => setMenuOpen(false)}
-          >
-            Compare Vans
-          </Link>
-<Link
-            href="/market"
-            className="text-sm font-medium tracking-wider text-sand-300 hover:text-earth-300 uppercase transition-colors"
-            onClick={() => setMenuOpen(false)}
-          >
-            All Vans
-          </Link>
-          <Link
-            href="/blog"
-            className="text-sm font-medium tracking-wider text-sand-300 hover:text-earth-300 uppercase transition-colors"
-            onClick={() => setMenuOpen(false)}
-          >
-            Articles
-          </Link>
-<Link
-            href="/about"
-            className="text-sm font-medium tracking-wider text-sand-300 hover:text-earth-300 uppercase transition-colors"
-            onClick={() => setMenuOpen(false)}
-          >
-            About
-          </Link>
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-sm font-medium tracking-wider text-sand-300 hover:text-earth-300 uppercase transition-colors"
+              onClick={() => setMenuOpen(false)}
+            >
+              {item.label === "Compare" ? "Compare Vans" : item.label}
+            </Link>
+          ))}
           <Link
             href="/find-my-van"
-            className="inline-block w-fit px-5 py-2 text-sm font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
+            className="inline-block w-fit px-5 py-2.5 text-sm font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
             onClick={() => setMenuOpen(false)}
           >
             Find My Van

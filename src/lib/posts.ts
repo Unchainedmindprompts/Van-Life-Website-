@@ -559,19 +559,19 @@ export const posts: BlogPost[] = [
     slug: "storyteller-overland-mode-suspension",
     title: "Storyteller Overland MODE Suspension Explained",
     excerpt:
-      "Storyteller's proprietary MODE suspension lift is one of the most talked-about features in the Class B market. Here's exactly how it works, what it changes about the transit chassis, and whether the off-road claims are legit.",
+      "Storyteller's proprietary MODE suspension lift is one of the most talked-about features in the Class B market. Here's exactly how it works, what it changes about the Transit generation vs. the current Sprinter AWD MODE, and whether the off-road claims hold up.",
     category: "Tech Deep Dive",
     readTime: "6 min",
     date: "2024-11-18",
     featured: false,
-  updated: "2026-10-14",
-  image: {
-    src: "/IMG_2448.jpeg",
-    alt: "A camper van on a gravel forest road at night under the Milky Way",
-    caption: "Night on a forest road: the terrain the MODE was built for.",
-  },
-  about: ["model:storyteller-overland-mode"],
-  mentions: ["chassis:transit", "chassis:sprinter", "org:storyteller-overland"],
+    updated: "2026-10-14",
+    image: {
+      src: "/hero-storyteller-profile.jpg",
+      alt: "A Storyteller Overland MODE Sprinter AWD camper van crossing a shallow forest creek on all-terrain tires",
+      caption: "Washboard forest roads and shallow creek crossings: the terrain Storyteller Overland built the MODE lineup around. Photo: Storyteller Overland.",
+    },
+    about: ["model:storyteller-overland-mode"],
+    mentions: ["chassis:transit", "chassis:sprinter", "org:storyteller-overland"],
     schema: {
       "@type": "Article",
       headline: "Storyteller Overland MODE Suspension Explained",
