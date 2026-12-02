@@ -783,6 +783,7 @@ export default function VanVisualHeader({
   aspect = "16/10",
   preferSecondaryPhoto = false,
   compact = false,
+  thumbnail = false,
   priority = false,
   showCaption = false,
   className = "",
@@ -792,6 +793,7 @@ export default function VanVisualHeader({
   aspect?: "16/9" | "16/10" | "21/9";
   preferSecondaryPhoto?: boolean;
   compact?: boolean;
+  thumbnail?: boolean;
   priority?: boolean;
   showCaption?: boolean;
   className?: string;
@@ -825,9 +827,11 @@ export default function VanVisualHeader({
               fill
               priority={priority}
               sizes={
-                compact
-                  ? "(max-width: 768px) 100vw, 400px"
-                  : "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 640px"
+                thumbnail
+                  ? "140px"
+                  : compact
+                    ? "(max-width: 768px) 100vw, 400px"
+                    : "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 640px"
               }
               className={
                 spec.photoFit === "contain"
@@ -835,62 +839,66 @@ export default function VanVisualHeader({
                   : "object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
               }
             />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-charcoal-950/65 to-transparent"
-            />
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-charcoal-950/75 to-transparent"
-            />
+            {!thumbnail && (
+              <>
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-charcoal-950/65 to-transparent"
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-charcoal-950/75 to-transparent"
+                />
+              </>
+            )}
           </>
         ) : (
-          <VanBlueprintSvg spec={spec} compact={compact} />
+          <VanBlueprintSvg spec={spec} compact={compact || thumbnail} />
         )}
 
-        {/* Top-Left Chassis / Profile Pill */}
-        <div
-          className={`absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded bg-charcoal-950/85 backdrop-blur-xs border border-charcoal-700/90 ${
-            compact ? "px-2 py-0.5 text-[9px]" : "px-2.5 py-1 text-[10px]"
-          } font-display font-bold tracking-wider uppercase text-sand-200`}
-        >
-          <span
-            className={`inline-block w-1.5 h-1.5 rounded-full ${
-              spec.kind === "photo" ? "bg-earth-400" : "bg-sand-400"
-            }`}
-          />
-          <span className="truncate max-w-[200px]">
-            {spec.kind === "photo"
-              ? spec.chassisCallout
-              : compact
-                ? "Scale Profile"
-                : `Scale Profile · ${spec.chassisCallout}`}
-          </span>
-        </div>
+        {!thumbnail && (
+          <>
+            {/* Top-Left Chassis / Profile Pill */}
+            <div
+              className={`absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded bg-charcoal-950/85 backdrop-blur-xs border border-charcoal-700/90 max-w-[calc(100%-6.2rem)] ${
+                compact ? "px-2 py-0.5 text-[9px]" : "px-2.5 py-1 text-[10px]"
+              } font-display font-bold tracking-wider uppercase text-sand-200`}
+            >
+              <span
+                className={`inline-block w-1.5 h-1.5 rounded-full shrink-0 ${
+                  spec.kind === "photo" ? "bg-earth-400" : "bg-sand-400"
+                }`}
+              />
+              <span className="truncate">
+                {compact ? "Scale Profile" : spec.chassisCallout}
+              </span>
+            </div>
 
-        {/* Top-Right Drivetrain Pill */}
-        <div
-          className={`absolute top-2.5 right-2.5 rounded font-display font-bold tracking-widest uppercase border backdrop-blur-xs ${
-            compact ? "px-2 py-0.5 text-[9px]" : "px-2.5 py-1 text-[10px]"
-          } ${
-            isAwd
-              ? "bg-forest-900/85 border-forest-600 text-forest-400"
-              : "bg-charcoal-950/85 border-charcoal-600 text-sand-200"
-          }`}
-        >
-          {spec.driveBadge}
-        </div>
+            {/* Top-Right Drivetrain Pill */}
+            <div
+              className={`absolute top-2.5 right-2.5 rounded font-display font-bold tracking-widest uppercase border backdrop-blur-xs ${
+                compact ? "px-2 py-0.5 text-[9px]" : "px-2.5 py-1 text-[10px]"
+              } ${
+                isAwd
+                  ? "bg-forest-900/85 border-forest-600 text-forest-400"
+                  : "bg-charcoal-950/85 border-charcoal-600 text-sand-200"
+              }`}
+            >
+              {spec.driveBadge}
+            </div>
 
-        {/* Bottom Overlay Pills on Photo Mode (Blueprints already render integrated CAD length bar) */}
-        {spec.kind === "photo" && (
-          <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
-            <span className="rounded bg-charcoal-950/85 border border-charcoal-700 px-2 py-0.5 font-display text-[10px] font-bold tracking-wider text-sand-100">
-              Length: {spec.lengthLabel}
-            </span>
-            <span className="rounded bg-charcoal-950/85 border border-earth-700/80 px-2 py-0.5 font-display text-[10px] font-bold tracking-wider text-earth-300">
-              {spec.roofLabel}
-            </span>
-          </div>
+            {/* Bottom Overlay Pills on Photo Mode */}
+            {spec.kind === "photo" && (
+              <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+                <span className="rounded bg-charcoal-950/85 border border-charcoal-700 px-2 py-0.5 font-display text-[10px] font-bold tracking-wider text-sand-100">
+                  Length: {spec.lengthLabel}
+                </span>
+                <span className="rounded bg-charcoal-950/85 border border-earth-700/80 px-2 py-0.5 font-display text-[10px] font-bold tracking-wider text-earth-300">
+                  {spec.roofLabel}
+                </span>
+              </div>
+            )}
+          </>
         )}
       </div>
 

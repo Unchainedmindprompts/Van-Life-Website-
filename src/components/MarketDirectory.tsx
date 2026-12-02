@@ -280,7 +280,7 @@ function BrandSection({
                         modelId={m.id}
                         fallbackChassis={m.chassis}
                         aspect="16/10"
-                        compact
+                        thumbnail
                       />
                     </Link>
                   )}

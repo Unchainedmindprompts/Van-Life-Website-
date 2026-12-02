@@ -33,7 +33,7 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
   },
   "winnebago-solis": {
     batteryKwh: 1.5,
-    batteryShort: "Dual AGM (5 kWh opt.)",
+    batteryShort: "Dual AGM",
     freshGal: 20,
     freshShort: "20 gal",
     priceUsd: 156254,
@@ -65,15 +65,15 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
   },
   "storyteller-overland-mode": {
     batteryKwh: 8.4,
-    batteryShort: "8.4 kWh M-Power",
+    batteryShort: "8.4 kWh Li",
     freshGal: 37,
-    freshShort: "37 gal (In-Cabin)",
+    freshShort: "37 gal",
     priceUsd: 192206,
     garageShort: "20' 0\" · 10.5\" Clr",
   },
   "winnebago-revel": {
     batteryKwh: 4.1,
-    batteryShort: "320 Ah Li (~4.1 kWh)",
+    batteryShort: "4.1 kWh (320Ah)",
     freshGal: 21,
     freshShort: "21 gal",
     priceUsd: 223495,
@@ -81,7 +81,7 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
   },
   "coachmen-galleria": {
     batteryKwh: 2.1,
-    batteryShort: "330 Ah AGM (Li opt.)",
+    batteryShort: "330 Ah AGM",
     freshGal: 26,
     freshShort: "26 gal",
     priceUsd: 236822,
@@ -89,23 +89,23 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
   },
   "grech-terreno": {
     batteryKwh: 16.8,
-    batteryShort: "16.8 kWh 51V Li",
+    batteryShort: "16.8 kWh 51V",
     freshGal: 26,
-    freshShort: "26 gal (Heated)",
+    freshShort: "26 gal",
     priceUsd: 290400,
     garageShort: "22' 0\" · 12-ft Door",
   },
   "airstream-interstate-24glx": {
     batteryKwh: 10.3,
-    batteryShort: "10.3 kWh Li (17.2 opt.)",
+    batteryShort: "10.3 kWh Li",
     freshGal: 23,
-    freshShort: "23 gal (Heated)",
+    freshShort: "23 gal",
     priceUsd: 312600,
     garageShort: "24' 9\" · 12-ft Door",
   },
   "remote-vans-friday": {
     batteryKwh: 16.8,
-    batteryShort: "16.8 kWh 51V Li",
+    batteryShort: "16.8 kWh 51V",
     freshGal: 30,
     freshShort: "30 gal",
     priceUsd: 194900,
@@ -113,7 +113,7 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
   },
   "remote-vans-aegis": {
     batteryKwh: 16.8,
-    batteryShort: "16.8 kWh 51V Li",
+    batteryShort: "16.8 kWh 51V",
     freshGal: 30,
     freshShort: "30 gal",
     priceUsd: 247900,
@@ -344,7 +344,7 @@ export function SpecMeterBar({
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-2 mb-1">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 mb-1">
         <span
           className={`inline-flex items-center gap-1.5 font-display text-[10px] font-bold tracking-widest uppercase ${labelCls}`}
         >
@@ -358,7 +358,7 @@ export function SpecMeterBar({
           )}
           <span>{label}</span>
         </span>
-        <div className="flex items-center gap-1.5 min-w-0">
+        <div className="flex items-center gap-1.5">
           {badgeText && (
             <span
               className={`px-1.5 py-0.5 rounded font-display text-[9px] font-bold tracking-wider uppercase shrink-0 ${badgeCls}`}
@@ -366,7 +366,7 @@ export function SpecMeterBar({
               {badgeText}
             </span>
           )}
-          <span className={`text-xs font-bold truncate ${valueCls}`}>
+          <span className={`text-xs font-bold whitespace-nowrap ${valueCls}`}>
             {valueText}
           </span>
         </div>

@@ -258,12 +258,7 @@ export default function BlogBrowser({
                               : "object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                           }
                         />
-                        <span
-                          className={`absolute top-2.5 left-2.5 font-display text-[10px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded border shadow-xs ${
-                            lightCategoryColors[post.category] ??
-                            "text-charcoal-900 bg-sand-100 border-sand-300"
-                          }`}
-                        >
+                        <span className="absolute top-2.5 left-2.5 font-display text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded bg-charcoal-950/90 text-sand-100 border border-charcoal-700 backdrop-blur-xs shadow-sm">
                           {post.category}
                         </span>
                       </Link>
