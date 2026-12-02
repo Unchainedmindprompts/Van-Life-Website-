@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/webp"],
     minimumCacheTTL: 86400,
-    qualities: [75, 80, 85],
+    qualities: [75, 80, 85, 90],
   },
   async redirects() {
     return [
@@ -47,7 +47,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
           },
         ],
       },

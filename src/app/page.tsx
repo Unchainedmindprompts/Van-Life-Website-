@@ -96,7 +96,7 @@ export default function HomePage() {
             fill
             priority
             sizes="100vw"
-            quality={80}
+            quality={90}
             className="object-cover object-[center_42%]"
           />
           <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-charcoal-950 md:hidden" />

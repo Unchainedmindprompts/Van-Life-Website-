@@ -52,10 +52,11 @@ export default function PageHeroBanner({
       className={`relative flex items-center px-6 border-b border-charcoal-700 overflow-hidden bg-charcoal-950 ${sizeCls}`}
     >
       <Image
-        src={imageSrc}
+        src={unoptimized ? `${imageSrc}?v=2` : imageSrc}
         alt={imageAlt}
         fill
         priority
+        quality={90}
         unoptimized={unoptimized}
         sizes="100vw"
         className="object-cover"
