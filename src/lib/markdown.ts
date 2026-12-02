@@ -1,8 +1,8 @@
 /**
  * RFC 9110 `Accept: text/markdown` content negotiation + `.md` URL mirror
- * renderer across all 43 indexable Starry Van routes (8 core/trust pages,
- * 12 `/models/[slug]` dossiers, 23 `/blog/[slug]` guides), plus HTTP `404`
- * agent-friendly Markdown error responses.
+ * renderer across all 45+ indexable Starry Van routes (10 core/marketplace/trust
+ * pages, 12 `/models/[slug]` dossiers, 23 `/blog/[slug]` guides, plus any active
+ * `/for-sale/[slug]` listings), and HTTP `404` agent-friendly Markdown error responses.
  */
 
 import { BUSINESS, ORIGIN } from "./business";
@@ -12,6 +12,12 @@ import { MARKET, MODEL_COUNT, BRAND_COUNT, VERIFIED_COUNT } from "./market";
 import { steps } from "./quiz";
 import { posts } from "./posts";
 import { postContent, type ContentBlock } from "./post-content";
+import {
+  activeListings,
+  estimateOffGridAcHours,
+  FOUNDER_REFERENCE_SHOWCASE,
+  getListingBySlug,
+} from "./listings";
 
 const NON_NEGOTIATED_EXT =
   /\.(?:png|jpe?g|webp|avif|svg|gif|mp4|webm|pdf|xml|json|txt|css|js|mjs|ico|woff2?|map|webmanifest)$/i;
@@ -20,6 +26,8 @@ export function isNegotiablePath(pathname: string): boolean {
   if (
     pathname.startsWith("/api/") ||
     pathname === "/api" ||
+    pathname === "/v" ||
+    pathname.startsWith("/v/") ||
     pathname.startsWith("/_next/") ||
     pathname.startsWith("/.well-known/") ||
     pathname === "/robots.txt" ||
@@ -111,6 +119,8 @@ function nextStepFooter(): string {
     "---",
     "",
     "## Next Steps & Agent Discovery",
+    `- **Verified Class B Vans For Sale & Spec Checker:** [${ORIGIN}/for-sale](${ORIGIN}/for-sale)`,
+    `- **List a Van or Builder Slot (1200×1200 Spec Card):** [${ORIGIN}/sell](${ORIGIN}/sell)`,
     `- **Interactive Side-by-Side Spec Engine:** [${ORIGIN}/compare](${ORIGIN}/compare) (supports \`?vans=slugA,slugB[,slugC]\`)`,
     `- **8-Question Class B Match Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
     `- **81-Model Class B Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
@@ -130,6 +140,8 @@ function renderNotFoundMarkdown(requestedPath: string): {
     "",
     "## Core Buyer Tools & Pages",
     `- **Homepage:** [${ORIGIN}](${ORIGIN})`,
+    `- **Vans For Sale & FB Marketplace Spec Checker:** [${ORIGIN}/for-sale](${ORIGIN}/for-sale)`,
+    `- **List a Van or Custom Build Slot:** [${ORIGIN}/sell](${ORIGIN}/sell)`,
     `- **Compare Class B Vans Side-by-Side:** [${ORIGIN}/compare](${ORIGIN}/compare)`,
     `- **81-Model Class B Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
     `- **8-Question Find My Van Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
@@ -562,6 +574,139 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
         ),
       };
     }
+  }
+
+  // 11. /for-sale
+  if (pathname === "/for-sale") {
+    const publicListings = activeListings.filter(
+      (l) => l.status !== "reference-preview"
+    );
+    const inventoryLines =
+      publicListings.length > 0
+        ? [
+            `## Active Verified Listings (${publicListings.length})`,
+            "",
+            "| Title | Mode | Chassis & Drive | Power | Garage Fit | Price |",
+            "| --- | --- | --- | --- | --- | --- |",
+            ...publicListings.map(
+              (item) =>
+                `| [${item.title}](${ORIGIN}/for-sale/${item.slug}) | ${item.listingMode} | ${item.chassisPlatform} · ${item.drivetrain} | ${item.batterySystemLabel} | ${item.garageDoorFit} | ${item.priceLabel} |`
+            ),
+            "",
+          ]
+        : [
+            "## Current Marketplace Inventory Status",
+            "Active verified listings currently online: **0** (Founding PNW dealer, custom builder, and private-owner onboarding is open now; StarryVan never publishes fake placeholder vehicles).",
+            `- **Register a Priority Buyer Alert:** [${ORIGIN}/for-sale#buyer-alert](${ORIGIN}/for-sale#buyer-alert)`,
+            `- **Submit a Founding Partner Listing or Open Build Slot:** [${ORIGIN}/sell](${ORIGIN}/sell)`,
+            "",
+          ];
+
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "Verified Class B Camper Vans For Sale & Builder Slots | Starry Van",
+          description:
+            "Specification-verified Class B camper vans, custom Sprinter & Transit builder slots, and interactive Facebook Marketplace Van Spec Checker.",
+          canonical: `${ORIGIN}/for-sale`,
+        },
+        [
+          "# Verified Class B Camper Vans For Sale & Custom Builder Slots",
+          "",
+          "Every turnkey Class B van and open custom-builder slot on StarryVan is standardized across six camper-van fundamentals generic classifieds omit: normalized lithium kWh, garage-door height & bumper length, interior standing room, fresh/gray/toilet architecture, 4-season plumbing, and drivetrain.",
+          "",
+          ...inventoryLines,
+          "## Facebook Marketplace & Dealer Lot Spec Checker",
+          `Use our interactive checker at [${ORIGIN}/for-sale#spec-checker](${ORIGIN}/for-sale#spec-checker) to benchmark any seller asking price against all 12 manufacturer-verified Class B baselines and copy 5 model-specific due-diligence questions:`,
+          ...vans.map(
+            (v) =>
+              `- **[${v.maker} ${v.name}](${ORIGIN}/models/${v.id}):** ${v.msrp} · ${v.chassis} · ${v.drive} · Sleeps ${v.sleepsDisplay} · ${v.winterRating}`
+          ),
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 12. /for-sale/[slug]
+  if (pathname.startsWith("/for-sale/")) {
+    const slug = pathname.slice("/for-sale/".length);
+    const listing = getListingBySlug(slug);
+    if (listing && listing.status !== "reference-preview") {
+      return {
+        status: 200,
+        body: frontmatter(
+          {
+            title: `${listing.title} (${listing.priceLabel}) | Starry Van`,
+            description: listing.summary,
+            canonical: `${ORIGIN}/for-sale/${listing.slug}`,
+          },
+          [
+            `# ${listing.title} — ${listing.priceLabel}`,
+            "",
+            `*${listing.condition} · ${listing.seller.name} (${listing.seller.type}) · ${listing.location.regionLabel}*`,
+            "",
+            listing.summary,
+            "",
+            "## 6-Pillar Standardized Spec Sheet",
+            `- **House Power:** ${listing.batterySystemLabel} (${estimateOffGridAcHours(listing.lithiumKwh)})`,
+            `- **Garage Fit & Length:** ${listing.garageDoorFit} · ${listing.exteriorLengthDisplay} · Roof Height: ${listing.exteriorHeightDisplay}`,
+            `- **Interior Standing & Sleeping:** ${listing.interiorStandingHeightDisplay} · Sleeps ${listing.sleeps}`,
+            `- **Water & Toilet:** ${listing.freshWaterGal ?? "Custom"} gal fresh / ${listing.grayWaterGal ?? "Custom"} gal gray · ${listing.toiletType}`,
+            `- **Winter Readiness:** ${listing.winterTier} — ${listing.heatingSystem}`,
+            `- **Chassis & Drivetrain:** ${listing.chassisPlatform} · ${listing.drivetrain}`,
+            "",
+            "## Highlights",
+            ...listing.highlights.map((h) => `- ${h}`),
+            "",
+            `- **1200×1200 Facebook Spec Card PNG:** [${ORIGIN}/api/spec-card/${listing.slug}](${ORIGIN}/api/spec-card/${listing.slug})`,
+            "",
+            nextStepFooter(),
+          ].join("\n")
+        ),
+      };
+    }
+  }
+
+  // 13. /sell
+  if (pathname === "/sell") {
+    const demo = FOUNDER_REFERENCE_SHOWCASE;
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "List a Class B Van or Custom Builder Slot (Free 1200×1200 FB Spec Card) | Starry Van",
+          description:
+            "Founding partner onboarding for RV dealers, floor salespeople, custom van builders, and private Class B owners with auto-generated 1200×1200 Facebook Marketplace Photo #2 Spec Cards.",
+          canonical: `${ORIGIN}/sell`,
+        },
+        [
+          "# List a Class B Camper Van or Custom Builder Slot on StarryVan",
+          "",
+          `Founding Stage 1 onboarding is open for Pacific Northwest & Western RV dealers, custom van builders, and private owners, managed personally by ${BUSINESS.founder.name} in ${BUSINESS.address.display}.`,
+          "",
+          "## Three Founding Partner Tracks",
+          "1. **RV Dealers & Floor Salespeople:** Pair every Facebook Marketplace camper-van post with an auto-generated `1200×1200` Photo #2 Spec Card PNG and a short `StarryVan.com/v/code` redirect to your 4K gallery and rival comparison.",
+          "2. **Custom Van Builders & Upfitters:** List both completed turnkey spec vans and open 2026/2027 Sprinter, Transit, and ProMaster production slots with normalized `kWh` battery specs.",
+          "3. **Private Class B & Sportsmobile Owners:** Present verified factory baselines, suspension/battery upgrades, and winter storage records cleanly to serious buyers.",
+          "",
+          "## Live Reference Showcase (Not For Sale)",
+          `- **Reference Vehicle:** ${demo.title} (${demo.priceLabel})`,
+          `- **Measured Specs:** ${demo.exteriorLengthDisplay} · ${demo.garageDoorFit} · ${demo.chassisPlatform} ${demo.wheelbaseInches}" EXT · ${demo.drivetrain}`,
+          `- **Live 1200×1200 Spec Card PNG Preview:** [${ORIGIN}/api/spec-card/demo](${ORIGIN}/api/spec-card/demo)`,
+          `- **Short Redirect Demo:** \`${ORIGIN}/v/demo\` -> \`${ORIGIN}/sell#live-listing-preview\``,
+          "",
+          "## Submit a Listing",
+          `Submit online at [${ORIGIN}/sell#submit-listing](${ORIGIN}/sell#submit-listing) (includes a live \`Ah × Volts -> kWh\` battery normalizer) or email ${BUSINESS.email}.`,
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
   }
 
   return renderNotFoundMarkdown(rawPathname);

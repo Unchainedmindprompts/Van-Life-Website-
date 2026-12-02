@@ -2,10 +2,11 @@ import type { MetadataRoute } from "next";
 import { ORIGIN } from "@/lib/business";
 import { posts } from "@/lib/posts";
 import { modelPages } from "@/lib/model-pages";
+import { activeListings } from "@/lib/listings";
 
 /**
- * Canonical sitemap across all 43 indexable routes (`8` core/trust pages,
- * `12` `/models/*` dossiers, `23` `/blog/*` guides).
+ * Canonical sitemap across all 45+ indexable routes (`10` core/marketplace/trust pages,
+ * `12` `/models/*` dossiers, `23` `/blog/*` guides, plus any active `/for-sale/*` listings).
  * Root URL uses bare `ORIGIN` (`https://starryvan.com` with no trailing slash)
  * for 100% parity with `<link rel="canonical">` and JSON-LD `@id`s.
  */
@@ -18,6 +19,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: baseline,
       changeFrequency: "weekly",
       priority: 1,
+    },
+    {
+      url: `${ORIGIN}/for-sale`,
+      lastModified: baseline,
+      changeFrequency: "daily",
+      priority: 0.9,
+    },
+    {
+      url: `${ORIGIN}/sell`,
+      lastModified: baseline,
+      changeFrequency: "weekly",
+      priority: 0.8,
     },
     {
       url: `${ORIGIN}/compare`,
@@ -77,5 +90,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...modelPagesList, ...postPages];
+  const listingPages: MetadataRoute.Sitemap = activeListings
+    .filter((item) => item.status !== "reference-preview")
+    .map((item) => ({
+      url: `${ORIGIN}/for-sale/${item.slug}`,
+      lastModified: new Date(`${item.publishedDate}T12:00:00Z`),
+      changeFrequency: "daily",
+      priority: 0.85,
+    }));
+
+  return [...staticPages, ...listingPages, ...modelPagesList, ...postPages];
 }

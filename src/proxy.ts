@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { ORIGIN } from "./lib/business";
+import { getListingByShortCode } from "./lib/listings";
 import {
   isNegotiablePath,
   prefersMarkdown,
@@ -42,6 +43,24 @@ export function proxy(request: NextRequest) {
       ),
       308
     );
+  }
+
+  // Short-link redirects for Facebook Marketplace Photo #2 Spec Cards (`/v/[code]`)
+  if (pathname === "/v" || pathname.startsWith("/v/")) {
+    const code = pathname.slice("/v/".length).replace(/\/+$/, "").trim();
+    if (code.toLowerCase() === "demo") {
+      return NextResponse.redirect(`${ORIGIN}/sell#live-listing-preview`, 308);
+    }
+    if (code) {
+      const matched = getListingByShortCode(code);
+      if (matched) {
+        return NextResponse.redirect(
+          `${ORIGIN}/for-sale/${matched.slug}`,
+          308
+        );
+      }
+    }
+    return NextResponse.redirect(`${ORIGIN}/for-sale`, 307);
   }
 
   const method = request.method;

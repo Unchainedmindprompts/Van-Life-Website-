@@ -187,8 +187,16 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    43,
-    `expected 43 prerendered HTML pages, found ${htmlFiles.length}`
+    45,
+    `expected 45 prerendered HTML pages, found ${htmlFiles.length}`
+  );
+  assert.ok(
+    htmlFiles.some((f) => f.endsWith("for-sale.html")),
+    "expected prerendered for-sale.html in .next/server/app"
+  );
+  assert.ok(
+    htmlFiles.some((f) => f.endsWith("sell.html")),
+    "expected prerendered sell.html in .next/server/app"
   );
 
   const rawMdLinkRe = /\[[^\]]+\]\((?:https?:\/\/|\/)[^)]+\)/;
@@ -300,6 +308,8 @@ test("retired sprinter-vs-transit-vs-promaster slug is absent from content & llm
 test("every article internal link, relatedSlugs entry, entity reference, and public image asset resolves cleanly", () => {
   const validRoutes = new Set([
     "/",
+    "/for-sale",
+    "/sell",
     "/compare",
     "/market",
     "/find-my-van",

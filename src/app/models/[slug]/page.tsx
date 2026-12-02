@@ -8,6 +8,7 @@ import {
 } from "@/lib/model-pages";
 import { vans } from "@/lib/vans";
 import { posts } from "@/lib/posts";
+import { getListingsForModel } from "@/lib/listings";
 import { entityId, resolveEntity } from "@/lib/entities";
 import { ORIGIN } from "@/lib/business";
 import {
@@ -181,6 +182,7 @@ export default async function ModelPage({
   const related = content.relatedSlugs
     .map((s) => posts.find((p) => p.slug === s))
     .filter(Boolean);
+  const matchingListings = getListingsForModel(slug);
 
   const headlineProps = ["freshWaterGal", "sleeps", "exteriorLength", "gvwr"]
     .map((key) => {
@@ -558,6 +560,67 @@ export default async function ModelPage({
           </div>
 
           <hr className="border-charcoal-700 my-12" />
+
+          {/* In-Stock Units & Priority Buyer Alerts */}
+          <section className="bg-charcoal-950 border border-earth-700/60 rounded-xl p-6 mb-8">
+            <p className="font-display font-bold text-xs tracking-[0.2em] uppercase text-earth-400 mb-2">
+              In-Stock Units &amp; Priority Buyer Alerts
+            </p>
+            <h3 className="font-display font-black text-xl text-sand-100 mb-2">
+              Shopping for a new, demo, or pre-owned {van.maker} {van.name}?
+            </h3>
+
+            {matchingListings.length > 0 ? (
+              <div className="space-y-3 my-4">
+                {matchingListings.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/for-sale/${item.slug}`}
+                    className="block bg-charcoal-900 border border-charcoal-700 hover:border-earth-500 rounded-lg p-4 transition-colors"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-display font-bold text-sm text-sand-100">
+                        {item.title} ({item.location.city},{" "}
+                        {item.location.state})
+                      </span>
+                      <span className="font-display font-bold text-sm text-earth-300">
+                        {item.priceLabel} &rarr;
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <p className="text-sand-300 text-sm leading-relaxed mb-4">
+                No verified {van.maker} {van.name} units are currently active on
+                StarryVan—we never pad model pages with fake inventory. Register
+                a free Priority Buyer Alert to get notified when a verified new,
+                dealer demo, or pre-owned {van.name} is listed, or check a
+                Facebook Marketplace unit against our factory ledger.
+              </p>
+            )}
+
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={`/for-sale?model=${slug}#buyer-alert`}
+                className="inline-block px-5 py-2.5 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
+              >
+                Set {van.name} Buyer Alert &rarr;
+              </Link>
+              <Link
+                href="/for-sale#spec-checker"
+                className="inline-block px-5 py-2.5 font-display font-bold text-xs tracking-wider uppercase border border-charcoal-600 hover:border-earth-500 text-sand-200 hover:text-earth-300 rounded transition-colors"
+              >
+                FB Marketplace Spec Checker
+              </Link>
+              <Link
+                href="/sell"
+                className="inline-block px-5 py-2.5 font-display font-bold text-xs tracking-wider uppercase text-sand-300 hover:text-earth-300 underline"
+              >
+                Have One to Sell? List Free
+              </Link>
+            </div>
+          </section>
 
           <div className="bg-charcoal-800 border border-charcoal-600 rounded-lg p-6 mb-12">
             <p className="font-display font-bold text-xs tracking-[0.2em] uppercase text-earth-400 mb-2">

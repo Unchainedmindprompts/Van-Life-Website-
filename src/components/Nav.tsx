@@ -4,13 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-const NAV_LINKS = [
+const NAV_LINKS: { href: string; label: string; xlOnly?: boolean }[] = [
+  { href: "/for-sale", label: "For Sale" },
   { href: "/compare", label: "Compare" },
   { href: "/market", label: "All Vans" },
   { href: "/blog", label: "Articles" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-] as const;
+  { href: "/contact", label: "Contact", xlOnly: true },
+];
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -36,13 +37,15 @@ export default function Nav() {
           </span>
         </Link>
 
-        {/* Desktop & Tablet links — non-wrapping across 768px–1280px+ */}
-        <div className="hidden md:flex items-center gap-3.5 lg:gap-7 shrink-0">
+        {/* Desktop & Tablet links — non-wrapping across 768px–1440px+ */}
+        <div className="hidden md:flex items-center gap-3 lg:gap-6 shrink-0">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-xs lg:text-sm font-medium tracking-wide lg:tracking-wider text-sand-300 hover:text-earth-300 uppercase whitespace-nowrap transition-colors"
+              className={`${
+                item.xlOnly ? "hidden xl:inline-block " : ""
+              }text-xs lg:text-sm font-medium tracking-wide lg:tracking-wider text-sand-300 hover:text-earth-300 uppercase whitespace-nowrap transition-colors`}
             >
               {item.label}
             </Link>
@@ -105,9 +108,20 @@ export default function Nav() {
               className="text-sm font-medium tracking-wider text-sand-300 hover:text-earth-300 uppercase transition-colors"
               onClick={() => setMenuOpen(false)}
             >
-              {item.label === "Compare" ? "Compare Vans" : item.label}
+              {item.label === "Compare"
+                ? "Compare Vans"
+                : item.label === "For Sale"
+                  ? "Vans For Sale"
+                  : item.label}
             </Link>
           ))}
+          <Link
+            href="/sell"
+            className="text-sm font-medium tracking-wider text-earth-300 hover:text-earth-200 uppercase transition-colors"
+            onClick={() => setMenuOpen(false)}
+          >
+            List a Van / Build Slot
+          </Link>
           <Link
             href="/find-my-van"
             className="inline-block w-fit px-5 py-2.5 text-sm font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"

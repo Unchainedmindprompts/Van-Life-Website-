@@ -601,6 +601,15 @@ export default function CompareWorkbench({
                       Full Guide &rarr;
                     </Link>
                   </div>
+                  <div className="px-5 py-2.5 bg-charcoal-950/60 border-t border-charcoal-800 flex items-center justify-between text-[11px] text-sand-400">
+                    <span>Hunting this model?</span>
+                    <Link
+                      href={`/for-sale?model=${van.id}#buyer-alert`}
+                      className="text-earth-400 hover:text-earth-300 underline font-medium"
+                    >
+                      Set Buyer Alert &rarr;
+                    </Link>
+                  </div>
                 </article>
               );
             })}

@@ -1,0 +1,179 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import {
+  activeListings,
+  ampHoursToKwh,
+  buildFacebookMarketplaceCopy,
+  buildListingSchemaNodes,
+  classifyGarageDoorFit,
+  estimateOffGridAcHours,
+  FOUNDER_REFERENCE_SHOWCASE,
+  getListingByShortCode,
+  getListingBySlug,
+  getSpecCardSubject,
+  resolveListingLedger,
+} from "../src/lib/listings.ts";
+import {
+  isNegotiablePath,
+  renderMarkdownForPath,
+} from "../src/lib/markdown.ts";
+import { buildPageGraph } from "../src/lib/schema.ts";
+import sitemap from "../src/app/sitemap.ts";
+
+const ROOT = process.cwd();
+
+test("ampHoursToKwh normalizes Ah x Volts cleanly across 12V, 24V, 48V, and 51.2V systems", () => {
+  assert.equal(ampHoursToKwh(400, 12.8), 5.1);
+  assert.equal(ampHoursToKwh(330, 51.2), 16.9);
+  assert.equal(ampHoursToKwh(320, 12.8), 4.1);
+  assert.equal(ampHoursToKwh(200, 25.6), 5.1);
+  assert.equal(ampHoursToKwh(100, 48), 4.8);
+  assert.equal(ampHoursToKwh(0, 12.8), 0);
+  assert.equal(ampHoursToKwh(-50, 12.8), 0);
+});
+
+test("estimateOffGridAcHours computes transparent 85% DoD runtime against 1.1–1.3 kW A/C load", () => {
+  assert.equal(estimateOffGridAcHours(16.8), "~11–13 hrs off-grid A/C");
+  assert.equal(estimateOffGridAcHours(8.4), "~5–6 hrs off-grid A/C");
+  assert.equal(
+    estimateOffGridAcHours(1.8),
+    "Shore power required for sustained A/C"
+  );
+  assert.equal(estimateOffGridAcHours(null), "Verify house kWh with seller");
+  assert.equal(estimateOffGridAcHours(0), "Verify house kWh with seller");
+});
+
+test("classifyGarageDoorFit classifies measured exterior roof heights accurately", () => {
+  assert.equal(classifyGarageDoorFit(88), "8-ft Home Door");
+  assert.equal(classifyGarageDoorFit(92), "8-ft Home Door");
+  assert.equal(classifyGarageDoorFit(112), "10-ft Door (Verify Apron)");
+  assert.equal(classifyGarageDoorFit(114), "10-ft Door (Verify Apron)");
+  assert.equal(classifyGarageDoorFit(126), "12-ft RV Shop Door");
+  assert.equal(classifyGarageDoorFit(140), "12-ft RV Shop Door");
+  assert.equal(classifyGarageDoorFit(150), "Measure Exact Rig");
+  assert.equal(classifyGarageDoorFit(null), "Measure Exact Rig");
+});
+
+test("resolveListingLedger attaches verified manufacturer dossier and compare URLs", () => {
+  const friday = resolveListingLedger({ linkedModelId: "remote-vans-friday" });
+  assert.ok(friday);
+  assert.equal(friday.van.maker, "Remote Vans");
+  assert.equal(friday.van.priceFrom, 194900);
+  assert.equal(friday.modelUrl, "/models/remote-vans-friday");
+  assert.equal(
+    friday.compareUrl,
+    "/compare?vans=remote-vans-friday,winnebago-revel"
+  );
+
+  const revel = resolveListingLedger({ linkedModelId: "winnebago-revel" });
+  assert.ok(revel);
+  assert.equal(
+    revel.compareUrl,
+    "/compare?vans=winnebago-revel,storyteller-overland-mode"
+  );
+
+  assert.equal(resolveListingLedger({}), null);
+  assert.equal(resolveListingLedger({ linkedModelId: "nonexistent-van" }), null);
+});
+
+test("activeListings starts empty with zero fake vehicles in sitemap or Offer JSON-LD", () => {
+  assert.equal(
+    activeListings.length,
+    0,
+    "activeListings must start empty (zero fake placeholder vehicles)"
+  );
+  assert.equal(getListingBySlug("demo"), undefined);
+  assert.equal(getListingByShortCode("demo"), undefined);
+
+  const entries = sitemap();
+  const urls = entries.map((e) => e.url);
+  assert.ok(urls.includes("https://starryvan.com/for-sale"));
+  assert.ok(urls.includes("https://starryvan.com/sell"));
+  assert.equal(
+    urls.some((u) => u.startsWith("https://starryvan.com/for-sale/")),
+    false,
+    "sitemap must not contain fake /for-sale/[slug] URLs when activeListings is empty"
+  );
+
+  // Reference showcase resolves for Spec Card preview only, with zero Offer JSON-LD
+  const demo = getSpecCardSubject("demo");
+  assert.ok(demo);
+  assert.equal(demo.status, "reference-preview");
+  assert.equal(demo.priceUsd, null);
+  assert.ok(
+    fs.existsSync(path.join(ROOT, "public", demo.heroImage.src)),
+    "FOUNDER_REFERENCE_SHOWCASE hero image must exist on disk"
+  );
+
+  const previewNodes = buildListingSchemaNodes(FOUNDER_REFERENCE_SHOWCASE);
+  assert.equal(
+    previewNodes.some((n) => n["@type"] === "Offer"),
+    false,
+    "reference-preview must never emit an Offer node"
+  );
+
+  const fbText = buildFacebookMarketplaceCopy(FOUNDER_REFERENCE_SHOWCASE);
+  assert.ok(fbText.includes("NOT FOR SALE"));
+  assert.ok(fbText.includes("StarryVan.com/v/demo"));
+});
+
+test("buildListingSchemaNodes emits multi-typed [Vehicle, Product] + deduplicated @id Offer for real listings", () => {
+  const sampleListing = {
+    ...FOUNDER_REFERENCE_SHOWCASE,
+    slug: "2026-remote-vans-friday-demo-unit",
+    shortCode: "101",
+    status: "available",
+    condition: "New",
+    priceUsd: 194900,
+    priceLabel: "$194,900",
+    mileage: 185,
+    vin: "W1Y4EBHY8PT000101",
+    drivetrain: "AWD",
+    seller: {
+      name: "Sample Authorized Dealer",
+      type: "Authorized Dealer",
+      websiteUrl: "https://starryvan.com",
+    },
+  };
+
+  const graph = buildPageGraph(buildListingSchemaNodes(sampleListing));
+  const vehicleNode = graph["@graph"].find((n) =>
+    Array.isArray(n["@type"]) && n["@type"].includes("Vehicle")
+  );
+  assert.ok(vehicleNode, "expected multi-typed Vehicle/Product node");
+  assert.deepEqual(vehicleNode["@type"], ["Vehicle", "Product"]);
+  assert.equal(vehicleNode.vehicleIdentificationNumber, "W1Y4EBHY8PT000101");
+  assert.deepEqual(vehicleNode.offers, {
+    "@id":
+      "https://starryvan.com/for-sale/2026-remote-vans-friday-demo-unit#offer",
+  });
+
+  const offerNode = graph["@graph"].find((n) => n["@type"] === "Offer");
+  assert.ok(offerNode, "expected Offer node in @graph");
+  assert.equal(offerNode.price, 194900);
+  assert.equal(offerNode.priceCurrency, "USD");
+});
+
+test("Markdown mirrors for /for-sale and /sell return 200 valid Markdown and /v/* is excluded from negotiation", () => {
+  assert.equal(isNegotiablePath("/v/demo"), false);
+  assert.equal(isNegotiablePath("/api/spec-card/demo"), false);
+
+  for (const route of ["/for-sale", "/for-sale.md", "/sell", "/sell.md"]) {
+    assert.equal(isNegotiablePath(route), true);
+    const res = renderMarkdownForPath(route);
+    assert.equal(res.status, 200, `${route} must return 200`);
+    assert.ok(res.body.startsWith("---\n"));
+    assert.ok(/\n# [^\n]+/.test(res.body));
+    assert.equal(
+      res.body.includes("undefined"),
+      false,
+      `${route} Markdown leaked literal "undefined"`
+    );
+  }
+
+  // Reference preview slug must NOT resolve as a live /for-sale/demo listing
+  const demoForSale = renderMarkdownForPath("/for-sale/demo");
+  assert.equal(demoForSale.status, 404);
+});

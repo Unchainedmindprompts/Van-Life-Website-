@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "Starry Van",
   "alternate_name": "StarryVan",
-  "description": "Independent Class B camper and adventure van buyer's guide founded by Mark Abplanalp in Post Falls, Idaho. Provides manufacturer-verified Class B model specifications, side-by-side comparisons, an 81-model market index, an 8-question buyer matching quiz, and owner-led buying guides grounded in real ownership of a 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile.",
+  "description": "Independent Class B camper and adventure van buyer's guide and specification-verified marketplace founded by Mark Abplanalp in Post Falls, Idaho. Provides manufacturer-verified Class B model specifications, side-by-side comparisons, an interactive Facebook Marketplace Van Spec Checker, curated turnkey & custom builder-slot listings with 1200x1200 Spec Cards, an 81-model market index, and owner-led buying guides grounded in real ownership of a 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile.",
   "url": "https://starryvan.com",
   "contact": {
     "name": "Mark Abplanalp",
@@ -20,6 +20,23 @@
     "sitemap": "https://starryvan.com/sitemap.xml"
   },
   "capabilities": [
+    {
+      "name": "Verified Class B Marketplace & Facebook Spec Checker",
+      "description": "Browse specification-verified turnkey Class B camper vans and open custom builder slots standardized across lithium kWh, garage-door height, standing room, water/toilet architecture, and winter plumbing—or benchmark any Facebook Marketplace van against 12 verified factory baselines.",
+      "url": "https://starryvan.com/for-sale",
+      "type": "marketplace",
+      "cost": "free"
+    },
+    {
+      "name": "List a Van or Custom Builder Slot (1200x1200 Spec-Card Generator)",
+      "description": "Founding partner listing submission for RV dealers, floor salespeople, custom van builders, and private owners, including an Ah-to-kWh normalizer and auto-generated 1200x1200 Facebook Marketplace Photo #2 Spec Sheet PNG (/api/spec-card/demo).",
+      "url": "https://starryvan.com/sell",
+      "type": "request",
+      "direct_booking": false,
+      "requires_human_follow_up": true,
+      "submission_enabled": true,
+      "cost": "free"
+    },
     {
       "name": "Compare Class B Camper Vans Side-by-Side",
       "description": "Interactive 2-or-3 van specification matrix comparing 12 manufacturer-verified Class B models across starting price, chassis, drivetrain, water capacities, toilet setup, lithium battery capacity, and cold-weather hardware. Supports shareable ?vans=slugA,slugB[,slugC] URLs.",

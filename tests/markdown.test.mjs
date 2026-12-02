@@ -14,6 +14,8 @@ const ROOT = process.cwd();
 
 const ALL_INDEXABLE_ROUTES = [
   "/",
+  "/for-sale",
+  "/sell",
   "/compare",
   "/market",
   "/find-my-van",
@@ -25,11 +27,11 @@ const ALL_INDEXABLE_ROUTES = [
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 43 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 45 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    43,
-    "expected 43 indexable routes (8 core/trust + 12 models + 23 blog posts)"
+    45,
+    "expected 45 indexable routes (10 core/marketplace/trust + 12 models + 23 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -55,6 +57,8 @@ test("all 43 indexable routes render 200 Markdown with YAML frontmatter and H1",
 test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
   for (const mirror of [
     "/index.md",
+    "/for-sale.md",
+    "/sell.md",
     "/compare.md",
     "/market.md",
     "/about.md",

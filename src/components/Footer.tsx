@@ -3,6 +3,8 @@ import Link from "next/link";
 import { BUSINESS } from "@/lib/business";
 
 const NAVIGATE_LINKS = [
+  { href: "/for-sale", label: "Vans For Sale & Builder Slots" },
+  { href: "/sell", label: "List a Van / Builder Slot" },
   { href: "/compare", label: "Compare Class B Vans" },
   { href: "/market", label: "All Vans (81-Model Index)" },
   { href: "/find-my-van", label: "Find My Van Quiz" },

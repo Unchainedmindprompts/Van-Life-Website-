@@ -12,6 +12,7 @@ Both visible JSX components (`Nav`, `Footer`, `/about`, `/contact`, `/privacy`),
 - **81-Model Class B Market Census:** `src/lib/market.ts`
 - **8-Question Buyer Matching Engine:** `src/lib/quiz.ts` + `src/components/quiz/Quiz.tsx`
 - **23 Owner-Led Guides & Comparisons:** `src/lib/posts.ts` + `src/lib/post-content.ts` (rendered via `src/components/RichText.tsx` and sanitized via `src/lib/text-utils.ts` so raw `[label](url)` Markdown never leaks into HTML or JSON-LD)
+- **Verified Marketplace & 1200×1200 Facebook Spec-Card Engine:** `src/lib/listings.ts` (`activeListings` + `FOUNDER_REFERENCE_SHOWCASE` + normalizers), `/for-sale` (`src/app/for-sale/page.tsx` + `MarketplaceSpecChecker.tsx` + `ForSaleDirectory.tsx`), `/for-sale/[slug]` (`src/app/for-sale/[slug]/page.tsx`), `/sell` (`src/app/sell/page.tsx` + `SellVanForm.tsx`), `/api/spec-card/[slug]` (`1200×1200` `next/og` PNG generator), and `/v/[code]` short-link redirects in `src/proxy.ts`
 
 ### How to Add a Verified Model or Article
 1. Add the verified manufacturer JSON ledger under `data/facts/<slug>.json`.
