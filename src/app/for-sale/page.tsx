@@ -11,8 +11,12 @@ import {
 } from "@/lib/schema";
 import ForSaleDirectory from "@/components/ForSaleDirectory";
 import MarketplaceSpecChecker from "@/components/MarketplaceSpecChecker";
+import PageHeroBanner from "@/components/PageHeroBanner";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import { SpecMeterBar, getVerifiedTelemetry } from "@/components/SpecTelemetry";
+
+const HERO_ALT =
+  "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van with two Specialized mountain bikes mounted on the rear hitch under a clear desert sky";
 
 export const metadata: Metadata = buildPageMetadata({
   title:
@@ -20,10 +24,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Browse specification-verified Class B camper vans, custom Sprinter & Transit builder slots, and our interactive Facebook Marketplace Van Spec Checker—audited across lithium kWh, garage clearance, water capacity, and four-season plumbing.",
   path: "/for-sale",
-  image:
-    "/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test-og-1200x630.jpg",
-  imageAlt:
-    "Mercedes-Benz Sprinter 170 EXT Class B camper van parked inside a 12-foot residential RV shop bay",
+  image: "/images/heroes/sprinter-desert-mtb-hero-og-1200x630.jpg",
+  imageAlt: HERO_ALT,
   keywords: [
     "Class B camper vans for sale",
     "verified Sprinter camper van marketplace",
@@ -102,6 +104,10 @@ export default function ForSalePage() {
       description:
         "Specification-verified Class B camper vans, custom builder production slots, and interactive Facebook Marketplace factory baseline checker.",
       isPartOf: websiteRef,
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${ORIGIN}/images/heroes/sprinter-desert-mtb-hero-og-1200x630.jpg`,
+      },
       breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       ...(publicListings.length > 0
         ? { mainEntity: { "@id": `${pageUrl}#itemlist` } }
@@ -145,55 +151,44 @@ export default function ForSalePage() {
       />
 
       <div className="pt-20 bg-charcoal-900 min-h-screen">
-        {/* Hero */}
-        <header className="border-b border-charcoal-700 py-14 px-6 bg-gradient-to-br from-charcoal-950 via-charcoal-900 to-earth-900/20">
-          <div className="max-w-7xl mx-auto">
-            <nav className="flex items-center gap-2 text-xs text-sand-500 mb-5">
-              <Link href="/" className="hover:text-earth-400 transition-colors">
-                Home
-              </Link>
-              <span>/</span>
-              <span className="text-sand-300">For Sale &amp; Builder Slots</span>
-            </nav>
-
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div className="max-w-3xl">
-                <p className="font-display text-xs font-bold tracking-[0.28em] uppercase text-earth-400 mb-3">
-                  Stage 1 Specification-Verified Marketplace
-                </p>
-                <h1 className="font-display font-black text-3xl md:text-5xl text-sand-100 leading-tight mb-4">
-                  Class B Vans &amp; Custom Builder Slots—Audited by Real Specs.
-                </h1>
-                <p className="text-sand-300 text-base md:text-lg leading-relaxed">
-                  Every turnkey camper van and open custom-builder slot on
-                  StarryVan is standardized across the six numbers generic RV
-                  classifieds and Facebook Marketplace omit:{" "}
-                  <strong className="text-sand-100">
-                    normalized lithium kWh, garage-door height &amp; bumper
-                    length, interior standing room, fresh/gray/toilet split,
-                    4-season plumbing, and drivetrain
-                  </strong>
-                  .
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-3 shrink-0">
-                <a
-                  href="#spec-checker"
-                  className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-sand-100 rounded-lg transition-colors"
-                >
-                  Check a FB Marketplace Van &darr;
-                </a>
-                <Link
-                  href="/sell"
-                  className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors"
-                >
-                  List a Van or Build Slot &rarr;
-                </Link>
-              </div>
-            </div>
+        <PageHeroBanner
+          breadcrumbLabel="For Sale & Builder Slots"
+          eyebrow="Stage 1 Specification-Verified Marketplace"
+          title="Class B Vans & Custom Builder Slots—Audited by Real Specs."
+          subtitle={
+            <p>
+              Every turnkey camper van and open custom-builder slot on StarryVan
+              is standardized across the six numbers generic RV classifieds and
+              Facebook Marketplace omit:{" "}
+              <strong className="text-sand-100">
+                normalized lithium kWh, garage-door height &amp; bumper length,
+                interior standing room, fresh/gray/toilet split, 4-season
+                plumbing, and drivetrain
+              </strong>
+              .
+            </p>
+          }
+          imageSrc="/images/heroes/sprinter-desert-mtb-hero.webp"
+          imageAlt={HERO_ALT}
+          objectPosition="center 52%"
+          textSide="left"
+          unoptimized
+        >
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="#spec-checker"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950/80 hover:bg-charcoal-800 border border-sand-200/45 text-sand-100 rounded-lg transition-colors backdrop-blur-xs"
+            >
+              Check a FB Marketplace Van &darr;
+            </a>
+            <Link
+              href="/sell"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors shadow-lg shadow-black/35"
+            >
+              List a Van or Build Slot &rarr;
+            </Link>
           </div>
-        </header>
+        </PageHeroBanner>
 
         {/* Directory + Honest Onboarding Launch State + Buyer Alert */}
         <ForSaleDirectory listings={publicListings} />

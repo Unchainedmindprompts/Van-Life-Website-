@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { vans } from "@/lib/vans";
 import type { CapabilityLevel, BuildQuality } from "@/lib/vans";
 import { COMPARE_PROFILES } from "@/lib/compare-data";
 import CompareWorkbench from "@/components/CompareWorkbench";
+import PageHeroBanner from "@/components/PageHeroBanner";
 import { ORIGIN } from "@/lib/business";
 import {
   buildPageGraph,
@@ -18,14 +18,15 @@ const PAGE_TITLE =
   "Compare Class B Camper Vans Side-by-Side (2026–2027 Specs) | Starry Van";
 const PAGE_DESCRIPTION =
   "Interactive side-by-side Class B camper van comparison engine: compare Winnebago Revel, Storyteller Overland MODE, Winnebago Travato, Solis, Thor Sequence, Grech Terreno, Airstream Interstate, and Remote Vans across verified manufacturer specs.";
+const HERO_ALT =
+  "Side-profile elevation of a high-roof Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked in the Sonoran Desert beside a giant Saguaro cactus";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/compare",
-  image: "/images/chassis-comparison.png",
-  imageAlt:
-    "Class B camper van chassis standing height and width comparison chart across Mercedes Sprinter, Ford Transit, and Ram ProMaster",
+  image: "/images/heroes/sprinter-sonoran-saguaro-hero-og-1200x630.jpg",
+  imageAlt: HERO_ALT,
 });
 
 const offRoadColors: Record<CapabilityLevel, string> = {
@@ -52,7 +53,7 @@ const jsonLd = buildPageGraph([
     isPartOf: websiteRef,
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${ORIGIN}/images/chassis-comparison.png`,
+      url: `${ORIGIN}/images/heroes/sprinter-sonoran-saguaro-hero-og-1200x630.jpg`,
     },
     breadcrumb: { "@id": `${ORIGIN}/compare#breadcrumb` },
     mainEntity: { "@id": `${ORIGIN}/compare#list` },
@@ -93,38 +94,17 @@ export default function ComparePage() {
       />
 
       <div className="pt-20 bg-charcoal-900 min-h-screen">
-        {/* Page Header */}
-        <section className="relative py-20 px-6 border-b border-charcoal-700 overflow-hidden bg-charcoal-950">
-          <Image
-            src="/tire-tread.png"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-charcoal-950/45 via-charcoal-950/30 to-charcoal-950/65" />
-          <div className="relative z-10 max-w-7xl mx-auto">
-            <nav className="flex items-center gap-2 text-xs text-sand-400 mb-6">
-              <Link href="/" className="hover:text-earth-300 transition-colors">
-                Home
-              </Link>
-              <span>/</span>
-              <span className="text-sand-200">Compare Vans</span>
-            </nav>
-            <p className="font-display text-earth-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">
-              Side-by-Side Spec Engine
-            </p>
-            <h1 className="font-display font-black text-4xl md:text-5xl text-sand-100 leading-tight mb-4">
-              Compare Class B Camper Vans
-            </h1>
-            <p className="text-sand-200 text-lg max-w-3xl leading-relaxed">
-              Select any 2 or 3 verified Class B models below—or tap a popular
-              matchup—to compare manufacturer-published pricing, chassis,
-              drivetrain, water tanks, toilet type, lithium capacity, and
-              four-season plumbing side by side.
-            </p>
-          </div>
-        </section>
+        <PageHeroBanner
+          breadcrumbLabel="Compare Vans"
+          eyebrow="Side-by-Side Spec Engine"
+          title="Compare Class B Camper Vans"
+          subtitle="Select any 2 or 3 verified Class B models below—or tap a popular matchup—to compare manufacturer-published pricing, chassis, drivetrain, water tanks, toilet type, lithium capacity, and four-season plumbing side by side."
+          imageSrc="/images/heroes/sprinter-sonoran-saguaro-hero.webp"
+          imageAlt={HERO_ALT}
+          objectPosition="center 58%"
+          textSide="left"
+          unoptimized
+        />
 
         {/* Interactive Side-by-Side Comparison Engine + 12-Model Cards */}
         <Suspense

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import PageHeroBanner from "@/components/PageHeroBanner";
 import { BUSINESS, ORIGIN } from "@/lib/business";
 import {
   buildPageGraph,
@@ -14,14 +15,15 @@ const PAGE_TITLE =
   "About Mark Abplanalp & Our Verification Standard | Starry Van";
 const PAGE_DESCRIPTION =
   "Mark Abplanalp is a Class B camper van owner in Post Falls, Idaho (2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile) writing Starry Van on strict manufacturer-verified specification rules.";
+const HERO_ALT =
+  "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile with both rear barn doors and passenger sliding door wide open in a sunny mountain pine meadow";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/about",
-  image: "/DSC_0795.jpeg",
-  imageAlt:
-    "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van at a coastal campsite",
+  image: "/images/heroes/sprinter-open-doors-meadow-hero-og-1200x630.jpg",
+  imageAlt: HERO_ALT,
   type: "profile",
 });
 
@@ -35,7 +37,7 @@ const jsonLd = buildPageGraph([
     isPartOf: websiteRef,
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${ORIGIN}/DSC_0795.jpeg`,
+      url: `${ORIGIN}/images/heroes/sprinter-open-doors-meadow-hero-og-1200x630.jpg`,
     },
     mainEntity: founderRef,
     breadcrumb: { "@id": `${ORIGIN}/about#breadcrumb` },
@@ -63,43 +65,21 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <div className="pt-20 bg-charcoal-900 min-h-screen">
+        <PageHeroBanner
+          breadcrumbLabel="About"
+          eyebrow={`About ${BUSINESS.name}`}
+          title="The guide is written by someone who sleeps in the product."
+          subtitle={`Independent Class B camper van verification from ${BUSINESS.address.display}—grounded in real ownership of a ${BUSINESS.founder.vanOwned} and primary manufacturer spec sheets.`}
+          imageSrc="/images/heroes/sprinter-open-doors-meadow-hero.webp"
+          imageAlt={HERO_ALT}
+          objectPosition="center 50%"
+          textSide="right"
+          unoptimized
+        />
+
         <div className="max-w-3xl mx-auto px-6 py-16">
-          <nav className="flex items-center gap-2 text-xs text-sand-500 mb-8">
-            <Link href="/" className="hover:text-earth-400 transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="text-sand-300">About</span>
-          </nav>
-
-          <Image
-            src="/images/logo-sv-lockup.png"
-            alt="Starry Van logo: the SV monogram with two stars and a camper van"
-            width={160}
-            height={212}
-            className="h-36 w-auto mb-10"
-          />
-
-          <p className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-400 mb-4">
-            About {BUSINESS.name}
-          </p>
-          <h1 className="font-display font-black text-3xl md:text-4xl text-sand-100 leading-tight mb-8">
-            The guide is written by someone who sleeps in the product.
-          </h1>
-
-          <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-charcoal-700 mb-10">
-            <Image
-              src="/DSC_0795.jpeg"
-              alt="Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van at a coastal campsite"
-              fill
-              sizes="(max-width: 768px) 100vw, 768px"
-              className="object-cover"
-              priority
-            />
-          </div>
-
           <div className="space-y-5 text-sand-300 leading-relaxed">
-            <p>
+            <p className="text-lg text-sand-200 leading-relaxed">
               I&apos;m {BUSINESS.founder.name}. I live in{" "}
               {BUSINESS.address.display} with my wife Shirin and our rescue dog
               Roxy, and we travel the American West in a{" "}
@@ -112,7 +92,24 @@ export default function AboutPage() {
               who had never spent a cold night in the vehicle.
             </p>
 
-            <h2 className="font-display font-bold text-2xl text-sand-100 pt-4">
+            <figure className="my-8">
+              <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden border border-charcoal-700">
+                <Image
+                  src="/images/sportsmobile-interior-door.jpg"
+                  alt="Inside Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile showing the sliding-door galley, opposing lounge bench, and rear sleeping cabin"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 768px"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="text-xs text-sand-400 mt-2.5 leading-relaxed">
+                Inside our 2013 Mercedes-Benz Sprinter 170 EXT built by
+                Sportsmobile: galley by the sliding door, opposing lounge bench,
+                and rear sleeping space.
+              </figcaption>
+            </figure>
+
+            <h2 className="font-display font-bold text-2xl text-sand-100 pt-2">
               Why Starry Van exists
             </h2>
             <p>

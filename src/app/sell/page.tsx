@@ -12,7 +12,11 @@ import {
   websiteRef,
 } from "@/lib/schema";
 import { CopyMarketplaceTextButton } from "@/components/ListingToolkitAndInquiry";
+import PageHeroBanner from "@/components/PageHeroBanner";
 import SellVanForm from "@/components/SellVanForm";
+
+const HERO_ALT =
+  "4K Nikon Z8 photograph of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile parked inside an LED-lit 35-foot heated RV bay";
 
 export const metadata: Metadata = buildPageMetadata({
   title:
@@ -79,6 +83,10 @@ export default function SellPage() {
       description:
         "Founding partner onboarding for RV dealers, custom van builders, and private Class B owners, featuring a live 1200×1200 Facebook Marketplace Spec-Card preview.",
       isPartOf: websiteRef,
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${ORIGIN}/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test-og-1200x630.jpg`,
+      },
       breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     },
     {
@@ -110,60 +118,50 @@ export default function SellPage() {
       />
 
       <div className="pt-20 bg-charcoal-900 min-h-screen">
-        {/* Hero */}
-        <header className="border-b border-charcoal-700 py-14 px-6 bg-gradient-to-br from-charcoal-950 via-charcoal-900 to-earth-900/20">
-          <div className="max-w-6xl mx-auto">
-            <nav className="flex items-center gap-2 text-xs text-sand-500 mb-5">
-              <Link href="/" className="hover:text-earth-400 transition-colors">
-                Home
-              </Link>
-              <span>/</span>
+        <PageHeroBanner
+          parentCrumb={{ label: "Vans For Sale", href: "/for-sale" }}
+          breadcrumbLabel="List a Van or Build Slot"
+          eyebrow={`Free Stage 1 Founding Partner Onboarding · ${BUSINESS.address.display}`}
+          title="Give Every Camper Van Listing the Spec Sheet Serious Buyers Actually Need."
+          subtitle={
+            <p>
+              We are onboarding founding Pacific Northwest &amp; Western RV
+              dealers, custom van builders, and private owners—pairing a
+              verified{" "}
               <Link
                 href="/for-sale"
-                className="hover:text-earth-400 transition-colors"
+                className="text-earth-300 underline hover:text-earth-200 font-semibold"
               >
-                Vans For Sale
-              </Link>
-              <span>/</span>
-              <span className="text-sand-300">List a Van or Build Slot</span>
-            </nav>
-
-            <div className="max-w-3xl">
-              <p className="font-display text-xs font-bold tracking-[0.28em] uppercase text-earth-400 mb-3">
-                Free Stage 1 Founding Partner Onboarding ·{" "}
-                {BUSINESS.address.display}
-              </p>
-              <h1 className="font-display font-black text-3xl md:text-5xl text-sand-100 leading-tight mb-4">
-                Give Every Camper Van Listing the Spec Sheet Serious Buyers
-                Actually Need.
-              </h1>
-              <p className="text-sand-300 text-base md:text-lg leading-relaxed mb-6">
-                We are onboarding founding Pacific Northwest &amp; Western RV
-                dealers, custom van builders, and private owners—pairing a
-                verified <Link href="/for-sale" className="text-earth-400 underline hover:text-earth-300">/for-sale</Link>{" "}
-                dossier with an instant{" "}
-                <strong className="text-sand-100">
-                  1200×1200 Facebook Marketplace Photo #2 Spec Card
-                </strong>
-                .
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <a
-                  href="#submit-listing"
-                  className="px-6 py-3.5 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors"
-                >
-                  Submit a Van or Build Slot &darr;
-                </a>
-                <a
-                  href="#live-listing-preview"
-                  className="px-6 py-3.5 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-sand-200 rounded-lg transition-colors"
-                >
-                  Inspect Live Photo #2 Spec-Card Preview
-                </a>
-              </div>
-            </div>
+                /for-sale
+              </Link>{" "}
+              dossier with an instant{" "}
+              <strong className="text-sand-100">
+                1200×1200 Facebook Marketplace Photo #2 Spec Card
+              </strong>
+              .
+            </p>
+          }
+          imageSrc="/images/garage-fit-test/sprinter-170-ext-inside-35ft-heated-shop.webp"
+          imageAlt={HERO_ALT}
+          objectPosition="center 52%"
+          textSide="left"
+          unoptimized
+        >
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="#submit-listing"
+              className="px-6 py-3.5 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors shadow-lg shadow-black/35"
+            >
+              Submit a Van or Build Slot &darr;
+            </a>
+            <a
+              href="#live-listing-preview"
+              className="px-6 py-3.5 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950/80 hover:bg-charcoal-800 border border-sand-200/45 text-sand-100 rounded-lg transition-colors backdrop-blur-xs"
+            >
+              Inspect Live Photo #2 Spec-Card Preview
+            </a>
           </div>
-        </header>
+        </PageHeroBanner>
 
         {/* Three Partner Tracks */}
         <section className="py-14 px-6 bg-charcoal-900 border-b border-charcoal-700">

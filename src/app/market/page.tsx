@@ -17,17 +17,21 @@ import {
 } from "@/lib/schema";
 import MarketDirectory from "@/components/MarketDirectory";
 import CompareRequest from "@/components/CompareRequest";
+import PageHeroBanner from "@/components/PageHeroBanner";
 
 const PAGE_TITLE =
   "Every Class B Camper Van You Can Buy (81-Model Market Index) | Starry Van";
 const PAGE_DESCRIPTION =
   "The complete Class B camper van market index: 81 current factory models and custom builders across Mercedes Sprinter, Ford Transit, and Ram ProMaster chassis, with direct links to our 12 manufacturer-verified spec guides.";
+const HERO_ALT =
+  "Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked beside golden-hour ponderosa pines at sunset";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/market",
-  image: "/DSC_0795.jpeg",
+  image: "/images/heroes/sprinter-sunset-pines-camp-hero-og-1200x630.jpg",
+  imageAlt: HERO_ALT,
 });
 
 export default function MarketPage() {
@@ -52,7 +56,7 @@ export default function MarketPage() {
       isPartOf: websiteRef,
       primaryImageOfPage: {
         "@type": "ImageObject",
-        url: `${ORIGIN}/DSC_0795.jpeg`,
+        url: `${ORIGIN}/images/heroes/sprinter-sunset-pines-camp-hero-og-1200x630.jpg`,
       },
       breadcrumb: { "@id": `${ORIGIN}/market#breadcrumb` },
       mainEntity: { "@id": `${ORIGIN}/market#list` },
@@ -91,32 +95,17 @@ export default function MarketPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <div className="pt-20 bg-charcoal-900 min-h-screen">
-        {/* Band 1: Dark Editorial Header */}
-        <header className="border-b border-charcoal-700 py-16 px-6 bg-gradient-to-b from-charcoal-950 to-charcoal-900">
-          <div className="max-w-5xl mx-auto">
-            <nav className="flex items-center gap-2 text-xs text-sand-500 mb-6">
-              <Link href="/" className="hover:text-earth-400 transition-colors">
-                Home
-              </Link>
-              <span>/</span>
-              <span className="text-sand-400">Market Index</span>
-            </nav>
-            <p className="font-display text-earth-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">
-              The Market Index
-            </p>
-            <h1 className="font-display font-black text-3xl md:text-5xl text-sand-100 leading-tight mb-5">
-              Every Class B camper van you can buy
-            </h1>
-            <p className="text-sand-300 text-lg leading-relaxed max-w-3xl">
-              {MODEL_COUNT} current models from {BRAND_COUNT} factory brands and
-              builders, in one ledger. {VERIFIED_COUNT} carry our full
-              manufacturer-verified spec dossier and side-by-side comparison.
-              The rest are listed with chassis notes and official manufacturer
-              links, joining our verification queue in the order shoppers
-              request them.
-            </p>
-          </div>
-        </header>
+        <PageHeroBanner
+          breadcrumbLabel="Market Index"
+          eyebrow="The Market Index"
+          title="Every Class B camper van you can buy"
+          subtitle={`${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and builders, in one ledger. ${VERIFIED_COUNT} carry our full manufacturer-verified spec dossier and side-by-side comparison. The rest are listed with chassis notes and official manufacturer links, joining our verification queue in the order shoppers request them.`}
+          imageSrc="/images/heroes/sprinter-sunset-pines-camp-hero.webp"
+          imageAlt={HERO_ALT}
+          objectPosition="center 52%"
+          textSide="left"
+          unoptimized
+        />
 
         {/* Band 2: Warm Sunlit Sand 81-Model Directory */}
         <section className="bg-sand-100 text-charcoal-950 border-b border-sand-300 py-12 px-6">

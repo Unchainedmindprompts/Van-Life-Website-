@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { posts } from "@/lib/posts";
 import BlogBrowser from "@/components/BlogBrowser";
+import PageHeroBanner from "@/components/PageHeroBanner";
 import { ORIGIN } from "@/lib/business";
 import {
   buildPageGraph,
@@ -79,38 +79,16 @@ export default function BlogPage() {
       />
 
       <div className="pt-20 bg-charcoal-900 min-h-screen">
-        {/* Page Header */}
-        <section className="relative py-24 px-6 border-b border-charcoal-700 overflow-hidden bg-charcoal-950">
-          <Image
-            src="/images/blog-covers/editorial-mountain-pass-camp-banner.jpg"
-            alt="Two modern high-roof Class B camper vans with warm cabin lighting parked at a Pacific Northwest mountain overlook at dusk"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-charcoal-950/75 via-charcoal-950/45 to-charcoal-950/25" />
-          <div className="relative z-10 max-w-7xl mx-auto">
-            <nav className="flex items-center gap-2 text-xs text-sand-400 mb-6">
-              <Link href="/" className="hover:text-earth-300 transition-colors">
-                Home
-              </Link>
-              <span>/</span>
-              <span className="text-sand-200">Articles</span>
-            </nav>
-            <p className="font-display text-earth-300 text-xs font-bold tracking-[0.3em] uppercase mb-4">
-              Starry Van Field Guides
-            </p>
-            <h1 className="font-display font-black text-4xl md:text-5xl text-sand-100 leading-tight mb-4">
-              Guides, Reviews &amp; Buying Advice
-            </h1>
-            <p className="text-sand-200 text-lg max-w-2xl leading-relaxed">
-              Manufacturer-verified spec comparisons, honest payload and
-              four-season realities, and used Class B inspection checklists—zero
-              sponsored vanfluencer fluff.
-            </p>
-          </div>
-        </section>
+        <PageHeroBanner
+          breadcrumbLabel="Articles"
+          eyebrow="Starry Van Field Guides"
+          title="Guides, Reviews & Buying Advice"
+          subtitle="Manufacturer-verified spec comparisons, honest payload and four-season realities, and used Class B inspection checklists—zero sponsored vanfluencer fluff."
+          imageSrc="/images/blog-covers/editorial-mountain-pass-camp-banner.jpg"
+          imageAlt="Two modern high-roof Class B camper vans with warm cabin lighting parked at a Pacific Northwest mountain overlook at dusk"
+          objectPosition="center center"
+          textSide="left"
+        />
 
         {/* Interactive Category Filter + 23-Post Grid */}
         <Suspense

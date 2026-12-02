@@ -205,11 +205,17 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
     const rel = path.relative(buildAppDir, file);
     const html = fs.readFileSync(file, "utf8");
 
-    // 1. Canonical link tag present
+    // 1. Canonical link tag present & exactly 1 semantic <h1>
     assert.match(
       html,
       /<link rel="canonical" href="https:\/\/starryvan\.com[^"]*"/,
       `${rel} missing canonical link`
+    );
+    const h1Count = (html.match(/<h1[\s>]/gi) || []).length;
+    assert.equal(
+      h1Count,
+      1,
+      `${rel} expected exactly 1 <h1> element, found ${h1Count}`
     );
 
     // 2. Exactly 1 JSON-LD block with valid JSON and zero raw markdown inside Answer.text
@@ -454,4 +460,46 @@ test("every blog post has a 100% unique cover image, founder Sprinter <= 3 posts
       `Missing VanVisualHeader asset public${assetRel}`
     );
   }
+});
+
+test("all 9 navigation and core pages carry 100% unique hero images existing on disk", () => {
+  const heroRoutes = [
+    { rel: "src/app/page.tsx", pattern: /src="(\/DSC_0795\.jpeg)"/ },
+    { rel: "src/app/for-sale/page.tsx", pattern: /imageSrc="([^"]+)"/ },
+    { rel: "src/app/compare/page.tsx", pattern: /imageSrc="([^"]+)"/ },
+    { rel: "src/app/market/page.tsx", pattern: /imageSrc="([^"]+)"/ },
+    { rel: "src/app/blog/page.tsx", pattern: /imageSrc="([^"]+)"/ },
+    { rel: "src/app/about/page.tsx", pattern: /imageSrc="([^"]+)"/ },
+    { rel: "src/app/contact/page.tsx", pattern: /imageSrc="([^"]+)"/ },
+    { rel: "src/app/find-my-van/page.tsx", pattern: /imageSrc="([^"]+)"/ },
+    { rel: "src/app/sell/page.tsx", pattern: /imageSrc="([^"]+)"/ },
+  ];
+
+  const seenHeroes = new Set();
+  for (const r of heroRoutes) {
+    const srcText = fs.readFileSync(path.join(ROOT, r.rel), "utf8");
+    const m = srcText.match(r.pattern);
+    assert.ok(m, `Missing hero imageSrc in ${r.rel}`);
+    const heroPath = m[1];
+    assert.ok(
+      fs.existsSync(path.join(ROOT, "public", heroPath)),
+      `Missing hero image asset public${heroPath} referenced in ${r.rel}`
+    );
+    assert.equal(
+      seenHeroes.has(heroPath),
+      false,
+      `Duplicate hero image "${heroPath}" found in ${r.rel}`
+    );
+    seenHeroes.add(heroPath);
+
+    // Also verify metadata OpenGraph image exists in public/
+    const ogMatch = srcText.match(/\bimage:\s*"([^"]+)"/);
+    if (ogMatch) {
+      assert.ok(
+        fs.existsSync(path.join(ROOT, "public", ogMatch[1])),
+        `Missing metadata OG image public${ogMatch[1]} in ${r.rel}`
+      );
+    }
+  }
+  assert.equal(seenHeroes.size, 9);
 });

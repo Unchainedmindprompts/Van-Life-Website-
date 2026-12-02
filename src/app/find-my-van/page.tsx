@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHeroBanner from "@/components/PageHeroBanner";
 import Quiz from "@/components/quiz/Quiz";
 import { ORIGIN } from "@/lib/business";
 import {
@@ -11,12 +12,15 @@ import {
 const PAGE_TITLE = "Find My Van | 8-Question Class B Match Quiz | Starry Van";
 const PAGE_DESCRIPTION =
   "Answer eight questions about how you travel, sleep, camp in winter, and set your budget to get matched with the right Class B camper van—using manufacturer-verified prices and specs.";
+const HERO_ALT =
+  "Front fender and all-terrain tire of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile reflecting a golden pine-ridge twilight horizon";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/find-my-van",
-  image: "/DSC_0795.jpeg",
+  image: "/images/heroes/sprinter-twilight-horizon-hero-og-1200x630.jpg",
+  imageAlt: HERO_ALT,
 });
 
 const jsonLd = buildPageGraph([
@@ -29,7 +33,7 @@ const jsonLd = buildPageGraph([
     isPartOf: websiteRef,
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${ORIGIN}/DSC_0795.jpeg`,
+      url: `${ORIGIN}/images/heroes/sprinter-twilight-horizon-hero-og-1200x630.jpg`,
     },
     breadcrumb: { "@id": `${ORIGIN}/find-my-van#breadcrumb` },
     mainEntity: { "@id": `${ORIGIN}/find-my-van#quiz` },
@@ -68,7 +72,21 @@ export default function FindMyVanPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <Quiz />
+      <div className="pt-20 bg-charcoal-900 min-h-screen">
+        <PageHeroBanner
+          breadcrumbLabel="Find My Van"
+          eyebrow="8 Questions · Zero Email Gate"
+          title="Find Your Class B Match in 8 Questions"
+          subtitle="Filter 12 manufacturer-verified Class B camper vans by terrain, sleeping count, winter plumbing, bathroom setup, and real budget ceilings—with instant ungated results."
+          imageSrc="/images/heroes/sprinter-twilight-horizon-hero.webp"
+          imageAlt={HERO_ALT}
+          objectPosition="left 55%"
+          textSide="right"
+          size="compact"
+          unoptimized
+        />
+        <Quiz />
+      </div>
     </>
   );
 }

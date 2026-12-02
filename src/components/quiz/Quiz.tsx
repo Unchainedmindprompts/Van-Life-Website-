@@ -159,35 +159,41 @@ export default function Quiz() {
   /* ── Intro ── */
   if (isIntro) {
     return (
-      <div className="pt-20 min-h-screen bg-charcoal-900 flex items-center justify-center px-6 py-16">
-        <div className="max-w-xl text-center">
-          <span className="inline-block font-display text-[10px] font-bold tracking-[0.3em] uppercase text-earth-400 bg-earth-900/40 px-3 py-1.5 rounded mb-8">
-            8 Questions · No Email Gate
-          </span>
-          <h1 className="font-display font-black text-4xl md:text-5xl text-sand-100 leading-tight mb-5">
-            Find Your
-            <br />
-            <span className="text-earth-400">Perfect Van.</span>
-          </h1>
-          <p className="text-sand-300 text-lg leading-relaxed mb-8">
-            Answer eight honest questions about your terrain, sleeping needs,
-            cold-weather camping, bathroom non-negotiables, and budget to see
-            your top Class B matches instantly—grounded in manufacturer-verified
-            specifications.
+      <section className="bg-charcoal-900 px-6 py-12 md:py-16">
+        <div className="max-w-2xl mx-auto bg-charcoal-800 border border-charcoal-600 rounded-2xl p-8 md:p-10 text-center shadow-lg">
+          <div className="flex flex-wrap justify-center gap-2 mb-5">
+            <span className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-earth-300 bg-earth-900/45 border border-earth-700/60 px-3 py-1 rounded-full">
+              12 Verified Ledger Models
+            </span>
+            <span className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-forest-400 bg-forest-900/40 border border-forest-800 px-3 py-1 rounded-full">
+              Hard Constraints Enforced
+            </span>
+            <span className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-sand-300 bg-charcoal-900 border border-charcoal-600 px-3 py-1 rounded-full">
+              60 Seconds · No Sign-Up Required
+            </span>
+          </div>
+          <h2 className="font-display font-black text-2xl md:text-4xl text-sand-100 leading-tight mb-4">
+            Ready to Match Your{" "}
+            <span className="text-earth-400">Travel Style?</span>
+          </h2>
+          <p className="text-sand-300 text-base leading-relaxed mb-7 max-w-xl mx-auto">
+            Answer eight quick questions about your roads, sleeping berths,
+            cold-weather camping, bathroom non-negotiables, and budget ceiling
+            to rank the Class B vans built for your trips.
           </p>
           <button
             type="button"
             onClick={() => setStep(1)}
-            className="px-8 py-4 font-display font-bold text-sm tracking-widest uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
+            className="px-8 py-4 font-display font-bold text-sm tracking-widest uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors shadow-md"
           >
-            Start the Questionnaire
+            Start the Questionnaire &rarr;
           </button>
           <p className="text-sand-500 text-xs mt-4">
-            Takes about a minute. Results appear immediately with zero required
-            sign-up; trade-offs and price conflicts are stated plainly.
+            Results appear immediately with trade-offs and manufacturer vs.
+            dealer price notes stated plainly.
           </p>
         </div>
-      </div>
+      </section>
     );
   }
 
@@ -207,14 +213,14 @@ export default function Quiz() {
       ?.options.find((o) => o.id === answers["timeline"])?.label;
 
     return (
-      <div className="pt-20 min-h-screen bg-charcoal-900 px-6 py-16">
+      <section className="bg-charcoal-900 px-6 py-12 md:py-16">
         <div className="max-w-2xl mx-auto">
           <p className="font-display text-earth-400 text-xs font-bold tracking-[0.3em] uppercase mb-3 text-center">
             Your Recommendation
           </p>
-          <h1 className="font-display font-black text-3xl md:text-4xl text-sand-100 text-center leading-tight mb-2">
+          <h2 className="font-display font-black text-3xl md:text-4xl text-sand-100 text-center leading-tight mb-2">
             We matched you with:
-          </h1>
+          </h2>
           {(budgetLabel || timelineLabel) && (
             <p className="text-sand-400 text-sm text-center mb-2">
               Based on your answers
@@ -507,7 +513,7 @@ export default function Quiz() {
             </Link>
           </div>
         </div>
-      </div>
+      </section>
     );
   }
 
@@ -516,7 +522,7 @@ export default function Quiz() {
   const progress = (step / steps.length) * 100;
 
   return (
-    <div className="pt-20 min-h-screen bg-charcoal-900 px-6 py-16">
+    <section className="bg-charcoal-900 px-6 py-12 md:py-16">
       <div className="max-w-2xl mx-auto">
         <div className="mb-8">
           <div className="flex justify-between items-center mb-2">
@@ -535,9 +541,9 @@ export default function Quiz() {
           </div>
         </div>
 
-        <h1 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-2 leading-tight">
+        <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-2 leading-tight">
           {currentStep.question}
-        </h1>
+        </h2>
         <p className="text-sand-400 text-sm mb-8">{currentStep.hint}</p>
 
         <div className="space-y-3 mb-8">
@@ -597,6 +603,6 @@ export default function Quiz() {
           </button>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

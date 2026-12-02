@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
+import PageHeroBanner from "@/components/PageHeroBanner";
 import { BUSINESS, ORIGIN } from "@/lib/business";
 import {
   buildPageGraph,
@@ -13,12 +14,15 @@ import {
 const PAGE_TITLE = "Contact Mark Abplanalp | Starry Van";
 const PAGE_DESCRIPTION =
   "Contact Starry Van founder Mark Abplanalp in Post Falls, Idaho with Class B camper van buying questions, model comparison requests, or manufacturer specification updates.";
+const HERO_ALT =
+  "2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile parked along a canyon rock wall with the sliding cabin door open";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/contact",
-  image: "/DSC_0795.jpeg",
+  image: "/IMG_2448.jpeg",
+  imageAlt: HERO_ALT,
 });
 
 const jsonLd = buildPageGraph([
@@ -29,6 +33,10 @@ const jsonLd = buildPageGraph([
     name: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     isPartOf: websiteRef,
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${ORIGIN}/IMG_2448.jpeg`,
+    },
     about: organizationRef,
     breadcrumb: { "@id": `${ORIGIN}/contact#breadcrumb` },
   },
@@ -55,31 +63,28 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <div className="pt-20 bg-charcoal-900 min-h-screen">
-        <div className="max-w-4xl mx-auto px-6 py-16">
-          <nav className="flex items-center gap-2 text-xs text-sand-500 mb-8">
-            <Link href="/" className="hover:text-earth-400 transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="text-sand-300">Contact</span>
-          </nav>
+        <PageHeroBanner
+          breadcrumbLabel="Contact"
+          eyebrow="Get in Touch"
+          title="Questions, spec updates, or comparison requests."
+          subtitle={`Direct human follow-up from ${BUSINESS.founder.name} in ${BUSINESS.address.display}—zero automated call centers and zero lead-broker resale.`}
+          imageSrc="/IMG_2448.jpeg"
+          imageAlt={HERO_ALT}
+          objectPosition="center 56%"
+          textSide="left"
+        />
 
-          <p className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-400 mb-4">
-            Get in Touch
-          </p>
-          <h1 className="font-display font-black text-3xl md:text-5xl text-sand-100 leading-tight mb-5">
-            Questions, spec updates, or comparison requests.
-          </h1>
-          <p className="text-sand-300 text-lg leading-relaxed max-w-2xl mb-12">
+        <div className="max-w-5xl mx-auto px-6 py-14">
+          <p className="text-sand-300 text-base md:text-lg leading-relaxed max-w-3xl mb-10">
             Starry Van is an independent Class B camper van buyer&apos;s guide
             published by {BUSINESS.founder.name} in {BUSINESS.address.display}.
             Whether you are weighing two vans for an upcoming trip, spotted a
             manufacturer brochure update we should log in our fact ledger, or
-            represent a Class B builder publishing verified specifications, send
-            a note below.
+            represent a Class B builder or dealership publishing verified
+            specifications, send a note below.
           </p>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-10 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-10 items-start">
             <ContactForm />
 
             <aside className="bg-charcoal-800 border border-charcoal-700 rounded-xl p-6 space-y-6">
@@ -105,7 +110,7 @@ export default function ContactPage() {
                 <p className="text-sm text-sand-200 font-medium">
                   {BUSINESS.address.display}
                 </p>
-                <p className="text-xs text-sand-400 mt-1 leading-relaxed">
+                <p className="text-xs text-sand-400 mt-1.5 leading-relaxed">
                   Independent editorial publication—we are not an RV dealership
                   and never sell your contact details to dealer lead networks.
                 </p>
@@ -130,6 +135,14 @@ export default function ContactPage() {
                       className="text-earth-400 underline hover:text-earth-300"
                     >
                       8-Question Van Match Quiz
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/for-sale#spec-checker"
+                      className="text-earth-400 underline hover:text-earth-300"
+                    >
+                      FB Marketplace Spec Checker
                     </Link>
                   </li>
                   <li>
