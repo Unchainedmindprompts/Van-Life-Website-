@@ -8,22 +8,21 @@ import {
   COMPARE_SPEC_GROUPS,
   type CompareVanProfile,
 } from "@/lib/compare-data";
-import type { BuildQuality, CapabilityLevel } from "@/lib/vans";
+import type { CapabilityLevel } from "@/lib/vans";
+import VanVisualHeader from "@/components/VanVisualHeader";
+import {
+  SpecMeterBar,
+  SpecPillRow,
+  getVerifiedTelemetry,
+} from "@/components/SpecTelemetry";
 
 const DEFAULT_PAIR = ["winnebago-revel", "storyteller-overland-mode"];
 
-const offRoadColors: Record<CapabilityLevel, string> = {
-  Low: "text-red-300 bg-red-950/50 border-red-900/60",
-  Moderate: "text-yellow-300 bg-yellow-950/50 border-yellow-900/60",
-  High: "text-forest-400 bg-forest-900/50 border-forest-800/60",
-  "Very High": "text-forest-400 bg-forest-900/70 border-forest-700",
-};
-
-const buildQualityColors: Record<BuildQuality, string> = {
-  Budget: "text-sand-400",
-  "Mid-Range": "text-sand-300",
-  Premium: "text-earth-400",
-  Luxury: "text-yellow-400",
+const lightOffRoadColors: Record<CapabilityLevel, string> = {
+  Low: "text-charcoal-800 bg-sand-200 border-sand-400",
+  Moderate: "text-earth-900 bg-earth-100 border-earth-300",
+  High: "text-forest-900 bg-forest-900/10 border-forest-700/35",
+  "Very High": "text-forest-900 bg-forest-900/15 border-forest-700/50",
 };
 
 function parseValidSlugs(raw: string | null, validIds: Set<string>): string[] {
@@ -36,7 +35,9 @@ function parseValidSlugs(raw: string | null, validIds: Set<string>): string[] {
   if (unique.length >= 2) return unique;
   if (unique.length === 1) {
     const fallback =
-      unique[0] === "winnebago-revel" ? "storyteller-overland-mode" : "winnebago-revel";
+      unique[0] === "winnebago-revel"
+        ? "storyteller-overland-mode"
+        : "winnebago-revel";
     return [unique[0], fallback];
   }
   return DEFAULT_PAIR;
@@ -65,7 +66,6 @@ export default function CompareWorkbench({
   const [differencesOnly, setDifferencesOnly] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  // Keep state synced when browser back/forward or external link changes ?vans=
   useEffect(() => {
     setSelectedIds(urlSlugs);
   }, [urlSlugs]);
@@ -84,10 +84,9 @@ export default function CompareWorkbench({
   );
 
   function commitSelection(nextIds: string[], scrollToMatrix = false) {
-    const cleaned = Array.from(new Set(nextIds.filter((id) => validIds.has(id)))).slice(
-      0,
-      3
-    );
+    const cleaned = Array.from(
+      new Set(nextIds.filter((id) => validIds.has(id)))
+    ).slice(0, 3);
     if (cleaned.length < 2) return;
     setSelectedIds(cleaned);
     const params = new URLSearchParams(searchParams.toString());
@@ -105,7 +104,6 @@ export default function CompareWorkbench({
     const next = [...selectedIds];
     const existingIdx = next.indexOf(newId);
     if (existingIdx !== -1 && existingIdx !== slotIndex) {
-      // Swap cleanly if user picks a van already in another column
       next[existingIdx] = next[slotIndex];
     }
     next[slotIndex] = newId;
@@ -156,7 +154,7 @@ export default function CompareWorkbench({
 
   return (
     <>
-      {/* ─── Interactive Side-by-Side Comparison Engine ─── */}
+      {/* ─── Interactive Side-by-Side Comparison Engine (Dark Technical Matrix) ─── */}
       <section
         id="side-by-side-engine"
         className="py-12 px-6 bg-charcoal-950 border-b border-charcoal-700 scroll-mt-20"
@@ -224,8 +222,8 @@ export default function CompareWorkbench({
                 </h2>
                 <p className="text-sand-400 text-sm mt-1">
                   Compare 2 or 3 verified Class B models across every published
-                  manufacturer specification. Where a builder omits a number, we
-                  mark it plainly rather than guessing.
+                  manufacturer specification—with scale chassis silhouettes and
+                  proportional spec meters.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -318,7 +316,7 @@ export default function CompareWorkbench({
             <table className="w-full min-w-[680px] border-collapse text-left">
               <thead>
                 <tr className="bg-charcoal-800 border-b border-charcoal-700">
-                  <th className="p-4 w-48 md:w-56 font-display text-[10px] font-bold tracking-widest uppercase text-sand-400 sticky left-0 bg-charcoal-800 z-10 border-r border-charcoal-700">
+                  <th className="p-4 w-48 md:w-56 font-display text-[10px] font-bold tracking-widest uppercase text-sand-400 sticky left-0 bg-charcoal-800 z-10 border-r border-charcoal-700 align-bottom">
                     Specification
                   </th>
                   {activeProfiles.map((p) => (
@@ -326,6 +324,13 @@ export default function CompareWorkbench({
                       key={p.van.id}
                       className="p-4 align-top border-r last:border-r-0 border-charcoal-700"
                     >
+                      <VanVisualHeader
+                        modelId={p.van.id}
+                        fallbackChassis={p.van.chassis}
+                        aspect="16/9"
+                        compact
+                        className="rounded-lg overflow-hidden border border-charcoal-700 mb-3 font-normal"
+                      />
                       <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-0.5">
                         {p.van.maker} · {p.modelYear}
                       </p>
@@ -469,20 +474,21 @@ export default function CompareWorkbench({
         </div>
       </section>
 
-      {/* ─── All 12 Verified Models Directory Cards (SSR Crawl Parity) ─── */}
-      <section className="py-16 px-6">
+      {/* ─── Warm Sand Band: All 12 Verified Models Directory Cards ─── */}
+      <section className="py-16 px-6 bg-sand-100 text-charcoal-950 border-b border-sand-300">
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-400 mb-2">
+              <p className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-800 mb-2">
                 Verified Pool ({profiles.length} Models)
               </p>
-              <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100">
+              <h2 className="font-display font-black text-2xl md:text-4xl text-charcoal-950">
                 All Manufacturer-Verified Class B Guides
               </h2>
             </div>
-            <p className="text-sm text-sand-400">
-              Click <strong className="text-sand-200">Compare This Van</strong>{" "}
+            <p className="text-sm text-charcoal-700">
+              Click{" "}
+              <strong className="text-charcoal-950">+ Compare This Van</strong>{" "}
               on any card to load it into the side-by-side matrix above.
             </p>
           </div>
@@ -490,122 +496,129 @@ export default function CompareWorkbench({
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {profiles.map(({ van, modelYear }) => {
               const inCompare = selectedIds.includes(van.id);
+              const tel = getVerifiedTelemetry(van.id);
               return (
                 <article
                   key={van.id}
-                  className={`bg-charcoal-800 border rounded-lg overflow-hidden transition-colors flex flex-col ${
+                  className={`group bg-white border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col ${
                     inCompare
-                      ? "border-earth-500"
-                      : "border-charcoal-600 hover:border-earth-700"
+                      ? "border-earth-700 ring-2 ring-earth-600/30"
+                      : "border-sand-300 hover:border-earth-600"
                   }`}
                 >
-                  {/* Sculpted Spec Dossier Header */}
-                  <div className="p-6 bg-gradient-to-b from-charcoal-950/80 to-charcoal-800 border-b border-charcoal-700">
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
+                  <VanVisualHeader
+                    modelId={van.id}
+                    fallbackChassis={van.chassis}
+                    aspect="16/9"
+                    className="border-b border-sand-200"
+                  />
+
+                  <div className="p-5 flex flex-col flex-1">
+                    <div className="flex items-start justify-between gap-2 mb-1.5">
+                      <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-800">
                         {van.maker} · {modelYear}
                       </p>
                       <span
-                        className={`font-display text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border ${offRoadColors[van.offRoadCapability]}`}
+                        className={`font-display text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border ${lightOffRoadColors[van.offRoadCapability]}`}
                       >
                         {van.offRoadCapability} off-road
                       </span>
                     </div>
-                    <h3 className="font-display font-black text-2xl text-sand-100">
+
+                    <h3 className="font-display font-black text-2xl text-charcoal-950 mb-1">
                       <Link
                         href={`/models/${van.id}`}
-                        className="hover:text-earth-300 transition-colors"
+                        className="hover:text-earth-800 transition-colors"
                       >
                         {van.name}
                       </Link>
                     </h3>
-                    <p className="text-sand-400 text-sm mt-1">{van.chassis}</p>
-                  </div>
+                    <p className="text-charcoal-600 text-xs mb-3">
+                      {van.chassis}
+                    </p>
 
-                  {/* Key Specs */}
-                  <div className="p-6 grid grid-cols-2 gap-4 border-b border-charcoal-700">
-                    <div>
-                      <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
-                        Starting Price
-                      </p>
-                      <p className="text-earth-300 font-semibold text-sm">
-                        {van.priceRange}
-                      </p>
+                    <div className="mb-4">
+                      <SpecPillRow
+                        surface="light"
+                        items={[
+                          {
+                            icon: "drive",
+                            label: van.drive,
+                            highlight: van.has4x4,
+                          },
+                          {
+                            icon: "winter",
+                            label: van.winterRating,
+                            highlight: van.winterRating === "Four-season",
+                          },
+                          {
+                            icon: "sleeps",
+                            label: `Sleeps ${van.sleepingCapacity}${
+                              van.sleepsMax > van.sleepingCapacity
+                                ? `–${van.sleepsMax}`
+                                : ""
+                            }`,
+                          },
+                        ]}
+                      />
                     </div>
-                    <div>
-                      <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
-                        Drivetrain
-                      </p>
-                      <p
-                        className={`font-semibold text-sm ${
-                          van.has4x4 ? "text-forest-400" : "text-sand-300"
+
+                    <div className="space-y-3 mb-5">
+                      <SpecMeterBar
+                        label="House Power"
+                        icon="power"
+                        valueText={tel.batteryShort}
+                        numericValue={tel.batteryKwh}
+                        maxValue={17}
+                        tone="forest"
+                        surface="light"
+                      />
+                      <SpecMeterBar
+                        label="Fresh Water"
+                        icon="water"
+                        valueText={tel.freshShort}
+                        numericValue={tel.freshGal}
+                        maxValue={40}
+                        tone="forest"
+                        surface="light"
+                      />
+                      <SpecMeterBar
+                        label="Starting Price"
+                        icon="price"
+                        valueText={van.priceRange}
+                        numericValue={tel.priceUsd}
+                        maxValue={315000}
+                        tone="earth"
+                        surface="light"
+                      />
+                    </div>
+
+                    <div className="mt-auto pt-4 border-t border-sand-200 flex items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => toggleCardInComparison(van.id)}
+                        className={`px-3.5 py-2 rounded-lg font-display font-bold text-xs tracking-wider uppercase transition-colors ${
+                          inCompare
+                            ? "bg-earth-800 text-sand-100"
+                            : "bg-charcoal-950 hover:bg-earth-800 text-sand-100"
                         }`}
                       >
-                        {van.drive}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
-                        Sleeps
-                      </p>
-                      <p className="text-sand-200 font-semibold text-sm">
-                        {van.sleepsDisplay}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
-                        Build Tier
-                      </p>
-                      <p
-                        className={`font-semibold text-sm ${buildQualityColors[van.buildQuality]}`}
+                        {inCompare ? "In Matrix Above ↑" : "+ Compare This Van"}
+                      </button>
+                      <Link
+                        href={`/models/${van.id}`}
+                        className="text-xs font-display font-bold tracking-wider uppercase text-earth-800 hover:text-charcoal-950 transition-colors"
                       >
-                        {van.buildQuality}
-                      </p>
+                        Full Guide &rarr;
+                      </Link>
                     </div>
                   </div>
 
-                  {/* Best For */}
-                  <div className="p-6 border-b border-charcoal-700 flex-1">
-                    <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-3">
-                      Best For
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {van.bestFor.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs text-sand-300 bg-charcoal-700 border border-charcoal-600 px-2 py-1 rounded"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Card Actions */}
-                  <div className="p-5 bg-charcoal-900/50 flex items-center justify-between gap-3">
-                    <button
-                      type="button"
-                      onClick={() => toggleCardInComparison(van.id)}
-                      className={`px-3.5 py-2 rounded font-display font-bold text-xs tracking-wider uppercase transition-colors ${
-                        inCompare
-                          ? "bg-earth-900/60 border border-earth-500 text-earth-300"
-                          : "bg-charcoal-700 hover:bg-charcoal-600 text-sand-200 border border-charcoal-600"
-                      }`}
-                    >
-                      {inCompare ? "In Matrix Above ↑" : "+ Compare This Van"}
-                    </button>
-                    <Link
-                      href={`/models/${van.id}`}
-                      className="text-xs font-display font-bold tracking-wider uppercase text-earth-400 hover:text-earth-300 transition-colors"
-                    >
-                      Full Guide &rarr;
-                    </Link>
-                  </div>
-                  <div className="px-5 py-2.5 bg-charcoal-950/60 border-t border-charcoal-800 flex items-center justify-between text-[11px] text-sand-400">
+                  <div className="px-5 py-2.5 bg-sand-100 border-t border-sand-200 flex items-center justify-between text-[11px] text-charcoal-700">
                     <span>Hunting this model?</span>
                     <Link
                       href={`/for-sale?model=${van.id}#buyer-alert`}
-                      className="text-earth-400 hover:text-earth-300 underline font-medium"
+                      className="text-earth-800 hover:text-charcoal-950 underline font-semibold"
                     >
                       Set Buyer Alert &rarr;
                     </Link>
@@ -620,6 +633,14 @@ export default function CompareWorkbench({
   );
 }
 
+const COLLAPSIBLE_SUBTEXT_ROWS = new Set<keyof CompareVanProfile["specs"]>([
+  "startingPrice",
+  "buildAndWarranty",
+  "offRoadRating",
+  "exteriorHeight",
+  "winterCapability",
+]);
+
 function FragmentGroup({
   title,
   colSpan,
@@ -631,6 +652,34 @@ function FragmentGroup({
   rows: { key: keyof CompareVanProfile["specs"]; label: string }[];
   profiles: CompareVanProfile[];
 }) {
+  // Compute "Best in Matchup" leaders strictly when a single model leads cleanly
+  const priceValues = profiles
+    .map((p) => getVerifiedTelemetry(p.van.id).priceUsd)
+    .filter((n): n is number => n !== null);
+  const minPrice = priceValues.length >= 2 ? Math.min(...priceValues) : null;
+  const minPriceLeaderCount =
+    minPrice !== null
+      ? profiles.filter(
+          (p) => getVerifiedTelemetry(p.van.id).priceUsd === minPrice
+        ).length
+      : 0;
+
+  const batValues = profiles
+    .map((p) => getVerifiedTelemetry(p.van.id).batteryKwh)
+    .filter((n): n is number => n !== null);
+  const maxBat = batValues.length >= 2 ? Math.max(...batValues) : null;
+
+  const freshValues = profiles
+    .map((p) => getVerifiedTelemetry(p.van.id).freshGal)
+    .filter((n): n is number => n !== null);
+  const maxFresh = freshValues.length >= 2 ? Math.max(...freshValues) : null;
+  const maxFreshLeaderCount =
+    maxFresh !== null
+      ? profiles.filter(
+          (p) => getVerifiedTelemetry(p.van.id).freshGal === maxFresh
+        ).length
+      : 0;
+
   return (
     <>
       <tr className="bg-charcoal-950 border-y border-charcoal-700">
@@ -653,27 +702,117 @@ function FragmentGroup({
           </th>
           {profiles.map((p) => {
             const val = p.specs[row.key];
+            const tel = getVerifiedTelemetry(p.van.id);
+
+            const isPriceRow = row.key === "startingPrice";
+            const isBatteryRow = row.key === "houseBattery";
+            const isFreshRow = row.key === "freshWater";
+
+            const isBestPrice =
+              isPriceRow &&
+              minPrice !== null &&
+              minPriceLeaderCount === 1 &&
+              tel.priceUsd === minPrice;
+            const isBestBattery =
+              isBatteryRow &&
+              maxBat !== null &&
+              maxBat >= 8 &&
+              tel.batteryKwh === maxBat &&
+              new Set(batValues).size > 1;
+            const isBestFresh =
+              isFreshRow &&
+              maxFresh !== null &&
+              maxFreshLeaderCount === 1 &&
+              tel.freshGal === maxFresh;
+
+            const shouldCollapseFootnote =
+              Boolean(val.subtext) &&
+              (COLLAPSIBLE_SUBTEXT_ROWS.has(row.key) ||
+                (val.subtext?.length ?? 0) > 58);
+
             return (
               <td
                 key={p.van.id}
                 className="p-4 align-top border-r last:border-r-0 border-charcoal-700"
               >
-                <p
-                  className={`text-sm ${
-                    val.unpublished
-                      ? "text-sand-500 italic"
-                      : row.key === "startingPrice"
-                        ? "text-earth-300 font-semibold"
+                {isPriceRow ? (
+                  <div className="mb-1.5">
+                    <SpecMeterBar
+                      label="Base Price"
+                      valueText={val.text}
+                      numericValue={tel.priceUsd}
+                      maxValue={315000}
+                      tone="earth"
+                      surface="dark"
+                      badgeText={isBestPrice ? "Lowest in Matchup" : undefined}
+                    />
+                  </div>
+                ) : isBatteryRow ? (
+                  <div className="mb-1.5">
+                    <SpecMeterBar
+                      label="Usable Scale"
+                      valueText={tel.batteryShort}
+                      numericValue={tel.batteryKwh}
+                      maxValue={17}
+                      tone="forest"
+                      surface="dark"
+                      badgeText={isBestBattery ? "Best in Matchup" : undefined}
+                    />
+                    <p className="text-xs text-sand-200 mt-1.5 leading-snug">
+                      {val.text}
+                    </p>
+                  </div>
+                ) : isFreshRow ? (
+                  <div className="mb-1">
+                    <SpecMeterBar
+                      label="Fresh Tank"
+                      valueText={tel.freshShort}
+                      numericValue={tel.freshGal}
+                      maxValue={40}
+                      tone="forest"
+                      surface="dark"
+                      badgeText={isBestFresh ? "Best in Matchup" : undefined}
+                    />
+                    {val.text !== tel.freshShort && (
+                      <p className="text-xs text-sand-300 mt-1 leading-snug">
+                        {val.text}
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <p
+                    className={`text-sm ${
+                      val.unpublished
+                        ? "text-sand-500 italic"
                         : "text-sand-100 font-medium"
-                  }`}
-                >
-                  {val.text}
-                </p>
-                {val.subtext && (
-                  <p className="text-xs text-sand-400 mt-1 leading-relaxed">
-                    {val.subtext}
+                    }`}
+                  >
+                    {val.text}
                   </p>
                 )}
+
+                {val.subtext &&
+                  (shouldCollapseFootnote ? (
+                    <details className="group mt-1.5">
+                      <summary className="cursor-pointer list-none inline-flex items-center gap-1 font-display text-[10px] font-bold tracking-wider uppercase text-earth-400 hover:text-earth-300 select-none">
+                        <span>
+                          {row.key === "startingPrice"
+                            ? "Source & sticker note"
+                            : "Verification note"}
+                        </span>
+                        <span className="transition-transform duration-150 group-open:rotate-180">
+                          ▾
+                        </span>
+                      </summary>
+                      <p className="text-xs text-sand-400 mt-1.5 leading-relaxed bg-charcoal-950/70 border border-charcoal-800 rounded p-2.5">
+                        {val.subtext}
+                      </p>
+                    </details>
+                  ) : (
+                    <p className="text-xs text-sand-400 mt-1 leading-relaxed">
+                      {val.subtext}
+                    </p>
+                  ))}
               </td>
             );
           })}

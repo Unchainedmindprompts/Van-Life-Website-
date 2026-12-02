@@ -1,0 +1,902 @@
+import Image from "next/image";
+
+export type BlueprintSilhouette =
+  | "promaster-159"
+  | "promaster-poptop"
+  | "sprinter-144-awd"
+  | "sprinter-170-ext-awd"
+  | "transit-awd";
+
+export interface VanVisualSpec {
+  kind: "photo" | "blueprint";
+  photoSrc?: string;
+  secondaryPhotoSrc?: string;
+  photoAlt?: string;
+  photoFit?: "cover" | "contain";
+  caption: string;
+  silhouette: BlueprintSilhouette;
+  lengthLabel: string;
+  roofLabel: string;
+  driveBadge: string;
+  driveMode: "FWD" | "AWD" | "RWD_AWD";
+  chassisCallout: string;
+  garageRefFeet: 10 | 12;
+}
+
+const VAN_VISUAL_MAP: Record<string, VanVisualSpec> = {
+  "thor-tellaro": {
+    kind: "blueprint",
+    silhouette: "promaster-159",
+    lengthLabel: "20' 11\"",
+    roofLabel: "High Roof + A/C",
+    driveBadge: "FWD",
+    driveMode: "FWD",
+    chassisCallout: "Ram ProMaster 3500 XT 159\"",
+    garageRefFeet: 10,
+    caption: "Scale elevation · Ram ProMaster 3500 XT 159\" (20' 11\" verified length)",
+  },
+  "thor-sequence": {
+    kind: "blueprint",
+    silhouette: "promaster-159",
+    lengthLabel: "20' 11\"",
+    roofLabel: "High Roof + A/C",
+    driveBadge: "FWD",
+    driveMode: "FWD",
+    chassisCallout: "Ram ProMaster 3500 159\"",
+    garageRefFeet: 10,
+    caption: "Scale elevation · Ram ProMaster 3500 159\" (20' 11\" verified length)",
+  },
+  "coachmen-nova": {
+    kind: "blueprint",
+    silhouette: "promaster-159",
+    lengthLabel: "20' 11\"",
+    roofLabel: "9' 4\" Ext. Height",
+    driveBadge: "FWD",
+    driveMode: "FWD",
+    chassisCallout: "Ram ProMaster 3500 159\"",
+    garageRefFeet: 10,
+    caption: "Scale elevation · Ram ProMaster 3500 159\" (20' 11\" L × 9' 4\" H)",
+  },
+  "winnebago-travato": {
+    kind: "blueprint",
+    silhouette: "promaster-159",
+    lengthLabel: "21' 0\"",
+    roofLabel: "High Roof + A/C",
+    driveBadge: "FWD",
+    driveMode: "FWD",
+    chassisCallout: "Ram ProMaster 3500 159\"",
+    garageRefFeet: 10,
+    caption: "Scale elevation · Ram ProMaster 3500 159\" (21' 0\" verified length)",
+  },
+  "winnebago-solis": {
+    kind: "blueprint",
+    silhouette: "promaster-poptop",
+    lengthLabel: "19' 9\" – 21' 0\"",
+    roofLabel: "Pop-Top Sleeper",
+    driveBadge: "FWD",
+    driveMode: "FWD",
+    chassisCallout: "Ram ProMaster 159\" Pop-Top",
+    garageRefFeet: 10,
+    caption: "Scale elevation · Ram ProMaster 159\" w/ fiberglass pop-top berth",
+  },
+  "winnebago-revel": {
+    kind: "blueprint",
+    silhouette: "sprinter-144-awd",
+    lengthLabel: "19' 7\"",
+    roofLabel: "High Roof + Rack",
+    driveBadge: "AWD",
+    driveMode: "AWD",
+    chassisCallout: "MB Sprinter 144\" AWD",
+    garageRefFeet: 12,
+    caption: "Scale elevation · Mercedes-Benz Sprinter 144\" AWD (19' 7\" verified length)",
+  },
+  "storyteller-overland-mode": {
+    kind: "photo",
+    photoSrc: "/hero-storyteller-profile.jpg",
+    secondaryPhotoSrc: "/hero-storyteller-mode.jpg",
+    photoAlt:
+      "Storyteller Overland Classic MODE OG Mercedes-Benz Sprinter 2500 AWD camper van crossing a shallow forest creek",
+    photoFit: "cover",
+    silhouette: "sprinter-144-awd",
+    lengthLabel: "20' 0\"",
+    roofLabel: "10.5\" Clearance",
+    driveBadge: "AWD",
+    driveMode: "AWD",
+    chassisCallout: "MB Sprinter 2500 144\" AWD",
+    garageRefFeet: 12,
+    caption: "Storyteller Overland Classic MODE OG · Sprinter 2500 144\" AWD (Photo: Storyteller Overland)",
+  },
+  "remote-vans-aegis": {
+    kind: "photo",
+    photoSrc: "/images/remote-vans-aegis-hero.jpg",
+    photoAlt:
+      "Remote Vans Aegis Series Mercedes-Benz Sprinter 144 AWD camper van with front bumper, roof rack, side ladder, and all-terrain tires",
+    photoFit: "cover",
+    silhouette: "sprinter-144-awd",
+    lengthLabel: "21.5 ft",
+    roofLabel: "16.8 kWh 51V",
+    driveBadge: "AWD",
+    driveMode: "AWD",
+    chassisCallout: "MB Sprinter 144\" AWD",
+    garageRefFeet: 12,
+    caption: "Remote Vans Aegis Series · Sprinter 144\" AWD w/ Van Compass 4.3 (Photo: Remote Vans)",
+  },
+  "remote-vans-friday": {
+    kind: "photo",
+    photoSrc: "/images/remote-vans-lineup.png",
+    photoAlt:
+      "Remote Vans 2026 Sprinter AWD lineup chart showing Friday Series at $194,900 manufacturer direct price with a 16.8 kWh 51V battery",
+    photoFit: "contain",
+    silhouette: "sprinter-144-awd",
+    lengthLabel: "20.8 ft",
+    roofLabel: "16.8 kWh 51V",
+    driveBadge: "AWD",
+    driveMode: "AWD",
+    chassisCallout: "MB Sprinter 144\" AWD",
+    garageRefFeet: 12,
+    caption: "Remote Vans Sprinter AWD Lineup — Published Direct Price & 51V Battery Ledger",
+  },
+  "coachmen-galleria": {
+    kind: "blueprint",
+    silhouette: "sprinter-170-ext-awd",
+    lengthLabel: "24' 3\"",
+    roofLabel: "9' 6\" Ext. Height",
+    driveBadge: "RWD / AWD",
+    driveMode: "RWD_AWD",
+    chassisCallout: "MB Sprinter 3500 EXT 170\"",
+    garageRefFeet: 12,
+    caption: "Scale elevation · Mercedes-Benz Sprinter 3500 EXT 170\" (24' 3\" L × 9' 6\" H)",
+  },
+  "grech-terreno": {
+    kind: "blueprint",
+    silhouette: "sprinter-170-ext-awd",
+    lengthLabel: "22' 0\"",
+    roofLabel: "16.8 kWh + Air Ride",
+    driveBadge: "AWD",
+    driveMode: "AWD",
+    chassisCallout: "MB Sprinter 3500XD 170\" AWD",
+    garageRefFeet: 12,
+    caption: "Scale elevation · Mercedes-Benz Sprinter 3500XD 170\" AWD (22' 0\" verified length)",
+  },
+  "airstream-interstate-24glx": {
+    kind: "blueprint",
+    silhouette: "sprinter-170-ext-awd",
+    lengthLabel: "24' 9\"",
+    roofLabel: "10.3 kWh Heated Li",
+    driveBadge: "AWD",
+    driveMode: "AWD",
+    chassisCallout: "MB Sprinter 3500 EXT 170\" AWD",
+    garageRefFeet: 12,
+    caption: "Scale elevation · Mercedes-Benz Sprinter 3500 EXT 170\" AWD (24' 9\" verified length)",
+  },
+  "used-winnebago-boldt": {
+    kind: "blueprint",
+    silhouette: "sprinter-170-ext-awd",
+    lengthLabel: "~24' 0\"",
+    roofLabel: "Pure3 58V · 12-ft Door",
+    driveBadge: "RWD / 4x4",
+    driveMode: "RWD_AWD",
+    chassisCallout: "MB Sprinter 3500 EXT 170\" (2019–2023)",
+    garageRefFeet: 12,
+    caption: "Scale elevation · Discontinued 2019–2023 Winnebago Boldt 70KL / 70BL (170\" EXT)",
+  },
+  "custom-sportsmobile-sprinter-170": {
+    kind: "photo",
+    photoSrc:
+      "/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test.webp",
+    secondaryPhotoSrc: "/DSC_0795.jpeg",
+    photoAlt:
+      "Founder Mark Abplanalp's 24 ft 2 in 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile parked inside a 12-foot RV garage bay",
+    photoFit: "cover",
+    silhouette: "sprinter-170-ext-awd",
+    lengthLabel: "24' 2\" (290\")",
+    roofLabel: "12-ft RV Door Fit",
+    driveBadge: "RWD / AWD",
+    driveMode: "RWD_AWD",
+    chassisCallout: "Sportsmobile Sprinter 170\" EXT",
+    garageRefFeet: 12,
+    caption: "Founder's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile (24' 2\" tape-measured)",
+  },
+  "transit-awd": {
+    kind: "blueprint",
+    silhouette: "transit-awd",
+    lengthLabel: "22' 0\" Class",
+    roofLabel: "81.5\" Int. Standing",
+    driveBadge: "AWD",
+    driveMode: "AWD",
+    chassisCallout: "Ford Transit 148\" EXT AWD",
+    garageRefFeet: 12,
+    caption: "Scale elevation · High-Roof Ford Transit 148\" EXT Intelligent AWD",
+  },
+};
+
+export function resolveVanVisualSpec(
+  modelId: string,
+  fallbackChassis?: string
+): VanVisualSpec {
+  const direct = VAN_VISUAL_MAP[modelId];
+  if (direct) return direct;
+
+  const ch = (fallbackChassis ?? "").toLowerCase();
+  if (ch.includes("transit")) return VAN_VISUAL_MAP["transit-awd"];
+  if (ch.includes("promaster")) return VAN_VISUAL_MAP["winnebago-travato"];
+  if (ch.includes("170")) return VAN_VISUAL_MAP["coachmen-galleria"];
+  return VAN_VISUAL_MAP["winnebago-revel"];
+}
+
+export function VanBlueprintSvg({
+  spec,
+  compact = false,
+}: {
+  spec: VanVisualSpec;
+  compact?: boolean;
+}) {
+  const frontDriven = spec.driveMode === "FWD" || spec.driveMode === "AWD";
+  const rearDriven = spec.driveMode === "AWD" || spec.driveMode === "RWD_AWD";
+  const optionalFrontAwd = spec.driveMode === "RWD_AWD";
+
+  const isLong170 = spec.silhouette === "sprinter-170-ext-awd";
+  const rearWheelX = isLong170 ? 156 : 168;
+  const frontWheelX = spec.silhouette.startsWith("promaster") ? 366 : 362;
+  const wheelY = spec.silhouette === "sprinter-144-awd" ? 189 : 192;
+  const wheelR = spec.silhouette === "sprinter-144-awd" ? 24 : 22;
+
+  const vanStartX = isLong170 ? 74 : 104;
+  const vanEndX = 414;
+
+  const doorLineY = spec.garageRefFeet === 10 ? 52 : 34;
+  const doorLineLabel =
+    spec.garageRefFeet === 10 ? "10-FT DOOR REF" : "12-FT SHOP DOOR REF";
+
+  return (
+    <svg
+      viewBox="0 0 480 250"
+      role="img"
+      aria-label={`${spec.chassisCallout} architectural side-profile blueprint (${spec.lengthLabel}, ${spec.driveBadge})`}
+      className="w-full h-full select-none"
+    >
+      <defs>
+        <linearGradient id={`bg-${spec.silhouette}-${spec.driveMode}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#121417" />
+          <stop offset="55%" stopColor="#181b1f" />
+          <stop offset="100%" stopColor="#211d17" />
+        </linearGradient>
+        <pattern
+          id={`grid-${spec.silhouette}`}
+          width="24"
+          height="24"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M 24 0 L 0 0 0 24"
+            fill="none"
+            stroke="#d9b888"
+            strokeOpacity="0.08"
+            strokeWidth="0.75"
+          />
+        </pattern>
+      </defs>
+
+      {/* Drafting Canvas & Subtle CAD Grid */}
+      <rect
+        width="480"
+        height="250"
+        fill={`url(#bg-${spec.silhouette}-${spec.driveMode})`}
+      />
+      <rect width="480" height="250" fill={`url(#grid-${spec.silhouette})`} />
+
+      {/* Dashed Garage Door Clearance Reference Line */}
+      <line
+        x1="28"
+        y1={doorLineY}
+        x2="452"
+        y2={doorLineY}
+        stroke="#c9a06a"
+        strokeOpacity="0.42"
+        strokeWidth="1"
+        strokeDasharray="5 4"
+      />
+      {!compact && (
+        <text
+          x="450"
+          y={doorLineY - 5}
+          textAnchor="end"
+          fill="#d9b888"
+          fillOpacity="0.72"
+          fontSize="8.5"
+          fontFamily="ui-sans-serif, system-ui, sans-serif"
+          fontWeight="700"
+          letterSpacing="1.2"
+        >
+          {doorLineLabel}
+        </text>
+      )}
+
+      {/* Ground Datum Line */}
+      <line
+        x1="28"
+        y1="215"
+        x2="452"
+        y2="215"
+        stroke="#a8906a"
+        strokeOpacity="0.45"
+        strokeWidth="1.2"
+      />
+
+      {/* Active Driveline Spine */}
+      {spec.driveMode === "AWD" && (
+        <line
+          x1={rearWheelX}
+          y1={wheelY}
+          x2={frontWheelX}
+          y2={wheelY}
+          stroke="#6a9e6c"
+          strokeWidth="2.5"
+          strokeDasharray="6 3"
+          strokeOpacity="0.85"
+        />
+      )}
+      {optionalFrontAwd && (
+        <line
+          x1={rearWheelX}
+          y1={wheelY}
+          x2={frontWheelX}
+          y2={wheelY}
+          stroke="#c9a06a"
+          strokeWidth="1.75"
+          strokeDasharray="4 4"
+          strokeOpacity="0.6"
+        />
+      )}
+
+      {/* ─── SILHOUETTE 1: Ram ProMaster 159" High Roof ─── */}
+      {spec.silhouette === "promaster-159" && (
+        <g>
+          {/* Rooftop A/C Shroud + Awning Rail */}
+          <path
+            d="M158 76 Q182 65 214 66 L232 69 L232 76 Z"
+            fill="#2b2b27"
+            stroke="#d9b888"
+            strokeWidth="1.3"
+          />
+          <rect
+            x="138"
+            y="79"
+            width="174"
+            height="4"
+            rx="2"
+            fill="#9a7040"
+            fillOpacity="0.7"
+          />
+          {/* Body Shell */}
+          <path
+            d="M106 186 L106 86 Q106 76 118 76 L316 76 Q336 76 350 96 L380 132 L404 142 Q413 147 413 160 L413 184 Q413 190 404 190 L392 190 A26 26 0 0 0 340 190 L194 190 A26 26 0 0 0 142 190 L114 190 Q106 190 106 186 Z"
+            fill="#1f2328"
+            stroke="#f0e9d6"
+            strokeWidth="1.8"
+          />
+          {/* Cab & Touring Windows + Sliding Door Track */}
+          <path
+            d="M324 92 L346 92 L373 129 L324 129 Z"
+            fill="#111316"
+            stroke="#ccb48a"
+            strokeWidth="1.1"
+          />
+          <rect
+            x="236"
+            y="94"
+            width="74"
+            height="36"
+            rx="4"
+            fill="#111316"
+            stroke="#ccb48a"
+            strokeWidth="1.1"
+          />
+          <rect
+            x="124"
+            y="96"
+            width="92"
+            height="34"
+            rx="4"
+            fill="#111316"
+            stroke="#ccb48a"
+            strokeOpacity="0.8"
+            strokeWidth="1"
+          />
+          <line
+            x1="228"
+            y1="82"
+            x2="228"
+            y2="184"
+            stroke="#a8906a"
+            strokeOpacity="0.45"
+            strokeWidth="1"
+          />
+          <line
+            x1="154"
+            y1="142"
+            x2="298"
+            y2="142"
+            stroke="#c9a06a"
+            strokeOpacity="0.55"
+            strokeWidth="1.2"
+          />
+        </g>
+      )}
+
+      {/* ─── SILHOUETTE 2: Ram ProMaster 159" w/ Pop-Top Sleeper ─── */}
+      {spec.silhouette === "promaster-poptop" && (
+        <g>
+          {/* Sculpted Pop-Top Upper Berth Wedge */}
+          <path
+            d="M120 78 L128 56 L306 67 L320 78 Z"
+            fill="#2b261e"
+            stroke="#e8d0aa"
+            strokeWidth="1.5"
+          />
+          <line
+            x1="134"
+            y1="66"
+            x2="296"
+            y2="73"
+            stroke="#c9a06a"
+            strokeDasharray="4 3"
+            strokeWidth="1"
+          />
+          {/* Body Shell */}
+          <path
+            d="M108 186 L108 86 Q108 78 118 78 L318 78 Q337 78 351 97 L380 132 L404 142 Q413 147 413 160 L413 184 Q413 190 404 190 L392 190 A26 26 0 0 0 340 190 L194 190 A26 26 0 0 0 142 190 L115 190 Q108 190 108 186 Z"
+            fill="#1f2328"
+            stroke="#f0e9d6"
+            strokeWidth="1.8"
+          />
+          <path
+            d="M324 93 L346 93 L373 129 L324 129 Z"
+            fill="#111316"
+            stroke="#ccb48a"
+            strokeWidth="1.1"
+          />
+          <rect
+            x="236"
+            y="95"
+            width="74"
+            height="35"
+            rx="4"
+            fill="#111316"
+            stroke="#ccb48a"
+            strokeWidth="1.1"
+          />
+          <rect
+            x="130"
+            y="98"
+            width="82"
+            height="32"
+            rx="4"
+            fill="#111316"
+            stroke="#ccb48a"
+            strokeOpacity="0.8"
+            strokeWidth="1"
+          />
+        </g>
+      )}
+
+      {/* ─── SILHOUETTE 3: Mercedes-Benz Sprinter 144" AWD Overland ─── */}
+      {spec.silhouette === "sprinter-144-awd" && (
+        <g>
+          {/* Overland Tubular Roof Rack + Low-Profile A/C + Solar */}
+          <rect
+            x="124"
+            y="64"
+            width="196"
+            height="5"
+            rx="2"
+            fill="#2b2b27"
+            stroke="#d9b888"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M146 64 Q168 54 198 55 L212 64 Z"
+            fill="#2b2b27"
+            stroke="#c9a06a"
+            strokeWidth="1.2"
+          />
+          {/* Higher Stance 144" Sprinter Body */}
+          <path
+            d="M110 180 L110 80 Q110 70 122 70 L316 70 Q334 70 350 92 L378 126 L406 135 Q414 140 414 154 L414 178 Q414 184 405 184 L390 184 A28 28 0 0 0 334 184 L196 184 A28 28 0 0 0 140 184 L118 184 Q110 184 110 180 Z"
+            fill="#1e2422"
+            stroke="#f0e9d6"
+            strokeWidth="1.85"
+          />
+          {/* Cab Window, Sliding Window & Rear Sleeping Flare Capsule */}
+          <path
+            d="M322 87 L345 87 L371 124 L322 124 Z"
+            fill="#101413"
+            stroke="#ccb48a"
+            strokeWidth="1.15"
+          />
+          <rect
+            x="234"
+            y="89"
+            width="74"
+            height="35"
+            rx="4"
+            fill="#101413"
+            stroke="#ccb48a"
+            strokeWidth="1.15"
+          />
+          {/* Signature Sprinter Rear Bedroom Side Flare + Side Ladder */}
+          <rect
+            x="124"
+            y="92"
+            width="78"
+            height="28"
+            rx="6"
+            fill="#151918"
+            stroke="#d9b888"
+            strokeWidth="1.2"
+          />
+          <g stroke="#c9a06a" strokeWidth="1.2" strokeOpacity="0.8">
+            <line x1="212" y1="70" x2="212" y2="178" />
+            <line x1="220" y1="70" x2="220" y2="178" />
+            <line x1="212" y1="92" x2="220" y2="92" />
+            <line x1="212" y1="114" x2="220" y2="114" />
+            <line x1="212" y1="136" x2="220" y2="136" />
+            <line x1="212" y1="158" x2="220" y2="158" />
+          </g>
+          {/* Rocker Cladding */}
+          <line
+            x1="198"
+            y1="175"
+            x2="332"
+            y2="175"
+            stroke="#6a9e6c"
+            strokeOpacity="0.65"
+            strokeWidth="2"
+          />
+        </g>
+      )}
+
+      {/* ─── SILHOUETTE 4: Extended Sprinter 3500XD 170" EXT Touring Coach ─── */}
+      {spec.silhouette === "sprinter-170-ext-awd" && (
+        <g>
+          {/* Rooftop Touring A/C + Full-Length Patio Awning */}
+          <path
+            d="M144 68 Q170 57 204 58 L220 68 Z"
+            fill="#2b2b27"
+            stroke="#d9b888"
+            strokeWidth="1.25"
+          />
+          <rect
+            x="96"
+            y="73"
+            width="216"
+            height="4.5"
+            rx="2"
+            fill="#b88a50"
+            fillOpacity="0.75"
+          />
+          {/* Extended 24'+ Body Shell */}
+          <path
+            d="M74 185 L74 80 Q74 70 86 70 L318 70 Q336 70 352 92 L380 128 L406 137 Q414 142 414 156 L414 184 Q414 190 404 190 L388 190 A25 25 0 0 0 336 190 L182 190 A25 25 0 0 0 130 190 L82 190 Q74 190 74 185 Z"
+            fill="#1d2024"
+            stroke="#f0e9d6"
+            strokeWidth="1.85"
+          />
+          {/* Panoramic Flush Touring Glass */}
+          <path
+            d="M324 88 L346 88 L373 126 L324 126 Z"
+            fill="#0f1215"
+            stroke="#ccb48a"
+            strokeWidth="1.15"
+          />
+          <rect
+            x="90"
+            y="89"
+            width="220"
+            height="37"
+            rx="4"
+            fill="#0f1215"
+            stroke="#d9b888"
+            strokeWidth="1.15"
+          />
+          <line
+            x1="164"
+            y1="89"
+            x2="164"
+            y2="126"
+            stroke="#3a3a35"
+            strokeWidth="1.5"
+          />
+          <line
+            x1="238"
+            y1="89"
+            x2="238"
+            y2="126"
+            stroke="#3a3a35"
+            strokeWidth="1.5"
+          />
+          {/* Chrome / Brushed Lower Belt Trim */}
+          <line
+            x1="82"
+            y1="168"
+            x2="332"
+            y2="168"
+            stroke="#d9b888"
+            strokeOpacity="0.55"
+            strokeWidth="1.4"
+          />
+        </g>
+      )}
+
+      {/* ─── SILHOUETTE 5: Ford Transit 148" EXT High-Roof AWD ─── */}
+      {spec.silhouette === "transit-awd" && (
+        <g>
+          {/* Tallest High-Roof Crown (81.5" Int.) + Roof Rack */}
+          <rect
+            x="120"
+            y="59"
+            width="192"
+            height="4"
+            rx="2"
+            fill="#2b2b27"
+            stroke="#d9b888"
+            strokeWidth="1.1"
+          />
+          <path
+            d="M98 185 L98 74 Q98 63 114 63 L312 63 Q334 63 352 90 L382 128 L407 138 Q414 143 414 157 L414 184 Q414 190 404 190 L388 190 A25 25 0 0 0 336 190 L192 190 A25 25 0 0 0 140 190 L106 190 Q98 190 98 185 Z"
+            fill="#1d2226"
+            stroke="#f0e9d6"
+            strokeWidth="1.85"
+          />
+          {/* Distinctive Transit Angled Cab Window */}
+          <path
+            d="M320 84 L346 84 L375 126 L320 129 Z"
+            fill="#101316"
+            stroke="#ccb48a"
+            strokeWidth="1.15"
+          />
+          <rect
+            x="230"
+            y="86"
+            width="76"
+            height="38"
+            rx="4"
+            fill="#101316"
+            stroke="#ccb48a"
+            strokeWidth="1.1"
+          />
+          <rect
+            x="114"
+            y="88"
+            width="98"
+            height="36"
+            rx="4"
+            fill="#101316"
+            stroke="#ccb48a"
+            strokeOpacity="0.85"
+            strokeWidth="1"
+          />
+        </g>
+      )}
+
+      {/* ─── Wheels & Live Driven-Axle Illumination ─── */}
+      {[
+        {
+          cx: rearWheelX,
+          active: rearDriven,
+          optional: false,
+          dually: isLong170,
+        },
+        {
+          cx: frontWheelX,
+          active: frontDriven,
+          optional: optionalFrontAwd,
+          dually: false,
+        },
+      ].map((w, idx) => (
+        <g key={idx}>
+          <circle
+            cx={w.cx}
+            cy={wheelY}
+            r={wheelR}
+            fill="#0d0d0d"
+            stroke={
+              w.active ? "#6a9e6c" : w.optional ? "#c9a06a" : "#a8906a"
+            }
+            strokeWidth={w.active ? "2.4" : "1.5"}
+            strokeDasharray={w.optional ? "4 2" : undefined}
+          />
+          <circle
+            cx={w.cx}
+            cy={wheelY}
+            r={wheelR - 8}
+            fill="#181a1c"
+            stroke={w.active ? "#d9b888" : "#6b665c"}
+            strokeWidth="1.3"
+          />
+          <circle
+            cx={w.cx}
+            cy={wheelY}
+            r={w.dually ? 5 : 3.5}
+            fill={w.active ? "#6a9e6c" : "#c9a06a"}
+          />
+        </g>
+      ))}
+
+      {/* ─── Bumper-to-Bumper Technical Dimension Callout ─── */}
+      <g>
+        <line
+          x1={vanStartX}
+          y1="224"
+          x2={vanStartX}
+          y2="236"
+          stroke="#c9a06a"
+          strokeWidth="1.1"
+        />
+        <line
+          x1={vanEndX}
+          y1="224"
+          x2={vanEndX}
+          y2="236"
+          stroke="#c9a06a"
+          strokeWidth="1.1"
+        />
+        <line
+          x1={vanStartX + 4}
+          y1="230"
+          x2={vanEndX - 4}
+          y2="230"
+          stroke="#c9a06a"
+          strokeOpacity="0.65"
+          strokeWidth="1"
+        />
+        <rect
+          x={(vanStartX + vanEndX) / 2 - 48}
+          y="221"
+          width="96"
+          height="18"
+          rx="4"
+          fill="#121417"
+          stroke="#7a5930"
+          strokeWidth="1"
+        />
+        <text
+          x={(vanStartX + vanEndX) / 2}
+          y="233"
+          textAnchor="middle"
+          fill="#faf6ef"
+          fontSize="10"
+          fontFamily="ui-sans-serif, system-ui, sans-serif"
+          fontWeight="700"
+          letterSpacing="0.6"
+        >
+          {spec.lengthLabel}
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+export default function VanVisualHeader({
+  modelId,
+  fallbackChassis,
+  aspect = "16/10",
+  preferSecondaryPhoto = false,
+  compact = false,
+  priority = false,
+  showCaption = false,
+  className = "",
+}: {
+  modelId: string;
+  fallbackChassis?: string;
+  aspect?: "16/9" | "16/10" | "21/9";
+  preferSecondaryPhoto?: boolean;
+  compact?: boolean;
+  priority?: boolean;
+  showCaption?: boolean;
+  className?: string;
+}) {
+  const spec = resolveVanVisualSpec(modelId, fallbackChassis);
+  const activePhotoSrc =
+    preferSecondaryPhoto && spec.secondaryPhotoSrc
+      ? spec.secondaryPhotoSrc
+      : spec.photoSrc;
+
+  const aspectCls =
+    aspect === "16/9"
+      ? "aspect-[16/9]"
+      : aspect === "21/9"
+        ? "aspect-[21/9]"
+        : "aspect-[16/10]";
+
+  const isAwd =
+    spec.driveMode === "AWD" || spec.driveBadge.toUpperCase().includes("AWD");
+
+  return (
+    <div className={className}>
+      <div
+        className={`relative w-full ${aspectCls} overflow-hidden bg-[#17181a] select-none`}
+      >
+        {spec.kind === "photo" && activePhotoSrc ? (
+          <>
+            <Image
+              src={activePhotoSrc}
+              alt={spec.photoAlt ?? spec.caption}
+              fill
+              priority={priority}
+              sizes={
+                compact
+                  ? "(max-width: 768px) 100vw, 400px"
+                  : "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 640px"
+              }
+              className={
+                spec.photoFit === "contain"
+                  ? "object-contain p-2 bg-[#211d18] transition-transform duration-500 group-hover:scale-[1.02]"
+                  : "object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+              }
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-charcoal-950/65 to-transparent"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-charcoal-950/75 to-transparent"
+            />
+          </>
+        ) : (
+          <VanBlueprintSvg spec={spec} compact={compact} />
+        )}
+
+        {/* Top-Left Chassis / Profile Pill */}
+        <div
+          className={`absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded bg-charcoal-950/85 backdrop-blur-xs border border-charcoal-700/90 ${
+            compact ? "px-2 py-0.5 text-[9px]" : "px-2.5 py-1 text-[10px]"
+          } font-display font-bold tracking-wider uppercase text-sand-200`}
+        >
+          <span
+            className={`inline-block w-1.5 h-1.5 rounded-full ${
+              spec.kind === "photo" ? "bg-earth-400" : "bg-sand-400"
+            }`}
+          />
+          <span className="truncate max-w-[200px]">
+            {spec.kind === "photo"
+              ? spec.chassisCallout
+              : compact
+                ? "Scale Profile"
+                : `Scale Profile · ${spec.chassisCallout}`}
+          </span>
+        </div>
+
+        {/* Top-Right Drivetrain Pill */}
+        <div
+          className={`absolute top-2.5 right-2.5 rounded font-display font-bold tracking-widest uppercase border backdrop-blur-xs ${
+            compact ? "px-2 py-0.5 text-[9px]" : "px-2.5 py-1 text-[10px]"
+          } ${
+            isAwd
+              ? "bg-forest-900/85 border-forest-600 text-forest-400"
+              : "bg-charcoal-950/85 border-charcoal-600 text-sand-200"
+          }`}
+        >
+          {spec.driveBadge}
+        </div>
+
+        {/* Bottom Overlay Pills on Photo Mode (Blueprints already render integrated CAD length bar) */}
+        {spec.kind === "photo" && (
+          <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+            <span className="rounded bg-charcoal-950/85 border border-charcoal-700 px-2 py-0.5 font-display text-[10px] font-bold tracking-wider text-sand-100">
+              Length: {spec.lengthLabel}
+            </span>
+            <span className="rounded bg-charcoal-950/85 border border-earth-700/80 px-2 py-0.5 font-display text-[10px] font-bold tracking-wider text-earth-300">
+              {spec.roofLabel}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {showCaption && (
+        <p className="text-xs text-sand-400 mt-2 px-0.5">{spec.caption}</p>
+      )}
+    </div>
+  );
+}

@@ -11,6 +11,12 @@ import {
   serializeJsonLd,
   websiteRef,
 } from "@/lib/schema";
+import VanVisualHeader from "@/components/VanVisualHeader";
+import {
+  SpecMeterBar,
+  SpecPillRow,
+  getVerifiedTelemetry,
+} from "@/components/SpecTelemetry";
 
 const PAGE_TITLE =
   "Starry Van | Manufacturer-Verified Class B Camper Van Comparisons & Buyer Guide";
@@ -40,15 +46,8 @@ const featuredVans = FEATURED_SLUGS.map((slug) => {
   const van = vans.find((v) => v.id === slug);
   const content = getModelPage(slug);
   if (!van || !content) return null;
-  const freshWater = content.ledger.attributes.find(
-    (a) => a.attribute === "freshWaterGal"
-  );
-  const freshLabel = freshWater
-    ? typeof freshWater.value === "number"
-      ? `${freshWater.value} gal`
-      : String(freshWater.value)
-    : "See guide";
-  return { van, content, freshLabel };
+  const telemetry = getVerifiedTelemetry(slug);
+  return { van, content, telemetry };
 }).filter((f): f is NonNullable<typeof f> => f !== null);
 
 const jsonLd = buildPageGraph([
@@ -88,9 +87,8 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      {/* ─── Hero ─────────────────────────────────────────────── */}
+      {/* ─── Band 1: Full-Bleed Camera Hero (Dark Dramatic Anchor) ─── */}
       <section className="relative flex flex-col overflow-hidden bg-charcoal-950 pt-20 md:pt-0 md:min-h-screen md:items-center md:justify-center">
-        {/* Optimized camera hero via next/image priority */}
         <div className="relative aspect-[16/10] w-full shrink-0 md:absolute md:inset-0 md:aspect-auto md:h-full">
           <Image
             src="/DSC_0795.jpeg"
@@ -104,14 +102,12 @@ export default function HomePage() {
           <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-charcoal-950 md:hidden" />
         </div>
 
-        {/* Light edge gradient keeps the coastal photo bright while grounding nav & section transition */}
         <div
           aria-hidden
           className="absolute inset-0 hidden md:block bg-gradient-to-b from-charcoal-950/35 via-charcoal-950/12 to-charcoal-950/55"
         />
 
         <div className="relative z-10 mx-auto w-full max-w-4xl px-6 py-12 text-center md:py-24">
-          {/* Soft, tightly feathered local cushion behind text only—leaves the surrounding Sprinter, bikes & hillside bright */}
           <div
             aria-hidden
             className="pointer-events-none absolute -inset-x-6 -inset-y-4 hidden md:block bg-[radial-gradient(ellipse_at_center,rgba(13,13,13,0.48)_0%,rgba(13,13,13,0.2)_50%,transparent_75%)]"
@@ -149,236 +145,272 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── Intro ────────────────────────────────────────────── */}
-      <section className="py-20 px-6 bg-charcoal-900">
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="font-display text-earth-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">
-            Our Rule
-          </p>
-          <h2 className="font-display font-black text-3xl md:text-4xl text-sand-100 leading-tight mb-6">
-            The Class B market is crowded.
-            <br />
-            We verify the numbers before you shop.
-          </h2>
-          <p className="text-sand-300 text-lg leading-relaxed">
-            From trail-focused AWD Sprinters like the Winnebago Revel and
-            Storyteller Overland MODE to family ProMasters like the Winnebago
-            Solis, luxury touring coaches like the Airstream Interstate, and
-            custom builders like Sportsmobile—every van makes real compromises.
-            We document chassis limits, tank sizes, lithium capacity, winter
-            plumbing, and true starting prices directly from manufacturer spec
-            sheets, with zero sponsored fluff or dealer spin.
-          </p>
-        </div>
-      </section>
-
-      {/* ─── Feature Cards ────────────────────────────────────── */}
-      <section className="py-20 px-6 bg-charcoal-800">
+      {/* ─── Band 2: Warm Sunlit Sand Editorial Standard & 4 Buyer Tools ─── */}
+      <section className="py-20 px-6 bg-sand-100 text-charcoal-950 border-b border-sand-300">
         <div className="max-w-7xl mx-auto">
-          <p className="font-display text-earth-400 text-xs font-bold tracking-[0.3em] uppercase mb-4 text-center">
-            Buyer Tools
-          </p>
-          <h2 className="font-display font-black text-3xl md:text-4xl text-sand-100 text-center mb-14">
-            Everything You Need to Decide.
-          </h2>
+          <div className="max-w-3xl mx-auto text-center mb-14">
+            <p className="font-display text-earth-800 text-xs font-bold tracking-[0.3em] uppercase mb-3">
+              Our Verification Standard &amp; Buyer Workbench
+            </p>
+            <h2 className="font-display font-black text-3xl md:text-5xl text-charcoal-950 leading-tight mb-5">
+              The Class B market is crowded. We verify the numbers before you
+              shop.
+            </h2>
+            <p className="text-charcoal-800 text-base md:text-lg leading-relaxed">
+              From trail-focused AWD Sprinters like the Winnebago Revel and
+              Storyteller Overland MODE to family ProMasters like the Winnebago
+              Solis, luxury touring coaches like the Airstream Interstate, and
+              custom builders like Sportsmobile—we audit chassis limits, tank
+              sizes, lithium kWh, winter plumbing, and true starting prices
+              directly from manufacturer spec sheets.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Card 1 — Compare Vans */}
-            <div className="group bg-charcoal-700 border border-charcoal-600 rounded-lg p-8 flex flex-col hover:border-earth-600 transition-colors">
-              <div className="flex items-start justify-between mb-6">
-                <svg
-                  className="w-8 h-8 text-earth-500 group-hover:text-earth-400 transition-colors"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"
-                  />
-                </svg>
-                <span className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-300 bg-earth-900/60 px-2 py-1 rounded">
-                  Interactive Tool
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {/* Tool 1 — Compare Side-by-Side */}
+            <Link
+              href="/compare"
+              className="group bg-white border border-sand-300 rounded-2xl p-6 flex flex-col shadow-sm hover:shadow-md hover:border-earth-600 transition-all"
+            >
+              <div className="flex items-start justify-between mb-5">
+                <div className="w-11 h-11 rounded-xl bg-earth-100 border border-earth-200 flex items-center justify-center text-earth-800 group-hover:bg-earth-700 group-hover:text-sand-100 transition-colors">
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.75}
+                      d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"
+                    />
+                  </svg>
+                </div>
+                <span className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 bg-earth-100 border border-earth-200 px-2.5 py-1 rounded-full">
+                  12 Ledger Models
                 </span>
               </div>
-              <h3 className="font-display font-bold text-xl text-sand-100 mb-3">
-                Side-by-Side Spec Engine
+              <h3 className="font-display font-black text-lg text-charcoal-950 mb-2 group-hover:text-earth-800 transition-colors">
+                Compare Side-by-Side
               </h3>
-              <p className="text-sand-300 text-sm leading-relaxed flex-1 mb-8">
-                Put 2 or 3 verified Class B vans head to head across MSRP,
-                chassis, AWD/4x4 drivetrain, water tanks, cassette vs. black
-                tank, lithium kWh, and cold-weather hardware.
+              <p className="text-charcoal-700 text-sm leading-relaxed flex-1 mb-5">
+                Put 2 or 3 Class B vans head to head across MSRP, AWD/FWD,
+                fresh/gray tanks, cassette vs. black tank, and lithium kWh.
               </p>
-              <Link
-                href="/compare"
-                className="inline-block w-fit text-sm font-display font-bold tracking-wider uppercase text-earth-400 hover:text-earth-300 transition-colors"
-              >
+              <span className="text-xs font-display font-bold tracking-wider uppercase text-earth-800 group-hover:text-earth-900">
                 Open Spec Engine &rarr;
-              </Link>
-            </div>
+              </span>
+            </Link>
 
-            {/* Card 2 — Find Your Match */}
-            <div className="group bg-charcoal-700 border border-charcoal-600 rounded-lg p-8 flex flex-col hover:border-earth-600 transition-colors">
-              <div className="flex items-start justify-between mb-6">
-                <svg
-                  className="w-8 h-8 text-earth-500 group-hover:text-earth-400 transition-colors"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-                  />
-                </svg>
-                <span className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-300 bg-earth-900/60 px-2 py-1 rounded">
+            {/* Tool 2 — Find My Van Quiz */}
+            <Link
+              href="/find-my-van"
+              className="group bg-white border border-sand-300 rounded-2xl p-6 flex flex-col shadow-sm hover:shadow-md hover:border-earth-600 transition-all"
+            >
+              <div className="flex items-start justify-between mb-5">
+                <div className="w-11 h-11 rounded-xl bg-earth-100 border border-earth-200 flex items-center justify-center text-earth-800 group-hover:bg-earth-700 group-hover:text-sand-100 transition-colors">
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.75}
+                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                    />
+                  </svg>
+                </div>
+                <span className="font-display text-[10px] font-bold tracking-widest uppercase text-forest-800 bg-forest-900/10 border border-forest-700/30 px-2.5 py-1 rounded-full">
                   8 Questions
                 </span>
               </div>
-              <h3 className="font-display font-bold text-xl text-sand-100 mb-3">
-                Find Your Match
+              <h3 className="font-display font-black text-lg text-charcoal-950 mb-2 group-hover:text-earth-800 transition-colors">
+                Find My Van Quiz
               </h3>
-              <p className="text-sand-300 text-sm leading-relaxed flex-1 mb-8">
-                Answer eight questions on budget, sleeping count, bathroom
-                needs, winter camping, and terrain—with hard constraints
-                enforced—to get an instant, ungated Class B recommendation.
+              <p className="text-charcoal-700 text-sm leading-relaxed flex-1 mb-5">
+                Filter by budget, berths, bathroom preference, winter camping,
+                and AWD terrain—ungated and ranked in under 60 seconds.
               </p>
-              <Link
-                href="/find-my-van"
-                className="inline-block w-fit text-sm font-display font-bold tracking-wider uppercase text-earth-400 hover:text-earth-300 transition-colors"
-              >
-                Take the Match Quiz &rarr;
-              </Link>
-            </div>
+              <span className="text-xs font-display font-bold tracking-wider uppercase text-earth-800 group-hover:text-earth-900">
+                Take Match Quiz &rarr;
+              </span>
+            </Link>
 
-            {/* Card 3 — Owner-Led Guides */}
-            <div className="group bg-charcoal-700 border border-charcoal-600 rounded-lg p-8 flex flex-col hover:border-earth-600 transition-colors">
-              <div className="flex items-start justify-between mb-6">
-                <svg
-                  className="w-8 h-8 text-earth-500 group-hover:text-earth-400 transition-colors"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-                  />
-                </svg>
-                <span className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-300 bg-earth-900/60 px-2 py-1 rounded">
-                  Field Guides
+            {/* Tool 3 — Vans For Sale & Spec Checker */}
+            <Link
+              href="/for-sale"
+              className="group bg-white border border-sand-300 rounded-2xl p-6 flex flex-col shadow-sm hover:shadow-md hover:border-earth-600 transition-all"
+            >
+              <div className="flex items-start justify-between mb-5">
+                <div className="w-11 h-11 rounded-xl bg-earth-100 border border-earth-200 flex items-center justify-center text-earth-800 group-hover:bg-earth-700 group-hover:text-sand-100 transition-colors">
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.75}
+                      d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
+                    />
+                  </svg>
+                </div>
+                <span className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 bg-earth-100 border border-earth-200 px-2.5 py-1 rounded-full">
+                  FB Spec Checker
                 </span>
               </div>
-              <h3 className="font-display font-bold text-xl text-sand-100 mb-3">
-                Owner-Led Buying Guides
+              <h3 className="font-display font-black text-lg text-charcoal-950 mb-2 group-hover:text-earth-800 transition-colors">
+                For Sale &amp; Spec Checker
               </h3>
-              <p className="text-sand-300 text-sm leading-relaxed flex-1 mb-8">
-                Manufacturer-verified spec ledgers, honest payload and
-                four-season plumbing realities, NHTSA recall checklists for used
-                vans, and zero sponsored vanfluencer fluff.
+              <p className="text-charcoal-700 text-sm leading-relaxed flex-1 mb-5">
+                Audit any Facebook Marketplace or dealer Class B price against
+                verified factory baselines and set Priority Buyer Alerts.
               </p>
-              <Link
-                href="/blog"
-                className="inline-block w-fit text-sm font-display font-bold tracking-wider uppercase text-earth-400 hover:text-earth-300 transition-colors"
-              >
+              <span className="text-xs font-display font-bold tracking-wider uppercase text-earth-800 group-hover:text-earth-900">
+                Inspect &amp; Check Price &rarr;
+              </span>
+            </Link>
+
+            {/* Tool 4 — 23 Owner Guides */}
+            <Link
+              href="/blog"
+              className="group bg-white border border-sand-300 rounded-2xl p-6 flex flex-col shadow-sm hover:shadow-md hover:border-earth-600 transition-all"
+            >
+              <div className="flex items-start justify-between mb-5">
+                <div className="w-11 h-11 rounded-xl bg-earth-100 border border-earth-200 flex items-center justify-center text-earth-800 group-hover:bg-earth-700 group-hover:text-sand-100 transition-colors">
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1.75}
+                      d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                    />
+                  </svg>
+                </div>
+                <span className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 bg-earth-100 border border-earth-200 px-2.5 py-1 rounded-full">
+                  23 Owner Guides
+                </span>
+              </div>
+              <h3 className="font-display font-black text-lg text-charcoal-950 mb-2 group-hover:text-earth-800 transition-colors">
+                Owner-Led Field Guides
+              </h3>
+              <p className="text-charcoal-700 text-sm leading-relaxed flex-1 mb-5">
+                Garage door &amp; shop depth math, 51V lithium runtime tables,
+                NHTSA used-van recall checks, and zero sponsored fluff.
+              </p>
+              <span className="text-xs font-display font-bold tracking-wider uppercase text-earth-800 group-hover:text-earth-900">
                 Read the Guides &rarr;
-              </Link>
-            </div>
+              </span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* ─── Featured Vans (Sculpted Spec Dossier Cards) ──────── */}
-      <section className="py-20 px-6 bg-charcoal-900">
+      {/* ─── Band 3: Featured Class B Models (Visual Photo/Blueprint + Telemetry) ─── */}
+      <section className="py-20 px-6 bg-charcoal-900 border-b border-charcoal-700">
         <div className="max-w-7xl mx-auto">
-          <p className="font-display text-earth-400 text-xs font-bold tracking-[0.3em] uppercase mb-4 text-center">
+          <p className="font-display text-earth-400 text-xs font-bold tracking-[0.3em] uppercase mb-3 text-center">
             Fact-Checked Dossiers
           </p>
           <h2 className="font-display font-black text-3xl md:text-4xl text-sand-100 text-center mb-4">
             Featured Class B Models
           </h2>
-          <p className="text-sand-400 text-lg leading-relaxed text-center max-w-2xl mx-auto mb-14">
+          <p className="text-sand-400 text-base md:text-lg leading-relaxed text-center max-w-2xl mx-auto mb-14">
             Six of our twelve full model guides, spanning entry-price ProMasters
-            to flagship AWD Sprinters—every number sourced from manufacturer
-            publications.
+            to flagship AWD Sprinters—paired with scale chassis profiles and
+            visual spec meters.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {featuredVans.map(({ van, content, freshLabel }) => (
+            {featuredVans.map(({ van, content, telemetry }) => (
               <Link
                 key={van.id}
                 href={`/models/${van.id}`}
-                className="group bg-charcoal-800 border border-charcoal-600 rounded-xl overflow-hidden flex flex-col hover:border-earth-500 transition-colors"
+                className="group bg-charcoal-800 border border-charcoal-600 rounded-2xl overflow-hidden flex flex-col hover:border-earth-500 transition-all"
               >
-                {/* Sculpted Typographic Spec Dossier Header */}
-                <div className="p-6 bg-gradient-to-br from-charcoal-950 via-charcoal-900 to-earth-900/25 border-b border-charcoal-700">
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-earth-400">
-                      {van.maker} · {content.ledger.modelYear}
-                    </span>
-                    <span
-                      className={`font-display text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border ${
-                        van.has4x4
-                          ? "text-forest-400 bg-forest-900/40 border-forest-800"
-                          : "text-sand-300 bg-charcoal-800 border-charcoal-600"
-                      }`}
-                    >
-                      {van.drive}
-                    </span>
-                  </div>
-                  <h3 className="font-display font-black text-2xl text-sand-100 group-hover:text-earth-300 transition-colors mb-1">
-                    {van.name}
-                  </h3>
-                  <p className="text-xs text-sand-400">{van.chassis}</p>
-                </div>
-
-                {/* Spec Strip */}
-                <div className="px-6 py-3.5 bg-charcoal-900/60 border-b border-charcoal-700 grid grid-cols-3 gap-2 text-xs">
-                  <div>
-                    <span className="block font-display text-[9px] font-bold tracking-widest uppercase text-sand-500">
-                      Sleeps
-                    </span>
-                    <span className="text-sand-200 font-semibold">
-                      {van.sleepingCapacity}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block font-display text-[9px] font-bold tracking-widest uppercase text-sand-500">
-                      Fresh Water
-                    </span>
-                    <span className="text-sand-200 font-semibold truncate block">
-                      {freshLabel.split("(")[0].trim()}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block font-display text-[9px] font-bold tracking-widest uppercase text-sand-500">
-                      Season
-                    </span>
-                    <span className="text-sand-200 font-semibold">
-                      {van.winterRating}
-                    </span>
-                  </div>
-                </div>
+                <VanVisualHeader
+                  modelId={van.id}
+                  fallbackChassis={van.chassis}
+                  aspect="16/10"
+                  className="border-b border-charcoal-700"
+                />
 
                 <div className="p-6 flex flex-col flex-1">
-                  <p className="text-sand-300 text-sm leading-relaxed mb-6">
-                    {content.tagline}
-                  </p>
-                  <div className="mt-auto flex items-end justify-between gap-4 pt-4 border-t border-charcoal-700">
-                    <div>
-                      <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-0.5">
-                        Verified Base Price
-                      </p>
-                      <p className="text-earth-300 font-semibold">
-                        {van.priceRange}
-                      </p>
-                    </div>
+                  <div className="mb-3">
+                    <span className="block font-display text-[10px] font-bold tracking-[0.22em] uppercase text-earth-400 mb-1">
+                      {van.maker} · {content.ledger.modelYear}
+                    </span>
+                    <h3 className="font-display font-black text-2xl text-sand-100 group-hover:text-earth-300 transition-colors">
+                      {van.name}
+                    </h3>
+                    <p className="text-sand-300 text-sm line-clamp-1 mt-1">
+                      {content.tagline}
+                    </p>
+                  </div>
+
+                  <div className="mb-4">
+                    <SpecPillRow
+                      surface="dark"
+                      items={[
+                        {
+                          icon: "drive",
+                          label: van.drive,
+                          highlight: van.has4x4,
+                        },
+                        {
+                          icon: "winter",
+                          label: van.winterRating,
+                          highlight: van.winterRating === "Four-season",
+                        },
+                        {
+                          icon: "sleeps",
+                          label: `Sleeps ${van.sleepingCapacity}${
+                            van.sleepsMax > van.sleepingCapacity
+                              ? `–${van.sleepsMax}`
+                              : ""
+                          }`,
+                        },
+                      ]}
+                    />
+                  </div>
+
+                  <div className="space-y-3 mb-5">
+                    <SpecMeterBar
+                      label="Fresh Water"
+                      icon="water"
+                      valueText={telemetry.freshShort}
+                      numericValue={telemetry.freshGal}
+                      maxValue={40}
+                      tone="forest"
+                      surface="dark"
+                    />
+                    <SpecMeterBar
+                      label="Base Price"
+                      icon="price"
+                      valueText={van.priceRange}
+                      numericValue={telemetry.priceUsd}
+                      maxValue={315000}
+                      tone="earth"
+                      surface="dark"
+                    />
+                  </div>
+
+                  <div className="mt-auto flex items-center justify-between gap-4 pt-3.5 border-t border-charcoal-700">
+                    <span className="text-xs text-sand-400">
+                      {telemetry.batteryShort}
+                    </span>
                     <span className="text-xs font-display font-bold tracking-wider uppercase text-earth-400 group-hover:text-earth-300 transition-colors whitespace-nowrap">
                       Read Dossier &rarr;
                     </span>
@@ -388,10 +420,10 @@ export default function HomePage() {
             ))}
           </div>
 
-          <p className="text-center mt-10 text-sand-400">
+          <p className="text-center mt-10 text-sand-400 text-sm md:text-base">
             <Link
               href="/market"
-              className="text-earth-400 underline hover:text-earth-300"
+              className="text-earth-400 underline hover:text-earth-300 font-medium"
             >
               Browse the full 81-van market index
             </Link>{" "}
@@ -400,7 +432,131 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── Authentic Sprinter Coastal Camp CTA Strip ─────────── */}
+      {/* ─── Band 4: Warm Sunlit Sand 4K Sprinter RV Garage Fit-Test Spotlight ─── */}
+      <section className="py-20 px-6 bg-sand-100 text-charcoal-950 border-b border-sand-300">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* Left: 4K Primary Fit-Test Photo + High-Lift Track Thumbnail */}
+          <div className="lg:col-span-7 space-y-3">
+            <Link
+              href="/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth"
+              className="group block relative aspect-[16/10] rounded-2xl overflow-hidden border border-sand-300 shadow-md bg-charcoal-900"
+            >
+              <Image
+                src="/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test.webp"
+                alt="Mark Abplanalp's 24 ft 2 in 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile centered inside a 12-foot residential RV shop bay"
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <div className="absolute top-3 left-3 rounded-full bg-charcoal-950/85 border border-charcoal-700 px-3 py-1 font-display text-[10px] font-bold tracking-widest uppercase text-earth-300">
+                Dec 1, 2026 Tape-Measure Field Test · 4K Nikon Z8
+              </div>
+            </Link>
+
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-white border border-sand-300 rounded-xl p-3 shadow-xs">
+              <div className="sm:col-span-4 relative aspect-[16/10] rounded-lg overflow-hidden bg-charcoal-900">
+                <Image
+                  src="/images/garage-fit-test/high-lift-rv-door-tracks-sprinter-ac-clearance.webp"
+                  alt="High-lift RV garage door tracks clearing the rooftop air conditioner shroud on a high-roof Sprinter camper van"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 220px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="sm:col-span-8 px-1">
+                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 mb-0.5">
+                  Overhead Track Trap Verified
+                </p>
+                <p className="text-xs text-charcoal-800 leading-relaxed">
+                  Why standard horizontal garage tracks clip rooftop A/C shrouds
+                  even behind tall doors—and how{" "}
+                  <strong className="text-charcoal-950">
+                    high-lift ceiling tracks + jackshaft openers
+                  </strong>{" "}
+                  preserve full clearance.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Editorial Copy + Tape-Measure Stat Chips */}
+          <div className="lg:col-span-5">
+            <p className="font-display text-xs font-bold tracking-[0.28em] uppercase text-earth-800 mb-3">
+              Firsthand Owner Measurement Report
+            </p>
+            <h2 className="font-display font-black text-3xl md:text-4xl text-charcoal-950 leading-tight mb-4">
+              Will a Class B Camper Van Actually Fit in Your Garage or RV Shop?
+            </h2>
+            <p className="text-charcoal-800 text-base leading-relaxed mb-6">
+              Standard 7-ft and 8-ft home doors block every high-roof Class B on
+              sale, 10-ft doors leave razor-thin margin on sloped aprons, and
+              nominal &ldquo;30-foot&rdquo; RV bays lose over 3.5 feet to stem
+              walls and door tracks. We backed our{" "}
+              <strong className="text-charcoal-950">
+                24&apos; 2&quot; Sprinter 170 EXT Sportsmobile
+              </strong>{" "}
+              into two new residential RV bays with a tape measure to verify the
+              real numbers.
+            </p>
+
+            <div className="grid grid-cols-2 gap-3 mb-7">
+              <div className="bg-white border border-sand-300 rounded-xl p-3.5 shadow-xs">
+                <span className="block font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 mb-0.5">
+                  Tested Bay Depths
+                </span>
+                <span className="font-display font-black text-lg text-charcoal-950">
+                  35&apos;0&quot; vs. 26&apos;5&quot;
+                </span>
+                <span className="block text-[11px] text-charcoal-600">
+                  Clear interior wall-to-door
+                </span>
+              </div>
+              <div className="bg-white border border-sand-300 rounded-xl p-3.5 shadow-xs">
+                <span className="block font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 mb-0.5">
+                  Verified Door Spec
+                </span>
+                <span className="font-display font-black text-lg text-charcoal-950">
+                  12-Ft (144&quot;)
+                </span>
+                <span className="block text-[11px] text-charcoal-600">
+                  Zero apron breakover stress
+                </span>
+              </div>
+              <div className="bg-white border border-sand-300 rounded-xl p-3.5 shadow-xs">
+                <span className="block font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 mb-0.5">
+                  Rig Bumper Length
+                </span>
+                <span className="font-display font-black text-lg text-charcoal-950">
+                  24&apos; 2&quot; (290&quot;)
+                </span>
+                <span className="block text-[11px] text-charcoal-600">
+                  Sprinter 3500 170&quot; EXT
+                </span>
+              </div>
+              <div className="bg-white border border-sand-300 rounded-xl p-3.5 shadow-xs">
+                <span className="block font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 mb-0.5">
+                  Winter LiFePO4 Bay
+                </span>
+                <span className="font-display font-black text-lg text-charcoal-950">
+                  50A + 45–55&deg;F
+                </span>
+                <span className="block text-[11px] text-charcoal-600">
+                  NEMA 14-50 &amp; mini-split
+                </span>
+              </div>
+            </div>
+
+            <Link
+              href="/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth"
+              className="inline-block px-7 py-3.5 font-display font-bold text-xs tracking-widest uppercase bg-charcoal-950 hover:bg-earth-800 text-sand-100 rounded-lg transition-colors shadow-sm"
+            >
+              Read the 12-Model Garage Fit Guide &rarr;
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Band 5: Authentic Sprinter Coastal Camp CTA Strip ─── */}
       <section className="relative py-28 px-6 overflow-hidden bg-charcoal-950">
         <Image
           src="/IMG_1329.jpeg"

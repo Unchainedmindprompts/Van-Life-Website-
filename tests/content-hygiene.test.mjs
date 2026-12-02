@@ -422,3 +422,33 @@ test("every article internal link, relatedSlugs entry, entity reference, and pub
     }
   }
 });
+
+test("blog cover images are diversified across >= 14 real assets and VanVisualHeader cleared photos exist", () => {
+  const uniqueImages = new Set(posts.map((p) => p.image.src));
+  assert.ok(
+    uniqueImages.size >= 14,
+    `Expected >= 14 distinct cover images across 23 posts, found ${uniqueImages.size}`
+  );
+
+  for (let i = 1; i < posts.length; i++) {
+    assert.notEqual(
+      posts[i].image.src,
+      posts[i - 1].image.src,
+      `Adjacent posts ${posts[i - 1].slug} and ${posts[i].slug} share identical cover image ${posts[i].image.src}`
+    );
+  }
+
+  const headerSrc = fs.readFileSync(
+    path.join(ROOT, "src/components/VanVisualHeader.tsx"),
+    "utf8"
+  );
+  for (const m of headerSrc.matchAll(
+    /(?:photoSrc|secondaryPhotoSrc):\s*"([^"]+)"/g
+  )) {
+    const assetRel = m[1];
+    assert.ok(
+      fs.existsSync(path.join(ROOT, "public", assetRel)),
+      `Missing VanVisualHeader asset public${assetRel}`
+    );
+  }
+});

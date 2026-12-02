@@ -11,6 +11,8 @@ import {
 } from "@/lib/schema";
 import ForSaleDirectory from "@/components/ForSaleDirectory";
 import MarketplaceSpecChecker from "@/components/MarketplaceSpecChecker";
+import VanVisualHeader from "@/components/VanVisualHeader";
+import { SpecMeterBar, getVerifiedTelemetry } from "@/components/SpecTelemetry";
 
 export const metadata: Metadata = buildPageMetadata({
   title:
@@ -36,6 +38,7 @@ interface ChallengerHighlight {
   badge: string;
   title: string;
   modelId: string;
+  priceLabel: string;
   compareHref: string;
   compareLabel: string;
   body: string;
@@ -46,37 +49,41 @@ const CHALLENGER_HIGHLIGHTS: ChallengerHighlight[] = [
     badge: "Sprinter 144 AWD · Remote Work Powerhouse",
     title: "Remote Vans Friday ($194,900 Direct) vs. Winnebago Revel ($223,495)",
     modelId: "remote-vans-friday",
+    priceLabel: "$194,900 Direct",
     compareHref: "/compare?vans=remote-vans-friday,winnebago-revel",
     compareLabel: "Compare Friday vs. Revel",
-    body: "Packs a standard 16.8 kWh 51V Lithionics battery, 48V 100A second alternator, 30 gal fresh water, and factory Starlink Mini at $28,595 below the Revel's published base MSRP—trading an enclosed wet bath for stowable Cyber Shower space.",
+    body: "Packs a standard 16.8 kWh 51V Lithionics battery, 48V 100A second alternator, 30 gal fresh water, and factory Starlink Mini at $28,595 below the Revel's published base MSRP.",
   },
   {
     badge: "Sprinter 144 AWD · Four-Season Overland Benchmark",
     title:
       "Storyteller Classic MODE OG ($192,206) vs. Remote Vans Aegis ($247,900)",
     modelId: "storyteller-overland-mode",
+    priceLabel: "$192,206 Direct",
     compareHref:
       "/compare?vans=storyteller-overland-mode,remote-vans-aegis,winnebago-revel",
     compareLabel: "Compare 3-Way Sprinter Trio",
-    body: "Carries 37 gallons of fresh water inside the heated cabin with 10.5 inches of published ground clearance at $192,206, while the flagship Aegis steps up to full Van Compass 4.3 rally suspension, skid plates, and 16.8 kWh lithium.",
+    body: "Carries 37 gallons of fresh water inside the heated cabin with 10.5 inches of published ground clearance at $192,206, while Aegis steps up to Van Compass 4.3 suspension and 16.8 kWh.",
   },
   {
     badge: "ProMaster 159 FWD · Sub-$160k Value & Family Berths",
     title: "Winnebago Solis 59P ($156,254) vs. Thor Tellaro ($140,560)",
     modelId: "winnebago-solis",
+    priceLabel: "$156,254 MSRP",
     compareHref: "/compare?vans=winnebago-solis,thor-tellaro,thor-sequence",
     compareLabel: "Compare Sub-$175k Vans",
-    body: "Only three verified Class B vans start under $175,000 on manufacturer MSRPs: Tellaro leads on base price ($140,560) and offers up to 35 gal fresh water on the 20Y, while Solis 59P includes a standard fiberglass pop-top sleeping four.",
+    body: "Only three verified Class B vans start under $175,000 on manufacturer MSRPs: Tellaro leads on base price ($140,560), while Solis 59P includes a standard fiberglass pop-top sleeping four.",
   },
   {
     badge: "Sprinter 170 AWD · True Heated-Tank Luxury Coaches",
     title:
       "Grech Terreno-ion ($290,400) vs. Coachmen Galleria (~$236,822 Sticker)",
     modelId: "grech-terreno",
+    priceLabel: "$290,400 MSRP",
     compareHref:
       "/compare?vans=grech-terreno,coachmen-galleria,airstream-interstate-24glx",
     compareLabel: "Compare 170\" Luxury Sprinters",
-    body: "Grech heats all three holding tanks with 12V pads as standard alongside 16.8 kWh 51V Lithionics and air suspension, whereas Coachmen's Galleria pairs R-15/R-38 insulation with optional Polar Package tank pads and AWD.",
+    body: "Grech heats all three holding tanks with 12V pads as standard alongside 16.8 kWh 51V Lithionics and air suspension, whereas Galleria pairs R-15/R-38 insulation with optional Polar pads.",
   },
 ];
 
@@ -191,10 +198,10 @@ export default function ForSalePage() {
         {/* Directory + Honest Onboarding Launch State + Buyer Alert */}
         <ForSaleDirectory listings={publicListings} />
 
-        {/* Interactive Facebook Marketplace & Used Van Spec Checker */}
+        {/* Interactive Facebook Marketplace & Used Van Spec Checker (Warm Sand Clipboard Band) */}
         <MarketplaceSpecChecker />
 
-        {/* Challenger Brand & Factory Baseline Cards */}
+        {/* Challenger Brand & Factory Baseline Cards (Visual Header + Lithium kWh & Price Bars) */}
         <section className="py-16 px-6 bg-charcoal-900">
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -207,8 +214,8 @@ export default function ForSalePage() {
                 </h2>
                 <p className="text-sand-400 text-sm mt-2 leading-relaxed">
                   Before wiring a deposit on a dealer unit or pre-owned listing,
-                  benchmark asking prices against our primary manufacturer fact
-                  ledgers.
+                  benchmark asking prices and lithium capacity against our
+                  primary manufacturer fact ledgers.
                 </p>
               </div>
               <Link
@@ -220,38 +227,70 @@ export default function ForSalePage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {CHALLENGER_HIGHLIGHTS.map((card) => (
-                <article
-                  key={card.modelId}
-                  className="bg-charcoal-800 border border-charcoal-700 rounded-xl p-6 flex flex-col justify-between"
-                >
-                  <div>
-                    <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-2">
-                      {card.badge}
-                    </p>
-                    <h3 className="font-display font-bold text-lg text-sand-100 leading-snug mb-3">
-                      {card.title}
-                    </h3>
-                    <p className="text-sm text-sand-300 leading-relaxed mb-6">
-                      {card.body}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-charcoal-700">
-                    <Link
-                      href={card.compareHref}
-                      className="px-4 py-2 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
-                    >
-                      {card.compareLabel} &rarr;
-                    </Link>
-                    <Link
-                      href={`/models/${card.modelId}`}
-                      className="text-xs font-display font-bold tracking-wider uppercase text-sand-300 hover:text-earth-300 underline"
-                    >
-                      Read Verified Dossier
-                    </Link>
-                  </div>
-                </article>
-              ))}
+              {CHALLENGER_HIGHLIGHTS.map((card) => {
+                const tel = getVerifiedTelemetry(card.modelId);
+                return (
+                  <article
+                    key={card.modelId}
+                    className="group bg-charcoal-800 border border-charcoal-700 hover:border-earth-600 rounded-2xl overflow-hidden flex flex-col justify-between transition-colors"
+                  >
+                    <div>
+                      <VanVisualHeader
+                        modelId={card.modelId}
+                        aspect="16/9"
+                        className="border-b border-charcoal-700"
+                      />
+                      <div className="p-6">
+                        <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-2">
+                          {card.badge}
+                        </p>
+                        <h3 className="font-display font-bold text-lg md:text-xl text-sand-100 leading-snug mb-2.5">
+                          {card.title}
+                        </h3>
+                        <p className="text-sm text-sand-300 leading-relaxed mb-5">
+                          {card.body}
+                        </p>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-charcoal-700">
+                          <SpecMeterBar
+                            label="House Lithium"
+                            icon="power"
+                            valueText={tel.batteryShort}
+                            numericValue={tel.batteryKwh}
+                            maxValue={17}
+                            tone="forest"
+                            surface="dark"
+                          />
+                          <SpecMeterBar
+                            label="Base Price"
+                            icon="price"
+                            valueText={card.priceLabel}
+                            numericValue={tel.priceUsd}
+                            maxValue={315000}
+                            tone="earth"
+                            surface="dark"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="px-6 py-4 bg-charcoal-900/60 border-t border-charcoal-700 flex flex-wrap items-center justify-between gap-3">
+                      <Link
+                        href={card.compareHref}
+                        className="px-4 py-2 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
+                      >
+                        {card.compareLabel} &rarr;
+                      </Link>
+                      <Link
+                        href={`/models/${card.modelId}`}
+                        className="text-xs font-display font-bold tracking-wider uppercase text-sand-300 hover:text-earth-300 underline"
+                      >
+                        Read Verified Dossier
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>

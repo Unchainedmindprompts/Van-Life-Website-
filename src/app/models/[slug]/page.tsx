@@ -20,23 +20,26 @@ import {
 } from "@/lib/schema";
 import RichText from "@/components/RichText";
 import { stripInlineMarkdown } from "@/lib/text-utils";
+import VanVisualHeader from "@/components/VanVisualHeader";
+import {
+  SpecMeterBar,
+  SpecPillRow,
+  getVerifiedTelemetry,
+} from "@/components/SpecTelemetry";
 
-/** Cleared model-specific photography on disk (never show another van's photo on a named model page). */
-const MODEL_CLEARED_PHOTOS: Record<
-  string,
-  { src: string; alt: string; caption: string }
-> = {
+/** Cleared model-specific photography/graphics on disk for OpenGraph & JSON-LD image metadata. */
+const MODEL_CLEARED_PHOTOS: Record<string, { src: string; alt: string }> = {
   "remote-vans-aegis": {
     src: "/images/remote-vans-aegis-hero.jpg",
     alt: "Gray Remote Vans Aegis Series Mercedes-Benz Sprinter 144 AWD camper van with front bumper, roof rack, side ladder, and all-terrain tires",
-    caption:
-      "The 2026 Remote Vans Aegis Series flagship on the Mercedes-Benz Sprinter 144 AWD chassis. Photo: Remote Vans.",
+  },
+  "remote-vans-friday": {
+    src: "/images/remote-vans-lineup.png",
+    alt: "Remote Vans 2026 Sprinter AWD lineup showing the Friday Series direct price and 16.8 kWh 51V battery",
   },
   "storyteller-overland-mode": {
     src: "/hero-storyteller-profile.jpg",
     alt: "Storyteller Overland MODE Mercedes-Benz Sprinter 2500 AWD camper van crossing a shallow forest creek",
-    caption:
-      "The Storyteller Overland MODE on the Mercedes-Benz Sprinter 2500 AWD platform. Photo: Storyteller Overland.",
   },
 };
 
@@ -134,6 +137,7 @@ export default async function ModelPage({
   if (!content || !van) notFound();
 
   const ledger = content.ledger;
+  const telemetry = getVerifiedTelemetry(slug);
   const pageUrl = `${ORIGIN}/models/${slug}`;
   const modelKey = `model:${slug}`;
   const orgKey = `org:${van.maker.toLowerCase().replace(/[^a-z]+/g, "-")}`;
@@ -280,9 +284,9 @@ export default async function ModelPage({
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <div className="pt-20 bg-charcoal-900 min-h-screen">
-        {/* Sculpted Spec Dossier Header */}
-        <header className="border-b border-charcoal-700 py-14 px-6 bg-gradient-to-br from-charcoal-950 via-charcoal-900 to-earth-900/20">
-          <div className="max-w-4xl mx-auto">
+        {/* ─── Band 1: 2-Column Visual Showcase Hero + Telemetry Gauges ─── */}
+        <header className="border-b border-charcoal-700 py-12 md:py-16 px-6 bg-gradient-to-br from-charcoal-950 via-charcoal-900 to-earth-900/20">
+          <div className="max-w-6xl mx-auto">
             <nav className="flex items-center gap-2 text-xs text-sand-500 mb-6">
               <Link href="/" className="hover:text-earth-400 transition-colors">
                 Home
@@ -300,187 +304,230 @@ export default async function ModelPage({
               </span>
             </nav>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <p className="font-display text-earth-400 text-xs font-bold tracking-[0.28em] uppercase">
-                Verified Model Dossier · {ledger.modelYear} · {van.maker}
-              </p>
-              <Link
-                href={`/compare?vans=${slug},${comparePartner}`}
-                className="px-4 py-2 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
-              >
-                Compare Side-by-Side &rarr;
-              </Link>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              {/* Left Column: Headline, Pill Row, Intro & Actions */}
+              <div className="lg:col-span-7">
+                <p className="font-display text-earth-400 text-xs font-bold tracking-[0.28em] uppercase mb-3">
+                  Verified Model Dossier · {ledger.modelYear} · {van.maker}
+                </p>
+
+                <h1 className="font-display font-black text-3xl md:text-5xl text-sand-100 leading-tight mb-2">
+                  {van.maker} {van.name}
+                </h1>
+                <p className="text-sand-400 text-sm md:text-base tracking-wide mb-5">
+                  {content.tagline}
+                </p>
+
+                <div className="mb-6">
+                  <SpecPillRow
+                    surface="dark"
+                    items={[
+                      {
+                        icon: "drive",
+                        label: van.drive,
+                        highlight: van.has4x4,
+                      },
+                      {
+                        icon: "winter",
+                        label: van.winterRating,
+                        highlight: van.winterRating === "Four-season",
+                      },
+                      {
+                        icon: "sleeps",
+                        label: `Sleeps ${van.sleepsDisplay}`,
+                      },
+                      {
+                        icon: "garage",
+                        label: telemetry.garageShort,
+                      },
+                    ]}
+                  />
+                </div>
+
+                <p className="article-intro text-sand-200 text-base md:text-lg leading-relaxed border-l-4 border-earth-600 pl-5 mb-6">
+                  <RichText text={content.intro} />
+                </p>
+
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href={`/compare?vans=${slug},${comparePartner}`}
+                    className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors"
+                  >
+                    Compare Side-by-Side &rarr;
+                  </Link>
+                  <Link
+                    href={`/for-sale?model=${slug}#buyer-alert`}
+                    className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-sand-200 rounded-lg transition-colors"
+                  >
+                    Set Buyer Alert
+                  </Link>
+                </div>
+              </div>
+
+              {/* Right Column: Prominent Visual Hero Art + Telemetry Gauges */}
+              <div className="lg:col-span-5 bg-charcoal-950/80 border border-charcoal-700 rounded-2xl p-4 shadow-lg">
+                <VanVisualHeader
+                  modelId={slug}
+                  fallbackChassis={van.chassis}
+                  aspect="16/10"
+                  priority
+                  showCaption
+                  className="rounded-xl overflow-hidden"
+                />
+
+                <div className="mt-4 pt-4 border-t border-charcoal-800 space-y-3">
+                  <SpecMeterBar
+                    label="Verified Base Price"
+                    icon="price"
+                    valueText={van.priceRange}
+                    numericValue={telemetry.priceUsd}
+                    maxValue={315000}
+                    tone="earth"
+                    surface="dark"
+                  />
+                  <SpecMeterBar
+                    label="House Power"
+                    icon="power"
+                    valueText={telemetry.batteryShort}
+                    numericValue={telemetry.batteryKwh}
+                    maxValue={17}
+                    tone="forest"
+                    surface="dark"
+                  />
+                  <SpecMeterBar
+                    label="Fresh Water"
+                    icon="water"
+                    valueText={telemetry.freshShort}
+                    numericValue={telemetry.freshGal}
+                    maxValue={40}
+                    tone="forest"
+                    surface="dark"
+                  />
+                </div>
+              </div>
             </div>
-
-            <h1 className="font-display font-black text-3xl md:text-5xl text-sand-100 leading-tight mb-3">
-              {van.maker} {van.name}
-            </h1>
-            <p className="text-sand-400 text-sm tracking-wide mb-6">
-              {content.tagline}
-            </p>
-
-            {/* Quick Verified Fact Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-charcoal-950/70 border border-charcoal-700 rounded-xl p-4 mb-8">
-              <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500">
-                  Base Price
-                </p>
-                <p className="text-earth-300 font-semibold text-sm mt-0.5">
-                  {van.priceRange}
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500">
-                  Drivetrain
-                </p>
-                <p className="text-sand-100 font-semibold text-sm mt-0.5">
-                  {van.drive}
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500">
-                  Sleeps
-                </p>
-                <p className="text-sand-100 font-semibold text-sm mt-0.5">
-                  {van.sleepsDisplay}
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500">
-                  Cold-Weather
-                </p>
-                <p className="text-sand-100 font-semibold text-sm mt-0.5">
-                  {van.winterRating}
-                </p>
-              </div>
-            </div>
-
-            <p className="article-intro text-sand-200 text-lg leading-relaxed border-l-4 border-earth-700 pl-5">
-              <RichText text={content.intro} />
-            </p>
           </div>
         </header>
 
-        {/* Cleared manufacturer photography only when model-specific photo exists on disk */}
-        {clearedPhoto && (
-          <figure className="max-w-4xl mx-auto px-6 pt-10">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={clearedPhoto.src}
-              alt={clearedPhoto.alt}
-              className="w-full h-auto rounded-xl border border-charcoal-700"
-            />
-            <figcaption className="text-xs text-sand-500 mt-2">
-              {clearedPhoto.caption}
-            </figcaption>
-          </figure>
-        )}
-
-        <div className="max-w-4xl mx-auto px-6 py-12">
-          <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-5">
-            Who is the {van.name} for?
-          </h2>
-          {content.whoFor.map((para, i) => (
-            <p key={i} className="text-sand-300 leading-relaxed my-4">
-              <RichText text={para} />
-            </p>
-          ))}
-          <ul className="space-y-2 my-6">
-            {van.bestFor.map((item, i) => (
-              <li
+        {/* ─── Band 2: Warm Sunlit Sand Fit Profile & Verified Specification Ledger ─── */}
+        <section className="bg-sand-100 text-charcoal-950 border-b border-sand-300 py-14 px-6">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="font-display font-black text-2xl md:text-3xl text-charcoal-950 mb-4">
+              Who is the {van.name} for?
+            </h2>
+            {content.whoFor.map((para, i) => (
+              <p
                 key={i}
-                className="flex gap-3 text-sand-300 text-sm leading-relaxed"
+                className="text-charcoal-800 leading-relaxed my-3.5 text-base"
               >
-                <span className="text-earth-500 mt-0.5 shrink-0">+</span>
-                <span>{item}</span>
-              </li>
+                <RichText text={para} />
+              </p>
             ))}
-          </ul>
+            <div className="flex flex-wrap gap-2 my-6">
+              {van.bestFor.map((item, i) => (
+                <span
+                  key={i}
+                  className="inline-flex items-center gap-1.5 bg-white border border-sand-300 rounded-lg px-3 py-1.5 text-charcoal-900 text-sm font-medium shadow-2xs"
+                >
+                  <span className="text-earth-700 font-bold">+</span>
+                  <span>{item}</span>
+                </span>
+              ))}
+            </div>
 
-          <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mt-14 mb-5">
-            What are the {van.name}&apos;s verified specifications?
-          </h2>
-          <p className="text-sand-300 leading-relaxed mb-6">
-            Every figure below is the manufacturer&apos;s published number,
-            recorded in our fact ledger with its primary source. Where a figure
-            comes from a dealer sticker because the manufacturer omits it, the
-            source column states that openly.
-          </p>
-          <div className="border border-charcoal-700 rounded-lg overflow-hidden">
-            <table className="w-full text-sm">
-              <tbody className="divide-y divide-charcoal-700">
-                {startingPrice && (
-                  <tr className="bg-charcoal-800/60">
-                    <td className="py-3 px-4 text-sand-400 font-medium w-2/5 align-top">
-                      Starting price
-                    </td>
-                    <td className="py-3 px-4 text-sand-100 font-semibold align-top">
-                      ${startingPrice.toLocaleString("en-US")}
-                      <span className="block text-xs font-normal text-sand-400 mt-0.5">
-                        Base MSRP, before options
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 text-right align-top">
-                      <a
-                        href={priceSourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-earth-400 hover:text-earth-300 whitespace-nowrap"
-                      >
-                        {priceIsManufacturer
-                          ? `${van.maker} ↗`
-                          : "Dealer listing ↗"}
-                      </a>
-                    </td>
-                  </tr>
-                )}
-                {specRows.map(({ key, label, attr }) => (
-                  <tr key={key} className="bg-charcoal-800/30">
-                    <td className="py-3 px-4 text-sand-400 font-medium align-top">
-                      {label}
-                    </td>
-                    <td className="py-3 px-4 text-sand-200 align-top">
-                      {formatValue(attr)}
-                    </td>
-                    <td className="py-3 px-4 text-right align-top">
-                      <a
-                        href={attr.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs text-earth-400 hover:text-earth-300 whitespace-nowrap"
-                      >
-                        {isManufacturerSource(attr.sourceType)
-                          ? `${van.maker} ↗`
-                          : "Dealer listing ↗"}
-                      </a>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <h2 className="font-display font-black text-2xl md:text-3xl text-charcoal-950 mt-12 mb-3">
+              What are the {van.name}&apos;s verified specifications?
+            </h2>
+            <p className="text-charcoal-700 leading-relaxed mb-6 text-sm md:text-base">
+              Every figure below is the manufacturer&apos;s published number,
+              recorded in our fact ledger with its primary source. Where a figure
+              comes from a dealer sticker because the manufacturer omits it, the
+              source column states that openly.
+            </p>
+
+            <div className="bg-white border border-sand-300 rounded-2xl overflow-hidden shadow-sm">
+              <table className="w-full text-sm">
+                <tbody className="divide-y divide-sand-200">
+                  {startingPrice && (
+                    <tr className="bg-earth-100/45">
+                      <td className="py-3.5 px-4 text-charcoal-700 font-semibold w-2/5 align-top">
+                        Starting price
+                      </td>
+                      <td className="py-3.5 px-4 text-charcoal-950 font-bold align-top">
+                        ${startingPrice.toLocaleString("en-US")}
+                        <span className="block text-xs font-normal text-charcoal-600 mt-0.5">
+                          Base MSRP, before options
+                        </span>
+                      </td>
+                      <td className="py-3.5 px-4 text-right align-top">
+                        <a
+                          href={priceSourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-semibold text-earth-800 hover:text-charcoal-950 underline whitespace-nowrap"
+                        >
+                          {priceIsManufacturer
+                            ? `${van.maker} ↗`
+                            : "Dealer listing ↗"}
+                        </a>
+                      </td>
+                    </tr>
+                  )}
+                  {specRows.map(({ key, label, attr }, idx) => (
+                    <tr
+                      key={key}
+                      className={idx % 2 === 0 ? "bg-white" : "bg-sand-100/50"}
+                    >
+                      <td className="py-3 px-4 text-charcoal-700 font-medium align-top">
+                        {label}
+                      </td>
+                      <td className="py-3 px-4 text-charcoal-950 font-medium align-top">
+                        {formatValue(attr)}
+                      </td>
+                      <td className="py-3 px-4 text-right align-top">
+                        <a
+                          href={attr.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-semibold text-earth-800 hover:text-charcoal-950 underline whitespace-nowrap"
+                        >
+                          {isManufacturerSource(attr.sourceType)
+                            ? `${van.maker} ↗`
+                            : "Dealer listing ↗"}
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <p className="text-xs text-charcoal-600 mt-3 font-medium">
+              Specs verified {formatDate(content.verifiedDate)} against{" "}
+              {van.maker}&apos;s published data.
+            </p>
+            {dealerSourced.length > 0 && (
+              <p className="text-xs text-charcoal-600 mt-2 leading-relaxed">
+                Honesty note: {van.maker} does not publish a figure for{" "}
+                {dealerSourced.map((r) => r.label.toLowerCase()).join(", ")}. The
+                value shown comes from dealer spec sheets and is labeled as such,
+                never presented as a manufacturer figure.
+              </p>
+            )}
+            {ledgerNotes.map((a) => (
+              <p
+                key={a.attribute}
+                className="text-xs text-charcoal-600 mt-2 leading-relaxed"
+              >
+                {a.note}
+              </p>
+            ))}
           </div>
-          <p className="text-xs text-sand-500 mt-3">
-            Specs verified {formatDate(content.verifiedDate)} against{" "}
-            {van.maker}&apos;s published data.
-          </p>
-          {dealerSourced.length > 0 && (
-            <p className="text-xs text-sand-500 mt-2 leading-relaxed">
-              Honesty note: {van.maker} does not publish a figure for{" "}
-              {dealerSourced.map((r) => r.label.toLowerCase()).join(", ")}. The
-              value shown comes from dealer spec sheets and is labeled as such,
-              never presented as a manufacturer figure.
-            </p>
-          )}
-          {ledgerNotes.map((a) => (
-            <p
-              key={a.attribute}
-              className="text-xs text-sand-500 mt-2 leading-relaxed"
-            >
-              {a.note}
-            </p>
-          ))}
+        </section>
 
-          <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mt-14 mb-5">
+        {/* ─── Band 3: Pricing Story, Strengths/Trade-Offs, FAQs & Buyer Alerts ─── */}
+        <div className="max-w-4xl mx-auto px-6 py-14">
+          <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-5">
             What does the {van.name} actually cost?
           </h2>
           <p className="text-sand-300 leading-relaxed">
@@ -502,7 +549,7 @@ export default async function ModelPage({
             Where does the {van.name} shine, and where does it compromise?
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-charcoal-800 border border-charcoal-700 rounded-lg p-6">
+            <div className="bg-charcoal-800 border border-charcoal-700 rounded-xl p-6">
               <p className="font-display font-bold text-sm tracking-wider text-earth-400 uppercase mb-4">
                 Strengths
               </p>
@@ -518,7 +565,7 @@ export default async function ModelPage({
                 ))}
               </ul>
             </div>
-            <div className="bg-charcoal-800 border border-charcoal-700 rounded-lg p-6">
+            <div className="bg-charcoal-800 border border-charcoal-700 rounded-xl p-6">
               <p className="font-display font-bold text-sm tracking-wider text-sand-400 uppercase mb-4">
                 Trade-offs
               </p>
@@ -546,7 +593,7 @@ export default async function ModelPage({
               {content.faqs.map((faq, i) => (
                 <div
                   key={i}
-                  className="bg-charcoal-800 border border-charcoal-700 rounded-lg p-5"
+                  className="bg-charcoal-800 border border-charcoal-700 rounded-xl p-5"
                 >
                   <h3 className="font-display font-bold text-base text-sand-100 mb-2">
                     <RichText text={faq.question} />
@@ -622,7 +669,7 @@ export default async function ModelPage({
             </div>
           </section>
 
-          <div className="bg-charcoal-800 border border-charcoal-600 rounded-lg p-6 mb-12">
+          <div className="bg-charcoal-800 border border-charcoal-600 rounded-xl p-6 mb-12">
             <p className="font-display font-bold text-xs tracking-[0.2em] uppercase text-earth-400 mb-2">
               Head-to-Head Spec Matrix
             </p>
@@ -661,7 +708,7 @@ export default async function ModelPage({
                     <Link
                       key={rel.slug}
                       href={`/blog/${rel.slug}`}
-                      className="group bg-charcoal-800 border border-charcoal-600 hover:border-earth-700 rounded-lg p-5 flex flex-col transition-colors"
+                      className="group bg-charcoal-800 border border-charcoal-600 hover:border-earth-700 rounded-xl p-5 flex flex-col transition-colors"
                     >
                       <span className="font-display text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded w-fit mb-3 text-sand-400 bg-charcoal-700">
                         {rel.category}

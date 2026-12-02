@@ -33,8 +33,6 @@ export const metadata: Metadata = buildPageMetadata({
 export default function MarketPage() {
   const awdVerifiedIds = vans.filter((v) => v.has4x4).map((v) => v.id);
 
-  // Link all 12 models with full guides internally to /models/[slug];
-  // listed-only models point to their official manufacturer URL.
   const marketItems = MARKET.flatMap((b) =>
     b.models.map((m) => ({
       name: `${b.brand} ${m.name}`,
@@ -93,8 +91,9 @@ export default function MarketPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <div className="pt-20 bg-charcoal-900 min-h-screen">
+        {/* Band 1: Dark Editorial Header */}
         <header className="border-b border-charcoal-700 py-16 px-6 bg-gradient-to-b from-charcoal-950 to-charcoal-900">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <nav className="flex items-center gap-2 text-xs text-sand-500 mb-6">
               <Link href="/" className="hover:text-earth-400 transition-colors">
                 Home
@@ -119,66 +118,79 @@ export default function MarketPage() {
           </div>
         </header>
 
-        <div className="max-w-4xl mx-auto px-6 py-12">
-          <div className="flex flex-wrap gap-6 text-sm text-sand-300 border border-charcoal-700 rounded-lg p-5 mb-10 bg-charcoal-800/50">
-            <p>
-              <span className="font-display text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded text-earth-300 bg-earth-900/40 border border-earth-700 mr-2">
-                Full comparison
-              </span>
-              Fact-checked against manufacturer sources. Available in our{" "}
-              <Link href="/compare" className="text-earth-400 underline">
-                side-by-side spec engine
-              </Link>{" "}
-              and{" "}
-              <Link href="/find-my-van" className="text-earth-400 underline">
-                8-question match quiz
+        {/* Band 2: Warm Sunlit Sand 81-Model Directory */}
+        <section className="bg-sand-100 text-charcoal-950 border-b border-sand-300 py-12 px-6">
+          <div className="max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-charcoal-800 border border-sand-300 rounded-2xl p-5 mb-8 bg-white shadow-xs">
+              <p className="leading-relaxed">
+                <span className="font-display text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded text-forest-900 bg-forest-900/10 border border-forest-700/35 mr-2">
+                  Full Dossier
+                </span>
+                Fact-checked against manufacturer sources. Available in our{" "}
+                <Link
+                  href="/compare"
+                  className="text-earth-800 font-semibold underline"
+                >
+                  side-by-side spec engine
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href="/find-my-van"
+                  className="text-earth-800 font-semibold underline"
+                >
+                  8-question match quiz
+                </Link>
+                .
+              </p>
+              <p className="leading-relaxed">
+                <span className="font-display text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded text-charcoal-700 bg-sand-200 border border-sand-300 mr-2">
+                  Listed
+                </span>
+                On sale now, awaiting full fact-ledger verification. We never
+                publish unverified specifications—only confirmed basics and the
+                builder&apos;s official site.
+              </p>
+            </div>
+
+            <MarketDirectory
+              brands={MARKET}
+              verifiedIds={MODEL_PAGE_SLUGS}
+              awdVerifiedIds={awdVerifiedIds}
+            />
+          </div>
+        </section>
+
+        {/* Band 3: Dark Charcoal Verification Queue & Compare Request */}
+        <section className="bg-charcoal-900 py-16 px-6">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-4">
+              Compare two vans or request the next verification
+            </h2>
+            <p className="text-sand-300 leading-relaxed mb-6 max-w-3xl">
+              Pick any two vans from the 81-model index. If both already carry
+              verified fact ledgers, click{" "}
+              <strong className="text-sand-100">Compare Side-by-Side</strong> to
+              open their head-to-head spec matrix immediately. Otherwise, add
+              the matchup to our verification queue.
+            </p>
+            <CompareRequest />
+
+            <p className="text-sm text-sand-400 leading-relaxed mt-12">
+              Deliberately excluded from the new-van index: discontinued models
+              such as the Winnebago Boldt and Pleasure-Way Tofino (covered for
+              used-market buyers in our{" "}
+              <Link href="/blog" className="text-earth-400 underline">
+                articles
+              </Link>
+              ), and Class B+ motorhomes built on wider cutaway chassis rather
+              than true cargo-van bodies. How we verify every number:{" "}
+              <Link href="/about" className="text-earth-400 underline">
+                read our editorial verification rule
               </Link>
               .
             </p>
-            <p>
-              <span className="font-display text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded text-sand-400 bg-charcoal-700 mr-2">
-                Listed
-              </span>
-              On sale now, awaiting full fact-ledger verification. We never
-              publish unverified specifications—only confirmed basics and the
-              builder&apos;s official site.
-            </p>
           </div>
-
-          {/* Client-side instant filter bar + full 81-model SSR list */}
-          <MarketDirectory
-            brands={MARKET}
-            verifiedIds={MODEL_PAGE_SLUGS}
-            awdVerifiedIds={awdVerifiedIds}
-          />
-
-          <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mt-16 mb-4">
-            Compare two vans or request the next verification
-          </h2>
-          <p className="text-sand-300 leading-relaxed mb-6 max-w-3xl">
-            Pick any two vans from the 81-model index. If both already carry
-            verified fact ledgers, click{" "}
-            <strong className="text-sand-100">Compare Side-by-Side</strong> to
-            open their head-to-head spec matrix immediately. Otherwise, add the
-            matchup to our verification queue.
-          </p>
-          <CompareRequest />
-
-          <p className="text-sm text-sand-400 leading-relaxed mt-12">
-            Deliberately excluded from the new-van index: discontinued models
-            such as the Winnebago Boldt and Pleasure-Way Tofino (covered for
-            used-market buyers in our{" "}
-            <Link href="/blog" className="text-earth-400 underline">
-              articles
-            </Link>
-            ), and Class B+ motorhomes built on wider cutaway chassis rather
-            than true cargo-van bodies. How we verify every number:{" "}
-            <Link href="/about" className="text-earth-400 underline">
-              read our editorial verification rule
-            </Link>
-            .
-          </p>
-        </div>
+        </section>
       </div>
     </>
   );

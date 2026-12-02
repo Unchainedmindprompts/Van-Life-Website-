@@ -3,15 +3,28 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { COMPARE_PROFILES } from "@/lib/compare-data";
+import VanVisualHeader from "@/components/VanVisualHeader";
+import {
+  SpecIcon,
+  SpecMeterBar,
+  SpecPillRow,
+  getVerifiedTelemetry,
+  type SpecIconKind,
+} from "@/components/SpecTelemetry";
 
 interface CheckerOption {
   id: string;
   label: string;
+  shortName: string;
   group: "Verified Current Lineup" | "Used / Custom Reference";
   baselinePriceUsd: number | null;
   baselinePriceLabel: string;
   baselinePriceNote: string;
   verifiedDate: string;
+  driveShort: string;
+  hasAwd: boolean;
+  winterShort: string;
+  sleepsShort: string;
   chassisAndDrive: string;
   houseBattery: string;
   waterAndToilet: string;
@@ -57,17 +70,24 @@ function buildVerifiedOptions(): CheckerOption[] {
     return {
       id: v.id,
       label: `${v.maker} ${v.name} (${p.modelYear} Verified Baseline)`,
+      shortName: `${v.maker} ${v.name}`,
       group: "Verified Current Lineup",
       baselinePriceUsd: v.priceFrom,
       baselinePriceLabel: v.msrp,
       baselinePriceNote: v.priceNote,
       verifiedDate: v.verifiedDate,
+      driveShort: v.drive,
+      hasAwd: v.has4x4,
+      winterShort: v.winterRating,
+      sleepsShort: `Sleeps ${v.sleepingCapacity}${
+        v.sleepsMax > v.sleepingCapacity ? `–${v.sleepsMax}` : ""
+      }`,
       chassisAndDrive: `${p.specs.chassis.text} · ${p.specs.drivetrain.text}`,
       houseBattery: `${p.specs.houseBattery.text}${
         p.specs.inverter.unpublished ? "" : ` · Inverter: ${p.specs.inverter.text}`
       }`,
       waterAndToilet: `Fresh: ${p.specs.freshWater.text} · Gray: ${p.specs.grayWater.text} · ${p.specs.wasteCapacity.text}`,
-      lengthAndHeight: `Length: ${p.specs.exteriorLength.text} · Roof Height: ${p.specs.exteriorHeight.text}`,
+      lengthAndHeight: `Length: ${p.specs.exteriorLength.text} · Roof: ${p.specs.exteriorHeight.text}`,
       winterHardware: `${p.specs.winterCapability.text} — ${
         p.specs.winterCapability.subtext ?? v.winterNote
       }`,
@@ -89,12 +109,17 @@ function buildVerifiedOptions(): CheckerOption[] {
     {
       id: "used-winnebago-boldt",
       label: "Used Winnebago Boldt 70KL / 70BL (2019–2023 Discontinued)",
+      shortName: "Winnebago Boldt 70KL / 70BL",
       group: "Used / Custom Reference",
       baselinePriceUsd: null,
       baselinePriceLabel: "Discontinued after 2023 (Used Market Only)",
       baselinePriceNote:
         "Winnebago ended Boldt production after MY 2023; evaluate asking price against Pure3 58V lithium pack health and new 170\" Sprinter coaches ($236,822+ Galleria / $290,400 Terreno).",
       verifiedDate: "2026-12-01",
+      driveShort: "RWD / 4x4",
+      hasAwd: true,
+      winterShort: "Four-season",
+      sleepsShort: "Sleeps 2–3",
       chassisAndDrive:
         "Mercedes-Benz Sprinter 3500 EXT (170\" WB) · RWD standard, selectable 4x4 w/ Low Range optional",
       houseBattery:
@@ -102,7 +127,7 @@ function buildVerifiedOptions(): CheckerOption[] {
       waterAndToilet:
         "Enclosed wet bath (rear bath on 70KL; mid-bath on 70BL) · Inside-envelope plumbing",
       lengthAndHeight:
-        "~24 ft extended Sprinter class · Measure exact roof height w/ Coleman-Mach A/C (requires 12-ft RV door for safe margin)",
+        "~24 ft extended Sprinter class · Measure exact roof height w/ Coleman-Mach A/C (12-ft RV door benchmark)",
       winterHardware:
         "Heavy four-season cabin insulation, dual-pane acrylic windows, Truma Combi Eco Plus",
       sleepingCapacity:
@@ -122,6 +147,7 @@ function buildVerifiedOptions(): CheckerOption[] {
     {
       id: "custom-sportsmobile-sprinter-170",
       label: "Custom Sportsmobile Sprinter 170 EXT / 144 Conversion",
+      shortName: "Sportsmobile Sprinter Custom",
       group: "Used / Custom Reference",
       baselinePriceUsd: 164400,
       baselinePriceLabel:
@@ -129,6 +155,10 @@ function buildVerifiedOptions(): CheckerOption[] {
       baselinePriceNote:
         "Sportsmobile quotes conversions excluding the base van ($75,000–$120,000 Sprinter conversion range; worked complete Sprinter EB diesel AWD example totals $164,400 before TT&L).",
       verifiedDate: "2026-11-05",
+      driveShort: "RWD / 4x4 / AWD",
+      hasAwd: true,
+      winterShort: "Custom per-client",
+      sleepsShort: "Sleeps 2–4",
       chassisAndDrive:
         "Mercedes-Benz Sprinter 144\", 170\", or 170\" EXT · RWD, 2015–2022 4x4, or 2023+ AWD",
       houseBattery:
@@ -168,6 +198,8 @@ export default function MarketplaceSpecChecker() {
     () => options.find((o) => o.id === selectedId) ?? options[0],
     [options, selectedId]
   );
+
+  const telemetry = useMemo(() => getVerifiedTelemetry(current.id), [current.id]);
 
   const parsedAsking = useMemo(() => {
     const digits = askingInput.replace(/[^0-9]/g, "");
@@ -211,7 +243,7 @@ export default function MarketplaceSpecChecker() {
 
   async function handleCopyQuestions() {
     const text = [
-      `Hi! Interested in your ${current.label.replace(/\s*\([^)]*\)/, "")} listing—could you share a few quick details?`,
+      `Hi! Interested in your ${current.shortName} listing—could you share a few quick details?`,
       "",
       ...current.questions,
     ].join("\n");
@@ -224,39 +256,77 @@ export default function MarketplaceSpecChecker() {
     }
   }
 
+  const specTiles: {
+    icon: SpecIconKind;
+    title: string;
+    value: string;
+  }[] = [
+    {
+      icon: "drive",
+      title: "Chassis & Drivetrain",
+      value: current.chassisAndDrive,
+    },
+    {
+      icon: "power",
+      title: "House Battery & Inverter",
+      value: current.houseBattery,
+    },
+    {
+      icon: "water",
+      title: "Water & Toilet Split",
+      value: current.waterAndToilet,
+    },
+    {
+      icon: "garage",
+      title: "Length & Roof Clearance",
+      value: current.lengthAndHeight,
+    },
+    {
+      icon: "winter",
+      title: "4-Season Plumbing",
+      value: current.winterHardware,
+    },
+    {
+      icon: "sleeps",
+      title: "Sleep Rating",
+      value: `Sleeps ${current.sleepingCapacity}`,
+    },
+  ];
+
   return (
     <section
       id="spec-checker"
-      className="py-14 px-6 bg-charcoal-950 border-y border-charcoal-700 scroll-mt-20"
+      className="py-16 px-6 bg-sand-100 text-charcoal-950 border-y border-sand-300 scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto">
         <div className="max-w-3xl mb-8">
-          <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400 mb-2">
-            Free Buyer Due-Diligence Tool
+          <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-800 mb-2">
+            Free Buyer Inspection Clipboard
           </p>
-          <h2 className="font-display font-black text-2xl md:text-4xl text-sand-100 leading-tight mb-3">
+          <h2 className="font-display font-black text-2xl md:text-4xl text-charcoal-950 leading-tight mb-3">
             Spotted a Class B Van on Facebook Marketplace or a Dealer Lot? Pull
             the Real Factory Specs &amp; 5 Red-Flag Questions.
           </h2>
-          <p className="text-sand-300 text-sm md:text-base leading-relaxed">
+          <p className="text-charcoal-800 text-sm md:text-base leading-relaxed">
             Facebook Marketplace forces camper vans into passenger-car dropdowns—hiding
             lithium kWh, fresh/gray tank splits, exterior roof height, and winter
             plumbing. Pick the model below and enter the seller&apos;s asking price
-            to see our manufacturer-verified baseline immediately.
+            to benchmark it immediately.
           </p>
         </div>
 
-        <div className="bg-charcoal-900 border border-charcoal-700 rounded-2xl p-6 md:p-8">
+        {/* Crisp White Inspection Clipboard */}
+        <div className="bg-white border border-sand-300 rounded-2xl p-6 md:p-8 shadow-sm">
           {/* Controls */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5 mb-7">
             <label className="md:col-span-7 block">
-              <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
+              <span className="block font-display text-xs font-bold tracking-widest uppercase text-charcoal-800 mb-2">
                 1. Select Class B Model
               </span>
               <select
                 value={selectedId}
                 onChange={(e) => setSelectedId(e.target.value)}
-                className="w-full bg-charcoal-950 border border-charcoal-600 rounded-lg px-4 py-3 text-sand-100 text-sm font-medium focus:border-earth-500 focus:outline-none"
+                className="w-full bg-sand-100 border border-sand-400 rounded-lg px-4 py-3 text-charcoal-950 text-sm font-semibold focus:border-earth-700 focus:outline-none"
               >
                 <optgroup label="12 Manufacturer-Verified Current Models">
                   {options
@@ -280,7 +350,7 @@ export default function MarketplaceSpecChecker() {
             </label>
 
             <label className="md:col-span-5 block">
-              <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
+              <span className="block font-display text-xs font-bold tracking-widest uppercase text-charcoal-800 mb-2">
                 2. Seller&apos;s Asking Price (Optional)
               </span>
               <input
@@ -289,43 +359,106 @@ export default function MarketplaceSpecChecker() {
                 value={askingInput}
                 onChange={(e) => setAskingInput(e.target.value)}
                 placeholder="e.g. $179,500"
-                className="w-full bg-charcoal-950 border border-charcoal-600 rounded-lg px-4 py-3 text-sand-100 text-sm placeholder:text-sand-500 focus:border-earth-500 focus:outline-none"
+                className="w-full bg-sand-100 border border-sand-400 rounded-lg px-4 py-3 text-charcoal-950 text-sm font-semibold placeholder:text-charcoal-600/60 focus:border-earth-700 focus:outline-none"
               />
             </label>
           </div>
 
-          {/* Price Baseline vs Asking Banner */}
-          <div
-            className={`rounded-xl border p-5 mb-7 ${
-              priceDelta?.tone === "savings"
-                ? "bg-forest-900/25 border-forest-700/70"
-                : priceDelta?.tone === "above"
-                  ? "bg-earth-900/25 border-earth-600/70"
-                  : "bg-charcoal-800/80 border-charcoal-600"
-            }`}
-          >
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          {/* Visual Header + Price Baseline & Telemetry Gauges */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-7">
+            <div className="lg:col-span-5">
+              <VanVisualHeader
+                modelId={current.id}
+                aspect="16/10"
+                className="rounded-xl overflow-hidden border border-sand-300 shadow-xs"
+              />
+            </div>
+
+            <div
+              className={`lg:col-span-7 rounded-xl border p-5 flex flex-col justify-between ${
+                priceDelta?.tone === "savings"
+                  ? "bg-forest-900/10 border-forest-700/40"
+                  : priceDelta?.tone === "above"
+                    ? "bg-earth-100/85 border-earth-500/60"
+                    : "bg-sand-100 border-sand-300"
+              }`}
+            >
               <div>
-                <p className="font-display text-[11px] font-bold tracking-widest uppercase text-earth-400 mb-1">
-                  Verified New Baseline (Checked {current.verifiedDate})
-                </p>
-                <p className="font-display font-black text-lg md:text-xl text-sand-100">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <p className="font-display text-[11px] font-bold tracking-widest uppercase text-earth-800">
+                    Verified New Baseline (Checked {current.verifiedDate})
+                  </p>
+                  <SpecPillRow
+                    surface="light"
+                    items={[
+                      {
+                        icon: "drive",
+                        label: current.driveShort,
+                        highlight: current.hasAwd,
+                      },
+                      {
+                        icon: "winter",
+                        label: current.winterShort,
+                        highlight: current.winterShort === "Four-season",
+                      },
+                      { icon: "sleeps", label: current.sleepsShort },
+                    ]}
+                  />
+                </div>
+
+                <p className="font-display font-black text-lg md:text-2xl text-charcoal-950 leading-snug">
                   {priceDelta ? priceDelta.headline : current.baselinePriceLabel}
                 </p>
-                <p className="text-xs text-sand-300 mt-1.5 leading-relaxed">
+                <p className="text-xs text-charcoal-700 mt-1.5 leading-relaxed">
                   {priceDelta ? priceDelta.detail : current.baselinePriceNote}
                 </p>
+
+                {/* Visual Telemetry Gauges */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 pt-4 border-t border-sand-300/90">
+                  <SpecMeterBar
+                    label="House Power"
+                    icon="power"
+                    valueText={telemetry.batteryShort}
+                    numericValue={telemetry.batteryKwh}
+                    maxValue={17}
+                    tone="forest"
+                    surface="light"
+                  />
+                  <SpecMeterBar
+                    label="Fresh Water"
+                    icon="water"
+                    valueText={telemetry.freshShort}
+                    numericValue={telemetry.freshGal}
+                    maxValue={40}
+                    tone="forest"
+                    surface="light"
+                  />
+                  <SpecMeterBar
+                    label="Base Price"
+                    icon="price"
+                    valueText={
+                      current.baselinePriceUsd
+                        ? `$${current.baselinePriceUsd.toLocaleString("en-US")}`
+                        : "Used Only"
+                    }
+                    numericValue={current.baselinePriceUsd}
+                    maxValue={315000}
+                    tone="earth"
+                    surface="light"
+                  />
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2.5 shrink-0">
+
+              <div className="flex flex-wrap gap-2.5 mt-5">
                 <Link
                   href={current.compareHref}
-                  className="px-4 py-2.5 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
+                  className="px-4 py-2.5 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950 hover:bg-earth-800 text-sand-100 rounded-lg transition-colors"
                 >
                   Compare Rivals &rarr;
                 </Link>
                 <Link
                   href={current.dossierHref}
-                  className="px-4 py-2.5 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950 hover:bg-charcoal-800 border border-charcoal-600 text-sand-200 rounded transition-colors"
+                  className="px-4 py-2.5 text-xs font-display font-bold tracking-wider uppercase bg-white hover:bg-sand-200 border border-sand-400 text-charcoal-950 rounded-lg transition-colors"
                 >
                   {current.dossierLabel}
                 </Link>
@@ -333,95 +466,71 @@ export default function MarketplaceSpecChecker() {
             </div>
           </div>
 
-          {/* 6 Critical Specs Facebook Leaves Blank */}
-          <div className="mb-8">
-            <h3 className="font-display font-bold text-xs tracking-[0.22em] uppercase text-sand-400 mb-4">
+          {/* 6 Critical Specs Facebook Leaves Blank (Compact Icon Grid) */}
+          <div className="mb-6">
+            <h3 className="font-display font-bold text-xs tracking-[0.22em] uppercase text-charcoal-700 mb-3">
               The 6 Critical Specs Facebook Marketplace Leaves Blank
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div className="bg-charcoal-800/70 border border-charcoal-700 rounded-xl p-4">
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-1">
-                  Chassis &amp; Drivetrain
-                </p>
-                <p className="text-sm text-sand-100 font-medium leading-snug">
-                  {current.chassisAndDrive}
-                </p>
-              </div>
-              <div className="bg-charcoal-800/70 border border-charcoal-700 rounded-xl p-4">
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-1">
-                  House Battery &amp; Inverter
-                </p>
-                <p className="text-sm text-sand-100 font-medium leading-snug">
-                  {current.houseBattery}
-                </p>
-              </div>
-              <div className="bg-charcoal-800/70 border border-charcoal-700 rounded-xl p-4">
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-1">
-                  Water &amp; Toilet Architecture
-                </p>
-                <p className="text-sm text-sand-100 font-medium leading-snug">
-                  {current.waterAndToilet}
-                </p>
-              </div>
-              <div className="bg-charcoal-800/70 border border-charcoal-700 rounded-xl p-4">
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-1">
-                  Length &amp; Roof Height Status
-                </p>
-                <p className="text-sm text-sand-100 font-medium leading-snug">
-                  {current.lengthAndHeight}
-                </p>
-              </div>
-              <div className="bg-charcoal-800/70 border border-charcoal-700 rounded-xl p-4">
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-1">
-                  Winter / 4-Season Hardware
-                </p>
-                <p className="text-sm text-sand-100 font-medium leading-snug">
-                  {current.winterHardware}
-                </p>
-              </div>
-              <div className="bg-charcoal-800/70 border border-charcoal-700 rounded-xl p-4">
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-1">
-                  Manufacturer Sleep Rating
-                </p>
-                <p className="text-sm text-sand-100 font-medium leading-snug">
-                  Sleeps {current.sleepingCapacity}
-                </p>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              {specTiles.map((tile) => (
+                <div
+                  key={tile.title}
+                  className="bg-sand-100/75 border border-sand-300 rounded-xl p-3.5"
+                >
+                  <p className="inline-flex items-center gap-1.5 font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 mb-1">
+                    <SpecIcon
+                      kind={tile.icon}
+                      className="w-3.5 h-3.5 text-earth-700"
+                    />
+                    <span>{tile.title}</span>
+                  </p>
+                  <p className="text-xs md:text-sm text-charcoal-900 font-medium leading-snug">
+                    {tile.value}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
 
-          {/* 5 Copy-Paste Messenger Questions */}
-          <div className="bg-charcoal-950 border border-charcoal-700 rounded-xl p-5 md:p-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-              <div>
-                <h3 className="font-display font-bold text-sm uppercase tracking-wider text-sand-100">
-                  5 Seller Due-Diligence Questions for Facebook Messenger
-                </h3>
-                <p className="text-xs text-sand-400 mt-0.5">
-                  Tailored to this model&apos;s chassis, battery architecture,
-                  and floor-plan traps.
-                </p>
+          {/* Expandable Native <details> Drawer + 1-Click Copy Button */}
+          <div className="rounded-xl border border-sand-300 bg-sand-100/80 p-4 md:p-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="text-xs text-charcoal-700">
+                <span className="font-display font-bold uppercase tracking-wider text-charcoal-950">
+                  Messenger Inspection Script Ready
+                </span>{" "}
+                — Tailored to {current.shortName}&apos;s battery, floor-plan, and
+                recall checkpoints.
               </div>
               <button
                 type="button"
                 onClick={handleCopyQuestions}
-                className="px-4 py-2.5 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors shrink-0"
+                className="px-4 py-2 text-xs font-display font-bold tracking-wider uppercase bg-earth-700 hover:bg-earth-800 text-sand-100 rounded-lg transition-colors shrink-0"
               >
                 {copied
                   ? "Copied for Messenger ✓"
                   : "Copy 5 Questions for Seller"}
               </button>
             </div>
-            <ul className="space-y-2.5 text-sm text-sand-300 leading-relaxed">
-              {current.questions.map((q) => (
-                <li
-                  key={q}
-                  className="bg-charcoal-900/80 border border-charcoal-800 rounded-lg px-4 py-2.5"
-                >
-                  {q}
-                </li>
-              ))}
-            </ul>
+
+            <details className="group mt-3 pt-3 border-t border-sand-300/80">
+              <summary className="cursor-pointer list-none flex items-center justify-between gap-2 font-display text-xs font-bold tracking-wider uppercase text-earth-800 hover:text-charcoal-950 select-none">
+                <span>View &amp; Copy 5 Seller Questions for Messenger</span>
+                <span className="text-sm transition-transform duration-200 group-open:rotate-180">
+                  ▾
+                </span>
+              </summary>
+              <ul className="space-y-2 text-sm text-charcoal-800 leading-relaxed mt-3.5">
+                {current.questions.map((q) => (
+                  <li
+                    key={q}
+                    className="bg-white border border-sand-300 rounded-lg px-4 py-2.5"
+                  >
+                    {q}
+                  </li>
+                ))}
+              </ul>
+            </details>
           </div>
         </div>
       </div>
