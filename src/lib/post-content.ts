@@ -4,7 +4,16 @@ export interface FAQ {
 }
 
 export interface ContentBlock {
-  type: "h2" | "h3" | "p" | "ul" | "ol" | "callout" | "faq-group" | "image";
+  type:
+    | "h2"
+    | "h3"
+    | "p"
+    | "ul"
+    | "ol"
+    | "callout"
+    | "faq-group"
+    | "image"
+    | "table";
   heading?: string;
   text?: string;
   items?: string[];
@@ -12,6 +21,10 @@ export interface ContentBlock {
   src?: string;
   alt?: string;
   caption?: string;
+  width?: number;
+  height?: number;
+  headers?: string[];
+  rows?: string[][];
 }
 
 export interface PostContent {
@@ -22,6 +35,329 @@ export interface PostContent {
 }
 
 export const postContent: Record<string, PostContent> = {
+  "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth": {
+    slug: "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+    intro:
+      "Every week a prospective Class B buyer asks some version of the same question: *'It's just a van—can I park it inside my home garage so HOA rules, hail, and winter winterizing disappear?'* For a standard residential garage with a `7-foot` (`84-inch`) or `8-foot` (`96-inch`) sectional door, the answer across every high-roof Class B motorhome in our verified pool is an immediate, unforgiving **no**. Even purpose-built 'RV garages' routinely ambush Sprinter and ProMaster owners in two places brochures never mention: `10-foot` doors that clip rooftop air-conditioner shrouds when backing across an angled driveway apron, and nominal `'30-foot'` builder floor-plan callouts that shrink to barely `26 feet` of clear interior depth once concrete stem walls, 2x6 framing, and overhead door tracks take their cut. On December 1, 2026, I backed my own **`24 ft 2 in` `2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile`** into two newly completed residential RV shop bays—tape measure in hand—to document exact roof, track, width, depth, `50A` shore-power, and heated winter-storage math.",
+    relatedSlugs: [
+      "off-grid-power-systems-class-b",
+      "best-class-b-vans-for-winter",
+      "sportsmobile-vs-factory-class-b",
+      "cost-of-owning-a-class-b-van",
+    ],
+    blocks: [
+      {
+        type: "callout",
+        text: "The three-number garage rule for Class B buyers: (1) **Standard `7 ft` and `8 ft` doors fail 100%** of high-roof Sprinter, Transit, and ProMaster Class B vans. (2) **`10 ft` (`120 in`) doors are tight**—fine for many 2WD ProMasters on flat slabs, risky for lifted 4x4/AWD Sprinters with rooftop A/C, solar racks, and sloped driveways. (3) **`12 ft 0 in` (`144 in`) door height + high-lift ceiling tracks + at least `6 to 10 feet` of interior depth beyond bumper-to-bumper van length** is the stress-free indoor benchmark.",
+      },
+      {
+        type: "h2",
+        heading: "Why brochure exterior heights vanish—and what our verified 12-model ledger actually shows",
+        text: "Try looking up exact overall exterior height—including the rooftop air conditioner, Maxxair vent hood, TV antenna, solar rack, or Starlink dish—across major Class B manufacturer specification pages, and you hit an astonishing blind spot. Out of the twelve factory Class B models in our [verified comparison pool](/compare), **only two models publish an official exterior height figure on their manufacturer spec sheets**: the [Coachmen Nova](/models/coachmen-nova) at **`9' 4\"` (`112 inches`)** on the Ram ProMaster 3500, and the [Coachmen Galleria](/models/coachmen-galleria) at **`9' 6\"` (`114 inches`)** on the Mercedes-Benz Sprinter 3500 EXT. The other ten manufacturers publish interior standing height (`6' 2\"` to `6' 3\"`) and bumper-to-bumper exterior length while omitting total roof-appliance height—because optional tire sizes, AWD subframes, pop-top shells, and changing A/C suppliers shift roof height by several inches across production runs.",
+      },
+      {
+        type: "p",
+        text: "Following our strict verification standard on [About Starry Van](/about), Table 1 below lists the exact published exterior length and published exterior-height status from our `data/facts/` ledger for all twelve verified Class B models alongside my measured `24 ft 2 in` Sprinter `170 EXT` Sportsmobile—never guessing a number a manufacturer leaves blank, while showing clearly how every model stacks up against `7-foot`, `8-foot`, `10-foot`, and `12-foot` doors.",
+      },
+      {
+        type: "table",
+        caption:
+          "Table 1 — Verified Class B Exterior Lengths & Published Heights vs. Standard Garage Doors ([Compare Models](/compare))",
+        headers: [
+          "Model",
+          "Chassis & Drive",
+          "Verified Exterior Length",
+          "Published Exterior Height",
+          "7' / 8' Home Door",
+          "10' Door / 12' RV Door Verdict",
+        ],
+        rows: [
+          [
+            "[Winnebago Revel](/models/winnebago-revel)",
+            "Sprinter 144\" · AWD",
+            "19' 7\"",
+            "Not published by Winnebago",
+            "No (High-roof AWD + A/C)",
+            "10' measure exact rig & apron · 12' clears easily",
+          ],
+          [
+            "[Winnebago Solis](/models/winnebago-solis)",
+            "ProMaster 159\" · FWD",
+            "19' 9\" (59P) / 21' (59PX)",
+            "Not published by Winnebago",
+            "No (High-roof + pop-top)",
+            "10' verify w/ dealer tape · 12' clears (closed top)",
+          ],
+          [
+            "[Storyteller Overland MODE](/models/storyteller-overland-mode)",
+            "Sprinter 2500 144\" · AWD",
+            "20' 0\"",
+            "Not published by Storyteller (10.5\" ground clearance)",
+            "No (High-roof AWD + rack/A/C)",
+            "10' tight w/ roof gear · 12' recommended",
+          ],
+          [
+            "[Remote Vans Friday](/models/remote-vans-friday)",
+            "Sprinter 2500 144\" · AWD",
+            "20.8 ft",
+            "Not published by Remote Vans (Nomadic X2 A/C)",
+            "No (High-roof AWD + A/C)",
+            "10' tight w/ AWD stance · 12' recommended",
+          ],
+          [
+            "[Thor Tellaro](/models/thor-tellaro)",
+            "ProMaster 3500 XT 159\" · FWD",
+            "20'-11\" (all floor plans)",
+            "Not published by Thor",
+            "No (High-roof + roof gear)",
+            "10' verify Sky Bunk/A/C · 12' clears easily",
+          ],
+          [
+            "[Thor Sequence](/models/thor-sequence)",
+            "ProMaster 3500 159\" · FWD",
+            "20'-11\" (all floor plans)",
+            "Not published by Thor",
+            "No (High-roof + Thule rack/A/C)",
+            "10' verify roof rack/A/C · 12' clears easily",
+          ],
+          [
+            "[Coachmen Nova](/models/coachmen-nova)",
+            "ProMaster 3500 159\" · FWD",
+            "20' 11\"",
+            "9' 4\" (112\" — Coachmen spec)",
+            "No (Exceeds 8' by 16\")",
+            "10' leaves 8\" static margin · 12' leaves 32\" margin",
+          ],
+          [
+            "[Winnebago Travato](/models/winnebago-travato)",
+            "ProMaster 3500 159\" · FWD",
+            "21' 0\"",
+            "Not published by Winnebago",
+            "No (High-roof + A/C)",
+            "10' verify exact floor plan · 12' clears easily",
+          ],
+          [
+            "[Remote Vans Aegis](/models/remote-vans-aegis)",
+            "Sprinter 2500 144\" · AWD",
+            "21.5 ft",
+            "Not published by Remote Vans (275/70R17 + rack + X3 A/C)",
+            "No (Lifted AWD + roof rack)",
+            "10' high clip risk · 12' strongly recommended",
+          ],
+          [
+            "[Grech Terreno](/models/grech-terreno)",
+            "Sprinter 3500XD 170\" · AWD",
+            "22 ft (2027 Tour spec)",
+            "Not published by Grech",
+            "No (High-roof AWD + A/C)",
+            "10' tight · 12' strongly recommended",
+          ],
+          [
+            "[Sportsmobile Sprinter 170 EXT](/blog/sportsmobile-review) (Author's Van)",
+            "Sprinter 3500 EXT 170\"",
+            "24 ft 2 in (measured bumper-to-bumper)",
+            "Custom build-dependent (high-roof 3500 + A/C shroud)",
+            "No (High-roof Sprinter)",
+            "Tested Dec 1, 2026 inside 12' 0\" (144\") RV bays",
+          ],
+          [
+            "[Coachmen Galleria](/models/coachmen-galleria)",
+            "Sprinter 3500 EXT 170\" · RWD/AWD",
+            "24' 3\"",
+            "9' 6\" (114\" — Coachmen spec)",
+            "No (Exceeds 8' by 18\")",
+            "10' leaves only 6\" static (less if AWD) · 12' ideal",
+          ],
+          [
+            "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx)",
+            "Sprinter 3500 EXT 170\" · AWD",
+            "24 ft 9 in",
+            "Not published by Airstream",
+            "No (High-roof AWD + A/C)",
+            "10' tight on 24'9\" wheelbase · 12' ideal",
+          ],
+        ],
+      },
+      {
+        type: "h2",
+        heading: "Why 7-ft and 8-ft doors always fail—and why 10-ft doors still trap AWD Sprinters",
+        text: "Standard tract and custom suburban homes almost universally frame `7 ft 0 in` (`84\"`) or `8 ft 0 in` (`96\"`) garage doors—and the bottom rubber weatherseal of an open sectional door frequently hangs 1.5 to 3 inches *below* the nominal header unless the opener travel limit is dialed tight. Even a bare, unconverted high-roof cargo van stands roughly `9 feet` tall before anyone cuts a hole for a Maxxair fan or rooftop air conditioner. Look at Coachmen's two published baselines: `9' 4\"` (`112\"`) on the FWD [Coachmen Nova](/models/coachmen-nova) and `9' 6\"` (`114\"`) on the [Coachmen Galleria](/models/coachmen-galleria). Both smash into an 8-foot header by sixteen to eighteen inches.",
+      },
+      {
+        type: "p",
+        text: "What catches smart buyers off guard is the **`10-foot` (`120-inch`) door trap**. On flat concrete, `114 inches` under a `120-inch` header sounds like six inches of breathing room. Now add three real-world variables covered in our [4x4 & AWD premium guide](/blog/4x4-van-is-it-worth-it) and [Sprinter suspension deep dive](/blog/storyteller-overland-mode-suspension): (1) factory Sprinter AWD subframes, Van Compass / Agile lifts, and `275/70 R17` all-terrain tires push many adventure builds well past `10 feet` at the top of the A/C shroud or Starlink dish; (2) sectional door bottom panels often hang down into the opening; and (3) **driveway breakover geometry**. Whenever your driveway slopes upward toward the street or upward into the slab, there is a moment while backing in when the rear tires sit on the higher incline while the front axle sits lower—pitching the center and rear roof of a 144-inch or 170-inch wheelbase van *upward* by two to five inches right beneath the header! Specifying a **`12 ft 0 in` (`144-inch`) door** erases apron-angle math completely, leaving roughly two feet of daylight above the tallest Class B roof rack.",
+      },
+      {
+        type: "h2",
+        heading: "December 1, 2026 tape-measure test: Bay A ('22×36') vs. Bay B ('20×30')",
+        text: "Height gets you past the header; **clear interior depth** decides whether the door can actually close behind your rear bumper. Architectural plans and builder spec sheets quote garages by *nominal exterior footprint* (`'20×30'`, `'22×36'`, `'24×40'`). Van owners live inside the *net drywall-to-closed-door interior envelope*. On December 1, 2026, I drove my **`24 ft 2 in` (`290-inch`) `2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile`**—the same long-body Sprinter footprint class as the `24' 3\"` [Coachmen Galleria](/models/coachmen-galleria) and just seven inches shorter than the `24 ft 9 in` [Airstream Interstate 24GLX](/models/airstream-interstate-24glx)—into two newly finished residential RV shop bays (`Bay A` and `Bay B`) and pulled a steel tape across every wall, door track, and threshold.",
+      },
+      {
+        type: "image",
+        src: "/images/garage-fit-test/sprinter-170-ext-inside-35ft-heated-shop.webp",
+        width: 2880,
+        height: 1920,
+        alt: "2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile 3500 parked inside Bay A with 35 ft 0 in of clear interior depth, 21 ft 0 in clear width, and LED shop lighting",
+        caption: "Inside Bay A (advertised nominal '22×36' RV bay): 35 ft 0 in of clear drywall-to-door depth swallows our 24 ft 2 in Sprinter 170 EXT with 10 ft 10 in of spare length to walk around both bumpers.",
+      },
+      {
+        type: "table",
+        caption:
+          "Table 2 — December 1, 2026 Tape-Measure Fit Test: 24 ft 2 in Sprinter 170 EXT in Two Residential RV Bays",
+        headers: [
+          "Measured Dimension",
+          "Bay A (Nominal '22×36' RV Shop)",
+          "Bay B (Nominal '20×30' RV Shop)",
+          "Real-World Impact on a Class B Owner",
+        ],
+        rows: [
+          [
+            "Door Opening Height",
+            "12 ft 0 in (144\")",
+            "12 ft 0 in (144\")",
+            "Both bays clear rooftop A/C shrouds, solar panels, side ladders & sloped driveway pitch without a spotter",
+          ],
+          [
+            "Clear Drywall-to-Door Depth",
+            "35 ft 0 in (420\")",
+            "26 ft 5 in (317\")",
+            "Bay B loses 3 ft 7 in (43\") of its nominal '30-ft' callout to stem walls, 2x6 framing & inner door track hardware",
+          ],
+          [
+            "Clear Interior Width",
+            "21 ft 0 in (252\")",
+            "21 ft 0 in (252\")",
+            "Full-width swing on cab doors, sliding side door & 180° rear cargo doors simultaneously",
+          ],
+          [
+            "Interior Ceiling Height",
+            "14 ft 3 in (171\")",
+            "14 ft 3 in (171\")",
+            "2 ft 3 in above the 12-ft door header—enables high-lift sectional door tracks hugging the ceiling",
+          ],
+          [
+            "Spare Depth w/ 24' 2\" Sprinter 170 EXT",
+            "10 ft 10 in (130\" spare)",
+            "2 ft 3 in (27\" total front + rear)",
+            "Bay A fits van + hitch bike rack + front workbench; Bay B fits bare van ONLY (rear hitch racks must come off!)",
+          ],
+          [
+            "Spare Depth w/ ~20'–21' 144\" / ProMaster Van",
+            "14 ft 0 in to 15 ft 5 in spare",
+            "5 ft 5 in to 6 ft 10 in spare",
+            "Short 19'7\"–21' vans ([Revel](/models/winnebago-revel), [MODE](/models/storyteller-overland-mode), [Travato](/models/winnebago-travato)) fit comfortably in Bay B even with a bike rack",
+          ],
+        ],
+      },
+      {
+        type: "h2",
+        heading: "Where did 3 feet 7 inches go? The 'nominal 30-foot' shop depth lesson",
+        text: "Look closely at the second row of Table 2, because that single tape-measure finding will save extended-Sprinter buyers from a heartbreaking closing-day surprise. `Bay B` is marketed on builder plans as a nominal `'20×30'` RV garage. If you own a `24 ft 2 in` Sprinter `170 EXT`, a `24' 3\"` [Coachmen Galleria](/models/coachmen-galleria), or a `24 ft 9 in` [Airstream Interstate 24GLX](/models/airstream-interstate-24glx), `'30 feet'` sounds like nearly six feet of comfortable cushion. Yet when we hooked the tape against the finished back drywall of `Bay B` and pulled it to the inside face of the closed sectional door panels and vertical steel track brackets, **usable clear interior depth measured exactly `26 ft 5 in` (`317 inches`)**—a **`3 ft 7 in` (`43-inch`)** discrepancy from nominal exterior framing callouts once foundation stem-wall ledges, insulated wall thickness, front return walls, and inner door stiffeners are accounted for.",
+      },
+      {
+        type: "p",
+        text: "Inside `26 ft 5 in`, our `24 ft 2 in` Sprinter `170 EXT` fits with **`2 ft 3 in` (`27 inches`) of combined front-plus-rear clearance**—roughly `13 inches` off the back wall and `14 inches` behind the rear bumper. You can park the bare van indoors and shut the door, *provided* you strip off any swing-away hitch bike carrier, rear cargo box, or protruding bumper step first, and you cannot squeeze around both ends with an armload of camping bins while the door is down. Step into `Bay A` (`35 ft 0 in` clear interior depth inside a nominal `'22×36'` footprint) and ownership transforms overnight: **`10 ft 10 in` of spare depth** lets you leave a two-bike hitch rack mounted year-round, roll a tool chest across the nose, open the rear barn doors 90 degrees to load skis, and walk a full 360-degree circle around the van behind a closed, locked door. Meanwhile, if you drive a `19' 7\"` [Winnebago Revel](/models/winnebago-revel), a `20'` [Storyteller MODE](/models/storyteller-overland-mode), or a `20' 11\"` [Thor Tellaro](/models/thor-tellaro) / [Sequence](/models/thor-sequence), even `Bay B`'s `26 ft 5 in` clear depth leaves a generous `5.5 to 6.8 feet` to spare!",
+      },
+      {
+        type: "h2",
+        heading: "The overhead track trap: why high-lift tracks and jackshaft openers matter",
+        text: "Getting through a `12-foot` door opening is only half the vertical story. Look up inside most standard garages and you will see horizontal steel door tracks suspended on perforated angle-iron drops right at the door-header elevation (`12 ft 0 in`), plus a center chain-drive or belt-drive trolley rail hanging several inches lower down the middle of the bay. When you raise the garage door over a parked `9.5-to-10.5-foot` Class B camper van, a standard horizontal track parks a 16-foot-wide steel ceiling directly over your rooftop air conditioner, solar panels, and Maxxair vent—making it impossible to climb your side ladder to brush pine needles off solar glass, service a vent seal, or raise a [Sportsmobile Penthouse Pop Top](/blog/sportsmobile-vs-factory-class-b) (`$13,000` installed standalone) or [Winnebago Solis](/models/winnebago-solis) pop-top loft indoors to air out wet canvas after a rainy trip.",
+      },
+      {
+        type: "image",
+        src: "/images/garage-fit-test/high-lift-rv-door-tracks-sprinter-ac-clearance.webp",
+        width: 2880,
+        height: 1920,
+        alt: "Driver-side rear view of the 2013 Sprinter 170 EXT Sportsmobile inside the RV shop showing the side ladder, rooftop A/C shroud, and high-lift sectional door tracks hugging the 14 ft 3 in ceiling",
+        caption: "Look above the Sprinter's side ladder and black rooftop A/C shroud: high-lift vertical-extension tracks carry the open sectional door up near the 14 ft 3 in ceiling instead of hanging flat at 12 ft.",
+      },
+      {
+        type: "p",
+        text: "Notice in the photo above how `Bay A` and `Bay B` were rigged instead: **high-lift vertical track extensions** carry the sectional door panels nearly two feet above the `12-foot` header before curving horizontally along the **`14 ft 3 in` (`171-inch`) ceiling**, paired with a **wall-mounted torsion-bar jackshaft opener** that eliminates the center overhead trolley rail altogether. That extra `27 inches` of vertical track rise lets you climb the van's side ladder safely indoors, lift hinged roof components, and swing long kayaks or ski boxes without whacking an opener rail.",
+      },
+      {
+        type: "h2",
+        heading: "50-Amp NEMA 14-50 shop power: stepping down safely to 30-Amp Class B inlets",
+        text: "A well-built residential RV bay usually includes a dedicated **`50-amp`, `125/250V` `NEMA 14-50R`** four-prong wall receptacle—the same heavy-duty outlet installed for Class A diesel pushers, fifth-wheels, and Level 2 EV chargers. Because virtually every Class B camper van in our verified ledger uses a **`30-amp`, `120V` `NEMA TT-30`** shore inlet (`3,600W` peak / `2,880W` continuous), owners sometimes wonder whether a `50A` `14-50R` shop outlet is 'too big' or wrong voltage for their van.",
+      },
+      {
+        type: "image",
+        src: "/images/garage-fit-test/50-amp-nema-14-50-rv-outlet-shore-power.webp",
+        width: 2432,
+        height: 1706,
+        alt: "Wall-mounted 50-amp 125/250V NEMA 14-50R four-prong RV shore power receptacle inside the residential RV shop bay",
+        caption: "A dedicated 50A 125/250V NEMA 14-50R shop receptacle gives you maximum flexibility—feeding any 30A Class B shore cord via a UL-listed 14-50P to TT-30R dogbone adapter.",
+      },
+      {
+        type: "p",
+        text: "In fact, wiring a `50A` `NEMA 14-50R` outlet on the shop wall is the smartest future-proof choice you can make. Inside a four-wire `14-50R` receptacle sit two `120V` hot legs (`L1` and `L2`, reading `240V` across each other, but `120V` each to neutral), a dedicated neutral, and an equipment ground. Plugging in a **UL-listed `NEMA 14-50P` (male) to `NEMA TT-30R` (female) RV dogbone adapter** connects a single `120V` hot leg, neutral, and ground cleanly to your Class B's `30A` shore cord (and adding a portable `30A` EMS surge protector inline guards against voltage sags). Unlike plugging into a shared `15A` household garage circuit—where turning on a battery charger and fridge or A/C trips the GFI breaker—a dedicated shop `14-50R` circuit lets a `3,000W` Victron or Xantrex inverter/charger bulk-charge a `16.8 kWh` Lithionics bank ([Remote Vans](/models/remote-vans-aegis), [Grech Terreno](/models/grech-terreno)) at full `30A` speed while pre-chilling your refrigerator and cabin the night before a summer trip. See our [off-grid Class B power systems guide](/blog/off-grid-power-systems-class-b) for full charger current-limit settings.",
+      },
+      {
+        type: "h2",
+        heading: "45–55°F mini-split climate control: ending winterization flushes & LiFePO4 freeze lockouts",
+        text: "Paid outdoor RV storage lots start around `$160/month` in national storage marketplaces (documented in our [Class B ownership cost guide](/blog/cost-of-owning-a-class-b-van)), and outdoor storage in snow country forces an ugly ritual after every single November-through-March ski weekend: draining the [fresh water tank](/blog/class-b-fresh-water-capacity-compared), blowing out PEX lines with compressed air, pumping pink RV antifreeze through the water pump, Truma/hydronic heat exchanger, shower mixing valve, and [cassette or macerator toilet](/blog/class-b-vans-with-cassette-toilets), and watching cold-soaked lithium batteries sit below their **`32°F` (`0°C`) LiFePO4 BMS charge-cutoff threshold**.",
+      },
+      {
+        type: "image",
+        src: "/images/garage-fit-test/minisplit-heated-cooled-rv-storage-bay.webp",
+        width: 2880,
+        height: 1836,
+        alt: "Wall-mounted Samsung WindFree ductless mini-split heat pump keeping the insulated RV shop bay heated in winter and cooled in summer",
+        caption: "Holding an insulated RV shop bay between 45°F and 55°F with a high-efficiency ductless mini-split eliminates pink antifreeze flushes between winter ski weekends and keeps LiFePO4 cells in their ideal storage temperature band.",
+      },
+      {
+        type: "p",
+        text: "Hanging a high-efficiency cold-climate **ductless mini-split heat pump** inside an insulated RV bay changes four-season Class B ownership completely. Set the shop thermostat to a modest **`45–55°F`** all winter: every water line, pump diaphragm, macerator impeller, and holding tank stays safely above freezing so your van sits trip-ready for spontaneous powder weekends—check our [winter Class B hardware comparison](/blog/best-class-b-vans-for-winter) for what protects the van once you leave the shop—and your LiFePO4 house bank stays right in its electrochemical sweet spot (`40–65°F` at ~50–80% storage SOC) with zero BMS low-temp charge lockouts. Come July and August, setting the same mini-split to `75°F` dehumidifies the bay, stops UV clear-coat oxidation and roof-sealant cracking, and ages E-load tires far more gently than baking on `130°F` asphalt.",
+      },
+      {
+        type: "h2",
+        heading: "Pre-purchase & shop-planning tape-measure checklist",
+        text: "Whether you are matching a Class B van to a garage you already own or reviewing blueprints for a detached RV shop, run these six physical checks before signing anything—then compare exact model lengths in our [side-by-side spec engine](/compare), narrow candidates with the [8-question Find My Van quiz](/find-my-van), or scan all 81 models in our [Class B market index](/market):",
+      },
+      {
+        type: "ol",
+        heading: "6 measurements to pull with a real steel tape",
+        items: [
+          "Lowest hanging point in the open door doorway (not framed rough header): Open the garage door completely and measure from the concrete threshold up to whichever hangs lowest—the wood trim stop, weatherseal lip, or hanging bottom door panel.",
+          "Driveway apron breakover slope: Check whether your driveway pitches up or down across the garage threshold; allow at least `4 to 6 inches` of extra vertical roof clearance beyond static flat-ground height on 159-inch and 170-inch wheelbases.",
+          "Net clear interior depth (back drywall to inner door face/tracks): Never trust nominal `'24-ft'` or `'30-ft'` plan labels—as `Bay B` proved (`26 ft 5 in` clear inside a `'20×30'`), subtract stem walls and door tracks, then add `24 to 36 inches` if you run a swing-away hitch bike carrier.",
+          "Overhead track & opener rail elevation: Specify high-lift vertical tracks hugging a `14 ft+` ceiling plus a wall-mounted jackshaft opener if you want safe roof-ladder access or indoor pop-top airing.",
+          "Mirror-to-mirror doorway width & door-swing bay width: High-roof Sprinter and ProMaster towing mirrors span roughly `8 feet` wide unfolded; a `10 ft` wide door works with careful alignment, while a `12 ft` wide door inside a `20–21 ft` wide bay lets both cab doors and the sliding camp door open fully.",
+          "Dedicated 30A (`TT-30R`) or 50A (`14-50R` + UL dogbone) shore circuit & `45°F+` freeze protection: Skip 15A extension cords and winter antifreeze purges by pairing dedicated RV shore power with thermostatically controlled shop heat.",
+        ],
+      },
+      {
+        type: "faq-group",
+        faqs: [
+          {
+            question: "Will any Class B camper van fit inside a standard 7-foot or 8-foot residential garage?",
+            answer:
+              "No high-roof Class B motorhome in our verified 12-model pool fits through a 7-foot (84-inch) or 8-foot (96-inch) residential garage door. Even the lowest published exterior height in our ledger—9 ft 4 in (112 inches) on the Coachmen Nova—exceeds an 8-foot header by 16 inches. Only specialized low-roof pop-top camper conversions (such as certain custom Sportsmobile low-roof builds or compact minivan campers) clear 7-to-8-foot doors.",
+          },
+          {
+            question: "Is a 10-foot garage door tall enough for a Mercedes-Benz Sprinter Class B van?",
+            answer:
+              "Sometimes, with tight margin—and often not on lifted AWD builds. For example, Coachmen publishes 9 ft 6 in (114 inches) for the Galleria, leaving just 6 inches under a true 120-inch opening on flat pavement, which can vanish on an angled driveway apron or with AWD ride height, larger all-terrain tires, and taller rooftop A/C or Starlink hardware. A 12 ft 0 in (144-inch) RV garage door is the safe, stress-free standard for every Class B van.",
+          },
+          {
+            question: "Does a 24-foot Sprinter 170 EXT fit inside a nominal '30-foot' RV garage?",
+            answer:
+              "Barely, and without rear hitch accessories. In our December 1, 2026 tape-measure test, a newly built nominal '20×30' RV bay measured 26 ft 5 in of clear drywall-to-door interior depth once stem walls, framing, and door tracks took 3 ft 7 in—leaving just 2 ft 3 in of total front-and-rear margin for our 24 ft 2 in Sprinter 170 EXT. A nominal '36-foot' bay (35 ft 0 in clear depth) gave 10 ft 10 in of spare room for rear bike racks and workbenches.",
+          },
+          {
+            question: "Can I plug a 30-amp Class B camper van into a 50-amp NEMA 14-50 garage outlet?",
+            answer:
+              "Yes. Use a UL-listed 50A NEMA 14-50P male to 30A 125V NEMA TT-30R female RV dogbone adapter (ideally paired with a 30A RV EMS surge protector). The adapter connects one 120V hot leg, neutral, and ground safely so your van's 30A shore charger can run at full capacity.",
+          },
+          {
+            question: "What temperature should I keep a heated RV garage for winter Class B van storage?",
+            answer:
+              "Holding an insulated RV bay between 45°F and 55°F with a mini-split or unit heater keeps all fresh/gray/black plumbing, water pumps, and macerators safely above freezing without winterizing antifreeze, while keeping LiFePO4 lithium batteries well above their ~32°F BMS low-temperature charge lockout.",
+          },
+        ],
+      },
+    ],
+  },
   "sportsmobile-vs-factory-class-b": {
     slug: "sportsmobile-vs-factory-class-b",
     intro:
@@ -30,6 +366,7 @@ export const postContent: Record<string, PostContent> = {
       "sportsmobile-review",
       "how-much-does-a-class-b-van-cost",
       "promaster-vs-sprinter-vs-transit-class-b",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
     blocks: [
       {
@@ -45,6 +382,48 @@ export const postContent: Record<string, PostContent> = {
           "Warranty on the build: Sportsmobile covers its conversion for 3 years or 36,000 miles, with appliances, 4x4 and the chassis covered by their own manufacturers. Factory build warranties in the verified pool include 12 months or 24,000 miles at Winnebago, 1 year or 15,000 miles at Storyteller Overland, 1 year or 20,000 miles at Remote Vans, and 3 years or 36,000 miles at Grech",
           "Where you buy and get service: Sportsmobile sells and services at Huntington, Indiana, Austin, Texas, and Gold Canyon, Arizona, delivers nationwide, and states that its appliances can be serviced by most RV service facilities and the van at any authorized dealer. Factory vans buy and service through each maker dealer network",
           "Lead time and deposit: Sportsmobile does not publish a deposit amount or a lead time; both are quoted per build, per our ledger. A factory van on a dealer lot has no build wait at all, and a factory order is quoted by the dealer for that model",
+        ],
+      },
+      {
+        type: "table",
+        caption:
+          "Sportsmobile Custom Conversion vs. Verified Factory Class B Comparison",
+        headers: [
+          "Decision Factor",
+          "Sportsmobile Custom Build",
+          "Verified Factory Class B Pool (12 Models)",
+        ],
+        rows: [
+          [
+            "Chassis Options",
+            "Mercedes-Benz Sprinter (144\", 170\", 170\" EXT), Ford Transit (RB/EB/LB), Ram ProMaster (RB/EB/LB), Chevy Express 4x4",
+            "Single fixed chassis per model: 7 Sprinter diesel models, 5 ProMaster 159\" FWD gas models ([Compare all 12](/compare))",
+          ],
+          [
+            "Published Price Basis",
+            "Conversion only (excludes base van): $75,000–$120,000 (Sprinter/ProMaster), $80,000–$125,000 (Transit), $50,000 RB 2x4 base, $77,000 well-equipped AWD",
+            "Complete turnkey van before options: $140,560 ([Thor Tellaro](/models/thor-tellaro)) to $290,400 ([Grech Terreno](/models/grech-terreno)); dealer bases on unpublished lines",
+          ],
+          [
+            "Complete Van Benchmark",
+            "$164,400 + TT&L worked Sprinter EB diesel AWD example ($78,400 van + $78,500 EB-110S conversion + $7,500 options); $180,000 pictured Transit build",
+            "[Storyteller MODE](/models/storyteller-overland-mode) $192,206 · [Remote Vans Friday](/models/remote-vans-friday) $194,900 · [Winnebago Revel](/models/winnebago-revel) $223,495 ([Compare](/compare?vans=winnebago-revel,storyteller-overland-mode,remote-vans-friday))",
+          ],
+          [
+            "Layout & Pop-Top",
+            "Per-client custom floor plan; Penthouse Pop Top available standalone from $13,000 installed (40\"x78\" Sprinter/Transit/Chevy, 53\"x78\" ProMaster)",
+            "1 to 4 fixed floor plans per model; standard pop-top on [Winnebago Solis](/models/winnebago-solis), optional Sky Bunk on [Thor Tellaro](/models/thor-tellaro)",
+          ],
+          [
+            "Conversion Warranty",
+            "3 years / 36,000 miles on conversion (lifetime leak warranty on Penthouse top); chassis & appliances covered by OEMs",
+            "1 yr / 15,000 mi ([Storyteller](/models/storyteller-overland-mode)), 1 yr / 20,000 mi ([Remote Vans](/models/remote-vans-aegis)), 12 mo / 24,000 mi ([Winnebago](/models/winnebago-revel)), 2 yr ([Airstream](/models/airstream-interstate-24glx)), 3 yr / 36,000 mi ([Grech](/models/grech-terreno))",
+          ],
+          [
+            "Sales & Service Model",
+            "Factory-direct at Huntington IN, Austin TX, Gold Canyon AZ; lead time & deposit quoted per build; OEM dealer chassis service",
+            "Third-party RV dealer networks nationwide; immediate lot walk-throughs when in stock; conversion warranty routed via brand dealers",
+          ],
         ],
       },
       {
@@ -171,6 +550,68 @@ export const postContent: Record<string, PostContent> = {
           "Bathroom: Revel wet bath at 31 in by 26 in with a swiveling cassette toilet, cassette 5 gallons, and no black tank. Travato wet bath with a foot pedal flush toilet running to a black tank, 11 gallons on the 59G and 12 gallons on the 59K and 59KL, and no cassette",
           "Fuel and weight: Revel 24.5 gallons of diesel capacity and 9,050 lbs GVWR. Travato 24 gallons of gasoline capacity and 9,350 lbs GVWR",
           "Power: Revel 320 Ah lithium-ion battery with a dedicated second alternator and a 2,000W inverter/charger. Travato 8.4 kWh Lithionics lithium system, the Winnebago Power Max, with a second battery optional. The two battery figures are published in different units by the maker, so they are stated as published and not converted here",
+        ],
+      },
+      {
+        type: "table",
+        caption:
+          "Verified Specification Matrix: Winnebago Revel vs. Winnebago Travato ([Compare Side-by-Side](/compare?vans=winnebago-revel,winnebago-travato))",
+        headers: [
+          "Specification",
+          "[Winnebago Revel (44E)](/models/winnebago-revel)",
+          "[Winnebago Travato (59G / 59GL / 59K / 59KL)](/models/winnebago-travato)",
+        ],
+        rows: [
+          [
+            "Starting Price",
+            "$223,495 (Winnebago published base; $261,808 logged dealer base)",
+            "Unpublished MSRP ($183,783 verified dealer base; $216,037 59KL window-sticker base)",
+          ],
+          [
+            "Chassis & Wheelbase",
+            "Mercedes-Benz Sprinter, 144\" wheelbase",
+            "Ram ProMaster 3500, 159\" wheelbase",
+          ],
+          [
+            "Drivetrain & Engine",
+            "AWD, 2.0L high-output turbo-diesel (211 hp)",
+            "FWD, 3.6L V6 gasoline (280 hp)",
+          ],
+          [
+            "Exterior Length & Height",
+            "19' 7\" length · Exterior height not published by Winnebago",
+            "21' 0\" length · Exterior height not published by Winnebago",
+          ],
+          [
+            "Interior Height & GVWR",
+            "6' 3\" interior height · 9,050 lbs GVWR · 24.5 gal diesel",
+            "6' 3\" interior height · 9,350 lbs GVWR · 24 gal gasoline",
+          ],
+          [
+            "Floor Plans & Sleeping",
+            "1 floor plan (44E power lift bed) · Sleeps 2 (dealer spec; 3 w/ optional cab air mattress)",
+            "4 floor plans (59G, 59GL, 59K, 59KL) · Sleeps 2 (Winnebago brochure)",
+          ],
+          [
+            "Fresh & Gray Water",
+            "21 gal fresh · 21 gal gray",
+            "18 gal fresh (all plans) · 14 gal gray (59G) / 13 gal gray (59K, 59KL)",
+          ],
+          [
+            "Bathroom & Toilet Type",
+            "31\" x 26\" enclosed wet bath · 5 gal swiveling cassette toilet (no black tank)",
+            "Enclosed wet bath · Foot-pedal flush toilet to 11 gal (59G) or 12 gal (59K/59KL) black tank",
+          ],
+          [
+            "House Power & Inverter",
+            "320 Ah lithium-ion w/ dedicated 2nd alternator · 2,000W inverter/charger",
+            "8.4 kWh Lithionics lithium (Winnebago Power Max; 2nd battery optional) · 3,600W dealer-listed EcoFlow hub",
+          ],
+          [
+            "Heating & Cold-Weather Gear",
+            "Hydronic heating, insulated gray tank, dual-pane windows, winterization package",
+            "Truma Combi G Comfort Plus furnace/water heater, heated tanks, thermal window covers",
+          ],
         ],
       },
       {
@@ -302,6 +743,63 @@ export const postContent: Record<string, PostContent> = {
           "Bathroom: Solis enclosed wet bath with a swiveling cassette toilet, 5 gallons, on both floor plans. Sequence enclosed wet bath on all floor plans, with a 4.75 gallon cassette on the 20U only and black tanks on the 20L (13.5 gallons) and 20Y (14 gallons)",
           "Weight rating: Solis 8,900 lbs GVWR (59P) and 9,350 lbs (59PX). Sequence 9,350 lbs on all floor plans",
           "Fuel: Solis 24 gallons, from the Winnebago brochure. Thor publishes no fuel capacity for the Sequence; the 24 gallon figure in dealer tables is a dealer figure, not a Thor figure, and it is not presented as a specification here",
+        ],
+      },
+      {
+        type: "table",
+        caption:
+          "Verified Specification Matrix: Winnebago Solis vs. Thor Sequence ([Compare Side-by-Side](/compare?vans=winnebago-solis,thor-sequence))",
+        headers: [
+          "Specification",
+          "[Winnebago Solis (59P / 59PX)](/models/winnebago-solis)",
+          "[Thor Sequence (20L / 20U / 20Y)](/models/thor-sequence)",
+        ],
+        rows: [
+          [
+            "Starting MSRP",
+            "$156,254 (59P) · $180,487 (59PX) — Winnebago published",
+            "$151,060 (20L) · $162,120–$165,060 (20U) · $162,960 (20Y) — Thor floor-plan pages",
+          ],
+          [
+            "Chassis & Drivetrain",
+            "Ram ProMaster 159\" WB · FWD, 3.6L V6 gasoline (280 hp)",
+            "Ram ProMaster 3500 159\" WB · FWD, 3.6L Pentastar V6 gasoline",
+          ],
+          [
+            "Exterior Length & GVWR",
+            "19' 9\" / 8,900 lbs (59P) · 21' 0\" / 9,350 lbs (59PX)",
+            "20' 11\" length · 9,350 lbs GVWR (all three floor plans)",
+          ],
+          [
+            "Sleeping & Pop-Top",
+            "Sleeps 4 standard on both plans (fiberglass pop-top loft counted in rating)",
+            "Sleeps 2 standard on all plans (optional Sky Bunk pop-top offered on 20L; still rated 2)",
+          ],
+          [
+            "Fresh Water Capacity",
+            "20 gal (both 59P and 59PX)",
+            "22 gal (20L) · 27 gal (20U) · 35 gal (20Y)",
+          ],
+          [
+            "Gray Water Capacity",
+            "20 gal (Winnebago brochure)",
+            "13 gal (20L) · 20 gal (20U) · 28 gal (20Y)",
+          ],
+          [
+            "Bathroom & Toilet Type",
+            "Enclosed wet bath w/ 5 gal swiveling cassette toilet on both plans (no black tank)",
+            "Enclosed wet bath · 4.75 gal cassette on 20U only; black tank on 20L (13.5 gal) & 20Y (14 gal)",
+          ],
+          [
+            "House Power & Solar",
+            "Dual Group 31 AGM standard (optional 5 kWh EcoFlow Power Kit Pro w/ 3,600W inverter) · 190W–220W solar",
+            "Dual Group 31 batteries, 1,000W inverter, 200W solar, 2,800W Onan gas generator (optional 400Ah Re(Li)able lithium)",
+          ],
+          [
+            "Heating & Winter Hardware",
+            "Truma Combi Eco, ceiling-to-floor insulation, interior waterlines (winter-use guidelines attached)",
+            "Truma Combi Eco, holding tank heat pads (no insulation R-value or winter package published)",
+          ],
         ],
       },
       {
@@ -620,16 +1118,66 @@ export const postContent: Record<string, PostContent> = {
   "promaster-vs-sprinter-vs-transit-class-b": {
     slug: "promaster-vs-sprinter-vs-transit-class-b",
     intro:
-      "Pick a chassis first and the Class B market sorts itself into three very different short lists. Of the twelve factory models we track with verified figures, seven sit on the Mercedes Sprinter, five sit on the Ram ProMaster, and none sits on the Ford Transit. Every verified Sprinter is diesel. Every verified ProMaster is a front wheel drive gasoline van on a 159 inch wheelbase, with no all wheel drive or diesel version in the pool. Every factory Transit model in our market index is a listed model only, presented from its manufacturer page with no verified model page of its own. This article is a model finder, not a second chassis argument: every placement below comes from the chassis attribute in our verified ledger, verified and listed models are kept in separate tables, and the arguments about height, ride and ownership sit in our existing chassis comparison, linked throughout.",
+      "Pick a chassis first and the Class B market sorts itself into three very different short lists. Of the twelve factory models we track with verified figures, seven sit on the Mercedes-Benz Sprinter, five sit on the Ram ProMaster, and none sits on the Ford Transit. Every verified Sprinter is diesel. Every verified ProMaster is a front-wheel-drive gasoline van on a 159-inch wheelbase, with no all-wheel-drive or diesel version in the pool. Every factory Transit model in our market index is a listed model only, presented from its manufacturer page with no verified model page of its own. This guide is our single canonical chassis breakdown and model finder: it pairs cargo-shell interior dimensions, drivetrain physics, and service-network realities with exact model-by-model placement from our verified ledger.",
     relatedSlugs: [
-      "sprinter-vs-transit-vs-promaster",
       "best-transit-based-class-b-vans",
       "best-class-b-vans-under-175k",
+      "4x4-van-is-it-worth-it",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
     blocks: [
       {
         type: "p",
-        text: "A full Sprinter vs Transit vs ProMaster comparison already lives on this site at [Sprinter vs Transit vs ProMaster](/blog/sprinter-vs-transit-vs-promaster): interior dimensions, generic strengths and weaknesses, and the builder ecosystem. This piece extends that article rather than repeating it. Its one job is placement: if you have decided on a chassis, or you are trying to decide, here is exactly which current factory models sit on it, with the wheelbase and drivetrain the manufacturer publishes for each one. If a model cannot be tied to a chassis entry in our ledger, it does not go in a table here. Prices are left out on purpose, because a finder that mixes starting prices, dealer figures and unpublished prices would mislead; prices live in our [cost guide](/blog/how-much-does-a-class-b-van-cost) and our [under $175,000 guide](/blog/best-class-b-vans-under-175k), with their source labels attached.",
+        text: "Before you compare floor plans, compare the three commercial cargo shells underneath every North American Class B van. High-roof Ford Transits give tall buyers the most standing headroom (81.5 inches in bare cargo trim, roughly four inches taller than the high-roof Sprinter at 76.7 inches), Ram ProMasters carry the widest box between the wheel wells (roughly 60 inches vs. 48 inches on the Sprinter, enabling crosswise sleeping for medium-height adults), and Mercedes-Benz Sprinters own the diesel, high-clearance AWD, and extended 170-inch touring market. Once you settle those physical trade-offs, here is exactly which current factory models sit on each chassis, with the wheelbase and drivetrain the manufacturer publishes. Prices are kept in our [cost guide](/blog/how-much-does-a-class-b-van-cost) and [under $175,000 guide](/blog/best-class-b-vans-under-175k) with their source labels intact.",
+      },
+      {
+        type: "table",
+        caption:
+          "Class B Cargo Chassis Platform Comparison: Sprinter vs. Transit vs. ProMaster",
+        headers: [
+          "Platform Attribute",
+          "Mercedes-Benz Sprinter",
+          "Ford Transit",
+          "Ram ProMaster",
+        ],
+        rows: [
+          [
+            "Drivetrain Options",
+            "AWD standard on 6 of 7 verified models; RWD standard / AWD optional on [Coachmen Galleria](/models/coachmen-galleria) (2015–2022 used units carry selectable 4x4 low-range)",
+            "Intelligent AWD on listed factory models (no low-range transfer case)",
+            "Front-wheel drive (FWD) exclusively — no AWD or 4x4 offered at any price",
+          ],
+          [
+            "Fuel & Engine",
+            "2.0L turbo-diesel (208–211 hp) across all 7 verified models",
+            "Gasoline only in US Class B market (3.5L EcoBoost V6 310 hp / 400 lb-ft on Beyond & Expanse)",
+            "3.6L Pentastar V6 gasoline (280 hp where published) across all 5 verified models",
+          ],
+          [
+            "Standing & Sleeping Geometry",
+            "76.7\" bare high-roof cargo height (6' 2\"–6' 3\" finished) · ~48\" between wheel wells (flares or lengthwise beds required)",
+            "81.5\" bare high-roof cargo height (tallest of the three by 4+ inches)",
+            "6' 3\" finished interior height · ~60\" between wheel wells (widest box for crosswise beds)",
+          ],
+          [
+            "Verified Exterior Lengths",
+            "19' 7\" ([Revel](/models/winnebago-revel)) to 24' 9\" ([Interstate 24GLX](/models/airstream-interstate-24glx)) across 144\" & 170\" wheelbases",
+            "19' 8\" (Thor Palladium) to 22' 0\" (Entegra Expanse) in listed factory set",
+            "19' 9\" ([Solis 59P](/models/winnebago-solis)) to 21' 0\" ([Travato](/models/winnebago-travato), Solis 59PX) on 159\" wheelbase",
+          ],
+          [
+            "Service Network & Routine Cost",
+            "Mercedes-Benz Sprinter commercial/dealer network ($1,200–$2,500/yr published routine guide range)",
+            "Broad nationwide Ford dealer network with domestic gas parts pricing",
+            "Nationwide Ram commercial/dealer network ($1,050–$1,500/yr published routine guide range)",
+          ],
+          [
+            "Verified & Listed Coverage",
+            "7 verified models ([Compare Sprinters](/compare?vans=winnebago-revel,storyteller-overland-mode,grech-terreno)) + 2 listed Remote Vans",
+            "0 verified pool models; 5 listed factory models ([Transit guide](/blog/best-transit-based-class-b-vans)) + custom builders ([Sportsmobile](/blog/sportsmobile-review), VanDOit, ModVans)",
+            "5 verified models ([Compare ProMasters](/compare?vans=thor-tellaro,winnebago-solis,winnebago-travato))",
+          ],
+        ],
       },
       {
         type: "ul",
@@ -757,7 +1305,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "How to use this finder",
-        text: "Work in order. First, decide whether the chassis short list itself rules anything out: diesel and all wheel drive standard point to the Sprinter list, with the Galleria option exception checked van by van; the lowest entry prices and a uniform gasoline front wheel drive specification point to the ProMaster list, which is also where every qualifier in our [under $175,000 guide](/blog/best-class-b-vans-under-175k) sits; the tallest interior and Ford service point to the Transit, where your factory choice is the short listed set above and your wider choice is the builders. Second, read the chassis arguments themselves in our existing [chassis comparison](/blog/sprinter-vs-transit-vs-promaster), which covers dimensions, drivetrain and ownership in the depth this finder deliberately does not repeat. Third, choose inside your chassis list on the things the chassis does not decide: floor plan, bathroom, sleeping and water, which our bathroom, sleeps four and fresh water guides cover model by model. Ownership cost follows the same split, as our [ownership cost guide](/blog/cost-of-owning-a-class-b-van) shows: maintenance and fuel are organized by chassis group, not by conversion brand.",
+        text: "Work in order. First, decide whether the chassis short list itself rules anything out: diesel and all-wheel drive standard point to the Sprinter list, with the Galleria option exception checked van by van; the lowest entry prices and a uniform gasoline front-wheel-drive specification point to the ProMaster list, which is also where every qualifier in our [under $175,000 guide](/blog/best-class-b-vans-under-175k) sits; the tallest interior and Ford service point to the Transit, where your factory choice is the short listed set above and your wider choice is the builders. Second, weigh the physical shell dimensions and AWD vs. FWD realities in the platform table at the top of this article alongside our [4x4 & AWD breakdown](/blog/4x4-van-is-it-worth-it). Third, choose inside your chassis list on the things the chassis does not decide: floor plan, bathroom, sleeping and water, which our [bathroom](/blog/class-b-van-bathrooms-wet-bath-dry-bath), [sleeps four](/blog/class-b-vans-that-sleep-four) and [fresh water](/blog/class-b-fresh-water-capacity-compared) guides cover model by model. Ownership cost follows the same split, as our [ownership cost guide](/blog/cost-of-owning-a-class-b-van) shows: maintenance and fuel are organized by chassis group, not by conversion brand.",
       },
       {
         type: "ul",
@@ -768,7 +1316,7 @@ export const postContent: Record<string, PostContent> = {
           "Coachmen Beyond chassis and engine, Entegra Coach Expanse chassis and engine, Thor Palladium chassis, and Forest River Lucent chassis: the listed model ledgers behind our Transit guide, checked against each manufacturer page or launch release on October 20, 2026",
           "Remote Vans Oasis and T-45 chassis, Sprinter 144 inch with all wheel drive, as listed models: Remote Vans own pages, as recorded in our market records",
           "Sportsmobile platforms, Sprinter, Transit, ProMaster and Chevrolet Express: Sportsmobile own material, as recorded in our verified Sportsmobile ledger",
-          "Chassis arguments, interior dimensions and ownership reasoning referenced rather than repeated: our existing Sprinter vs Transit vs ProMaster comparison, linked in this article",
+          "Cargo shell standing height and wheel-well width comparisons: Mercedes-Benz Sprinter, Ford Transit, and Ram ProMaster manufacturer cargo van specifications",
         ],
       },
       {
@@ -805,7 +1353,7 @@ export const postContent: Record<string, PostContent> = {
           },
           {
             question: "Which chassis should I choose for a Class B van?",
-            answer: "Start from the short lists in this finder, then read the chassis arguments in our Sprinter vs Transit vs ProMaster comparison. In placement terms: the Sprinter list is the diesel list, mostly all wheel drive standard, split between 144 inch adventure vans and 170 inch touring vans. The ProMaster list is the uniform gasoline front wheel drive list on a 159 inch wheelbase, and it holds every factory model that starts under $175,000 on a manufacturer price. The Transit list is the short listed factory set, gasoline and all wheel drive where the ledger states a drivetrain, with no low range, plus the builder conversions. The right chassis is the one whose short list still contains a floor plan, bathroom and sleeping layout you want.",
+            answer: "Start from the platform comparison table and the short lists in this finder. In placement terms: the Sprinter list is the diesel list, mostly all wheel drive standard, split between 144 inch adventure vans and 170 inch touring vans. The ProMaster list is the uniform gasoline front wheel drive list on a 159 inch wheelbase, and it holds every factory model that starts under $175,000 on a manufacturer price. The Transit list is the short listed factory set, gasoline and all wheel drive where the ledger states a drivetrain, with no low range, plus the builder conversions. The right chassis is the one whose short list still contains a floor plan, bathroom and sleeping layout you want.",
           },
         ],
       },
@@ -837,6 +1385,77 @@ export const postContent: Record<string, PostContent> = {
           "Thor Sequence 20Y: $162,960 starting price, manufacturer figure from Thor floor plan page. Enclosed wet bath, gravity flush toilet to a 14 gallon black tank, 35 gallons fresh water, sleeps two as standard",
           "Winnebago Solis 59P: $156,254 starting price, manufacturer figure from Winnebago own Solis page. Enclosed wet bath with a swiveling cassette toilet, 20 gallons fresh water, sleeps four as standard with the pop-top",
           "Not in this table: the Winnebago Solis 59PX, which starts at $180,487 on Winnebago own page. The Solis name alone does not put a van under the line; the 59P floor plan does",
+        ],
+      },
+      {
+        type: "table",
+        caption:
+          "Verified Sub-$175,000 Factory Class B Models & Floor Plans ([Compare All Three](/compare?vans=thor-tellaro,thor-sequence,winnebago-solis))",
+        headers: [
+          "Model & Floor Plan",
+          "Chassis & Drive",
+          "Published Starting MSRP",
+          "Sleeps",
+          "Fresh / Gray Water",
+          "Toilet Setup",
+        ],
+        rows: [
+          [
+            "[Thor Tellaro](/models/thor-tellaro) 20L",
+            "Ram ProMaster 3500 XT 159\" · FWD gas",
+            "$140,560 (Thor model page)",
+            "2 (4 w/ optional Sky Bunk)",
+            "22 gal fresh / 13 gal gray",
+            "Gravity-flush to 13.5 gal black tank",
+          ],
+          [
+            "[Thor Tellaro](/models/thor-tellaro) 20U",
+            "Ram ProMaster 3500 XT 159\" · FWD gas",
+            "$162,120 (Thor floor-plan page)",
+            "2 (4 w/ optional Sky Bunk)",
+            "27 gal fresh / 20 gal gray",
+            "4.75 gal cassette toilet",
+          ],
+          [
+            "[Thor Tellaro](/models/thor-tellaro) 20Y",
+            "Ram ProMaster 3500 XT 159\" · FWD gas",
+            "$162,960 (Thor floor-plan page)",
+            "2",
+            "35 gal fresh / 28 gal gray",
+            "Gravity-flush to 14 gal black tank",
+          ],
+          [
+            "[Thor Sequence](/models/thor-sequence) 20L",
+            "Ram ProMaster 3500 159\" · FWD gas",
+            "$151,060 (Thor model page)",
+            "2 (optional Sky Bunk; still rated 2)",
+            "22 gal fresh / 13 gal gray",
+            "Gravity-flush to 13.5 gal black tank",
+          ],
+          [
+            "[Thor Sequence](/models/thor-sequence) 20U",
+            "Ram ProMaster 3500 159\" · FWD gas",
+            "$162,120–$165,060 (Thor floor-plan pages)",
+            "2",
+            "27 gal fresh / 20 gal gray",
+            "4.75 gal cassette toilet",
+          ],
+          [
+            "[Thor Sequence](/models/thor-sequence) 20Y",
+            "Ram ProMaster 3500 159\" · FWD gas",
+            "$162,960 (Thor floor-plan page)",
+            "2",
+            "35 gal fresh / 28 gal gray",
+            "Gravity-flush to 14 gal black tank",
+          ],
+          [
+            "[Winnebago Solis](/models/winnebago-solis) 59P",
+            "Ram ProMaster 159\" · FWD gas",
+            "$156,254 (Winnebago Solis page)",
+            "4 standard (includes pop-top)",
+            "20 gal fresh / 20 gal gray",
+            "5 gal swiveling cassette toilet",
+          ],
         ],
       },
       {
@@ -1111,6 +1730,91 @@ export const postContent: Record<string, PostContent> = {
         ],
       },
       {
+        type: "table",
+        caption:
+          "Bathroom & Toilet Architecture Across All 12 Verified Class B Models",
+        headers: [
+          "Model",
+          "Bath Architecture",
+          "Toilet & Waste System",
+          "Published Waste / Bath Size",
+        ],
+        rows: [
+          [
+            "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx)",
+            "Enclosed wet bath w/ shower",
+            "Foot-flush toilet w/ macerator pump to black tank",
+            "11 gal black tank · Bath footprint not published",
+          ],
+          [
+            "[Grech Terreno](/models/grech-terreno)",
+            "Enclosed wet bath w/ window, sink & shower",
+            "Porcelain toilet w/ macerator pump to black tank",
+            "13 gal heated black tank · Bath footprint not published",
+          ],
+          [
+            "[Coachmen Galleria](/models/coachmen-galleria)",
+            "Enclosed wet bath w/ sink & shower",
+            "Porcelain flush toilet to black tank (all floor plans)",
+            "19 gal (24A) · 24 gal (24FL) · 12 gal (24Q) · 26 gal (24RB)",
+          ],
+          [
+            "[Coachmen Nova](/models/coachmen-nova)",
+            "Enclosed wet bath w/ fiberglass shower",
+            "Flush toilet to black tank (all floor plans)",
+            "19 gal (20C, 20D) · 10 gal (20RB)",
+          ],
+          [
+            "[Winnebago Travato](/models/winnebago-travato)",
+            "Enclosed wet bath",
+            "Foot-pedal flush toilet to black tank (all floor plans)",
+            "11 gal (59G) · 12 gal (59K, 59KL)",
+          ],
+          [
+            "[Winnebago Solis](/models/winnebago-solis)",
+            "Enclosed wet bath (both 59P & 59PX)",
+            "Fixed swiveling cassette toilet (no black tank)",
+            "5 gal cassette · Bath footprint not published",
+          ],
+          [
+            "[Winnebago Revel](/models/winnebago-revel)",
+            "Enclosed wet bath w/ wall surround",
+            "Fixed swiveling cassette toilet (no black tank)",
+            "5 gal cassette · 31\" x 26\" published wet bath size",
+          ],
+          [
+            "[Thor Sequence](/models/thor-sequence)",
+            "Enclosed wet bath (split by floor plan)",
+            "Cassette on 20U only; gravity-flush black tank on 20L & 20Y",
+            "4.75 gal cassette (20U) · 13.5 gal (20L) · 14 gal (20Y)",
+          ],
+          [
+            "[Thor Tellaro](/models/thor-tellaro)",
+            "Enclosed wet bath (split by floor plan)",
+            "Cassette on 20U only; gravity-flush black tank on 20L & 20Y",
+            "4.75 gal cassette (20U) · 13.5 gal (20L) · 14 gal (20Y)",
+          ],
+          [
+            "[Storyteller Overland MODE](/models/storyteller-overland-mode)",
+            "No fixed bath (stowable Halo Shower + exterior shower)",
+            "Portable cassette toilet (no black tank)",
+            "2.6 gal portable cassette",
+          ],
+          [
+            "[Remote Vans Aegis](/models/remote-vans-aegis)",
+            "No fixed bath (recirculating Cyber Shower + exterior shower)",
+            "Portable Thetford cassette toilet in shower box",
+            "No black tank (waste capacity not published in ledger)",
+          ],
+          [
+            "[Remote Vans Friday](/models/remote-vans-friday)",
+            "No fixed bath (stowable Cyber Shower + exterior shower)",
+            "Portable cartridge toilet in shower box",
+            "No black tank (waste capacity not published in ledger)",
+          ],
+        ],
+      },
+      {
         type: "p",
         text: "Read the table as three different daily routines, not three trim levels. In a wet bath, the shower is the room: you shower standing in the same space as the toilet, and the whole room is built to get wet and drain. In the no fixed bath group, the shower sets up when you need it and stows when you do not, and the toilet is a portable unit you store, carry and empty by hand. The toilet half of the decision, cassette against black tank, decides how waste leaves the van for as long as you own it, and our [cassette toilet guide](/blog/class-b-vans-with-cassette-toilets) works through that trade in full. The water half is paired tank by tank in our [fresh water capacity guide](/blog/class-b-fresh-water-capacity-compared).",
       },
@@ -1256,8 +1960,9 @@ export const postContent: Record<string, PostContent> = {
     intro:
       "The strongest winter hardware in the twelve verified Class B models is specific, and it is not a label. The Grech Terreno heats all three of its tanks with 12V heat and runs Timberline diesel hydronic heat. The Airstream Interstate 24GLX heats its fresh and gray tanks and heats its lithium bank. The Storyteller MODE keeps its 37 gallon fresh tank inside the cabin and heats its gray tank with a heating loop. At the other end, the Coachmen Galleria and Nova sell their tank heating as options, not standard equipment, the Remote Vans Aegis and Friday publish no four-season rating, and Thor publishes no winter package and no insulation rating for the Sequence or Tellaro. Every claim below comes from our verified ledger, and the Winnebago Revel winter equipment was re-verified on Winnebago own page on October 23, 2026.",
     relatedSlugs: [
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "off-grid-power-systems-class-b",
       "class-b-fresh-water-capacity-compared",
-      "best-transit-based-class-b-vans",
       "how-much-does-a-class-b-van-cost",
     ],
     blocks: [
@@ -1280,6 +1985,104 @@ export const postContent: Record<string, PostContent> = {
           "Winnebago Travato: Truma Combi G Comfort Plus heat and hot water; heated tanks; insulation; thermal window covers; marketed for extended-season camping, not four-season; front wheel drive on the Ram ProMaster",
           "Winnebago Solis: ceiling-to-floor insulation; interior waterlines; freeze-resistant exterior fill; Truma Combi Eco; Winnebago attaches a winter use guidelines note and does not market the Solis as true four-season; front wheel drive on the Ram ProMaster",
           "Thor Sequence and Thor Tellaro: holding tank heat pads; Truma Combi Eco heat and hot water; Thor publishes no winter package and no insulation rating for either model; front wheel drive on the Ram ProMaster",
+        ],
+      },
+      {
+        type: "table",
+        caption:
+          "Verified Cold-Weather Hardware Matrix Across All 12 Class B Models",
+        headers: [
+          "Model",
+          "Drivetrain",
+          "Heating Fuel & System",
+          "Tank Freeze Protection",
+          "Insulation, Toilet & Battery Notes",
+        ],
+        rows: [
+          [
+            "[Grech Terreno](/models/grech-terreno)",
+            "Sprinter 170\" AWD",
+            "Timberline diesel hydronic",
+            "All 3 tanks (fresh, gray, black) 12V heated standard",
+            "Full fiberglass + insulated subfloor · Macerator black tank · 16.8 kWh 51V Lithionics",
+          ],
+          [
+            "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx)",
+            "Sprinter 170\" EXT AWD",
+            "Timberline diesel hydronic",
+            "12V heated fresh & gray tanks standard",
+            "Macerator waste tank · 10.3 kWh lithium w/ built-in battery heater",
+          ],
+          [
+            "[Storyteller Overland MODE](/models/storyteller-overland-mode)",
+            "Sprinter 144\" AWD",
+            "Diesel-fired cabin & water heat",
+            "37 gal fresh tank inside heated cabin + gray heating loop",
+            "Polymer insulation (marketed four-season) · 2.6 gal portable cassette · 8.4 kWh M-Power lithium",
+          ],
+          [
+            "[Winnebago Revel](/models/winnebago-revel)",
+            "Sprinter 144\" AWD",
+            "Hydronic heating system",
+            "Insulated gray tank + winterization valve/siphon package",
+            "Dual-pane windows · 5 gal cassette toilet · 320 Ah lithium-ion",
+          ],
+          [
+            "[Remote Vans Aegis](/models/remote-vans-aegis)",
+            "Sprinter 144\" AWD",
+            "Upgraded Rixen diesel/electric hydronic (dual blowers)",
+            "Gray tank heating loop (30 gal fresh / 24 gal gray)",
+            "Kilmat + Solarcore + Havelock wool (no 4-season claim) · Portable cassette · 16.8 kWh 51V Lithionics",
+          ],
+          [
+            "[Remote Vans Friday](/models/remote-vans-friday)",
+            "Sprinter 144\" AWD",
+            "Rixen diesel/electric hydronic",
+            "Gray tank heating loop (30 gal fresh / 24 gal gray)",
+            "Kilmat + Solarcore + Havelock wool (no 4-season claim) · Portable cartridge · 16.8 kWh 51V Lithionics",
+          ],
+          [
+            "[Coachmen Galleria](/models/coachmen-galleria)",
+            "Sprinter 170\" EXT RWD (AWD optional)",
+            "Truma Combi Eco Plus (LP/electric)",
+            "Polar Package Plus tank heating pads optional (not standard)",
+            "R-15 wall + R-38 reflective floor standard (Cozy Wrap optional) · Black tank · 330 Ah AGM (640 Ah heated lithium optional)",
+          ],
+          [
+            "[Coachmen Nova](/models/coachmen-nova)",
+            "ProMaster 159\" FWD",
+            "Truma Combi Eco Plus (LP/electric)",
+            "Fresh & black tanks above floor; gray tank heaters optional",
+            "Rockwool R-15 standard (Cozy Wrap optional) · Black tank · 345 Ah AGM standard",
+          ],
+          [
+            "[Winnebago Travato](/models/winnebago-travato)",
+            "ProMaster 159\" FWD",
+            "Truma Combi G Comfort Plus (gas/electric)",
+            "Heated holding tanks standard (extended-season wording)",
+            "Insulation + thermal window covers · Black tank · 8.4 kWh Lithionics lithium",
+          ],
+          [
+            "[Winnebago Solis](/models/winnebago-solis)",
+            "ProMaster 159\" FWD",
+            "Truma Combi Eco (LP)",
+            "Interior waterlines + freeze-resistant fill (winter asterisk attached)",
+            "Ceiling-to-floor insulation · 5 gal cassette toilet · Dual AGM (5 kWh EcoFlow lithium optional)",
+          ],
+          [
+            "[Thor Sequence](/models/thor-sequence)",
+            "ProMaster 159\" FWD",
+            "Truma Combi Eco (LP)",
+            "Holding tank heat pads",
+            "No insulation rating or winter package published · Cassette (20U) or black tank (20L/20Y) · Dual AGM standard",
+          ],
+          [
+            "[Thor Tellaro](/models/thor-tellaro)",
+            "ProMaster 159\" FWD",
+            "Truma Combi Eco (LP)",
+            "Holding tank heat pads",
+            "No insulation rating or winter package published · Cassette (20U) or black tank (20L/20Y) · Dual AGM standard",
+          ],
         ],
       },
       {
@@ -1470,6 +2273,104 @@ export const postContent: Record<string, PostContent> = {
         ],
       },
       {
+        type: "table",
+        caption:
+          "Ranked Fresh, Gray & Waste Capacities Across All 12 Verified Class B Models",
+        headers: [
+          "Model",
+          "Fresh Water",
+          "Gray Water",
+          "Black Tank / Cassette",
+          "Est. Fresh Days (at 6 gal/day)",
+        ],
+        rows: [
+          [
+            "[Storyteller Overland MODE](/models/storyteller-overland-mode)",
+            "37 gal (in-cabin)",
+            "24 gal",
+            "2.6 gal portable cassette",
+            "~6 days (24 gal gray limits earlier)",
+          ],
+          [
+            "[Thor Tellaro](/models/thor-tellaro)",
+            "35 gal (20Y) · 27 gal (20U) · 22 gal (20L)",
+            "28 gal (20Y) · 20 gal (20U) · 13 gal (20L)",
+            "14 gal black (20Y) · 4.75 gal cassette (20U) · 13.5 gal black (20L)",
+            "~3.5 to ~5.8 days by floor plan",
+          ],
+          [
+            "[Thor Sequence](/models/thor-sequence)",
+            "35 gal (20Y) · 27 gal (20U) · 22 gal (20L)",
+            "28 gal (20Y) · 20 gal (20U) · 13 gal (20L)",
+            "14 gal black (20Y) · 4.75 gal cassette (20U) · 13.5 gal black (20L)",
+            "~3.5 to ~5.8 days by floor plan",
+          ],
+          [
+            "[Remote Vans Friday](/models/remote-vans-friday)",
+            "30 gal",
+            "24 gal (heated)",
+            "Portable cartridge (volume not published)",
+            "~5 days (4 days to gray limit)",
+          ],
+          [
+            "[Remote Vans Aegis](/models/remote-vans-aegis)",
+            "30 gal",
+            "24 gal (heated)",
+            "Portable cassette (volume not published)",
+            "~5 days (4 days to gray limit)",
+          ],
+          [
+            "[Coachmen Nova](/models/coachmen-nova)",
+            "27 gal",
+            "20 gal (20C, 20D) · 23 gal (20RB)",
+            "19 gal black (20C, 20D) · 10 gal black (20RB)",
+            "~4.5 days",
+          ],
+          [
+            "[Coachmen Galleria](/models/coachmen-galleria)",
+            "26 gal (all plans)",
+            "24 gal (24A, 24FL, 24Q) · 26 gal (24RB)",
+            "19 gal (24A) · 24 gal (24FL) · 12 gal (24Q) · 26 gal (24RB)",
+            "~4.3 days",
+          ],
+          [
+            "[Grech Terreno](/models/grech-terreno)",
+            "26 gal (12V heated)",
+            "27 gal (12V heated)",
+            "13 gal black (12V heated, macerator)",
+            "~4.3 days (gray exceeds fresh)",
+          ],
+          [
+            "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx)",
+            "23 gal (12V heated)",
+            "24 gal (12V heated)",
+            "11 gal black (macerator)",
+            "~3.8 days (gray exceeds fresh)",
+          ],
+          [
+            "[Winnebago Revel](/models/winnebago-revel)",
+            "21 gal (Winnebago spec)",
+            "21 gal (insulated)",
+            "5 gal swiveling cassette",
+            "~3.5 days (balanced fresh/gray)",
+          ],
+          [
+            "[Winnebago Solis](/models/winnebago-solis)",
+            "20 gal (59P & 59PX)",
+            "20 gal (brochure)",
+            "5 gal swiveling cassette",
+            "~3.3 days for 2 (shorter w/ 4 sleepers)",
+          ],
+          [
+            "[Winnebago Travato](/models/winnebago-travato)",
+            "18 gal (all plans)",
+            "14 gal (59G) · 13 gal (59K, 59KL)",
+            "11 gal black (59G) · 12 gal black (59K, 59KL)",
+            "~3 days",
+          ],
+        ],
+      },
+      {
         type: "p",
         text: "Read the table as three linked numbers, not one headline number. Water you use for a shower, a sink or a toilet has to go somewhere. If the gray tank is smaller than the fresh tank, the gray tank fills first and ends the stay, even with fresh water left. The MODE carries 37 gallons of fresh against 24 gallons of gray. The Travato carries 18 gallons of fresh against 13 or 14 gallons of gray. The Interstate is the exception in the pool, with 23 gallons of fresh against 24 gallons of gray, and the Galleria 24RB is balanced at 26 and 26. That pairing is the honest off grid question, and it is why our [cassette toilet guide](/blog/class-b-vans-with-cassette-toilets) and this guide belong together.",
       },
@@ -1645,6 +2546,111 @@ export const postContent: Record<string, PostContent> = {
         ],
       },
       {
+        type: "table",
+        caption:
+          "2026–2027 Class B Camper Van Price Tiers & Custom Conversion Benchmarks",
+        headers: [
+          "Model / Build Path",
+          "Price Band",
+          "Verified Figure",
+          "Price Basis",
+          "Chassis & Drive",
+        ],
+        rows: [
+          [
+            "[Thor Tellaro](/models/thor-tellaro)",
+            "Under $150k",
+            "$140,560",
+            "Manufacturer base MSRP (20L; 20U $162,120 / 20Y $162,960)",
+            "ProMaster 3500 XT 159\" FWD",
+          ],
+          [
+            "[Thor Sequence](/models/thor-sequence)",
+            "$150k–$200k",
+            "$151,060",
+            "Manufacturer base MSRP (20L; 20U $162,120–$165,060 / 20Y $162,960)",
+            "ProMaster 3500 159\" FWD",
+          ],
+          [
+            "[Winnebago Solis](/models/winnebago-solis)",
+            "$150k–$200k",
+            "$156,254",
+            "Manufacturer starting price (59P; 59PX $180,487)",
+            "ProMaster 159\" FWD",
+          ],
+          [
+            "[Coachmen Nova](/models/coachmen-nova)",
+            "$150k–$200k",
+            "$178,801",
+            "Verified dealer MSRP (2026 20RB; Coachmen publishes no MSRP)",
+            "ProMaster 3500 159\" FWD",
+          ],
+          [
+            "[Winnebago Travato](/models/winnebago-travato)",
+            "$150k–$200k",
+            "$183,783",
+            "Verified dealer base (59KL sticker base $216,037; Winnebago publishes $0)",
+            "ProMaster 3500 159\" FWD",
+          ],
+          [
+            "[Storyteller Overland MODE](/models/storyteller-overland-mode)",
+            "$150k–$200k",
+            "$192,206",
+            "Manufacturer 2026 Classic MODE OG model-page price",
+            "Sprinter 2500 144\" AWD",
+          ],
+          [
+            "[Remote Vans Friday](/models/remote-vans-friday)",
+            "$150k–$200k",
+            "$194,900",
+            "Manufacturer direct price ($272,900 window-sticker MSRP)",
+            "Sprinter 2500 144\" AWD",
+          ],
+          [
+            "[Winnebago Revel](/models/winnebago-revel)",
+            "$200k+",
+            "$223,495",
+            "Manufacturer listed starting price ($261,808 logged dealer base)",
+            "Sprinter 144\" AWD",
+          ],
+          [
+            "[Coachmen Galleria](/models/coachmen-galleria)",
+            "$200k+",
+            "$236,822",
+            "Lowest verified dealer sticker (2026 24QM; stickers run to $271,962)",
+            "Sprinter 3500 EXT 170\" RWD/AWD",
+          ],
+          [
+            "[Remote Vans Aegis](/models/remote-vans-aegis)",
+            "$200k+",
+            "$247,900",
+            "Manufacturer direct price ($346,900 window-sticker MSRP)",
+            "Sprinter 2500 144\" AWD",
+          ],
+          [
+            "[Grech Terreno](/models/grech-terreno)",
+            "$200k+",
+            "$290,400",
+            "Manufacturer 2027 starting MSRP (highest published base)",
+            "Sprinter 3500XD 170\" AWD",
+          ],
+          [
+            "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx)",
+            "Optioned Sticker",
+            "$312,600",
+            "Optioned 2027 dealer unit sticker (Airstream publishes no 24GLX base)",
+            "Sprinter 3500 EXT 170\" AWD",
+          ],
+          [
+            "[Sportsmobile Custom Build](/blog/sportsmobile-vs-factory-class-b)",
+            "Custom Conversion",
+            "$164,400 + TT&L",
+            "Worked Sprinter EB AWD total ($78,400 van + $86,000 conversion); conversion ranges $75k–$125k exclude van",
+            "Sprinter, Transit, ProMaster, Express 4x4",
+          ],
+        ],
+      },
+      {
         type: "p",
         text: "Counting those twelve models, the middle of the pool falls between the MODE at $192,206 and the Friday at $194,900, a median of about $193,553. That is the honest center of the new Class B market on verified figures: not under $150,000, and not the $250,000 plus that the top of the market suggests. Six of the twelve models sit in the $150,000 to $200,000 band, so a buyer with a budget in that band has the widest choice, and a buyer under $150,000 has exactly one factory option in this pool.",
       },
@@ -1786,7 +2792,7 @@ export const postContent: Record<string, PostContent> = {
     intro:
       "The factory Ford Transit Class B set is small: five models in our market index, the Coachmen Beyond, the Thor Palladium and the Thor Talavera, the Entegra Coach Expanse, and the Forest River Lucent, which is new for 2027. None of the five is in our verified comparison pool, which is Sprinter and ProMaster only, so there are no Transit model pages on this site yet and every figure below was checked against the manufacturer's own page or launch release on October 20, 2026. Where a manufacturer publishes no price, this article says so rather than borrowing a dealer sticker. The wider Transit field is the custom builders: Sportsmobile, VanDOit and ModVans all build on the Transit, and on that side of the market the Transit is a first choice, not an afterthought.",
     relatedSlugs: [
-      "sprinter-vs-transit-vs-promaster",
+      "promaster-vs-sprinter-vs-transit-class-b",
       "class-b-vans-that-sleep-four",
       "class-b-vans-with-cassette-toilets",
     ],
@@ -1810,9 +2816,79 @@ export const postContent: Record<string, PostContent> = {
         ],
       },
       {
+        type: "table",
+        caption:
+          "Factory & Custom Ford Transit Class B Comparison (Manufacturer Pages Checked Oct 20, 2026)",
+        headers: [
+          "Model / Builder",
+          "Category",
+          "Chassis & Drivetrain",
+          "Length & Floor Plans",
+          "Published Price Status",
+        ],
+        rows: [
+          [
+            "Coachmen Beyond ([Market Index](/market))",
+            "Listed Factory",
+            "Ford Transit 350HD 148\" DRW · AWD, 3.5L EcoBoost V6 (310 hp / 400 lb-ft)",
+            "Length not in stub ledger · 3 plans (22C, 22D, 22RB)",
+            "Not published by Coachmen",
+          ],
+          [
+            "Thor Palladium ([Market Index](/market))",
+            "Listed Factory",
+            "Ford Transit T-350 high-roof cargo · AWD gas",
+            "19' 8\" · Sleeps 1–2",
+            "$189,560–$190,960 (Thor Palladium page)",
+          ],
+          [
+            "Thor Talavera ([Market Index](/market))",
+            "Listed Factory",
+            "Ford Transit Trail AWD gas (factory lift, AT tires, rock sliders)",
+            "Sister line to Palladium (confirm current MY availability w/ Thor)",
+            "Not published in launch post",
+          ],
+          [
+            "Entegra Coach Expanse ([Market Index](/market))",
+            "Listed Factory",
+            "Ford Transit 350HD 148\" · AWD, 3.5L EcoBoost V6 (310 hp / 400 lb-ft), 3.73 LSD",
+            "22' 0\" · 2 plans (21B power sofa, 21T twin beds) · Sleeps up to 2",
+            "Not published on Entegra page",
+          ],
+          [
+            "Forest River Lucent ([Market Index](/market))",
+            "Listed Factory (New 2027)",
+            "Ford Transit (drivetrain/wheelbase not in launch release)",
+            "2 launch plans (2TBA, 5RLA) · Timberline heat, 2,800W gen, wet bath",
+            "Not published in launch release",
+          ],
+          [
+            "[Sportsmobile](/blog/sportsmobile-review) Transit",
+            "Custom Builder",
+            "Ford Transit RB / EB / LB · Factory AWD & Trail Ready package",
+            "Custom per-client floor plans (Penthouse pop-top optional)",
+            "$80,000–$125,000 conversion only ($180,000 pictured complete Transit)",
+          ],
+          [
+            "VanDOit (MOOV / LIV / DO)",
+            "Modular Builder",
+            "Ford Transit platform ([Market Index](/market))",
+            "Modular multi-purpose camper / office layouts",
+            "Quote directly w/ VanDOit",
+          ],
+          [
+            "ModVans (CV1 / MH1)",
+            "Custom Builder",
+            "Ford Transit platform ([Market Index](/market))",
+            "Multi-berth modular Transit conversions",
+            "Quote directly w/ ModVans",
+          ],
+        ],
+      },
+      {
         type: "h2",
         heading: "Why buyers pick the Transit in the first place",
-        text: "Three reasons come up again and again, and all three are chassis facts, not marketing. First, height: the high roof Transit gives 81.5 inches of interior standing height, the tallest of the three Class B chassis and a full 4 inches more than the high roof Sprinter, as our [chassis comparison](/blog/sprinter-vs-transit-vs-promaster) sets out. Tall buyers feel that difference at the stove and in the shower. Second, the drivetrain: the Transit is gas only in the US market, and its all wheel drive is available across the factory set above, but it has no low range, so it is a traction system for wet pavement, snow and gravel, not a technical off-road system. Third, service: a Ford can be serviced at Ford dealers almost anywhere in the country, with domestic parts pricing, which is the ownership argument our chassis article makes for the Transit over the Sprinter. If those three things are your priorities, the short factory list below is worth working through. If diesel, a low range transfer case or the widest body matter more, you are shopping the other two chassis.",
+        text: "Three reasons come up again and again, and all three are chassis facts, not marketing. First, height: the high roof Transit gives 81.5 inches of interior standing height, the tallest of the three Class B chassis and a full 4 inches more than the high roof Sprinter, as our [chassis comparison](/blog/promaster-vs-sprinter-vs-transit-class-b) sets out. Tall buyers feel that difference at the stove and in the shower. Second, the drivetrain: the Transit is gas only in the US market, and its all wheel drive is available across the factory set above, but it has no low range, so it is a traction system for wet pavement, snow and gravel, not a technical off-road system. Third, service: a Ford can be serviced at Ford dealers almost anywhere in the country, with domestic parts pricing, which is the ownership argument our chassis article makes for the Transit over the Sprinter. If those three things are your priorities, the short factory list below is worth working through. If diesel, a low range transfer case or the widest body matter more, you are shopping the other two chassis.",
       },
       {
         type: "h2",
@@ -1892,7 +2968,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "Start with the chassis, then work the short list",
-        text: "Decide the Transit question first: tallest interior, gas all wheel drive with no low range, and Ford service almost anywhere. If that is your chassis, your factory short list is the Beyond for floor plan choice, the Palladium for the shortest van and the only manufacturer-published price in the set, the Talavera for the Transit Trail package, the Expanse for the 22 foot two layout choice, and the Lucent as the new 2027 entry to watch as its specifications firm up. Your builder short list is Sportsmobile, VanDOit and ModVans. Browse the [full market index](/market) to see each of them in the wider field, take the [match quiz](/find-my-van) to test the Transit against the rest of your priorities, run the verified Sprinter and ProMaster alternatives through the [comparison tool](/compare), and read the full [Sprinter vs Transit vs ProMaster comparison](/blog/sprinter-vs-transit-vs-promaster) before you commit to a chassis.",
+        text: "Decide the Transit question first: tallest interior, gas all wheel drive with no low range, and Ford service almost anywhere. If that is your chassis, your factory short list is the Beyond for floor plan choice, the Palladium for the shortest van and the only manufacturer-published price in the set, the Talavera for the Transit Trail package, the Expanse for the 22 foot two layout choice, and the Lucent as the new 2027 entry to watch as its specifications firm up. Your builder short list is Sportsmobile, VanDOit and ModVans. Browse the [full market index](/market) to see each of them in the wider field, take the [match quiz](/find-my-van) to test the Transit against the rest of your priorities, run the verified Sprinter and ProMaster alternatives through the [comparison tool](/compare), and read the full [Sprinter vs Transit vs ProMaster comparison](/blog/promaster-vs-sprinter-vs-transit-class-b) before you commit to a chassis.",
       },
       {
         type: "faq-group",
@@ -1962,6 +3038,97 @@ export const postContent: Record<string, PostContent> = {
           "Grech Terreno: sleeps 2",
           "Airstream Interstate 24GLX: sleeps 2, on a 70 inch by 82 inch bed. Belted seating is up to 7, which is a seating figure, not a sleeping figure",
           "Sportsmobile Penthouse Pop Top: a pop-top conversion component, not a factory model with a sleeping rating. Its penthouse bed is 40 inches by 78 inches on Sprinter, Transit and Chevy vans and 53 inches by 78 inches on the ProMaster",
+        ],
+      },
+      {
+        type: "table",
+        caption:
+          "Verified Class B Sleeping Ratings, Second-Berth Mechanics & Starting Prices",
+        headers: [
+          "Model",
+          "Manufacturer Sleep Rating",
+          "Second-Berth / Bed Arrangement",
+          "Chassis & Bathroom",
+          "Verified Starting Price",
+        ],
+        rows: [
+          [
+            "[Winnebago Solis](/models/winnebago-solis) (59P / 59PX)",
+            "Sleeps 4 (standard)",
+            "Rear Murphy+ (59P) or fold-down bed (59PX) + fiberglass pop-top loft",
+            "ProMaster 159\" FWD · Enclosed wet bath (5 gal cassette)",
+            "$156,254 (59P) · $180,487 (59PX)",
+          ],
+          [
+            "[Remote Vans Friday](/models/remote-vans-friday)",
+            "Sleeps 2–4 (standard)",
+            "Rear queen bed + Vanhalla swing-seat bed (suits 2 smaller children)",
+            "Sprinter 144\" AWD · Stowable Cyber Shower + portable cartridge",
+            "$194,900 (manufacturer direct)",
+          ],
+          [
+            "[Remote Vans Aegis](/models/remote-vans-aegis)",
+            "Sleeps 2–4 (standard)",
+            "Rear queen bed + Vanhalla swing-seat bed (suits 2 smaller occupants)",
+            "Sprinter 144\" AWD · Recirculating Cyber Shower + portable cassette",
+            "$247,900 (manufacturer direct)",
+          ],
+          [
+            "Remote Vans T-45 & Oasis ([Market](/market))",
+            "Sleeps 2–4 (listed)",
+            "Rear queen bed + Vanhalla swing-seat bed",
+            "Sprinter 144\" AWD · Stowable Cyber Shower + portable cassette",
+            "$174,900 (T-45) · $224,900 (Oasis) direct",
+          ],
+          [
+            "[Thor Tellaro](/models/thor-tellaro) (20L / 20U)",
+            "Sleeps 2 standard (4 w/ option)",
+            "Reaches 4 only when ordered w/ optional Sky Bunk pop-top",
+            "ProMaster 159\" FWD · Wet bath (black tank on 20L; cassette on 20U)",
+            "$140,560 (20L) · $162,120 (20U) before Sky Bunk",
+          ],
+          [
+            "[Thor Sequence](/models/thor-sequence) (20L)",
+            "Sleeps 2 (even w/ option)",
+            "Optional Sky Bunk offered on 20L, but Thor spec table still rates at 2",
+            "ProMaster 159\" FWD · Enclosed wet bath",
+            "$151,060 (20L)",
+          ],
+          [
+            "[Coachmen Nova](/models/coachmen-nova)",
+            "2 (dealer-rated; unpublished)",
+            "Optional pop-top adds upper berth; Coachmen publishes no sleep count",
+            "ProMaster 159\" FWD · Enclosed wet bath (black tank)",
+            "~$178,801 (dealer MSRP)",
+          ],
+          [
+            "[Storyteller Overland MODE](/models/storyteller-overland-mode)",
+            "Sleeps 2–3",
+            "Rear DreamWeaver queen + GrooveLounge convertible twin (3 max)",
+            "Sprinter 144\" AWD · Stowable Halo Shower + 2.6 gal cassette",
+            "$192,206 (model page)",
+          ],
+          [
+            "[Winnebago Travato](/models/winnebago-travato) & [Revel](/models/winnebago-revel)",
+            "Sleeps 2 (3 w/ cab air bed)",
+            "Fixed beds (Travato) or power lift bed (Revel); optional cab air mattress",
+            "ProMaster FWD (Travato) / Sprinter AWD (Revel) · Wet bath",
+            "~$183,783 dealer (Travato) · $223,495 (Revel)",
+          ],
+          [
+            "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx)",
+            "Sleeps 2 (seats up to 7)",
+            "70\" x 82\" rear power-sofa bed (belted travel seats do not convert to 4 beds)",
+            "Sprinter 170\" EXT AWD · Enclosed wet bath (macerator)",
+            "~$312,600 (optioned unit sticker)",
+          ],
+          [
+            "[Sportsmobile Penthouse](/blog/sportsmobile-review)",
+            "Custom component",
+            "40\" x 78\" upper bed (Sprinter/Transit/Chevy) or 53\" x 78\" (ProMaster)",
+            "Installed standalone or inside full custom conversion",
+            "From $13,000 (top w/ bed installed)",
+          ],
         ],
       },
       {
@@ -2111,7 +3278,7 @@ export const postContent: Record<string, PostContent> = {
     relatedSlugs: [
       "remote-vans-review",
       "class-b-van-buying-guide",
-      "sprinter-vs-transit-vs-promaster",
+      "promaster-vs-sprinter-vs-transit-class-b",
     ],
     blocks: [
       {
@@ -2134,6 +3301,90 @@ export const postContent: Record<string, PostContent> = {
           "Coachmen Galleria: no cassette; porcelain flush toilet to a black tank on every floor plan, 19 gallons on the 24A, 24 on the 24FL, 12 on the 24Q and 26 on the 24RB",
           "Grech Terreno: no cassette; porcelain toilet with a macerator pump to a 13 gallon black tank",
           "Airstream Interstate 24GLX: no cassette; foot flush toilet to an 11 gallon waste tank, emptied by a macerator pump",
+        ],
+      },
+      {
+        type: "table",
+        caption:
+          "Verified Cassette Toilet vs. Black-Tank Matrix Across All 12 Class B Models",
+        headers: [
+          "Model",
+          "Toilet Category",
+          "Cassette / Black Capacity",
+          "Fresh / Gray Water",
+          "Chassis & Starting Price",
+        ],
+        rows: [
+          [
+            "[Winnebago Solis](/models/winnebago-solis) (59P & 59PX)",
+            "Fixed cassette in wet bath",
+            "5 gal swiveling cassette (no black tank)",
+            "20 gal fresh / 20 gal gray",
+            "ProMaster 159\" FWD · $156,254 (59P) / $180,487 (59PX)",
+          ],
+          [
+            "[Winnebago Revel](/models/winnebago-revel) (44E)",
+            "Fixed cassette in 31\"x26\" wet bath",
+            "5 gal swiveling cassette (no black tank)",
+            "21 gal fresh / 21 gal gray",
+            "Sprinter 144\" AWD · $223,495",
+          ],
+          [
+            "[Thor Tellaro](/models/thor-tellaro) (20U only)",
+            "Fixed cassette on 20U (split line)",
+            "4.75 gal cassette on 20U (black tank on 20L/20Y)",
+            "27 gal fresh / 20 gal gray (20U)",
+            "ProMaster 159\" FWD · $162,120 (20U; 20L from $140,560)",
+          ],
+          [
+            "[Thor Sequence](/models/thor-sequence) (20U only)",
+            "Fixed cassette on 20U (split line)",
+            "4.75 gal cassette on 20U (black tank on 20L/20Y)",
+            "27 gal fresh / 20 gal gray (20U)",
+            "ProMaster 159\" FWD · $162,120–$165,060 (20U; 20L from $151,060)",
+          ],
+          [
+            "[Storyteller Overland MODE](/models/storyteller-overland-mode)",
+            "Portable cassette (stowable Halo Shower)",
+            "2.6 gal portable cassette (no black tank)",
+            "37 gal fresh / 24 gal gray",
+            "Sprinter 144\" AWD · $192,206",
+          ],
+          [
+            "[Remote Vans Friday](/models/remote-vans-friday)",
+            "Portable cartridge (Cyber Shower box)",
+            "Portable cartridge (no black tank; gal unpublished)",
+            "30 gal fresh / 24 gal gray",
+            "Sprinter 144\" AWD · $194,900 direct",
+          ],
+          [
+            "[Remote Vans Aegis](/models/remote-vans-aegis)",
+            "Portable Thetford cassette (Cyber Shower box)",
+            "Portable cassette (no black tank; gal unpublished)",
+            "30 gal fresh / 24 gal gray",
+            "Sprinter 144\" AWD · $247,900 direct",
+          ],
+          [
+            "[Winnebago Travato](/models/winnebago-travato)",
+            "Plumbed flush black tank (wet bath)",
+            "11 gal black (59G) · 12 gal black (59K, 59KL)",
+            "18 gal fresh / 13–14 gal gray",
+            "ProMaster 159\" FWD · ~$183,783 dealer base",
+          ],
+          [
+            "[Coachmen Nova](/models/coachmen-nova) & [Galleria](/models/coachmen-galleria)",
+            "Plumbed flush black tank (wet bath)",
+            "Nova 10–19 gal · Galleria 12–26 gal black",
+            "Nova 27 gal · Galleria 26 gal fresh",
+            "~$178,801 (Nova FWD) · ~$236,822 (Galleria RWD/AWD) dealer",
+          ],
+          [
+            "[Grech Terreno](/models/grech-terreno) & [Interstate 24GLX](/models/airstream-interstate-24glx)",
+            "Plumbed macerator black tank (wet bath)",
+            "Terreno 13 gal · Interstate 11 gal black",
+            "Terreno 26/27 gal · Interstate 23/24 gal",
+            "$290,400 (Terreno AWD) · ~$312,600 sticker (Interstate AWD)",
+          ],
         ],
       },
       {
@@ -2275,7 +3526,7 @@ export const postContent: Record<string, PostContent> = {
     intro:
       "The Class B campervan market has never been more exciting — or more confusing. You've got boutique custom builders crafting $250,000 rolling masterpieces, and you've got major RV manufacturers now offering factory all-wheel drive, lifted suspensions, and off-road tires at scale. Everyone looks legit. Every van looks amazing in photos. And the price range runs from $80,000 to well over $300,000.",
     relatedSlugs: [
-      "sprinter-vs-transit-vs-promaster",
+      "promaster-vs-sprinter-vs-transit-class-b",
       "4x4-van-is-it-worth-it",
       "off-grid-power-systems-class-b",
     ],
@@ -2497,144 +3748,204 @@ export const postContent: Record<string, PostContent> = {
     ],
   },
 
-  "sprinter-vs-transit-vs-promaster": {
-    slug: "sprinter-vs-transit-vs-promaster",
-    intro:
-      "Three chassis dominate the Class B van market: the Mercedes Sprinter, the Ford Transit, and the Ram ProMaster. On paper they look similar — cargo vans you can sleep in. In practice, they're built for meaningfully different buyers. Here's the honest breakdown.",
-    relatedSlugs: [
-      "class-b-van-buying-guide",
-      "4x4-van-is-it-worth-it",
-      "remote-vans-review",
-    ],
-    blocks: [
-      {
-        type: "h2",
-        heading: "Which chassis should you buy?",
-        text: "Buy a Sprinter if off-road capability matters above all else; the [Coachmen Galleria](/models/coachmen-galleria) is the luxury touring coach on that chassis, all hardwood finish and R-15 insulation on the long 170-inch wheelbase, and the [Grech Terreno](/models/grech-terreno) is the luxury flagship, hand-built on the 3500XD with everything standard at a published $290,400, while the [Airstream Interstate 24GLX](/models/airstream-interstate-24glx) is the luxury tourer on the extended chassis, the longest van in the pool, seating seven and sleeping two. Buy a Transit if you want the most interior height, the most builder options, and a lower base cost. Buy a ProMaster if budget is tight and you'll stay on pavement; the [Winnebago Travato](/models/winnebago-travato) is the factory benchmark on that chassis, and the [Winnebago Solis](/models/winnebago-solis) is its family-first sibling, built around sleeping four, while Thor's [Sequence](/models/thor-sequence) and its sister line, the [Tellaro](/models/thor-tellaro), are the value plays on the same chassis, the Tellaro carrying the lowest published starting price of the group, and the [Coachmen Nova](/models/coachmen-nova) is the cold-climate pick, with the best insulation fitted to any ProMaster. Now for the details.",
-      },
-      {
-        type: "h2",
-        heading: "How do the interior dimensions compare?",
-        text: "This is where the Transit wins decisively. The high-roof Transit delivers 81.5\" (6'10\") of interior standing height — a full 4 inches taller than the high-roof Sprinter, which comes in at 76.7\" (6'4\"). Both are livable, but that gap is noticeable when you're standing at the stove or changing clothes. The ProMaster is the widest of the three (approximately 60\" between wheel wells vs. 48\" for the Sprinter), which makes it excellent for crosswise sleeping arrangements. The manufacturers publish the full specifications: [Mercedes-Benz Sprinter](https://en.wikipedia.org/wiki/Mercedes-Benz_Sprinter), [Ford Transit](https://en.wikipedia.org/wiki/Ford_Transit), and [Ram ProMaster](https://en.wikipedia.org/wiki/Ram_ProMaster).",
-      },
-      {
-        type: "h2",
-        heading: "What about drivetrain and off-road capability?",
-      },
-      {
-        type: "ul",
-        items: [
-          "Sprinter: Gas or diesel (US market). Current models use an on-demand AWD system; the older factory 4x4 with a two-speed transfer case ended with the previous generation. Best ground clearance stock.",
-          "Transit: Gas only (US market). AWD option with no low range. Good in slippery conditions, limited on technical terrain.",
-          "ProMaster: Gas only. Front-wheel drive exclusively — no AWD or 4x4 available, ever.",
-        ],
-      },
-      {
-        type: "h2",
-        heading: "Which is most reliable, and cheapest to own?",
-        text: "The ProMaster has the simplest mechanicals and lowest service costs. The Transit is a close second — extensive dealer network, cheaper parts, and straightforward maintenance. The Sprinter is the most capable but the most expensive to maintain: diesel service at a Mercedes dealer runs $800–$1,500 for routine work, and major repairs can be significant. That said, well-maintained Sprinters regularly hit 300,000+ miles.",
-      },
-      {
-        type: "h2",
-        heading: "Which chassis has the best builder ecosystem?",
-        text: "More quality custom converters build on the Sprinter than any other platform. If you want a custom build with maximum options and the best resale value, Sprinter is the industry standard. The Transit has a large and growing converter community, particularly at the mid-market price point. ProMaster converters exist but the ecosystem is considerably smaller.",
-      },
-      {
-        type: "faq-group",
-        faqs: [
-          {
-            question: "Is the Sprinter or Transit more reliable?",
-            answer:
-              "Both are reliable platforms with different risk profiles. The Transit's domestic engine and parts supply chain make it easier and cheaper to maintain. The Sprinter's diesel engine is extremely durable but requires Mercedes-specific service. For most buyers, the Transit is the lower-maintenance option.",
-          },
-          {
-            question: "Which van has the best resale value?",
-            answer:
-              "Sprinter-based conversions from reputable builders hold value best, particularly with the AWD or 4x4 option. The Sprinter brand carries a premium in the used market. Storyteller Overland also holds value well due to brand demand. ProMaster builds generally depreciate fastest.",
-          },
-          {
-            question: "Can I fit a full-size bed in a ProMaster?",
-            answer:
-              "Yes — the ProMaster's wide interior (approximately 60\" between wheel wells) accommodates a full-size (54\") crosswise mattress without a raised platform. This is one of its genuine advantages over the narrower Sprinter.",
-          },
-        ],
-      },
-    ],
-  },
-
   "4x4-van-is-it-worth-it": {
     slug: "4x4-van-is-it-worth-it",
     intro:
-      "The 4x4 option on a Sprinter-based Class B typically adds $10,000–$25,000 to the purchase price and increases your maintenance complexity. It's the right choice for some buyers and completely unnecessary for others. Here's how to decide honestly.",
+      "Walk any overland expo or RV showroom and almost every flagship Class B camper van wears aggressive all-terrain tires, recovery shackles, and an AWD or 4x4 badge. Behind that badge sits the single biggest price divide in the segment. In our verified twelve-model ledger, every Ram ProMaster camper is front-wheel drive and starts between $140,560 ([Thor Tellaro](/models/thor-tellaro)) and an ~$183,783 verified dealer base ([Winnebago Travato](/models/winnebago-travato)). Stepping up to an all-wheel-drive Mercedes-Benz Sprinter starts at $192,206 for the [Storyteller Overland MODE](/models/storyteller-overland-mode) and climbs to $290,400 for the [Grech Terreno](/models/grech-terreno)—a $36,000 to $51,000 jump over entry front-wheel-drive vans before you add a single option. Even more important, the phrase '4x4 van' no longer means one mechanical system: Mercedes-Benz retired its selectable low-range 4x4 after the 2022 model year in favor of Torque-on-Demand AWD, Ford Transit builders rely on Intelligent AWD without a transfer case, and front-wheel-drive ProMasters handle far more snow and graded gravel than Instagram admits when shod with proper Three-Peak Mountain Snowflake (3PMSF) tires. Here is how each drivetrain actually works, what the verified specs show, and whether the premium pays off for the roads you drive.",
     relatedSlugs: [
-      "sprinter-vs-transit-vs-promaster",
+      "promaster-vs-sprinter-vs-transit-class-b",
       "storyteller-overland-mode-suspension",
-      "class-b-van-buying-guide",
+      "best-class-b-vans-for-winter",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
     blocks: [
       {
-        type: "h2",
-        heading: "What does 4x4 actually give you?",
-        text: "True 4x4 on a Sprinter means a two-speed transfer case with high range (for highway use and mild off-road) and low range (for technical, slow-speed terrain where torque multiplication matters). This is meaningfully different from AWD, which lacks the low range and is primarily useful for traction in slippery conditions rather than technical off-road.",
-      },
-      {
         type: "callout",
-        text: "Key distinction: Sprinter 4x4 = true 4WD with high and low range. Storyteller/Transit AWD = all-wheel drive without low range. These are different systems for different use cases.",
-      },
-      {
-        type: "callout",
-        text: "Buying new today? Since the 2023 model year, Mercedes sells this capability as an on-demand AWD system rather than the low-range 4x4 described in this article. Current adventure models like the [Winnebago Revel](/models/winnebago-revel) run that AWD system. The analysis below covers the 4x4 generation, and what AWD does and does not replace.",
+        text: "Mechanical reality check: No Class B camper van—whether 2015–2022 Sprinter 4x4, 2023+ Sprinter AWD, or Ford Transit AWD—is a short-wheelbase rock crawler. You are piloting a 9,050-to-11,030-pound house on a 144-to-170-inch wheelbase with plumbing, cabinetry, and rooftop air conditioning nearly ten to eleven feet in the air. Driven axles buy traction on snow, mud, sand, and steep loose grades; they do not repeal wheelbase breakover angles or top-heavy side-hill physics.",
       },
       {
         type: "h2",
-        heading: "Who actually needs 4x4?",
+        heading: "The four Class B drivetrains on the market today",
+        text: "Before comparing model stickers in our [side-by-side spec engine](/compare), separate the four distinct drivetrain architectures you will encounter across new dealer lots and the used market. Dealers routinely blur '4x4' and 'AWD' into one headline, yet they behave differently on steep descents, snowy mountain passes, and tight trail switchbacks.",
       },
       {
-        type: "ul",
-        items: [
-          "You regularly access Forest Service roads rated 4WD only",
-          "You camp above 8,000 feet where seasonal snow is common",
-          "You beach-drive on unimproved sand (tidal access, OHV areas)",
-          "You routinely use two-track roads in wet, muddy conditions",
-          "High resale value in your market — 4x4 vans sell faster and for more",
+        type: "h3",
+        heading: "1. 2023+ Mercedes-Benz Sprinter Torque-on-Demand AWD (current new market)",
+        text: "Starting with the 2023 model year, Mercedes-Benz replaced the older V6 turbodiesel and selectable 4x4 transfer case with a 2.0-liter four-cylinder twin-turbo high-output diesel (rated at 208 to 211 hp and 332 lb-ft of torque across our verified Sprinter ledgers) paired to the 9G-TRONIC 9-speed automatic transmission and an electronically controlled multi-plate clutch Torque-on-Demand AWD transfer case. Instead of requiring the driver to stop, shift into neutral, and wait for a mechanical collar to clunk into engagement, the 2023+ AWD system continuously varies torque up to 50:50 front-to-rear automatically the instant wheel slip is detected. Paired with the 9-speed automatic's shorter 1st gear, highway manners, steering feel, and seamless wet-to-dry snow transition are dramatically smoother than the pre-2023 system. What you give up is a true mechanical low-range reduction gear: for 98 percent of Class B buyers driving ski-area passes, wet Forest Service roads, and sandy desert washes, Torque-on-Demand AWD is superior; only slow-speed technical shelf roads miss the old mechanical crawl ratio.",
+      },
+      {
+        type: "h3",
+        heading: "2. 2015–2022 Mercedes-Benz Sprinter Selectable 4x4 (used market only)",
+        text: "If you are shopping used Class B vans—such as a 2019–2022 [Winnebago Boldt](/blog/winnebago-boldt-review), an older Revel, or a pre-2023 custom [Sportsmobile](/blog/sportsmobile-review)—you will meet the classic Oberaigner-derived Sprinter 4x4 paired with the 3.0-liter V6 turbo-diesel and 5-speed or 7-speed automatic. Under normal highway driving it operates in rear-wheel drive; pressing the dash switch engages front drive (~35:65 front-to-rear split) with no center differential lock, relying on Mercedes's 4ETS electronic brake-traction system to brake spinning wheels and send torque across the axle. Crucially, most factory 4x4 Sprinters included a selectable Low Range button (~1.42:1 reduction). While modest compared with a Jeep Rubicon's 4:1 transfer case, that 1.42:1 reduction multiplies engine braking down steep loose mountain grades so you are not riding the service brakes on a 9,000-pound van, and lets you ease over rocky ledges without spiking transmission fluid temperatures. Its quirks are equally real: hesitant engagement if you do not roll slowly in neutral, stiffer front CV angles, and strict tire-circumference matching requirements.",
+      },
+      {
+        type: "h3",
+        heading: "3. Ford Transit Intelligent AWD (listed factory vans & custom builders)",
+        text: "Across the five listed factory Transit models covered in our [Transit Class B guide](/blog/best-transit-based-class-b-vans)—the Coachmen Beyond, Entegra Coach Expanse, Thor Palladium, Thor Talavera, and Forest River Lucent—plus custom builders like Sportsmobile, VanDOit, and ModVans, Ford supplies a gasoline-only Intelligent AWD system (often paired with the 310 hp / 400 lb-ft 3.5L EcoBoost V6 and 10-speed automatic on 350HD models). Transit AWD can pre-emptively send torque to the front axle before slip occurs and includes selectable Mud/Ruts and Slippery drive modes, but it has **no low-range transfer case** and lower stock axle/subframe clearance than a factory AWD Sprinter. Even on lifted packages like the Ford Transit Trail chassis under the Thor Palladium/Talavera or the earlier Transit-generation Storyteller MODE (~8.5 inches of clearance vs. ~7 inches stock), Transit AWD is an all-weather snow, rain, and graded-forest-road traction tool rather than a boulder-straddling rig.",
+      },
+      {
+        type: "h3",
+        heading: "4. Ram ProMaster Front-Wheel Drive (all 5 verified value & mid-market vans)",
+        text: "Every Ram ProMaster in our [chassis finder](/blog/promaster-vs-sprinter-vs-transit-class-b)—the [Thor Tellaro](/models/thor-tellaro), [Thor Sequence](/models/thor-sequence), [Winnebago Solis](/models/winnebago-solis), [Winnebago Travato](/models/winnebago-travato), and [Coachmen Nova](/models/coachmen-nova)—drives the front wheels through a 3.6L Pentastar V6 gasoline engine on a 159-inch wheelbase. Ram has never offered factory AWD or 4x4 on the ProMaster. Because the engine and transaxle sit directly over the front driven tires, front-wheel drive pulls predictably on plowed snowy highways when fitted with dedicated winter or 3PMSF all-terrain rubber. Its Achilles' heel shows up when climbing a steep, loose gravel campground spur or wet grass pitch: weight transfers rearward onto the unpowered rear axle while the conversion's heavy water tanks, batteries, and cabinetry unload the front tires, causing front wheelspin where an AWD Sprinter or Transit walks up effortlessly.",
+      },
+      {
+        type: "table",
+        caption:
+          "Verified AWD Class B Ledger Comparison vs. ProMaster FWD Baseline ([Compare Live](/compare?vans=storyteller-overland-mode,winnebago-revel,remote-vans-aegis))",
+        headers: [
+          "Model",
+          "Chassis & Wheelbase",
+          "Drivetrain",
+          "Published Clearance & GVWR",
+          "Suspension & Tires",
+          "Verified Starting Price",
+        ],
+        rows: [
+          [
+            "[Storyteller Overland MODE](/models/storyteller-overland-mode)",
+            "Sprinter 2500 · 144\" WB (20' length)",
+            "AWD standard (turbo-diesel)",
+            "10.5\" clearance · 9,050 lbs GVWR",
+            "Heavy-duty wheels w/ AT tires",
+            "$192,206 (model page)",
+          ],
+          [
+            "[Remote Vans Friday](/models/remote-vans-friday)",
+            "Sprinter 2500 · 144\" WB (20.8' length)",
+            "AWD standard (208 hp twin-turbo diesel)",
+            "8.25\" rear diff · 9,050 lbs GVWR",
+            "Van Compass Opti-Leaf rear pack · BFG KO2/KO3 245/70 R17",
+            "$194,900 (manufacturer direct)",
+          ],
+          [
+            "[Winnebago Revel](/models/winnebago-revel)",
+            "Sprinter · 144\" WB (19' 7\" length)",
+            "AWD standard (211 hp turbo-diesel)",
+            "Clearance not published · 9,050 lbs GVWR",
+            "Factory AWD; optional performance wheels w/ BFG KO2 ATs",
+            "$223,495 (Winnebago base)",
+          ],
+          [
+            "[Coachmen Galleria](/models/coachmen-galleria)",
+            "Sprinter 3500 EXT · 170\" WB (24' 3\" length)",
+            "RWD standard · AWD optional all plans",
+            "Clearance not published · 11,030 lbs GVWR",
+            "Sumo Springs standard (highway touring coach)",
+            "~$236,822 (lowest dealer sticker)",
+          ],
+          [
+            "[Remote Vans Aegis](/models/remote-vans-aegis)",
+            "Sprinter 2500 · 144\" WB (21.5' length)",
+            "AWD standard (208 hp twin-turbo diesel)",
+            "9.5\" rear diff · 9,050 lbs GVWR",
+            "Van Compass 4.3 piggyback shocks, Rally Struts, skid plates · BFG 275/70 R17",
+            "$247,900 (manufacturer direct)",
+          ],
+          [
+            "[Grech Terreno](/models/grech-terreno)",
+            "Sprinter 3500XD · 170\" WB (22' length)",
+            "AWD standard (211 hp / 332 lb-ft diesel)",
+            "Clearance not published · 11,030 lbs GVWR",
+            "Air suspension standard",
+            "$290,400 (2027 starting MSRP)",
+          ],
+          [
+            "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx)",
+            "Sprinter 3500 EXT · 170\" WB (24' 9\" length)",
+            "AWD standard (208 hp / 332 lb-ft diesel)",
+            "Clearance not published · 11,030 lbs GVWR",
+            "Air ride suspension · AT tires & wheels",
+            "~$312,600 (optioned unit sticker)",
+          ],
+          [
+            "ProMaster FWD Baseline ([Tellaro](/models/thor-tellaro) to [Travato](/models/winnebago-travato))",
+            "Ram ProMaster 3500 · 159\" WB (19' 9\"–21')",
+            "FWD only (3.6L V6 gas)",
+            "Clearance not published · 8,900–9,350 lbs GVWR",
+            "Standard FWD (Sumo Springs on [Nova](/models/coachmen-nova); AT option on Tellaro/Travato NPF)",
+            "$140,560 to ~$183,783 dealer",
+          ],
         ],
       },
       {
         type: "h2",
-        heading: "Who probably doesn't need it?",
+        heading: "Clearance, wheelbase breakover, and rear overhang: what actually stops a van",
+        text: "Buyers obsess over whether torque reaches four wheels, when the physical geometry of the van usually ends the trail two miles earlier. Look closely at the verified table above: even within our seven Sprinter models, wheelbase and body length split into two completely different off-pavement classes. The 144-inch wheelbase adventure group—[Winnebago Revel](/models/winnebago-revel) (`19' 7\"`), [Storyteller MODE](/models/storyteller-overland-mode) (`20'`, with `10.5 inches` of published ground clearance), [Remote Vans Friday](/models/remote-vans-friday) (`20.8'`, `8.25 inches` at the rear differential), and [Remote Vans Aegis](/models/remote-vans-aegis) (`21.5'`, `9.5 inches` at the rear differential with engine, transmission, and rear-diff skid plates)—keeps overhangs relatively short so you can drop through a drainage waterbar on a U.S. Forest Service road without dragging the rear hitch or under-mounted plumbing.",
+      },
+      {
+        type: "p",
+        text: "Now compare the 170-inch extended touring Sprinters: the [Coachmen Galleria](/models/coachmen-galleria) (`24' 3\"`), the [Airstream Interstate 24GLX](/models/airstream-interstate-24glx) (`24' 9\"`), and custom 170 EXT builds like my own `24 ft 2 in` 2013 Sprinter 170 EXT Sportsmobile. Adding 26 inches between the axles plus an extended rear body creates a long, low departure overhang behind the dually rear axle, often occupied by macerator plumbing, generators, or spare-tire carriers. All-wheel drive on an Interstate 24GLX, Grech Terreno, or optioned Galleria is phenomenal for snowy interstate passes, wet boat ramps, and muddy vineyard or national-park pullouts—but taking a 24.5-foot, 11,030-pound dually coach down a rutted Utah two-track invites thousands of dollars in rocker-panel and macerator damage. Note also the Galleria exception: unlike the other six verified Sprinters, the Galleria comes standard in **rear-wheel drive**, with AWD sold as an option across its floor plans. Always verify the VIN build sheet before assuming any used or lot Galleria drives all four wheels.",
+      },
+      {
+        type: "h2",
+        heading: "Weight, payload, garage height, and ongoing ownership costs",
+        text: "Choosing an AWD Sprinter over a 2WD or FWD van carries four compounding trade-offs beyond the purchase sticker—covering payload, roof clearance, fuel/service bills, and insurance—that belong in your pre-purchase budget alongside our [cost of owning a Class B van](/blog/cost-of-owning-a-class-b-van) breakdown:",
       },
       {
         type: "ul",
+        heading: "The four hidden penalties of AWD / 4x4 hardware",
         items: [
-          "You camp at developed campgrounds or state parks most of the time",
-          "Your 'off-road' is gravel forest roads, not technical two-track",
-          "You're buying a Transit or ProMaster (4x4 isn't available anyway)",
-          "Budget is a significant constraint — the premium has real opportunity cost",
-          "You primarily camp at elevation during dry summer months",
+          "Payload consumption: A front differential, transfer case, front half-shafts, heavier subframes, skid plates, and LT-rated all-terrain tires (such as the BFGoodrich KO2/KO3 `275/70 R17` setup on the [Remote Vans Aegis](/models/remote-vans-aegis)) add hundreds of pounds of curb weight inside a fixed `9,050 lb` Sprinter 2500 GVWR ceiling. Every pound spent under the floor is a pound subtracted from passengers, e-bikes, and fresh water.",
+          "Exterior roof height and garage clearance: Factory AWD Sprinters sit several inches taller than 2WD cargo vans before upfitters bolt on rooftop air conditioners, Maxxair fans, solar racks, and Starlink dishes. As our [Class B garage height & shop fit test](/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth) demonstrates with a tape measure, high-roof AWD Sprinters routinely crowd or clip `10-foot` doors on angled aprons and realistically demand a **`12-foot` (`144-inch`) RV bay door** for indoor storage.",
+          "Fuel, tires, and driveline service: Expect roughly a 1 to 3 MPG highway penalty from AWD driveline drag, higher stance aerodynamics, and heavy E-load all-terrain tires. Routine diesel Sprinter service runs `$1,200 to $2,500` per year in published maintenance guides (vs. `$1,050 to $1,500` on a gas ProMaster), plus periodic transfer-case and front-differential fluid changes and five-tire rotations.",
+          "Higher replacement value and insurance basis: Because AWD Sprinter Class B vans start between `$192,206` and `$290,400+` rather than `$140,560` to `$183,783`, collision and comprehensive premiums—and state registration excise taxes in states that tax MSRP—scale directly with the higher hull value.",
         ],
       },
       {
         type: "h2",
-        heading: "Does the cost-benefit math work?",
-        text: "At the $10,000–$25,000 the option typically adds, a van 4x4 makes financial sense if you'll actually use it OR if you're buying in a market where 4x4 resale commands a premium. If you spend 90% of your time on paved or graded roads and buy a Sprinter 4x4 for 'just in case' scenarios you could navigate with traction boards and a shovel, you've overpaid.",
+        heading: "Tires + air-down vs. driven axles: what a FWD ProMaster can (and cannot) do",
+        text: "If 90 percent of your nights are spent at state parks, national park campgrounds, Harvest Hosts farms, and graded gravel trailheads between May and October, spending an extra $45,000 solely for an AWD badge is poor capital allocation. On a front-wheel-drive ProMaster like a [Winnebago Solis](/models/winnebago-solis) or [Thor Sequence](/models/thor-sequence), upgrading the stock highway commercial tires to LT-rated 3PMSF all-terrain tires (or dedicated studless winter tires for ski season), carrying a 12V air compressor and Maxtrax recovery boards, and airing down modestly on washboard gravel transforms braking grip and puncture resistance for under $2,000. Pair that with tuned damping—covered in our [Storyteller MODE suspension deep dive](/blog/storyteller-overland-mode-suspension)—and a 2WD van handles maintained dirt roads calmly.",
+      },
+      {
+        type: "p",
+        text: "Where tires alone **cannot** rescue front-wheel drive is physics: steep, loose rocky climbs where rearward weight transfer unloads the front axle; deep unplowed snowdrifts at 9,000-foot ski trailheads; soft alkali silt or coastal sand; and muddy dispersed BLM spurs after an afternoon thunderstorm. If turning around at the first sign of wet clay or chain-control signage ruins the exact trips you are buying a van to take—and our [winter Class B guide](/blog/best-class-b-vans-for-winter) shows how cold-weather plumbing pairs with AWD—then factory AWD is worth every dollar.",
+      },
+      {
+        type: "h2",
+        heading: "Resale math: why Sprinter AWD recovers much of its upfront premium",
+        text: "There is one major financial counterbalance in favor of Sprinter AWD: liquidity on the secondary market. Used Class B shoppers searching specifically for an adventure van disproportionately filter for AWD or 4x4 first, shrinking the buyer pool for 2WD high-roof Sprinters. Historically, factory 4x4 and AWD Sprinters sell faster and retain a substantial portion of their initial drivetrain premium at year five compared with 2WD equivalents, whereas aftermarket 2WD-to-4x4 conversions ($20,000+ via third-party upfitters) rarely recover full build cost and complicate warranty service. In short: if you buy an AWD Sprinter and keep it in clean mechanical condition—see our [2021–2022 used Class B inspection checklist](/blog/buying-a-2021-2022-used-class-b-what-to-check)—you are parking part of that premium in higher residual value rather than burning all of it.",
+      },
+      {
+        type: "h2",
+        heading: "Decision framework: which Class B drivetrain belongs on your driveway?",
+        text: "Use these three clear profiles before you put down a deposit, then test your shortlist in the [8-question Find My Van quiz](/find-my-van), compare exact specs in the [comparison engine](/compare), or scan all 81 models in the [market index](/market):",
+      },
+      {
+        type: "ul",
+        heading: "Match your real travel map to the right axle setup",
+        items: [
+          "Buy a 144\" Sprinter AWD ([Storyteller MODE](/models/storyteller-overland-mode), [Winnebago Revel](/models/winnebago-revel), [Remote Vans Friday](/models/remote-vans-friday), [Remote Vans Aegis](/models/remote-vans-aegis)) if you boondock on unmaintained BLM/USFS two-tracks, chase powder to mountain passes in winter, camp on sand or wet mud, or want maximum resale liquidity in the adventure-van segment.",
+          "Buy a 170\" Sprinter AWD or Transit AWD ([Grech Terreno](/models/grech-terreno), [Airstream Interstate 24GLX](/models/airstream-interstate-24glx), AWD-optioned [Coachmen Galleria](/models/coachmen-galleria), or a [Transit Class B](/blog/best-transit-based-class-b-vans)) if you want luxury highway comfort and four-wheel foul-weather security in snow and rain without pretending a 22-to-25-foot coach belongs on jeep trails.",
+          "Buy a 159\" ProMaster FWD ([Thor Tellaro](/models/thor-tellaro), [Thor Sequence](/models/thor-sequence), [Winnebago Solis](/models/winnebago-solis), [Coachmen Nova](/models/coachmen-nova), [Winnebago Travato](/models/winnebago-travato)) and fit quality 3PMSF tires if your budget stays [under $175,000](/blog/best-class-b-vans-under-175k) to $185,000, you need standard 4-person pop-top sleeping with a wet bath (Solis 59P), and 95 percent of your miles are paved highways and graded state-park loops.",
+        ],
       },
       {
         type: "faq-group",
         faqs: [
           {
-            question: "Does 4x4 affect fuel economy in a Sprinter?",
+            question: "What is the difference between 2015–2022 Sprinter 4x4 and 2023+ Sprinter AWD?",
             answer:
-              "Yes — the added mechanical complexity and weight of the 4x4 system reduces fuel economy by approximately 1–3 MPG depending on driving conditions. Most drivers report 18–22 MPG highway in 2WD Sprinters vs. 16–20 in 4x4 models.",
+              "Pre-2023 Mercedes-Benz Sprinter 4x4 vans used a driver-selectable part-time transfer case (~35:65 split) paired with a 3.0L V6 diesel and offered a mechanical ~1.42:1 Low Range gear for steep descents and slow technical crawling. Starting in 2023, Mercedes switched to a 2.0L twin-turbo 4-cylinder diesel, a 9-speed automatic, and an automatic Torque-on-Demand AWD clutch pack capable of up to a 50:50 split with no selectable low range. The 2023+ AWD system is far smoother on mixed snowy pavement, while pre-2023 4x4 retains true low-range engine braking.",
           },
           {
-            question: "Is 4x4 worth it for resale?",
+            question: "How much extra does an AWD Class B camper van cost?",
             answer:
-              "In most markets, yes — Sprinter 4x4 units sell faster and command $10,000–$20,000 premiums in the used market over equivalent 2WD builds. If you're buying with any eye toward resale, 4x4 is often the right investment.",
+              "In our verified 12-model pool, front-wheel-drive Ram ProMaster Class B vans start at $140,560 (Thor Tellaro) to ~$183,783 dealer base (Winnebago Travato), whereas standard AWD Mercedes-Benz Sprinter models start at $192,206 (Storyteller Overland MODE), $194,900 direct (Remote Vans Friday), and $223,495 (Winnebago Revel)—a $36,000 to $80,000+ step depending on brand and equipment. On models where AWD is an option rather than standard, such as the Coachmen Galleria or custom Sportsmobile conversions, AWD adds roughly $10,000 to $27,000 depending on package bundling.",
           },
           {
-            question: "Can I add 4x4 to a 2WD Sprinter later?",
+            question: "Is Ford Transit AWD as capable off-road as a Sprinter AWD?",
             answer:
-              "Theoretically yes, but it's not practical. Aftermarket 4x4 conversions exist (via Quigley or similar) but the cost ($20,000+) and complexity exceed buying a factory 4x4 model. If you want 4x4, buy it from the start.",
+              "For rain, snow, ice, and graded gravel roads, Ford Transit Intelligent AWD provides comparable foul-weather traction and adds the advantage of Ford's nationwide gasoline service network. For rough backcountry trails, factory Sprinter AWD vans hold a clear edge in stock ground clearance (up to 10.5 inches published on the Storyteller MODE and 9.5 inches at the rear diff on the Remote Vans Aegis) and deeper aftermarket suspension/skid-plate support.",
+          },
+          {
+            question: "Are all Mercedes-Benz Sprinter Class B vans AWD?",
+            answer:
+              "No. Six of the seven verified Sprinter models in our ledger include AWD as standard equipment, but the Coachmen Galleria is rear-wheel drive standard with AWD optional across all floor plans, and many used Sprinters (including 2WD Winnebago Boldts and custom Sportsmobiles) are rear-wheel drive. Always verify the drivetrain on the specific VIN.",
+          },
+          {
+            question: "Can a front-wheel-drive Ram ProMaster Class B handle winter snow?",
+            answer:
+              "On plowed highways and moderate grades, yes—provided you replace stock commercial tires with Three-Peak Mountain Snowflake (3PMSF) all-terrain or dedicated winter tires and carry chains where required. Because engine weight sits over the front driven wheels, FWD tracks predictably on flat snow, though it struggles on steep icy inclines where weight shifts onto the unpowered rear axle.",
           },
         ],
       },
@@ -2644,73 +3955,158 @@ export const postContent: Record<string, PostContent> = {
   "winnebago-boldt-review": {
     slug: "winnebago-boldt-review",
     intro:
-      "The Winnebago Boldt is discontinued. Winnebago built it from 2020 to 2023 on the Mercedes Sprinter, and it earned a loyal following: consistent factory build quality, real warranty support, and an available all-wheel-drive chassis. This review is kept and updated as a used-buying guide. It is not perfect, and used examples are not cheap. Here's everything you need to know.",
+      "Winnebago quietly discontinued the Boldt after its 2019–2023 run on the extended Mercedes-Benz Sprinter chassis, yet clean used `70KL` and `70BL` units still command fierce loyalty from long-distance Class B buyers. Why? Because Winnebago engineered the Boldt specifically as a quiet, heavily insulated, propane-free (or minimal-propane) four-season touring coach on the long Sprinter body rather than another bare-bones weekend adventure van. At the same time, buying an out-of-production Class B built around a complex proprietary lithium system—Winnebago's Pure3 Energy Management System—carries real five-figure inspection traps if a previous owner let the pack deep-discharge in winter storage. Having owned a long-body `2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile` for thirteen years, here is our complete used-buyer guide to the Boldt: how the `70KL` and `70BL` floor plans differ, what to test on the Pure3 lithium BMS before wiring funds, and how current new Sprinter alternatives stack up in our [verified comparison engine](/compare).",
     relatedSlugs: [
-      "class-b-van-buying-guide",
-      "4x4-van-is-it-worth-it",
-      "sprinter-vs-transit-vs-promaster",
+      "buying-a-2021-2022-used-class-b-what-to-check",
+      "off-grid-power-systems-class-b",
+      "best-class-b-vans-for-winter",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
     blocks: [
       {
         type: "callout",
-        text: "Discontinued: Winnebago no longer produces the Boldt, and it does not appear in [Winnebago's current Class B lineup](https://www.winnebago.com). Everything below describes the 2020-2023 models as built. Shopping new instead? Start with the models in our [current model comparison](/compare).",
+        text: "Production status note: Winnebago no longer manufactures the Boldt, so no current manufacturer starting MSRP exists in our live 2026–2027 new-van ledger. Every Boldt on the market today is a pre-owned 2019–2023 vehicle (built on 2019–2022 VS30 Mercedes-Benz Sprinter 3500 Extended 170-inch wheelbase chassis in RWD or selectable 4x4). Shopping new? Jump straight to our verified 170-inch Sprinter coaches: [Coachmen Galleria](/models/coachmen-galleria), [Grech Terreno](/models/grech-terreno), and [Airstream Interstate 24GLX](/models/airstream-interstate-24glx).",
       },
       {
         type: "h2",
-        heading: "What did the Boldt get right?",
+        heading: "Why used buyers still hunt down the Winnebago Boldt",
+        text: "When Winnebago launched the Boldt on the updated VS30 Sprinter 170-inch extended chassis, it filled a gap between the short, utilitarian 144-inch [Winnebago Revel](/models/winnebago-revel) and traditional propane-generator touring coaches like the Era. Instead of an noisy under-slung LP generator, Winnebago partnered with Volta Power Systems to install the automotive-grade **Pure3 Energy Management System**—a high-capacity lithium pack recharged rapidly by a dedicated 58V under-hood second alternator, paired with a 3,200W pure sine wave inverter capable of running the roof air conditioner without shore power. Combine that with dense acoustic/thermal cabin insulation, dual-pane acrylic awning windows, inside-the-envelope water plumbing, and available factory Sprinter selectable 4x4, and the Boldt became one of the rare factory Class B vans comfortable for multi-week four-season highway travel.",
+      },
+      {
+        type: "h2",
+        heading: "70KL vs. 70BL: choosing between the two Boldt floor plans",
+        text: "Winnebago offered the Boldt in two distinct layouts on the same 24-foot extended Sprinter shell, and picking the wrong suffix is a common used-market mistake because interior flow, seating count, and bathroom position flip completely between them:",
       },
       {
         type: "ul",
+        heading: "How the two Boldt floor plans split",
         items: [
-          "Factory consistency: Unlike custom builds, every Boldt of the same model year is built to the same spec — no builder variability",
-          "Warranty: 1-year Winnebago warranty plus underlying Mercedes chassis warranty — real coverage, real dealer network",
-          "Storage: Boldt's designers maximized every cubic inch — the overhead and under-bed storage is genuinely impressive for a 144\" wheelbase",
-          "Power system: 200W solar + 100Ah lithium standard. Adequate for most users without upgrades",
-          "All-wheel drive: Available on the Sprinter chassis and genuinely capable — not a marketing add-on (early model years offered the factory 4x4 system)",
-          "Resale: Boldt holds its value extremely well, especially AWD and 4x4 configurations",
+          "Boldt 70KL (Twin Beds / Rear Wet Bath — 2 belted seats, sleeps 2): The most sought-after couples touring layout. Two lengthwise twin beds sit ahead of a full-width rear wet bath/wardrobe across the back doors, joining into a king-width Flex Bed System when desired. Up front, the swiveling cab seats pair with a removable pedestal table. Because there is no second-row bench, two is the strict belted travel limit—and in exchange you get unobstructed front-to-rear sightlines and a generous rear bathroom.",
+          "Boldt 70BL (Rear Twin/Flex Bed + Mid-Coach Wet Bath — 4 belted seats, sleeps up to 3–4 small): Moves the enclosed wet bath mid-ship on the driver side, places twin beds that merge into a cross-rear Flex Bed at the back doors, and adds two forward-facing belted lounge seats behind the cab. Choose the `70BL` if you occasionally carry grandchildren or two extra belted passengers; choose the `70KL` if two adults live out of the van for weeks at a time and hate squeezing past a mid-ship bath wall.",
         ],
       },
       {
         type: "h2",
-        heading: "Where does it fall short?",
+        heading: "Pre-purchase inspection #1: Pure3 lithium pack & 58V alternator health",
+        text: "On any 2019–2023 Winnebago Boldt, the Pure3 (Volta-supplied) lithium system is simultaneously the van's crown jewel and its single highest out-of-warranty repair exposure. Replacement or factory refurbishment of a bricked proprietary high-voltage pack can easily run into five figures, and standard 12V drop-in LiFePO4 batteries from our [off-grid power systems guide](/blog/off-grid-power-systems-class-b) do not simply plug into the 58V Pure3 architecture without re-engineering the inverter, DC-DC converter, and second alternator. Never buy a Boldt sight-unseen without completing these five live tests:",
       },
       {
-        type: "ul",
+        type: "ol",
+        heading: "5 mandatory Pure3 & electrical load tests before you make an offer",
         items: [
-          "Limited customization: You get what Winnebago offers. No custom bed configurations, no alternative floor plans for a given model year",
-          "Water capacity: The standard fresh water tank (26 gallons) runs out fast for two people boondocking — most owners add tank capacity",
-          "Solar: 200W is starter-tier for off-grid camping. A real off-grid setup needs 400–600W; plan to upgrade",
-          "Availability: Production ended in 2023, so you are shopping used inventory and the occasional dealer leftover only",
-          "Price for size: At $165K+ when new for a 144\" Sprinter, you paid a quality premium — a comparable custom build might offer more for less",
+          "Cold-storage history interview: Ask the seller how the van was stored over winter. Leaving the Pure3 pack turned on or uncharged in sub-freezing storage—or letting parasitic draws drag the pack below its low-voltage BMS lockout—is the number-one cause of cell imbalance and failed packs on 2020–2022 rigs. Indoor heated storage (see our [45–55°F RV garage storage guide](/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth)) or documented scheduled top-offs is a major green flag.",
+          "Push-button wake-up & state-of-charge gauge linearity: Wake the Pure3 system from cold, verify clean contactor engagement with zero fault codes on the Volta/Pure3 button ring and analog/digital SOC gauge, and watch that SOC does not cliff-drop from 60% to 10% under load (a classic sign of degraded or unbalanced cells).",
+          "15-minute unplugged rooftop A/C + induction load test: Unplug shore power, shut off the Sprinter engine, turn on the 3,200W inverter, and run the Coleman-Mach air conditioner and galley load simultaneously for at least 15–20 minutes. A healthy Pure3 pack holds steady voltage without tripping the BMS.",
+          "Dedicated 58V auxiliary alternator output test: With the house pack drawn down below 85% SOC, start the Mercedes 3.0L V6 diesel and verify at fast idle/road speed that the dedicated Pure3 under-hood alternator ramps high-wattage charging cleanly without belt squeal, bracket cracks, or chassis alternator faults.",
+          "NHTSA VIN recall & Winnebago campaign check: Run the 17-character Sprinter VIN at `nhtsa.gov/recalls` before visiting—checking both Mercedes-Benz chassis campaigns (such as EGR, brake booster, or electronic parking brake notices) and Winnebago house campaigns covered in our [2021–2022 used Class B inspection protocol](/blog/buying-a-2021-2022-used-class-b-what-to-check).",
         ],
       },
       {
         type: "h2",
-        heading: "How does the drivetrain perform in the field?",
-        text: "The Boldt rides on the Mercedes Sprinter drivetrain: a factory 4x4 system with low range in the early model years, replaced by the Mercedes on-demand AWD in the final years. In real-world use both perform well: stable on rough terrain, good ground clearance stock, and none of the compromises of an aftermarket conversion. The driven Boldt is genuinely capable, not a watered-down version of van 4x4.",
+        heading: "Pre-purchase inspection #2: Truma Combi, dual-pane windows & 170 EXT body checks",
+        text: "Once the Pure3 pack passes under load, work systematically through the rest of the coach. Test the Truma Combi Eco Plus furnace and water heater on both propane and electric heating elements, confirming hot water delivery at the galley and wet bath without error codes on the CP Plus controller. Inspect every dual-pane acrylic awning window latch, support strut, and perimeter seal for crazing or water intrusion stains. Underneath, crawl beneath the 170-inch extended Sprinter body: check tire DOT date codes (six Dually tires on the 3500 chassis), inspect the long rear overhang for curb or driveway scrape damage, and—if buying a selectable 4x4 Boldt—verify smooth engagement and disengagement of both 4WD High and Low Range on a gravel lot with zero transfer-case binding.",
+      },
+      {
+        type: "table",
+        caption:
+          "Used Winnebago Boldt Context vs. Verified New Sprinter Class B Alternatives ([Compare New Sprinters](/compare?vans=winnebago-revel,coachmen-galleria,grech-terreno))",
+        headers: [
+          "Model",
+          "Market Status & Price",
+          "Chassis & Length",
+          "Drivetrain",
+          "Fresh / Gray / Toilet",
+          "House Power Architecture",
+        ],
+        rows: [
+          [
+            "Winnebago Boldt (70KL / 70BL)",
+            "Discontinued (2019–2023 used market only)",
+            "Sprinter 3500 EXT · 170\" WB (~24' class)",
+            "RWD standard · Selectable 4x4 w/ low range optional",
+            "Enclosed wet bath w/ plumbed black tank (cassette on select 70KL revisions; verify unit)",
+            "Pure3 (Volta) automotive lithium + dedicated 58V alternator + 3,200W inverter",
+          ],
+          [
+            "[Coachmen Galleria](/models/coachmen-galleria)",
+            "New · ~$236,822+ verified dealer sticker",
+            "Sprinter 3500 EXT · 170\" WB · 24' 3\"",
+            "RWD standard · Torque-on-Demand AWD optional",
+            "26 gal fresh · 24–26 gal gray · 12–26 gal black tank (4 plans)",
+            "330 Ah AGM standard; optional 640 Ah heated Lithionics + 2nd alternator + 3,000W Victron",
+          ],
+          [
+            "[Grech Terreno](/models/grech-terreno)",
+            "New · $290,400 published 2027 MSRP",
+            "Sprinter 3500XD · 170\" WB · 22' 0\"",
+            "Torque-on-Demand AWD + air suspension standard",
+            "26 gal fresh · 27 gal gray · 13 gal macerator black (all 3 heated)",
+            "16.8 kWh 51V Lithionics lithium + 3,000W Victron inverter standard",
+          ],
+          [
+            "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx)",
+            "New · ~$312,600 optioned unit sticker",
+            "Sprinter 3500 EXT · 170\" WB · 24' 9\"",
+            "Torque-on-Demand AWD + air ride standard",
+            "23 gal fresh · 24 gal gray (both heated) · 11 gal macerator black",
+            "10.3 kWh heated lithium (17.2 kWh optional) + 3,000W Xantrex + 400W solar",
+          ],
+          [
+            "[Winnebago Revel](/models/winnebago-revel) (44E)",
+            "New · $223,495 Winnebago base MSRP",
+            "Sprinter · 144\" WB · 19' 7\"",
+            "Torque-on-Demand AWD standard",
+            "21 gal fresh · 21 gal gray · 5 gal swiveling cassette (31\"x26\" bath)",
+            "320 Ah lithium-ion + dedicated 2nd alternator + 2,000W inverter",
+          ],
+        ],
+      },
+      {
+        type: "h2",
+        heading: "Best new-market alternatives if you pass on a used Boldt",
+        text: "Many shoppers start hunting a clean used Boldt 4x4, realize late-model low-mileage examples still trade within striking distance of new warranties, and ask what replaced it in the current market. Winnebago itself never launched a direct 170-inch extended Pure3 successor—its current Sprinter flagship in our verified pool is the shorter 144-inch [Winnebago Revel](/models/winnebago-revel) (`$223,495`), which trades twin-bed touring comfort for a power-lift bed over a gear garage. If what drew you to the Boldt was **22-to-25-foot Sprinter touring space, heavy insulation, and big generator-free lithium**, three verified models in our [comparison tool](/compare?vans=coachmen-galleria,grech-terreno,airstream-interstate-24glx) pick up the torch:",
+      },
+      {
+        type: "ul",
+        heading: "Where Boldt shoppers land in the 2026–2027 market",
+        items: [
+          "[Coachmen Galleria](/models/coachmen-galleria) (`~$236,822+` dealer sticker; advertised sale prices often run substantially below sticker): Closest layout and value match, offering four 24' 3\" floor plans (`24A`, `24FL`, `24Q`, `24RB`), standard R-15 wall and R-38 reflective floor insulation, Amish hardwood cabinetry, optional AWD, and an optional 640 Ah heated Lithionics lithium package that deletes the generator.",
+          "[Grech Terreno](/models/grech-terreno) (`$290,400` published MSRP): Modernizes everything the Boldt pioneered—standard 16.8 kWh 51V Lithionics lithium (far more serviceable and higher capacity than early Pure3 packs), Timberline diesel hydronic heat, all three holding tanks 12V heated as standard, air suspension, and AWD on a slightly more maneuverable 22-foot non-extended 170\" Sprinter 3500XD.",
+          "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx) (`~$312,600` optioned unit sticker) or a custom [Sportsmobile Sprinter 170 EXT](/blog/sportsmobile-vs-factory-class-b) (`$164,400 + TT&L` worked AWD example): Choose Airstream for seven-seat luxury and dealer depth, or commission Sportsmobile if you want a custom twin-bed 170 EXT with non-proprietary Victron/Lithionics components built to your exact spec.",
+        ],
+      },
+      {
+        type: "h2",
+        heading: "Verdict: when a used Boldt is a smart buy—and when to walk",
+        text: "Buy a used Winnebago Boldt when you find a garage-kept `70KL` or `70BL` with documented Mercedes-Benz maintenance, zero water-intrusion staining around the acrylic windows, and a Pure3 lithium system that passes a 20-minute unplugged air-conditioning load test and 58V alternator charge check—priced meaningfully below an optioned lithium [Coachmen Galleria](/models/coachmen-galleria) or [Winnebago Revel](/models/winnebago-revel). Walk away immediately if the Pure3 pack won't wake, throws BMS imbalance faults, or has sat dead through northern winters without a hefty five-figure price Escrowed for battery remediation. Not sure whether a 24-foot 170 EXT or a 20-foot 144 fits your driveway, RV garage, and travel style? Run our [8-question Find My Van matcher](/find-my-van) and check our [81-model Class B market index](/market) before you fly out to inspect a rig.",
       },
       {
         type: "faq-group",
         faqs: [
           {
-            question: "Is the Winnebago Boldt still in production?",
+            question: "Why did Winnebago discontinue the Boldt, and when did production end?",
             answer:
-              "No. Winnebago discontinued the Boldt after the 2023 model year; it does not appear in their current Class B lineup. Used examples remain widely available, which is why this review is maintained as a used-buying guide.",
+              "Winnebago produced the Boldt across the 2019–2023 model years on the extended Mercedes-Benz Sprinter 3500 chassis before streamlining its Class B catalog around high-volume 144-inch Sprinter adventure vans (the Revel series) and Ram ProMaster campers (Travato and Solis). High chassis/Volta Pure3 component costs pushed late Boldt MSRPs into ultra-luxury territory.",
           },
           {
-            question: "Is the Winnebago Boldt good for full-time van life?",
+            question: "What is the difference between the Winnebago Boldt 70KL and 70BL?",
             answer:
-              "Yes — the Boldt is one of the best factory options for full-timers. The storage efficiency, warranty support, and build consistency make it significantly less stressful than a custom build for people who don't want to be their own mechanic and project manager.",
+              "Both sit on the ~24-foot extended 170-inch wheelbase Sprinter, but the 70KL seats two belted travelers and places twin beds (convertible to a king Flex Bed) ahead of a spacious full-width rear wet bath. The 70BL seats four belted travelers by adding two second-row lounge seats, moves the enclosed wet bath mid-ship, and places the twin/Flex Bed across the rear doors.",
           },
           {
-            question: "How does the Boldt compare to a custom Sprinter build?",
+            question: "What should I check on the Winnebago Boldt Pure3 lithium battery before buying?",
             answer:
-              "A custom build at a similar price point can offer more personalization (exact bed dimensions, larger solar, specific materials) but comes with builder variability risk and no manufacturer warranty. The Boldt trades flexibility for consistency and support — the right trade-off for most buyers.",
+              "Verify cold-storage history, confirm clean contactor wake-up with no fault lights, run the rooftop A/C and galley off the 3,200W inverter unplugged for 15–20 minutes while watching for sudden state-of-charge drops, and test that the dedicated 58V under-hood second alternator charges the pack cleanly with the engine running. Proprietary Pure3 pack replacement out of warranty can exceed $10,000–$15,000.",
           },
           {
-            question: "What is the fuel economy of the Winnebago Boldt?",
+            question: "Did the Winnebago Boldt come with 4x4 or AWD?",
             answer:
-              "Owner reports put the 2WD Boldt at approximately 20–23 MPG on the highway when it was new. The 4x4 model is slightly lower at 18–21 MPG. Both figures are strong for a self-contained campervan of this size.",
+              "Most 2019–2023 Boldts were built on the VS30 Sprinter 3500 chassis with standard rear-wheel drive and optional selectable Mercedes-Benz 4x4 (including Low Range and the 3.0L V6 turbo-diesel). Always confirm 4x4 vs. RWD by VIN and physically test 4WD High and Low Range engagement during your pre-purchase inspection.",
+          },
+          {
+            question: "What is the closest new Class B van to the discontinued Winnebago Boldt?",
+            answer:
+              "In our verified pool, the closest new 170-inch Sprinter alternatives are the Coachmen Galleria (~$236,822+ dealer sticker, offering R-15/R-38 insulation and optional 640 Ah heated Lithionics lithium) and the Grech Terreno ($290,400 MSRP, with standard AWD, air suspension, all three tanks heated, and a 16.8 kWh 51V Lithionics system).",
           },
         ],
       },
@@ -2720,68 +4116,158 @@ export const postContent: Record<string, PostContent> = {
   "storyteller-overland-mode-suspension": {
     slug: "storyteller-overland-mode-suspension",
     intro:
-      "Storyteller Overland's MODE suspension is one of the most-discussed features in the Class B market, and one of the most confused, because the MODE changed platforms. This article covers the original system: a proprietary lift and suspension package on Storyteller's earlier Transit-based vans. The [current MODE](/models/storyteller-overland-mode) is a different vehicle, built on the Sprinter AWD. Both generations are explained below.",
+      "Test-drive an unloaded Mercedes-Benz Sprinter cargo van at a commercial dealership and it feels crisp—even stiff. Bolt 3,000 pounds of cabinets, water tanks, lithium batteries, rooftop air conditioning, and awnings high into that same shell—pushing curb weight right up against a `9,050 lb` (2500) or `11,030 lb` (3500) Gross Vehicle Weight Rating—and stock factory struts and single-stage leaf springs are suddenly overwhelmed. High-roof Class B vans rock violently entering angled gas-station aprons, get shoved sideways by interstate crosswinds, and rattle cabinet latches loose on washboard Forest Service roads. Storyteller Overland built its entire brand identity around solving that chassis problem—first with its proprietary lift on discontinued Ford Transit MODE vans, and today across its 144-inch Sprinter 2500 AWD lineup led by the [Storyteller Overland Classic MODE OG](/models/storyteller-overland-mode) (`$192,206`, `10.5 inches` of verified ground clearance). Here is the real suspension engineering behind Storyteller's setup, how it compares head to head with stock Sprinters, [Remote Vans](/models/remote-vans-aegis) Van Compass builds, and aftermarket Agile Offroad RIP vs. Van Compass stage upgrades.",
     relatedSlugs: [
       "4x4-van-is-it-worth-it",
-      "sprinter-vs-transit-vs-promaster",
-      "class-b-van-buying-guide",
+      "promaster-vs-sprinter-vs-transit-class-b",
+      "remote-vans-review",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
     blocks: [
       {
-        type: "h2",
-        heading: "What Is the MODE Suspension?",
-        text: "MODE (Modular Off-road Drivetrain Enhancements) is Storyteller's proprietary suspension package applied to the Ford Transit AWD platform. It includes a leveling lift of approximately 1.5\" over stock, upgraded shock absorbers, and in some configurations, a front skid plate and all-terrain tires. The result is a Transit that sits noticeably higher than stock and handles rough terrain with more confidence. That describes the Transit generation. [The current MODE](https://storytelleroverland.com/pages/2026-classic-mode-og) rides on the Sprinter 2500 AWD at stock ride height, with 10.5 inches of ground clearance and the advanced suspension reserved for higher trims.",
+        type: "callout",
+        text: "Platform clarity first: Older articles and forum threads describe Storyteller Overland's 'MODE lift' on the Ford Transit AWD. Storyteller ended Ford Transit production in an earlier generation. Every current new Storyteller MODE—from the [2026 Classic MODE OG](/models/storyteller-overland-mode) (`$192,206`) and Classic MODE XO (`$200,801`) up through DARK MODE OG (`$215,108`) and BEAST MODE OG (`$252,821`)—rides on the Mercedes-Benz Sprinter 2500 AWD chassis. We cover both generations below so new and used shoppers never mix their specs.",
       },
       {
         type: "h2",
-        heading: "What does it actually change?",
+        heading: "Why 9,050-to-11,030-lb high-roof Class B vans wallow and chatter",
+        text: "To judge whether a factory suspension package or an aftermarket upgrade is worth five to ten thousand dollars, you have to understand two separate forces acting on a converted camper van: **low-speed roll/crosswind sway** and **high-frequency washboard chatter**. Commercial cargo vans leave the Mercedes, Ford, or Ram assembly plant valved for an empty metal box that occasionally hauls pallets low on the cargo floor, then returns empty. A Class B motorhome never unloads its cargo—and worse, a huge share of its mass (upper cabinetry, roof racks, solar panels, awnings, pop-top fiberglass shells, and rooftop A/C units) sits six to ten feet off the pavement.",
+      },
+      {
+        type: "p",
+        text: "That permanently elevated center of gravity creates a long lever arm over narrow commercial spring perches. When a 40-mph Wyoming crosswind hits 180 square feet of Sprinter slab side—or when one front wheel drops into a diagonal driveway gutter—under-damped factory monotube struts allow rapid weight transfer, launching the cabin into a slow, seasick pendulum rock ('head toss'). Conversely, hit 25 miles of washboard gravel in Idaho or Utah and the opposite problem takes over: tired rear leaf springs sitting near their bump stops cannot absorb rapid two-inch corrugations, while under-valved factory shocks overheat (cavitate) within minutes, transmitting jackhammer vibration straight into your spine and plumbing fittings.",
+      },
+      {
+        type: "h2",
+        heading: "Generation 1 vs. Generation 2: how Storyteller Overland's MODE suspension evolved",
+        text: "Because 'MODE' originally stood for *Modular Off-road Drivetrain Enhancements* when Storyteller debuted, used shoppers and new shoppers are often reading about two completely different sets of hardware under the same four-letter name:",
       },
       {
         type: "ul",
+        heading: "Two generations of Storyteller MODE suspension",
         items: [
-          "Ground clearance: Up approximately 1.5\" over stock Transit (roughly 8.5\" vs. 7\" stock)",
-          "Approach/departure angles: Marginally improved — the skid plate protects the front differential",
-          "Ride quality: The upgraded shocks meaningfully improve comfort on washboard and rough dirt roads",
-          "Wheel travel: Slightly improved articulation for uneven terrain",
-          "Nothing about the drivetrain: The Transit AWD system doesn't change — still no low range",
+          "Current Sprinter 2500 AWD Generation ([2026 Classic MODE OG](/models/storyteller-overland-mode) & lineup): Built on the 144-inch wheelbase Mercedes-Benz Sprinter 2500 high-roof AWD (`9,050 lbs` GVWR). In Classic MODE OG trim (`$192,206`), Storyteller pairs the factory Sprinter AWD stance with heavy-duty wheels and all-terrain tires to deliver **`10.5 inches` of published ground clearance**—the highest manufacturer-published clearance figure in our verified 12-model pool ([compare Classic MODE OG vs. Winnebago Revel](/compare?vans=storyteller-overland-mode,winnebago-revel)). Step up Storyteller's trim ladder to flagship overland trims like the BEAST MODE OG (`$252,821` on Storyteller's lineup page) and Storyteller adds tuned multi-stage off-road damping, upgraded rear leaf packs, flare extensions, and onboard air.",
+          "Discontinued Ford Transit AWD Generation (used market only): Built on the 148-inch Ford Transit AWD platform, where stock ground clearance sat near ~7 inches. Storyteller engineered a proprietary ~1.5-inch leveling lift, tuned shock absorbers, front skid-plate protection, and all-terrain tires (~8.5 inches resulting clearance). It transformed highway jitter and graded dirt composure on the Transit without altering Ford's single-speed AWD drivetrain, though proprietary bushings and struts require Storyteller-savvy shops when worn.",
         ],
       },
       {
-        type: "callout",
-        text: "On the Transit generation, the MODE suspension makes the Transit a better adventure van. It does not make it a 4x4. For Forest Service road access, beach driving, or technical two-track, a Sprinter 4x4 still has a meaningful capability advantage.",
+        type: "table",
+        caption:
+          "Verified Suspension, Tire & Ground-Clearance Matrix Across Sprinter Class B Vans ([Compare Side-by-Side](/compare?vans=storyteller-overland-mode,winnebago-revel,remote-vans-aegis))",
+        headers: [
+          "Model / Path",
+          "Chassis & GVWR",
+          "Published Suspension & Tire Spec",
+          "Published Clearance",
+          "Best Terrain Match",
+        ],
+        rows: [
+          [
+            "[Storyteller Classic MODE OG](/models/storyteller-overland-mode)",
+            "Sprinter 2500 144\" AWD · 9,050 lbs",
+            "Sprinter AWD + heavy-duty wheels & all-terrain tires ($192,206 base; higher trims add stage shocks)",
+            "10.5 in (manufacturer spec)",
+            "Forest roads, snow passes & dispersed basecamps",
+          ],
+          [
+            "[Winnebago Revel](/models/winnebago-revel) (44E)",
+            "Sprinter 144\" AWD · 9,050 lbs",
+            "Factory Sprinter AWD suspension; optional performance wheels w/ BFGoodrich KO2 ATs ($223,495 base)",
+            "Not published by Winnebago",
+            "Paved mountain travel + light BLM two-tracks (prime candidate for shock upgrade)",
+          ],
+          [
+            "[Remote Vans Friday](/models/remote-vans-friday)",
+            "Sprinter 2500 144\" AWD · 9,050 lbs",
+            "Van Compass heavy-duty Opti-Leaf rear spring pack (no 4.3 shocks) · BFG KO2/KO3 245/70 R17 ($194,900 direct)",
+            "8.25 in (at rear differential)",
+            "Preventing rear sag under 16.8 kWh lithium + 30 gal water weight",
+          ],
+          [
+            "[Remote Vans Aegis](/models/remote-vans-aegis)",
+            "Sprinter 2500 144\" AWD · 9,050 lbs",
+            "Van Compass 4.3 adjustable piggyback shocks, Opti-Leaf pack, Baja brackets, Inverted Rally Struts, skid plates · BFG 275/70 R17 ($247,900 direct)",
+            "9.5 in (at rear differential)",
+            "Sustained washboard, desert ruts & rocky trail approaches out of the crate",
+          ],
+          [
+            "[Grech Terreno](/models/grech-terreno) & [Interstate 24GLX](/models/airstream-interstate-24glx)",
+            "Sprinter 3500 170\" AWD · 11,030 lbs",
+            "Factory/upfitted rear air suspension standard (AT tires on 24GLX) · $290,400 / ~$312,600 sticker",
+            "Not published",
+            "Plush interstate touring, automatic load leveling & crosswind stability",
+          ],
+          [
+            "[Coachmen Galleria](/models/coachmen-galleria) & [Nova](/models/coachmen-nova)",
+            "Sprinter 3500 EXT / ProMaster 3500",
+            "Sumo Springs front & rear micro-cellular urethane helpers standard",
+            "Not published (9'6\" / 9'4\" ext height)",
+            "Damping highway body roll & bump-stop harshness on paved touring",
+          ],
+        ],
       },
       {
         type: "h2",
-        heading: "How does it perform in the real world?",
-        text: "Storyteller owners consistently report that the MODE suspension makes a genuine difference on rough-but-passable terrain: washboard dirt roads, packed gravel with loose sections, rocky two-tracks rated for high-clearance vehicles. The all-terrain tires add traction in loose conditions. For this use case — adventurous but not technical — the MODE system delivers.",
+        heading: "Why published ground-clearance numbers disagree (10.5 in vs. 9.5 in vs. 8.25 in)",
+        text: "Look at the verified table above and a sharp reader immediately spots an apparent paradox: how does the [Storyteller Classic MODE OG](/models/storyteller-overland-mode) publish `10.5 inches` of ground clearance on stock-height Sprinter AWD struts while the [Remote Vans Aegis](/models/remote-vans-aegis)—wearing taller `275/70 R17` BFGoodrich KO2/KO3 tires and full Van Compass rally hardware—publishes `9.5 inches`? Because RV manufacturers do not measure the same point underneath the van! Remote Vans explicitly specifies its `8.25-inch` (Friday) and `9.5-inch` (Aegis and listed Oasis) measurements **at the lowest point of the solid rear differential pumpkin** on its window stickers. Other builders measure under the rocker pinch weld, front subframe crossmember, or exhaust bracket. On any solid-rear-axle Sprinter, the **only way** to raise the rear differential housing off a rock is fitting a larger-diameter tire; suspension lifts raise body approach, breakover, and departure clearance, plus wheel travel before bottoming out, while the axle tube stays tied to tire radius.",
       },
       {
         type: "h2",
-        heading: "MODE or Sprinter 4x4: which is the honest pick?",
-        text: "For overlanders who need to access 4WD-required routes, the Sprinter 4x4 is the answer. For adventurers who camp on dirt roads and occasional rough terrain but don't do technical off-road, the Storyteller MODE is capable enough and comes with a lower overall purchase price. The right answer depends on where you actually drive.",
+        heading: "Stock Sprinter vs. Agile Offroad RIP vs. Van Compass Stages: what upgrades actually fix",
+        text: "Whether you buy a [Classic MODE OG](/models/storyteller-overland-mode), a [Winnebago Revel](/models/winnebago-revel), or a custom [Sportsmobile Sprinter](/blog/sportsmobile-review), two engineering houses dominate North American Sprinter Class B suspension tuning: **Van Compass** (fitted right on the Cincinnati assembly line on Remote Vans' lineup) and **Agile Offroad** (whose RIP—*Ride Improvement Package*—is a staple upgrade on Revels, Storytellers, and custom builds). Understanding how they differ saves you from buying race parts you hate on the interstate:",
+      },
+      {
+        type: "h3",
+        heading: "Spring rate vs. damping: why rear leaf springs come first",
+        text: "Adding stiffer shocks to a 9,000-pound camper van sitting on sagging factory two-leaf springs is putting a band-aid on the wrong part. Factory Sprinter 2500 leaf springs are undersprung for permanent Class B conversion weight, leaving barely an inch or two of uptravel before slamming the rubber bump stops. Both Agile Offroad's custom progressive multi-leaf packs (tailored to actual rear-axle scale weight, e.g., 4,800 vs. 5,400 lbs) and Van Compass's **Opti-Leaf** add-a-pack / full leaf replacements restore proper ride height and progressive wheel travel first. Look at how Remote Vans specs the [Friday Series](/models/remote-vans-friday): even without reservoir shocks, fitting the Van Compass Opti-Leaf pack keeps the tail level under 30 gallons of water and a 16.8 kWh battery.",
+      },
+      {
+        type: "h3",
+        heading: "Agile Offroad RIP Kit vs. Van Compass Stage 4.3 / 6.3",
+        text: "Once rear spring rate matches your real loaded axle weight, shock valving controls body motion. **Agile Offroad's RIP kit** adds a coil-over helper spring wrapped around a custom-valved Bilstein front strut alongside matched Fox rear dampers and progressive rear leaf springs—delivering a ~1.5-to-2-inch lift, dramatic reduction in slow-speed driveway head-toss, and planted crosswind stability with minimal NVH (noise, vibration, harshness). **Van Compass's Stage 4.3 and 6.3 systems**—the exact architecture factory-installed on the [Remote Vans Aegis](/models/remote-vans-aegis) (pairing Van Compass 4.3 adjustable external-reservoir Fox piggyback shocks, heavy-duty Baja shock brackets, Opti-Leaf springs, and Inverted Rally Struts)—add three-position compression adjusters (`Soft`, `Medium`, `Firm`). Dial them firm to eliminate body roll through windy canyon sweepers on I-90, then click them soft in 30 seconds at the trailhead so washboard gravel disappears beneath you.",
+      },
+      {
+        type: "h2",
+        heading: "The free suspension upgrade 80% of Class B owners get wrong: tire pressure",
+        text: "Before spending $5,500 on coil-overs or reservoir shocks, check your tire gauge. Mercedes-Benz and Ram print cold inflation pressures on the driver door jamb sized for maximum gross axle load at highway speed—often `47–55 PSI` front and `65–70+ PSI` rear on E-load LT tires. Dealers routinely air all four corners to `70–80 PSI` during pre-delivery inspection. At 75 PSI on an unloaded front axle, an E-rated BFGoodrich KO2/KO3 tire turns into a bowling ball, transmitting every pavement crack into the steering column and rattling galley drawers open. Weigh your fully packed van—full fuel, full [fresh water tank](/blog/class-b-fresh-water-capacity-compared), passengers, and bikes—front and rear separately on a $14 truck-stop CAT scale, then set cold highway pressures strictly from the tire manufacturer's Load & Inflation table for your measured axle weights (always staying within TPMS and rim limits). Off pavement on long washboard roads, airing LT tires down to `32–38 PSI` (and airing back up immediately at pavement with an onboard compressor) absorbs more high-frequency chatter than any shock absorber ever built.",
+      },
+      {
+        type: "h2",
+        heading: "Don't forget roof height: every inch of suspension lift taxes your garage door",
+        text: "One practical warning from our own shop tape measure: lifting a high-roof AWD Sprinter by two inches and stepping up from `245/70 R17` to `275/70 R17` tires raises your rooftop air-conditioner shroud and Starlink dish by nearly three inches overall. As documented in our [December 2026 Sprinter RV garage fit test](/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth), stock high-roof Class B vans already fail every 7-foot and 8-foot residential door and crowd 10-foot doors on sloped aprons—so verify your storage bay's clear opening height and overhead door-track hang-down before ordering a lift kit.",
+      },
+      {
+        type: "h2",
+        heading: "Which factory suspension setup should you buy?",
+        text: "Compare your finalists side by side in the [interactive comparison engine](/compare?vans=storyteller-overland-mode,winnebago-revel,remote-vans-aegis), test your travel priorities in the [8-question match quiz](/find-my-van), or scan builders in our [81-model market index](/market). If your gravel driving is occasional trailhead access, a stock [Storyteller Classic MODE OG](/models/storyteller-overland-mode) (`$192,206`) or [Winnebago Revel](/models/winnebago-revel) (`$223,495`) with properly scaled tire pressures may be all you ever need—knowing you can bolt on an Agile RIP or Van Compass Stage 4.3 kit later once you feel how your packed rig rides. If you know on day one that washboard backcountry roads and remote work are the mission, buying the [Remote Vans Aegis](/models/remote-vans-aegis) (`$247,900` direct) puts the full Van Compass 4.3 rally suspension, skid plates, and `275/70 R17` rubber under warranty from mile zero.",
       },
       {
         type: "faq-group",
         faqs: [
           {
-            question: "Can the Storyteller Overland go off-road?",
+            question: "Is the Storyteller Overland MODE still built on a lifted Ford Transit?",
             answer:
-              "Yes, within limits. The MODE suspension and AWD system handle rough dirt roads, light trail access, and high-clearance terrain well. Technical off-road requiring a low-range transfer case is beyond its capability.",
+              "No. Storyteller Overland built an earlier generation of MODE vans on the Ford Transit AWD with a ~1.5-inch proprietary lift, which you will still see on the used market. All current 2026 Storyteller MODE models—including the Classic MODE OG ($192,206)—are built on the Mercedes-Benz Sprinter 2500 AWD high-roof chassis.",
           },
           {
-            question: "How does the MODE suspension affect ride quality on the highway?",
+            question: "How much ground clearance does the 2026 Storyteller Classic MODE OG have?",
             answer:
-              "Most owners report improved highway ride quality over stock Transit. The upgraded shocks reduce the jittery feel that stock Transit vans sometimes have at highway speed, particularly when loaded.",
+              "Storyteller Overland publishes 10.5 inches of ground clearance for the 2026 Classic MODE OG on the Sprinter 2500 144-inch AWD chassis with all-terrain tires. By comparison, Remote Vans publishes rear-differential clearance specifically: 8.25 inches on the Friday Series (245/70 R17 tires) and 9.5 inches on the Aegis Series (275/70 R17 tires).",
           },
           {
-            question: "Is the current Storyteller MODE still built on the Ford Transit?",
+            question: "Why do Sprinter Class B camper vans sway so much in crosswinds and driveways?",
             answer:
-              "No. Earlier MODE vans were Transit-based, which is the generation this article's suspension details describe. The current MODE is built on the Mercedes Sprinter 2500 with all-wheel drive. See [the 2026 MODE page at Storyteller Overland](https://storytelleroverland.com/pages/2026-classic-mode-og) for the current specification.",
+              "A finished Class B conversion puts 2,500–3,500+ pounds of permanent cabinetry, water, batteries, and rooftop gear up to 10+ feet in the air inside a 9,050-to-11,030-lb GVWR envelope. Stock commercial Sprinter struts and single-stage leaf springs are under-damped for that high center of gravity, allowing slow pendulum roll ('head toss') until upgraded progressive leaf springs and tuned monotube/reservoir dampers are fitted.",
           },
           {
-            question: "Is the Storyteller MODE system serviceable anywhere?",
+            question: "Should I upgrade my Sprinter suspension with Agile Offroad RIP or Van Compass?",
             answer:
-              "The underlying Ford Transit components are serviceable at any Ford dealer. The MODE-specific suspension components are Storyteller-proprietary — service requires going through a Storyteller dealer or authorized shop.",
+              "Both solve rear sag, driveway head-toss, and crosswind sway when matched to CAT-scale axle weights. Agile Offroad's RIP kit adds front coil-over struts and progressive rear leaf packs for a Maintenance-free 'set and forget' 1.5–2 inch lift. Van Compass Stage 4.3/6.3 systems (factory-fitted on the Remote Vans Aegis) add 3-way external compression adjusters on Fox piggyback shocks so you can dial soft damping for washboard trails and firm damping for windy highways.",
+          },
+          {
+            question: "Does upgrading suspension increase a Class B van's legal payload or GVWR?",
+            answer:
+              "No. Heavy-duty springs, Sumo Springs, air suspension, or reservoir shocks prevent rear sag and dramatically improve control, braking stability, and ride comfort at high weight, but your legal Gross Vehicle Weight Rating (9,050 lbs on Sprinter 2500 AWD; 11,030 lbs on Sprinter 3500) remains fixed by the OEM chassis certification plate—and heavier steel springs/skid plates slightly reduce remaining net payload.",
           },
         ],
       },
@@ -2791,82 +4277,186 @@ export const postContent: Record<string, PostContent> = {
   "off-grid-power-systems-class-b": {
     slug: "off-grid-power-systems-class-b",
     intro:
-      "The power system is the most technically complex part of a Class B van build — and the component most likely to be undersized by default. Here's everything you need to know to spec the right system for how you actually camp.",
+      "Nothing ends an off-grid Class B trip faster—or generates more misleading brochure claims—than the house electrical system. Ten years ago, camper van electrical math was simple because expectations were modest: two Group 27 or Group 31 lead-acid batteries ran LED puck lights, a 12V water pump, a furnace fan, and a small compressor fridge. Today, Class B buyers expect to run a rooftop air conditioner on a humid 92°F night without a campsite pedestal, boil water on an induction cooktop, power a Starlink dish for eight hours of video calls, and camp below freezing without damaging five figures of lithium cells. Across our verified twelve-model ledger, standard house power ranges by more than **8-to-1 in usable energy**: from dual Group 31 AGM batteries (~1.2 to 1.4 kWh usable) on entry Ram ProMaster models up to `16.8 kWh` `51V` Lithionics lithium banks on the [Remote Vans Friday](/models/remote-vans-friday), [Remote Vans Aegis](/models/remote-vans-aegis), and [Grech Terreno](/models/grech-terreno). Here is the complete owner-level engineering breakdown so you never buy an undersized bank.",
     relatedSlugs: [
-      "class-b-van-buying-guide",
+      "remote-vans-review",
+      "best-class-b-vans-for-winter",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
       "winnebago-boldt-review",
-      "4x4-van-is-it-worth-it",
     ],
     blocks: [
       {
-        type: "h2",
-        heading: "Lithium or AGM: which should you choose?",
-        text: "For most Class B buyers today, lithium (LiFePO4) is the right choice. The price premium has narrowed significantly, and the advantages — deeper usable capacity, longer cycle life, lighter weight, and faster charging — make lithium the better long-term investment for anyone camping more than a few nights at a time.",
+        type: "callout",
+        text: "Unit conversion shortcut (`Ah` vs. `kWh`): Manufacturers mix amp-hours (`Ah`) and kilowatt-hours (`kWh`) on spec sheets, making apples-to-apples comparison tricky unless you know the nominal bus voltage (`Watt-hours = Volts × Amp-hours`). A `100 Ah` `12.8V` LiFePO4 battery holds `1,280 Wh` (`1.28 kWh`), so a `320 Ah` `12.8V` lithium bank (like the [Winnebago Revel](/models/winnebago-revel)) stores roughly `4.1 kWh`. By contrast, a `16.8 kWh` `51.2V` Lithionics bank ([Remote Vans](/models/remote-vans-friday) / [Grech Terreno](/models/grech-terreno)) stores over **four times** as much total energy (`~328 Ah` at `51.2V`, equivalent to `~1,312 Ah` at `12.8V`)!",
       },
       {
-        type: "ul",
-        heading: "Lithium (LiFePO4)",
-        items: [
-          "Usable capacity: 80–100% of rated capacity vs. 50% for AGM",
-          "Cycle life: 2,000–5,000+ cycles vs. 300–500 for AGM",
-          "Weight: Approximately 50–60% lighter per amp-hour than AGM",
-          "Charge speed: Accepts higher charge rates — faster solar and alternator charging",
-          "Cost: 2–3x the upfront cost of equivalent AGM capacity (but better over a 5-year period)",
-          "Sensitivity: Requires a battery management system (BMS) — most quality lithium batteries include one",
+        type: "table",
+        caption:
+          "Verified House Battery, Inverter, Solar & Alternator Ledger Across All 12 Class B Models ([Compare Live](/compare))",
+        headers: [
+          "Model",
+          "Standard House Battery",
+          "Inverter Rating",
+          "Solar & Alternator Charging",
+          "Cold-Weather Battery Note",
+        ],
+        rows: [
+          [
+            "[Remote Vans Friday](/models/remote-vans-friday) ($194,900)",
+            "16.8 kWh 51V Lithionics NEVERDIE lithium (100% usable)",
+            "3,000W inverter/charger (5,500W boost)",
+            "48V 100A Lithionics generator alternator + 200W roof solar",
+            "5-yr / 2,000-cycle Lithionics warranty · Nomadic X2 48V A/C",
+          ],
+          [
+            "[Remote Vans Aegis](/models/remote-vans-aegis) ($247,900)",
+            "16.8 kWh 51V Lithionics NEVERDIE lithium (100% usable)",
+            "3,000W inverter/charger (5,500W boost)",
+            "48V 100A Lithionics generator alternator + 200W roof solar",
+            "5-yr / 2,000-cycle Lithionics warranty · Nomadic X3 48V A/C",
+          ],
+          [
+            "[Grech Terreno](/models/grech-terreno) ($290,400)",
+            "16.8 kWh 51V Lithionics lithium-ion (generator replacement)",
+            "3,000W Victron inverter/charger",
+            "High-output alternator charging + rooftop solar",
+            "Four-season heated-tank coach · Timberline diesel hydronic",
+          ],
+          [
+            "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx) (~$312,600)",
+            "10.3 kWh deep-cycle lithium (17.2 kWh Advanced Power Plus optional)",
+            "3,000W Xantrex pure sine inverter",
+            "400W rooftop solar + chassis charging",
+            "Built-in internal battery heater standard",
+          ],
+          [
+            "[Storyteller Overland MODE](/models/storyteller-overland-mode) ($192,206)",
+            "8.4 kWh M-Power lithium system (Lithionics)",
+            "3,000W high-capacity inverter",
+            "High-output auxiliary alternator + roof solar",
+            "5-yr M-Power battery warranty · Four-season cabin design",
+          ],
+          [
+            "[Winnebago Travato](/models/winnebago-travato) (~$183,783 dealer)",
+            "8.4 kWh Lithionics lithium (Winnebago Power Max; 2nd pack optional)",
+            "3,600W pure sine (7,200W surge) EcoFlow Power Hub Pro (dealer spec)",
+            "Alternator + solar integration via 5-in-1 hub",
+            "Extended-season Truma Combi G Comfort Plus",
+          ],
+          [
+            "[Winnebago Revel](/models/winnebago-revel) ($223,495)",
+            "320 Ah lithium-ion (~4.1 kWh at 12.8V)",
+            "2,000W inverter/charger",
+            "Dedicated 2nd under-hood alternator + solar",
+            "Hydronic heating · Insulated gray tank",
+          ],
+          [
+            "[Coachmen Galleria](/models/coachmen-galleria) (~$236,822 dealer)",
+            "330 Ah AGM standard (optional 640 Ah Lithionics lithium deletes gen)",
+            "2,000W Victron standard (3,000W on lithium option)",
+            "330W solar (3x110W); 2nd alternator included w/ 640 Ah lithium option",
+            "Optional 640 Ah Lithionics pack includes internal battery heater",
+          ],
+          [
+            "[Coachmen Nova](/models/coachmen-nova) (~$178,801 dealer)",
+            "345 Ah AGM standard (three 115 Ah Group 31 AGM)",
+            "2,000W Xantrex inverter w/ Auto Gen Start",
+            "220W standard solar (+190W on optional pop-top)",
+            "AGM tolerates cold charging better than unheated LiFePO4, at 50% usable depth",
+          ],
+          [
+            "[Winnebago Solis](/models/winnebago-solis) ($156,254 59P)",
+            "2 deep-cycle Group 31 AGM standard (optional 5 kWh EcoFlow Power Kit Pro)",
+            "No standard inverter published (3,600W w/ optional EcoFlow kit)",
+            "190W–220W solar (59PX adds gas generator)",
+            "Budget for the 5 kWh EcoFlow lithium option if boondocking off-grid",
+          ],
+          [
+            "[Thor Sequence](/models/thor-sequence) ($151,060) & [Tellaro](/models/thor-tellaro) ($140,560)",
+            "2 Group 31 AGM house batteries standard (optional 400 Ah Re(Li)able lithium)",
+            "1,000W standard (3,000W w/ optional Re(Li)able pack)",
+            "200W solar + 2,800W Onan gas generator standard",
+            "Base relies on 2,800W gas generator for rooftop A/C & microwave",
+          ],
         ],
       },
       {
+        type: "h2",
+        heading: "12V vs. 48V / 51.2V architecture: why flagship vans left 12 volts behind",
+        text: "Look at the top three rows of our verified ledger table—[Remote Vans Friday](/models/remote-vans-friday), [Remote Vans Aegis](/models/remote-vans-aegis), and [Grech Terreno](/models/grech-terreno)—plus optional EcoFlow Power Hub architectures on Winnebago models. All of them run **`48V` nominal (`51.2V` LiFePO4)** primary house buses rather than traditional `12V` (`12.8V`) banks. Basic Ohm's Law (`Amps = Watts ÷ Volts`, and resistive heat loss `P = I²R`) explains why. Pulling `3,000 watts` simultaneously for an induction burner and a hair dryer or microwave across a `12V` battery bank draws **`250 amps` of continuous DC current**, requiring wrist-thick `4/0 AWG` copper welding cables, massive busbars, heavy fusing, and significant inverter thermal throttling. Raise the battery voltage fourfold to `51.2V` and that exact same `3,000-watt` load pulls under **`60 amps`**, slashing resistive heat losses by a factor of sixteen (`1/16`), shrinking cable weight, and allowing native `48V` DC rooftop air conditioners (such as the Nomadic Cooling X2 and X3 units on Remote Vans) to run overnight without DC-to-120V-AC inverter conversion losses.",
+      },
+      {
+        type: "p",
+        text: "Does a `12V` lithium system still make sense? Absolutely—for moderate loads (`<= 2,000W` inverter) and long-term DIY serviceability. Standard `12V` Victron or Lithionics architectures step directly into lights, water pumps, Maxxair fans, and furnaces with zero `48V-to-12V` DC-DC buck converter single-point-of-failure risk. If your priority is thirteen-year field repairability anywhere in North America (like my own [Sportsmobile Sprinter](/blog/sportsmobile-review)), a clean `12V` or `24V` modular Victron system is trivial for any marine or RV technician to diagnose; if your priority is silent multi-night off-grid air conditioning, `48V/51.2V` wins hands down.",
+      },
+      {
+        type: "h2",
+        heading: "Alternator charging vs. rooftop solar: the math dealers never do out loud",
+        text: "Walk onto an RV lot and a salesperson will point at a single `190W` or `200W` roof solar panel and tell you the van 'charges itself off the sun.' Let's run the honest watt-hour math. A flat-mounted `200W` roof panel shaded partially by a rooftop A/C shroud, Maxxair vent, or pine trees realistically harvests **4 to 4.5 peak sun-hours** on a clear summer day—roughly **`700 to 900 watt-hours` (`0.7 to 0.9 kWh`) per day**, and as little as `150 to 300 Wh` on a cloudy November afternoon in the Pacific Northwest. That `800 Wh` daily solar harvest barely covers a 12V compressor refrigerator (`~500–700 Wh/day`) and a Starlink dish (`~45–75W × 8 hours = 360–600 Wh/day`)! Now turn on a rooftop air conditioner pulling `1,100 to 1,600 watts`: **one single hour of A/C burns an entire sunny day's output from a 200W solar panel.**",
+      },
+      {
+        type: "p",
+        text: "That is why **dedicated auxiliary alternator charging** is the true engine of modern off-grid Class B vans. Look at the [Remote Vans Friday](/models/remote-vans-friday) and [Aegis](/models/remote-vans-aegis): Remote Vans fits only `200W` of roof solar alongside its massive `16.8 kWh` battery, because its under-hood **`48V 100A` Lithionics generator alternator** pumps roughly **`4,800 to 5,100 watts`** into the house bank while you drive! Thirty minutes of driving to a trailhead or grocery store replaces **five times more energy** than a 200W solar panel makes all day. The [Winnebago Revel](/models/winnebago-revel), [Storyteller MODE](/models/storyteller-overland-mode), and lithium-optioned [Coachmen Galleria](/models/coachmen-galleria) use the same second-alternator strategy. Roof solar (`200W–400W`, such as the `400W` array on the [Airstream Interstate 24GLX](/models/airstream-interstate-24glx)) is wonderful as a silent storage maintainer and fridge offsetter, while high-amp alternator charging (or an onboard gas generator on AGM-equipped [Thor Sequence](/models/thor-sequence) / [Tellaro](/models/thor-tellaro) builds) refills heavy A/C and cooking deficits.",
+      },
+      {
+        type: "h2",
+        heading: "30-Amp TT-30 vs. 50-Amp NEMA 14-50 shore power & home garage charging",
+        text: "Almost every Class B camper van—from a $140,560 [Thor Tellaro](/models/thor-tellaro) to a $290,400 [Grech Terreno](/models/grech-terreno)—uses a **`30-amp`, `120-volt` single-leg shore power inlet** (`NEMA TT-30P` RV plug), delivering a theoretical maximum of **`3,600 watts`** (`30A × 120V`, or `2,880W` continuous at the NEC 80% derating rule). When plugged into a standard household `15A` garage outlet (`1,800W` peak / `1,440W` continuous) via a 15A-to-30A puck adapter, you must dial down your multi-stage inverter/charger's AC input current limit (for example, setting a Victron MultiPlus input limit to `11–12A`) so your battery charger + rooftop A/C do not trip the household breaker.",
+      },
+      {
+        type: "p",
+        text: "What if your home RV shop or campground pedestal has a **`50-amp`, `125/250V` `NEMA 14-50R`** four-prong receptacle? Never force-wire a 240V leg into a 120V Class B inlet! Instead, use a **UL-listed `50A` `NEMA 14-50P` male to `30A` `125V` `NEMA TT-30R` female RV dogbone adapter**, which taps one `120V` hot leg, neutral, and ground cleanly so your Class B's `30A` shore charger can pull its full rated bulk charge while pre-cooling the fridge and cabin before departure. We show our exact shop receptacle setup in our [Class B RV garage height, depth & 50A shore-power guide](/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth).",
+      },
+      {
+        type: "h2",
+        heading: "Sub-freezing LiFePO4 physics: why cold lithium batteries refuse a charge",
+        text: "Lithium iron phosphate (`LiFePO4`) dominates AGM on usable depth of discharge (`80–100%` vs. `50%`), weight, and cycle life (`2,000–5,000` cycles vs. `300–500`), with one critical electrochemical rule every winter camper must respect: **you can safely discharge a LiFePO4 battery below freezing (typically down to `-4°F` / `-20°C`), but you must NEVER charge LiFePO4 cells when their internal core temperature is below `32°F` (`0°C`).** Forcing charge current into frozen LiFePO4 anode graphite causes permanent metallic lithium plating, permanently slashing capacity and risking internal cell shorts.",
+      },
+      {
+        type: "p",
+        text: "Every reputable UL-listed RV lithium BMS (Lithionics NEVERDIE, Victron, Battle Born, EcoFlow) enforces an automatic **low-temperature charge lockout** right around `32°F–35°F`. If your van sits cold-soaked at a 15°F ski-area parking lot without internal battery heating, starting the engine or plugging into shore power will deliver **zero charge** until cabin heat or internal warming pads bring the cells back above freezing! That is why our [winter Class B guide](/blog/best-class-b-vans-for-winter) highlights built-in internal battery heaters on models like the [Airstream Interstate 24GLX](/models/airstream-interstate-24glx) and the optional 640 Ah Lithionics package on the [Coachmen Galleria](/models/coachmen-galleria), why cabin-mounted batteries stay warmer than under-chassis trays, and why storing your van inside a `45–55°F` mini-split conditioned bay over winter protects battery longevity.",
+      },
+      {
+        type: "h2",
+        heading: "How much battery do you actually need? Three real-world buyer tiers",
+        text: "Match your daily watt-hour appetite to the verified pool before shopping stickers in our [side-by-side comparison tool](/compare) or [8-question match quiz](/find-my-van):",
+      },
+      {
         type: "ul",
-        heading: "AGM (Absorbent Glass Mat)",
+        heading: "Right-sizing your Class B electrical spec",
         items: [
-          "Lower upfront cost per amp-hour",
-          "Well-understood technology — any RV shop can service",
-          "No BMS required — simpler integration",
-          "Heavier — significant weight penalty in a van application",
-          "Only 50% usable capacity — a 200Ah AGM bank gives you ~100Ah usable",
-          "Best for buyers on tight budgets or using the van infrequently",
-        ],
-      },
-      {
-        type: "h2",
-        heading: "How much battery do you actually need?",
-        text: "Sizing your battery bank requires knowing your daily consumption. Run an energy audit: add up watt-hours for your refrigerator (biggest draw), lighting, phone/laptop charging, water pump, fan/ventilation, and any heating system. A couple living in a van full-time typically needs 200–300Ah of lithium capacity as a baseline.",
-      },
-      {
-        type: "h2",
-        heading: "How much solar is enough?",
-        text: "The standard 200W panel included with many factory builds is a reasonable starting point for weekend use in sunny regions. For full-time boondocking, most experienced van lifers recommend 400–600W of roof-mounted panels. At higher latitudes or in overcast climates, err toward the higher end of that range.",
-      },
-      {
-        type: "h2",
-        heading: "What are your charging options?",
-      },
-      {
-        type: "ul",
-        items: [
-          "Solar: Primary source for most boondocking setups — silent, free fuel, reliable",
-          "DC-DC charger (alternator charging): Charges batteries while driving. Essential for multi-day driving stretches without solar. Makers like [Victron Energy](https://www.victronenergy.com) publish the sizing guides most builders follow",
-          "Shore power (AC charging): For campgrounds with hookups — fast and convenient but removes the point of off-grid capability",
-          "Generator: Backup option for extended cloudy periods — adds weight, noise, and fuel logistics",
+          "Tier 1 — Campground & Fair-Weather Weekend Road Trippers (`Dual AGM` or `2–4 kWh` lithium): Base [Thor Tellaro](/models/thor-tellaro), [Thor Sequence](/models/thor-sequence), [Winnebago Solis 59P](/models/winnebago-solis), and [Coachmen Nova](/models/coachmen-nova) work fine if you plug into 30A shore pedestals at night and only run lights, water pump, furnace fan, phones, and fridge between stops—relying on the onboard generator for brief afternoon A/C.",
+          "Tier 2 — All-Season Boondockers & Occasional Off-Grid A/C (`4.1 kWh` to `10.3 kWh` lithium + 2nd alternator): [Winnebago Revel](/models/winnebago-revel) (`320 Ah` / `~4.1 kWh`), Solis w/ optional `5 kWh` EcoFlow kit, [Storyteller MODE](/models/storyteller-overland-mode) (`8.4 kWh`), [Winnebago Travato](/models/winnebago-travato) (`8.4 kWh`), and [Airstream Interstate 24GLX](/models/airstream-interstate-24glx) (`10.3 kWh`) comfortably power Starlink, induction cooking, diesel/gas hydronic heat, and 2–5 hours of evening A/C cooling before bedtime.",
+          "Tier 3 — Full-Time Remote Workers, Pet Owners & Multi-Night Off-Grid A/C (`16.8 kWh` `51V` Lithionics + `48V` alternator): [Remote Vans Friday](/models/remote-vans-friday), [Remote Vans Aegis](/models/remote-vans-aegis), and [Grech Terreno](/models/grech-terreno) (plus the `17.2 kWh` option on Interstate 24GLX or custom [Sportsmobile](/blog/sportsmobile-vs-factory-class-b) banks up to `1,600 Ah`) deliver generator-free overnight air conditioning and full-workday Starlink redundancy.",
         ],
       },
       {
         type: "faq-group",
         faqs: [
           {
-            question: "What size inverter do I need in a van?",
+            question: "Which Class B camper vans have the largest factory lithium battery?",
             answer:
-              "For most van applications — charging laptops, running a blender, operating a small coffee maker — a 1,000–2,000W pure sine wave inverter is sufficient. If you want to run a microwave or other high-draw appliances, size up to 2,000–3,000W. Pure sine wave is required for sensitive electronics; modified sine wave works for basic resistive loads only.",
+              "In our verified 12-model pool, three models tie for the largest standard house bank at 16.8 kWh (51V Lithionics lithium): the Remote Vans Friday ($194,900 direct), the Remote Vans Aegis ($247,900 direct), and the Grech Terreno ($290,400 MSRP). The Airstream Interstate 24GLX comes standard with 10.3 kWh and offers an optional 17.2 kWh Advanced Power Plus upgrade, while Sportsmobile offers custom lithium banks up to 1,600 Ah.",
           },
           {
-            question: "Can I run air conditioning off solar in a Class B?",
+            question: "Can you run a Class B van air conditioner all night off lithium batteries?",
             answer:
-              "Roof-mounted A/C is extremely power-hungry (typically 1,200–1,500W running load) and not practical for sustained off-grid use with solar alone. The math doesn't work without a large generator or shore power. Diesel-powered auxiliary heaters/coolers (Webasto, Eberspächer) are a better off-grid comfort solution.",
+              "Yes, if the bank holds roughly 8.4 kWh to 16.8 kWh of usable lithium and pairs with an efficient DC inverter-driven air conditioner (such as a 48V Nomadic Cooling unit). Overnight A/C draw typically consumes 4 to 8 kWh over 8 hours depending on outside humidity, insulation, and thermostat setpoint—meaning a 16.8 kWh bank handles full nights easily, whereas a dual-AGM (~1.2 kWh usable) bank cannot run A/C without shore power or a generator.",
           },
           {
-            question: "How long does a lithium van battery last?",
+            question: "Is 200W of rooftop solar enough to recharge a Class B camper van?",
             answer:
-              "Quality LiFePO4 batteries ([Battle Born](https://battlebornbatteries.com), Renogy, Victron) typically last 10+ years with 2,000–5,000 full cycles. At one full cycle per day, that's 5–13 years of life — significantly better than the 1–3 years you'd get from a comparable AGM bank under the same use pattern.",
+              "A 200W roof panel harvests roughly 700 to 900 watt-hours on a clear summer day—enough to offset a 12V refrigerator and LED lights during storage or mild camping, but nowhere near enough to replenish rooftop A/C, induction cooking, or all-day Starlink use. Dedicated high-output second alternators (delivering 3,000W to 5,000W while driving) do the heavy off-grid recharging.",
+          },
+          {
+            question: "What happens to Class B lithium batteries below 32°F (0°C)?",
+            answer:
+              "LiFePO4 batteries can safely power appliances below freezing, but their Battery Management System (BMS) blocks incoming charging below ~32°F–35°F internal cell temperature to prevent permanent lithium plating damage. Cold-climate vans solve this with built-in internal battery heaters (standard on Airstream Interstate 24GLX, optional on Coachmen Galleria 640 Ah Lithionics) or mounting the bank inside the heated living envelope.",
+          },
+          {
+            question: "Can I plug a 30-amp Class B van into a 50-amp NEMA 14-50 RV outlet?",
+            answer:
+              "Yes, using a UL-listed 50A NEMA 14-50P male to 30A 125V NEMA TT-30R female RV dogbone adapter. The adapter safely connects a single 120V hot leg, neutral, and ground to your van's 30A shore cord, letting your onboard inverter/charger pull its full 30A (up to 3,600W peak / 2,880W continuous) charge rate.",
           },
         ],
       },

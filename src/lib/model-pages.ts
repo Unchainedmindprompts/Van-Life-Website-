@@ -150,7 +150,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
-      "sprinter-vs-transit-vs-promaster",
+      "promaster-vs-sprinter-vs-transit-class-b",
       "class-b-van-buying-guide",
       "off-grid-power-systems-class-b",
     ],
@@ -243,7 +243,7 @@ export const modelPages: ModelPageContent[] = [
     ],
     relatedSlugs: [
       "class-b-van-buying-guide",
-      "sprinter-vs-transit-vs-promaster",
+      "promaster-vs-sprinter-vs-transit-class-b",
       "off-grid-power-systems-class-b",
     ],
     ledger: solisFacts as unknown as FactLedger,
@@ -289,7 +289,7 @@ export const modelPages: ModelPageContent[] = [
     ],
     relatedSlugs: [
       "class-b-van-buying-guide",
-      "sprinter-vs-transit-vs-promaster",
+      "promaster-vs-sprinter-vs-transit-class-b",
       "off-grid-power-systems-class-b",
     ],
     ledger: sequenceFacts as unknown as FactLedger,
@@ -335,7 +335,7 @@ export const modelPages: ModelPageContent[] = [
     ],
     relatedSlugs: [
       "class-b-van-buying-guide",
-      "sprinter-vs-transit-vs-promaster",
+      "promaster-vs-sprinter-vs-transit-class-b",
       "off-grid-power-systems-class-b",
     ],
     ledger: tellaroFacts as unknown as FactLedger,
@@ -443,7 +443,7 @@ export const modelPages: ModelPageContent[] = [
       "The compromises start with the drivetrain: front-wheel drive only, with no all-wheel drive at any price, so the Nova is a pavement camper and the Sumo Springs are ride quality, not off-road kit. Coachmen publishes no price, so every figure is a dealer's and negotiation is part of the purchase. The optional tank heaters cover the grey tank only. And where the Winnebago Solis sleeps four as standard, the Nova is a two-person layout whose extra berth, the pop-top, is an extra-cost option on every floor plan.",
     ],
     priceStory:
-      "Coachmen publishes no MSRP for the Nova, so there is no manufacturer price to display, and we will not dress a dealer's number up as one. The figure this site displays, $178,801, is the dealer MSRP for the 2026 20RB recorded in our [fact ledger](/about) from two independent dealers and re-corroborated in current dealer listings on October 16, 2026; it is labeled a dealer listing wherever it appears on this page. Current 2027 20RB units list higher (one dealer lists a 2027 at $195,170), lithium-equipped units sticker higher still, and advertised sale prices run far below MSRP across the line, so treat $178,801 as the opening position of a negotiation, not the transaction price. Against its ProMaster rivals, that dealer MSRP sits above Thor's published manufacturer prices (the [Tellaro](/models/thor-tellaro) from $140,560 and the [Sequence](/models/thor-sequence) from $151,060) and just below the [Winnebago Travato](/models/winnebago-travato) at $183,783, also a dealer figure, and the [Winnebago Solis](/models/winnebago-solis) 59PX at $180,487, a manufacturer price, though the entry Solis 59P at $156,254 undercuts it. What the Nova's money buys that none of those match is the insulation package and the interior finish. Coachmen's other Class B, the [Coachmen Galleria](/models/coachmen-galleria), carries the same insulation-and-hardwood formula to the long Sprinter chassis at dealer stickers from $236,822. Our [chassis comparison](/blog/sprinter-vs-transit-vs-promaster) covers how the ProMaster all of these vans share stacks up against the Sprinter and the Transit.",
+      "Coachmen publishes no MSRP for the Nova, so there is no manufacturer price to display, and we will not dress a dealer's number up as one. The figure this site displays, $178,801, is the dealer MSRP for the 2026 20RB recorded in our [fact ledger](/about) from two independent dealers and re-corroborated in current dealer listings on October 16, 2026; it is labeled a dealer listing wherever it appears on this page. Current 2027 20RB units list higher (one dealer lists a 2027 at $195,170), lithium-equipped units sticker higher still, and advertised sale prices run far below MSRP across the line, so treat $178,801 as the opening position of a negotiation, not the transaction price. Against its ProMaster rivals, that dealer MSRP sits above Thor's published manufacturer prices (the [Tellaro](/models/thor-tellaro) from $140,560 and the [Sequence](/models/thor-sequence) from $151,060) and just below the [Winnebago Travato](/models/winnebago-travato) at $183,783, also a dealer figure, and the [Winnebago Solis](/models/winnebago-solis) 59PX at $180,487, a manufacturer price, though the entry Solis 59P at $156,254 undercuts it. What the Nova's money buys that none of those match is the insulation package and the interior finish. Coachmen's other Class B, the [Coachmen Galleria](/models/coachmen-galleria), carries the same insulation-and-hardwood formula to the long Sprinter chassis at dealer stickers from $236,822. Our [chassis comparison](/blog/promaster-vs-sprinter-vs-transit-class-b) covers how the ProMaster all of these vans share stacks up against the Sprinter and the Transit.",
     faqs: [
       {
         question: "How much does the Coachmen Nova cost?",
@@ -472,7 +472,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
-      "sprinter-vs-transit-vs-promaster",
+      "promaster-vs-sprinter-vs-transit-class-b",
       "class-b-van-buying-guide",
       "off-grid-power-systems-class-b",
     ],
@@ -489,7 +489,7 @@ export const modelPages: ModelPageContent[] = [
       "The compromises are size, price opacity and purpose. At 24 feet it has the biggest footprint in this pool, which buys the living space and costs parking ease and trail access; the all-wheel drive is an extra-cost option and this remains a touring coach, not a trail build. Coachmen publishes no price, so every figure is a dealer's, stickers for the same line spread tens of thousands of dollars apart, and advertised sale prices run far below sticker, which makes negotiation part of the purchase. It sleeps two, period, with no pop-top or extra berth at any price. And it is priced against the Airstream Interstate 24GLX and the Grech Terreno, and judged on finish.",
     ],
     priceStory:
-      "Coachmen publishes no MSRP for the Galleria, so there is no manufacturer price to display, and we will not dress a dealer's number up as one. The figure this site displays, $236,822, is the dealer MSRP on a 2026 24QM listed by General RV Center, recorded in our [fact ledger](/about) on October 14, 2026 and re-corroborated in the same live listing on October 16, 2026; it is labeled a dealer listing wherever it appears on this page. Stickers on the current floor plans run higher (a 2026 24FL at $240,810, a 2026 24A at $255,756, 2026 24RB units to $271,962), and advertised sale prices run $70,000 to $105,000 below sticker across the line, so treat $236,822 as the opening position of a negotiation, not the transaction price. Against the Sprinter pool, that dealer sticker sits above the [Winnebago Revel](/models/winnebago-revel) at $223,495 (Winnebago's published figure) and the [Storyteller Overland MODE](/models/storyteller-overland-mode) at $192,206 (Storyteller's figure), in the [Airstream Interstate 24GLX](/models/airstream-interstate-24glx)'s territory and below the [Grech Terreno](/models/grech-terreno) at $290,400. Against its own sibling it is a $58,000 step up from the [Coachmen Nova](/models/coachmen-nova) at $178,801 (also a dealer figure), and the step buys the Sprinter chassis, four more feet of van and the luxury finish; the insulation-first formula underneath is shared. Our [chassis comparison](/blog/sprinter-vs-transit-vs-promaster) covers how the Sprinter stacks up against the Transit and the ProMaster.",
+      "Coachmen publishes no MSRP for the Galleria, so there is no manufacturer price to display, and we will not dress a dealer's number up as one. The figure this site displays, $236,822, is the dealer MSRP on a 2026 24QM listed by General RV Center, recorded in our [fact ledger](/about) on October 14, 2026 and re-corroborated in the same live listing on October 16, 2026; it is labeled a dealer listing wherever it appears on this page. Stickers on the current floor plans run higher (a 2026 24FL at $240,810, a 2026 24A at $255,756, 2026 24RB units to $271,962), and advertised sale prices run $70,000 to $105,000 below sticker across the line, so treat $236,822 as the opening position of a negotiation, not the transaction price. Against the Sprinter pool, that dealer sticker sits above the [Winnebago Revel](/models/winnebago-revel) at $223,495 (Winnebago's published figure) and the [Storyteller Overland MODE](/models/storyteller-overland-mode) at $192,206 (Storyteller's figure), in the [Airstream Interstate 24GLX](/models/airstream-interstate-24glx)'s territory and below the [Grech Terreno](/models/grech-terreno) at $290,400. Against its own sibling it is a $58,000 step up from the [Coachmen Nova](/models/coachmen-nova) at $178,801 (also a dealer figure), and the step buys the Sprinter chassis, four more feet of van and the luxury finish; the insulation-first formula underneath is shared. Our [chassis comparison](/blog/promaster-vs-sprinter-vs-transit-class-b) covers how the Sprinter stacks up against the Transit and the ProMaster.",
     faqs: [
       {
         question: "How much does the Coachmen Galleria cost?",
@@ -518,7 +518,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
-      "sprinter-vs-transit-vs-promaster",
+      "promaster-vs-sprinter-vs-transit-class-b",
       "class-b-van-buying-guide",
       "4x4-van-is-it-worth-it",
     ],
@@ -581,7 +581,7 @@ export const modelPages: ModelPageContent[] = [
       "The compromises are price, length and sleeping count. There is no manufacturer base price to anchor on: the $312,600 figure is one dealer's sticker on an optioned unit, so every transaction is a negotiation that starts from whatever sticker the unit in front of you carries. At 24 feet 9 inches on the extended chassis it is the longest van in this pool, with the parking and maneuvering manners to match, and its 1,267-pound net carrying capacity is modest once seven seats are filled. And it sleeps two, period: seven belted seats make it a group day vehicle that hosts a couple overnight, not a family camper. Buyers who need berths should look at the Winnebago Solis; buyers who want this finish with a published price and a smaller footprint should look at the Grech Terreno.",
     ],
     priceStory:
-      "Airstream publishes no base MSRP for the Interstate 24GLX, so there is no manufacturer price to display, and we will not dress a dealer's number up as one. The figure this site displays, $312,600, is the MSRP sticker on an optioned 2027 unit at Airstream of Minnesota, recorded in our [fact ledger](/about) on October 14, 2026 and re-corroborated in the same live listing on October 16, 2026; it is labeled a dealer listing wherever it appears on this page. For lineup context, Airstream does publish a starting price for the sibling Interstate 24GL, from $274,900, which is the closest thing to a factory anchor the 24-foot Interstate family has. Against the luxury Sprinter pool, the 24GLX's dealer sticker sits above the [Grech Terreno](/models/grech-terreno) at $290,400, which is Grech's published MSRP, and above the [Coachmen Galleria](/models/coachmen-galleria) at $236,822, also a dealer sticker, since Coachmen publishes no price either. What the 24GLX premium buys is the Airstream cabin, the seven-seat layout and the brand's dealer and service network, the deepest of the three. Our [chassis comparison](/blog/sprinter-vs-transit-vs-promaster) covers how the Sprinter stacks up against the Transit and the ProMaster.",
+      "Airstream publishes no base MSRP for the Interstate 24GLX, so there is no manufacturer price to display, and we will not dress a dealer's number up as one. The figure this site displays, $312,600, is the MSRP sticker on an optioned 2027 unit at Airstream of Minnesota, recorded in our [fact ledger](/about) on October 14, 2026 and re-corroborated in the same live listing on October 16, 2026; it is labeled a dealer listing wherever it appears on this page. For lineup context, Airstream does publish a starting price for the sibling Interstate 24GL, from $274,900, which is the closest thing to a factory anchor the 24-foot Interstate family has. Against the luxury Sprinter pool, the 24GLX's dealer sticker sits above the [Grech Terreno](/models/grech-terreno) at $290,400, which is Grech's published MSRP, and above the [Coachmen Galleria](/models/coachmen-galleria) at $236,822, also a dealer sticker, since Coachmen publishes no price either. What the 24GLX premium buys is the Airstream cabin, the seven-seat layout and the brand's dealer and service network, the deepest of the three. Our [chassis comparison](/blog/promaster-vs-sprinter-vs-transit-class-b) covers how the Sprinter stacks up against the Transit and the ProMaster.",
     faqs: [
       {
         question: "How much does the Airstream Interstate 24GLX cost?",

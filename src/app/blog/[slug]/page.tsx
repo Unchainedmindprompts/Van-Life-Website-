@@ -34,7 +34,7 @@ export async function generateMetadata({
     title: `${post.title} | Starry Van`,
     description: post.schema.description,
     path: `/blog/${post.slug}`,
-    image: post.image.src,
+    image: post.image.ogSrc ?? post.image.src,
     imageAlt: post.image.alt,
     type: "article",
     publishedTime: post.date,
@@ -172,6 +172,51 @@ function RenderBlock({ block }: { block: ContentBlock }) {
         </div>
       );
 
+    case "table":
+      return (
+        <div className="my-7 overflow-x-auto rounded-xl border border-charcoal-700 bg-charcoal-900/70">
+          <table className="w-full min-w-[580px] text-left text-sm border-collapse">
+            {block.caption && (
+              <caption className="px-4 py-3 text-left text-xs uppercase tracking-wider font-display font-bold text-earth-400 border-b border-charcoal-700">
+                <RichText text={block.caption} />
+              </caption>
+            )}
+            <thead className="bg-charcoal-800 text-sand-100">
+              <tr>
+                {block.headers?.map((header, i) => (
+                  <th
+                    key={i}
+                    scope="col"
+                    className="px-4 py-3 font-display font-bold text-xs uppercase tracking-wider border-b border-charcoal-700"
+                  >
+                    <RichText text={header} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-charcoal-800 text-sand-300">
+              {block.rows?.map((row, rIdx) => (
+                <tr
+                  key={rIdx}
+                  className="hover:bg-charcoal-800/40 transition-colors align-top"
+                >
+                  {row.map((cell, cIdx) => (
+                    <td
+                      key={cIdx}
+                      className={`px-4 py-3 leading-relaxed ${
+                        cIdx === 0 ? "font-medium text-sand-100" : ""
+                      }`}
+                    >
+                      <RichText text={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+
     case "image":
       return (
         <figure className="my-8">
@@ -179,11 +224,14 @@ function RenderBlock({ block }: { block: ContentBlock }) {
           <img
             src={block.src}
             alt={block.alt ?? ""}
-            className="w-full rounded-lg border border-charcoal-700"
+            width={block.width}
+            height={block.height}
+            decoding="async"
             loading="lazy"
+            className="w-full h-auto rounded-lg border border-charcoal-700"
           />
           {block.caption && (
-            <figcaption className="text-sand-500 text-xs mt-2 text-center">
+            <figcaption className="text-sand-400 text-xs mt-2.5 leading-relaxed text-center">
               <RichText text={block.caption} />
             </figcaption>
           )}
@@ -220,7 +268,7 @@ export default async function BlogPostPage({
     .filter(Boolean);
 
   const pageUrl = `${ORIGIN}/blog/${post.slug}`;
-  const fullImageUrl = absoluteImageUrl(post.image.src);
+  const fullImageUrl = absoluteImageUrl(post.image.ogSrc ?? post.image.src);
   const publishedIso = toUtcIso8601(post.date);
   const modifiedIso = toUtcIso8601(post.updated ?? post.date);
   const faqs = content.blocks.find((b) => b.type === "faq-group")?.faqs ?? [];
@@ -376,11 +424,15 @@ export default async function BlogPostPage({
           <img
             src={post.image.src}
             alt={post.image.alt}
+            width={post.image.width}
+            height={post.image.height}
+            loading="eager"
+            decoding="async"
             className="w-full h-auto rounded-lg border border-charcoal-700"
           />
           {post.image.caption && (
-            <figcaption className="text-xs text-sand-500 mt-2">
-              {post.image.caption}
+            <figcaption className="text-xs text-sand-400 mt-2.5 leading-relaxed">
+              <RichText text={post.image.caption} />
             </figcaption>
           )}
         </figure>

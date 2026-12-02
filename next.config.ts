@@ -14,6 +14,20 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 86400,
     qualities: [75, 80, 85],
   },
+  async redirects() {
+    return [
+      {
+        source: "/blog/sprinter-vs-transit-vs-promaster",
+        destination: "/blog/promaster-vs-sprinter-vs-transit-class-b",
+        permanent: true,
+      },
+      {
+        source: "/blog/sprinter-vs-transit-vs-promaster.md",
+        destination: "/blog/promaster-vs-sprinter-vs-transit-class-b.md",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

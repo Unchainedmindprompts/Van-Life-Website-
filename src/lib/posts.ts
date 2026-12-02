@@ -7,7 +7,14 @@ export interface BlogPost {
   date: string;
   featured: boolean;
   updated?: string;
-  image: { src: string; alt: string; caption: string };
+  image: {
+    src: string;
+    ogSrc?: string;
+    width?: number;
+    height?: number;
+    alt: string;
+    caption: string;
+  };
   about: string[];
   mentions: string[];
   schema: {
@@ -19,6 +26,60 @@ export interface BlogPost {
 }
 
 export const posts: BlogPost[] = [
+  {
+    slug: "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+    title: "Will a Class B Camper Van Fit in a Garage? Real Roof Heights, 12-Ft Doors & Shop Depth Math",
+    excerpt:
+      "Standard 7-foot and 8-foot residential garage doors block every high-roof Class B camper van on the market, 10-foot doors leave perilous margin once rooftop A/C shrouds and sloped driveway aprons enter the equation, and nominal '30-foot' RV garage floor plans lose over three and a half feet of interior depth to stem walls, framing, and sectional door tracks. On December 1, 2026, I backed my 24 ft 2 in 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile into two newly built residential RV bays with a tape measure—testing 12-foot doors, 35 ft 0 in vs. 26 ft 5 in clear interior depths, high-lift ceiling tracks, 50A NEMA 14-50 shore power, and 45–55°F mini-split winter storage.",
+    category: "Buying Guide",
+    readTime: "13 min",
+    date: "2026-12-01",
+    updated: "2026-12-01",
+    featured: true,
+    image: {
+      src: "/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test.webp",
+      ogSrc:
+        "/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test-og-1200x630.jpg",
+      width: 2880,
+      height: 1920,
+      alt: "Author Mark Abplanalp's 24 ft 2 in 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile parked straight inside a residential RV garage bay behind a 12-foot sectional door opening",
+      caption: "Firsthand December 1, 2026 fit test: our 24 ft 2 in 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile centered behind a 12 ft 0 in (144-inch) door opening with high-lift overhead tracks.",
+    },
+    about: ["class-b", "chassis:sprinter", "chassis:promaster", "chassis:transit"],
+    mentions: [
+      "org:sportsmobile",
+      "model:sportsmobile-penthouse",
+      "model:thor-tellaro",
+      "model:thor-sequence",
+      "model:winnebago-solis",
+      "model:winnebago-travato",
+      "model:winnebago-revel",
+      "model:storyteller-overland-mode",
+      "model:remote-vans-friday",
+      "model:remote-vans-aegis",
+      "model:coachmen-nova",
+      "model:coachmen-galleria",
+      "model:grech-terreno",
+      "model:airstream-interstate-24glx",
+      "topic:lifepo4",
+    ],
+    schema: {
+      "@type": "Article",
+      headline: "Will a Class B Camper Van Fit in a Garage? Real Roof Heights, 12-Ft Doors & Shop Depth Math",
+      description:
+        "Owner tape-measure field test and 12-model specification ledger answering whether a Class B camper van fits in a home garage or RV shop: verified exterior lengths and heights across Sprinter and ProMaster models, why 7-ft and 8-ft doors fail, 10-ft vs. 12-ft door breakover math, December 1, 2026 Sprinter 170 EXT (24 ft 2 in) fit tests inside 35 ft 0 in and 26 ft 5 in bays, high-lift door tracks, 50A NEMA 14-50 to 30A TT-30 shore adapters, and 45–55°F mini-split winter LiFePO4 protection.",
+      keywords: [
+        "will a Class B van fit in a garage",
+        "Class B camper van garage door height",
+        "Sprinter 170 EXT garage depth",
+        "10 ft vs 12 ft RV garage door Sprinter",
+        "Class B exterior height with AC",
+        "high lift garage door tracks camper van",
+        "50 amp 14-50 to 30 amp TT-30 adapter Class B",
+        "heated RV garage storage lithium battery",
+      ],
+    },
+  },
   {
     slug: "sportsmobile-vs-factory-class-b",
     title: "Sportsmobile vs. Factory Class B for a Custom Build",
@@ -481,128 +542,177 @@ export const posts: BlogPost[] = [
     },
   },
   {
-    slug: "sprinter-vs-transit-vs-promaster",
-    title: "Sprinter vs Transit vs ProMaster: Which Chassis Wins for Van Life?",
-    excerpt:
-      "The three dominant cargo van platforms broken down for van life use: ride quality, reliability data, repair costs, interior dimensions, and which one makes the most sense for your lifestyle.",
-    category: "Van Comparison",
-    readTime: "9 min",
-    date: "2025-01-08",
-    featured: true,
-  updated: "2026-10-14",
-  image: {
-    src: "/images/chassis-comparison.png",
-    alt: "Bar charts comparing interior standing height and width between wheel wells for the Sprinter, Transit, and ProMaster",
-    caption: "The dimensions that decide the build. Manufacturer figures; sources linked in the article.",
-  },
-  about: ["chassis:sprinter", "chassis:transit", "chassis:promaster"],
-  mentions: ["class-b"],
-    schema: {
-      "@type": "Article",
-      headline: "Sprinter vs Transit vs ProMaster: Which Chassis Wins for Van Life?",
-      description:
-        "Comparing the three major cargo van chassis for van life conversions: Mercedes Sprinter, Ford Transit, and Ram ProMaster.",
-      keywords: ["Sprinter vs Transit", "ProMaster van life", "cargo van chassis comparison", "best van for conversion"],
-    },
-  },
-  {
     slug: "4x4-van-is-it-worth-it",
-    title: "4x4 Van: Is It Actually Worth the Premium?",
+    title: "4x4 & AWD Class B Vans: Is the Off-Road Premium Actually Worth It?",
     excerpt:
-      "The honest truth about 4x4 capability in Class B vans — who actually needs it, what it costs (purchase price and long-term), the real-world off-road performance difference, and better alternatives if your adventures don't justify it.",
+      "Mercedes-Benz retired its selectable low-range Sprinter 4x4 after 2022 in favor of Torque-on-Demand AWD, Ford Transit Class B vans run Intelligent AWD without a two-speed transfer case, and Ram ProMaster campers are front-wheel drive only. Across our verified Class B ledger, stepping into a Sprinter AWD model starts at $192,206 for the Storyteller Overland MODE—roughly $36,000 to $51,000 above entry ProMaster campers. Here is the mechanical difference between 2015–2022 4x4, 2023+ Sprinter AWD, Transit AWD, and ProMaster FWD on proper winter/AT tires, plus real ground-clearance, breakover-angle, weight, insurance, and resale math.",
     category: "Off-Road",
-    readTime: "7 min",
+    readTime: "12 min",
     date: "2024-12-20",
-    featured: false,
-  updated: "2026-10-14",
-  image: {
-    src: "/tire-tread.png",
-    alt: "Close-up of an all-terrain tire tread pattern",
-    caption: "Tread is only part of the traction story. The drivetrain decides the rest.",
-  },
-  about: ["chassis:sprinter"],
-  mentions: ["model:winnebago-revel", "model:storyteller-overland-mode", "class-b"],
+    featured: true,
+    updated: "2026-12-01",
+    image: {
+      src: "/tire-tread.png",
+      alt: "Close-up of an all-terrain tire tread pattern on an adventure van wheel",
+      caption: "Tires, ground clearance, and breakover geometry decide where a 9,000-pound Class B van actually goes—long before transfer-case marketing does.",
+    },
+    about: ["class-b", "chassis:sprinter", "chassis:transit", "chassis:promaster"],
+    mentions: [
+      "model:winnebago-revel",
+      "model:storyteller-overland-mode",
+      "model:remote-vans-friday",
+      "model:remote-vans-aegis",
+      "model:grech-terreno",
+      "model:airstream-interstate-24glx",
+      "model:coachmen-galleria",
+      "model:thor-tellaro",
+      "model:winnebago-travato",
+    ],
     schema: {
       "@type": "Article",
-      headline: "4x4 Van: Is It Actually Worth the Premium?",
+      headline: "4x4 & AWD Class B Vans: Is the Off-Road Premium Actually Worth It?",
       description:
-        "An honest analysis of whether the 4x4 option is worth the cost premium for Class B adventure vans.",
-      keywords: ["4x4 van", "Sprinter 4x4", "off-road campervan", "4WD van life"],
+        "Complete mechanical and financial breakdown of Class B camper van drivetrains: 2023+ Mercedes-Benz Sprinter Torque-on-Demand AWD vs. 2015–2022 selectable 4x4 low-range vs. Ford Transit Intelligent AWD vs. Ram ProMaster FWD with 3PMSF all-terrain or winter tires, comparing verified ground clearance, GVWR, wheelbase breakover limits, and starting MSRPs across Winnebago Revel, Storyteller MODE, Remote Vans Friday & Aegis, Grech Terreno, Airstream Interstate 24GLX, and Coachmen Galleria.",
+      keywords: [
+        "4x4 Class B van worth it",
+        "Sprinter AWD vs 4x4 camper van",
+        "Mercedes Sprinter Torque on Demand AWD vs 4x4",
+        "Ford Transit AWD vs Sprinter AWD camper van",
+        "Ram ProMaster FWD snow winter tires",
+        "Class B ground clearance comparison",
+        "Winnebago Revel vs Storyteller MODE AWD",
+        "Remote Vans Aegis ground clearance",
+      ],
     },
   },
   {
     slug: "winnebago-boldt-review",
-    title: "Winnebago Boldt Review (Discontinued): Is It Still Worth Buying Used?",
+    title: "Winnebago Boldt Review (Discontinued): Complete Used-Buyer Inspection Guide",
     excerpt:
-      "Winnebago no longer builds the Boldt. As a used buy it remains one of the strongest factory Class B options for full-timers. What it got right, where it falls short, and what to check before you buy one.",
+      "Winnebago discontinued the Boldt after its 2019–2023 production run on the extended 170-inch Mercedes-Benz Sprinter, leaving used-market buyers to hunt down clean 70KL twin-bed and 70BL rear-lounge rigs. What made the Boldt a cult favorite for cold-weather full-timers—heavy cabin insulation, automotive-grade Pure3 lithium energy storage, and factory 4x4 availability—is also where the biggest used-inspection risks hide. Here is our step-by-step pre-purchase inspection checklist for Pure3 BMS health, recalls, Sprinter chassis service, and how current new Sprinter coaches (Revel, Galleria, Terreno, Interstate 24GLX) compare.",
     category: "Van Review",
-    readTime: "11 min",
+    readTime: "12 min",
     date: "2024-12-05",
-    featured: false,
-  updated: "2026-10-14",
-  image: {
-    src: "/IMG_1329.jpeg",
-    alt: "A Sportsmobile Sprinter Class B camper van at a coastal campsite with bicycles on a rear rack",
-    caption: "The author's own Class B, a 2013 Sportsmobile Sprinter. The Boldt is covered from manufacturer material and owner reports.",
-  },
-  about: ["model:winnebago-boldt"],
-  mentions: ["chassis:sprinter", "org:winnebago"],
+    featured: true,
+    updated: "2026-12-01",
+    image: {
+      src: "/IMG_1329.jpeg",
+      alt: "A long-wheelbase Mercedes-Benz Sprinter 170 EXT Class B camper van parked at a coastal campsite with bicycles on a rear hitch rack",
+      caption: "Long-wheelbase 170-inch extended Sprinter Class B vans like the author's Sportsmobile and the discontinued Winnebago Boldt trade tight-trail agility for true four-season touring room.",
+    },
+    about: ["model:winnebago-boldt", "class-b", "chassis:sprinter"],
+    mentions: [
+      "org:winnebago",
+      "model:winnebago-revel",
+      "model:coachmen-galleria",
+      "model:grech-terreno",
+      "model:airstream-interstate-24glx",
+      "model:storyteller-overland-mode",
+      "topic:lifepo4",
+    ],
     schema: {
       "@type": "Article",
-      headline: "Winnebago Boldt Review (Discontinued): Is It Still Worth Buying Used?",
+      headline: "Winnebago Boldt Review (Discontinued): Complete Used-Buyer Inspection Guide",
       description:
-        "The Winnebago Boldt is discontinued. Reviewed as a used buy: strengths, shortcomings, drivetrain, and what full-timers should check before purchasing.",
-      keywords: ["Winnebago Boldt review", "Class B van review", "full-time van life", "turnkey van"],
+        "Complete used-buyer inspection guide for the discontinued Winnebago Boldt (70KL twin-bed and 70BL rear-lounge floor plans on the 170-inch extended Mercedes-Benz Sprinter): Pure3 Energy Management lithium pack and BMS health checks on 2019–2023 rigs, recall verification, 4x4 vs RWD valuation, and head-to-head specs against active new Sprinter alternatives including Winnebago Revel, Coachmen Galleria, Grech Terreno, and Airstream Interstate 24GLX.",
+      keywords: [
+        "Winnebago Boldt review",
+        "used Winnebago Boldt buying guide",
+        "Winnebago Boldt 70KL vs 70BL",
+        "Winnebago Pure3 lithium battery inspection",
+        "Winnebago Boldt discontinued alternatives",
+        "used Sprinter 170 extended Class B",
+        "Coachmen Galleria vs Winnebago Boldt",
+        "Grech Terreno vs Winnebago Boldt",
+      ],
     },
   },
   {
     slug: "storyteller-overland-mode-suspension",
-    title: "Storyteller Overland MODE Suspension Explained",
+    title: "Storyteller Overland MODE Suspension Explained: Stock Sprinter vs. Tuned Dampers & Stage Kits",
     excerpt:
-      "Storyteller's proprietary MODE suspension lift is one of the most talked-about features in the Class B market. Here's exactly how it works, what it changes about the Transit generation vs. the current Sprinter AWD MODE, and whether the off-road claims hold up.",
+      "A fully built high-roof Mercedes-Benz Sprinter Class B weighs 9,050 to 11,030 lbs GVWR with a center of gravity high enough to wallow in crosswinds, porpoise over highway expansion joints, and chatter violently on washboard forest roads. Storyteller Overland built its reputation on chassis tuning—first on its discontinued Ford Transit MODE lift and today on the 144-inch Sprinter 2500 AWD lineup (10.5 inches of verified ground clearance on the Classic MODE OG). Here is how Storyteller's suspension compares against stock Sprinter struts/leafs, Remote Vans' Van Compass packages, and Agile Offroad RIP vs. Van Compass aftermarket stages.",
     category: "Tech Deep Dive",
-    readTime: "6 min",
+    readTime: "12 min",
     date: "2024-11-18",
-    featured: false,
-    updated: "2026-10-14",
+    featured: true,
+    updated: "2026-12-01",
     image: {
       src: "/hero-storyteller-profile.jpg",
       alt: "A Storyteller Overland MODE Sprinter AWD camper van crossing a shallow forest creek on all-terrain tires",
-      caption: "Washboard forest roads and shallow creek crossings: the terrain Storyteller Overland built the MODE lineup around. Photo: Storyteller Overland.",
+      caption: "Washboard forest roads, off-camber camp approaches, and crosswind highway miles: why spring rate and shock valving matter on a 9,050-lb Sprinter Class B. Photo: Storyteller Overland.",
     },
-    about: ["model:storyteller-overland-mode"],
-    mentions: ["chassis:transit", "chassis:sprinter", "org:storyteller-overland"],
+    about: ["model:storyteller-overland-mode", "chassis:sprinter", "class-b"],
+    mentions: [
+      "org:storyteller-overland",
+      "chassis:transit",
+      "model:winnebago-revel",
+      "model:remote-vans-friday",
+      "model:remote-vans-aegis",
+      "model:grech-terreno",
+      "model:airstream-interstate-24glx",
+    ],
     schema: {
       "@type": "Article",
-      headline: "Storyteller Overland MODE Suspension Explained",
+      headline: "Storyteller Overland MODE Suspension Explained: Stock Sprinter vs. Tuned Dampers & Stage Kits",
       description:
-        "A technical explanation of the Storyteller Overland MODE suspension lift system and its real-world off-road performance.",
-      keywords: ["Storyteller Overland MODE suspension", "van lift kit", "Ford Transit off-road", "adventure van suspension"],
+        "Technical suspension breakdown for Class B Sprinter camper vans: why 9,050–11,030 lb high-roof vans sway in crosswinds and chatter on washboard roads, how Storyteller Overland's Sprinter 2500 AWD suspension (10.5 in ground clearance) and earlier Transit MODE lift compare against stock Mercedes struts/leafs, Remote Vans' factory Van Compass 4.3 hardware, Agile Offroad RIP kits, and proper LT tire inflation.",
+      keywords: [
+        "Storyteller Overland MODE suspension",
+        "Sprinter Class B suspension upgrade",
+        "Agile Offroad RIP vs Van Compass",
+        "Storyteller MODE ground clearance 10.5 inches",
+        "Remote Vans Aegis Van Compass 4.3",
+        "Sprinter camper van crosswind sway fix",
+        "washboard road tire pressure Class B van",
+      ],
     },
   },
   {
     slug: "off-grid-power-systems-class-b",
-    title: "Off-Grid Power Systems for Class B Vans: Lithium vs AGM Compared",
+    title: "Off-Grid Power Systems for Class B Vans: Verified Batteries, 48V Alternators, Solar & Cold-Weather BMS Math",
     excerpt:
-      "Lithium or AGM? Solar only or generator backup? Shore power or a DC-DC charger? The definitive breakdown of power system options for Class B van builds — with real numbers on capacity, weight, cost, and lifespan.",
+      "House electrical systems separate weekend campground vans from genuine off-grid Class B rigs. Across our verified 12-model ledger, standard house banks span from dual Group 31 AGM batteries on entry ProMaster models to 16.8 kWh 51V Lithionics lithium systems on the Remote Vans Friday, Aegis, and Grech Terreno. Here is the complete engineering breakdown: verified battery and inverter specs model by model, 12V vs. 48V/51V architecture, why dedicated second alternators beat 200W rooftop solar panels when running off-grid A/C and induction cooktops, 30A TT-30 vs. 50A 14-50 shore charging, and sub-freezing LiFePO4 BMS charge cutoffs.",
     category: "Systems & Gear",
-    readTime: "10 min",
+    readTime: "13 min",
     date: "2024-11-02",
-    featured: false,
-  updated: "2026-10-14",
-  image: {
-    src: "/images/power-comparison.png",
-    alt: "Bar charts comparing usable capacity and cycle life of lithium and AGM batteries",
-    caption: "Lithium vs AGM in two charts. Typical ranges; the reasoning is in the article.",
-  },
-  about: ["class-b", "topic:lifepo4"],
-  mentions: [],
+    featured: true,
+    updated: "2026-12-01",
+    image: {
+      src: "/images/power-comparison.png",
+      alt: "Bar charts comparing usable capacity and cycle life of lithium LiFePO4 and AGM house batteries in Class B camper vans",
+      caption: "Usable watt-hours, alternator refill speed, and internal battery heaters decide whether off-grid air conditioning and winter boondocking actually work.",
+    },
+    about: ["class-b", "topic:lifepo4"],
+    mentions: [
+      "model:remote-vans-friday",
+      "model:remote-vans-aegis",
+      "model:grech-terreno",
+      "model:airstream-interstate-24glx",
+      "model:storyteller-overland-mode",
+      "model:winnebago-revel",
+      "model:winnebago-travato",
+      "model:winnebago-solis",
+      "model:thor-sequence",
+      "model:thor-tellaro",
+      "model:coachmen-galleria",
+      "model:coachmen-nova",
+    ],
     schema: {
       "@type": "Article",
-      headline: "Off-Grid Power Systems for Class B Vans: Lithium vs AGM Compared",
+      headline: "Off-Grid Power Systems for Class B Vans: Verified Batteries, 48V Alternators, Solar & Cold-Weather BMS Math",
       description:
-        "Comparing lithium and AGM battery systems for off-grid Class B van builds, including solar, shore power, and DC-DC charging options.",
-      keywords: ["van life power system", "lithium battery van", "off-grid van", "solar van conversion"],
+        "Verified off-grid electrical comparison across 12 Class B camper vans—from Dual AGM setups on Thor Tellaro, Thor Sequence, and Winnebago Solis to 8.4 kWh M-Power/Power Max banks on Storyteller MODE and Winnebago Travato, 320 Ah on Winnebago Revel, 10.3 kWh on Airstream Interstate 24GLX, and 16.8 kWh 51V Lithionics systems on Remote Vans and Grech Terreno—covering 12V vs. 48V/51V wiring, second-alternator vs. solar yield, 30A/50A shore power, and freezing LiFePO4 BMS protection.",
+      keywords: [
+        "Class B van off grid power system",
+        "12V vs 48V camper van battery",
+        "Lithionics 51V 16.8 kWh Class B",
+        "second alternator vs solar camper van",
+        "run AC off battery Class B van",
+        "LiFePO4 cold weather charging cutoff",
+        "30 amp vs 50 amp RV shore power Class B",
+        "AGM vs lithium Class B motorhome",
+      ],
     },
   },
 ];

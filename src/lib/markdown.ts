@@ -190,8 +190,34 @@ function renderBlockMarkdown(block: ContentBlock): string[] {
           "",
         ]),
       ];
+    case "table": {
+      const headers = block.headers ?? [];
+      const rows = block.rows ?? [];
+      if (headers.length === 0) return [];
+      const escapeCell = (val: string) =>
+        absolutizeInternalLinks(val)
+          .replace(/\|/g, "\\|")
+          .replace(/\r?\n/g, " ")
+          .trim();
+      const headerLine = `| ${headers.map(escapeCell).join(" | ")} |`;
+      const sepLine = `| ${headers.map(() => "---").join(" | ")} |`;
+      const rowLines = rows.map(
+        (r) => `| ${r.map(escapeCell).join(" | ")} |`
+      );
+      return [
+        ...(block.caption
+          ? [`**${absolutizeInternalLinks(block.caption)}**`, ""]
+          : []),
+        headerLine,
+        sepLine,
+        ...rowLines,
+        "",
+      ];
+    }
     case "image":
-      return block.caption ? [`*Figure: ${block.caption}*`, ""] : [];
+      return block.caption
+        ? [`*Figure: ${absolutizeInternalLinks(block.caption)}*`, ""]
+        : [];
     default:
       return [];
   }

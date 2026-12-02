@@ -24,6 +24,26 @@ export function proxy(request: NextRequest) {
   }
 
   const { pathname } = request.nextUrl;
+
+  if (pathname === "/blog/sprinter-vs-transit-vs-promaster") {
+    return NextResponse.redirect(
+      new URL(
+        `/blog/promaster-vs-sprinter-vs-transit-class-b${request.nextUrl.search}`,
+        ORIGIN
+      ),
+      308
+    );
+  }
+  if (pathname === "/blog/sprinter-vs-transit-vs-promaster.md") {
+    return NextResponse.redirect(
+      new URL(
+        `/blog/promaster-vs-sprinter-vs-transit-class-b.md${request.nextUrl.search}`,
+        ORIGIN
+      ),
+      308
+    );
+  }
+
   const method = request.method;
   const negotiate = isNegotiablePath(pathname);
 

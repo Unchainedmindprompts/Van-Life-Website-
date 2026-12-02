@@ -107,5 +107,30 @@ test("llms.txt and llms-full.txt publish When to use and When NOT to use section
     );
     assert.ok(text.includes("https://starryvan.com/contact"));
     assert.ok(text.includes("https://starryvan.com/privacy"));
+    assert.ok(
+      text.includes(
+        "https://starryvan.com/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth"
+      ),
+      `${file} missing garage fit-test flagship guide`
+    );
+  }
+});
+
+test("Markdown serializer emits valid GFM pipe tables across upgraded articles", () => {
+  for (const slug of [
+    "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+    "revel-vs-travato",
+    "solis-vs-sequence",
+    "sportsmobile-vs-factory-class-b",
+    "4x4-van-is-it-worth-it",
+    "off-grid-power-systems-class-b",
+  ]) {
+    const res = renderMarkdownForPath(`/blog/${slug}`);
+    assert.equal(res.status, 200);
+    assert.match(
+      res.body,
+      /\n\| [^\n]+\|\n\| --- \|/,
+      `Expected GFM pipe table in Markdown mirror for /blog/${slug}`
+    );
   }
 });

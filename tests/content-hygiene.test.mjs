@@ -4,7 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { posts } from "../src/lib/posts.ts";
 import { postContent } from "../src/lib/post-content.ts";
-import { modelPages } from "../src/lib/model-pages.ts";
+import { modelPages, MODEL_PAGE_SLUGS } from "../src/lib/model-pages.ts";
+import { ENTITIES } from "../src/lib/entities.ts";
 import { stripInlineMarkdown } from "../src/lib/text-utils.ts";
 
 const ROOT = process.cwd();
@@ -99,6 +100,49 @@ test("stripInlineMarkdown cleans all FAQ answers across 23 blog posts and 12 mod
         false,
         `Raw markdown bold remained after stripInlineMarkdown in ${post.slug}`
       );
+    }
+
+    const tables = content.blocks.filter((b) => b.type === "table");
+    for (const [tIdx, tbl] of tables.entries()) {
+      assert.ok(
+        Array.isArray(tbl.headers) && tbl.headers.length >= 2,
+        `Table #${tIdx + 1} in ${post.slug} must have >= 2 headers`
+      );
+      assert.ok(
+        Array.isArray(tbl.rows) && tbl.rows.length >= 2,
+        `Table #${tIdx + 1} in ${post.slug} must have >= 2 rows`
+      );
+      if (tbl.caption) {
+        const cleanedCap = stripInlineMarkdown(tbl.caption);
+        assert.equal(
+          rawMdLinkRe.test(cleanedCap) || rawBoldRe.test(cleanedCap),
+          false,
+          `Raw markdown remained after stripInlineMarkdown in table caption of ${post.slug}`
+        );
+      }
+      for (const h of tbl.headers) {
+        const cleanedH = stripInlineMarkdown(h);
+        assert.equal(
+          rawMdLinkRe.test(cleanedH) || rawBoldRe.test(cleanedH),
+          false,
+          `Raw markdown remained after stripInlineMarkdown in table header of ${post.slug}`
+        );
+      }
+      for (const [rIdx, row] of tbl.rows.entries()) {
+        assert.equal(
+          row.length,
+          tbl.headers.length,
+          `Table #${tIdx + 1} row #${rIdx + 1} in ${post.slug} has ${row.length} cells, expected ${tbl.headers.length}`
+        );
+        for (const cell of row) {
+          const cleanedC = stripInlineMarkdown(cell);
+          assert.equal(
+            rawMdLinkRe.test(cleanedC) || rawBoldRe.test(cleanedC),
+            false,
+            `Raw markdown remained after stripInlineMarkdown in table cell of ${post.slug}`
+          );
+        }
+      }
     }
   }
 
@@ -210,5 +254,151 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
       false,
       `${rel} leaked SEO/AEO jargon in visible DOM`
     );
+  }
+});
+
+test("retired sprinter-vs-transit-vs-promaster slug is absent from content & llms files and permanently redirected in next.config.ts", () => {
+  for (const rel of [
+    "src/lib/posts.ts",
+    "src/lib/post-content.ts",
+    "src/lib/model-pages.ts",
+    "public/llms.txt",
+    "public/llms-full.txt",
+  ]) {
+    const text = fs.readFileSync(path.join(ROOT, rel), "utf8");
+    assert.equal(
+      text.includes("sprinter-vs-transit-vs-promaster"),
+      false,
+      `Found retired slug sprinter-vs-transit-vs-promaster in ${rel}`
+    );
+  }
+
+  const nextCfg = fs.readFileSync(path.join(ROOT, "next.config.ts"), "utf8");
+  assert.ok(
+    nextCfg.includes('source: "/blog/sprinter-vs-transit-vs-promaster"') &&
+      nextCfg.includes('destination: "/blog/promaster-vs-sprinter-vs-transit-class-b"') &&
+      nextCfg.includes("permanent: true"),
+    "next.config.ts missing permanent redirect for /blog/sprinter-vs-transit-vs-promaster"
+  );
+  assert.ok(
+    nextCfg.includes('source: "/blog/sprinter-vs-transit-vs-promaster.md"') &&
+      nextCfg.includes('destination: "/blog/promaster-vs-sprinter-vs-transit-class-b.md"'),
+    "next.config.ts missing permanent redirect for /blog/sprinter-vs-transit-vs-promaster.md"
+  );
+});
+
+test("every article internal link, relatedSlugs entry, entity reference, and public image asset resolves cleanly", () => {
+  const validRoutes = new Set([
+    "/",
+    "/compare",
+    "/market",
+    "/find-my-van",
+    "/blog",
+    "/about",
+    "/contact",
+    "/privacy",
+    ...MODEL_PAGE_SLUGS.map((s) => `/models/${s}`),
+    ...posts.map((p) => `/blog/${p.slug}`),
+  ]);
+  const postSlugs = new Set(posts.map((p) => p.slug));
+
+  let totalTableBlocks = 0;
+
+  for (const post of posts) {
+    // 1. Entity IDs in ENTITIES
+    assert.ok(post.about.length >= 1, `${post.slug} must have >= 1 about entity`);
+    for (const key of [...post.about, ...post.mentions]) {
+      assert.ok(
+        key in ENTITIES,
+        `Unknown entity key "${key}" in posts.ts for ${post.slug}`
+      );
+    }
+
+    // 2. Hero and optional OG image assets exist in public/
+    assert.ok(
+      fs.existsSync(path.join(ROOT, "public", post.image.src)),
+      `Missing hero image public${post.image.src} for ${post.slug}`
+    );
+    if (post.image.ogSrc) {
+      assert.ok(
+        fs.existsSync(path.join(ROOT, "public", post.image.ogSrc)),
+        `Missing OG image public${post.image.ogSrc} for ${post.slug}`
+      );
+    }
+
+    const content = postContent[post.slug];
+    assert.ok(content, `Missing postContent for ${post.slug}`);
+
+    // 3. relatedSlugs resolve to real posts (and never self-reference)
+    for (const rel of content.relatedSlugs) {
+      assert.ok(
+        postSlugs.has(rel),
+        `Invalid relatedSlug "${rel}" in ${post.slug}`
+      );
+      assert.notEqual(
+        rel,
+        post.slug,
+        `Self-referencing relatedSlug "${rel}" in ${post.slug}`
+      );
+    }
+
+    // 4. Collect all rich-text strings and inline images
+    const strings = [content.intro];
+    for (const block of content.blocks) {
+      if (block.type === "table") totalTableBlocks++;
+      if (block.type === "image") {
+        assert.ok(
+          block.src && fs.existsSync(path.join(ROOT, "public", block.src)),
+          `Missing inline image public${block.src} in ${post.slug}`
+        );
+      }
+      if (block.heading) strings.push(block.heading);
+      if (block.text) strings.push(block.text);
+      if (block.caption) strings.push(block.caption);
+      if (block.items) strings.push(...block.items);
+      if (block.headers) strings.push(...block.headers);
+      if (block.rows) for (const r of block.rows) strings.push(...r);
+      if (block.faqs) {
+        for (const f of block.faqs) strings.push(f.question, f.answer);
+      }
+    }
+
+    const combined = strings.join("\n");
+    for (const m of combined.matchAll(/\[[^\]]+\]\((\/[^)\s]*)\)/g)) {
+      const rawHref = m[1];
+      const pathname = rawHref.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+      assert.ok(
+        validRoutes.has(pathname),
+        `Broken internal link "${rawHref}" in blog post ${post.slug}`
+      );
+    }
+  }
+
+  assert.ok(
+    totalTableBlocks >= 18,
+    `Expected >= 18 structured table blocks across articles, found ${totalTableBlocks}`
+  );
+
+  for (const mp of modelPages) {
+    for (const rel of mp.relatedSlugs) {
+      assert.ok(
+        postSlugs.has(rel),
+        `Invalid relatedSlug "${rel}" in model page ${mp.slug}`
+      );
+    }
+    const modelStrings = [
+      mp.intro,
+      ...mp.whoFor,
+      mp.priceStory,
+      ...mp.faqs.flatMap((f) => [f.question, f.answer]),
+    ].join("\n");
+    for (const m of modelStrings.matchAll(/\[[^\]]+\]\((\/[^)\s]*)\)/g)) {
+      const rawHref = m[1];
+      const pathname = rawHref.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+      assert.ok(
+        validRoutes.has(pathname),
+        `Broken internal link "${rawHref}" in model page ${mp.slug}`
+      );
+    }
   }
 });
