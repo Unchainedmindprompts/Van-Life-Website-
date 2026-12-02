@@ -250,6 +250,16 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
       `${rel} leaked raw [label](url) Markdown in visible DOM`
     );
     assert.equal(
+      /\*\*[^*\n]+\*\*/.test(visibleHtml),
+      false,
+      `${rel} leaked raw **bold** Markdown in visible DOM`
+    );
+    assert.equal(
+      /`[^`\n]+`/.test(visibleHtml),
+      false,
+      `${rel} leaked raw backtick Markdown in visible DOM`
+    );
+    assert.equal(
       /Built for SEO|Built for AEO/i.test(visibleHtml),
       false,
       `${rel} leaked SEO/AEO jargon in visible DOM`
