@@ -21,9 +21,9 @@ export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/blog",
-  image: "/IMG_1329.jpeg",
+  image: "/images/blog-covers/editorial-mountain-pass-camp-banner.jpg",
   imageAlt:
-    "Mark Abplanalp's 2013 Sportsmobile Sprinter Class B camper van parked at a coastal campsite",
+    "Two modern high-roof Class B camper vans parked at a Pacific Northwest mountain pass overlook at dusk",
 });
 
 const jsonLd = buildPageGraph([
@@ -36,7 +36,7 @@ const jsonLd = buildPageGraph([
     isPartOf: websiteRef,
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${ORIGIN}/IMG_1329.jpeg`,
+      url: `${ORIGIN}/images/blog-covers/editorial-mountain-pass-camp-banner.jpg`,
     },
     breadcrumb: { "@id": `${ORIGIN}/blog#breadcrumb` },
     mainEntity: { "@id": `${ORIGIN}/blog#list` },
@@ -82,13 +82,14 @@ export default function BlogPage() {
         {/* Page Header */}
         <section className="relative py-24 px-6 border-b border-charcoal-700 overflow-hidden bg-charcoal-950">
           <Image
-            src="/IMG_1329.jpeg"
-            alt="Sportsmobile Sprinter Class B camper van at a coastal overlook"
+            src="/images/blog-covers/editorial-mountain-pass-camp-banner.jpg"
+            alt="Two modern high-roof Class B camper vans with warm cabin lighting parked at a Pacific Northwest mountain overlook at dusk"
             fill
+            priority
             sizes="100vw"
-            className="object-cover object-[center_50%]"
+            className="object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-charcoal-950/45 via-charcoal-950/30 to-charcoal-950/65" />
+          <div className="absolute inset-0 bg-gradient-to-r from-charcoal-950/75 via-charcoal-950/45 to-charcoal-950/25" />
           <div className="relative z-10 max-w-7xl mx-auto">
             <nav className="flex items-center gap-2 text-xs text-sand-400 mb-6">
               <Link href="/" className="hover:text-earth-300 transition-colors">

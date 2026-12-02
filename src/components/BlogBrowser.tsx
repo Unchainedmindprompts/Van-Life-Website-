@@ -244,7 +244,7 @@ export default function BlogBrowser({
                     >
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="relative aspect-[16/9] bg-charcoal-900 overflow-hidden block border-b border-sand-200"
+                        className="relative aspect-[16/9] bg-[#16171a] overflow-hidden block border-b border-sand-200"
                       >
                         <Image
                           src={post.image.src}
@@ -258,12 +258,23 @@ export default function BlogBrowser({
                               : "object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                           }
                         />
-                        <span className="absolute top-2.5 left-2.5 font-display text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded bg-charcoal-950/90 text-sand-100 border border-charcoal-700 backdrop-blur-xs shadow-sm">
-                          {post.category}
-                        </span>
                       </Link>
 
                       <div className="p-5 flex flex-col flex-1">
+                        <div className="flex items-center justify-between gap-2 mb-2.5">
+                          <span
+                            className={`font-display text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border ${
+                              lightCategoryColors[post.category] ??
+                              "text-charcoal-900 bg-sand-200 border-sand-300"
+                            }`}
+                          >
+                            {post.category}
+                          </span>
+                          <span className="text-[11px] text-charcoal-600 font-medium">
+                            {post.readTime} read
+                          </span>
+                        </div>
+
                         <h3 className="font-display font-bold text-lg text-charcoal-950 leading-snug mb-2 group-hover:text-earth-800 transition-colors">
                           <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                         </h3>

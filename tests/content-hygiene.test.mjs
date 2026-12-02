@@ -423,20 +423,23 @@ test("every article internal link, relatedSlugs entry, entity reference, and pub
   }
 });
 
-test("blog cover images are diversified across >= 14 real assets and VanVisualHeader cleared photos exist", () => {
+test("every blog post has a 100% unique cover image, founder Sprinter <= 3 posts, and VanVisualHeader cleared photos exist", () => {
   const uniqueImages = new Set(posts.map((p) => p.image.src));
-  assert.ok(
-    uniqueImages.size >= 14,
-    `Expected >= 14 distinct cover images across 23 posts, found ${uniqueImages.size}`
+  assert.equal(
+    uniqueImages.size,
+    posts.length,
+    `Expected all ${posts.length} posts to carry 100% unique cover images, found ${uniqueImages.size}`
   );
 
-  for (let i = 1; i < posts.length; i++) {
-    assert.notEqual(
-      posts[i].image.src,
-      posts[i - 1].image.src,
-      `Adjacent posts ${posts[i - 1].slug} and ${posts[i].slug} share identical cover image ${posts[i].image.src}`
-    );
-  }
+  const founderSprinterRe =
+    /^\/(?:DSC_0795\.jpeg|IMG_1329\.jpeg|IMG_2448\.jpeg)$|^\/images\/sportsmobile-interior-|^\/images\/garage-fit-test\/(?:sprinter-170|high-lift)/;
+  const founderSprinterPosts = posts.filter((p) =>
+    founderSprinterRe.test(p.image.src)
+  );
+  assert.ok(
+    founderSprinterPosts.length <= 3,
+    `Expected founder Sprinter photos on <= 3 posts, found ${founderSprinterPosts.length}: ${founderSprinterPosts.map((p) => p.slug).join(", ")}`
+  );
 
   const headerSrc = fs.readFileSync(
     path.join(ROOT, "src/components/VanVisualHeader.tsx"),
