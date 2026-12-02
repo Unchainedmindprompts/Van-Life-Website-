@@ -103,6 +103,14 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
     priceUsd: 312600,
     garageShort: "24' 9\" · 12-ft Door",
   },
+  "remote-vans-t45": {
+    batteryKwh: 8.4,
+    batteryShort: "8.4 kWh 51V",
+    freshGal: 30,
+    freshShort: "30 gal",
+    priceUsd: 174900,
+    garageShort: "Sprinter 144 · 12-ft Door",
+  },
   "remote-vans-friday": {
     batteryKwh: 16.8,
     batteryShort: "16.8 kWh 51V",
@@ -110,6 +118,14 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
     freshShort: "30 gal",
     priceUsd: 194900,
     garageShort: "20.8 ft · 12-ft Door",
+  },
+  "remote-vans-oasis": {
+    batteryKwh: 16.8,
+    batteryShort: "16.8 kWh 51V",
+    freshGal: 30,
+    freshShort: "30 gal",
+    priceUsd: 224900,
+    garageShort: "20.0 ft · 9.5\" Clr",
   },
   "remote-vans-aegis": {
     batteryKwh: 16.8,

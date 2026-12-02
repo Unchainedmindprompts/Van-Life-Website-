@@ -117,14 +117,14 @@ export default function ComparePage() {
           <CompareWorkbench profiles={COMPARE_PROFILES} />
         </Suspense>
 
-        {/* Server-Rendered All-12 Quick Reference Table */}
+        {/* Server-Rendered All-Models Quick Reference Table */}
         <section className="py-16 px-6 bg-charcoal-950 border-t border-charcoal-700">
           <div className="max-w-7xl mx-auto">
             <p className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-400 mb-2">
               Complete Pool Ledger
             </p>
             <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-10">
-              All 12 Verified Models at a Glance
+              All {vans.length} Verified Models at a Glance
             </h2>
 
             <div className="overflow-x-auto rounded-lg border border-charcoal-700">
@@ -240,14 +240,21 @@ export default function ComparePage() {
             Take the Match Quiz
           </Link>
           <p className="text-sand-400 mt-8">
-            Shopping a builder or model outside these twelve?{" "}
+            Shopping a custom builder or model outside these {vans.length}?{" "}
+            <Link
+              href="/builders"
+              className="text-earth-400 underline hover:text-earth-300"
+            >
+              Explore verified PNW custom builders
+            </Link>{" "}
+            or{" "}
             <Link
               href="/market"
               className="text-earth-400 underline hover:text-earth-300"
             >
-              Browse all 81 Class B vans in the Market Index
-            </Link>{" "}
-            and request the next comparison.
+              browse all 81 Class B vans in the Market Index
+            </Link>
+            .
           </p>
         </section>
       </div>

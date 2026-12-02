@@ -8,6 +8,7 @@ import {
   renderMarkdownForPath,
 } from "../src/lib/markdown.ts";
 import { MODEL_PAGE_SLUGS } from "../src/lib/model-pages.ts";
+import { BUILDER_SLUGS } from "../src/lib/builders.ts";
 import { posts } from "../src/lib/posts.ts";
 
 const ROOT = process.cwd();
@@ -17,6 +18,7 @@ const ALL_INDEXABLE_ROUTES = [
   "/for-sale",
   "/sell",
   "/compare",
+  "/builders",
   "/market",
   "/find-my-van",
   "/blog",
@@ -24,14 +26,15 @@ const ALL_INDEXABLE_ROUTES = [
   "/contact",
   "/privacy",
   ...MODEL_PAGE_SLUGS.map((s) => `/models/${s}`),
+  ...BUILDER_SLUGS.map((s) => `/builders/${s}`),
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 45 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 56 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    45,
-    "expected 45 indexable routes (10 core/marketplace/trust + 12 models + 23 blog posts)"
+    56,
+    "expected 56 indexable routes (11 core/marketplace/builders/trust + 14 models + 8 builders + 23 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -60,11 +63,15 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/for-sale.md",
     "/sell.md",
     "/compare.md",
+    "/builders.md",
+    "/builders/yozzy-overland.md",
     "/market.md",
     "/about.md",
     "/contact.md",
     "/privacy.md",
     "/models/winnebago-revel.md",
+    "/models/remote-vans-t45.md",
+    "/models/remote-vans-oasis.md",
     "/blog/revel-vs-travato.md",
   ]) {
     assert.equal(isNegotiablePath(mirror), true, `${mirror} must be negotiable`);

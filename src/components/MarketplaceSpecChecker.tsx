@@ -328,7 +328,7 @@ export default function MarketplaceSpecChecker() {
                 onChange={(e) => setSelectedId(e.target.value)}
                 className="w-full bg-sand-100 border border-sand-400 rounded-lg px-4 py-3 text-charcoal-950 text-sm font-semibold focus:border-earth-700 focus:outline-none"
               >
-                <optgroup label="12 Manufacturer-Verified Current Models">
+                <optgroup label={`${COMPARE_PROFILES.length} Manufacturer-Verified Current Models`}>
                   {options
                     .filter((o) => o.group === "Verified Current Lineup")
                     .map((opt) => (

@@ -3,15 +3,16 @@ import { ORIGIN } from "@/lib/business";
 import { posts } from "@/lib/posts";
 import { modelPages } from "@/lib/model-pages";
 import { activeListings } from "@/lib/listings";
+import { BUILDERS } from "@/lib/builders";
 
 /**
- * Canonical sitemap across all 45+ indexable routes (`10` core/marketplace/trust pages,
- * `12` `/models/*` dossiers, `23` `/blog/*` guides, plus any active `/for-sale/*` listings).
+ * Canonical sitemap across all 56+ indexable routes (`11` core/marketplace/builders/trust pages,
+ * `14` `/models/*` dossiers, `8` `/builders/*` dossiers, `23` `/blog/*` guides, plus any active `/for-sale/*` listings).
  * Root URL uses bare `ORIGIN` (`https://starryvan.com` with no trailing slash)
  * for 100% parity with `<link rel="canonical">` and JSON-LD `@id`s.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseline = new Date("2026-12-01T12:00:00Z");
+  const baseline = new Date("2026-12-02T12:00:00Z");
 
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -34,6 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${ORIGIN}/compare`,
+      lastModified: baseline,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${ORIGIN}/builders`,
       lastModified: baseline,
       changeFrequency: "weekly",
       priority: 0.9,
@@ -99,5 +106,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     }));
 
-  return [...staticPages, ...listingPages, ...modelPagesList, ...postPages];
+  const builderPagesList: MetadataRoute.Sitemap = BUILDERS.map((b) => ({
+    url: `${ORIGIN}/builders/${b.slug}`,
+    lastModified: new Date(`${b.verifiedDate}T12:00:00Z`),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [
+    ...staticPages,
+    ...listingPages,
+    ...builderPagesList,
+    ...modelPagesList,
+    ...postPages,
+  ];
 }

@@ -1362,7 +1362,7 @@ export const postContent: Record<string, PostContent> = {
   "best-class-b-vans-under-175k": {
     slug: "best-class-b-vans-under-175k",
     intro:
-      "Exactly three of the twelve Class B models we track with verified figures start under $175,000 on a manufacturer published starting price, and all three sit on the Ram ProMaster chassis. The Thor Tellaro starts at $140,560, the Thor Sequence starts at $151,060, and the Winnebago Solis starts at $156,254 in its 59P floor plan only. No Sprinter model and no Transit model in the verified pool qualifies on that basis. Every figure below comes from our verified ledger, on one basis only: manufacturer published starting prices, before options, with floor plans split where the ledger splits them. Dealer figures and listed models are named as near misses, with the reason each one is out, and none of them is counted as a qualifier.",
+      "Four of the fourteen Class B models we track with verified figures start under $175,000 on a manufacturer-published starting price: three sit on the front-wheel-drive Ram ProMaster chassis with enclosed wet baths (Thor Tellaro from $140,560, Thor Sequence from $151,060, and Winnebago Solis 59P at $156,254), and exactly one sits on the all-wheel-drive Mercedes-Benz Sprinter 144—the [Remote Vans T-45](/models/remote-vans-t45) at $174,900 Manufacturer Direct, squeezing under the ceiling by $100 with an 8.4 kWh 51V Lithionics battery and a stowable Cyber Shower in place of a fixed wet bath. Every figure below comes from our verified ledger on manufacturer-published starting prices before options, with dealer-priced near misses named separately.",
     relatedSlugs: [
       "how-much-does-a-class-b-van-cost",
       "class-b-vans-that-sleep-four",
@@ -1456,6 +1456,14 @@ export const postContent: Record<string, PostContent> = {
             "20 gal fresh / 20 gal gray",
             "5 gal swiveling cassette toilet",
           ],
+          [
+            "[Remote Vans T-45](/models/remote-vans-t45)",
+            "Mercedes-Benz Sprinter 144\" · AWD diesel",
+            "$174,900 (Remote Vans direct price)",
+            "2–4 (queen + Vanhalla swing seat)",
+            "30 gal fresh / 24 gal heated gray",
+            "Stowable Cyber Shower (non-recirc.) + portable cassette",
+          ],
         ],
       },
       {
@@ -1499,7 +1507,7 @@ export const postContent: Record<string, PostContent> = {
           "Coachmen Nova: $178,801, which is over the $175,000 line, and it is a dealer figure. Coachmen publishes no MSRP for the Nova, so the figure in our ledger is a dealer MSRP for the 2026 20RB. It is out twice over, and it is not rounded down or averaged into the band. See the [Coachmen Nova](/models/coachmen-nova) model page for the labeled figure",
           "Winnebago Travato: $183,783, over the line, and also a dealer figure. Winnebago publishes no Travato price, so our ledger carries a dealer base from Lichtsinn RV. See the [Winnebago Travato](/models/winnebago-travato) model page",
           "Winnebago Solis 59PX: $180,487 starting price on Winnebago own page, over the line. Same nameplate as the qualifier, different floor plan, different answer",
-          "Remote Vans T-45: $174,900 on Remote Vans own comparison page, which is under the line as a number, but the T-45 is a listed model in our [market index](/market), not one of the twelve verified pool models. Our verified Remote Vans entries are the Friday and the Aegis only. The T-45 is named here as a listed near entry with that status attached, and it does not appear in the verified table",
+          "Remote Vans T-45 ($174,900 direct — now verified in the table above): previously listed-only, the [Remote Vans T-45](/models/remote-vans-t45) now carries a completed fact ledger and qualifies by $100 as the sole AWD Sprinter under $175,000, trading an enclosed wet bath, overhead shelf, and recirculating shower loop for 8.4 kWh of 51V Lithionics power and Sprinter AWD; stepping to the [Remote Vans Friday](/models/remote-vans-friday) ($194,900) crosses the line",
           "Sportsmobile conversions: published conversion ranges of $80,000 to $125,000 for Transit builds are conversion prices only and exclude the van itself, so they never belong in a factory starting price band, as our [cost guide](/blog/how-much-does-a-class-b-van-cost) sets out",
           "Dealer sale and discount prices generally: advertised sale prices on specific vans run below MSRP across the market. They are prices for one van at one dealer at one moment, not starting prices for a model line, and this band does not use them",
         ],
@@ -1531,7 +1539,7 @@ export const postContent: Record<string, PostContent> = {
         faqs: [
           {
             question: "Which Class B vans cost under $175,000?",
-            answer: "On manufacturer published starting prices in our verified pool, exactly three models: the Thor Tellaro from $140,560, the Thor Sequence from $151,060, and the Winnebago Solis at $156,254 in its 59P floor plan only. All three are Ram ProMaster models. No Sprinter or Transit factory model in the verified pool starts under $175,000 on a manufacturer published starting price.",
+            answer: "On manufacturer-published starting prices in our 14-model verified pool, four models qualify: three Ram ProMaster FWD vans with enclosed wet baths—the Thor Tellaro from $140,560, the Thor Sequence from $151,060, and the Winnebago Solis 59P at $156,254—plus one all-wheel-drive Mercedes-Benz Sprinter 144, the Remote Vans T-45 at $174,900 Manufacturer Direct (with an 8.4 kWh 51V Lithionics battery and stowable Cyber Shower rather than an enclosed wet bath).",
           },
           {
             question: "What is the cheapest Class B van under $175,000?",

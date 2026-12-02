@@ -175,9 +175,9 @@ export const MARKET: MarketBrand[] = [
     type: "builder",
     note: "Production builder in Cincinnati, Ohio. Fixed-spec series on the Sprinter 144.",
     models: [
-      { id: "remote-vans-t45", name: "T-45", chassis: "Sprinter" },
+      { id: "remote-vans-t45", name: "T-45 Series", chassis: "Sprinter", verified: true },
       { id: "remote-vans-friday", name: "Friday Series", chassis: "Sprinter", verified: true },
-      { id: "remote-vans-oasis", name: "Oasis Series", chassis: "Sprinter" },
+      { id: "remote-vans-oasis", name: "Oasis Series", chassis: "Sprinter", verified: true },
       { id: "remote-vans-aegis", name: "Aegis Series", chassis: "Sprinter", verified: true },
     ],
   },

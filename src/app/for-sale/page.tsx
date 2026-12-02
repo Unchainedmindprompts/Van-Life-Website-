@@ -68,13 +68,13 @@ const CHALLENGER_HIGHLIGHTS: ChallengerHighlight[] = [
     body: "Carries 37 gallons of fresh water inside the heated cabin with 10.5 inches of published ground clearance at $192,206, while Aegis steps up to Van Compass 4.3 suspension and 16.8 kWh.",
   },
   {
-    badge: "ProMaster 159 FWD · Sub-$160k Value & Family Berths",
-    title: "Winnebago Solis 59P ($156,254) vs. Thor Tellaro ($140,560)",
-    modelId: "winnebago-solis",
-    priceLabel: "$156,254 MSRP",
-    compareHref: "/compare?vans=winnebago-solis,thor-tellaro,thor-sequence",
+    badge: "Sub-$175k AWD Sprinter vs. ProMaster Value",
+    title: "Remote Vans T-45 ($174,900 AWD) vs. Solis 59P ($156,254) & Tellaro ($140,560)",
+    modelId: "remote-vans-t45",
+    priceLabel: "$174,900 Direct",
+    compareHref: "/compare?vans=remote-vans-t45,winnebago-solis,thor-tellaro",
     compareLabel: "Compare Sub-$175k Vans",
-    body: "Only three verified Class B vans start under $175,000 on manufacturer MSRPs: Tellaro leads on base price ($140,560), while Solis 59P includes a standard fiberglass pop-top sleeping four.",
+    body: "Four verified Class B vans start under $175,000 on manufacturer prices: Tellaro ($140,560) and Solis 59P ($156,254 pop-top) lead on enclosed wet baths, while the T-45 ($174,900) is the sole AWD Sprinter with 8.4 kWh 51V lithium.",
   },
   {
     badge: "Sprinter 170 AWD · True Heated-Tank Luxury Coaches",
@@ -217,7 +217,7 @@ export default function ForSalePage() {
                 href="/compare"
                 className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-sand-200 rounded-lg transition-colors w-fit"
               >
-                Open Full 12-Model Spec Engine &rarr;
+                Open Full {vans.length}-Model Spec Engine &rarr;
               </Link>
             </div>
 

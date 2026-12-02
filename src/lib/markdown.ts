@@ -18,6 +18,7 @@ import {
   FOUNDER_REFERENCE_SHOWCASE,
   getListingBySlug,
 } from "./listings";
+import { BUILDERS, getBuilderBySlug } from "./builders";
 
 const NON_NEGOTIATED_EXT =
   /\.(?:png|jpe?g|webp|avif|svg|gif|mp4|webm|pdf|xml|json|txt|css|js|mjs|ico|woff2?|map|webmanifest)$/i;
@@ -120,6 +121,7 @@ function nextStepFooter(): string {
     "",
     "## Next Steps & Agent Discovery",
     `- **Verified Class B Vans For Sale & Spec Checker:** [${ORIGIN}/for-sale](${ORIGIN}/for-sale)`,
+    `- **Pacific Northwest Custom Van Builders & Outfitters:** [${ORIGIN}/builders](${ORIGIN}/builders)`,
     `- **List a Van or Builder Slot (1200×1200 Spec Card):** [${ORIGIN}/sell](${ORIGIN}/sell)`,
     `- **Interactive Side-by-Side Spec Engine:** [${ORIGIN}/compare](${ORIGIN}/compare) (supports \`?vans=slugA,slugB[,slugC]\`)`,
     `- **8-Question Class B Match Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
@@ -141,6 +143,7 @@ function renderNotFoundMarkdown(requestedPath: string): {
     "## Core Buyer Tools & Pages",
     `- **Homepage:** [${ORIGIN}](${ORIGIN})`,
     `- **Vans For Sale & FB Marketplace Spec Checker:** [${ORIGIN}/for-sale](${ORIGIN}/for-sale)`,
+    `- **Pacific Northwest Custom Builders & Outfitters:** [${ORIGIN}/builders](${ORIGIN}/builders)`,
     `- **List a Van or Custom Build Slot:** [${ORIGIN}/sell](${ORIGIN}/sell)`,
     `- **Compare Class B Vans Side-by-Side:** [${ORIGIN}/compare](${ORIGIN}/compare)`,
     `- **81-Model Class B Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
@@ -260,7 +263,7 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           "",
           `${BUSINESS.description}`,
           "",
-          "## Verified Class B Model Guides (12 Models)",
+          `## Verified Class B Model Guides (${vans.length} Models)`,
           ...vans.map(
             (v) =>
               `- **[${v.maker} ${v.name}](${ORIGIN}/models/${v.id}):** ${v.priceRange} · ${v.chassis} · ${v.drive} · Sleeps ${v.sleepsDisplay} · ${v.bathroom} · ${v.winterRating}`
@@ -283,16 +286,15 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
         {
           title:
             "Compare Class B Camper Vans Side-by-Side (2026–2027 Specs) | Starry Van",
-          description:
-            "Side-by-side specification comparison across all 12 manufacturer-verified Class B camper vans.",
+          description: `Side-by-side specification comparison across all ${vans.length} manufacturer-verified Class B camper vans.`,
           canonical: `${ORIGIN}/compare`,
         },
         [
           "# Compare Class B Camper Vans Side-by-Side",
           "",
-          `Interactive URL format for human browsers: \`${ORIGIN}/compare?vans=winnebago-revel,storyteller-overland-mode\` (supports 2 or 3 model slugs separated by commas).`,
+          `Interactive URL format for human browsers: \`${ORIGIN}/compare?vans=winnebago-revel,storyteller-overland-mode\` (supports 2 or 3 model slugs separated by commas, plus an interactive 20-year RV payment and aftermarket upfit-tax calculator).`,
           "",
-          "## All 12 Manufacturer-Verified Models Summary",
+          `## All ${vans.length} Manufacturer-Verified Models Summary`,
           ...vans.map(
             (v) =>
               `### [${v.maker} ${v.name}](${ORIGIN}/models/${v.id})\n- **Starting Price:** ${v.msrp} (${v.priceNote})\n- **Chassis & Drive:** ${v.chassis} · ${v.drive} (Off-road: ${v.offRoadCapability})\n- **Sleeps & Bath:** Sleeps ${v.sleepsDisplay} · ${v.bathroom}\n- **Cold-Weather Rating:** ${v.winterRating} — ${v.winterNote}\n- **Strengths:** ${v.highlights.join("; ")}\n- **Trade-Offs:** ${v.considerations.join("; ")}\n`
@@ -351,7 +353,7 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
         [
           "# Find Your Perfect Class B Van — 8-Question Matcher",
           "",
-          "Our interactive matcher at `/find-my-van` evaluates 12 manufacturer-verified Class B camper vans against your real constraints—treating budget ceilings, 3+ berth group sleeping, and required enclosed wet baths as hard constraints rather than soft preferences.",
+          `Our interactive matcher at \`/find-my-van\` evaluates ${vans.length} manufacturer-verified Class B camper vans against your real constraints—treating budget ceilings, 3+ berth group sleeping, and required enclosed wet baths as hard constraints rather than soft preferences.`,
           "",
           "## The 8 Questions & Options",
           ...steps.flatMap((s, idx) => [
@@ -619,7 +621,7 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           "",
           ...inventoryLines,
           "## Facebook Marketplace & Dealer Lot Spec Checker",
-          `Use our interactive checker at [${ORIGIN}/for-sale#spec-checker](${ORIGIN}/for-sale#spec-checker) to benchmark any seller asking price against all 12 manufacturer-verified Class B baselines and copy 5 model-specific due-diligence questions:`,
+          `Use our interactive checker at [${ORIGIN}/for-sale#spec-checker](${ORIGIN}/for-sale#spec-checker) to benchmark any seller asking price against all ${vans.length} manufacturer-verified Class B baselines and copy 5 model-specific due-diligence questions:`,
           ...vans.map(
             (v) =>
               `- **[${v.maker} ${v.name}](${ORIGIN}/models/${v.id}):** ${v.msrp} · ${v.chassis} · ${v.drive} · Sleeps ${v.sleepsDisplay} · ${v.winterRating}`
@@ -707,6 +709,89 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
         ].join("\n")
       ),
     };
+  }
+
+  // 14. /builders
+  if (pathname === "/builders") {
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "Pacific Northwest Custom Camper Van Builders & Outfitters (ID, WA, OR) | Starry Van",
+          description:
+            "8 verified Pacific Northwest & Inland West custom camper van builders and specialty outfitters across Idaho, Washington, and Oregon with normalized lithium kWh and build-vs-turnkey pricing.",
+          canonical: `${ORIGIN}/builders`,
+        },
+        [
+          "# Pacific Northwest Custom Camper Van Builders & Specialty Outfitters",
+          "",
+          `Audited directory of ${BUILDERS.length} verified custom builders and specialty outfitters across Idaho, Washington, and Oregon—standardized across build-only vs. turnkey pricing, normalized lithium kWh, water/winter hardware, and honest roof-height disclosures.`,
+          "",
+          "## Verified PNW Builders & Outfitters",
+          "",
+          "| Shop | Location | Role | Published Pricing | Normalized Lithium |",
+          "| --- | --- | --- | --- | --- |",
+          ...BUILDERS.map(
+            (b) =>
+              `| [${b.name}](${ORIGIN}/builders/${b.slug}) | ${b.cityDisplay} | ${b.role} | ${b.startingPriceHeadline} | ${b.powerBadgeShort} |`
+          ),
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 15. /builders/[slug]
+  if (pathname.startsWith("/builders/")) {
+    const slug = pathname.slice("/builders/".length);
+    const builder = getBuilderBySlug(slug);
+    if (builder) {
+      return {
+        status: 200,
+        body: frontmatter(
+          {
+            title: `${builder.name} (${builder.cityDisplay}): Pricing, Lithium Specs & Class B Alternatives | Starry Van`,
+            description: `${builder.name} (${builder.cityDisplay}) verified dossier: ${builder.startingPriceHeadline}, ${builder.powerBadgeShort}, water/winter specs, and factory Class B benchmarks.`,
+            canonical: `${ORIGIN}/builders/${builder.slug}`,
+          },
+          [
+            `# ${builder.name} (${builder.cityDisplay})`,
+            "",
+            `*${builder.role} · States Served: ${builder.statesServed.join(", ")} · Official Site: [${builder.websiteUrl}](${builder.websiteUrl})*`,
+            "",
+            builder.overview,
+            "",
+            "## Published Build Tiers & Pricing",
+            `- **Headline Scope:** ${builder.startingPriceHeadline}`,
+            `- **Pricing Context:** ${builder.pricingContext}`,
+            ...builder.tiers.map(
+              (t) =>
+                `- **${t.name} (${t.pricing} · ${t.includesChassis}):** ${t.summary}`
+            ),
+            "",
+            "## Normalized Electrical, Water, Winter & Clearance Ledger",
+            `- **House Power:** ${builder.specs.housePower} (*${builder.specs.powerNormalizationNote}*)`,
+            `- **Water & Bathroom:** ${builder.specs.waterAndBath}`,
+            `- **Heating & Insulation:** ${builder.specs.heatingAndInsulation}`,
+            `- **Exterior Roof Height:** ${builder.specs.exteriorRoofHeight}`,
+            `- **Certification & Financing Note:** ${builder.rviaNote}`,
+            ...(builder.telephone ? [`- **Phone:** ${builder.telephone}`] : []),
+            "",
+            "## Factory Class B Benchmarks to Cross-Shop",
+            ...builder.linkedVerifiedModelIds.map(
+              (id) => `- [${id}](${ORIGIN}/models/${id})`
+            ),
+            ...builder.compareMatchups.map(
+              (m) => `- **[${m.title}](${ORIGIN}${m.href}):** ${m.subtitle}`
+            ),
+            "",
+            nextStepFooter(),
+          ].join("\n")
+        ),
+      };
+    }
   }
 
   return renderNotFoundMarkdown(rawPathname);

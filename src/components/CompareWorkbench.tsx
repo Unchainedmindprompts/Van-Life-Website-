@@ -18,6 +18,33 @@ import {
 
 const DEFAULT_PAIR = ["winnebago-revel", "storyteller-overland-mode"];
 
+export function calculateMonthlyRvPayment(
+  priceUsd: number,
+  downPaymentPct: number,
+  aprPct: number,
+  termYears: number
+): { principal: number; downPayment: number; monthlyPayment: number } {
+  const downPayment = Math.round(priceUsd * (downPaymentPct / 100));
+  const principal = Math.max(0, priceUsd - downPayment);
+  const months = termYears * 12;
+  if (months <= 0 || principal === 0) {
+    return { principal, downPayment, monthlyPayment: 0 };
+  }
+  const monthlyRate = aprPct / 100 / 12;
+  if (monthlyRate <= 0) {
+    return {
+      principal,
+      downPayment,
+      monthlyPayment: Math.round(principal / months),
+    };
+  }
+  const factor = Math.pow(1 + monthlyRate, months);
+  const monthlyPayment = Math.round(
+    (principal * (monthlyRate * factor)) / (factor - 1)
+  );
+  return { principal, downPayment, monthlyPayment };
+}
+
 const lightOffRoadColors: Record<CapabilityLevel, string> = {
   Low: "text-charcoal-800 bg-sand-200 border-sand-400",
   Moderate: "text-earth-900 bg-earth-100 border-earth-300",
@@ -65,6 +92,9 @@ export default function CompareWorkbench({
   const [selectedIds, setSelectedIds] = useState<string[]>(urlSlugs);
   const [differencesOnly, setDifferencesOnly] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [downPct, setDownPct] = useState<10 | 20 | 30>(20);
+  const [aprPct, setAprPct] = useState<number>(7.25);
+  const [termYears, setTermYears] = useState<10 | 15 | 20>(20);
 
   useEffect(() => {
     setSelectedIds(urlSlugs);
@@ -471,10 +501,21 @@ export default function CompareWorkbench({
               </tbody>
             </table>
           </div>
+
+          {/* ─── Monthly RV Payment & Aftermarket Upfit Reality Check ─── */}
+          <RvPaymentAndUpfitCard
+            profiles={activeProfiles}
+            downPct={downPct}
+            setDownPct={setDownPct}
+            aprPct={aprPct}
+            setAprPct={setAprPct}
+            termYears={termYears}
+            setTermYears={setTermYears}
+          />
         </div>
       </section>
 
-      {/* ─── Warm Sand Band: All 12 Verified Models Directory Cards ─── */}
+      {/* ─── Warm Sand Band: All Verified Models Directory Cards ─── */}
       <section className="py-16 px-6 bg-sand-100 text-charcoal-950 border-b border-sand-300">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -819,5 +860,368 @@ function FragmentGroup({
         </tr>
       ))}
     </>
+  );
+}
+
+const DOWN_OPTIONS: (10 | 20 | 30)[] = [10, 20, 30];
+const TERM_OPTIONS: (10 | 15 | 20)[] = [10, 15, 20];
+const APR_QUICK_PRESETS = [5.99, 7.25, 8.49, 9.99];
+
+function RvPaymentAndUpfitCard({
+  profiles,
+  downPct,
+  setDownPct,
+  aprPct,
+  setAprPct,
+  termYears,
+  setTermYears,
+}: {
+  profiles: CompareVanProfile[];
+  downPct: 10 | 20 | 30;
+  setDownPct: (v: 10 | 20 | 30) => void;
+  aprPct: number;
+  setAprPct: (v: number) => void;
+  termYears: 10 | 15 | 20;
+  setTermYears: (v: 10 | 15 | 20) => void;
+}) {
+  const estimates = useMemo(() => {
+    return profiles.map((p) => {
+      const calc = calculateMonthlyRvPayment(
+        p.van.priceFrom,
+        downPct,
+        aprPct,
+        termYears
+      );
+      return { profile: p, ...calc };
+    });
+  }, [profiles, downPct, aprPct, termYears]);
+
+  const minMonthly = Math.min(...estimates.map((e) => e.monthlyPayment));
+  const minPrice = Math.min(...estimates.map((e) => e.profile.van.priceFrom));
+
+  const pairDelta =
+    estimates.length >= 2
+      ? {
+          first: estimates[0],
+          second: estimates[1],
+          stickerDiff: Math.abs(
+            estimates[0].profile.van.priceFrom -
+              estimates[1].profile.van.priceFrom
+          ),
+          monthlyDiff: Math.abs(
+            estimates[0].monthlyPayment - estimates[1].monthlyPayment
+          ),
+        }
+      : null;
+
+  return (
+    <div
+      id="rv-payment-calculator"
+      className="mt-10 bg-sand-100 text-charcoal-950 border border-sand-300 rounded-2xl p-6 md:p-8 shadow-md"
+    >
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 mb-6 border-b border-sand-300">
+        <div className="max-w-2xl">
+          <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-800 mb-1.5">
+            20-Year RV Financing &amp; Upfit-Tax Calculator
+          </p>
+          <h3 className="font-display font-black text-2xl md:text-3xl text-charcoal-950 leading-tight">
+            Monthly RV Payment &amp; Aftermarket Upfit Reality Check
+          </h3>
+          <p className="text-sm text-charcoal-700 mt-1.5 leading-relaxed">
+            Most RVIA-certified Class B camper vans finance on 15-to-20-year
+            recreational vehicle notes—while aftermarket lithium, suspension,
+            and rooftop A/C upgrades require cash out of pocket after delivery.
+          </p>
+        </div>
+
+        {pairDelta && (
+          <div className="bg-charcoal-950 text-sand-100 rounded-xl px-4 py-3 border border-charcoal-700 shrink-0">
+            <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
+              {pairDelta.first.profile.van.name} vs.{" "}
+              {pairDelta.second.profile.van.name} Gap
+            </p>
+            <p className="font-display font-black text-lg text-sand-100 mt-0.5">
+              {pairDelta.monthlyDiff === 0
+                ? "$0 / month difference"
+                : `$${pairDelta.monthlyDiff.toLocaleString("en-US")} / mo difference`}
+            </p>
+            <p className="text-[11px] text-sand-400">
+              ${pairDelta.stickerDiff.toLocaleString("en-US")} base gap over{" "}
+              {termYears} yrs @ {aprPct.toFixed(2)}% APR ({downPct}% down)
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* Interactive Financing Controls */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-7 bg-white border border-sand-300 rounded-xl p-4 md:p-5">
+        <div>
+          <p className="font-display text-[10px] font-bold tracking-widest uppercase text-charcoal-700 mb-2">
+            1. Down Payment
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            {DOWN_OPTIONS.map((pct) => {
+              const active = downPct === pct;
+              return (
+                <button
+                  key={pct}
+                  type="button"
+                  onClick={() => setDownPct(pct)}
+                  aria-pressed={active}
+                  className={`py-2 rounded-lg font-display font-bold text-xs uppercase border transition-colors ${
+                    active
+                      ? "bg-charcoal-950 border-charcoal-950 text-sand-100"
+                      : "bg-sand-100 border-sand-300 hover:border-earth-600 text-charcoal-800"
+                  }`}
+                >
+                  {pct}% Down
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <div className="flex items-center justify-between gap-2 mb-1.5">
+            <label
+              htmlFor="rv-apr-slider"
+              className="font-display text-[10px] font-bold tracking-widest uppercase text-charcoal-700"
+            >
+              2. Estimated RV Loan APR
+            </label>
+            <span className="font-display font-black text-sm text-earth-800">
+              {aprPct.toFixed(2)}%
+            </span>
+          </div>
+          <input
+            id="rv-apr-slider"
+            type="range"
+            min={5.99}
+            max={9.99}
+            step={0.01}
+            value={aprPct}
+            onChange={(e) => setAprPct(Number.parseFloat(e.target.value))}
+            className="w-full accent-earth-700 cursor-pointer"
+          />
+          <div className="flex flex-wrap justify-between gap-1 mt-1">
+            {APR_QUICK_PRESETS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => setAprPct(preset)}
+                className={`text-[10px] font-semibold px-1.5 py-0.5 rounded transition-colors ${
+                  Math.abs(aprPct - preset) < 0.02
+                    ? "bg-earth-800 text-sand-100"
+                    : "text-charcoal-600 hover:text-charcoal-950"
+                }`}
+              >
+                {preset.toFixed(2)}%
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div>
+          <p className="font-display text-[10px] font-bold tracking-widest uppercase text-charcoal-700 mb-2">
+            3. RV Loan Term
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            {TERM_OPTIONS.map((yr) => {
+              const active = termYears === yr;
+              return (
+                <button
+                  key={yr}
+                  type="button"
+                  onClick={() => setTermYears(yr)}
+                  aria-pressed={active}
+                  className={`py-2 rounded-lg font-display font-bold text-xs uppercase border transition-colors ${
+                    active
+                      ? "bg-earth-800 border-earth-800 text-sand-100"
+                      : "bg-sand-100 border-sand-300 hover:border-earth-600 text-charcoal-800"
+                  }`}
+                >
+                  {yr} Yrs
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Live Payment Columns */}
+      <div
+        className={`grid grid-cols-1 gap-4 mb-7 ${
+          estimates.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"
+        }`}
+      >
+        {estimates.map(
+          ({ profile, downPayment, principal, monthlyPayment }) => {
+            const deltaFromMin = monthlyPayment - minMonthly;
+            const stickerDeltaFromMin = profile.van.priceFrom - minPrice;
+            const isDealerSticker =
+              profile.van.msrp.toLowerCase().includes("dealer") ||
+              profile.van.priceRange.startsWith("~");
+
+            return (
+              <div
+                key={profile.van.id}
+                className="bg-white border border-sand-300 rounded-xl p-5 flex flex-col justify-between shadow-2xs"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2 mb-1">
+                    <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-800">
+                      {profile.van.maker}
+                    </p>
+                    <span
+                      className={`font-display text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded border ${
+                        deltaFromMin === 0
+                          ? "bg-forest-900/10 border-forest-700/40 text-forest-900"
+                          : "bg-earth-100 border-earth-300 text-earth-900"
+                      }`}
+                    >
+                      {deltaFromMin === 0
+                        ? "Lowest Monthly in Matchup"
+                        : `+$${deltaFromMin.toLocaleString("en-US")}/mo vs. lowest`}
+                    </span>
+                  </div>
+
+                  <h4 className="font-display font-black text-xl text-charcoal-950 mb-3">
+                    {profile.van.name}
+                  </h4>
+
+                  <div className="flex items-baseline gap-1.5 mb-1">
+                    <span className="font-display font-black text-3xl md:text-4xl text-charcoal-950">
+                      ${monthlyPayment.toLocaleString("en-US")}
+                    </span>
+                    <span className="text-sm font-semibold text-charcoal-600">
+                      / month est.
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-charcoal-600 mb-4">
+                    Based on{" "}
+                    <strong className="text-charcoal-900">
+                      ${profile.van.priceFrom.toLocaleString("en-US")}
+                    </strong>{" "}
+                    {isDealerSticker
+                      ? "(verified dealer baseline)"
+                      : "(published manufacturer price)"}
+                  </p>
+                </div>
+
+                <div className="pt-3 border-t border-sand-200 text-xs text-charcoal-700 space-y-1">
+                  <div className="flex justify-between">
+                    <span>{downPct}% Down Payment:</span>
+                    <span className="font-semibold text-charcoal-950">
+                      ${downPayment.toLocaleString("en-US")}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Financed Principal ({termYears} yrs):</span>
+                    <span className="font-semibold text-charcoal-950">
+                      ${principal.toLocaleString("en-US")}
+                    </span>
+                  </div>
+                  {stickerDeltaFromMin > 0 && (
+                    <div className="flex justify-between text-earth-800 pt-1">
+                      <span>Base Sticker Step-Up:</span>
+                      <span className="font-semibold">
+                        +${stickerDeltaFromMin.toLocaleString("en-US")}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          }
+        )}
+      </div>
+
+      {/* Honest Aftermarket Upfit Tax Callout */}
+      <div className="bg-charcoal-950 text-sand-100 border border-charcoal-700 rounded-xl p-5 md:p-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+          <div>
+            <p className="font-display text-[10px] font-bold tracking-[0.24em] uppercase text-earth-400 mb-1">
+              The Hidden Cash Cost of Buying Under-Equipped
+            </p>
+            <h4 className="font-display font-black text-lg md:text-xl text-sand-100">
+              The $25,000–$34,000 &ldquo;Aftermarket Upfit Tax&rdquo;
+            </h4>
+          </div>
+          <Link
+            href="/builders"
+            className="px-4 py-2 rounded-lg bg-earth-600 hover:bg-earth-500 text-sand-100 font-display font-bold text-xs tracking-wider uppercase transition-colors w-fit shrink-0"
+          >
+            Compare PNW Custom Upfitters &rarr;
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div className="bg-charcoal-900 border border-charcoal-700 rounded-lg p-4">
+            <p className="font-display font-bold text-xs uppercase tracking-wider text-earth-300 mb-1">
+              15+ kWh 48V Lithium + 2nd Alternator
+            </p>
+            <p className="font-display font-black text-lg text-sand-100 mb-1">
+              $14,000–$18,000 installed
+            </p>
+            <p className="text-xs text-sand-400 leading-relaxed">
+              Retrofitting an AGM or small 12V lithium bank to high-voltage 48V/51V
+              power with a dedicated under-hood second alternator and new wiring.
+            </p>
+          </div>
+
+          <div className="bg-charcoal-900 border border-charcoal-700 rounded-lg p-4">
+            <p className="font-display font-bold text-xs uppercase tracking-wider text-earth-300 mb-1">
+              Tuned Piggyback Suspension + 5 AT Tires
+            </p>
+            <p className="font-display font-black text-lg text-sand-100 mb-1">
+              $6,000–$9,000 installed
+            </p>
+            <p className="text-xs text-sand-400 leading-relaxed">
+              Upgrading stock Sprinter dampers and leaf springs to adjustable
+              piggyback shocks (such as Van Compass 4.3), brackets, alignment,
+              and five KO2/KO3 tires.
+            </p>
+          </div>
+
+          <div className="bg-charcoal-900 border border-charcoal-700 rounded-lg p-4">
+            <p className="font-display font-bold text-xs uppercase tracking-wider text-earth-300 mb-1">
+              48V DC Rooftop A/C + Integrated Starlink
+            </p>
+            <p className="font-display font-black text-lg text-sand-100 mb-1">
+              $5,000–$7,000 installed
+            </p>
+            <p className="text-xs text-sand-400 leading-relaxed">
+              Swapping a noisy 120V shore-power rooftop A/C for a quiet high-efficiency
+              48V unit plus permanent roof-mounted satellite internet hardware.
+            </p>
+          </div>
+        </div>
+
+        <p className="text-xs text-sand-300 leading-relaxed">
+          <strong className="text-sand-100">Why this matters:</strong> Factory-integrated
+          lithium, suspension, and A/C roll into a single 20-year RV loan (often
+          ~$160–$210/month) under unified delivery support—whereas adding{" "}
+          <strong className="text-sand-100">$25,000–$34,000</strong> at a shop
+          after purchase requires upfront cash and splits warranty responsibility
+          between the chassis dealer, RV maker, and third-party upfitter. Want a
+          purpose-built custom rig from day one? Browse our{" "}
+          <Link
+            href="/builders"
+            className="text-earth-400 underline hover:text-earth-300"
+          >
+            8 verified Pacific Northwest custom builders &amp; outfitters
+          </Link>
+          .
+        </p>
+      </div>
+
+      <p className="text-[11px] text-charcoal-600 mt-4 leading-relaxed">
+        Illustrative principal &amp; interest estimate only, excluding tax,
+        title, license, and insurance; StarryVan is not a lender. Verify RVIA
+        certification, lender terms, and dealer out-the-door pricing on the
+        specific VIN before financing.
+      </p>
+    </div>
   );
 }

@@ -4,7 +4,9 @@ import solisFacts from "../../data/facts/winnebago-solis.json" with { type: "jso
 import sequenceFacts from "../../data/facts/thor-sequence.json" with { type: "json" };
 import tellaroFacts from "../../data/facts/thor-tellaro.json" with { type: "json" };
 import storytellerModeFacts from "../../data/facts/storyteller-overland-mode.json" with { type: "json" };
+import t45Facts from "../../data/facts/remote-vans-t45.json" with { type: "json" };
 import fridayFacts from "../../data/facts/remote-vans-friday.json" with { type: "json" };
+import oasisFacts from "../../data/facts/remote-vans-oasis.json" with { type: "json" };
 import aegisFacts from "../../data/facts/remote-vans-aegis.json" with { type: "json" };
 import novaFacts from "../../data/facts/coachmen-nova.json" with { type: "json" };
 import galleriaFacts from "../../data/facts/coachmen-galleria.json" with { type: "json" };
@@ -41,8 +43,9 @@ export interface FactLedger {
   attributes: FactAttribute[];
   conflicts: {
     attribute: string;
-    values: { value: number; sourceUrl: string }[];
-    chosen: { value: number; source: string };
+    values: { value: number | string; sourceUrl: string }[];
+    note?: string;
+    chosen: { value: number | string; source: string };
   }[];
 }
 
@@ -342,6 +345,52 @@ export const modelPages: ModelPageContent[] = [
     verifiedDate: "2026-10-16",
   },
   {
+    slug: "remote-vans-t45",
+    tagline: "2026 · Sub-$175k AWD Sprinter entry adventure van · T-45 Series",
+    intro:
+      "The Remote Vans T-45 is the entry rung of the Cincinnati builder's four-model lineup and the only all-wheel-drive Mercedes-Benz Sprinter in our verified pool that starts under $175,000: Remote Vans publishes a $174,900 Manufacturer Direct price on its comparison page. Built on the high-roof Sprinter 144 AWD platform, it keeps the core electrical architecture of its pricier siblings—a 51V Lithionics NEVERDIE battery system at 8.4 kWh, a 48V 100A second alternator, a 3,000W inverter with 5,500W boost, and a 48V Nomadic Cooling X2 rooftop air conditioner—alongside 30 gallons of fresh water and a 24-gallon heated gray tank. To hit $174,900, it halves the house battery from 16.8 kWh to 8.4 kWh, omits the recirculating loop on the stowable Cyber Shower, leaves Starlink pre-wired rather than factory-installed, and skips the overhead shelf.",
+    whoFor: [
+      "The T-45 is built for buyers who want genuine Sprinter diesel all-wheel drive and 51-volt off-grid air conditioning without crossing $190,000 for bundled bumpers, satellite dishes, or expedition shock packages they may never use. Because it retains the same 48V 100A Lithionics generator alternator as the $247,900 Aegis, driving between trailheads refills the 8.4 kWh battery rapidly, and 8.4 kWh still matches the standard lithium capacity of the $192,206 Storyteller Overland Classic MODE OG and the redesigned Winnebago Travato.",
+      "The trade-offs are transparent and intentional. Like every Remote Vans model, there is no fixed enclosed wet bath: the Cyber Shower stows inside its cabinet with a portable Thetford cassette toilet, and on the T-45 specifically the Cyber Shower runs straight from the 30-gallon fresh tank without water recirculation. Cabin USB-C outlets drop to two, there is no overhead storage shelf, Starlink is compatibility-only rather than fitted hardware, and the conversion warranty is one year or 20,000 miles for the original owner.",
+    ],
+    priceStory:
+      "Remote Vans publishes a see-through Manufacturer Direct starting price of $174,900 for the T-45 Series on its comparison page, verified October 16, 2026. That single figure changes the sub-$175,000 Class B conversation: every other verified model below $175,000—the [Thor Tellaro](/models/thor-tellaro) from $140,560, the [Thor Sequence](/models/thor-sequence) from $151,060, and the [Winnebago Solis](/models/winnebago-solis) 59P at $156,254—rides on the front-wheel-drive gasoline Ram ProMaster. Stepping through the four-model Remote Vans ladder shows exactly where every dollar goes on the same Sprinter 144 AWD shell: from the $174,900 T-45, a $20,000 step to the [Friday Series](/models/remote-vans-friday) ($194,900 direct) doubles the 51V Lithionics battery to 16.8 kWh, adds water recirculation to the Cyber Shower, fits a Starlink Mini standard, and restores full cabin storage; another $30,000 to the [Oasis Series](/models/remote-vans-oasis) ($224,900 direct) adds Van Compass 4.3 piggyback shocks, 275/70 R17 tires, a front bumper with ARB twin onboard air, armor, Alpine audio, dual Rixen blowers, the larger Nomadic X3 A/C, and a Starlink Standard dish; and a final $23,000 to the flagship [Aegis Series](/models/remote-vans-aegis) ($247,900 direct) adds Inverted Rally Struts, full underbody skid plates, rear bumper hardware, and Starlink High-Performance. In the Inland Northwest, shoppers can inspect the lineup locally through [Yozzy Overland in Post Falls, Idaho](/builders/yozzy-overland).",
+    faqs: [
+      {
+        question: "How much does the 2026 Remote Vans T-45 cost?",
+        answer:
+          "Remote Vans publishes a Manufacturer Direct starting price of $174,900 on its adventure-van comparison page, verified October 16, 2026. That makes the T-45 the lowest-priced Remote Vans model by $20,000 and the only all-wheel-drive Mercedes-Benz Sprinter in our 14-model verified pool with a published manufacturer starting price under $175,000.",
+      },
+      {
+        question: "What does the T-45 give up compared with the $194,900 Remote Vans Friday?",
+        answer:
+          "Both ride on the AWD Sprinter 144 high-roof platform with 30 gallons of fresh water, a 24-gallon heated gray tank, a 48V 100A second alternator, a 3,000W inverter/charger, Nomadic Cooling X2 48V A/C, and BFGoodrich KO2/KO3 245/70 R17 tires. Saving $20,000 on the T-45 cuts the 51V Lithionics battery in half from 16.8 kWh to 8.4 kWh, removes the recirculating pump mode from the Cyber Shower, omits the factory-fitted Starlink Mini (leaving Starlink compatibility only), omits the overhead storage shelf, and fits two USB-C outlets.",
+      },
+      {
+        question: "How much battery and water capacity does the Remote Vans T-45 have?",
+        answer:
+          "8.4 kWh of 51V Lithionics NEVERDIE lithium battery capacity (backed by Lithionics' 5-year / 2,000-cycle warranty), paired with a 3,000W inverter (5,500W boost), a 48V 100A generator alternator, and a 200W roof solar panel with an exterior solar port. Water capacity matches the rest of the Remote Vans lineup at 30 gallons of fresh water and a heated 24-gallon gray tank.",
+      },
+      {
+        question: "Does the Remote Vans T-45 have an enclosed wet bath or recirculating shower?",
+        answer:
+          "Neither. Like every Remote Vans model, the T-45 replaces a permanent wet-bath closet with the stowable indoor Cyber Shower and a portable Thetford cassette toilet stored inside the shower box, plus an exterior shower. Unlike the Friday, Oasis, and Aegis, the recirculating shower function is not available on the T-45.",
+      },
+      {
+        question: "How does the Remote Vans T-45 compare with the Storyteller MODE and Winnebago Revel?",
+        answer:
+          "At $174,900 direct, the T-45 undercuts the Storyteller Overland Classic MODE OG ($192,206) by $17,306 and the Winnebago Revel ($223,495) by $48,595 while keeping Sprinter AWD and matching the MODE's 8.4 kWh lithium capacity (more than double the Revel's 4.1 kWh / 320 Ah bank). The Revel counters with a permanent enclosed wet bath and nationwide Winnebago service; the MODE counters with 37 gallons of fresh water, 10.5 inches of published ground clearance, and an explicit four-season rating.",
+      },
+    ],
+    relatedSlugs: [
+      "remote-vans-review",
+      "best-class-b-vans-under-175k",
+      "off-grid-power-systems-class-b",
+    ],
+    ledger: t45Facts as unknown as FactLedger,
+    verifiedDate: "2026-10-16",
+  },
+  {
     slug: "remote-vans-friday",
     tagline: "2026 · AWD Sprinter remote-work van · Friday Series",
     intro:
@@ -351,7 +400,7 @@ export const modelPages: ModelPageContent[] = [
       "The compromises are deliberate, and they are real. There is no fixed bathroom in any Remote Vans model: the shower stows away and the toilet is a portable cartridge unit, which frees the floor plan and will end the conversation for some buyers on sight. The conversion warranty is one year or 20,000 miles, average rather than generous, and Remote Vans is a young company, founded in 2021, with a dealer network in the dozens rather than the hundreds. Buyers who want an enclosed wet bath and service everywhere should cross-shop the Winnebago Revel; buyers who want the four-season rating should weigh the Storyteller MODE.",
     ],
     priceStory:
-      "Remote Vans publishes its pricing outright, under what it calls see-through, Manufacturer Direct pricing: the Friday lists at $194,900, and that is the figure this site displays. One wrinkle, documented in our [fact ledger](/about): the manufacturer's own window sticker for the Friday prints an MSRP of $272,900. The direct price is the headline figure on Remote Vans' site, and dealers can and do sell below it; one dealer has advertised a 2026 Friday at $175,610 after a factory rebate and a dealer discount. Remote Vans publishes no standing rebate of its own, so treat lower figures quoted elsewhere as dealer prices, not the manufacturer's. The rest of the lineup is published on the same comparison page: the entry T-45 at $174,900, the Oasis at $224,900 and the flagship [Aegis](/models/remote-vans-aegis) at $247,900, all on the same Sprinter 144 AWD platform with the same 30 gallons of fresh water. Against its Sprinter rivals, the Friday starts about $28,600 below the [Winnebago Revel](/models/winnebago-revel) at $223,495 and about $2,700 above the [Storyteller Overland MODE](/models/storyteller-overland-mode) at $192,206, and answers both with roughly double the MODE's battery, a battery the Revel does not approach, and factory-fitted satellite internet. Our full [Remote Vans review](/blog/remote-vans-review) covers the range, the warranty agreement and the catches in depth.",
+      "Remote Vans publishes its pricing outright, under what it calls see-through, Manufacturer Direct pricing: the Friday lists at $194,900, and that is the figure this site displays. One wrinkle, documented in our [fact ledger](/about): the manufacturer's own window sticker for the Friday prints an MSRP of $272,900. The direct price is the headline figure on Remote Vans' site, and dealers can and do sell below it; one dealer has advertised a 2026 Friday at $175,610 after a factory rebate and a dealer discount. Remote Vans publishes no standing rebate of its own, so treat lower figures quoted elsewhere as dealer prices, not the manufacturer's. The rest of the lineup is published on the same comparison page: the entry [T-45](/models/remote-vans-t45) at $174,900, the [Oasis](/models/remote-vans-oasis) at $224,900 and the flagship [Aegis](/models/remote-vans-aegis) at $247,900, all on the same Sprinter 144 AWD platform with the same 30 gallons of fresh water. Against its Sprinter rivals, the Friday starts about $28,600 below the [Winnebago Revel](/models/winnebago-revel) at $223,495 and about $2,700 above the [Storyteller Overland MODE](/models/storyteller-overland-mode) at $192,206, and answers both with roughly double the MODE's battery, a battery the Revel does not approach, and factory-fitted satellite internet. Our full [Remote Vans review](/blog/remote-vans-review) covers the range, the warranty agreement and the catches in depth.",
     faqs: [
       {
         question: "How much does the 2026 Remote Vans Friday cost?",
@@ -388,6 +437,52 @@ export const modelPages: ModelPageContent[] = [
     verifiedDate: "2026-10-16",
   },
   {
+    slug: "remote-vans-oasis",
+    tagline: "2026 · AWD Sprinter overland & remote-work sweet spot · Oasis Series",
+    intro:
+      "The Remote Vans Oasis is the $224,900 overland bridge between the road-focused Friday ($194,900) and the full-armor Aegis ($247,900), priced within $1,405 of the $223,495 Winnebago Revel on published manufacturer figures. Built on the 20-foot all-wheel-drive Mercedes-Benz Sprinter 144 high-roof platform with 9.5 inches of rear-differential ground clearance, it pairs Remote Vans' full 16.8 kWh 51V Lithionics NEVERDIE power bank and 48V 100A second alternator with Van Compass 4.3 adjustable piggyback shocks, Baja brackets, 275/70 R17 BFGoodrich KO2/KO3 tires, a front bumper with an ARB twin onboard air compressor, exterior armor, Alpine audio, dual Rixen hydronic blowers, the larger Nomadic Cooling X3 48V air conditioner, a recirculating Cyber Shower, and a factory-fitted Starlink Standard dish.",
+    whoFor: [
+      "The Oasis is built for remote professionals and four-season boondockers who actually air down on washboard forest roads and desert two-tracks—buyers who want Van Compass 4.3 suspension damping, ARB twin air, 275-section all-terrain rubber, and the higher-output Nomadic X3 48V A/C installed under one factory build sheet rather than piecing together $25,000 of aftermarket shop invoices after delivery.",
+      "The compromises mirror the rest of the Remote Vans family. Even at $224,900 there is no permanent enclosed wet bath: you get the stowable recirculating Cyber Shower and a portable Thetford cassette toilet inside the shower box, which opens up the cabin and Vanhalla swing-seat workspace at the expense of walk-in bathroom privacy. And the conversion warranty remains one year or 20,000 miles for the original owner, backed by individual component warranties such as Lithionics' 5-year / 2,000-cycle battery coverage.",
+    ],
+    priceStory:
+      "Remote Vans publishes a Manufacturer Direct starting price of $224,900 for the Oasis Series on its comparison page, verified October 16, 2026. Placed inside the four-rung Remote Vans ladder—[T-45](/models/remote-vans-t45) ($174,900), [Friday](/models/remote-vans-friday) ($194,900), Oasis ($224,900), and [Aegis](/models/remote-vans-aegis) ($247,900)—the $30,000 step up from the Friday buys real mechanical and thermal hardware: Van Compass 4.3 piggyback shocks with Baja brackets and rear bump-stop upgrades, wider 275/70 R17 BFGoodrich tires, the front bumper, armor kit, ARB twin air compressor, Alpine audio system, a second Rixen hydronic heater blower, the larger Nomadic Cooling X3 48V A/C (up from the X2), and a Starlink Standard dish (up from the Mini). Stopping at the Oasis rather than spending another $23,000 for the Aegis skips Inverted Rally Struts, full engine/transmission/diff skid plates, the rear bumper package, and the Starlink High-Performance dish. Head-to-head against the [Winnebago Revel](/models/winnebago-revel) ($223,495 published base), the two sit virtually dollar-for-dollar at list price while offering opposite philosophies: the Oasis delivers four times the Revel's lithium capacity (16.8 kWh vs. 4.1 kWh), 9 more gallons of fresh water (30 gal vs. 21 gal), Van Compass 4.3 shocks, onboard air, and Starlink included, while the Revel delivers an enclosed wet bath and Winnebago's nationwide service network. Pacific Northwest buyers can compare the Remote Vans series locally through [Yozzy Overland in Post Falls, Idaho](/builders/yozzy-overland).",
+    faqs: [
+      {
+        question: "How much does the 2026 Remote Vans Oasis cost?",
+        answer:
+          "Remote Vans publishes a Manufacturer Direct starting price of $224,900 for the Oasis Series on its adventure-van comparison page, verified October 16, 2026. That positions the Oasis $30,000 above the Friday Series ($194,900), $23,000 below the flagship Aegis Series ($247,900), and within $1,405 of the Winnebago Revel's $223,495 published base price.",
+      },
+      {
+        question: "Does the Remote Vans Oasis hold 30 gallons or 32 gallons of fresh water?",
+        answer:
+          "30 gallons, per Remote Vans' own published comparison page, alongside a heated 24-gallon gray tank. One RV Universe dealer listing claims 32 gallons while carrying other stale launch-generation specifications; that conflict is logged in our fact ledger and resolved in favor of the manufacturer's 30-gallon figure.",
+      },
+      {
+        question: "What does the Oasis add over the $194,900 Remote Vans Friday, and what does the $247,900 Aegis add over the Oasis?",
+        answer:
+          "All three share the Sprinter 144 AWD chassis, 16.8 kWh 51V Lithionics battery, 48V 100A second alternator, 3,000W inverter, 30-gallon fresh tank, 24-gallon heated gray tank, and recirculating Cyber Shower. Over the Friday, the Oasis ($30,000 step) adds Van Compass 4.3 adjustable piggyback shocks with Baja brackets, larger 275/70 R17 BFGoodrich KO2/KO3 tires, a front bumper, armor kit, ARB twin onboard air compressor, Alpine audio, dual Rixen hydronic blowers, the larger Nomadic Cooling X3 48V A/C, and a Starlink Standard dish. Stepping another $23,000 to the Aegis adds Inverted Rally Struts, full underbody skid plates (engine, transmission, rear differential), rear bumper hardware, and the Starlink High-Performance dish.",
+      },
+      {
+        question: "What are the verified exterior length and ground clearance of the Remote Vans Oasis?",
+        answer:
+          "Remote Vans' manufacturer window sticker lists exterior length at 20 feet and ground clearance at 9.5 inches measured at the rear differential. Remote Vans does not publish an explicit suspension lift height in inches.",
+      },
+      {
+        question: "Should I buy the Remote Vans Oasis ($224,900) or the Winnebago Revel ($223,495)?",
+        answer:
+          "At published starting prices they are separated by just $1,405, making bathroom layout and electrical autonomy the deciding split. Choose the Oasis if you work remotely or run air conditioning off-grid and want 16.8 kWh of 51V lithium, 30 gallons of fresh water, recirculating shower capability, Van Compass 4.3 suspension, ARB twin onboard air, and Starlink fitted from the factory. Choose the Revel if a permanent enclosed walk-in wet bath with a cassette toilet and a nationwide factory RV dealer network matter more than quadrupling battery capacity.",
+      },
+    ],
+    relatedSlugs: [
+      "remote-vans-review",
+      "4x4-van-is-it-worth-it",
+      "off-grid-power-systems-class-b",
+    ],
+    ledger: oasisFacts as unknown as FactLedger,
+    verifiedDate: "2026-10-16",
+  },
+  {
     slug: "remote-vans-aegis",
     tagline: "2026 · AWD Sprinter flagship adventure van · Aegis Series",
     intro:
@@ -397,7 +492,7 @@ export const modelPages: ModelPageContent[] = [
       "The compromises are the same ones the whole Remote Vans line makes, at the highest price. There is still no fixed bathroom: the shower stows away and the toilet is a portable cassette unit, which will end the conversation for some buyers no matter how long the equipment list runs. The conversion warranty is the same one year or 20,000 miles as the $174,900 T-45, and Remote Vans is a young company, founded in 2021, with a dealer network in the dozens rather than the hundreds. Buyers who want an enclosed wet bath and service everywhere should cross-shop the Winnebago Revel; buyers who want a four-season rating and more water for less money should weigh the Storyteller MODE.",
     ],
     priceStory:
-      "Remote Vans publishes its pricing outright, under what it calls see-through, Manufacturer Direct pricing: the Aegis lists at $247,900, and that is the figure this site displays. One wrinkle, documented in our [fact ledger](/about): the manufacturer's own window sticker for the Aegis prints an MSRP of $346,900, and a manufacturer-hosted rebate-program sticker shows $223,110 after a $24,790 rebate. The rebate is a program price applied to individual units, not standing pricing, so treat it the way you would a dealer discount, not as the manufacturer's price. The rest of the lineup is published on the same comparison page: the entry T-45 at $174,900, the [Friday](/models/remote-vans-friday) at $194,900 and the Oasis at $224,900, all on the same Sprinter 144 AWD platform with the same 30 gallons of fresh water, the same battery and the same bed and shower arrangement. The $53,000 step from the Friday to the Aegis buys hardware, not living space: the full Van Compass 4.3 suspension with Inverted Rally Struts and skid plates, the larger Nomadic X3 air conditioner, the Starlink High-Performance dish in place of the Mini, and the bumpers, armor, onboard air and lighting packages fitted as standard. Against its Sprinter rivals, the Aegis starts about $24,400 above the [Winnebago Revel](/models/winnebago-revel) at $223,495 and about $55,700 above the [Storyteller Overland MODE](/models/storyteller-overland-mode) at $192,206, and lands within about $5,000 of Storyteller's BEAST MODE OG at $252,821. It answers all of them with the joint-largest battery in our pool, the deepest factory off-road build, and satellite internet fitted at the factory. Our full [Remote Vans review](/blog/remote-vans-review) covers the range, the warranty agreement and the catches in depth.",
+      "Remote Vans publishes its pricing outright, under what it calls see-through, Manufacturer Direct pricing: the Aegis lists at $247,900, and that is the figure this site displays. One wrinkle, documented in our [fact ledger](/about): the manufacturer's own window sticker for the Aegis prints an MSRP of $346,900, and a manufacturer-hosted rebate-program sticker shows $223,110 after a $24,790 rebate. The rebate is a program price applied to individual units, not standing pricing, so treat it the way you would a dealer discount, not as the manufacturer's price. The rest of the lineup is published on the same comparison page: the entry [T-45](/models/remote-vans-t45) at $174,900, the [Friday](/models/remote-vans-friday) at $194,900 and the [Oasis](/models/remote-vans-oasis) at $224,900, all on the same Sprinter 144 AWD platform with the same 30 gallons of fresh water, the same battery on Friday/Oasis/Aegis (8.4 kWh on T-45) and the same bed and shower arrangement. The $53,000 step from the Friday to the Aegis buys hardware, not living space: the full Van Compass 4.3 suspension with Inverted Rally Struts and skid plates, the larger Nomadic X3 air conditioner, the Starlink High-Performance dish in place of the Mini, and the bumpers, armor, onboard air and lighting packages fitted as standard. Against its Sprinter rivals, the Aegis starts about $24,400 above the [Winnebago Revel](/models/winnebago-revel) at $223,495 and about $55,700 above the [Storyteller Overland MODE](/models/storyteller-overland-mode) at $192,206, and lands within about $5,000 of Storyteller's BEAST MODE OG at $252,821. It answers all of them with the joint-largest battery in our pool, the deepest factory off-road build, and satellite internet fitted at the factory. Our full [Remote Vans review](/blog/remote-vans-review) covers the range, the warranty agreement and the catches in depth.",
     faqs: [
       {
         question: "How much does the 2026 Remote Vans Aegis cost?",

@@ -7,10 +7,10 @@ import { useState } from "react";
 const NAV_LINKS: { href: string; label: string; xlOnly?: boolean }[] = [
   { href: "/for-sale", label: "For Sale" },
   { href: "/compare", label: "Compare" },
+  { href: "/builders", label: "Builders" },
   { href: "/market", label: "All Vans" },
   { href: "/blog", label: "Articles" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact", xlOnly: true },
 ];
 
 export default function Nav() {
@@ -38,21 +38,21 @@ export default function Nav() {
         </Link>
 
         {/* Desktop & Tablet links — non-wrapping across 768px–1440px+ */}
-        <div className="hidden md:flex items-center gap-3 lg:gap-6 shrink-0">
+        <div className="hidden md:flex items-center gap-2.5 lg:gap-5 xl:gap-6 shrink-0">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={`${
                 item.xlOnly ? "hidden xl:inline-block " : ""
-              }text-xs lg:text-sm font-medium tracking-wide lg:tracking-wider text-sand-300 hover:text-earth-300 uppercase whitespace-nowrap transition-colors`}
+              }text-[11px] lg:text-sm font-medium tracking-wide lg:tracking-wider text-sand-300 hover:text-earth-300 uppercase whitespace-nowrap transition-colors`}
             >
               {item.label}
             </Link>
           ))}
           <Link
             href="/find-my-van"
-            className="px-3.5 lg:px-5 py-2 text-xs lg:text-sm font-display font-bold tracking-wide lg:tracking-wider uppercase whitespace-nowrap bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
+            className="px-3 lg:px-5 py-2 text-[11px] lg:text-sm font-display font-bold tracking-wide lg:tracking-wider uppercase whitespace-nowrap bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
           >
             Find My Van
           </Link>
@@ -112,9 +112,18 @@ export default function Nav() {
                 ? "Compare Vans"
                 : item.label === "For Sale"
                   ? "Vans For Sale"
-                  : item.label}
+                  : item.label === "Builders"
+                    ? "PNW Custom Builders"
+                    : item.label}
             </Link>
           ))}
+          <Link
+            href="/contact"
+            className="text-sm font-medium tracking-wider text-sand-300 hover:text-earth-300 uppercase transition-colors"
+            onClick={() => setMenuOpen(false)}
+          >
+            Contact
+          </Link>
           <Link
             href="/sell"
             className="text-sm font-medium tracking-wider text-earth-300 hover:text-earth-200 uppercase transition-colors"

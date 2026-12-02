@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import Quiz from "@/components/quiz/Quiz";
 import { ORIGIN } from "@/lib/business";
+import { vans } from "@/lib/vans";
 import {
   buildPageGraph,
   buildPageMetadata,
@@ -43,7 +44,7 @@ const jsonLd = buildPageGraph([
     "@id": `${ORIGIN}/find-my-van#quiz`,
     name: "Find Your Perfect Class B Camper Van",
     description:
-      "Eight-question consultative matcher covering usage, terrain, sleeping capacity, winter camping, bathroom requirements, budget ceiling, timeline, and priorities across 12 manufacturer-verified Class B models.",
+      `Eight-question consultative matcher covering usage, terrain, sleeping capacity, winter camping, bathroom requirements, budget ceiling, timeline, and priorities across ${vans.length} manufacturer-verified Class B models.`,
     about: {
       "@type": "Thing",
       name: "Class B camper vans",
@@ -77,7 +78,7 @@ export default function FindMyVanPage() {
           breadcrumbLabel="Find My Van"
           eyebrow="8 Questions · Zero Email Gate"
           title="Find Your Class B Match in 8 Questions"
-          subtitle="Filter 12 manufacturer-verified Class B camper vans by terrain, sleeping count, winter plumbing, bathroom setup, and real budget ceilings—with instant ungated results."
+          subtitle={`Filter ${vans.length} manufacturer-verified Class B camper vans by terrain, sleeping count, winter plumbing, bathroom setup, and real budget ceilings—with instant ungated results.`}
           imageSrc="/images/heroes/sprinter-twilight-horizon-hero.webp"
           imageAlt={HERO_ALT}
           objectPosition="left 55%"

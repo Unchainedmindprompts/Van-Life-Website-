@@ -6,6 +6,7 @@ const NAVIGATE_LINKS = [
   { href: "/for-sale", label: "Vans For Sale & Builder Slots" },
   { href: "/sell", label: "List a Van / Builder Slot" },
   { href: "/compare", label: "Compare Class B Vans" },
+  { href: "/builders", label: "PNW Custom Builders (ID/WA/OR)" },
   { href: "/market", label: "All Vans (81-Model Index)" },
   { href: "/find-my-van", label: "Find My Van Quiz" },
   { href: "/blog", label: "Guides & Reviews" },

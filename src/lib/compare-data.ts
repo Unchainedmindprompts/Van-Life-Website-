@@ -47,6 +47,18 @@ export interface ComparePreset {
 
 export const COMPARE_PRESETS: ComparePreset[] = [
   {
+    id: "sub-200k-awd-sprinters",
+    label: "Sub-$200k AWD Sprinters: T-45 ($174.9k) vs. MODE ($192.2k) vs. Friday ($194.9k)",
+    sub: "All 3 Sub-$200k Sprinter 144 AWD Contenders",
+    vans: ["remote-vans-t45", "storyteller-overland-mode", "remote-vans-friday"],
+  },
+  {
+    id: "oasis-vs-revel",
+    label: "$225k AWD Showdown: Oasis ($224.9k) vs. Revel ($223.5k)",
+    sub: "16.8 kWh + VC 4.3 vs. Enclosed Wet Bath Benchmark",
+    vans: ["remote-vans-oasis", "winnebago-revel"],
+  },
+  {
     id: "revel-vs-mode",
     label: "Revel vs. Storyteller MODE",
     sub: "Sprinter 144 AWD Overland Benchmark",
@@ -130,9 +142,14 @@ export const COMPARE_PROFILES: CompareVanProfile[] = vans.map((van) => {
 
   const bathVal = formatLedgerAttr(getAttr("bathroom")) ?? van.bathroom;
   const wetBathDim = formatLedgerAttr(getAttr("wetBath"));
+  const showerNoteVal = formatLedgerAttr(getAttr("showerNote"));
 
-  const freshVal = formatLedgerAttr(getAttr("freshWaterGal"));
-  const grayVal = formatLedgerAttr(getAttr("grayWaterGal"));
+  const freshVal = formatLedgerAttr(
+    getAttr("freshWaterGal") ?? getAttr("freshWaterCapacity")
+  );
+  const grayVal = formatLedgerAttr(
+    getAttr("grayWaterGal") ?? getAttr("grayWaterCapacity")
+  );
   const blackVal = formatLedgerAttr(getAttr("blackWaterGal"));
   const cassetteVal = formatLedgerAttr(getAttr("cassetteToiletGal"));
 
@@ -161,7 +178,9 @@ export const COMPARE_PROFILES: CompareVanProfile[] = vans.map((van) => {
     wasteSpec = notPublished(van.maker);
   }
 
-  const batteryVal = formatLedgerAttr(getAttr("battery"));
+  const batteryVal = formatLedgerAttr(
+    getAttr("battery") ?? getAttr("batteryCapacity")
+  );
   const batteryWarranty = formatLedgerAttr(getAttr("batteryWarranty"));
   const inverterVal = formatLedgerAttr(getAttr("inverter"));
   const solarVal = formatLedgerAttr(getAttr("solar"))?.replace(/\s+W\s+W$/i, " W");
@@ -182,7 +201,9 @@ export const COMPARE_PROFILES: CompareVanProfile[] = vans.map((van) => {
   ].filter(Boolean);
 
   const winterHardware = formatLedgerAttr(getAttr("winter")) ?? van.winterNote;
-  const warrantyVal = formatLedgerAttr(getAttr("warranty"));
+  const warrantyVal = formatLedgerAttr(
+    getAttr("warranty") ?? getAttr("conversionWarranty")
+  );
 
   return {
     van,
@@ -234,7 +255,9 @@ export const COMPARE_PROFILES: CompareVanProfile[] = vans.map((van) => {
       },
       bathroomAndToilet: {
         text: bathVal,
-        subtext: wetBathDim ? `Wet bath footprint: ${wetBathDim}` : undefined,
+        subtext: wetBathDim
+          ? `Wet bath footprint: ${wetBathDim}`
+          : showerNoteVal,
       },
       freshWater: freshVal ? { text: freshVal } : notPublished(van.maker),
       grayWater: grayVal ? { text: grayVal } : notPublished(van.maker),

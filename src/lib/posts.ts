@@ -215,11 +215,11 @@ export const posts: BlogPost[] = [
     slug: "best-class-b-vans-under-175k",
     title: "Best Class B Vans Under $175,000",
     excerpt:
-      "Exactly three of the twelve verified Class B models start under $175,000 on a manufacturer published starting price, and all three are Ram ProMaster models: the Thor Tellaro from $140,560, the Thor Sequence from $151,060, and the Winnebago Solis 59P at $156,254. No Sprinter or Transit factory model qualifies on that basis. The Coachmen Nova is out twice over, at $178,801 and dealer priced because Coachmen publishes no Nova MSRP, and the Remote Vans T-45 at $174,900 is a listed model, not a verified pool model. The full per floor plan table, what each qualifier gives up at this band, and the near misses with the reason each one is out.",
+      "Four of the fourteen verified Class B models start under $175,000 on a manufacturer-published starting price: three Ram ProMaster FWD vans with enclosed wet baths—the Thor Tellaro from $140,560, the Thor Sequence from $151,060, and the Winnebago Solis 59P at $156,254—plus one all-wheel-drive Mercedes-Benz Sprinter 144, the Remote Vans T-45 at $174,900 direct (8.4 kWh 51V lithium, stowable Cyber Shower, no enclosed wet bath). The Coachmen Nova ($178,801 dealer MSRP) and Winnebago Travato ($183,783 dealer base) remain near misses above the line.",
     category: "Buying Guide",
     readTime: "9 min",
     date: "2026-10-26",
-    updated: "2026-10-26",
+    updated: "2026-12-02",
     featured: true,
     image: {
       src: "/images/blog-covers/best-under-175k-chart.png",
@@ -234,7 +234,7 @@ export const posts: BlogPost[] = [
       "@type": "Article",
       headline: "Best Class B Vans Under $175,000",
       description:
-        "The Class B vans under $175,000 on manufacturer published starting prices from the verified ledger: the Thor Tellaro from $140,560, the Thor Sequence from $151,060, and the Winnebago Solis 59P at $156,254, all Ram ProMaster models, with floor plans split where the ledger splits them, and the near misses named with their reasons, the Coachmen Nova at $178,801 as a dealer figure, the Winnebago Travato at $183,783 as a dealer figure, the Solis 59PX at $180,487, and the listed Remote Vans T-45 at $174,900 kept out of the verified table.",
+        "The Class B vans under $175,000 on manufacturer-published starting prices from our 14-model verified ledger: Thor Tellaro from $140,560, Thor Sequence from $151,060, and Winnebago Solis 59P at $156,254 on the Ram ProMaster FWD chassis, plus the Remote Vans T-45 at $174,900 direct as the sole AWD Sprinter 144 under $175,000—alongside near misses Coachmen Nova ($178,801 dealer figure), Winnebago Travato ($183,783 dealer figure), and Solis 59PX ($180,487).",
       keywords: ["Class B vans under $175000", "best Class B vans under 175k", "cheapest Class B vans", "Thor Tellaro price", "Thor Sequence price", "Winnebago Solis 59P price", "Class B vans under $175,000", "affordable Class B camper vans", "ProMaster Class B vans", "Coachmen Nova price"],
     },
   },

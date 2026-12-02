@@ -98,7 +98,7 @@ function formatValue(attr: FactAttribute): string {
   return str;
 }
 
-const SPEC_ORDER: { key: string; label: string }[] = [
+const SPEC_ORDER: { key: string; aliases?: string[]; label: string }[] = [
   { key: "chassis", label: "Chassis" },
   { key: "drivetrain", label: "Drivetrain" },
   { key: "suspension", label: "Suspension hardware" },
@@ -111,19 +111,21 @@ const SPEC_ORDER: { key: string; label: string }[] = [
   { key: "fuelGal", label: "Fuel capacity" },
   { key: "sleeps", label: "Sleeps" },
   { key: "bathroom", label: "Bathroom" },
+  { key: "showerNote", label: "Shower note" },
   { key: "wetBath", label: "Wet bath size" },
-  { key: "freshWaterGal", label: "Fresh water" },
-  { key: "grayWaterGal", label: "Gray water" },
+  { key: "freshWaterGal", aliases: ["freshWaterCapacity"], label: "Fresh water" },
+  { key: "grayWaterGal", aliases: ["grayWaterCapacity"], label: "Gray water" },
   { key: "blackWaterGal", label: "Black-water tank" },
   { key: "cassetteToiletGal", label: "Cassette toilet" },
-  { key: "battery", label: "House battery" },
+  { key: "battery", aliases: ["batteryCapacity"], label: "House battery" },
+  { key: "batteryWarranty", label: "Battery warranty" },
   { key: "inverter", label: "Inverter" },
   { key: "solar", label: "Solar" },
   { key: "alternatorCharging", label: "Alternator charging" },
   { key: "starlink", label: "Satellite connectivity" },
   { key: "airConditioner", label: "Air conditioning" },
   { key: "winter", label: "Cold-weather equipment" },
-  { key: "warranty", label: "Conversion warranty" },
+  { key: "warranty", aliases: ["conversionWarranty"], label: "Conversion warranty" },
 ];
 
 export default async function ModelPage({
@@ -148,7 +150,7 @@ export default async function ModelPage({
   );
 
   const comparePartner =
-    slug === "winnebago-revel"
+    slug === "winnebago-revel" || slug === "remote-vans-t45"
       ? "storyteller-overland-mode"
       : "winnebago-revel";
 
@@ -171,10 +173,15 @@ export default async function ModelPage({
       ? isManufacturerSource(priceAttr.sourceType)
       : true;
 
-  const specRows = SPEC_ORDER.map((row) => {
-    const attr = ledger.attributes.find(
-      (a) => a.attribute === row.key && a.status !== "not-published"
+  const findLedgerAttr = (row: { key: string; aliases?: string[] }) => {
+    const keys = [row.key, ...(row.aliases ?? [])];
+    return ledger.attributes.find(
+      (a) => keys.includes(a.attribute) && a.status !== "not-published"
     );
+  };
+
+  const specRows = SPEC_ORDER.map((row) => {
+    const attr = findLedgerAttr(row);
     return attr ? { ...row, attr } : null;
   }).filter(Boolean) as { key: string; label: string; attr: FactAttribute }[];
 
@@ -190,10 +197,10 @@ export default async function ModelPage({
 
   const headlineProps = ["freshWaterGal", "sleeps", "exteriorLength", "gvwr"]
     .map((key) => {
-      const attr = ledger.attributes.find((a) => a.attribute === key);
-      const label = SPEC_ORDER.find((r) => r.key === key)?.label;
-      return attr && label
-        ? { "@type": "PropertyValue", name: label, value: formatValue(attr) }
+      const rowDef = SPEC_ORDER.find((r) => r.key === key);
+      const attr = rowDef ? findLedgerAttr(rowDef) : undefined;
+      return attr && rowDef
+        ? { "@type": "PropertyValue", name: rowDef.label, value: formatValue(attr) }
         : null;
     })
     .filter(Boolean);
@@ -522,6 +529,16 @@ export default async function ModelPage({
                 {a.note}
               </p>
             ))}
+            {ledger.conflicts
+              .filter((c) => Boolean(c.note))
+              .map((c) => (
+                <p
+                  key={`conflict-${c.attribute}`}
+                  className="text-xs text-charcoal-600 mt-2 leading-relaxed"
+                >
+                  Source conflict log ({c.attribute}): {c.note}
+                </p>
+              ))}
           </div>
         </section>
 

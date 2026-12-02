@@ -22,7 +22,7 @@ import PageHeroBanner from "@/components/PageHeroBanner";
 const PAGE_TITLE =
   "Every Class B Camper Van You Can Buy (81-Model Market Index) | Starry Van";
 const PAGE_DESCRIPTION =
-  "The complete Class B camper van market index: 81 current factory models and custom builders across Mercedes Sprinter, Ford Transit, and Ram ProMaster chassis, with direct links to our 12 manufacturer-verified spec guides.";
+  `The complete Class B camper van market index: ${MODEL_COUNT} current factory models and custom builders across Mercedes Sprinter, Ford Transit, and Ram ProMaster chassis, with direct links to our ${VERIFIED_COUNT} manufacturer-verified spec guides.`;
 const HERO_ALT =
   "Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked beside golden-hour ponderosa pines at sunset";
 

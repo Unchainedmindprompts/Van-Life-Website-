@@ -5,6 +5,7 @@ import path from "node:path";
 import { posts } from "../src/lib/posts.ts";
 import { postContent } from "../src/lib/post-content.ts";
 import { modelPages, MODEL_PAGE_SLUGS } from "../src/lib/model-pages.ts";
+import { BUILDER_SLUGS } from "../src/lib/builders.ts";
 import { ENTITIES } from "../src/lib/entities.ts";
 import { stripInlineMarkdown } from "../src/lib/text-utils.ts";
 
@@ -78,7 +79,7 @@ test("trust anchor pages /about, /contact, and /privacy each carry >= 500 chars 
   }
 });
 
-test("stripInlineMarkdown cleans all FAQ answers across 23 blog posts and 12 model guides", () => {
+test("stripInlineMarkdown cleans all FAQ answers across 23 blog posts and 14 model guides", () => {
   const rawMdLinkRe = /\[[^\]]+\]\([^)]+\)/;
   const rawBoldRe = /\*\*[^*\n]+\*\*/;
 
@@ -146,7 +147,7 @@ test("stripInlineMarkdown cleans all FAQ answers across 23 blog posts and 12 mod
     }
   }
 
-  assert.equal(modelPages.length, 12);
+  assert.equal(modelPages.length, 14);
   for (const model of modelPages) {
     for (const faq of model.faqs) {
       const cleanedQ = stripInlineMarkdown(faq.question);
@@ -187,12 +188,20 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    45,
-    `expected 45 prerendered HTML pages, found ${htmlFiles.length}`
+    56,
+    `expected 56 prerendered HTML pages, found ${htmlFiles.length}`
   );
   assert.ok(
     htmlFiles.some((f) => f.endsWith("for-sale.html")),
     "expected prerendered for-sale.html in .next/server/app"
+  );
+  assert.ok(
+    htmlFiles.some((f) => f.endsWith("builders.html")),
+    "expected prerendered builders.html in .next/server/app"
+  );
+  assert.ok(
+    htmlFiles.some((f) => f.endsWith("yozzy-overland.html")),
+    "expected prerendered builders/yozzy-overland.html in .next/server/app"
   );
   assert.ok(
     htmlFiles.some((f) => f.endsWith("sell.html")),
@@ -239,6 +248,15 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
       ids.length,
       new Set(ids).size,
       `${rel} has duplicate @id nodes in JSON-LD @graph`
+    );
+
+    const orgNodes = parsed["@graph"].filter(
+      (n) => n["@type"] === "Organization"
+    );
+    assert.equal(
+      orgNodes.length,
+      1,
+      `${rel} must emit exactly 1 Organization node (#organization), found ${orgNodes.length}`
     );
 
     const faqNode = parsed["@graph"].find((n) => n["@type"] === "FAQPage");
@@ -317,6 +335,7 @@ test("every article internal link, relatedSlugs entry, entity reference, and pub
     "/for-sale",
     "/sell",
     "/compare",
+    "/builders",
     "/market",
     "/find-my-van",
     "/blog",
@@ -324,6 +343,7 @@ test("every article internal link, relatedSlugs entry, entity reference, and pub
     "/contact",
     "/privacy",
     ...MODEL_PAGE_SLUGS.map((s) => `/models/${s}`),
+    ...BUILDER_SLUGS.map((s) => `/builders/${s}`),
     ...posts.map((p) => `/blog/${p.slug}`),
   ]);
   const postSlugs = new Set(posts.map((p) => p.slug));
@@ -462,11 +482,12 @@ test("every blog post has a 100% unique cover image, founder Sprinter <= 3 posts
   }
 });
 
-test("all 9 navigation and core pages carry 100% unique hero images existing on disk", () => {
+test("all 10 navigation and core pages carry 100% unique hero images existing on disk", () => {
   const heroRoutes = [
     { rel: "src/app/page.tsx", pattern: /src="(\/DSC_0795\.jpeg)"/ },
     { rel: "src/app/for-sale/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/compare/page.tsx", pattern: /imageSrc="([^"]+)"/ },
+    { rel: "src/app/builders/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/market/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/blog/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/about/page.tsx", pattern: /imageSrc="([^"]+)"/ },
@@ -501,5 +522,5 @@ test("all 9 navigation and core pages carry 100% unique hero images existing on 
       );
     }
   }
-  assert.equal(seenHeroes.size, 9);
+  assert.equal(seenHeroes.size, 10);
 });

@@ -189,7 +189,7 @@ export default function HomePage() {
                   </svg>
                 </div>
                 <span className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 bg-earth-100 border border-earth-200 px-2.5 py-1 rounded-full">
-                  12 Ledger Models
+                  {vans.length} Ledger Models
                 </span>
               </div>
               <h3 className="font-display font-black text-lg text-charcoal-950 mb-2 group-hover:text-earth-800 transition-colors">
@@ -328,9 +328,9 @@ export default function HomePage() {
             Featured Class B Models
           </h2>
           <p className="text-sand-400 text-base md:text-lg leading-relaxed text-center max-w-2xl mx-auto mb-14">
-            Six of our twelve full model guides, spanning entry-price ProMasters
-            to flagship AWD Sprinters—paired with scale chassis profiles and
-            visual spec meters.
+            Six of our {vans.length} full model guides, spanning entry-price
+            ProMasters to flagship AWD Sprinters—paired with scale chassis
+            profiles and visual spec meters.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
