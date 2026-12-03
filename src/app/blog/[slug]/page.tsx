@@ -17,6 +17,7 @@ import {
 } from "@/lib/schema";
 import RichText from "@/components/RichText";
 import PowerSystemSizer from "@/components/PowerSystemSizer";
+import SuspensionMatcher from "@/components/SuspensionMatcher";
 import { stripInlineMarkdown } from "@/lib/text-utils";
 
 export function generateStaticParams() {
@@ -460,6 +461,8 @@ export default async function BlogPostPage({
                 {post.slug === "off-grid-power-systems-class-b" && i === 0 && (
                   <PowerSystemSizer compact />
                 )}
+                {post.slug === "storyteller-overland-mode-suspension" &&
+                  i === 0 && <SuspensionMatcher compact />}
               </div>
             ))}
           </article>

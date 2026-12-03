@@ -787,7 +787,7 @@ export const posts: BlogPost[] = [
     readTime: "12 min",
     date: "2024-11-18",
     featured: true,
-    updated: "2026-12-01",
+    updated: "2026-12-03",
     image: {
       src: "/hero-storyteller-profile.jpg",
       alt: "A Storyteller Overland MODE Sprinter AWD camper van crossing a shallow forest creek on all-terrain tires",
@@ -799,15 +799,17 @@ export const posts: BlogPost[] = [
       "chassis:transit",
       "model:winnebago-revel",
       "model:remote-vans-friday",
+      "model:remote-vans-oasis",
       "model:remote-vans-aegis",
       "model:grech-terreno",
       "model:airstream-interstate-24glx",
     ],
     citations: [
       { name: "Storyteller Overland — MODE Suspension & Chassis Specifications", url: "https://www.storytelleroverland.com/" },
-      { name: "Van Compass — Sprinter 4.3 & Stage Suspension Systems", url: "https://vancompass.com/" },
-      { name: "Agile Offroad — Sprinter RIP Suspension Kits", url: "https://agileoffroad.com/" },
-      { name: "Mercedes-Benz Vans USA — Sprinter 2500 & 3500 Chassis Specs", url: "https://www.mbvans.com/en/sprinter" },
+      { name: "Van Compass — Sprinter 4.3 & Stage Suspension Systems", url: "https://vancompass.com/collections/sprinter" },
+      { name: "Agile Offroad — Sprinter 3500 Fox 2.5 Rear Shocks & RIP Kits", url: "https://agileoffroad.com/products/agile-fox-2-5-rear-shocks-mercedes-sprinter-3500-rv-class-c" },
+      { name: "SuperSprings International — SumoSprings Helper Specifications", url: "https://superspringsinternational.com/products/sumosprings/" },
+      { name: "Method Race Wheels — MR703 & MR901 Load-Rated Van Wheels", url: "https://www.methodracewheels.com/products/703-matte-black" },
     ],
     schema: {
       "@type": "Article",
@@ -829,7 +831,7 @@ export const posts: BlogPost[] = [
     slug: "off-grid-power-systems-class-b",
     title: "Off-Grid Power Systems for Class B Vans: Verified Batteries, 48V Alternators, Solar & Cold-Weather BMS Math",
     excerpt:
-      "House electrical systems separate weekend campground vans from genuine off-grid Class B rigs. Across our verified 12-model ledger, standard house banks span from dual Group 31 AGM batteries on entry ProMaster models to 16.8 kWh 51V Lithionics lithium systems on the Remote Vans Friday, Aegis, and Grech Terreno. Here is the complete engineering breakdown: verified battery and inverter specs model by model, 12V vs. 48V/51V architecture, why dedicated second alternators beat 200W rooftop solar panels when running off-grid A/C and induction cooktops, 30A TT-30 vs. 50A 14-50 shore charging, and sub-freezing LiFePO4 BMS charge cutoffs.",
+      "House electrical systems separate weekend campground vans from genuine off-grid Class B rigs. Across our verified 19-model ledger, standard house banks span from dual Group 31 AGM batteries on entry ProMaster models to 16.8 kWh 51V Lithionics lithium systems on the Remote Vans Friday, Oasis, Aegis, and Grech Terreno. Here is the complete engineering breakdown: verified battery and inverter specs model by model, 12V vs. 48V/51V architecture, why dedicated second alternators beat 200W rooftop solar panels when running off-grid A/C and induction cooktops, 30A TT-30 vs. 50A 14-50 shore charging, and sub-freezing LiFePO4 BMS charge cutoffs.",
     category: "Systems & Gear",
     readTime: "13 min",
     date: "2024-11-02",

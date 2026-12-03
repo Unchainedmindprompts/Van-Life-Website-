@@ -35,6 +35,13 @@
       "cost": "free"
     },
     {
+      "name": "Verified Van Suspension, Anti-Sway & Wheel Upgrades Ledger + Matcher",
+      "description": "Engineering ledger, Founder's 2013 Sprinter 3500 EXT Sportsmobile case study, and interactive Sway/Sag Matcher (/systems/van-suspension) comparing 6 verified Sprinter, Ford Transit AWD, and Ram ProMaster upgrade paths (Agile Offroad Bilstein/Fox 2.5 & RIP Kit, Van Compass Stage 4.3 & Topo 2.0, SumoSprings, Method MR901/MR703 load-rated wheels) with 10-ft garage-door height warnings.",
+      "url": "https://starryvan.com/systems/van-suspension",
+      "type": "tool",
+      "cost": "free"
+    },
+    {
       "name": "Pacific Northwest Custom Van Builders & Outfitters Hub",
       "description": "Filterable directory and verified dossiers for 8 custom Sprinter, Transit, and ProMaster builders and specialty outfitters across Idaho, Washington, and Oregon—with normalized Ah-to-kWh lithium specs, build-only vs. turnkey pricing, and factory Class B comparisons.",
       "url": "https://starryvan.com/builders",

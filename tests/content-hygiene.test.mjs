@@ -188,8 +188,12 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    63,
-    `expected 63 prerendered HTML pages, found ${htmlFiles.length}`
+    64,
+    `expected 64 prerendered HTML pages, found ${htmlFiles.length}`
+  );
+  assert.ok(
+    htmlFiles.some((f) => f.endsWith("van-suspension.html")),
+    "expected prerendered systems/van-suspension.html in .next/server/app"
   );
   for (const transitSlug of [
     "thor-palladium",
@@ -357,6 +361,7 @@ test("every article internal link, relatedSlugs entry, entity reference, and pub
     "/compare",
     "/systems",
     "/systems/off-grid-power-kits",
+    "/systems/van-suspension",
     "/builders",
     "/market",
     "/find-my-van",
@@ -504,12 +509,13 @@ test("every blog post has a 100% unique cover image, founder Sprinter <= 3 posts
   }
 });
 
-test("all 11 navigation and core pages carry 100% unique hero images existing on disk", () => {
+test("all 12 navigation and core pages carry 100% unique hero images existing on disk", () => {
   const heroRoutes = [
     { rel: "src/app/page.tsx", pattern: /src="(\/DSC_0795\.jpeg)"/ },
     { rel: "src/app/for-sale/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/compare/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/systems/page.tsx", pattern: /imageSrc="([^"]+)"/ },
+    { rel: "src/app/systems/van-suspension/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/builders/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/market/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/blog/page.tsx", pattern: /imageSrc="([^"]+)"/ },
@@ -545,7 +551,7 @@ test("all 11 navigation and core pages carry 100% unique hero images existing on
       );
     }
   }
-  assert.equal(seenHeroes.size, 11);
+  assert.equal(seenHeroes.size, 12);
 });
 
 test("modelPages hub-to-spoke internal linking covers core sleeping & comparison guides with zero broken slugs", () => {

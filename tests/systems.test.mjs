@@ -9,6 +9,13 @@ import {
   calculateOffGridPowerPlan,
 } from "../src/lib/power-kits.ts";
 import {
+  FOUNDER_SUSPENSION_CASE_STUDY,
+  SUSPENSION_KITS,
+  SUSPENSION_FAQS,
+  SUSPENSION_CITATIONS,
+  calculateSuspensionPlan,
+} from "../src/lib/suspension-kits.ts";
+import {
   PARTNER_LINKS,
   getPartnerLinkProps,
 } from "../src/lib/partner-links.ts";
@@ -174,6 +181,155 @@ test("prerendered /systems and /systems/off-grid-power-kits preserve #organizati
     kitsHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
   );
   const itemList = kitsLd["@graph"].find((n) => n["@type"] === "ItemList");
+  assert.ok(itemList);
+  assert.equal(itemList.itemListElement.length, 6);
+  for (const entry of itemList.itemListElement) {
+    assert.equal(entry.item["@type"], "Product");
+    assert.equal(entry.item.brand["@type"], "Brand");
+    assert.equal(entry.item.offers["@type"], "AggregateOffer");
+    assert.equal(entry.item.offers.priceCurrency, "USD");
+  }
+});
+
+test("all 6 verified suspension kits, Founder case study, and partner links validate cleanly", () => {
+  assert.equal(SUSPENSION_KITS.length, 6);
+  assert.equal(FOUNDER_SUSPENSION_CASE_STUDY.installedHardware.length, 3);
+  assert.equal(SUSPENSION_FAQS.length, 6);
+  assert.ok(SUSPENSION_CITATIONS.length >= 5);
+
+  const slugs = new Set();
+  for (const kit of SUSPENSION_KITS) {
+    assert.equal(slugs.has(kit.slug), false, `duplicate suspension slug: ${kit.slug}`);
+    slugs.add(kit.slug);
+    assert.match(kit.sourceUrl, /^https:\/\//);
+    assert.match(kit.brandUrl, /^https:\/\//);
+    assert.ok(kit.partsLowUsd > 0 && kit.partsLowUsd <= kit.partsHighUsd);
+    assert.ok(kit.honestTradeoff.length >= 40);
+
+    const partner = PARTNER_LINKS[kit.partnerKey];
+    assert.ok(partner, `missing PARTNER_LINKS entry for ${kit.partnerKey}`);
+    const props = getPartnerLinkProps(kit.partnerKey);
+    assert.equal(props.target, "_blank");
+    assert.equal(
+      props.rel,
+      partner.isAffiliate ? "sponsored noopener noreferrer" : "noopener noreferrer"
+    );
+  }
+});
+
+test("calculateSuspensionPlan handles Sprinter 3500 DRW, Sprinter AWD, Transit AWD, ProMaster FWD, and 10-ft garage warnings", () => {
+  // Sprinter 3500 DRW crosswind sway -> founder-tested Agile 2WD/dually highway stack first + Method wheels when toggled
+  const dually = calculateSuspensionPlan({
+    chassis: "sprinter-3500-drw",
+    complaint: "crosswind-sway",
+    weightBand: "heavy-dually",
+    garageLimit: "rv-shop-12ft",
+    includeWheels: true,
+  });
+  assert.equal(dually.matchedKits[0].slug, "agile-2wd-dually-highway-stack");
+  assert.ok(
+    dually.matchedKits.some((k) => k.slug === "method-901-703-hd-van-wheels")
+  );
+  assert.equal(dually.garageWarning, null);
+
+  // Sprinter 2500 AWD washboard + tight 10-ft door -> must flag garage lift warning
+  const sprinterAwd = calculateSuspensionPlan({
+    chassis: "sprinter-2500-awd",
+    complaint: "washboard-trail",
+    weightBand: "full-class-b",
+    garageLimit: "tight-10ft",
+    includeWheels: false,
+  });
+  assert.equal(sprinterAwd.matchedKits[0].slug, "van-compass-stage-43-sprinter");
+  assert.ok(
+    sprinterAwd.garageWarning && /10-ft Garage Door Alert/i.test(sprinterAwd.garageWarning),
+    `Expected 10-ft garage door alert, got: ${sprinterAwd.garageWarning}`
+  );
+
+  // Transit AWD washboard -> Van Compass Topo 2.0 first
+  const transit = calculateSuspensionPlan({
+    chassis: "transit-awd",
+    complaint: "washboard-trail",
+    weightBand: "full-class-b",
+    garageLimit: "tight-10ft",
+    includeWheels: false,
+  });
+  assert.equal(transit.matchedKits[0].slug, "van-compass-topo-20-transit");
+  assert.ok(
+    transit.garageWarning && /10-ft Garage Door Alert/i.test(transit.garageWarning)
+  );
+
+  // ProMaster FWD rear sag -> SumoSprings + HD dampers first, 0 lift
+  const promaster = calculateSuspensionPlan({
+    chassis: "promaster-fwd",
+    complaint: "rear-sag",
+    weightBand: "full-class-b",
+    garageLimit: "tight-10ft",
+    includeWheels: false,
+  });
+  assert.equal(promaster.matchedKits[0].slug, "sumosprings-damper-promaster");
+  assert.ok(
+    promaster.garageWarning && /Safe Path/i.test(promaster.garageWarning)
+  );
+});
+
+test("/systems/van-suspension renders 200 Markdown mirror and prerendered HTML preserves sole #organization + Brand Products (when built)", (t) => {
+  const md = renderMarkdownForPath("/systems/van-suspension");
+  assert.equal(md.status, 200);
+  assert.match(md.body, /\n\| Upgrade Path \| Brand \|/);
+  assert.ok(md.body.includes("Agile Offroad"));
+  assert.ok(md.body.includes("Van Compass"));
+  assert.ok(md.body.includes("Method Race Wheels"));
+  assert.ok(md.body.includes("SumoSprings"));
+
+  const suspHtmlPath = path.join(
+    ROOT,
+    ".next/server/app/systems/van-suspension.html"
+  );
+  if (!fs.existsSync(suspHtmlPath)) {
+    t.skip("van-suspension built HTML not present yet");
+    return;
+  }
+
+  const html = fs.readFileSync(suspHtmlPath, "utf8");
+  const ldMatch = html.match(
+    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/
+  );
+  assert.ok(ldMatch, "van-suspension.html missing JSON-LD");
+  const parsed = JSON.parse(ldMatch[1]);
+  const serialized = JSON.stringify(parsed);
+
+  assert.equal(
+    /BuyAction|OrderAction/.test(serialized),
+    false,
+    "van-suspension.html must not emit BuyAction or OrderAction"
+  );
+
+  const orgIds = [];
+  function visit(node) {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) {
+      node.forEach(visit);
+      return;
+    }
+    const types = Array.isArray(node["@type"])
+      ? node["@type"]
+      : node["@type"]
+        ? [node["@type"]]
+        : [];
+    if (types.includes("Organization")) {
+      orgIds.push(node["@id"] || node.name || "unnamed");
+    }
+    Object.values(node).forEach(visit);
+  }
+  visit(parsed["@graph"]);
+  assert.deepEqual(
+    orgIds,
+    [ORGANIZATION_ID],
+    `van-suspension.html must keep #organization as SOLE Organization node (found ${JSON.stringify(orgIds)})`
+  );
+
+  const itemList = parsed["@graph"].find((n) => n["@type"] === "ItemList");
   assert.ok(itemList);
   assert.equal(itemList.itemListElement.length, 6);
   for (const entry of itemList.itemListElement) {

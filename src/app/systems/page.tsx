@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ORIGIN } from "@/lib/business";
 import { POWER_KITS } from "@/lib/power-kits";
+import { SUSPENSION_KITS } from "@/lib/suspension-kits";
 import {
   buildPageGraph,
   buildPageMetadata,
@@ -87,7 +88,7 @@ const jsonLd = buildPageGraph([
     "@type": "ItemList",
     "@id": `${ORIGIN}/systems#list`,
     name: "Starry Van Verified Hardware Ledgers & Subsystem Guides",
-    numberOfItems: 1 + SUBSYSTEM_GUIDES.length,
+    numberOfItems: 2 + SUBSYSTEM_GUIDES.length,
     itemListElement: [
       {
         "@type": "ListItem",
@@ -95,9 +96,15 @@ const jsonLd = buildPageGraph([
         name: "Verified 48V & 12V Off-Grid Power Kits Ledger & A/C Sizer",
         url: `${ORIGIN}/systems/off-grid-power-kits`,
       },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Verified Van Suspension, Anti-Sway & Wheel Upgrades Ledger & Matcher",
+        url: `${ORIGIN}/systems/van-suspension`,
+      },
       ...SUBSYSTEM_GUIDES.map((g, idx) => ({
         "@type": "ListItem",
-        position: idx + 2,
+        position: idx + 3,
         name: g.title,
         url: `${ORIGIN}${g.href}`,
       })),
@@ -154,7 +161,13 @@ export default function SystemsHubPage() {
               href="/systems/off-grid-power-kits"
               className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors shadow-lg shadow-black/35"
             >
-              Launch 48V Power Kits &amp; A/C Sizer &rarr;
+              48V Power Kits &amp; A/C Sizer &rarr;
+            </Link>
+            <Link
+              href="/systems/van-suspension"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-700 hover:bg-earth-600 text-sand-100 rounded-lg transition-colors shadow-lg shadow-black/35"
+            >
+              Suspension, Anti-Sway &amp; Wheels &rarr;
             </Link>
             <Link
               href="/compare"
@@ -165,9 +178,9 @@ export default function SystemsHubPage() {
           </div>
         </PageHeroBanner>
 
-        {/* Warm Sunlit Sand Flagship Pillar Band: Off-Grid 48V & 12V Power Kits */}
+        {/* Warm Sunlit Sand Flagship Pillars Band: Power Kits + Suspension & Wheels */}
         <section className="py-16 px-6 bg-[#f6f1e7] text-charcoal-900 border-b border-sand-300">
-          <div className="max-w-7xl mx-auto">
+          <div className="max-w-7xl mx-auto space-y-8">
             <div className="rounded-2xl bg-white border border-sand-300 p-6 sm:p-10 shadow-sm">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-7">
@@ -220,6 +233,67 @@ export default function SystemsHubPage() {
                       </span>
                       <span className="block text-xs font-semibold text-charcoal-700 mt-1.5">
                         {kit.priceDisplay}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Second Flagship Pillar Card: Suspension, Anti-Sway & Wheels */}
+            <div className="rounded-2xl bg-white border border-sand-300 p-6 sm:p-10 shadow-sm">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-7">
+                  <span className="inline-block rounded bg-charcoal-900 text-earth-300 font-display text-[10px] font-bold tracking-[0.22em] uppercase px-2.5 py-1 mb-3">
+                    Live Interactive Matcher · {SUSPENSION_KITS.length} Verified
+                    Paths + Founder Rig Case Study
+                  </span>
+                  <h2 className="font-display font-black text-2xl sm:text-4xl text-charcoal-950 leading-tight mb-3">
+                    Verified Van Suspension, Anti-Sway &amp; Wheel Upgrades +
+                    Sway/Sag Matcher
+                  </h2>
+                  <p className="text-sm sm:text-base text-charcoal-700 leading-relaxed mb-5">
+                    Eliminate semi-truck crosswind push, driveway &ldquo;boat
+                    rocking,&rdquo; and rear bump-stop sag across Sprinter,
+                    Transit AWD, and ProMaster—featuring Mark&apos;s own
+                    2013 Sprinter 3500 EXT Sportsmobile upgrade (
+                    <strong>Agile Bilstein B6 + Fox 2.5 + Method 901</strong>)
+                    alongside <strong>Van Compass Stage 4.3 / Topo 2.0</strong>,{" "}
+                    <strong>Agile RIP</strong>, and{" "}
+                    <strong>SumoSprings</strong>.
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <Link
+                      href="/systems/van-suspension"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-earth-600 hover:bg-earth-500 text-sand-100 font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                    >
+                      Open 6-Kit Suspension Ledger &amp; Matcher &rarr;
+                    </Link>
+                    <Link
+                      href="/blog/storyteller-overland-mode-suspension"
+                      className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-charcoal-300 hover:border-earth-600 text-charcoal-900 font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                    >
+                      Read Sprinter Suspension Deep Dive
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {SUSPENSION_KITS.slice(0, 4).map((kit) => (
+                    <Link
+                      key={kit.slug}
+                      href={`/systems/van-suspension#${kit.slug}`}
+                      className="rounded-xl bg-[#f6f1e7] border border-sand-300 hover:border-earth-500 p-4 transition-colors group"
+                    >
+                      <span className="block font-display text-[10px] font-bold tracking-wider uppercase text-earth-700">
+                        {kit.brand}
+                        {kit.founderTested ? " · Founder-Tested" : ""}
+                      </span>
+                      <span className="block font-display font-bold text-sm text-charcoal-950 group-hover:text-earth-700 mt-1 leading-snug">
+                        {kit.shortName}
+                      </span>
+                      <span className="block text-xs font-semibold text-charcoal-700 mt-1.5">
+                        {kit.partsDisplay}
                       </span>
                     </Link>
                   ))}

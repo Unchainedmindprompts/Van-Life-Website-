@@ -6,7 +6,7 @@ import { activeListings } from "@/lib/listings";
 import { BUILDERS } from "@/lib/builders";
 
 /**
- * Canonical sitemap across all 63+ indexable routes (`13` core/marketplace/builders/systems/trust pages,
+ * Canonical sitemap across all 64+ indexable routes (`14` core/marketplace/builders/systems/trust pages,
  * `19` `/models/*` dossiers, `8` `/builders/*` dossiers, `23` `/blog/*` guides, plus any active `/for-sale/*` listings).
  * Root URL uses bare `ORIGIN` (`https://starryvan.com` with no trailing slash)
  * for 100% parity with `<link rel="canonical">` and JSON-LD `@id`s.
@@ -47,6 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${ORIGIN}/systems/off-grid-power-kits`,
+      lastModified: baseline,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${ORIGIN}/systems/van-suspension`,
       lastModified: baseline,
       changeFrequency: "weekly",
       priority: 0.9,

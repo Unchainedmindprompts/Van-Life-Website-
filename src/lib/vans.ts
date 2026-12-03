@@ -722,7 +722,7 @@ export const vans: VanModel[] = [
     buildQuality: "Premium",
     priceFrom: 215000,
     priceNote: "Coachmen publishes no MSRP on coachmenrv.com. Figure is a dealer MSRP baseline (~$215,000–$225,000 base; Li3 lithium stickers run higher while lot sale prices discount heavily).",
-    sourceUrl: "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+    sourceUrl: "https://coachmenrv.com/brochures/2024/2024beyondtrainingmanual.pdf",
     verifiedDate: "2026-12-03",
     bestFor: ["Buyers wanting floor-plan choice (22C, 22D, or 22RB rear bath)", "Couples upgrading to the optional Li3 640Ah (~8.2 kWh) Lithionics pack", "Road-trip tourers who prefer Ford gas service over Sprinter diesel"],
     highlights: [

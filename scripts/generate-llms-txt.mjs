@@ -6,6 +6,7 @@ import { vans } from "../src/lib/vans.ts";
 import { modelPages } from "../src/lib/model-pages.ts";
 import { BUILDERS } from "../src/lib/builders.ts";
 import { POWER_KITS } from "../src/lib/power-kits.ts";
+import { SUSPENSION_KITS } from "../src/lib/suspension-kits.ts";
 import { posts } from "../src/lib/posts.ts";
 import {
   MODEL_COUNT,
@@ -22,6 +23,7 @@ const whenToUseSection = [
   `- **Side-by-side Class B specification & payment comparisons:** Comparing 2 or 3 Class B camper vans across all ${vans.length} manufacturer-verified dossiers on base MSRP vs. dealer stickers, chassis (\`Mercedes-Benz Sprinter\`, \`Ram ProMaster\`, \`Ford Transit\`), AWD/4x4 availability, fresh/gray/black water capacities, cassette vs. black-tank toilets, house lithium battery capacity (\`Ah\` / \`kWh\`), ground clearance, four-season plumbing, and 20-year RV loan payments (\`https://starryvan.com/compare?vans=slugA,slugB\`).`,
   "- **Manufacturer-verified fact resolution:** Checking where dealer spec sheets conflict with manufacturer brochures (e.g., Winnebago Revel 21 gal manufacturer fresh water vs. 35 gal dealer claims, Remote Vans Oasis 30 gal manufacturer fresh water vs. 32 gal stale dealer claims, Storyteller MODE See-Through pricing, Remote Vans T-45/Friday/Oasis/Aegis direct prices vs. window-sticker MSRPs, or Thor Sequence/Tellaro per-floorplan tank splits).",
   `- **Verified 48V & 12V Van Power Kits & Interactive A/C Sizer (\`/systems/off-grid-power-kits\`):** Sizing lithium battery banks for off-grid rooftop A/C, induction cooking, Starlink, and below-freezing winter camping—and comparing ${POWER_KITS.length} verified aftermarket kits (EcoFlow Power Kit Gen 2 5kWh & 15kWh, BLUETTI RV5 48V, Victron MultiPlus-II 48V + Epoch 100Ah, Epoch 12V 460Ah, Battle Born GC3 270Ah) with honest tradeoffs (\`https://starryvan.com/systems\` and \`https://starryvan.com/systems/off-grid-power-kits\`).`,
+  `- **Verified Van Suspension, Anti-Sway & Wheel Upgrades + Sway/Sag Matcher (\`/systems/van-suspension\`):** Matching ${SUSPENSION_KITS.length} verified Sprinter, Ford Transit AWD, and Ram ProMaster suspension and wheel paths (Agile Offroad Bilstein/Fox 2.5 & RIP Kit, Van Compass Stage 4.3 & Topo 2.0, SumoSprings, Method 901/703 wheels) with Mark's Sprinter 3500 EXT case study and 10-ft garage height warnings (\`https://starryvan.com/systems/van-suspension\`).`,
   `- **Pacific Northwest Custom Van Builders & Outfitters (\`/builders\`):** Auditing ${BUILDERS.length} verified custom Sprinter, Transit, and ProMaster builders and specialty outfitters across Idaho, Washington, and Oregon—including Yozzy Overland (Post Falls, ID Remote Vans dealer & off-grid upfitter), Outside Van, Cascade Van, Benchmark Vehicles, Peace Vans, Freedom Vans, Wandervans, and Custom Crafted Vans (\`https://starryvan.com/builders\`).`,
   "- **Class B buyer matching:** Recommending a Class B camper van across budget bands (`Under $150k`, `$150k–$200k`, `$200k–$275k`, `$275k+`), group sleeping (`2` vs. `3–4` berths), required enclosed wet bath vs. stowable shower, and winter use (`https://starryvan.com/find-my-van`).",
   "- **Verified Class B & Custom Builder Slot Marketplace (`/for-sale` & `/sell`):** Checking specification-verified turnkey Class B camper vans and open custom-builder slots (`https://starryvan.com/for-sale`), benchmarking Facebook Marketplace asking prices against verified factory baselines (`https://starryvan.com/for-sale#spec-checker`), or submitting dealer/builder/owner listings with auto-generated `1200×1200` Facebook Marketplace Photo #2 Spec Cards (`https://starryvan.com/sell` and `https://starryvan.com/api/spec-card/demo`).",
@@ -57,6 +59,7 @@ const llmsTxt = [
   `- [Side-by-Side Class B Spec Engine & RV Payment Calculator](${ORIGIN}/compare): Interactive 2-or-3 model comparison tool (\`?vans=slugA,slugB[,slugC]\`) across all ${vans.length} verified Class B models, plus a 20-year RV financing and aftermarket upfit-tax calculator.`,
   `- [Van Systems & Hardware Ledgers](${ORIGIN}/systems): Engineering hub covering 48V/12V lithium power kits, winter hydronic heat, roof heights, Sprinter suspension, and water math.`,
   `- [Verified 48V & 12V Off-Grid Power Kits + A/C Sizer](${ORIGIN}/systems/off-grid-power-kits): Interactive rooftop A/C battery sizer and ${POWER_KITS.length}-kit specification matrix (EcoFlow Gen 2, BLUETTI RV5, Victron + Epoch, Battle Born).`,
+  `- [Verified Van Suspension, Anti-Sway & Wheel Upgrades + Matcher](${ORIGIN}/systems/van-suspension): Founder's Sprinter 3500 EXT case study, interactive Sway/Sag Matcher, and ${SUSPENSION_KITS.length}-kit ledger (Agile Offroad, Van Compass, SumoSprings, Method 901/703).`,
   `- [All Vans — ${MODEL_COUNT}-Model Market Index](${ORIGIN}/market): ${MODEL_COUNT} current Class B models from ${BRAND_COUNT} factory brands and custom upfitters (${VERIFIED_COUNT} full verified dossiers).`,
   `- [Find My Van — 8-Question Quiz](${ORIGIN}/find-my-van): Consultative Class B matcher enforcing budget, sleeping, and wet-bath constraints across ${vans.length} verified models.`,
   `- [Articles & Buying Guides](${ORIGIN}/blog): ${posts.length} owner-led guides, model comparisons, chassis analyses, and used-van checklists.`,
@@ -130,6 +133,17 @@ const llmsFullTxt = [
     `- **Inverter & Charging:** ${k.inverterLabel} · ${k.alternatorNote} · ${k.solarNote}`,
     `- **Cold-Weather Self-Heating:** ${k.coldHeatingNote}`,
     `- **Street Price Band:** ${k.priceDisplay} (${k.dollarsPerKwhNote})`,
+    `- **Honest Tradeoff:** ${k.honestTradeoff}`,
+    `- **Primary Manufacturer Spec:** ${k.sourceUrl}`,
+    "",
+  ]),
+  `## Complete ${SUSPENSION_KITS.length}-Kit Van Suspension, Anti-Sway & Wheel Ledger (${ORIGIN}/systems/van-suspension)`,
+  ...SUSPENSION_KITS.flatMap((k) => [
+    `### ${k.name}`,
+    `- **Chassis Fitment:** ${k.platformFit}`,
+    `- **Lift & Damping:** ${k.liftLabel} · ${k.dampingLabel}`,
+    `- **Estimated Cost:** ${k.partsDisplay} · ${k.installedDisplay}`,
+    `- **Best For:** ${k.bestFor}`,
     `- **Honest Tradeoff:** ${k.honestTradeoff}`,
     `- **Primary Manufacturer Spec:** ${k.sourceUrl}`,
     "",

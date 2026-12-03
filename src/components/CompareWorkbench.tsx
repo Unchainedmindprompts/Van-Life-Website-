@@ -1253,7 +1253,14 @@ function RvPaymentAndUpfitCard({
             <p className="text-xs text-sand-400 leading-relaxed">
               Upgrading stock Sprinter dampers and leaf springs to adjustable
               piggyback shocks (such as Van Compass 4.3), brackets, alignment,
-              and five KO2/KO3 tires.
+              and five KO2/KO3 tires.{" "}
+              <Link
+                href="/systems/van-suspension"
+                className="text-earth-400 underline hover:text-earth-300"
+              >
+                Compare 6 verified Sprinter, Transit &amp; ProMaster suspension
+                kits &rarr;
+              </Link>
             </p>
           </div>
 

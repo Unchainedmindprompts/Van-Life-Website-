@@ -24,6 +24,12 @@ import {
   POWER_KIT_CITATIONS,
   POWER_KIT_FAQS,
 } from "./power-kits";
+import {
+  FOUNDER_SUSPENSION_CASE_STUDY,
+  SUSPENSION_CITATIONS,
+  SUSPENSION_FAQS,
+  SUSPENSION_KITS,
+} from "./suspension-kits";
 
 const NON_NEGOTIATED_EXT =
   /\.(?:png|jpe?g|webp|avif|svg|gif|mp4|webm|pdf|xml|json|txt|css|js|mjs|ico|woff2?|map|webmanifest)$/i;
@@ -824,8 +830,9 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           "",
           "Independent engineering specifications and interactive sizing tools for custom Sprinter, Transit, and ProMaster builds and factory Class B upgrades.",
           "",
-          "## Flagship Hardware Pillar: Off-Grid 48V & 12V Power Kits + Rooftop A/C Sizer",
+          "## Flagship Interactive Hardware Ledgers",
           `- **[Verified 48V & 12V Off-Grid Power Kits Ledger](${ORIGIN}/systems/off-grid-power-kits):** Side-by-side specification matrix and interactive load calculator comparing ${POWER_KITS.length} verified kits (EcoFlow Gen 2 5kWh & 15kWh, BLUETTI RV5 48V, Victron MultiPlus-II 48V + Epoch 100Ah, Epoch 12V 460Ah, and Battle Born GC3 270Ah heated).`,
+          `- **[Verified Van Suspension, Anti-Sway & Wheel Upgrades Ledger](${ORIGIN}/systems/van-suspension):** Founder's 2013 Sprinter 3500 EXT Sportsmobile case study, interactive Sway/Sag Matcher, and ${SUSPENSION_KITS.length} verified upgrade paths (Agile Offroad Bilstein/Fox 2.5 & RIP Kit, Van Compass Stage 4.3 & Topo 2.0, SumoSprings, and Method 901/703 van wheels).`,
           "",
           "## Core Subsystem Engineering Guides",
           `- **[Winter & Hydronic Heating Systems](${ORIGIN}/blog/best-class-b-vans-for-winter):** Timberline & Rixen hydronic heat, heated tanks, and four-season hardware across 19 verified Class B vans.`,
@@ -885,6 +892,71 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           "## Primary Manufacturer Spec Sheets & Citations",
           "",
           ...POWER_KIT_CITATIONS.map((c) => `- [${c.name}](${c.url})`),
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 18. /systems/van-suspension
+  if (pathname === "/systems/van-suspension") {
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "Verified Camper Van Suspension, Anti-Sway & Wheel Upgrades (Sprinter, Transit & ProMaster) | Starry Van",
+          description:
+            "Engineering ledger, founder's 2013 Sprinter 3500 EXT Sportsmobile case study, and interactive sway/sag matcher comparing Agile Offroad, Van Compass, SumoSprings, and Method Race Wheels.",
+          canonical: `${ORIGIN}/systems/van-suspension`,
+        },
+        [
+          "# Verified Camper Van Suspension, Anti-Sway & Wheel Upgrades",
+          "",
+          `Audited ledger of ${SUSPENSION_KITS.length} suspension, anti-sway, and load-rated wheel upgrade paths across Mercedes-Benz Sprinter (2WD, AWD, 3500 DRW), Ford Transit AWD, and Ram ProMaster FWD—separating spring rate (sag) from shock damping (sway) and preserving honest garage-door clearance math.`,
+          "",
+          `## Founder Case Study: ${FOUNDER_SUSPENSION_CASE_STUDY.vehicleTitle}`,
+          "",
+          `- **Rig Geometry:** ${FOUNDER_SUSPENSION_CASE_STUDY.lengthAndWeight}`,
+          `- **Before Symptoms:** ${FOUNDER_SUSPENSION_CASE_STUDY.beforeSymptoms.join("; ")}`,
+          ...FOUNDER_SUSPENSION_CASE_STUDY.installedHardware.map(
+            (h) =>
+              `- **${h.position}:** ${h.product} (${h.priceNote}) — ${h.engineeringRole}`
+          ),
+          `- **Total Hardware Band:** ${FOUNDER_SUSPENSION_CASE_STUDY.totalHardwareBand}`,
+          `- **Verdict:** ${FOUNDER_SUSPENSION_CASE_STUDY.verdict}`,
+          "",
+          "## 6 Verified Suspension & Wheel Upgrade Paths Side by Side",
+          "",
+          "| Upgrade Path | Brand | Chassis Fitment | Lift Impact | Core Hardware | Parts / Installed Est. |",
+          "| --- | --- | --- | --- | --- | --- |",
+          ...SUSPENSION_KITS.map(
+            (k) =>
+              `| ${k.shortName} | ${k.brand} | ${k.platformFit} | ${k.liftLabel} | ${k.dampingLabel} | ${k.partsDisplay} (${k.installedDisplay}) |`
+          ),
+          "",
+          "## Kit-by-Kit Honest Tradeoffs",
+          ...SUSPENSION_KITS.flatMap((k) => [
+            `### ${k.name}`,
+            `- **Chassis Fitment:** ${k.platformFit}`,
+            `- **Lift & Damping:** ${k.liftLabel} · ${k.dampingLabel}`,
+            `- **Estimated Cost:** ${k.partsDisplay} · ${k.installedDisplay}`,
+            `- **Best For:** ${k.bestFor}`,
+            `- **Honest Tradeoff:** ${k.honestTradeoff}`,
+            `- **Official Manufacturer Spec:** [${k.brand}](${k.sourceUrl})`,
+            "",
+          ]),
+          "## Frequently Asked Questions",
+          ...SUSPENSION_FAQS.flatMap((f) => [
+            `### ${f.question}`,
+            "",
+            f.answer,
+            "",
+          ]),
+          "## Primary Manufacturer Spec Sheets & Citations",
+          "",
+          ...SUSPENSION_CITATIONS.map((c) => `- [${c.name}](${c.url})`),
           "",
           nextStepFooter(),
         ].join("\n")

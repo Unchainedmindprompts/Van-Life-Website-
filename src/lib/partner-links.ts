@@ -17,7 +17,13 @@ export type PartnerKey =
   | "victron-multiplus-ii-48v"
   | "epoch-48v-100ah-elite"
   | "epoch-12v-460ah-heated"
-  | "battle-born-gc3-270ah-heated";
+  | "battle-born-gc3-270ah-heated"
+  | "agile-bilstein-2wd-fox25"
+  | "agile-rip-kit-sprinter-awd"
+  | "van-compass-stage-43-sprinter"
+  | "van-compass-topo-20-transit"
+  | "sumosprings-promaster-kit"
+  | "method-901-703-van-wheels";
 
 export interface PartnerLinkEntry {
   partnerKey: PartnerKey;
@@ -85,6 +91,54 @@ export const PARTNER_LINKS: Record<PartnerKey, PartnerLinkEntry> = {
     network: "avantlink",
     isAffiliate: false,
   },
+  "agile-bilstein-2wd-fox25": {
+    partnerKey: "agile-bilstein-2wd-fox25",
+    brandName: "Agile Offroad",
+    productLabel: "Sprinter 2WD Front Coilover Bilstein Struts + Fox 2.5 Rear Shocks",
+    url: "https://agileoffroad.com/products/agile-fox-2-5-rear-shocks-mercedes-sprinter-3500-rv-class-c",
+    network: "direct",
+    isAffiliate: false,
+  },
+  "agile-rip-kit-sprinter-awd": {
+    partnerKey: "agile-rip-kit-sprinter-awd",
+    brandName: "Agile Offroad",
+    productLabel: "Sprinter AWD / 4x4 RIP Kit (Ride Improvement Package)",
+    url: "https://agileoffroad.com/",
+    network: "direct",
+    isAffiliate: false,
+  },
+  "van-compass-stage-43-sprinter": {
+    partnerKey: "van-compass-stage-43-sprinter",
+    brandName: "Van Compass",
+    productLabel: "Stage 4.3 System w/ Falcon 3.3 Fast Adjust Shocks (Sprinter)",
+    url: "https://vancompass.com/collections/sprinter",
+    network: "direct",
+    isAffiliate: false,
+  },
+  "van-compass-topo-20-transit": {
+    partnerKey: "van-compass-topo-20-transit",
+    brandName: "Van Compass",
+    productLabel: "Stage 2 / Stage 4 Topo 2.0 Lift & Falcon 3.3 Shocks (Ford Transit AWD)",
+    url: "https://vancompass.com/products/stage-4-ford-transit-topo-2-0-2013-present-single-rear-wheel",
+    network: "direct",
+    isAffiliate: false,
+  },
+  "sumosprings-promaster-kit": {
+    partnerKey: "sumosprings-promaster-kit",
+    brandName: "SuperSprings International",
+    productLabel: "SumoSprings Front & Rear Anti-Sway Helper Kit (ProMaster / Sprinter / Transit)",
+    url: "https://superspringsinternational.com/products/sumosprings/",
+    network: "avantlink",
+    isAffiliate: false,
+  },
+  "method-901-703-van-wheels": {
+    partnerKey: "method-901-703-van-wheels",
+    brandName: "Method Race Wheels",
+    productLabel: "Method MR901 Van Dually ($359/wheel) & MR703 Bead Grip HD Van Wheels",
+    url: "https://www.methodracewheels.com/products/703-matte-black",
+    network: "avantlink",
+    isAffiliate: false,
+  },
 };
 
 export interface PartnerLinkProps {
@@ -107,4 +161,4 @@ export function getPartnerLinkProps(partnerKey: PartnerKey): PartnerLinkProps {
 }
 
 export const PARTNER_DISCLOSURE_TEXT =
-  "Editorial Independence & Partner Link Disclosure: Every electrical specification, voltage loss calculation, and honest tradeoff on Starry Van is verified independently against primary manufacturer datasheets—never paid placements. Outbound hardware links currently point straight to official manufacturer specification pages; if affiliate partner links are enabled later, they will be explicitly marked rel=\"sponsored\" and will never change our sizing math or honest tradeoffs.";
+  "Editorial Independence & Partner Link Disclosure: Every electrical, suspension, and wheel specification, sizing calculation, and honest tradeoff on Starry Van is verified independently against primary manufacturer documentation—never paid placements. Outbound hardware links currently point straight to official manufacturer pages; if affiliate partner links are enabled later, they will be explicitly marked rel=\"sponsored\" and will never change our engineering math or honest tradeoffs.";
