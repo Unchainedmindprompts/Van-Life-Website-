@@ -7,19 +7,21 @@
   "attributes": [
     {
       "attribute": "chassis",
-      "value": "Ram ProMaster 3500, 159in wheelbase",
+      "value": "Ram ProMaster 3500, 159\" wheelbase, High Roof",
       "sourceUrl": "https://coachmenrv.com/nova/20C/15161",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-10-16"
+      "retrievedAt": "2026-10-16",
+      "reverifiedAt": "2026-12-02"
     },
     {
       "attribute": "drivetrain",
-      "value": "FWD (platform inherent), 3.6L V6, 280 hp",
+      "value": "FWD · 3.6L Pentastar V6 gasoline (280 hp / 260 lb-ft), 9-speed automatic",
       "sourceUrl": "https://coachmenrv.com/print/features/nova",
       "sourceType": "manufacturer_features_page",
       "status": "verified",
-      "retrievedAt": "2026-10-16"
+      "retrievedAt": "2026-10-16",
+      "reverifiedAt": "2026-12-02"
     },
     {
       "attribute": "startingPrice",
@@ -140,7 +142,23 @@
       "sourceType": "manufacturer_features_page",
       "status": "verified",
       "retrievedAt": "2026-10-16",
-      "unit": "W"
+      "reverifiedAt": "2026-12-02"
+    },
+    {
+      "attribute": "interiorHeight",
+      "retrievedAt": "2026-12-02",
+      "value": "6' 3\" (75 in)",
+      "sourceUrl": "https://www.campersinn.com/product-coachmen-rv/nova-motor-home-class-b",
+      "sourceType": "dealer_spec_table",
+      "status": "dealer-sourced"
+    },
+    {
+      "attribute": "warranty",
+      "retrievedAt": "2026-12-02",
+      "value": "12-month / 12,000-mile Coachmen limited conversion warranty",
+      "sourceUrl": "https://coachmenrv.com/print/features/nova",
+      "sourceType": "manufacturer_features_page",
+      "status": "verified"
     }
   ],
   "conflicts": [],

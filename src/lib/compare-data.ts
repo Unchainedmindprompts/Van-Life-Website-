@@ -104,9 +104,18 @@ function formatLedgerAttr(attr?: FactAttribute): string | undefined {
     return attr.unit ? `${num} ${attr.unit}` : num;
   }
   const str = String(attr.value).trim();
-  // Avoid duplicating trailing unit if already in string
-  if (attr.unit && !str.toLowerCase().endsWith(attr.unit.toLowerCase()) && attr.unit !== "USD") {
-    return `${str} ${attr.unit}`;
+  // Avoid duplicating unit if already embedded in string (e.g. "3,000W ... boost" with unit: "W")
+  if (attr.unit && attr.unit !== "USD") {
+    const u = attr.unit.trim();
+    const alreadyEndsWith = str.toLowerCase().endsWith(u.toLowerCase());
+    const embeddedUnit =
+      (u === "W" && /\d[\d,]*\s*W\b/i.test(str)) ||
+      (u === "gal" && /\d[\d.]*\s*gal\b/i.test(str)) ||
+      (u === "lbs" && /\d[\d,]*\s*lbs?\b/i.test(str)) ||
+      (u === "kWh" && /\d[\d.]*\s*kWh\b/i.test(str));
+    if (!alreadyEndsWith && !embeddedUnit) {
+      return `${str} ${u}`;
+    }
   }
   return str;
 }

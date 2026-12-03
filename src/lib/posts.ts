@@ -35,7 +35,7 @@ export const posts: BlogPost[] = [
     category: "Buying Guide",
     readTime: "13 min",
     date: "2026-12-01",
-    updated: "2026-12-01",
+    updated: "2026-12-02",
     featured: true,
     image: {
       src: "/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test.webp",

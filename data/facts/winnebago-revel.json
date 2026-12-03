@@ -7,19 +7,21 @@
   "attributes": [
     {
       "attribute": "chassis",
-      "value": "Mercedes-Benz Sprinter, 144in wheelbase",
+      "value": "Mercedes-Benz Sprinter 2500, 144\" wheelbase, High Roof",
       "sourceUrl": "https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E",
       "sourceType": "manufacturer_spec_page",
       "status": "manufacturer-only",
-      "retrievedAt": "2026-10-14"
+      "retrievedAt": "2026-10-14",
+      "reverifiedAt": "2026-12-02"
     },
     {
       "attribute": "drivetrain",
-      "value": "AWD, 2.0L high-output turbo-diesel, 211 hp",
+      "value": "AWD · 2.0L 4-cyl twin-turbo high-output diesel (208–211 hp / 332 lb-ft), 9G-TRONIC 9-speed automatic",
       "sourceUrl": "https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E",
       "sourceType": "manufacturer_spec_page",
       "status": "manufacturer-only",
-      "retrievedAt": "2026-10-14"
+      "retrievedAt": "2026-10-14",
+      "reverifiedAt": "2026-12-02"
     },
     {
       "attribute": "sleeps",
@@ -126,19 +128,21 @@
     },
     {
       "attribute": "battery",
-      "value": "320 Ah lithium-ion with dedicated second alternator",
-      "sourceUrl": "https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E",
+      "value": "Winnebago Power MAX 8.4 kWh (51.2V Lithionics heated lithium w/ dual-alternator charging; optional 2nd pack to 16.8 kWh; earlier 44E configs used 320 Ah)",
+      "sourceUrl": "https://www.winnebago.com/models/revel-series/revel",
       "sourceType": "manufacturer_spec_page",
-      "status": "manufacturer-only",
-      "retrievedAt": "2026-10-16"
+      "status": "verified",
+      "retrievedAt": "2026-10-16",
+      "reverifiedAt": "2026-12-02"
     },
     {
       "attribute": "inverter",
-      "value": "2,000W inverter/charger",
-      "sourceUrl": "https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E",
+      "value": "3,600W pure sine wave (Winnebago x EcoFlow Power Hub Pro, 7,200W surge; earlier 44E configs used 2,000W)",
+      "sourceUrl": "https://www.winnebago.com/models/revel-series/revel",
       "sourceType": "manufacturer_spec_page",
-      "status": "manufacturer-only",
-      "retrievedAt": "2026-10-16"
+      "status": "verified",
+      "retrievedAt": "2026-10-16",
+      "reverifiedAt": "2026-12-02"
     },
     {
       "attribute": "warranty",
@@ -147,6 +151,22 @@
       "sourceType": "manufacturer_spec_page",
       "status": "manufacturer-only",
       "retrievedAt": "2026-10-16"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "retrievedAt": "2026-12-02",
+      "value": "10' 0\"",
+      "sourceUrl": "https://www.winnebago.com/models/revel-series/revel",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified"
+    },
+    {
+      "attribute": "solar",
+      "retrievedAt": "2026-12-02",
+      "value": "210W solar charging system w/ MPPT charge controller",
+      "sourceUrl": "https://www.winnebago.com/models/revel-series/revel",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified"
     }
   ],
   "conflicts": [

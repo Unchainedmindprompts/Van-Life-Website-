@@ -29,7 +29,7 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
     freshGal: 35,
     freshShort: "22–35 gal",
     priceUsd: 140560,
-    garageShort: "20' 11\" L",
+    garageShort: "20' 11\" L × 9' 6\" H",
   },
   "winnebago-solis": {
     batteryKwh: 1.5,
@@ -37,15 +37,15 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
     freshGal: 20,
     freshShort: "20 gal",
     priceUsd: 156254,
-    garageShort: "Pop-Top · 19'9\"–21'",
+    garageShort: "9' 0\"–9' 5\" H · Pop-Top",
   },
   "thor-sequence": {
-    batteryKwh: null,
-    batteryShort: "Unpublished",
+    batteryKwh: 1.5,
+    batteryShort: "Dual AGM",
     freshGal: 35,
     freshShort: "22–35 gal",
     priceUsd: 151060,
-    garageShort: "20' 11\" L",
+    garageShort: "20' 11\" L × 9' 6\" H",
   },
   "coachmen-nova": {
     batteryKwh: 2.2,
@@ -53,7 +53,7 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
     freshGal: 27,
     freshShort: "27 gal",
     priceUsd: 178801,
-    garageShort: "9' 4\" H · 10-ft Door",
+    garageShort: "20' 11\" L × 9' 4\" H",
   },
   "winnebago-travato": {
     batteryKwh: 8.4,
@@ -61,7 +61,7 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
     freshGal: 18,
     freshShort: "18 gal",
     priceUsd: 183783,
-    garageShort: "21' 0\" L",
+    garageShort: "21' 0\" L × 9' 4\" H",
   },
   "storyteller-overland-mode": {
     batteryKwh: 8.4,
@@ -69,15 +69,15 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
     freshGal: 37,
     freshShort: "37 gal",
     priceUsd: 192206,
-    garageShort: "20' 0\" · 10.5\" Clr",
+    garageShort: "20' 0\" L × 10' 0\" H",
   },
   "winnebago-revel": {
-    batteryKwh: 4.1,
-    batteryShort: "4.1 kWh (320Ah)",
+    batteryKwh: 8.4,
+    batteryShort: "8.4 kWh Power MAX",
     freshGal: 21,
     freshShort: "21 gal",
     priceUsd: 223495,
-    garageShort: "19' 7\" · 12-ft Door",
+    garageShort: "19' 7\" L × 10' 0\" H",
   },
   "coachmen-galleria": {
     batteryKwh: 2.1,
@@ -93,7 +93,7 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
     freshGal: 26,
     freshShort: "26 gal",
     priceUsd: 290400,
-    garageShort: "22' 0\" · 12-ft Door",
+    garageShort: "22' 0\" L × 10' 1\" H",
   },
   "airstream-interstate-24glx": {
     batteryKwh: 10.3,
@@ -101,7 +101,7 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
     freshGal: 23,
     freshShort: "23 gal",
     priceUsd: 312600,
-    garageShort: "24' 9\" · 12-ft Door",
+    garageShort: "24' 9\" L × 9' 9\" H",
   },
   "remote-vans-t45": {
     batteryKwh: 8.4,
@@ -109,7 +109,7 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
     freshGal: 30,
     freshShort: "30 gal",
     priceUsd: 174900,
-    garageShort: "Sprinter 144 · 12-ft Door",
+    garageShort: "20' 0\" L · 12-ft Door",
   },
   "remote-vans-friday": {
     batteryKwh: 16.8,
