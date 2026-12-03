@@ -6,8 +6,8 @@ import { activeListings } from "@/lib/listings";
 import { BUILDERS } from "@/lib/builders";
 
 /**
- * Canonical sitemap across all 56+ indexable routes (`11` core/marketplace/builders/trust pages,
- * `14` `/models/*` dossiers, `8` `/builders/*` dossiers, `23` `/blog/*` guides, plus any active `/for-sale/*` listings).
+ * Canonical sitemap across all 63+ indexable routes (`13` core/marketplace/builders/systems/trust pages,
+ * `19` `/models/*` dossiers, `8` `/builders/*` dossiers, `23` `/blog/*` guides, plus any active `/for-sale/*` listings).
  * Root URL uses bare `ORIGIN` (`https://starryvan.com` with no trailing slash)
  * for 100% parity with `<link rel="canonical">` and JSON-LD `@id`s.
  */

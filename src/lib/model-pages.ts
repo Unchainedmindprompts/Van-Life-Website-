@@ -12,6 +12,11 @@ import novaFacts from "../../data/facts/coachmen-nova.json" with { type: "json" 
 import galleriaFacts from "../../data/facts/coachmen-galleria.json" with { type: "json" };
 import terrenoFacts from "../../data/facts/grech-terreno.json" with { type: "json" };
 import interstateFacts from "../../data/facts/airstream-interstate-24glx.json" with { type: "json" };
+import palladiumFacts from "../../data/facts/thor-palladium.json" with { type: "json" };
+import ontour22Facts from "../../data/facts/pleasure-way-ontour-22.json" with { type: "json" };
+import lineageVtFacts from "../../data/facts/grand-design-lineage-vt.json" with { type: "json" };
+import expanseFacts from "../../data/facts/entegra-expanse.json" with { type: "json" };
+import beyondFacts from "../../data/facts/coachmen-beyond.json" with { type: "json" };
 
 /**
  * Model pages: the /models/<slug> guides. Display specs come from
@@ -365,7 +370,7 @@ export const modelPages: ModelPageContent[] = [
       {
         question: "How much does the 2026 Remote Vans T-45 cost?",
         answer:
-          "Remote Vans publishes a Manufacturer Direct starting price of $174,900 on its adventure-van comparison page, verified October 16, 2026. That makes the T-45 the lowest-priced Remote Vans model by $20,000 and the only all-wheel-drive Mercedes-Benz Sprinter in our 14-model verified pool with a published manufacturer starting price under $175,000.",
+          "Remote Vans publishes a Manufacturer Direct starting price of $174,900 on its adventure-van comparison page, verified October 16, 2026. That makes the T-45 the lowest-priced Remote Vans model by $20,000 and the only all-wheel-drive Mercedes-Benz Sprinter in our 19-model verified pool with a published manufacturer starting price under $175,000.",
       },
       {
         question: "What does the T-45 give up compared with the $194,900 Remote Vans Friday?",
@@ -725,6 +730,241 @@ export const modelPages: ModelPageContent[] = [
     ],
     ledger: interstateFacts as unknown as FactLedger,
     verifiedDate: "2026-10-16",
+  },
+  {
+    slug: "thor-palladium",
+    tagline: "2027 · Compact Ford Transit 350 AWD adventure van · 1920 floor plan",
+    intro:
+      "The Thor Motor Coach Palladium is the compact, sub-$190,000 Ford Transit AWD entry in our 19-model verified pool: a 19-foot-8-inch high-roof Transit 350 with Ford's 310-horsepower 3.5L EcoBoost V6, a 31-gallon extended-range fuel tank, and a towering 6-foot-7-inch interior standing height that beats every Sprinter and ProMaster in this class. Thor publishes a $189,560 to $190,960 starting MSRP range on its own site for the 1920 floor plan—complete with 400Ah (~5.1 kWh) of Re(Li)able lithium storage, a 3,000W inverter, Timberline hydronic heat, and an enclosed wet bath with a 4.75-gallon cassette toilet.",
+    whoFor: [
+      "The Palladium is built for tall buyers and solo or couple adventure travelers who want genuine all-wheel drive and an enclosed wet bath inside a parking-lot-friendly 19-foot-8-inch footprint without stepping into Mercedes-Benz diesel maintenance or DEF systems. That 6' 7\" interior ceiling and 31-gallon gas tank make highway days and forest-road weekends feel effortless, and Ford's nationwide commercial service network sits behind the EcoBoost powertrain.",
+      "The trade-offs are clear on the tape measure and spec sheet. Standing 10 feet 4 inches tall at the roof shroud, the Palladium requires a 12-foot RV shop door and will not fit under standard 10-foot residential openings. Ford's Intelligent AWD delivers confident snow and graded-gravel traction, not two-speed low-range rock crawling, and the single 1920 floor plan sleeps two only with no pop-top option.",
+    ],
+    priceStory:
+      "Thor Motor Coach publishes a $189,560 to $190,960 MSRP range on its official Palladium page, giving buyers a concrete factory anchor that Coachmen and Entegra withhold on their Transit models. At $189,560, the Palladium undercuts the [Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22) ($207,995) and [Grand Design Lineage Series VT](/models/grand-design-lineage-vt) ($208,813) by roughly $18,400–$19,200, and sits $33,935 below the AWD diesel [Winnebago Revel](/models/winnebago-revel) ($223,495)—making it the lowest-priced verified AWD Ford Transit in our [side-by-side comparison tool](/compare).",
+    faqs: [
+      {
+        question: "How much does the 2027 Thor Palladium cost?",
+        answer:
+          "Thor Motor Coach publishes a starting MSRP range of $189,560 to $190,960 on its official Palladium product page for the 1920 floor plan, making it the lowest-priced verified Ford Transit AWD model in our 19-model pool.",
+      },
+      {
+        question: "How tall is the Thor Palladium inside and outside?",
+        answer:
+          "Interior standing height is a class-leading 6 feet 7 inches, ideal for tall travelers. Exterior height is 10 feet 4 inches, meaning it exceeds 10-foot garage doors and requires a 12-foot RV shop opening for indoor storage.",
+      },
+      {
+        question: "What battery and heating system does the Thor Palladium include?",
+        answer:
+          "It comes equipped with a 400Ah 12V Re(Li)able lithium bank (~5.1 kWh), a 3,000W pure sine wave inverter, 200W of rooftop solar, and a Timberline hydronic heating and hot water system with heated holding tanks.",
+      },
+      {
+        question: "Does the Thor Palladium have a cassette toilet or a black tank?",
+        answer:
+          "It uses an enclosed wet bath with a 4.75-gallon cassette toilet alongside 23 gallons of fresh water and 20 gallons of gray water, so you can empty waste without an RV sewer hose.",
+      },
+      {
+        question: "How does the Thor Palladium compare with the Grand Design Lineage VT and Winnebago Revel?",
+        answer:
+          "The Palladium ($189,560) wins on entry price, interior standing height (6' 7\"), and its 31-gallon fuel tank in a 19' 8\" body. The Grand Design Lineage VT ($208,813) steps up to 34 gallons of fresh water, 8.4 kWh of 51V lithium, under-chassis A/C, and an optional 4-sleeper pop-top, while the Winnebago Revel ($223,495) shifts to the Mercedes-Benz Sprinter diesel platform.",
+      },
+    ],
+    relatedSlugs: [
+      "best-transit-based-class-b-vans",
+      "promaster-vs-sprinter-vs-transit-class-b",
+      "class-b-vans-with-cassette-toilets",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+    ],
+    ledger: palladiumFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-03",
+  },
+  {
+    slug: "pleasure-way-ontour-22",
+    tagline: "2026 · Hand-crafted Ford Transit 350HD DRW AWD tourer · 5-year coach warranty",
+    intro:
+      "The Pleasure-Way Ontour 2.2 is the craftsmanship and warranty benchmark of the Ford Transit Class B segment: a 21-foot-10-inch hand-built touring coach on the dual-rear-wheel Transit 350HD AWD chassis (11,000 lbs GVWR), backed by a 5-year / 60,000-mile coach warranty—the longest factory conversion coverage in our 19-model pool. Pleasure-Way publishes a USD starting MSRP of $207,995 and equips it as a complete touring package: 460Ah (~5.9 kWh) of Eco-Ion self-heating lithium, a 3,000W Xantrex inverter, 300W of solar, Truma VarioHeat and AquaGo instant hot water, 28.2 gallons of fresh water, and 6 feet 6 inches of interior standing height.",
+    whoFor: [
+      "The Ontour 2.2 is built for couples who spend weeks on interstate highways, national park loops, and mountain passes and judge a Class B by cabinetry fit, quiet ride control, and long-term factory backing. The dual-rear-wheel Transit 350HD chassis resists crosswind sway far better than single-rear-wheel vans, Ford's 310-hp EcoBoost V6 runs on regular unleaded gas with service dealers everywhere, and the private enclosed wet bath uses a residential-style porcelain flush toilet.",
+      "The trade-offs reflect its touring focus. While fresh water is generous at 28.2 gallons, the gray water holding tank is 15 gallons—so long showers fill gray capacity well before the fresh tank runs dry. It sleeps two only on its power memory-foam rear sofa/queen bed, and the dual-rear-wheel touring geometry favors snowy highways and graded dirt over tight technical two-tracks.",
+    ],
+    priceStory:
+      "Pleasure-Way publishes a transparent $207,995 USD starting MSRP for the Ontour 2.2 AWD, placing it almost dollar-for-dollar alongside the [Grand Design Lineage Series VT](/models/grand-design-lineage-vt) ($208,813) while undercutting dealer baseline stickers on the [Entegra Coach Expanse](/models/entegra-expanse) (~$213,713) and [Coachmen Beyond](/models/coachmen-beyond) (~$215,000). Compared with luxury Sprinter tourers like the [Coachmen Galleria](/models/coachmen-galleria) (~$236,822) and [Grech Terreno-ion](/models/grech-terreno) ($290,400), the Ontour 2.2 delivers bespoke-grade finish, 5-year warranty protection, and standard self-heating lithium at tens of thousands less.",
+    faqs: [
+      {
+        question: "How much does the 2026 Pleasure-Way Ontour 2.2 AWD cost?",
+        answer:
+          "Pleasure-Way publishes a starting USD MSRP of $207,995 for the Ontour 2.2 AWD on the Ford Transit 350HD dual-rear-wheel chassis.",
+      },
+      {
+        question: "What warranty comes with the Pleasure-Way Ontour 2.2?",
+        answer:
+          "Pleasure-Way backs the Ontour 2.2 with a 5-year / 60,000-mile coach warranty plus a 5-year battery warranty on its Eco-Ion lithium system—the longest factory coach warranty across all 19 verified models on Starry Van.",
+      },
+      {
+        question: "What lithium battery and solar system come standard on the Ontour 2.2?",
+        answer:
+          "Standard electrical hardware includes 460Ah of Eco-Ion self-heating LiFePO4 batteries (~5.9 kWh), a 3,000W Xantrex Freedom XC Pro inverter/charger, and 300W of rooftop solar with an MPPT controller.",
+      },
+      {
+        question: "What are the water and bathroom specs on the Pleasure-Way Ontour 2.2?",
+        answer:
+          "It carries 28.2 gallons of fresh water, a 15-gallon gray tank, and an 11-gallon black tank serving a private enclosed wet bath with a porcelain flush toilet.",
+      },
+      {
+        question: "Should I buy the Pleasure-Way Ontour 2.2 or the Coachmen Beyond?",
+        answer:
+          "Both ride on the Ford Transit 350HD 148\" EXT DRW AWD chassis with 310 hp EcoBoost V6 power and 15-gallon gray tanks. Choose the Ontour 2.2 ($207,995 published MSRP) for its 5-year / 60,000-mile warranty, standard 460Ah self-heating lithium, and hand-built cabinetry. Choose the Coachmen Beyond (~$215,000 dealer baseline) if you specifically want the 22D twin/king dinette or 22RB rear-bath floor plans or the optional Li3 640Ah lithium pack.",
+      },
+    ],
+    relatedSlugs: [
+      "best-transit-based-class-b-vans",
+      "promaster-vs-sprinter-vs-transit-class-b",
+      "off-grid-power-systems-class-b",
+      "class-b-van-bathrooms-wet-bath-dry-bath",
+    ],
+    ledger: ontour22Facts as unknown as FactLedger,
+    verifiedDate: "2026-12-03",
+  },
+  {
+    slug: "grand-design-lineage-vt",
+    tagline: "2026 · Four-season Ford Transit 350HD AWD · 8.4 kWh 51V & optional 4-sleeper pop-top",
+    intro:
+      "The Grand Design Lineage Series VT is the most technically ambitious factory Ford Transit AWD Class B on the market—bringing 51-volt off-grid power, four-season diesel hydronic heating, and an optional 4-sleeper pop-top to Ford's 310-horsepower EcoBoost chassis. Grand Design publishes a base MSRP of $208,813 for the 20-foot-11-inch Lineage VT, pairing an 8.4 kWh 51V Lithionics lithium bank and 3,000W inverter with a quiet 20,000 BTU under-chassis split air conditioner that leaves the roof open for Merlin solar or the optional LVT1-POP sleeping loft, alongside 34 gallons of fresh water and the AquaHaven expandable wet bath.",
+    whoFor: [
+      "The Lineage Series VT is built for four-season adventure buyers and families who want serious boondocking endurance (34 gal fresh water, 8.4 kWh 51V heated lithium, diesel hydronic heat, internal water lines) without paying $225,000–$290,000 for a Mercedes-Benz Sprinter diesel or dealing with DEF emissions systems. Adding the optional LVT1-POP integrated pop-top turns it into one of the only AWD, four-season, enclosed-wet-bath Class B vans in North America capable of sleeping four.",
+      "The trade-offs deserve careful inspection. As a newer motorized entry from Grand Design, long-term 5-to-10-year owner reliability data is thinner than Winnebago's or Pleasure-Way's. Mounting the 20,000 BTU split A/C beneath the chassis keeps the roof whisper-quiet and uncluttered, though buyers driving deep rutted forest tracks should check underbody clearance, and adding the LVT1-POP pop-top pushes out-the-door pricing above the $208,813 base figure.",
+    ],
+    priceStory:
+      "Grand Design publishes a $208,813 base MSRP on granddesignrv.com, positioning the Lineage Series VT right beside the [Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22) ($207,995) and $14,682 below the Sprinter-based [Winnebago Revel](/models/winnebago-revel) ($223,495). Against the Revel, the Lineage VT matches 8.4 kWh of 51V heated Lithionics storage while adding 13 more gallons of fresh water (34 gal vs. 21 gal), a more spacious AquaHaven expandable wet bath, and optional 4-person pop-top sleeping—put them head to head in our [3-chassis comparison preset](/compare?vans=winnebago-revel,grand-design-lineage-vt,winnebago-travato).",
+    faqs: [
+      {
+        question: "How much does the 2026 Grand Design Lineage Series VT cost?",
+        answer:
+          "Grand Design publishes a base MSRP of $208,813 on granddesignrv.com for the Lineage Series VT on the Ford Transit 350HD AWD chassis. Adding the optional LVT1-POP pop-top or other packages increases final sticker price.",
+      },
+      {
+        question: "Can the Grand Design Lineage Series VT sleep 4 people?",
+        answer:
+          "Yes, when ordered with the optional LVT1-POP integrated rooftop pop-top loft. Standard builds sleep 2; adding the pop-top expands sleeping capacity to 4 while retaining AWD and an enclosed wet bath.",
+      },
+      {
+        question: "How does the Lineage VT's air conditioner and 51V lithium system work?",
+        answer:
+          "Instead of a bulky rooftop A/C shroud, Grand Design fits a quiet 20,000 BTU under-chassis split A/C powered by an 8.4 kWh (8,448 Wh) 51V Lithionics lithium battery bank and 3,000W pure sine inverter, leaving roof space free for Merlin solar panels or the optional pop-top.",
+      },
+      {
+        question: "How much fresh water does the Grand Design Lineage VT carry?",
+        answer:
+          "34 gallons of fresh water—the largest fresh water tank among all five verified Ford Transit Class B models—paired with a 23-gallon gray tank and a 4.7-gallon Thetford electric-flush cassette toilet inside the AquaHaven expandable wet bath.",
+      },
+      {
+        question: "Is the Grand Design Lineage Series VT a four-season camper van?",
+        answer:
+          "Yes—we rate it four-season based on its diesel hydronic cabin and water heating system, internal protected water lines, and heated 51V Lithionics lithium battery bank.",
+      },
+    ],
+    relatedSlugs: [
+      "best-transit-based-class-b-vans",
+      "class-b-vans-that-sleep-four",
+      "off-grid-power-systems-class-b",
+      "best-class-b-vans-for-winter",
+    ],
+    ledger: lineageVtFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-03",
+  },
+  {
+    slug: "entegra-expanse",
+    tagline: "2027 · Ford Transit 350HD 148\" EXT AWD · 21B power sofa & 21T twin/king layouts",
+    intro:
+      "The Entegra Coach Expanse brings two clean, livable 22-foot floor plans to the high-capacity Ford Transit 350HD 148\" EXT AWD chassis (11,000 lbs GVWR, 3.73 limited-slip axle): the 21B power rear sofa with an Onan 2,800W gas generator and the 21T twin-to-king layout with an optional 48V smart lithium package. Entegra Coach publishes no web MSRP; verified dealer baseline stickers start near ~$213,713 (spanning ~$213,713–$222,225 with frequent lot discounts), backed by a 2-year / 24,000-mile limited warranty, 6' 6\" standing headroom, and balanced 26-gallon fresh and 26-gallon gray tanks.",
+    whoFor: [
+      "The Expanse fits couples who want an extended 22-foot Ford Transit AWD touring van with genuine tank balance (26 gal fresh, 26 gal gray, and 16 gal black—solving the tiny 15-gallon gray tank bottleneck on several Transit competitors), 6' 6\" of standing room, and a 2-year / 24,000-mile warranty. Choosing between the traditional generator-equipped 21B and the all-electric 48V-lithium-optioned 21T lets buyers tailor electrical complexity to their exact travel style.",
+      "The trade-offs center on pricing transparency and standard battery spec. Like Coachmen, Entegra Coach publishes no MSRP online, forcing buyers to compare dealer quotes carefully. Standard builds ship with dual 12V AGM batteries rather than lithium, so boondockers who want silent off-grid A/C need to budget specifically for the 21T's optional 48V lithium package.",
+    ],
+    priceStory:
+      "Entegra Coach publishes no base MSRP on entegracoach.com, so this site transparently labels ~$213,713 as a dealer MSRP baseline rather than a manufacturer sticker. Typical 21B and 21T window stickers cluster between $213,713 and $222,225, though high-volume Entegra dealers frequently discount lot inventory well below sticker. Cross-shop it directly against its closest 22-foot Ford Transit 350HD peers: the [Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22) ($207,995 published MSRP) and [Coachmen Beyond](/models/coachmen-beyond) (~$215,000 dealer baseline).",
+    faqs: [
+      {
+        question: "How much does the 2027 Entegra Coach Expanse cost?",
+        answer:
+          "Entegra Coach publishes no MSRP on its website. Verified dealer MSRP baselines start around $213,713 and run up to roughly $222,225 across 21B and 21T configurations, with substantial dealer discounts common on in-stock units.",
+      },
+      {
+        question: "What is the difference between the Expanse 21B and 21T floor plans?",
+        answer:
+          "Both are 22' 0\" Ford Transit 350HD AWD vans sleeping two. The 21B pairs a power rear sofa bed with a propane galley and 2,800W Onan gas generator, while the 21T features twin beds that convert to a king and offers an optional 48V smart lithium all-electric package.",
+      },
+      {
+        question: "How big are the holding tanks on the Entegra Expanse?",
+        answer:
+          "The Expanse carries 26 gallons of fresh water (24–26 gal across production sheets), a full 26-gallon gray tank, and a 16-gallon black tank—one of the best balanced tank ratios in the 22-foot Transit class.",
+      },
+      {
+        question: "Does the Entegra Expanse come with lithium batteries standard?",
+        answer:
+          "No. Dual 12V AGM batteries are standard (paired with 200W solar and a 2,000W–3,000W inverter depending on trim); a 48V smart lithium package is available as an option on the 21T floor plan.",
+      },
+      {
+        question: "What warranty covers the Entegra Coach Expanse?",
+        answer:
+          "Entegra Coach backs the Expanse with a 2-year / 24,000-mile limited coach warranty alongside Ford's factory Transit powertrain and bumper-to-bumper coverage.",
+      },
+    ],
+    relatedSlugs: [
+      "best-transit-based-class-b-vans",
+      "promaster-vs-sprinter-vs-transit-class-b",
+      "class-b-fresh-water-capacity-compared",
+      "how-much-does-a-class-b-van-cost",
+    ],
+    ledger: expanseFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-03",
+  },
+  {
+    slug: "coachmen-beyond",
+    tagline: "2026 · Ford Transit 350HD DRW AWD · 22C, 22D & 22RB floor plans + Li3 lithium option",
+    intro:
+      "The Coachmen Beyond is the veteran floor-plan specialist of the Ford Transit AWD Class B world: a 22-foot-2-inch dual-rear-wheel Transit 350HD coach offered in three distinct layouts—the 22C power sofa, the 22D twin-to-king rear dinette, and the 22RB full-width rear bathroom—paired with Truma Combi Eco Plus heating and an optional Li3 640Ah (~8.2 kWh) Lithionics lithium system. Coachmen publishes no web MSRP; dealer base stickers start near ~$215,000 (with Li3 lithium builds stickering higher and lot discounts running deep).",
+    whoFor: [
+      "The Beyond is built for touring couples who already know the exact interior layout they want—especially buyers seeking the 22RB's full rear dry-entry bathroom layout or the 22D's twin-bed flexibility—on Ford's 310-hp EcoBoost AWD dually chassis. At 9 feet 11 inches tall, it also keeps a slightly sleeker roof profile than 10-foot-4-inch adventure Transits, and optioning the Li3 640Ah Lithionics package deletes the Onan generator in favor of quiet 3,000W Victron inversion and 12V DC air conditioning.",
+      "The trade-offs mirror Coachmen's Nova and Galleria lines. Coachmen publishes no MSRP, so sticker-to-sale spreads are wide and negotiation matters. Standard gray water capacity is 15 gallons against 27–28 gallons of fresh water, and Coachmen's 12-month / 12,000-mile conversion warranty is shorter than Pleasure-Way's 5-year or Entegra's 2-year coverage.",
+    ],
+    priceStory:
+      "Consistent with Coachmen's policy on the [Coachmen Nova](/models/coachmen-nova) and [Coachmen Galleria](/models/coachmen-galleria), Coachmen publishes no web MSRP for the Beyond. Our displayed ~$215,000 figure is transparently labeled a dealer MSRP baseline ($215,000–$225,000 base stickers, climbing when equipped with the Li3 640Ah Lithionics package, with steep dealer discounts off MSRP across the country). Compare it side by side with the [Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22) and [Grand Design Lineage VT](/models/grand-design-lineage-vt) in our [Ford Transit AWD Trio preset](/compare?vans=grand-design-lineage-vt,pleasure-way-ontour-22,coachmen-beyond).",
+    faqs: [
+      {
+        question: "How much does the 2026 Coachmen Beyond AWD cost?",
+        answer:
+          "Coachmen publishes no MSRP on coachmenrv.com. Dealer base MSRP stickers start around $215,000 to $225,000 (and run higher with the optional Li3 640Ah Lithionics lithium package), though advertised dealer sale prices routinely discount sharply below sticker.",
+      },
+      {
+        question: "What are the three Coachmen Beyond floor plans?",
+        answer:
+          "Coachmen builds the 22' 2\" Beyond in three layouts: the 22C (power rear sofa), the 22D (rear twin beds / dinette converting to a king), and the 22RB (full rear bathroom with twin beds forward).",
+      },
+      {
+        question: "What is the Coachmen Beyond Li3 lithium package?",
+        answer:
+          "Standard Beyond builds use dual AGM batteries with an Onan generator and a 2,000W Xantrex inverter. The optional Li3 package upgrades to a 640Ah Lithionics lithium bank (~8.2 kWh), a 3,000W Victron inverter/charger, dedicated alternator charging, and a 12V DC air conditioner while deleting the gas generator.",
+      },
+      {
+        question: "How tall is the Coachmen Beyond inside and out?",
+        answer:
+          "Exterior height is 9 feet 11 inches across the line; interior standing height measures 6 feet 3 inches on the 22C and 22RB floor plans and 6 feet 6 inches on the 22D.",
+      },
+      {
+        question: "How does the Coachmen Beyond compare with the Coachmen Galleria?",
+        answer:
+          "Both are Coachmen touring vans with Truma Combi Eco Plus heat and optional 640Ah Lithionics lithium. The Beyond (~$215,000 dealer baseline) rides on the 22' 2\" Ford Transit 350HD AWD gas chassis with Ford serviceability, while the Galleria (~$236,822 dealer baseline) stretches to 24' 3\" on the Mercedes-Benz Sprinter 3500 EXT diesel chassis.",
+      },
+    ],
+    relatedSlugs: [
+      "best-transit-based-class-b-vans",
+      "promaster-vs-sprinter-vs-transit-class-b",
+      "off-grid-power-systems-class-b",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+    ],
+    ledger: beyondFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-03",
   },
 ];
 

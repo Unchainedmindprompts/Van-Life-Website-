@@ -20,7 +20,7 @@ import CompareRequest from "@/components/CompareRequest";
 import PageHeroBanner from "@/components/PageHeroBanner";
 
 const PAGE_TITLE =
-  "Every Class B Camper Van You Can Buy (81-Model Market Index) | Starry Van";
+  "Every Class B Camper Van You Can Buy (82-Model Market Index) | Starry Van";
 const PAGE_DESCRIPTION =
   `The complete Class B camper van market index: ${MODEL_COUNT} current factory models and custom builders across Mercedes Sprinter, Ford Transit, and Ram ProMaster chassis, with direct links to our ${VERIFIED_COUNT} manufacturer-verified spec guides.`;
 const HERO_ALT =
@@ -107,7 +107,7 @@ export default function MarketPage() {
           unoptimized
         />
 
-        {/* Band 2: Warm Sunlit Sand 81-Model Directory */}
+        {/* Band 2: Warm Sunlit Sand 82-Model Directory */}
         <section className="bg-sand-100 text-charcoal-950 border-b border-sand-300 py-12 px-6">
           <div className="max-w-5xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-charcoal-800 border border-sand-300 rounded-2xl p-5 mb-8 bg-white shadow-xs">
@@ -156,7 +156,7 @@ export default function MarketPage() {
               Compare two vans or request the next verification
             </h2>
             <p className="text-sand-300 leading-relaxed mb-6 max-w-3xl">
-              Pick any two vans from the 81-model index. If both already carry
+              Pick any two vans from the {MODEL_COUNT}-model index. If both already carry
               verified fact ledgers, click{" "}
               <strong className="text-sand-100">Compare Side-by-Side</strong> to
               open their head-to-head spec matrix immediately. Otherwise, add

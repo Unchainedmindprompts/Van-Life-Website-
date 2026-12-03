@@ -425,7 +425,7 @@ export default function HomePage() {
               href="/market"
               className="text-earth-400 underline hover:text-earth-300 font-medium"
             >
-              Browse the full 81-van market index
+              Browse the full 82-van market index
             </Link>{" "}
             — every factory and builder Class B on sale today.
           </p>

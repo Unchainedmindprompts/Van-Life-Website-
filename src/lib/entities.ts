@@ -49,12 +49,35 @@ export const ENTITIES: Record<string, EntityDef> = {
     "@type": "Product",
     name: "Entegra Coach Expanse",
   },
+  "model:grand-design-lineage-vt": {
+    "@type": "Product",
+    name: "Grand Design Lineage Series VT",
+  },
+  "model:pleasure-way-ontour-22": {
+    "@type": "Product",
+    name: "Pleasure-Way Ontour 2.2",
+  },
   "model:forest-river-lucent": {
     "@type": "Product",
     name: "Forest River Lucent",
   },
   "model:vandoit-moov": { "@type": "Product", name: "VanDOit MOOV" },
   "model:modvans-cv1": { "@type": "Product", name: "ModVans CV1" },
+  "org:grand-design": {
+    "@type": "Brand",
+    name: "Grand Design",
+    sameAs: ["https://www.granddesignrv.com"],
+  },
+  "org:pleasure-way": {
+    "@type": "Brand",
+    name: "Pleasure-Way",
+    sameAs: ["https://pleasureway.com"],
+  },
+  "org:entegra-coach": {
+    "@type": "Brand",
+    name: "Entegra Coach",
+    sameAs: ["https://www.entegracoach.com"],
+  },
   "org:thor-motor-coach": {
     "@type": "Brand",
     name: "Thor Motor Coach",

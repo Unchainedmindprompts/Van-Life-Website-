@@ -47,6 +47,18 @@ export interface ComparePreset {
 
 export const COMPARE_PRESETS: ComparePreset[] = [
   {
+    id: "transit-awd-showdown",
+    label: "Ford Transit AWD Trio: Lineage VT ($208.8k) vs. Ontour 2.2 ($208k) vs. Beyond (~$215k)",
+    sub: "Top 3 Verified Ford Transit 350HD AWD Coaches",
+    vans: ["grand-design-lineage-vt", "pleasure-way-ontour-22", "coachmen-beyond"],
+  },
+  {
+    id: "sprinter-vs-transit-vs-promaster",
+    label: "3-Chassis Benchmark: Revel (Sprinter AWD) vs. Lineage VT (Transit AWD) vs. Travato (ProMaster)",
+    sub: "Sprinter Diesel vs. Transit EcoBoost vs. ProMaster V6",
+    vans: ["winnebago-revel", "grand-design-lineage-vt", "winnebago-travato"],
+  },
+  {
     id: "sub-200k-awd-sprinters",
     label: "Sub-$200k AWD Sprinters: T-45 ($174.9k) vs. MODE ($192.2k) vs. Friday ($194.9k)",
     sub: "All 3 Sub-$200k Sprinter 144 AWD Contenders",

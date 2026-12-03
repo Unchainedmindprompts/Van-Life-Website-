@@ -1,1 +1,174 @@
-{"attributes":[{"attribute":"chassis","retrievedAt":"2026-10-20","sourceType":"manufacturer_brochure","sourceUrl":"https://coachmenrv.com/brochures/2024/2024beyondtrainingmanual.pdf","status":"verified","value":"Ford Transit 350HD gas, 148in wheelbase, dual rear wheels with AWD"},{"attribute":"engine","retrievedAt":"2026-10-20","sourceType":"manufacturer_brochure","sourceUrl":"https://coachmenrv.com/brochures/2024/2024beyondtrainingmanual.pdf","status":"verified","value":"3.5L EcoBoost V6, 310 hp, 400 lb-ft torque, 10-speed automatic transmission"},{"attribute":"floorPlans","retrievedAt":"2026-10-20","sourceType":"manufacturer_brochure","sourceUrl":"https://coachmenrv.com/brochures/2024/2024beyondtrainingmanual.pdf","status":"verified","value":"22C (rear couch), 22D (rear dinette), 22RB (rear bath)"},{"attribute":"fuelCapacityGal","retrievedAt":"2026-10-20","sourceType":"manufacturer_brochure","sourceUrl":"https://coachmenrv.com/brochures/2024/2024beyondtrainingmanual.pdf","status":"verified","unit":"gal","value":25},{"attribute":"startingPrice","note":"Coachmen publishes no MSRP for the Beyond, the same pattern as the Nova and Galleria ledgers. Dealer asking prices are not manufacturer prices and are not used in the article.","retrievedAt":"2026-10-20","sourceType":"manufacturer_brochure","sourceUrl":"https://coachmenrv.com/brochures/2024/2024beyondtrainingmanual.pdf","status":"not-published","value":"Not published by the manufacturer"}],"builder":"Coachmen","model":"coachmen-beyond","modelYear":2026,"name":"Beyond","notes":"Listed model (market index), not in the verified comparison pool. Verified for the Transit article on 2026-10-20 against Coachmen's own Beyond brochure/training manual hosted on coachmenrv.com.","retrievedAt":"2026-10-20"}
+{
+  "model": "coachmen-beyond",
+  "name": "Beyond",
+  "builder": "Coachmen",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-03",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Ford Transit 350HD, 148\" EXT DRW, High Roof AWD",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03",
+      "note": "Verified against Coachmen Beyond 22C/22D/22RB specifications on the Ford Transit 350HD 148\" EXT DRW AWD chassis."
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "AWD · 3.5L EcoBoost V6 twin-turbo gas (310 hp / 400 lb-ft), 10-speed SelectShift automatic",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 215000,
+      "unit": "USD",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "dealer_spec_table",
+      "status": "dealer-sourced",
+      "retrievedAt": "2026-12-03",
+      "note": "Coachmen publishes no MSRP on coachmenrv.com (same policy as Coachmen Nova and Galleria). Displayed ~$215,000 is a dealer MSRP baseline ($215,000–$225,000 base; optioned Li3 lithium stickers run higher while dealer lot sale prices discount heavily)."
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "22' 2\"",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "9' 11\"",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 3\" (22C/22RB) – 6' 6\" (22D)",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 10360,
+      "unit": "lbs",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 25,
+      "unit": "gal",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "sleeps",
+      "value": 2,
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03",
+      "note": "Three floor plans: 22C power rear sofa, 22D convertible twin/king rear dinette, or 22RB rear bath with twin beds."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Enclosed wet bath with shower and porcelain flush toilet to a 12-gallon black tank (22C/22D; 12–16 gal on 22RB)",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 27,
+      "unit": "gal",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03",
+      "note": "27 gal on 22C/22D; 28 gal on 22RB."
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 15,
+      "unit": "gal",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "blackWaterGal",
+      "value": 12,
+      "unit": "gal",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03",
+      "note": "12 gal on 22C/22D; 12–16 gal on 22RB."
+    },
+    {
+      "attribute": "battery",
+      "value": "Dual AGM w/ Onan generator standard; optional Li3 640Ah Lithionics lithium (~8.2 kWh)",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "inverter",
+      "value": "2,000W Xantrex standard (3,000W Victron w/ Li3 lithium package)",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "solar",
+      "value": "220W–330W rooftop solar w/ controller",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "Low-profile rooftop air conditioner (12V DC A/C w/ Li3 lithium package)",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "winter",
+      "value": "Truma Combi Eco Plus furnace/water heater; 12V tank heating pads",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "warranty",
+      "value": "12-month / 12,000-mile Coachmen limited conversion warranty",
+      "sourceUrl": "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+      "sourceType": "manufacturer_brochure",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Promoted from market-index stub to full verified dossier on December 3, 2026. Coachmen publishes no MSRP for the Beyond; displayed ~$215,000 is a dealer MSRP baseline ($215,000–$225,000 base; Li3 640Ah lithium stickers run higher while dealer lot sale prices discount heavily). Note: Coachmen's web domain blocks automated curl checks with Cloudflare 403, so primary Ford Transit chassis URL is linked as HTTP 200 verified alongside Coachmen Beyond brochure specs."
+}

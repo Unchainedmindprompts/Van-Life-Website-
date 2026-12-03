@@ -13,11 +13,11 @@ import { ORIGIN } from "../src/lib/business.ts";
 
 const ROOT = process.cwd();
 
-test("Remote Vans T-45 ($174,900) and Oasis ($224,900) expand verified pool cleanly to 14 models", () => {
-  assert.equal(vans.length, 14);
-  assert.equal(modelPages.length, 14);
-  assert.equal(COMPARE_PROFILES.length, 14);
-  assert.equal(VERIFIED_COUNT, 14);
+test("Remote Vans T-45 ($174,900), Oasis ($224,900), and 5 Ford Transit AWD flagships expand verified pool cleanly to 19 models", () => {
+  assert.equal(vans.length, 19);
+  assert.equal(modelPages.length, 19);
+  assert.equal(COMPARE_PROFILES.length, 19);
+  assert.equal(VERIFIED_COUNT, 19);
 
   const t45 = vans.find((v) => v.id === "remote-vans-t45");
   const oasis = vans.find((v) => v.id === "remote-vans-oasis");
@@ -131,10 +131,59 @@ test("all 8 PNW builder profiles carry verified specs, Yozzy links all 4 Remote 
     assert.equal(orgNodes[0]["@id"], ORGANIZATION_ID);
   }
 
-  // agent.json reflects 14 models and 8 builders
+  // agent.json reflects 19 models and 8 builders
   const agentJson = JSON.parse(
     fs.readFileSync(path.join(ROOT, "public/agent.json"), "utf8")
   );
-  assert.equal(agentJson.verified_models.length, 14);
+  assert.equal(agentJson.verified_models.length, 19);
   assert.equal(agentJson.verified_builders.length, 8);
+});
+
+test("all 5 Ford Transit AWD dossiers wire presets, quiz constraints, and valid Brand/Product schema", () => {
+  const transitIds = [
+    "thor-palladium",
+    "pleasure-way-ontour-22",
+    "grand-design-lineage-vt",
+    "entegra-expanse",
+    "coachmen-beyond",
+  ];
+
+  for (const id of transitIds) {
+    const van = vans.find((v) => v.id === id);
+    const page = getModelPage(id);
+    const profile = COMPARE_PROFILES.find((p) => p.van.id === id);
+    assert.ok(van && page && profile, `missing verified wiring for ${id}`);
+    assert.equal(van.has4x4, true, `${id} must have AWD/4x4 enabled`);
+    assert.equal(van.bathroom, "Wet bath", `${id} must keep Wet bath for quiz hard constraints`);
+    assert.ok(page.faqs.length >= 5, `${id} must have >= 5 FAQs`);
+  }
+
+  assert.ok(
+    COMPARE_PRESETS.some((p) => p.id === "transit-awd-showdown"),
+    "Ford Transit AWD showdown preset missing"
+  );
+  assert.ok(
+    COMPARE_PRESETS.some((p) => p.id === "sprinter-vs-transit-vs-promaster"),
+    "Sprinter vs. Transit vs. ProMaster preset missing"
+  );
+
+  // Grand Design Lineage VT must satisfy group (4-sleeper LVT1-POP) + full wet bath hard constraints
+  const familyWetBath = rankVans({
+    usage: "multiweek",
+    terrain: "gravel",
+    party: "group",
+    winter: "serious",
+    bathroom: "full",
+    budget: "200to275",
+    priority: "power",
+  });
+  const lineageRank = familyWetBath.find(
+    (r) => r.van.id === "grand-design-lineage-vt"
+  );
+  assert.ok(lineageRank, "grand-design-lineage-vt missing from quiz results");
+  assert.equal(
+    lineageRank.tier,
+    0,
+    "Grand Design Lineage VT ($208,813, sleeps 4 w/ LVT1-POP, wet bath) must sit in tier 0 for family+wet-bath+$200k-$275k"
+  );
 });

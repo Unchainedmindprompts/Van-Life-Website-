@@ -1,0 +1,179 @@
+{
+  "model": "grand-design-lineage-vt",
+  "name": "Lineage Series VT",
+  "builder": "Grand Design",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-03",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Ford Transit 350HD, 148\" wheelbase, High Roof AWD (Pop-Top optional)",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "AWD · 3.5L EcoBoost V6 twin-turbo gas (310 hp / 400 lb-ft), 10-speed SelectShift automatic",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 208813,
+      "unit": "USD",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03",
+      "note": "Grand Design published base MSRP on granddesignrv.com for the Lineage Series VT."
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "20' 11\"",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "9' 11\" – 10' 2\"",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 4\"",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 9950,
+      "unit": "lbs",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 25,
+      "unit": "gal",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "sleeps",
+      "value": "2 (4 w/ optional LVT1-POP pop-top)",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03",
+      "note": "Standard sleeps 2; optional integrated LVT1-POP rooftop pop-top loft expands sleeping capacity to 4."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "AquaHaven expandable enclosed wet bath with Thetford electric-flush 4.7-gallon cassette toilet",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "showerNote",
+      "value": "AquaHaven expandable wet bath swings open for wider showering space and folds flat to widen the aisle",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 34,
+      "unit": "gal",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 23,
+      "unit": "gal",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "cassetteToiletGal",
+      "value": 4.7,
+      "unit": "gal",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "battery",
+      "value": "8.4 kWh 51V Lithionics lithium (8,448 Wh)",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "inverter",
+      "value": "3,000W Lithionics pure sine wave inverter",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "solar",
+      "value": "Merlin rooftop solar array w/ dedicated 51V charging",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "20,000 BTU quiet under-chassis split A/C (roof kept clear for solar/pop-top)",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "winter",
+      "value": "Diesel hydronic cabin & water heat; internal water lines; heated 51V lithium",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "warranty",
+      "value": "1-year Grand Design limited base warranty; 3-year limited structural warranty",
+      "sourceUrl": "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Grand Design's flagship Ford Transit 350HD AWD Class B combining an 8.4 kWh 51V Lithionics bank, 20,000 BTU under-chassis split A/C (leaving the roof clean for Merlin solar or the optional LVT1-POP 4-sleeper pop-top), 34 gallons of fresh water, diesel hydronic heat, and the AquaHaven expandable wet bath with a 4.7-gallon Thetford cassette toilet."
+}

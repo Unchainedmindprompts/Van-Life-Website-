@@ -79,7 +79,7 @@ test("trust anchor pages /about, /contact, and /privacy each carry >= 500 chars 
   }
 });
 
-test("stripInlineMarkdown cleans all FAQ answers across 23 blog posts and 14 model guides", () => {
+test("stripInlineMarkdown cleans all FAQ answers across 23 blog posts and 19 model guides", () => {
   const rawMdLinkRe = /\[[^\]]+\]\([^)]+\)/;
   const rawBoldRe = /\*\*[^*\n]+\*\*/;
 
@@ -147,7 +147,7 @@ test("stripInlineMarkdown cleans all FAQ answers across 23 blog posts and 14 mod
     }
   }
 
-  assert.equal(modelPages.length, 14);
+  assert.equal(modelPages.length, 19);
   for (const model of modelPages) {
     for (const faq of model.faqs) {
       const cleanedQ = stripInlineMarkdown(faq.question);
@@ -188,9 +188,21 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    58,
-    `expected 58 prerendered HTML pages, found ${htmlFiles.length}`
+    63,
+    `expected 63 prerendered HTML pages, found ${htmlFiles.length}`
   );
+  for (const transitSlug of [
+    "thor-palladium",
+    "pleasure-way-ontour-22",
+    "grand-design-lineage-vt",
+    "entegra-expanse",
+    "coachmen-beyond",
+  ]) {
+    assert.ok(
+      htmlFiles.some((f) => f.endsWith(`${transitSlug}.html`)),
+      `expected prerendered models/${transitSlug}.html in .next/server/app`
+    );
+  }
   assert.ok(
     htmlFiles.some((f) => f.endsWith("systems.html")),
     "expected prerendered systems.html in .next/server/app"
@@ -540,7 +552,7 @@ test("modelPages hub-to-spoke internal linking covers core sleeping & comparison
   const validSlugs = new Set(posts.map((p) => p.slug));
   const inboundCounts = new Map();
 
-  assert.equal(modelPages.length, 14);
+  assert.equal(modelPages.length, 19);
   for (const model of modelPages) {
     assert.ok(
       Array.isArray(model.relatedSlugs) && model.relatedSlugs.length >= 4,

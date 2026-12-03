@@ -48,7 +48,7 @@ export const MARKET: MarketBrand[] = [
       { id: "thor-rize", name: "Rize", chassis: "ProMaster" },
       { id: "thor-sequence", name: "Sequence", chassis: "ProMaster", verified: true },
       { id: "thor-tellaro", name: "Tellaro", chassis: "ProMaster", verified: true },
-      { id: "thor-palladium", name: "Palladium", chassis: "Transit" },
+      { id: "thor-palladium", name: "Palladium", chassis: "Transit", verified: true },
       { id: "thor-talavera", name: "Talavera", chassis: "Transit" },
       { id: "thor-sanctuary", name: "Sanctuary", chassis: "Sprinter" },
       { id: "thor-tranquility", name: "Tranquility", chassis: "Sprinter" },
@@ -59,7 +59,7 @@ export const MARKET: MarketBrand[] = [
     url: "https://www.coachmenrv.com",
     type: "factory",
     models: [
-      { id: "coachmen-beyond", name: "Beyond", chassis: "Transit" },
+      { id: "coachmen-beyond", name: "Beyond", chassis: "Transit", verified: true },
       { id: "coachmen-galleria", name: "Galleria", chassis: "Sprinter", verified: true },
       { id: "coachmen-nova", name: "Nova", chassis: "ProMaster", verified: true },
       { id: "coachmen-pixel", name: "Pixel" },
@@ -95,7 +95,15 @@ export const MARKET: MarketBrand[] = [
     models: [
       { id: "entegra-ethos", name: "Ethos" },
       { id: "entegra-launch", name: "Launch", chassis: "Sprinter" },
-      { id: "entegra-expanse", name: "Expanse", chassis: "Transit" },
+      { id: "entegra-expanse", name: "Expanse", chassis: "Transit", verified: true },
+    ],
+  },
+  {
+    brand: "Grand Design",
+    url: "https://www.granddesignrv.com",
+    type: "factory",
+    models: [
+      { id: "grand-design-lineage-vt", name: "Lineage Series VT", chassis: "Transit", verified: true },
     ],
   },
   {
@@ -124,8 +132,8 @@ export const MARKET: MarketBrand[] = [
     models: [
       { id: "pleasure-way-plateau", name: "Plateau" },
       { id: "pleasure-way-ascent", name: "Ascent" },
-      { id: "pleasure-way-ontour-20", name: "Ontour 2.0" },
-      { id: "pleasure-way-ontour-22", name: "Ontour 2.2" },
+      { id: "pleasure-way-ontour-20", name: "Ontour 2.0", chassis: "Transit" },
+      { id: "pleasure-way-ontour-22", name: "Ontour 2.2", chassis: "Transit", verified: true },
       { id: "pleasure-way-lexor", name: "Lexor" },
     ],
   },

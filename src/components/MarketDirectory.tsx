@@ -79,7 +79,7 @@ export default function MarketDirectory({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filter 81 Class B models by brand or name (e.g., Revel, Storyteller, Sportsmobile, Transit)…"
+              placeholder="Filter 82 Class B models by brand or name (e.g., Revel, Storyteller, Grand Design, Transit)…"
               className="w-full bg-sand-100 border border-sand-400 rounded-lg px-4 py-2.5 text-sm text-charcoal-950 font-medium placeholder:text-charcoal-600/70 focus:border-earth-700 focus:outline-none"
             />
           </label>
@@ -127,8 +127,8 @@ export default function MarketDirectory({
             </span>
             {(
               [
-                { id: "all", label: "All (81)" },
-                { id: "verified", label: "Full Guide (12)" },
+                { id: "all", label: "All (82)" },
+                { id: "verified", label: `Full Guide (${verifiedIds.length})` },
                 { id: "awd", label: "AWD / 4x4 Verified" },
                 { id: "factory", label: "Factory" },
                 { id: "builder", label: "Builders" },
@@ -168,7 +168,7 @@ export default function MarketDirectory({
             No Class B models match that filter combination.
           </p>
           <p className="text-charcoal-600 text-sm mb-4">
-            Try clearing the chassis or search filter to browse the full 81-van
+            Try clearing the chassis or search filter to browse the full 82-van
             ledger.
           </p>
           <button
@@ -176,7 +176,7 @@ export default function MarketDirectory({
             onClick={resetFilters}
             className="px-5 py-2.5 font-display font-bold text-xs tracking-widest uppercase bg-charcoal-950 hover:bg-earth-800 text-sand-100 rounded-lg transition-colors"
           >
-            Show All 81 Models
+            Show All 82 Models
           </button>
         </div>
       ) : (

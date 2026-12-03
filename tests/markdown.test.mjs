@@ -32,11 +32,11 @@ const ALL_INDEXABLE_ROUTES = [
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 58 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 63 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    58,
-    "expected 58 indexable routes (13 core/marketplace/systems/builders/trust + 14 models + 8 builders + 23 blog posts)"
+    63,
+    "expected 63 indexable routes (13 core/marketplace/systems/builders/trust + 19 models + 8 builders + 23 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -74,6 +74,8 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/models/winnebago-revel.md",
     "/models/remote-vans-t45.md",
     "/models/remote-vans-oasis.md",
+    "/models/grand-design-lineage-vt.md",
+    "/models/pleasure-way-ontour-22.md",
     "/blog/revel-vs-travato.md",
   ]) {
     assert.equal(isNegotiablePath(mirror), true, `${mirror} must be negotiable`);

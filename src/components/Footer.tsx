@@ -9,7 +9,7 @@ const NAVIGATE_LINKS = [
   { href: "/systems", label: "Van Systems & Hardware" },
   { href: "/systems/off-grid-power-kits", label: "48V Power Kits & A/C Sizer" },
   { href: "/builders", label: "PNW Custom Builders (ID/WA/OR)" },
-  { href: "/market", label: "All Vans (81-Model Index)" },
+  { href: "/market", label: "All Vans (82-Model Index)" },
   { href: "/find-my-van", label: "Find My Van Quiz" },
   { href: "/blog", label: "Guides & Reviews" },
   { href: "/about", label: "About Mark & Verification" },

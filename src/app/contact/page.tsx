@@ -150,7 +150,7 @@ export default function ContactPage() {
                       href="/market"
                       className="text-earth-400 underline hover:text-earth-300"
                     >
-                      81-Model Market Index
+                      82-Model Market Index
                     </Link>
                   </li>
                 </ul>

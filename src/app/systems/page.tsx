@@ -38,7 +38,7 @@ const SUBSYSTEM_GUIDES = [
     eyebrow: "Thermal & Four-Season Plumbing",
     title: "Winter & Hydronic Heating Systems",
     summary:
-      "Compare Timberline and Rixen diesel hydronic systems, Truma Combi LP/gas units, 12V heated tanks, and in-cabin fresh water placement across all 14 verified Class B models.",
+      "Compare Timberline and Rixen diesel hydronic systems, Truma Combi LP/gas units, 12V heated tanks, and in-cabin fresh water placement across all 19 verified Class B models.",
     href: "/blog/best-class-b-vans-for-winter",
     cta: "Read Winter Hardware Ledger",
   },
@@ -160,7 +160,7 @@ export default function SystemsHubPage() {
               href="/compare"
               className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950/80 hover:bg-charcoal-800 border border-sand-200/45 text-sand-100 rounded-lg transition-colors backdrop-blur-xs"
             >
-              Compare 14 Factory Class B Vans &rarr;
+              Compare 19 Factory Class B Vans &rarr;
             </Link>
           </div>
         </PageHeroBanner>
@@ -294,7 +294,7 @@ export default function SystemsHubPage() {
                 href="/compare"
                 className="px-5 py-3 rounded-lg bg-earth-600 hover:bg-earth-500 text-sand-100 font-display text-xs font-bold tracking-wider uppercase transition-colors"
               >
-                Compare 14 Vans &rarr;
+                Compare 19 Vans &rarr;
               </Link>
               <Link
                 href="/builders"

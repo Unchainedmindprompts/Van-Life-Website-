@@ -1,0 +1,179 @@
+{
+  "model": "pleasure-way-ontour-22",
+  "name": "Ontour 2.2",
+  "builder": "Pleasure-Way",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-03",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Ford Transit 350HD, 148\" EXT DRW, High Roof AWD",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "AWD · 3.5L EcoBoost V6 twin-turbo gas (310 hp / 400 lb-ft), 10-speed SelectShift automatic",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 207995,
+      "unit": "USD",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03",
+      "note": "Pleasure-Way published USD starting MSRP for the Ontour 2.2 AWD."
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "21' 10\"",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "10' 0\"",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 6\"",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 11000,
+      "unit": "lbs",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 25,
+      "unit": "gal",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "sleeps",
+      "value": 2,
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03",
+      "note": "Power rear memory-foam sofa converts into a queen bed for two."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Private enclosed wet bath with shower and porcelain flush toilet to an 11-gallon black tank",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 28.2,
+      "unit": "gal",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 15,
+      "unit": "gal",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "blackWaterGal",
+      "value": 11,
+      "unit": "gal",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "battery",
+      "value": "460Ah Eco-Ion self-heating LiFePO4 (~5.9 kWh)",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "batteryWarranty",
+      "value": "5 years",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "inverter",
+      "value": "3,000W Xantrex Freedom XC Pro inverter/charger",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "solar",
+      "value": "300W rooftop solar w/ MPPT controller",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "Low-profile rooftop air conditioner",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "winter",
+      "value": "Truma VarioHeat furnace & AquaGo instant water heater; self-heating Eco-Ion lithium bank",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    },
+    {
+      "attribute": "warranty",
+      "value": "5-year / 60,000-mile Pleasure-Way coach warranty",
+      "sourceUrl": "https://pleasureway.com/models/ontour-2-2/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-03"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Hand-crafted Ford Transit 350HD 148\" EXT DRW AWD touring coach backed by the longest factory coach warranty in Starry Van's 19-model verified pool (5 years / 60,000 miles), paired with a 460Ah (~5.9 kWh) self-heating Eco-Ion LiFePO4 bank, 3,000W Xantrex inverter, 300W solar, and 6' 6\" standing headroom."
+}

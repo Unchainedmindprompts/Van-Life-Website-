@@ -6,9 +6,9 @@ import { COMPARE_PROFILES } from "../src/lib/compare-data.ts";
 
 const ROOT = process.cwd();
 
-test("all 14 COMPARE_PROFILES explicitly state tonnage and roof configuration in both van.chassis and specs.chassis.text", () => {
-  assert.equal(COMPARE_PROFILES.length, 14);
-  const tonnageRe = /\b(2500|3500XD|3500\s*EXT|3500)\b/;
+test("all 19 COMPARE_PROFILES explicitly state tonnage and roof configuration in both van.chassis and specs.chassis.text", () => {
+  assert.equal(COMPARE_PROFILES.length, 19);
+  const tonnageRe = /\b(2500|3500XD|3500\s*EXT|3500|350HD|350)\b/;
   const roofRe = /(High Roof|Pop-Top)/i;
 
   for (const p of COMPARE_PROFILES) {
@@ -81,6 +81,24 @@ test("all 6 Sprinter 2500 144\" AWD models share identical specs.chassis.text an
     1,
     `Expected all 5 Ram ProMaster FWD models to share 1 canonical specs.drivetrain.text, found: ${[...promasterDrives].join(" | ")}`
   );
+
+  const transitAwdIds = [
+    "thor-palladium",
+    "pleasure-way-ontour-22",
+    "grand-design-lineage-vt",
+    "entegra-expanse",
+    "coachmen-beyond",
+  ];
+  const transitDrives = new Set(
+    transitAwdIds.map(
+      (id) => COMPARE_PROFILES.find((p) => p.van.id === id)?.specs.drivetrain.text
+    )
+  );
+  assert.equal(
+    transitDrives.size,
+    1,
+    `Expected all 5 Ford Transit AWD models to share 1 canonical specs.drivetrain.text, found: ${[...transitDrives].join(" | ")}`
+  );
 });
 
 test("zero specs.*.text strings contain duplicate trailing units or bare drivetrain stubs", () => {
@@ -110,7 +128,7 @@ test("zero specs.*.text strings contain duplicate trailing units or bare drivetr
   }
 });
 
-test("exteriorHeight is populated on all 10 OEM-published models and core platform specs are populated across all 14 models", () => {
+test("exteriorHeight is populated on all 15 OEM-published models and core platform specs are populated across all 19 models", () => {
   const publishedHeightIds = [
     "winnebago-revel",
     "winnebago-travato",
@@ -122,6 +140,11 @@ test("exteriorHeight is populated on all 10 OEM-published models and core platfo
     "grech-terreno",
     "airstream-interstate-24glx",
     "storyteller-overland-mode",
+    "thor-palladium",
+    "pleasure-way-ontour-22",
+    "grand-design-lineage-vt",
+    "entegra-expanse",
+    "coachmen-beyond",
   ];
 
   for (const id of publishedHeightIds) {

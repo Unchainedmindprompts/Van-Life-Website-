@@ -130,7 +130,7 @@ function nextStepFooter(): string {
     `- **List a Van or Builder Slot (1200×1200 Spec Card):** [${ORIGIN}/sell](${ORIGIN}/sell)`,
     `- **Interactive Side-by-Side Spec Engine:** [${ORIGIN}/compare](${ORIGIN}/compare) (supports \`?vans=slugA,slugB[,slugC]\`)`,
     `- **8-Question Class B Match Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
-    `- **81-Model Class B Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
+    `- **82-Model Class B Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
     `- **Contact ${BUSINESS.founder.name}:** [${ORIGIN}/contact](${ORIGIN}/contact) (${BUSINESS.email})`,
     `- **LLM Directories & Manifest:** [${ORIGIN}/llms.txt](${ORIGIN}/llms.txt) · [${ORIGIN}/llms-full.txt](${ORIGIN}/llms-full.txt) · [${ORIGIN}/.well-known/agent.json](${ORIGIN}/.well-known/agent.json)`,
   ].join("\n");
@@ -151,7 +151,7 @@ function renderNotFoundMarkdown(requestedPath: string): {
     `- **Pacific Northwest Custom Builders & Outfitters:** [${ORIGIN}/builders](${ORIGIN}/builders)`,
     `- **List a Van or Custom Build Slot:** [${ORIGIN}/sell](${ORIGIN}/sell)`,
     `- **Compare Class B Vans Side-by-Side:** [${ORIGIN}/compare](${ORIGIN}/compare)`,
-    `- **81-Model Class B Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
+    `- **82-Model Class B Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
     `- **8-Question Find My Van Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
     `- **Guides, Reviews & Buying Advice:** [${ORIGIN}/blog](${ORIGIN}/blog)`,
     `- **About & Verification Rules:** [${ORIGIN}/about](${ORIGIN}/about)`,
@@ -317,7 +317,7 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
       body: frontmatter(
         {
           title:
-            "Every Class B Camper Van You Can Buy (81-Model Market Index) | Starry Van",
+            "Every Class B Camper Van You Can Buy (82-Model Market Index) | Starry Van",
           description: `${MODEL_COUNT} current Class B models across ${BRAND_COUNT} factory brands and custom builders, including ${VERIFIED_COUNT} full fact-checked model dossiers.`,
           canonical: `${ORIGIN}/market`,
         },
@@ -828,10 +828,10 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           `- **[Verified 48V & 12V Off-Grid Power Kits Ledger](${ORIGIN}/systems/off-grid-power-kits):** Side-by-side specification matrix and interactive load calculator comparing ${POWER_KITS.length} verified kits (EcoFlow Gen 2 5kWh & 15kWh, BLUETTI RV5 48V, Victron MultiPlus-II 48V + Epoch 100Ah, Epoch 12V 460Ah, and Battle Born GC3 270Ah heated).`,
           "",
           "## Core Subsystem Engineering Guides",
-          `- **[Winter & Hydronic Heating Systems](${ORIGIN}/blog/best-class-b-vans-for-winter):** Timberline & Rixen hydronic heat, heated tanks, and four-season hardware across 14 verified Class B vans.`,
-          `- **[Garage Roof-Clearance & DC A/C Heights](${ORIGIN}/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth):** Verified 9' 0" to 10' 1" exterior heights and 12-ft RV shop depth math.`,
+          `- **[Winter & Hydronic Heating Systems](${ORIGIN}/blog/best-class-b-vans-for-winter):** Timberline & Rixen hydronic heat, heated tanks, and four-season hardware across 19 verified Class B vans.`,
+          `- **[Garage Roof-Clearance & DC A/C Heights](${ORIGIN}/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth):** Verified 9' 0" to 10' 4" exterior heights and 12-ft RV shop depth math.`,
           `- **[Sprinter Suspension, Sway & Stage Kits](${ORIGIN}/blog/storyteller-overland-mode-suspension):** Stock Sprinter dampers vs. Van Compass 4.3, Agile Offroad RIP, and Storyteller MODE.`,
-          `- **[Fresh, Gray & Cassette Water Math](${ORIGIN}/blog/class-b-fresh-water-capacity-compared):** Verified tank sizes from 18 gal to 37 gal across 14 factory models.`,
+          `- **[Fresh, Gray & Cassette Water Math](${ORIGIN}/blog/class-b-fresh-water-capacity-compared):** Verified tank sizes from 18 gal to 37 gal across 19 factory models.`,
           "",
           nextStepFooter(),
         ].join("\n")

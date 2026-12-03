@@ -252,7 +252,7 @@ export default function ComparePage() {
               href="/market"
               className="text-earth-400 underline hover:text-earth-300"
             >
-              browse all 81 Class B vans in the Market Index
+              browse all 82 Class B vans in the Market Index
             </Link>
             .
           </p>
