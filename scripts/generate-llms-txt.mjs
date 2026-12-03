@@ -6,7 +6,10 @@ import { vans } from "../src/lib/vans.ts";
 import { modelPages } from "../src/lib/model-pages.ts";
 import { BUILDERS } from "../src/lib/builders.ts";
 import { POWER_KITS } from "../src/lib/power-kits.ts";
-import { SUSPENSION_KITS } from "../src/lib/suspension-kits.ts";
+import {
+  FOUNDER_SUSPENSION_CASE_STUDY,
+  SUSPENSION_KITS,
+} from "../src/lib/suspension-kits.ts";
 import { posts } from "../src/lib/posts.ts";
 import {
   MODEL_COUNT,
@@ -138,6 +141,12 @@ const llmsFullTxt = [
     "",
   ]),
   `## Complete ${SUSPENSION_KITS.length}-Kit Van Suspension, Anti-Sway & Wheel Ledger (${ORIGIN}/systems/van-suspension)`,
+  `### Founder First-Party Before & After Case Study: ${FOUNDER_SUSPENSION_CASE_STUDY.vehicleTitle}`,
+  `- **Verdict:** ${FOUNDER_SUSPENSION_CASE_STUDY.verdict}`,
+  ...FOUNDER_SUSPENSION_CASE_STUDY.gallery.map(
+    (p) => `- **${p.badge}:** ${p.title} — ${p.caption} (${ORIGIN}${p.src})`
+  ),
+  "",
   ...SUSPENSION_KITS.flatMap((k) => [
     `### ${k.name}`,
     `- **Chassis Fitment:** ${k.platformFit}`,

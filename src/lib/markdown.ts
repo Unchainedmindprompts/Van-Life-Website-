@@ -927,6 +927,13 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           `- **Total Hardware Band:** ${FOUNDER_SUSPENSION_CASE_STUDY.totalHardwareBand}`,
           `- **Verdict:** ${FOUNDER_SUSPENSION_CASE_STUDY.verdict}`,
           "",
+          "### First-Party Owner Before, After & Wheel-Well Install Photos",
+          "",
+          ...FOUNDER_SUSPENSION_CASE_STUDY.gallery.map(
+            (p) =>
+              `- **${p.badge} — ${p.title}:** ${p.caption} ([Photo](${ORIGIN}${p.src}))`
+          ),
+          "",
           "## 6 Verified Suspension & Wheel Upgrade Paths Side by Side",
           "",
           "| Upgrade Path | Brand | Chassis Fitment | Lift Impact | Core Hardware | Parts / Installed Est. |",

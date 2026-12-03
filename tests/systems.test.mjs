@@ -194,6 +194,13 @@ test("prerendered /systems and /systems/off-grid-power-kits preserve #organizati
 test("all 6 verified suspension kits, Founder case study, and partner links validate cleanly", () => {
   assert.equal(SUSPENSION_KITS.length, 6);
   assert.equal(FOUNDER_SUSPENSION_CASE_STUDY.installedHardware.length, 3);
+  assert.equal(FOUNDER_SUSPENSION_CASE_STUDY.gallery.length, 4);
+  for (const photo of FOUNDER_SUSPENSION_CASE_STUDY.gallery) {
+    assert.ok(
+      fs.existsSync(path.join(ROOT, "public", photo.src)),
+      `Missing Founder case study image public${photo.src}`
+    );
+  }
   assert.equal(SUSPENSION_FAQS.length, 6);
   assert.ok(SUSPENSION_CITATIONS.length >= 5);
 

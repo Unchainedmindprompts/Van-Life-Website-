@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { posts } from "@/lib/posts";
@@ -18,6 +19,7 @@ import {
 import RichText from "@/components/RichText";
 import PowerSystemSizer from "@/components/PowerSystemSizer";
 import SuspensionMatcher from "@/components/SuspensionMatcher";
+import { FOUNDER_SUSPENSION_CASE_STUDY } from "@/lib/suspension-kits";
 import { stripInlineMarkdown } from "@/lib/text-utils";
 
 export function generateStaticParams() {
@@ -462,7 +464,72 @@ export default async function BlogPostPage({
                   <PowerSystemSizer compact />
                 )}
                 {post.slug === "storyteller-overland-mode-suspension" &&
-                  i === 0 && <SuspensionMatcher compact />}
+                  i === 0 && (
+                    <div className="my-10 space-y-6">
+                      <section
+                        aria-label="Founder Sprinter 3500 Before and After Suspension Comparison"
+                        className="rounded-xl border border-charcoal-700 bg-charcoal-800/80 p-5"
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+                          <div>
+                            <p className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-earth-400">
+                              First-Party Owner Proof · 2013 Sprinter 3500 EXT
+                            </p>
+                            <h2 className="font-display font-black text-lg sm:text-xl text-sand-100 mt-0.5">
+                              Before vs. After: Agile Bilstein Front Coilovers,
+                              Fox 2.5 Rear Shocks &amp; Method 901 Wheels
+                            </h2>
+                          </div>
+                          <Link
+                            href="/systems/van-suspension#founder-case-study"
+                            className="text-xs font-display font-bold uppercase tracking-wider text-earth-400 underline hover:text-earth-300 shrink-0"
+                          >
+                            4-Photo Install Case Study &rarr;
+                          </Link>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          {FOUNDER_SUSPENSION_CASE_STUDY.gallery
+                            .slice(0, 2)
+                            .map((photo) => (
+                              <figure
+                                key={photo.id}
+                                className="rounded-lg overflow-hidden border border-charcoal-700 bg-charcoal-900"
+                              >
+                                <div className="relative aspect-video">
+                                  <Image
+                                    src={photo.src}
+                                    alt={photo.alt}
+                                    fill
+                                    className="object-cover"
+                                    sizes="(max-width: 640px) 100vw, 50vw"
+                                  />
+                                  <span
+                                    className={`absolute top-2.5 left-2.5 rounded px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider ${
+                                      photo.id === "after"
+                                        ? "bg-forest-900 text-sand-100"
+                                        : "bg-charcoal-950/90 text-sand-200"
+                                    }`}
+                                  >
+                                    {photo.id === "before"
+                                      ? "Before · Stock"
+                                      : "After · +1.5\"–2\" Front"}
+                                  </span>
+                                </div>
+                                <figcaption className="p-3 text-xs text-sand-300 leading-relaxed">
+                                  <strong className="text-sand-100 block mb-0.5">
+                                    {photo.title}
+                                  </strong>
+                                  {photo.caption}
+                                </figcaption>
+                              </figure>
+                            ))}
+                        </div>
+                      </section>
+
+                      <SuspensionMatcher compact />
+                    </div>
+                  )}
               </div>
             ))}
           </article>

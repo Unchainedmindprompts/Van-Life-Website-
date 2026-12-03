@@ -42,11 +42,22 @@ export interface SuspensionKit {
   keySpecs: string[];
 }
 
+export interface FounderCaseStudyPhoto {
+  id: "before" | "after" | "knuckle" | "perch";
+  badge: string;
+  title: string;
+  src: string;
+  alt: string;
+  caption: string;
+  aspectClass: string;
+}
+
 export interface FounderCaseStudy {
   vehicleTitle: string;
   photoSrc: string;
   photoAlt: string;
   photoCaption: string;
+  gallery: FounderCaseStudyPhoto[];
   lengthAndWeight: string;
   beforeSymptoms: string[];
   installedHardware: {
@@ -63,16 +74,62 @@ export interface FounderCaseStudy {
 export const FOUNDER_SUSPENSION_CASE_STUDY: FounderCaseStudy = {
   vehicleTitle:
     "Mark's 24' 2\" 2013 Mercedes-Benz Sprinter 3500 170\" EXT 2WD Dually (DRW) Sportsmobile",
-  photoSrc: "/DSC_0795.jpeg",
+  photoSrc:
+    "/images/suspension/sprinter-3500-after-agile-coilover-method-901-golden-hour.webp",
   photoAlt:
-    "Mark Abplanalp's white 2013 Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile fitted with matte-black Method 901 dually wheels, rooftop cargo box, and rear hitch mountain bike rack at camp",
+    "After upgrade at golden hour: Mark Abplanalp's 2013 Sprinter 3500 170 EXT Sportsmobile lifted ~1.5 to 2 inches up front with Agile Bilstein coilovers visible in the front wheel well, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels",
   photoCaption:
-    "Real-world loaded touring geometry: 24' 2\" extended Sprinter 3500 DRW carrying rooftop A/C, Thule cargo box, full conversion cabinetry, and two hitch-mounted mountain bikes behind the rear axle.",
+    "After upgrade at golden hour: ~1.5\"–2.0\" higher front stance erasing factory nose-down rake, silver Agile coilover spring visible above the front tire, matte-black Method 901 dually wheels, and better ground clearance on rutted camp pullouts.",
+  gallery: [
+    {
+      id: "before",
+      badge: "BEFORE · Stock Suspension",
+      title:
+        "Stock Sprinter 3500 Suspension & Silver Steel Dually Wheels — Factory Nose-Down Rake",
+      src: "/images/suspension/sprinter-3500-before-stock-suspension-steel-wheels.webp",
+      alt: "Before upgrade: 2013 Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile on stock suspension and silver 18-hole steel dually wheels showing low front fender gap and nose-down rake",
+      caption:
+        "Stock 2013 Sprinter 3500 stance on silver 18-hole OEM steel dually wheels: noticeably tucked front fender clearance, nose-down rake, and soft commercial damping that swayed in semi crosswinds and angled driveways.",
+      aspectClass: "aspect-video",
+    },
+    {
+      id: "after",
+      badge: "AFTER · Agile Coilovers + Fox 2.5 + Method 901",
+      title:
+        "Higher Ride Height (+1.5\"–2.0\" Front), Better Ground Clearance & Zero Sway",
+      src: "/images/suspension/sprinter-3500-after-agile-coilover-method-901-golden-hour.webp",
+      alt: "After upgrade at golden hour: 2013 Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile with raised front stance, visible silver Agile coilover spring above the front tire, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels",
+      caption:
+        "Same van after installing Agile Bilstein B6 front coilovers, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels + AT tires. Look inside the front wheel well: the silver Agile helper coilover spring is clearly visible above the tire, erasing factory nose-down sag and opening front and rocker ground clearance.",
+      aspectClass: "aspect-video",
+    },
+    {
+      id: "knuckle",
+      badge: "INSTALL CLOSE-UP 1 · Lower Mount",
+      title: "Yellow Bilstein B6 Heavy-Duty Front Strut & Knuckle Mount",
+      src: "/images/suspension/agile-bilstein-b6-front-coilover-knuckle-install.webp",
+      alt: "Close-up inside the Sprinter 3500 front wheel well showing the yellow Bilstein B6 heavy-duty strut bolted to the steering knuckle beside the sway-bar end link and lower coilover boot",
+      caption:
+        "Heavy-duty yellow Bilstein B6 monotube strut bolted directly into the Sprinter 3500 steering knuckle beside the factory sway-bar end link, replacing the soft OEM twin-tube front damper.",
+      aspectClass: "aspect-[4/3]",
+    },
+    {
+      id: "perch",
+      badge: "INSTALL CLOSE-UP 2 · Upper Spring Perch",
+      title: "Silver Agile Offroad Helper Coilover Spring in Upper Strut Perch",
+      src: "/images/suspension/agile-front-coilover-spring-upper-perch.webp",
+      alt: "Close-up of the silver Agile Offroad helper coilover spring seated cleanly inside the upper Sprinter strut perch over the Bilstein B6 chrome piston shaft",
+      caption:
+        "The silver Agile Offroad helper coilover spring seated in the upper strut tower perch—unloading the tired factory transverse composite leaf spring to deliver ~1.5\"–2.0\" of front ride-height gain and stop nose dive.",
+      aspectClass: "aspect-[4/3]",
+    },
+  ],
   lengthAndWeight: "24' 2\" extended wheelbase · 11,030-lb 3500 DRW chassis",
   beforeSymptoms: [
+    "Factory nose-down rake and tucked front wheel-well clearance that felt low on rutted gravel pullouts and campground approaches",
     "Sharp interstate crosswind push and lane-tracking corrections whenever passing 18-wheelers on I-90 through North Idaho and Montana",
-    "Slow, unsettling side-to-side 'boat rocking' (head toss) entering angled driveways, fuel-station aprons, and uneven campground pads",
-    "Narrow factory steel dually wheels flexing tall LT sidewalls under permanent rooftop A/C + rear bike-rack leverage",
+    "Slow, unsettling side-to-side 'boat rocking' (head toss) entering angled driveways, fuel-station aprons, and uneven pads",
+    "Narrow factory 18-hole steel dually wheels flexing tall LT sidewalls under permanent rooftop A/C + rear bike-rack leverage",
   ],
   installedHardware: [
     {
@@ -80,7 +137,7 @@ export const FOUNDER_SUSPENSION_CASE_STUDY: FounderCaseStudy = {
       product: "Agile Offroad Front Coilover Bilstein Struts (Sprinter 2WD)",
       priceNote: "From $1,008.67 / pair",
       engineeringRole:
-        "Wraps a custom-rate coilover helper spring around a heavy-duty yellow Bilstein B6 monotube strut to unload the tired factory transverse composite front leaf spring and stop nose dive.",
+        "Wraps a custom-rate silver coilover helper spring around a heavy-duty yellow Bilstein B6 monotube strut—unloading the tired transverse composite front leaf to raise front ride height ~1.5\"–2.0\", erase nose-down rake, and stop dive.",
       partnerKey: "agile-bilstein-2wd-fox25",
     },
     {
@@ -97,21 +154,21 @@ export const FOUNDER_SUSPENSION_CASE_STUDY: FounderCaseStudy = {
         "Method Race Wheels 901 Van Dually — Matte Black (16×5.5 | 6×205 | Sprinter)",
       priceNote: "$359 / wheel ($1,436–$2,154 set of 4–6 before tires)",
       engineeringRole:
-        "3,000–3,300 lb load-rated A356-T6 cast aluminum dually wheels engineered for Sprinter 3500 hubs, stiffening lateral tire support and cleaning up steering feel without spacers.",
+        "3,000–3,300 lb load-rated A356-T6 cast aluminum dually wheels engineered for Sprinter 3500 hubs, paired with AT tires to stiffen lateral sidewall support and improve clearance.",
       partnerKey: "method-901-703-van-wheels",
     },
   ],
   totalHardwareBand:
     "~$1,559 shocks/struts + $1,436–$2,154 Method 901 wheels (before tires & install labor) — vs. $7,500+ full desert rally lift kits",
   verdict:
-    "Transformed highway lane tracking and interstate ride comfort while eliminating side-to-side driveway swaying—without adding unnecessary off-road lift height that would eat into shop door clearance.",
+    "Delivered ~1.5\"–2.0\" higher front ride height (erasing factory nose-down sag), noticeably better front and rocker ground clearance on rutted camp pullouts, smoother highway ride comfort, and zero side-to-side swaying—while clearing a 12-ft RV shop door easily (owners with tight 10-ft doors should measure carefully since overall roof height rises ~1.5\"+).",
 };
 
 export const SUSPENSION_KITS: SuspensionKit[] = [
   {
     slug: "agile-2wd-dually-highway-stack",
     name: "Agile Offroad Bilstein B6 Front Coilovers + Tuned Fox 2.5 Rear Shocks",
-    shortName: "Agile 2WD / Dually Highway Stack",
+    shortName: "Agile 2WD / Dually Coilover + Fox 2.5 Stack",
     brand: "Agile Offroad",
     brandUrl: "https://agileoffroad.com/",
     partnerKey: "agile-bilstein-2wd-fox25",
@@ -119,27 +176,27 @@ export const SUSPENSION_KITS: SuspensionKit[] = [
       "https://agileoffroad.com/products/agile-fox-2-5-rear-shocks-mercedes-sprinter-3500-rv-class-c",
     platformFit: "Sprinter 2500 & 3500 2WD / DRW (NCV3 & VS30)",
     chassisKeys: ["sprinter-3500-drw", "sprinter-2500-2wd"],
-    categoryLabel: "Highway Anti-Sway · Zero Lift Penalty",
+    categoryLabel: "Highway Anti-Sway + Front Level Lift",
     founderTested: true,
-    liftInchesMax: 0.75,
-    liftLabel: "~0.5\"–1.0\" front level recovery (no rear lift)",
-    dampingLabel: "Custom-valved Bilstein B6 front + Fox 2.5 monotube rear",
+    liftInchesMax: 1.75,
+    liftLabel: "~1.5\"–2.0\" front lift (erases stock nose-down rake)",
+    dampingLabel: "Custom-valved Bilstein B6 coilover front + Fox 2.5 monotube rear",
     partsLowUsd: 1558,
     partsHighUsd: 1950,
     partsDisplay: "$1,558–$1,950 parts",
     installedDisplay: "~$2,400–$3,100 installed",
     summary:
-      "The exact highway-stability stack running on Mark's 24' 2\" Sprinter 3500 EXT Sportsmobile. Pairs Agile's front Bilstein B6 coilover strut kit with large-body Fox 2.5 rear shocks tuned for heavy 10,000+ lb Class B weights.",
+      "The exact upgrade stack running on Mark's 24' 2\" Sprinter 3500 EXT Sportsmobile. Pairs Agile's front Bilstein B6 coilover strut kit with large-body Fox 2.5 rear shocks—raising front ride height ~1.5\"–2.0\", improving ground clearance, and eliminating crosswind sway.",
     bestFor:
-      "2WD & 3500 dually touring Sprinters (Coachmen Galleria 2WD, older Sportsmobiles, Class B tourers) fighting semi-truck crosswind push and driveway head-toss without wanting a tall off-road lift.",
+      "2WD & 3500 dually touring Sprinters (Coachmen Galleria 2WD, older Sportsmobiles, Class B tourers) wanting higher front ground clearance, smoother interstate tracking, and zero driveway head-toss without paying $7,500+ for a desert rally kit.",
     factoryCrossRef:
       "Direct bolt-on upgrade for Coachmen Galleria RWD, Sprinter 3500 touring rigs, and 2WD custom builds",
     honestTradeoff:
-      "Retains your factory rear leaf springs. If your rear leaves are already flattened onto the bump stops from heavy rear water/battery loads, budget for replacement leaf springs or SumoSprings.",
+      "Raises front and overall roof height by ~1.5\"+ (measure tight 10-ft garage doors carefully; 12-ft RV shop doors clear easily) and retains factory rear leaf springs—if your rear leaves already sag onto the bump stops, add leaf springs.",
     keySpecs: [
-      "Agile Bilstein B6 front coilovers unload sagging composite front leaf",
-      "2.5-inch Fox smooth-body rear shocks resist heat fade on long passes",
-      "Preserves stock roof clearance for tight 10-ft garage doors",
+      "Agile Bilstein B6 front coilovers erase factory nose-down rake (+1.5\"–2.0\" front ride height)",
+      "Noticeably better front & rocker ground clearance on rutted camp pullouts",
+      "2.5-inch Fox smooth-body rear shocks kill side-to-side sway and resist heat fade",
       "No external click-knobs to adjust or corrode in winter road salt",
     ],
   },
@@ -553,7 +610,7 @@ export const SUSPENSION_FAQS = [
     question:
       "What actually fixes highway crosswind sway and driveway rocking on a Sprinter Class B?",
     answer:
-      "Upgraded shock valving and front coilover support fix lateral sway and driveway head-toss—not a tall off-road lift. On Mark Abplanalp's 24' 2\" 2013 Sprinter 3500 EXT Sportsmobile, pairing Agile Offroad Bilstein B6 front coilovers ($1,008.67 pair) with Agile-valved Fox 2.5 rear shocks ($549.99 pair) and load-rated Method 901 dually wheels eliminated side-to-side rocking and semi-truck push without raising roof height.",
+      "Upgraded shock valving and front coilover support fix lateral sway and driveway head-toss while also curing factory front sag. On Mark Abplanalp's 24' 2\" 2013 Sprinter 3500 EXT Sportsmobile, pairing Agile Offroad Bilstein B6 front coilovers ($1,008.67 pair) with Agile-valved Fox 2.5 rear shocks ($549.99 pair) and load-rated Method 901 dually wheels delivered ~1.5\"–2.0\" higher front ride height, better camp-pullout ground clearance, smoother highway tracking, and zero side-to-side rocking.",
   },
   {
     question:

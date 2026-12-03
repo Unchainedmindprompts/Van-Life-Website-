@@ -60,6 +60,20 @@ const jsonLd = buildPageGraph([
       "@type": "ImageObject",
       url: `${ORIGIN}/images/heroes/van-suspension-upgrade-hero-og-1200x630.jpg`,
     },
+    image: [
+      {
+        "@type": "ImageObject",
+        url: `${ORIGIN}/images/suspension/sprinter-3500-before-stock-suspension-steel-wheels.webp`,
+        caption:
+          "Before upgrade: 2013 Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile on stock suspension and silver steel dually wheels with nose-down rake.",
+      },
+      {
+        "@type": "ImageObject",
+        url: `${ORIGIN}/images/suspension/sprinter-3500-after-agile-coilover-method-901-golden-hour.webp`,
+        caption:
+          "After upgrade: 2013 Sprinter 3500 EXT lifted ~1.5–2.0 inches up front with Agile Bilstein coilovers, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels.",
+      },
+    ],
     breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },
     mainEntity: { "@id": `${PAGE_URL}#suspension-list` },
   },
@@ -223,40 +237,103 @@ export default function VanSuspensionPage() {
           </div>
         </section>
 
-        {/* Founder's Real-World Rig Case Study (Warm Sunlit Editorial Band) */}
+        {/* Founder's Real-World Rig Case Study — 4-Photo First-Party Gallery (Warm Sunlit Editorial Band) */}
         <section
           id="founder-case-study"
           className="py-16 px-4 sm:px-6 bg-[#f6f1e7] text-charcoal-900 border-b border-sand-300"
         >
           <div className="max-w-7xl mx-auto">
-            <div className="rounded-2xl bg-white border border-sand-300 overflow-hidden shadow-sm">
-              <div className="grid grid-cols-1 lg:grid-cols-12">
-                <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[360px] bg-charcoal-900">
-                  <Image
-                    src={FOUNDER_SUSPENSION_CASE_STUDY.photoSrc}
-                    alt={FOUNDER_SUSPENSION_CASE_STUDY.photoAlt}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                  />
-                  <div className="absolute bottom-3 left-3 right-3 rounded-lg bg-charcoal-950/85 backdrop-blur-xs px-3.5 py-2.5 text-[11px] text-sand-200 leading-snug border border-sand-200/15">
-                    {FOUNDER_SUSPENSION_CASE_STUDY.photoCaption}
-                  </div>
-                </div>
+            <div className="rounded-2xl bg-white border border-sand-300 overflow-hidden shadow-sm p-6 sm:p-8 lg:p-10 space-y-8">
+              {/* Header */}
+              <div className="max-w-4xl">
+                <span className="inline-block rounded bg-forest-900/15 text-forest-900 border border-forest-700/35 font-display text-[10px] font-bold tracking-[0.2em] uppercase px-2.5 py-1 mb-2.5">
+                  Founder-Tested First-Party Before &amp; After Case Study
+                </span>
+                <h2 className="font-display font-black text-2xl sm:text-4xl text-charcoal-950 leading-tight">
+                  {FOUNDER_SUSPENSION_CASE_STUDY.vehicleTitle}
+                </h2>
+                <p className="text-xs sm:text-sm font-semibold text-earth-800 mt-1.5">
+                  {FOUNDER_SUSPENSION_CASE_STUDY.lengthAndWeight} ·{" "}
+                  ~1.5&quot;–2.0&quot; Front Ride-Height Gain · Better Ground
+                  Clearance · Zero Sway
+                </p>
+              </div>
 
-                <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 space-y-5">
-                  <div>
-                    <span className="inline-block rounded bg-forest-900/15 text-forest-900 border border-forest-700/35 font-display text-[10px] font-bold tracking-[0.2em] uppercase px-2.5 py-1 mb-2.5">
-                      Founder-Tested First-Party Case Study
-                    </span>
-                    <h2 className="font-display font-black text-2xl sm:text-3xl text-charcoal-950 leading-tight">
-                      {FOUNDER_SUSPENSION_CASE_STUDY.vehicleTitle}
-                    </h2>
-                    <p className="text-xs font-semibold text-earth-800 mt-1">
-                      {FOUNDER_SUSPENSION_CASE_STUDY.lengthAndWeight}
-                    </p>
-                  </div>
+              {/* Top Row: Equal 16:9 BEFORE vs. AFTER Comparison */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {FOUNDER_SUSPENSION_CASE_STUDY.gallery
+                  .slice(0, 2)
+                  .map((photo) => (
+                    <figure
+                      key={photo.id}
+                      className="rounded-xl overflow-hidden border border-sand-300 bg-[#faf6ee] flex flex-col"
+                    >
+                      <div className="relative aspect-video bg-charcoal-900">
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                        />
+                        <span
+                          className={`absolute top-3 left-3 rounded px-2.5 py-1 font-display text-[10px] font-bold tracking-[0.16em] uppercase shadow-md ${
+                            photo.id === "after"
+                              ? "bg-forest-900 text-sand-100 border border-forest-600/60"
+                              : "bg-charcoal-950/90 text-sand-200 border border-sand-200/20"
+                          }`}
+                        >
+                          {photo.badge}
+                        </span>
+                      </div>
+                      <figcaption className="p-4 flex-1">
+                        <p className="font-display font-bold text-sm text-charcoal-950 leading-snug">
+                          {photo.title}
+                        </p>
+                        <p className="text-xs text-charcoal-700 leading-relaxed mt-1.5">
+                          {photo.caption}
+                        </p>
+                      </figcaption>
+                    </figure>
+                  ))}
+              </div>
 
+              {/* Bottom Row: 2 Wheel-Well Installation Detail Close-Ups */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {FOUNDER_SUSPENSION_CASE_STUDY.gallery
+                  .slice(2, 4)
+                  .map((photo) => (
+                    <figure
+                      key={photo.id}
+                      className="rounded-xl overflow-hidden border border-sand-300 bg-[#faf6ee] flex flex-col sm:flex-row"
+                    >
+                      <div className="relative aspect-[4/3] sm:w-52 sm:aspect-auto shrink-0 bg-charcoal-900">
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt}
+                          fill
+                          className="object-cover"
+                          sizes="(max-width: 640px) 100vw, 220px"
+                        />
+                      </div>
+                      <figcaption className="p-4 flex flex-col justify-center">
+                        <span className="font-display text-[10px] font-bold tracking-[0.18em] uppercase text-earth-800">
+                          {photo.badge}
+                        </span>
+                        <p className="font-display font-bold text-sm text-charcoal-950 leading-snug mt-1">
+                          {photo.title}
+                        </p>
+                        <p className="text-xs text-charcoal-700 leading-relaxed mt-1.5">
+                          {photo.caption}
+                        </p>
+                      </figcaption>
+                    </figure>
+                  ))}
+              </div>
+
+              {/* Symptoms + Installed Hardware + Verdict */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2 border-t border-sand-200">
+                <div className="lg:col-span-5 space-y-4">
                   <div>
                     <p className="font-display text-xs font-bold uppercase tracking-wider text-charcoal-800 mb-2">
                       Before Upgrade: Classic Extended-Dually Symptoms
@@ -268,47 +345,6 @@ export default function VanSuspensionPage() {
                     </ul>
                   </div>
 
-                  <div>
-                    <p className="font-display text-xs font-bold uppercase tracking-wider text-charcoal-800 mb-2.5">
-                      Exact Installed Hardware Stack
-                    </p>
-                    <div className="space-y-2.5">
-                      {FOUNDER_SUSPENSION_CASE_STUDY.installedHardware.map(
-                        (item) => {
-                          const lp = getPartnerLinkProps(item.partnerKey);
-                          return (
-                            <div
-                              key={item.product}
-                              className="rounded-lg bg-[#faf6ee] border border-sand-300 p-3.5"
-                            >
-                              <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="font-display text-[10px] font-bold uppercase tracking-wider text-earth-800">
-                                  {item.position}
-                                </span>
-                                <span className="font-display text-xs font-bold text-charcoal-950">
-                                  {item.priceNote}
-                                </span>
-                              </div>
-                              <p className="font-display font-bold text-sm text-charcoal-950 mt-0.5">
-                                <a
-                                  href={lp.href}
-                                  target={lp.target}
-                                  rel={lp.rel}
-                                  className="underline decoration-earth-600/60 underline-offset-2 hover:text-earth-800"
-                                >
-                                  {item.product}
-                                </a>
-                              </p>
-                              <p className="text-xs text-charcoal-700 leading-relaxed mt-1">
-                                {item.engineeringRole}
-                              </p>
-                            </div>
-                          );
-                        }
-                      )}
-                    </div>
-                  </div>
-
                   <div className="rounded-xl bg-charcoal-900 text-sand-100 p-4 border border-charcoal-700">
                     <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-earth-400">
                       Real-World Owner Verdict ·{" "}
@@ -317,6 +353,47 @@ export default function VanSuspensionPage() {
                     <p className="text-sm text-sand-200 leading-relaxed mt-1.5">
                       {FOUNDER_SUSPENSION_CASE_STUDY.verdict}
                     </p>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-7">
+                  <p className="font-display text-xs font-bold uppercase tracking-wider text-charcoal-800 mb-2.5">
+                    Exact Installed Hardware Stack
+                  </p>
+                  <div className="space-y-2.5">
+                    {FOUNDER_SUSPENSION_CASE_STUDY.installedHardware.map(
+                      (item) => {
+                        const lp = getPartnerLinkProps(item.partnerKey);
+                        return (
+                          <div
+                            key={item.product}
+                            className="rounded-lg bg-[#faf6ee] border border-sand-300 p-3.5"
+                          >
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-display text-[10px] font-bold uppercase tracking-wider text-earth-800">
+                                {item.position}
+                              </span>
+                              <span className="font-display text-xs font-bold text-charcoal-950">
+                                {item.priceNote}
+                              </span>
+                            </div>
+                            <p className="font-display font-bold text-sm text-charcoal-950 mt-0.5">
+                              <a
+                                href={lp.href}
+                                target={lp.target}
+                                rel={lp.rel}
+                                className="underline decoration-earth-600/60 underline-offset-2 hover:text-earth-800"
+                              >
+                                {item.product}
+                              </a>
+                            </p>
+                            <p className="text-xs text-charcoal-700 leading-relaxed mt-1">
+                              {item.engineeringRole}
+                            </p>
+                          </div>
+                        );
+                      }
+                    )}
                   </div>
                 </div>
               </div>
