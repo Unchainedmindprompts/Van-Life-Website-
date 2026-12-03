@@ -7,10 +7,11 @@ import { useState } from "react";
 const NAV_LINKS: { href: string; label: string; xlOnly?: boolean }[] = [
   { href: "/for-sale", label: "For Sale" },
   { href: "/compare", label: "Compare" },
+  { href: "/systems", label: "Systems" },
   { href: "/builders", label: "Builders" },
   { href: "/market", label: "All Vans" },
   { href: "/blog", label: "Articles" },
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About", xlOnly: true },
 ];
 
 export default function Nav() {
@@ -110,11 +111,13 @@ export default function Nav() {
             >
               {item.label === "Compare"
                 ? "Compare Vans"
-                : item.label === "For Sale"
-                  ? "Vans For Sale"
-                  : item.label === "Builders"
-                    ? "PNW Custom Builders"
-                    : item.label}
+                : item.label === "Systems"
+                  ? "Van Systems & Power Kits"
+                  : item.label === "For Sale"
+                    ? "Vans For Sale"
+                    : item.label === "Builders"
+                      ? "PNW Custom Builders"
+                      : item.label}
             </Link>
           ))}
           <Link

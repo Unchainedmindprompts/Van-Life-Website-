@@ -832,7 +832,7 @@ export const posts: BlogPost[] = [
     readTime: "13 min",
     date: "2024-11-02",
     featured: true,
-    updated: "2026-12-01",
+    updated: "2026-12-03",
     image: {
       src: "/images/power-comparison.png",
       alt: "Bar charts comparing usable capacity and cycle life of lithium LiFePO4 and AGM house batteries in Class B camper vans",
@@ -840,7 +840,9 @@ export const posts: BlogPost[] = [
     },
     about: ["class-b", "topic:lifepo4"],
     mentions: [
+      "model:remote-vans-t45",
       "model:remote-vans-friday",
+      "model:remote-vans-oasis",
       "model:remote-vans-aegis",
       "model:grech-terreno",
       "model:airstream-interstate-24glx",
@@ -855,9 +857,12 @@ export const posts: BlogPost[] = [
     ],
     citations: [
       { name: "Lithionics Battery — 51V LiFePO4 NeverDie BMS Architecture", url: "https://lithionics.com/" },
+      { name: "EcoFlow — Official Power Kits 48V System Specifications", url: "https://us.ecoflow.com/products/power-kits" },
+      { name: "Victron Energy — MultiPlus-II 48/3000/35-50 Inverter/Charger", url: "https://www.victronenergy.com/inverters-chargers/multiplus-ii" },
+      { name: "BLUETTI — Official RV5 & B4810 48V Power System", url: "https://www.bluettipower.com/" },
       { name: "Remote Vans — 16.8 kWh 51V Lithionics Power System Specs", url: "https://remotevans.com/" },
       { name: "Storyteller Overland — M-Power 48V Lithium System Specifications", url: "https://www.storytelleroverland.com/" },
-      { name: "Winnebago — Revel 44E Lithium & Alternator Specifications", url: "https://www.winnebago.com/models/revel-series/revel" },
+      { name: "Winnebago — Revel 44E Power MAX Lithium & Alternator Specs", url: "https://www.winnebago.com/models/revel-series/revel" },
     ],
     schema: {
       "@type": "Article",

@@ -16,6 +16,7 @@ import {
   websiteRef,
 } from "@/lib/schema";
 import RichText from "@/components/RichText";
+import PowerSystemSizer from "@/components/PowerSystemSizer";
 import { stripInlineMarkdown } from "@/lib/text-utils";
 
 export function generateStaticParams() {
@@ -454,7 +455,12 @@ export default async function BlogPostPage({
 
           <article className="prose-custom">
             {content.blocks.map((block, i) => (
-              <RenderBlock key={i} block={block} />
+              <div key={i}>
+                <RenderBlock block={block} />
+                {post.slug === "off-grid-power-systems-class-b" && i === 0 && (
+                  <PowerSystemSizer compact />
+                )}
+              </div>
             ))}
           </article>
 

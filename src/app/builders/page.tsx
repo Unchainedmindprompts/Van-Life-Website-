@@ -187,6 +187,13 @@ export default function BuildersHubPage() {
                   many hours of unplugged summer air conditioning you are
                   actually buying. See our{" "}
                   <Link
+                    href="/systems/off-grid-power-kits"
+                    className="text-earth-400 underline hover:text-earth-300"
+                  >
+                    48V &amp; 12V Power Kits Ledger &amp; A/C Sizer
+                  </Link>{" "}
+                  and{" "}
+                  <Link
                     href="/blog/off-grid-power-systems-class-b"
                     className="text-earth-400 underline hover:text-earth-300"
                   >

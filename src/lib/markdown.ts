@@ -19,6 +19,11 @@ import {
   getListingBySlug,
 } from "./listings";
 import { BUILDERS, getBuilderBySlug } from "./builders";
+import {
+  POWER_KITS,
+  POWER_KIT_CITATIONS,
+  POWER_KIT_FAQS,
+} from "./power-kits";
 
 const NON_NEGOTIATED_EXT =
   /\.(?:png|jpe?g|webp|avif|svg|gif|mp4|webm|pdf|xml|json|txt|css|js|mjs|ico|woff2?|map|webmanifest)$/i;
@@ -800,6 +805,91 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
         ),
       };
     }
+  }
+
+  // 16. /systems
+  if (pathname === "/systems") {
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "Van Systems & Hardware Ledgers: 48V Lithium, Winter Heat, Suspension & Water | Starry Van",
+          description:
+            "Independent engineering ledgers and sizing tools for Class B camper van hardware: 48V & 12V lithium power kits, winter hydronic heat, garage roof clearance, Sprinter suspension, and water tanks.",
+          canonical: `${ORIGIN}/systems`,
+        },
+        [
+          "# Camper Van Systems & Hardware Ledgers",
+          "",
+          "Independent engineering specifications and interactive sizing tools for custom Sprinter, Transit, and ProMaster builds and factory Class B upgrades.",
+          "",
+          "## Flagship Hardware Pillar: Off-Grid 48V & 12V Power Kits + Rooftop A/C Sizer",
+          `- **[Verified 48V & 12V Off-Grid Power Kits Ledger](${ORIGIN}/systems/off-grid-power-kits):** Side-by-side specification matrix and interactive load calculator comparing ${POWER_KITS.length} verified kits (EcoFlow Gen 2 5kWh & 15kWh, BLUETTI RV5 48V, Victron MultiPlus-II 48V + Epoch 100Ah, Epoch 12V 460Ah, and Battle Born GC3 270Ah heated).`,
+          "",
+          "## Core Subsystem Engineering Guides",
+          `- **[Winter & Hydronic Heating Systems](${ORIGIN}/blog/best-class-b-vans-for-winter):** Timberline & Rixen hydronic heat, heated tanks, and four-season hardware across 14 verified Class B vans.`,
+          `- **[Garage Roof-Clearance & DC A/C Heights](${ORIGIN}/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth):** Verified 9' 0" to 10' 1" exterior heights and 12-ft RV shop depth math.`,
+          `- **[Sprinter Suspension, Sway & Stage Kits](${ORIGIN}/blog/storyteller-overland-mode-suspension):** Stock Sprinter dampers vs. Van Compass 4.3, Agile Offroad RIP, and Storyteller MODE.`,
+          `- **[Fresh, Gray & Cassette Water Math](${ORIGIN}/blog/class-b-fresh-water-capacity-compared):** Verified tank sizes from 18 gal to 37 gal across 14 factory models.`,
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 17. /systems/off-grid-power-kits
+  if (pathname === "/systems/off-grid-power-kits") {
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "Verified 48V & 12V Camper Van Off-Grid Power Kits + A/C Sizer (2026) | Starry Van",
+          description:
+            "Side-by-side verified specification ledger and interactive rooftop A/C power sizer comparing 6 aftermarket 48V and 12V camper van lithium power kits.",
+          canonical: `${ORIGIN}/systems/off-grid-power-kits`,
+        },
+        [
+          "# Verified 48V & 12V Camper Van Off-Grid Power Kits + Interactive A/C Sizer",
+          "",
+          `Audited specification matrix of ${POWER_KITS.length} aftermarket and custom-upfit camper van electrical kits normalized across bus voltage, real usable kWh, continuous inverter wattage, alternator and solar charging limits, cold-weather self-heating, street price bands, and honest serviceability tradeoffs.`,
+          "",
+          "## 6 Verified Power Kits Side by Side",
+          "",
+          "| Power Kit | Architecture | Voltage | Usable kWh | Continuous Inverter | Alt / Solar Max | Self-Heating | Street Price |",
+          "| --- | --- | --- | --- | --- | --- | --- | --- |",
+          ...POWER_KITS.map(
+            (k) =>
+              `| ${k.shortName} | ${k.architecture} | ${k.voltageLabel} | ${k.usableKwh} kWh (max ${k.expandableMaxKwh} kWh) | ${k.inverterContinuousW.toLocaleString("en-US")}W (${k.inverterSurgeW.toLocaleString("en-US")}W surge) | ${k.maxAlternatorInputW.toLocaleString("en-US")}W alt / ${k.maxSolarInputW.toLocaleString("en-US")}W solar | ${k.coldWeatherSelfHeating ? "Yes" : "No"} | ${k.priceDisplay} |`
+          ),
+          "",
+          "## Kit-by-Kit Honest Tradeoffs",
+          ...POWER_KITS.flatMap((k) => [
+            `### ${k.name}`,
+            `- **Pricing & Value:** ${k.priceDisplay} (${k.dollarsPerKwhNote})`,
+            `- **Charging & Weight:** ${k.alternatorNote}. ${k.solarNote}. Est. weight: ${k.weightLbs}.`,
+            `- **Cold-Weather Protection:** ${k.coldHeatingNote}`,
+            `- **Honest Tradeoff:** ${k.honestTradeoff}`,
+            `- **Official Manufacturer Spec:** [${k.brand}](${k.sourceUrl})`,
+            "",
+          ]),
+          "## Frequently Asked Questions",
+          ...POWER_KIT_FAQS.flatMap((f) => [
+            `### ${f.question}`,
+            "",
+            f.answer,
+            "",
+          ]),
+          "## Primary Manufacturer Spec Sheets & Citations",
+          "",
+          ...POWER_KIT_CITATIONS.map((c) => `- [${c.name}](${c.url})`),
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
   }
 
   return renderNotFoundMarkdown(rawPathname);

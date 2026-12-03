@@ -28,6 +28,13 @@
       "cost": "free"
     },
     {
+      "name": "Van Systems & Verified 48V/12V Off-Grid Power Kits Sizer",
+      "description": "Engineering hub (/systems) and interactive Off-Grid Power & Rooftop A/C Sizer (/systems/off-grid-power-kits) comparing 6 verified aftermarket lithium architectures (EcoFlow Power Kit Gen 2 5kWh & 15kWh, BLUETTI RV5 48V, Victron MultiPlus-II 48V + Epoch 100Ah, Epoch 12V 460Ah, Battle Born GC3 270Ah heated) across usable kWh, inverter draw, alternator/solar caps, and honest tradeoffs.",
+      "url": "https://starryvan.com/systems/off-grid-power-kits",
+      "type": "tool",
+      "cost": "free"
+    },
+    {
       "name": "Pacific Northwest Custom Van Builders & Outfitters Hub",
       "description": "Filterable directory and verified dossiers for 8 custom Sprinter, Transit, and ProMaster builders and specialty outfitters across Idaho, Washington, and Oregon—with normalized Ah-to-kWh lithium specs, build-only vs. turnkey pricing, and factory Class B comparisons.",
       "url": "https://starryvan.com/builders",

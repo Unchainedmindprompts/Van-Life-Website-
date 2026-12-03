@@ -12,7 +12,7 @@ import { BUILDERS } from "@/lib/builders";
  * for 100% parity with `<link rel="canonical">` and JSON-LD `@id`s.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseline = new Date("2026-12-02T12:00:00Z");
+  const baseline = new Date("2026-12-03T12:00:00Z");
 
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -35,6 +35,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${ORIGIN}/compare`,
+      lastModified: baseline,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${ORIGIN}/systems`,
+      lastModified: baseline,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${ORIGIN}/systems/off-grid-power-kits`,
       lastModified: baseline,
       changeFrequency: "weekly",
       priority: 0.9,

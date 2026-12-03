@@ -1233,7 +1233,13 @@ function RvPaymentAndUpfitCard({
             </p>
             <p className="text-xs text-sand-400 leading-relaxed">
               Retrofitting an AGM or small 12V lithium bank to high-voltage 48V/51V
-              power with a dedicated under-hood second alternator and new wiring.
+              power with a dedicated under-hood second alternator and new wiring.{" "}
+              <Link
+                href="/systems/off-grid-power-kits"
+                className="text-earth-400 underline hover:text-earth-300"
+              >
+                Compare 6 verified 48V &amp; 12V kits &rarr;
+              </Link>
             </p>
           </div>
 

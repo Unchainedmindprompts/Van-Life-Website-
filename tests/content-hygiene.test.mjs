@@ -188,8 +188,16 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    56,
-    `expected 56 prerendered HTML pages, found ${htmlFiles.length}`
+    58,
+    `expected 58 prerendered HTML pages, found ${htmlFiles.length}`
+  );
+  assert.ok(
+    htmlFiles.some((f) => f.endsWith("systems.html")),
+    "expected prerendered systems.html in .next/server/app"
+  );
+  assert.ok(
+    htmlFiles.some((f) => f.endsWith("off-grid-power-kits.html")),
+    "expected prerendered systems/off-grid-power-kits.html in .next/server/app"
   );
   assert.ok(
     htmlFiles.some((f) => f.endsWith("for-sale.html")),
@@ -335,6 +343,8 @@ test("every article internal link, relatedSlugs entry, entity reference, and pub
     "/for-sale",
     "/sell",
     "/compare",
+    "/systems",
+    "/systems/off-grid-power-kits",
     "/builders",
     "/market",
     "/find-my-van",
@@ -482,11 +492,12 @@ test("every blog post has a 100% unique cover image, founder Sprinter <= 3 posts
   }
 });
 
-test("all 10 navigation and core pages carry 100% unique hero images existing on disk", () => {
+test("all 11 navigation and core pages carry 100% unique hero images existing on disk", () => {
   const heroRoutes = [
     { rel: "src/app/page.tsx", pattern: /src="(\/DSC_0795\.jpeg)"/ },
     { rel: "src/app/for-sale/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/compare/page.tsx", pattern: /imageSrc="([^"]+)"/ },
+    { rel: "src/app/systems/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/builders/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/market/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/blog/page.tsx", pattern: /imageSrc="([^"]+)"/ },
@@ -522,7 +533,7 @@ test("all 10 navigation and core pages carry 100% unique hero images existing on
       );
     }
   }
-  assert.equal(seenHeroes.size, 10);
+  assert.equal(seenHeroes.size, 11);
 });
 
 test("modelPages hub-to-spoke internal linking covers core sleeping & comparison guides with zero broken slugs", () => {

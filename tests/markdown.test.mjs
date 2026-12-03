@@ -18,6 +18,8 @@ const ALL_INDEXABLE_ROUTES = [
   "/for-sale",
   "/sell",
   "/compare",
+  "/systems",
+  "/systems/off-grid-power-kits",
   "/builders",
   "/market",
   "/find-my-van",
@@ -30,11 +32,11 @@ const ALL_INDEXABLE_ROUTES = [
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 56 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 58 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    56,
-    "expected 56 indexable routes (11 core/marketplace/builders/trust + 14 models + 8 builders + 23 blog posts)"
+    58,
+    "expected 58 indexable routes (13 core/marketplace/systems/builders/trust + 14 models + 8 builders + 23 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
