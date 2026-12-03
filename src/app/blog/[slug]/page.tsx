@@ -305,6 +305,15 @@ export default async function BlogPostPage({
       ...(post.mentions.length > 0
         ? { mentions: post.mentions.map(resolveReference) }
         : {}),
+      ...(post.citations.length > 0
+        ? {
+            citation: post.citations.map((c) => ({
+              "@type": "WebPage",
+              name: c.name,
+              url: c.url,
+            })),
+          }
+        : {}),
     },
     {
       "@type": "ImageObject",
@@ -448,6 +457,41 @@ export default async function BlogPostPage({
               <RenderBlock key={i} block={block} />
             ))}
           </article>
+
+          {/* Primary Sources & Spec Sheets */}
+          {post.citations.length > 0 && (
+            <section
+              aria-labelledby="primary-sources-heading"
+              className="mt-10 bg-charcoal-800/70 border border-charcoal-700 rounded-lg p-6"
+            >
+              <h2
+                id="primary-sources-heading"
+                className="font-display font-bold text-xs tracking-[0.25em] uppercase text-earth-400 mb-3"
+              >
+                Primary Sources &amp; Spec Sheets
+              </h2>
+              <p className="text-xs text-sand-400 mb-4 leading-relaxed">
+                Every manufacturer specification, recall reference, and platform
+                figure in this guide is cross-checked against primary OEM and
+                regulatory documentation:
+              </p>
+              <ul className="space-y-2">
+                {post.citations.map((c) => (
+                  <li key={c.url} className="text-sm text-sand-300 flex gap-2.5">
+                    <span className="text-earth-500 shrink-0">&rarr;</span>
+                    <a
+                      href={c.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sand-200 underline decoration-charcoal-600 underline-offset-4 hover:text-earth-300 hover:decoration-earth-500 transition-colors"
+                    >
+                      {c.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <hr className="border-charcoal-700 my-12" />
 

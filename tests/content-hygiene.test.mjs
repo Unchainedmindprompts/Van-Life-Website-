@@ -524,3 +524,93 @@ test("all 10 navigation and core pages carry 100% unique hero images existing on
   }
   assert.equal(seenHeroes.size, 10);
 });
+
+test("modelPages hub-to-spoke internal linking covers core sleeping & comparison guides with zero broken slugs", () => {
+  const validSlugs = new Set(posts.map((p) => p.slug));
+  const inboundCounts = new Map();
+
+  assert.equal(modelPages.length, 14);
+  for (const model of modelPages) {
+    assert.ok(
+      Array.isArray(model.relatedSlugs) && model.relatedSlugs.length >= 4,
+      `model ${model.slug} must link to >= 4 related guides`
+    );
+    for (const slug of model.relatedSlugs) {
+      assert.ok(
+        validSlugs.has(slug),
+        `model ${model.slug} references unknown relatedSlug "${slug}"`
+      );
+      inboundCounts.set(slug, (inboundCounts.get(slug) ?? 0) + 1);
+    }
+  }
+
+  for (const requiredSpoke of [
+    "class-b-vans-that-sleep-four",
+    "revel-vs-travato",
+    "solis-vs-sequence",
+    "class-b-van-bathrooms-wet-bath-dry-bath",
+    "best-class-b-vans-for-winter",
+    "class-b-fresh-water-capacity-compared",
+    "how-much-does-a-class-b-van-cost",
+    "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+  ]) {
+    assert.ok(
+      (inboundCounts.get(requiredSpoke) ?? 0) >= 1,
+      `Core spoke "${requiredSpoke}" is orphaned from /models/* pages`
+    );
+  }
+});
+
+test("prerendered /blog/[slug] pages emit BlogPosting.citation (@type WebPage) and zero rel=nofollow on sources (when built)", (t) => {
+  const blogBuildDir = path.join(ROOT, ".next/server/app/blog");
+  if (!fs.existsSync(blogBuildDir)) {
+    t.skip(".next/server/app/blog not present yet");
+    return;
+  }
+
+  for (const post of posts) {
+    const htmlPath = path.join(blogBuildDir, `${post.slug}.html`);
+    assert.ok(
+      fs.existsSync(htmlPath),
+      `Missing prerendered blog HTML for ${post.slug}`
+    );
+    const html = fs.readFileSync(htmlPath, "utf8");
+    const ldMatch = html.match(
+      /<script type="application\/ld\+json">([\s\S]*?)<\/script>/
+    );
+    assert.ok(ldMatch, `${post.slug}.html missing JSON-LD script`);
+    const parsed = JSON.parse(ldMatch[1]);
+    const article = parsed["@graph"].find((n) => n["@type"] === "BlogPosting");
+    assert.ok(article, `${post.slug}.html missing BlogPosting node`);
+    assert.ok(
+      Array.isArray(article.citation) && article.citation.length >= 2,
+      `${post.slug}.html BlogPosting.citation must have >= 2 entries`
+    );
+    for (const c of article.citation) {
+      assert.equal(
+        c["@type"],
+        "WebPage",
+        `${post.slug}.html citation must use @type "WebPage"`
+      );
+      assert.match(
+        c.url,
+        /^https:\/\//,
+        `${post.slug}.html citation URL must be https://`
+      );
+    }
+
+    // Verify visible Primary Sources section has zero rel="nofollow"
+    const sourcesSection = html.match(
+      /id="primary-sources-heading"[\s\S]*?<\/section>/
+    );
+    assert.ok(
+      sourcesSection,
+      `${post.slug}.html missing visible Primary Sources section`
+    );
+    assert.equal(
+      /rel="[^"]*nofollow[^"]*"/i.test(sourcesSection[0]),
+      false,
+      `${post.slug}.html Primary Sources links must not use rel="nofollow"`
+    );
+  }
+});

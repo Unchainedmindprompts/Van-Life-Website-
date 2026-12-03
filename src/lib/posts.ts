@@ -17,6 +17,7 @@ export interface BlogPost {
   };
   about: string[];
   mentions: string[];
+  citations: { name: string; url: string }[];
   schema: {
     "@type": string;
     headline: string;
@@ -63,6 +64,12 @@ export const posts: BlogPost[] = [
       "model:airstream-interstate-24glx",
       "topic:lifepo4",
     ],
+    citations: [
+      { name: "Mercedes-Benz Vans USA — Sprinter Specifications", url: "https://www.mbvans.com/en/sprinter" },
+      { name: "Winnebago — Revel Specifications & Exterior Dimensions", url: "https://www.winnebago.com/models/revel-series/revel" },
+      { name: "Sportsmobile — Custom Camper Van Conversions", url: "https://sportsmobile.com/" },
+      { name: "Thor Motor Coach — Sequence Floor Plans & Dimensions", url: "https://www.thormotorcoach.com/sequence" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Will a Class B Camper Van Fit in a Garage? Real Roof Heights, 12-Ft Doors & Shop Depth Math",
@@ -97,6 +104,12 @@ export const posts: BlogPost[] = [
     },
     about: ["class-b", "chassis:sprinter", "chassis:transit", "chassis:promaster"],
     mentions: ["org:sportsmobile", "model:sportsmobile-penthouse", "model:thor-tellaro", "model:thor-sequence", "model:winnebago-solis", "model:winnebago-travato", "model:winnebago-revel", "model:storyteller-overland-mode", "model:remote-vans-friday", "model:remote-vans-aegis", "model:coachmen-nova", "model:coachmen-galleria", "model:grech-terreno", "model:airstream-interstate-24glx"],
+    citations: [
+      { name: "Sportsmobile — Official Custom Conversion Pricing & Plans", url: "https://sportsmobile.com/" },
+      { name: "Winnebago — Revel Class B Official Specifications", url: "https://www.winnebago.com/models/revel-series/revel" },
+      { name: "Grech RV — Luxury Sprinter Class B Motorhomes", url: "https://grechrv.com/" },
+      { name: "Thor Motor Coach — Sequence Class B Specifications", url: "https://www.thormotorcoach.com/sequence" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Sportsmobile vs. Factory Class B for a Custom Build",
@@ -124,6 +137,12 @@ export const posts: BlogPost[] = [
     },
     about: ["class-b", "chassis:sprinter", "chassis:promaster"],
     mentions: ["model:winnebago-revel", "model:winnebago-travato"],
+    citations: [
+      { name: "Winnebago — Official Revel 44E Specifications & MSRP", url: "https://www.winnebago.com/models/revel-series/revel" },
+      { name: "Winnebago — Official Travato Floor Plans & Specifications", url: "https://www.winnebago.com/models/product/motorhomes/camper-van/travato" },
+      { name: "Mercedes-Benz Vans USA — Sprinter AWD Platform", url: "https://www.mbvans.com/en/sprinter" },
+      { name: "Ram Trucks — ProMaster 159 Chassis Specifications", url: "https://www.ramtrucks.com/ram-promaster.html" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Revel vs. Travato: Which Winnebago Class B Fits You?",
@@ -151,6 +170,11 @@ export const posts: BlogPost[] = [
     },
     about: ["class-b", "chassis:promaster"],
     mentions: ["model:winnebago-solis", "model:thor-sequence", "model:thor-tellaro"],
+    citations: [
+      { name: "Winnebago — Official Solis 59P & 59PX Specifications", url: "https://www.winnebago.com/models/solis-series/solis" },
+      { name: "Thor Motor Coach — Official Sequence 20L, 20U & 20Y Specifications", url: "https://www.thormotorcoach.com/sequence" },
+      { name: "Ram Trucks — ProMaster 159 Chassis Specifications", url: "https://www.ramtrucks.com/ram-promaster.html" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Solis vs. Sequence: Which ProMaster Class B Fits You?",
@@ -178,6 +202,12 @@ export const posts: BlogPost[] = [
     },
     about: ["class-b"],
     mentions: ["model:winnebago-revel", "model:winnebago-solis", "model:winnebago-travato", "model:thor-sequence", "model:thor-tellaro", "model:coachmen-nova", "model:coachmen-galleria"],
+    citations: [
+      { name: "NHTSA — Official Vehicle & RV Recall Lookup by VIN", url: "https://www.nhtsa.gov/recalls" },
+      { name: "NRVIA — National RV Inspectors Association Standards", url: "https://nrvia.org/" },
+      { name: "Winnebago — Official Camper Van Lineup & Documentation", url: "https://www.winnebago.com/models/revel-series/revel" },
+      { name: "Thor Motor Coach — Sequence Official Specifications", url: "https://www.thormotorcoach.com/sequence" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Buying a 2021–2022 Used Class B: What to Check",
@@ -203,6 +233,12 @@ export const posts: BlogPost[] = [
     },
     about: ["class-b", "chassis:sprinter", "chassis:transit", "chassis:promaster"],
     mentions: ["model:winnebago-revel", "model:storyteller-overland-mode", "model:remote-vans-friday", "model:remote-vans-aegis", "model:coachmen-galleria", "model:grech-terreno", "model:airstream-interstate-24glx", "model:thor-tellaro", "model:thor-sequence", "model:winnebago-solis", "model:winnebago-travato", "model:coachmen-nova", "model:coachmen-beyond", "model:thor-palladium", "model:thor-talavera", "model:entegra-expanse", "model:forest-river-lucent", "model:remote-vans-oasis", "model:remote-vans-t45", "org:sportsmobile"],
+    citations: [
+      { name: "Mercedes-Benz Vans USA — Sprinter Specifications", url: "https://www.mbvans.com/en/sprinter" },
+      { name: "Ram Trucks — ProMaster Commercial Van Specifications", url: "https://www.ramtrucks.com/ram-promaster.html" },
+      { name: "Ford Pro — Transit Cargo Van Specifications", url: "https://www.fordpro.com/en-us/fleet-vehicles/transit/" },
+      { name: "Winnebago — Revel Sprinter AWD Specifications", url: "https://www.winnebago.com/models/revel-series/revel" },
+    ],
     schema: {
       "@type": "Article",
       headline: "ProMaster vs Sprinter vs Transit: Which Chassis Fits Your Class B?",
@@ -230,6 +266,12 @@ export const posts: BlogPost[] = [
     },
     about: ["class-b"],
     mentions: ["model:thor-tellaro", "model:thor-sequence", "model:winnebago-solis", "model:coachmen-nova", "model:winnebago-travato", "model:remote-vans-t45"],
+    citations: [
+      { name: "Thor Motor Coach — Sequence Official MSRP & Floor Plans", url: "https://www.thormotorcoach.com/sequence" },
+      { name: "Winnebago — Solis 59P & 59PX Official Pricing & Specs", url: "https://www.winnebago.com/models/solis-series/solis" },
+      { name: "Remote Vans — Official Adventure Van Lineup & Direct Pricing", url: "https://remotevans.com/" },
+      { name: "Winnebago — Travato Official Floor Plans", url: "https://www.winnebago.com/models/product/motorhomes/camper-van/travato" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Best Class B Vans Under $175,000",
@@ -257,6 +299,12 @@ export const posts: BlogPost[] = [
     },
     about: ["class-b"],
     mentions: ["model:thor-tellaro", "model:winnebago-solis", "model:coachmen-nova", "model:winnebago-travato", "model:thor-sequence", "model:winnebago-revel", "model:coachmen-galleria", "model:storyteller-overland-mode", "model:remote-vans-friday", "model:remote-vans-aegis", "model:grech-terreno", "model:airstream-interstate-24glx"],
+    citations: [
+      { name: "Mercedes-Benz Vans USA — Sprinter Service & Chassis Specs", url: "https://www.mbvans.com/en/sprinter" },
+      { name: "Ram Trucks — ProMaster 3.6L V6 Specifications", url: "https://www.ramtrucks.com/ram-promaster.html" },
+      { name: "RV Industry Association (RVIA) — Ownership & Market Data", url: "https://www.rvia.org/" },
+      { name: "Remote Vans — Published Tire & Hardware Specifications", url: "https://remotevans.com/" },
+    ],
     schema: {
       "@type": "Article",
       headline: "What It Costs to Own a Class B Van",
@@ -284,6 +332,12 @@ export const posts: BlogPost[] = [
     },
     about: ["class-b"],
     mentions: ["model:airstream-interstate-24glx", "model:coachmen-galleria", "model:coachmen-nova", "model:grech-terreno", "model:winnebago-travato", "model:thor-sequence", "model:thor-tellaro", "model:winnebago-solis", "model:winnebago-revel", "model:storyteller-overland-mode", "model:remote-vans-aegis", "model:remote-vans-friday"],
+    citations: [
+      { name: "Winnebago — Revel 44E Wet Bath & Cassette Specifications", url: "https://www.winnebago.com/models/revel-series/revel" },
+      { name: "Storyteller Overland — MODE Halo Shower & FlexSpace Bath", url: "https://www.storytelleroverland.com/" },
+      { name: "Remote Vans — Cyber Shower & Stowable Bath Architecture", url: "https://remotevans.com/" },
+      { name: "Thetford — RV Cassette & Permanent Toilet Systems", url: "https://www.thetford.com/us/" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Class B Bathrooms: Wet Bath, Dry Bath, and What You Actually Get",
@@ -300,7 +354,7 @@ export const posts: BlogPost[] = [
     category: "Buying Guide",
     readTime: "11 min",
     date: "2026-10-23",
-    updated: "2026-10-23",
+    updated: "2026-12-02",
     featured: true,
     image: {
       src: "/hero-storyteller-mode.jpg",
@@ -308,7 +362,13 @@ export const posts: BlogPost[] = [
       caption: "Winter use is decided by systems, not labels: the heating system, where the tanks sit and whether they are heated, the insulation, and AWD traction. Photo: Storyteller Overland.",
     },
     about: ["class-b"],
-    mentions: ["model:grech-terreno", "model:airstream-interstate-24glx", "model:storyteller-overland-mode", "model:winnebago-revel", "model:remote-vans-aegis", "model:remote-vans-friday", "model:coachmen-galleria", "model:coachmen-nova", "model:winnebago-travato", "model:winnebago-solis", "model:thor-sequence", "model:thor-tellaro"],
+    mentions: ["model:grech-terreno", "model:airstream-interstate-24glx", "model:storyteller-overland-mode", "model:winnebago-revel", "model:remote-vans-aegis", "model:remote-vans-friday", "model:remote-vans-oasis", "model:remote-vans-t45", "model:coachmen-galleria", "model:coachmen-nova", "model:winnebago-travato", "model:winnebago-solis", "model:thor-sequence", "model:thor-tellaro"],
+    citations: [
+      { name: "Grech RV — Terreno Heated Tank & Winter System Specs", url: "https://grechrv.com/" },
+      { name: "Airstream — Interstate 24GT & 24GLX Specifications", url: "https://www.airstream.com/explore-products/touring-coaches/interstate/interstate-24GT/" },
+      { name: "Winnebago — Revel Hydronic Heating & Cold-Weather Specs", url: "https://www.winnebago.com/models/revel-series/revel" },
+      { name: "Truma North America — RV Combi & AquaGo Heating Systems", url: "https://www.truma.com/us/" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Best Class B Vans for Winter and Four-Season Use",
@@ -336,6 +396,12 @@ export const posts: BlogPost[] = [
     },
     about: ["class-b"],
     mentions: ["model:storyteller-overland-mode", "model:thor-tellaro", "model:thor-sequence", "model:remote-vans-friday", "model:remote-vans-aegis", "model:coachmen-nova", "model:coachmen-galleria", "model:grech-terreno", "model:airstream-interstate-24glx", "model:winnebago-revel", "model:winnebago-solis", "model:winnebago-travato"],
+    citations: [
+      { name: "Storyteller Overland — MODE Tank Capacities & Specs", url: "https://www.storytelleroverland.com/" },
+      { name: "Thor Motor Coach — Sequence Floor Plan Water Capacities", url: "https://www.thormotorcoach.com/sequence" },
+      { name: "Winnebago — Travato Fresh & Waste Tank Specifications", url: "https://www.winnebago.com/models/product/motorhomes/camper-van/travato" },
+      { name: "Winnebago — Revel 21-Gallon Fresh Water Specifications", url: "https://www.winnebago.com/models/revel-series/revel" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Class B Fresh Water Capacity, Compared",
@@ -352,7 +418,7 @@ export const posts: BlogPost[] = [
     category: "Buying Guide",
     readTime: "11 min",
     date: "2026-10-21",
-    updated: "2026-10-21",
+    updated: "2026-12-02",
     featured: true,
     image: {
       src: "/images/remote-vans-lineup.png",
@@ -360,7 +426,13 @@ export const posts: BlogPost[] = [
       caption: "Published manufacturer direct prices vs. window-sticker MSRPs: why checking the pricing basis matters before comparing Class B stickers.",
     },
     about: ["class-b"],
-    mentions: ["model:thor-tellaro", "model:thor-sequence", "model:winnebago-solis", "model:coachmen-nova", "model:winnebago-travato", "model:storyteller-overland-mode", "model:remote-vans-friday", "model:winnebago-revel", "model:coachmen-galleria", "model:remote-vans-aegis", "model:grech-terreno", "model:airstream-interstate-24glx"],
+    mentions: ["model:thor-tellaro", "model:thor-sequence", "model:winnebago-solis", "model:coachmen-nova", "model:winnebago-travato", "model:storyteller-overland-mode", "model:remote-vans-friday", "model:remote-vans-t45", "model:remote-vans-oasis", "model:winnebago-revel", "model:coachmen-galleria", "model:remote-vans-aegis", "model:grech-terreno", "model:airstream-interstate-24glx"],
+    citations: [
+      { name: "Thor Motor Coach — Sequence Official Starting MSRP", url: "https://www.thormotorcoach.com/sequence" },
+      { name: "Winnebago — Revel Official Published MSRP", url: "https://www.winnebago.com/models/revel-series/revel" },
+      { name: "Remote Vans — Direct-Sale Lineup Pricing (T-45, Friday, Oasis, Aegis)", url: "https://remotevans.com/" },
+      { name: "Grech RV — Luxury Class B Motorhomes & Specifications", url: "https://grechrv.com/" },
+    ],
     schema: {
       "@type": "Article",
       headline: "How Much Does a Class B Van Cost in 2026?",
@@ -388,6 +460,12 @@ export const posts: BlogPost[] = [
     },
     about: ["class-b", "chassis:transit"],
     mentions: ["model:coachmen-beyond", "model:thor-palladium", "model:thor-talavera", "model:entegra-expanse", "model:forest-river-lucent", "model:vandoit-moov", "model:modvans-cv1", "org:sportsmobile", "model:storyteller-overland-mode", "chassis:sprinter", "chassis:promaster"],
+    citations: [
+      { name: "Ford Pro — Transit Cargo Van AWD & Roof Height Specifications", url: "https://www.fordpro.com/en-us/fleet-vehicles/transit/" },
+      { name: "Thor Motor Coach — Sanctuary & Transit/Sprinter Lineup", url: "https://www.thormotorcoach.com/sanctuary" },
+      { name: "VanDOit — Modular Ford Transit Adventure Vans", url: "https://vandoit.com/" },
+      { name: "Sportsmobile — Custom Ford Transit Van Conversions", url: "https://sportsmobile.com/" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Best Transit-Based Class B Vans",
@@ -398,13 +476,13 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "class-b-vans-that-sleep-four",
-    title: "Class B Vans That Sleep Four",
+    title: "Class B Vans That Sleep 4 (2026–2027): Pop-Tops, Belted Seats & True Ratings",
     excerpt:
-      "Most Class B vans sleep two. The Winnebago Solis is rated at four as a standard configuration, the Remote Vans line is rated at two to four, and the Thor Tellaro reaches four only with its optional Sky Bunk pop-top. The full list, by manufacturer rating, including the popular vans that do not sleep four.",
+      "Most Class B vans sleep two. Across our 14 verified models, the Winnebago Solis is rated at 4 standard with its pop-top, all four Remote Vans models (T-45, Friday, Oasis, and Aegis) reach 2–4 with their forward seating/sleeping packages, and the Thor Tellaro reaches 4 only with its optional Sky Bunk pop-top. This 2026–2027 guide pairs verified sleeping ratings with belted travel seats, car-seat and LATCH reality checks, and wider-market 4-sleeper pop-top models (Roadtrek Zion Slumber, Pleasure-Way Tofino, Winnebago Solis Pocket, Grand Design Lineage VT, and VanDOit).",
     category: "Buying Guide",
-    readTime: "10 min",
+    readTime: "12 min",
     date: "2026-10-19",
-    updated: "2026-10-19",
+    updated: "2026-12-02",
     featured: true,
     image: {
       src: "/images/blog-covers/family-poptop-camper-van-twilight.jpg",
@@ -414,13 +492,20 @@ export const posts: BlogPost[] = [
       caption: "Sleeping four in a Class B requires two distinct sleeping zones—typically a rooftop pop-top berth paired with a rear bed, or a convertible forward lounge system.",
     },
     about: ["class-b"],
-    mentions: ["model:winnebago-solis", "model:remote-vans-friday", "model:remote-vans-aegis", "model:thor-tellaro", "model:thor-sequence", "model:coachmen-nova", "model:winnebago-travato", "model:storyteller-overland-mode", "model:airstream-interstate-24glx", "model:winnebago-revel", "model:coachmen-galleria", "model:grech-terreno", "model:sportsmobile-penthouse"],
+    mentions: ["model:winnebago-solis", "model:remote-vans-t45", "model:remote-vans-friday", "model:remote-vans-oasis", "model:remote-vans-aegis", "model:thor-tellaro", "model:thor-sequence", "model:coachmen-nova", "model:winnebago-travato", "model:storyteller-overland-mode", "model:airstream-interstate-24glx", "model:winnebago-revel", "model:coachmen-galleria", "model:grech-terreno", "model:sportsmobile-penthouse"],
+    citations: [
+      { name: "Winnebago — Official Solis & Solis Pocket 4-Sleeper Specifications", url: "https://www.winnebago.com/models/solis-series/solis" },
+      { name: "Remote Vans — T-45, Friday, Oasis & Aegis Seating/Sleeping Specs", url: "https://remotevans.com/" },
+      { name: "Roadtrek — Zion Slumber Pop-Top Camper Van Specifications", url: "https://roadtrek.com/models/zion-slumber/" },
+      { name: "Grand Design RV — Lineage Series VT Specifications", url: "https://www.granddesignrv.com/motorized/lineage-series-vt" },
+      { name: "VanDOit — Modular Multi-Berth Ford Transit Camper Vans", url: "https://vandoit.com/" },
+    ],
     schema: {
       "@type": "Article",
-      headline: "Class B Vans That Sleep Four",
+      headline: "Class B Vans That Sleep 4 (2026–2027): Pop-Tops, Belted Seats & True Ratings",
       description:
-        "Which Class B vans actually sleep four, verified against manufacturer ratings: the Winnebago Solis, the Remote Vans line, and the Thor Tellaro with its optional Sky Bunk, plus the models rated at two or three, including the Travato, Storyteller MODE and Airstream Interstate.",
-      keywords: ["Class B vans that sleep four", "camper van sleeps 4", "Winnebago Solis sleeps four", "pop top Class B sleep four", "Thor Tellaro Sky Bunk", "Remote Vans sleeps four", "does the Travato sleep four", "Class B for family of four"],
+        "Which Class B vans actually sleep 4 in 2026–2027, verified against manufacturer sleeping ratings and belted travel seat counts: Winnebago Solis, Remote Vans (T-45, Friday, Oasis, Aegis), and Thor Tellaro with optional Sky Bunk, plus car-seat and LATCH verification steps and wider-market 4-sleeper models including Roadtrek Zion Slumber, Pleasure-Way Tofino, Winnebago Solis Pocket, Grand Design Lineage VT, and VanDOit.",
+      keywords: ["Class B vans that sleep 4", "Class B vans that sleep four", "pop top Class B van sleeps 4", "Class B van belted seats 4", "Winnebago Solis sleeps four", "Thor Tellaro Sky Bunk", "Remote Vans sleeps four", "Roadtrek Zion Slumber", "Pleasure-Way Tofino", "Class B for family of four"],
     },
   },
   {
@@ -442,6 +527,12 @@ export const posts: BlogPost[] = [
     },
     about: ["class-b"],
     mentions: ["model:winnebago-solis", "model:winnebago-revel", "model:thor-sequence", "model:thor-tellaro", "model:storyteller-overland-mode", "model:remote-vans-friday", "model:remote-vans-aegis", "model:winnebago-travato", "model:coachmen-nova", "model:coachmen-galleria", "model:grech-terreno", "model:airstream-interstate-24glx"],
+    citations: [
+      { name: "Winnebago — Solis 5-Gallon Cassette Toilet Specifications", url: "https://www.winnebago.com/models/solis-series/solis" },
+      { name: "Winnebago — Revel 5-Gallon Swiveling Cassette Specifications", url: "https://www.winnebago.com/models/revel-series/revel" },
+      { name: "Thor Motor Coach — Sequence 20U Cassette vs. 20L/20Y Black Tank", url: "https://www.thormotorcoach.com/sequence" },
+      { name: "Thetford — C220 & Portable Cassette Toilet Systems", url: "https://www.thetford.com/us/" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Which Class B Vans Have Cassette Toilets?",
@@ -466,6 +557,11 @@ export const posts: BlogPost[] = [
     featured: true,
     about: ["class-b"],
     mentions: ["org:winnebago"],
+    citations: [
+      { name: "RV Industry Association (RVIA) — Wholesale Shipment Reports", url: "https://www.rvia.org/" },
+      { name: "NHTSA — Official Vehicle & RV Recall Database", url: "https://www.nhtsa.gov/recalls" },
+      { name: "NRVIA — Certified Pre-Purchase RV Inspection Standards", url: "https://nrvia.org/" },
+    ],
     schema: {
       "@type": "BlogPosting",
       headline: "Should You Buy a COVID-Era Used Van? What the Data Actually Shows",
@@ -490,6 +586,11 @@ export const posts: BlogPost[] = [
     },
     about: ["org:sportsmobile", "model:sportsmobile-penthouse"],
     mentions: ["chassis:sprinter", "chassis:transit", "model:sportsmobile-classic", "class-b"],
+    citations: [
+      { name: "Sportsmobile — Official Custom Van Conversions & Penthouse Top", url: "https://sportsmobile.com/" },
+      { name: "Mercedes-Benz Vans USA — Sprinter Chassis Platform", url: "https://www.mbvans.com/en/sprinter" },
+      { name: "Ford Pro — Transit Cargo Van Chassis Platform", url: "https://www.fordpro.com/en-us/fleet-vehicles/transit/" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Sportsmobile Review: The Original Converter, Still Building One Van at a Time",
@@ -515,6 +616,12 @@ export const posts: BlogPost[] = [
     },
     about: ["org:remote-vans", "model:remote-vans-friday", "model:remote-vans-aegis"],
     mentions: ["chassis:sprinter", "model:winnebago-revel", "model:storyteller-overland-mode", "class-b"],
+    citations: [
+      { name: "Remote Vans — Official Adventure Van Lineup & Specifications", url: "https://remotevans.com/" },
+      { name: "Lithionics Battery — 51V LiFePO4 Energy Storage Systems", url: "https://lithionics.com/" },
+      { name: "Van Compass — Sprinter Suspension & Off-Road Hardware", url: "https://vancompass.com/" },
+      { name: "Mercedes-Benz Vans USA — Sprinter AWD Specifications", url: "https://www.mbvans.com/en/sprinter" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Remote Vans Review: The Class B Built for Working From Anywhere",
@@ -542,6 +649,12 @@ export const posts: BlogPost[] = [
   },
   about: ["class-b"],
   mentions: ["chassis:sprinter", "org:winnebago", "org:storyteller-overland"],
+  citations: [
+    { name: "RV Industry Association (RVIA) — Class B Motorhome Standards", url: "https://www.rvia.org/" },
+    { name: "Winnebago — Official Camper Van Lineup", url: "https://www.winnebago.com/models/revel-series/revel" },
+    { name: "Storyteller Overland — Official MODE Adventure Van Lineup", url: "https://www.storytelleroverland.com/" },
+    { name: "Sportsmobile — Custom Van Conversion Specifications", url: "https://sportsmobile.com/" },
+  ],
     schema: {
       "@type": "Article",
       headline: "Class B Van Buying: The 7 Questions You Must Answer Before You Spend a Dime",
@@ -590,6 +703,12 @@ export const posts: BlogPost[] = [
       "model:thor-tellaro",
       "model:winnebago-travato",
     ],
+    citations: [
+      { name: "Mercedes-Benz Vans USA — Sprinter Torque-on-Demand AWD", url: "https://www.mbvans.com/en/sprinter" },
+      { name: "Ford Pro — Transit Intelligent AWD Specifications", url: "https://www.fordpro.com/en-us/fleet-vehicles/transit/" },
+      { name: "Ram Trucks — ProMaster Front-Wheel Drive Specifications", url: "https://www.ramtrucks.com/ram-promaster.html" },
+      { name: "Storyteller Overland — MODE AWD Ground Clearance & Specs", url: "https://www.storytelleroverland.com/" },
+    ],
     schema: {
       "@type": "Article",
       headline: "4x4 & AWD Class B Vans: Is the Off-Road Premium Actually Worth It?",
@@ -634,6 +753,12 @@ export const posts: BlogPost[] = [
       "model:storyteller-overland-mode",
       "topic:lifepo4",
     ],
+    citations: [
+      { name: "Winnebago — Official Boldt Archive & Specifications", url: "https://www.winnebago.com/models/product/motorhomes/camper-van/boldt" },
+      { name: "NHTSA — Vehicle & RV Recall Lookup by VIN", url: "https://www.nhtsa.gov/recalls" },
+      { name: "Grech RV — Sprinter 170 EXT Class B Specifications", url: "https://grechrv.com/" },
+      { name: "Airstream — Interstate 24GT & 24GLX Specifications", url: "https://www.airstream.com/explore-products/touring-coaches/interstate/interstate-24GT/" },
+    ],
     schema: {
       "@type": "Article",
       headline: "Winnebago Boldt Review (Discontinued): Complete Used-Buyer Inspection Guide",
@@ -675,6 +800,12 @@ export const posts: BlogPost[] = [
       "model:remote-vans-aegis",
       "model:grech-terreno",
       "model:airstream-interstate-24glx",
+    ],
+    citations: [
+      { name: "Storyteller Overland — MODE Suspension & Chassis Specifications", url: "https://www.storytelleroverland.com/" },
+      { name: "Van Compass — Sprinter 4.3 & Stage Suspension Systems", url: "https://vancompass.com/" },
+      { name: "Agile Offroad — Sprinter RIP Suspension Kits", url: "https://agileoffroad.com/" },
+      { name: "Mercedes-Benz Vans USA — Sprinter 2500 & 3500 Chassis Specs", url: "https://www.mbvans.com/en/sprinter" },
     ],
     schema: {
       "@type": "Article",
@@ -721,6 +852,12 @@ export const posts: BlogPost[] = [
       "model:thor-tellaro",
       "model:coachmen-galleria",
       "model:coachmen-nova",
+    ],
+    citations: [
+      { name: "Lithionics Battery — 51V LiFePO4 NeverDie BMS Architecture", url: "https://lithionics.com/" },
+      { name: "Remote Vans — 16.8 kWh 51V Lithionics Power System Specs", url: "https://remotevans.com/" },
+      { name: "Storyteller Overland — M-Power 48V Lithium System Specifications", url: "https://www.storytelleroverland.com/" },
+      { name: "Winnebago — Revel 44E Lithium & Alternator Specifications", url: "https://www.winnebago.com/models/revel-series/revel" },
     ],
     schema: {
       "@type": "Article",

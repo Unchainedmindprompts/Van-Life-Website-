@@ -571,6 +571,14 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
             absolutizeInternalLinks(content.intro),
             "",
             ...content.blocks.flatMap(renderBlockMarkdown),
+            ...(post.citations.length > 0
+              ? [
+                  "## Primary Sources & Citations",
+                  "",
+                  ...post.citations.map((c) => `- [${c.name}](${c.url})`),
+                  "",
+                ]
+              : []),
             nextStepFooter(),
           ].join("\n")
         ),

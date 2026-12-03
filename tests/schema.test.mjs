@@ -13,6 +13,7 @@ import {
 } from "../src/lib/schema.ts";
 import { ENTITIES } from "../src/lib/entities.ts";
 import { ORIGIN } from "../src/lib/business.ts";
+import { posts } from "../src/lib/posts.ts";
 
 const ROOT = process.cwd();
 
@@ -136,4 +137,25 @@ test("toUtcIso8601 produces consistent UTC ISO 8601 timestamps", () => {
     toUtcIso8601("2026-11-05T12:00:00Z"),
     "2026-11-05T12:00:00Z"
   );
+});
+
+test("all 23 blog posts carry >= 2 verified https:// primary citations", () => {
+  assert.equal(posts.length, 23);
+  for (const post of posts) {
+    assert.ok(
+      Array.isArray(post.citations) && post.citations.length >= 2,
+      `${post.slug} must have >= 2 citations (found ${post.citations?.length ?? 0})`
+    );
+    for (const c of post.citations) {
+      assert.ok(
+        typeof c.name === "string" && c.name.trim().length >= 5,
+        `${post.slug} has invalid citation name: ${JSON.stringify(c)}`
+      );
+      assert.match(
+        c.url,
+        /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}/i,
+        `${post.slug} has non-https citation URL: ${c.url}`
+      );
+    }
+  }
 });

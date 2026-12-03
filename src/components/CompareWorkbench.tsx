@@ -668,6 +668,73 @@ export default function CompareWorkbench({
               );
             })}
           </div>
+
+          {/* Key Buying Guides Cross-Link Strip */}
+          <div className="mt-12 pt-10 border-t border-sand-300">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+              <div>
+                <p className="font-display text-[11px] font-bold tracking-[0.25em] uppercase text-earth-800 mb-1">
+                  Key Buying Guides
+                </p>
+                <h3 className="font-display font-black text-xl md:text-2xl text-charcoal-950">
+                  Deep-Dive Specs Behind the Matrix
+                </h3>
+              </div>
+              <Link
+                href="/blog"
+                className="text-xs font-display font-bold tracking-wider uppercase text-earth-800 hover:text-charcoal-950 underline w-fit"
+              >
+                Browse All 23 Guides &rarr;
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              {[
+                {
+                  href: "/blog/class-b-vans-that-sleep-four",
+                  tag: "Sleeping & Pop-Tops",
+                  title: "Class B Vans That Sleep 4: Pop-Tops & Belted Seats",
+                },
+                {
+                  href: "/blog/best-class-b-vans-for-winter",
+                  tag: "4-Season Hardware",
+                  title: "Best Class B Vans for Winter & Heated Tanks",
+                },
+                {
+                  href: "/blog/best-transit-based-class-b-vans",
+                  tag: "Ford Transit AWD",
+                  title: "Best Transit-Based Class B Vans (81.5\" Roof)",
+                },
+                {
+                  href: "/blog/class-b-van-bathrooms-wet-bath-dry-bath",
+                  tag: "Wet Bath vs. Stowable",
+                  title: "Class B Bathrooms: Wet Bath, Dry Bath & Reality",
+                },
+                {
+                  href: "/blog/off-grid-power-systems-class-b",
+                  tag: "Lithium & 48V A/C",
+                  title: "Off-Grid Power Systems, Alternators & Cold BMS",
+                },
+                {
+                  href: "/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+                  tag: "Garage Fit Test",
+                  title: "Will a Class B Fit in a Garage? 10-Ft vs. 12-Ft Doors",
+                },
+              ].map((guide) => (
+                <Link
+                  key={guide.href}
+                  href={guide.href}
+                  className="group bg-white border border-sand-300 hover:border-earth-600 rounded-xl p-4 flex flex-col justify-between transition-colors shadow-2xs"
+                >
+                  <span className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 mb-1.5">
+                    {guide.tag}
+                  </span>
+                  <span className="font-display font-bold text-sm text-charcoal-950 group-hover:text-earth-800 leading-snug">
+                    {guide.title} &rarr;
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </>

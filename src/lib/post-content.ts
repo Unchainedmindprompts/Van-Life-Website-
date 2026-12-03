@@ -1986,8 +1986,8 @@ export const postContent: Record<string, PostContent> = {
           "Airstream Interstate 24GLX: 12V heated fresh and gray tanks; Timberline diesel hydronic heat and hot water; 10.3 kWh lithium battery with built-in heater; AWD",
           "Storyteller MODE: diesel-fired heat and water heating; gray tank heating loop; fresh tank inside the cabin at 37 gal; polymer insulation; marketed as four-season design; AWD",
           "Winnebago Revel: hydronic heating; insulated gray tank; winterization package; dual-pane windows; AWD. Re-verified on Winnebago own page on October 23, 2026",
-          "Remote Vans Aegis: upgraded Rixen hydronic air and water heating, diesel and electric, with main and rear blowers; gray tank heating loop; Kilmat, Solarcore and Havelock wool insulation; no four-season rating published; AWD",
-          "Remote Vans Friday: Rixen hydronic air and water heating; gray tank heating loop; Kilmat, Solarcore and Havelock wool insulation; no four-season rating published; AWD",
+          "Remote Vans Aegis ($247,900) & Oasis ($224,900): dual-blower Rixen hydronic diesel/electric heat, heated 24 gal gray tank loop, 16.8 kWh 51V Lithionics battery, and Kilmat/Solarcore/Havelock wool insulation; no four-season rating published; AWD",
+          "Remote Vans Friday ($194,900) & T-45 ($174,900): Rixen hydronic heat and heated 24 gal gray tank loop on the shared Sprinter 144 AWD platform (16.8 kWh on Friday; 8.4 kWh 51V Lithionics on T-45); no four-season rating published; AWD",
           "Coachmen Galleria: R-15 insulation standard and R-38 reflective floor insulation; Truma Combi Eco Plus heat and hot water; Cozy Wrap insulation and Polar Package Plus tank heating pads are options, not standard; RWD standard, AWD optional on all floor plans",
           "Coachmen Nova: Rockwool R-15 insulation standard; fresh and black tanks above the floor; Cozy Wrap insulation and gray tank heaters are options, not standard; Truma Combi Eco Plus; front wheel drive on the Ram ProMaster",
           "Winnebago Travato: Truma Combi G Comfort Plus heat and hot water; heated tanks; insulation; thermal window covers; marketed for extended-season camping, not four-season; front wheel drive on the Ram ProMaster",
@@ -1998,7 +1998,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "table",
         caption:
-          "Verified Cold-Weather Hardware Matrix Across All 12 Class B Models",
+          "Verified Cold-Weather Hardware Matrix Across All 14 Class B Models",
         headers: [
           "Model",
           "Drivetrain",
@@ -2043,11 +2043,25 @@ export const postContent: Record<string, PostContent> = {
             "Kilmat + Solarcore + Havelock wool (no 4-season claim) · Portable cassette · 16.8 kWh 51V Lithionics",
           ],
           [
+            "[Remote Vans Oasis](/models/remote-vans-oasis)",
+            "Sprinter 144\" AWD",
+            "Rixen diesel/electric hydronic (dual blowers)",
+            "Heated 24 gal gray tank (30 gal fresh / 24 gal gray)",
+            "No 4-season claim published · Portable cassette · 16.8 kWh 51V Lithionics · $224,900 direct",
+          ],
+          [
             "[Remote Vans Friday](/models/remote-vans-friday)",
             "Sprinter 144\" AWD",
             "Rixen diesel/electric hydronic",
             "Gray tank heating loop (30 gal fresh / 24 gal gray)",
             "Kilmat + Solarcore + Havelock wool (no 4-season claim) · Portable cartridge · 16.8 kWh 51V Lithionics",
+          ],
+          [
+            "[Remote Vans T-45](/models/remote-vans-t45)",
+            "Sprinter 144\" AWD",
+            "Rixen hydronic platform",
+            "Heated 24 gal gray tank (30 gal fresh / 24 gal gray)",
+            "No 4-season claim published · Portable cassette · 8.4 kWh 51V Lithionics · $174,900 direct",
           ],
           [
             "[Coachmen Galleria](/models/coachmen-galleria)",
@@ -2735,7 +2749,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "Listed models and conversions are not in the bands",
-        text: "The wider market in our [market index](/market) includes models and builders that do not belong in a verified starting price table, and putting them there would produce the most misleading numbers in this article. The Thor Palladium, covered in our [Transit guide](/blog/best-transit-based-class-b-vans), has a manufacturer published range of $189,560 to $190,960, but it is a listed model with no verified model page, so it is named here and not banded. The Coachmen Beyond and the Forest River Lucent have no manufacturer published price at all. Remote Vans' Oasis at $224,900 and T-45 at $174,900 are listed models from the maker's comparison page, with no model pages on this site, so they are not thirteenth and fourteenth verified models. Sportsmobile conversions are the sharpest trap: Sportsmobile publishes conversion ranges of $80,000 to $125,000 for Transit and from $50,000 for Sprinter, and those are conversion prices only, excluding the van itself. A pictured complete Transit build on the same page totals $180,000, which is the honest comparison point against a factory van's complete price.",
+        text: "The wider market in our [market index](/market) includes models and builders that do not belong in a verified starting price table, and putting them there would produce the most misleading numbers in this article. The Thor Palladium, covered in our [Transit guide](/blog/best-transit-based-class-b-vans), has a manufacturer published range of $189,560 to $190,960, but it is a listed model with no verified model page, so it is named here and not banded. The Coachmen Beyond and the Forest River Lucent have no manufacturer published price at all. Remote Vans' [Oasis](/models/remote-vans-oasis) ($224,900 direct) and [T-45](/models/remote-vans-t45) ($174,900 direct) have since graduated from listed models into full verified dossiers in our 14-model pool, giving Remote Vans four complete rungs on the Sprinter 144 AWD platform. Sportsmobile conversions are the sharpest trap: Sportsmobile publishes conversion ranges of $80,000 to $125,000 for Transit and from $50,000 for Sprinter, and those are conversion prices only, excluding the van itself. A pictured complete Transit build on the same page totals $180,000, which is the honest comparison point against a factory van's complete price.",
       },
       {
         type: "ul",
@@ -3051,10 +3065,11 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "table",
         caption:
-          "Verified Class B Sleeping Ratings, Second-Berth Mechanics & Starting Prices",
+          "Verified 14-Model Class B Sleeping Ratings, Belted Travel Seats & Starting Prices",
         headers: [
           "Model",
           "Manufacturer Sleep Rating",
+          "Belted Travel Seats",
           "Second-Berth / Bed Arrangement",
           "Chassis & Bathroom",
           "Verified Starting Price",
@@ -3063,34 +3078,47 @@ export const postContent: Record<string, PostContent> = {
           [
             "[Winnebago Solis](/models/winnebago-solis) (59P / 59PX)",
             "Sleeps 4 (standard)",
+            "Seats up to 6 belted (floor-plan dependent)",
             "Rear Murphy+ (59P) or fold-down bed (59PX) + fiberglass pop-top loft",
             "ProMaster 159\" FWD · Enclosed wet bath (5 gal cassette)",
             "$156,254 (59P) · $180,487 (59PX)",
           ],
           [
+            "[Remote Vans T-45](/models/remote-vans-t45)",
+            "Sleeps 2–4 (standard)",
+            "Seats 4 belted (cab + Vanhalla swing seat)",
+            "Rear queen bed + Vanhalla swing-seat bed (suits 2 smaller children)",
+            "Sprinter 144\" AWD · Non-recirc. Cyber Shower + portable cassette",
+            "$174,900 (manufacturer direct)",
+          ],
+          [
             "[Remote Vans Friday](/models/remote-vans-friday)",
             "Sleeps 2–4 (standard)",
+            "Seats 4 belted (cab + Vanhalla swing seat)",
             "Rear queen bed + Vanhalla swing-seat bed (suits 2 smaller children)",
-            "Sprinter 144\" AWD · Stowable Cyber Shower + portable cartridge",
+            "Sprinter 144\" AWD · Recirculating Cyber Shower + portable cartridge",
             "$194,900 (manufacturer direct)",
+          ],
+          [
+            "[Remote Vans Oasis](/models/remote-vans-oasis)",
+            "Sleeps 2–4 (standard)",
+            "Seats 4 belted (cab + Vanhalla swing seat)",
+            "Rear queen bed + Vanhalla swing-seat bed (suits 2 smaller children)",
+            "Sprinter 144\" AWD · Recirculating Cyber Shower + portable cassette",
+            "$224,900 (manufacturer direct)",
           ],
           [
             "[Remote Vans Aegis](/models/remote-vans-aegis)",
             "Sleeps 2–4 (standard)",
+            "Seats 4 belted (cab + Vanhalla swing seat)",
             "Rear queen bed + Vanhalla swing-seat bed (suits 2 smaller occupants)",
             "Sprinter 144\" AWD · Recirculating Cyber Shower + portable cassette",
             "$247,900 (manufacturer direct)",
           ],
           [
-            "Remote Vans T-45 & Oasis ([Market](/market))",
-            "Sleeps 2–4 (listed)",
-            "Rear queen bed + Vanhalla swing-seat bed",
-            "Sprinter 144\" AWD · Stowable Cyber Shower + portable cassette",
-            "$174,900 (T-45) · $224,900 (Oasis) direct",
-          ],
-          [
             "[Thor Tellaro](/models/thor-tellaro) (20L / 20U)",
             "Sleeps 2 standard (4 w/ option)",
+            "Varies by floor plan (verify 2nd-row seatbelts)",
             "Reaches 4 only when ordered w/ optional Sky Bunk pop-top",
             "ProMaster 159\" FWD · Wet bath (black tank on 20L; cassette on 20U)",
             "$140,560 (20L) · $162,120 (20U) before Sky Bunk",
@@ -3098,6 +3126,7 @@ export const postContent: Record<string, PostContent> = {
           [
             "[Thor Sequence](/models/thor-sequence) (20L)",
             "Sleeps 2 (even w/ option)",
+            "Varies by floor plan (verify 2nd-row seatbelts)",
             "Optional Sky Bunk offered on 20L, but Thor spec table still rates at 2",
             "ProMaster 159\" FWD · Enclosed wet bath",
             "$151,060 (20L)",
@@ -3105,6 +3134,7 @@ export const postContent: Record<string, PostContent> = {
           [
             "[Coachmen Nova](/models/coachmen-nova)",
             "2 (dealer-rated; unpublished)",
+            "Varies by floor plan (2–4 belted)",
             "Optional pop-top adds upper berth; Coachmen publishes no sleep count",
             "ProMaster 159\" FWD · Enclosed wet bath (black tank)",
             "~$178,801 (dealer MSRP)",
@@ -3112,6 +3142,7 @@ export const postContent: Record<string, PostContent> = {
           [
             "[Storyteller Overland MODE](/models/storyteller-overland-mode)",
             "Sleeps 2–3",
+            "Seats 4 belted (cab + 2-person GrooveLounge)",
             "Rear DreamWeaver queen + GrooveLounge convertible twin (3 max)",
             "Sprinter 144\" AWD · Stowable Halo Shower + 2.6 gal cassette",
             "$192,206 (model page)",
@@ -3119,6 +3150,7 @@ export const postContent: Record<string, PostContent> = {
           [
             "[Winnebago Travato](/models/winnebago-travato) & [Revel](/models/winnebago-revel)",
             "Sleeps 2 (3 w/ cab air bed)",
+            "2–4 belted by floor plan (Revel seats 4 belted)",
             "Fixed beds (Travato) or power lift bed (Revel); optional cab air mattress",
             "ProMaster FWD (Travato) / Sprinter AWD (Revel) · Wet bath",
             "~$183,783 dealer (Travato) · $223,495 (Revel)",
@@ -3126,6 +3158,7 @@ export const postContent: Record<string, PostContent> = {
           [
             "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx)",
             "Sleeps 2 (seats up to 7)",
+            "Seats up to 7 belted (highest in verified pool)",
             "70\" x 82\" rear power-sofa bed (belted travel seats do not convert to 4 beds)",
             "Sprinter 170\" EXT AWD · Enclosed wet bath (macerator)",
             "~$312,600 (optioned unit sticker)",
@@ -3133,10 +3166,26 @@ export const postContent: Record<string, PostContent> = {
           [
             "[Sportsmobile Penthouse](/blog/sportsmobile-review)",
             "Custom component",
+            "Configured per client build sheet",
             "40\" x 78\" upper bed (Sprinter/Transit/Chevy) or 53\" x 78\" (ProMaster)",
             "Installed standalone or inside full custom conversion",
             "From $13,000 (top w/ bed installed)",
           ],
+        ],
+      },
+      {
+        type: "h2",
+        heading: "Belted travel seats vs. sleeping capacity: the car-seat and LATCH reality check",
+        text: "A Class B van rated to sleep four does not automatically carry four safe, forward-facing three-point seatbelts—or child car-seat LATCH and top-tether anchors. In motorhome manufacturing, sleeping capacity and belted travel seating are completely separate specs. The Airstream Interstate 24GLX seats up to seven belted passengers yet sleeps two; the Storyteller Overland Classic MODE OG seats four belted yet sleeps two to three; and several entry ProMaster layouts fit only two cab belts or rely on side-facing dinette lap belts that are incompatible with modern rear-facing infant seats and forward-facing harnessed boosters.",
+      },
+      {
+        type: "ul",
+        heading: "Four seatbelt & child-seat checks to verify on the exact VIN",
+        items: [
+          "Forward-facing 3-point belts vs. side-facing lap belts: confirm that every passenger position behind the cab uses an FMVSS-certified forward-facing three-point shoulder belt rather than a side-facing bench lap belt.",
+          "LATCH lower anchors and top-tether points: Class B manufacturers rarely publish LATCH anchor counts on summary spec tables. Physically inspect the second-row bench or swing seat (such as the Winnebago Solis dinette, Storyteller GrooveLounge, or Remote Vans Vanhalla seat) and read the seat maker's child-restraint manual before assuming a rear-facing car seat fits.",
+          "Swivel-cab interference: installing a rear-facing convertible car seat immediately behind the driver or passenger seat often blocks cab-seat swivel rotation at camp and limits front legroom for drivers over six feet tall.",
+          "Payload headroom with four people aboard: four passengers plus child seats, bikes, water (30 gallons weighs 250 lbs), and gear eat quickly into a 9,050-lb Sprinter 2500 or ProMaster GVWR—check the yellow federal tire-and-loading sticker inside the driver door jamb.",
         ],
       },
       {
@@ -3161,8 +3210,8 @@ export const postContent: Record<string, PostContent> = {
       },
       {
         type: "h3",
-        heading: "Remote Vans Friday, Aegis, Oasis and T-45",
-        text: "The [Remote Vans Friday](/models/remote-vans-friday) and the [Remote Vans Aegis](/models/remote-vans-aegis) both use the queen bed plus Vanhalla swing-seat bed layout and are rated at two to four on the manufacturer's comparison page. The Oasis and the T-45 carry the same two to four rating and the same layout, and our [Remote Vans review](/blog/remote-vans-review) covers the full line, including those two models. Manufacturer direct starting prices are $194,900 for the Friday, $247,900 for the Aegis, $224,900 for the Oasis and $174,900 for the T-45, per Remote Vans. None of these vans has a fixed wet bath, so a family of four is sharing a stowable shower and a portable toilet. That trade is worth weighing alongside the sleeping rating, and you can line the Friday and Aegis up against the Solis in the [comparison tool](/compare).",
+        heading: "Remote Vans T-45, Friday, Oasis and Aegis",
+        text: "All four verified Remote Vans models—the [T-45](/models/remote-vans-t45) ($174,900 direct), [Friday](/models/remote-vans-friday) ($194,900 direct), [Oasis](/models/remote-vans-oasis) ($224,900 direct), and [Aegis](/models/remote-vans-aegis) ($247,900 direct)—use the same Sprinter 144 AWD queen bed plus Vanhalla swing-seat layout rated at two to four on the manufacturer's comparison page. None carries a fixed wet bath, so a family of four shares a stowable Cyber Shower and a portable cassette toilet. You can compare any of them directly against the Solis in the [comparison tool](/compare).",
       },
       {
         type: "h2",
@@ -3203,6 +3252,54 @@ export const postContent: Record<string, PostContent> = {
           "[Winnebago Revel](/models/winnebago-revel): sleeps two. It shares the Solis badge family and the cassette toilet, but not the pop-top loft or the four sleeper rating.",
           "[Coachmen Galleria](/models/coachmen-galleria): dealer spec tables rate every floor plan at two, and Coachmen publishes no sleeping capacity figure for the line.",
           "[Grech Terreno](/models/grech-terreno): sleeps two, per Grech's specifications.",
+        ],
+      },
+      {
+        type: "h2",
+        heading: "Wider-market 4-sleeper pop-top and family Class B vans (listed models)",
+        text: "Outside our 14 verified fact-ledger models, five additional factory and modular Class B lines appear frequently in family searches because they pair pop-top lofts or modular bunks with multi-person seating. Because we have not built full manufacturer fact ledgers for these five lines, we keep them clearly separated below as listed wider-market references and note where pricing is dealer-quoted.",
+      },
+      {
+        type: "table",
+        caption:
+          "Wider-Market 4-Sleeper Pop-Top & Family Class B Vans (Listed Models — Verify Exact VIN Specs)",
+        headers: [
+          "Model (Listed)",
+          "Chassis & Footprint",
+          "Sleeping Configuration",
+          "Pricing Basis",
+        ],
+        rows: [
+          [
+            "Roadtrek Zion Slumber / Play Slumber",
+            "Ram ProMaster 3500 159\" (20' 9\" L)",
+            "Integrated pop-top loft (~51\" x 78\") + rear twin/king bed; sleeps 4 standard (up to 5 w/ optional front cab mattress)",
+            "Dealer-quoted MSRP (verify current year on roadtrek.com)",
+          ],
+          [
+            "Pleasure-Way Tofino",
+            "Ram ProMaster 1500 136\" (17' 9\" L — compact)",
+            "Manual-lift pop-top bunk (49\" x 72\") + rear folding sofa bed (54\" x 72\"); sleeps up to 4",
+            "Used / dealer market reference (compact sub-18-ft footprint)",
+          ],
+          [
+            "Winnebago Solis Pocket (36A / 36B)",
+            "Ram ProMaster 136\" compact wheelbase",
+            "Winnebago rates 36A at sleeps 3 (Murphy+ bed + convertible dinette) and 36B at sleeps 4 (rear bath + convertible dinette layout)",
+            "Manufacturer / dealer pricing on winnebago.com",
+          ],
+          [
+            "Grand Design Lineage Series VT",
+            "Ford Transit high-roof AWD (3.5L EcoBoost)",
+            "Sleeps 2 standard; sleeps up to 4 when ordered with the factory pop-top roof option (LVT pop-top variant)",
+            "Dealer-quoted MSRP (confirm pop-top option on window sticker)",
+          ],
+          [
+            "VanDOit (MOOV / LIV)",
+            "Ford Transit AWD (Cargo/Trail or Passenger)",
+            "Modular aluminum T-track bunk & hydraulic lift-bed system configurable for 2–4 (MOOV) or 2–6 sleepers (LIV)",
+            "Direct custom-configured build quote on vandoit.com",
+          ],
         ],
       },
       {
