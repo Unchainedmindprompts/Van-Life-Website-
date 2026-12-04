@@ -684,7 +684,7 @@ export default function CompareWorkbench({
                 href="/blog"
                 className="text-xs font-display font-bold tracking-wider uppercase text-earth-800 hover:text-charcoal-950 underline w-fit"
               >
-                Browse All 23 Guides &rarr;
+                Browse All 24 Guides &rarr;
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -718,6 +718,11 @@ export default function CompareWorkbench({
                   href: "/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
                   tag: "Garage Fit Test",
                   title: "Will a Class B Fit in a Garage? 10-Ft vs. 12-Ft Doors",
+                },
+                {
+                  href: "/blog/field-van-vs-sportsmobile",
+                  tag: "Custom Converters",
+                  title: "Field Van vs. Sportsmobile: Split, Pricing & Warranty",
                 },
               ].map((guide) => (
                 <Link

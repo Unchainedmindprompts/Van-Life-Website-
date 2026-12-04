@@ -33,11 +33,11 @@ const ALL_INDEXABLE_ROUTES = [
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 64 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 65 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    64,
-    "expected 64 indexable routes (14 core/marketplace/systems/builders/trust + 19 models + 8 builders + 23 blog posts)"
+    65,
+    "expected 65 indexable routes (14 core/marketplace/systems/builders/trust + 19 models + 8 builders + 24 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -79,6 +79,7 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/models/grand-design-lineage-vt.md",
     "/models/pleasure-way-ontour-22.md",
     "/blog/revel-vs-travato.md",
+    "/blog/field-van-vs-sportsmobile.md",
   ]) {
     assert.equal(isNegotiablePath(mirror), true, `${mirror} must be negotiable`);
     const res = renderMarkdownForPath(mirror);
@@ -141,6 +142,7 @@ test("Markdown serializer emits valid GFM pipe tables across upgraded articles",
     "sportsmobile-vs-factory-class-b",
     "4x4-van-is-it-worth-it",
     "off-grid-power-systems-class-b",
+    "field-van-vs-sportsmobile",
   ]) {
     const res = renderMarkdownForPath(`/blog/${slug}`);
     assert.equal(res.status, 200);

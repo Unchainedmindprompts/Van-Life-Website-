@@ -28,6 +28,90 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "field-van-vs-sportsmobile",
+    title:
+      "Field Van vs. Sportsmobile: The West Coast Split, Locations, Pricing & Build Differences",
+    excerpt:
+      "Why do Field Van and Sportsmobile builds look like close cousins? Because Field Van spent 31 years as Sportsmobile West before going independent in 2021. Here is the verified corporate history, shop map, MY2026 window-sticker vs. conversion-only pricing, E-350 Classic 4x4 status, warranty fine print, and second-owner support reality.",
+    category: "Van Comparison",
+    readTime: "13 min",
+    date: "2026-12-03",
+    updated: "2026-12-03",
+    featured: true,
+    image: {
+      src: "/images/heroes/sprinter-sonoran-saguaro-hero.webp",
+      ogSrc: "/images/heroes/sprinter-sonoran-saguaro-hero-og-1200x630.jpg",
+      width: 1600,
+      height: 900,
+      alt: "Side-profile elevation of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked in the Arizona Sonoran Desert beside a giant Saguaro cactus",
+      caption:
+        "The author's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile in Arizona—where the Sportsmobile Southwest crew in Gold Canyon supported him as a second owner.",
+    },
+    about: ["org:field-van", "org:sportsmobile"],
+    mentions: [
+      "model:field-van-shyft",
+      "model:field-van-classic-4x4",
+      "model:sportsmobile-penthouse",
+      "model:sportsmobile-classic",
+      "chassis:sprinter",
+      "chassis:transit",
+      "chassis:promaster",
+      "class-b",
+    ],
+    citations: [
+      {
+        name: "Field Van — Official Custom Conversions, Models & Locations (Fresno, CA & Reno, NV)",
+        url: "https://fieldvan.com/conversions/",
+      },
+      {
+        name: "Field Van — 2026 SHYFT Sprinter 144 2500 AWD Official MSRP & Nationwide Transparent Price Window Sticker (PDF)",
+        url: "https://fieldvan.com/wp-content/uploads/2026/04/SHYFT-Sprinter-MY2026-MSRP-1.pdf",
+      },
+      {
+        name: "Field Van — 2026 SHYFT Ford Transit 148 T350 AWD Official MSRP & Nationwide Transparent Price Window Sticker (PDF)",
+        url: "https://fieldvan.com/wp-content/uploads/2026/04/SHYFT-Transit-MY2026-MSRP-1.pdf",
+      },
+      {
+        name: "Field Van, Inc. — Official Limited Warranty Policy & Transfer Form (PDF)",
+        url: "https://fieldvan.com/wp-content/uploads/2025/02/Field-Van-Warranty-Policy.pdf",
+      },
+      {
+        name: "Field Van — Standalone Electric Pop-Top Conversions & Pricing",
+        url: "https://fieldvan.com/top-only-conversion/",
+      },
+      {
+        name: "Sportsmobile — Official Locations (Huntington, IN · Austin, TX · Gold Canyon, AZ)",
+        url: "https://sportsmobile.com/locations/",
+      },
+      {
+        name: "Sportsmobile — Published Conversion Pricing Examples & Penthouse Top",
+        url: "https://sportsmobile.com/pricing/pricing-examples/",
+      },
+      {
+        name: "Sportsmobile — Official FAQ, Buying Process & 3-Year / 36,000-Mile Warranty",
+        url: "https://sportsmobile.com/faqs/",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Field Van vs. Sportsmobile: The West Coast Split, Locations, Pricing & Build Differences",
+      description:
+        "Primary-source comparison of Field Van (formerly Sportsmobile West in Fresno, CA & Reno, NV) vs. Sportsmobile (Huntington, IN, Austin, TX & Gold Canyon, AZ): 2020–2021 split history, MY2026 SHYFT $192,950–$199,950 window stickers vs. $50k–$125k conversion-only pricing, Ford E-350 Classic 4x4 availability, 5-year vs. 3-year warranty rules, and real second-owner service experience.",
+      keywords: [
+        "Field Van vs Sportsmobile",
+        "Field Van review",
+        "Sportsmobile West Field Van",
+        "Field Van price",
+        "Field Van Reno",
+        "Field Van SHYFT",
+        "Sportsmobile Southwest Gold Canyon AZ",
+        "Field Van Classic 4x4",
+        "camper van pop top cost",
+      ],
+    },
+  },
+  {
     slug: "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     title: "Will a Class B Camper Van Fit in a Garage? Real Roof Heights, 12-Ft Doors & Shop Depth Math",
     excerpt:

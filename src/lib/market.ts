@@ -265,11 +265,12 @@ export const MARKET: MarketBrand[] = [
   },
   {
     brand: "Field Van",
-    url: "https://www.fieldvan.com",
+    url: "https://fieldvan.com",
     type: "builder",
+    note: "Formerly Sportsmobile West (1989–2020); independent since July 2021 in Fresno, CA & Reno, NV. See our Field Van vs. Sportsmobile guide.",
     models: [
-      { id: "field-van-shyft", name: "SHYFT" },
-      { id: "field-van-summit-s1", name: "Summit S1" },
+      { id: "field-van-shyft", name: "SHYFT", chassis: "Sprinter / Transit" },
+      { id: "field-van-summit-s1", name: "Summit S1", chassis: "Sprinter / Transit" },
     ],
   },
   {

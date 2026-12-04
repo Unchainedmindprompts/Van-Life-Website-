@@ -79,11 +79,11 @@ test("trust anchor pages /about, /contact, and /privacy each carry >= 500 chars 
   }
 });
 
-test("stripInlineMarkdown cleans all FAQ answers across 23 blog posts and 19 model guides", () => {
+test("stripInlineMarkdown cleans all FAQ answers across 24 blog posts and 19 model guides", () => {
   const rawMdLinkRe = /\[[^\]]+\]\([^)]+\)/;
   const rawBoldRe = /\*\*[^*\n]+\*\*/;
 
-  assert.equal(posts.length, 23);
+  assert.equal(posts.length, 24);
   for (const post of posts) {
     const content = postContent[post.slug];
     assert.ok(content, `missing postContent for ${post.slug}`);
@@ -188,8 +188,12 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    64,
-    `expected 64 prerendered HTML pages, found ${htmlFiles.length}`
+    65,
+    `expected 65 prerendered HTML pages, found ${htmlFiles.length}`
+  );
+  assert.ok(
+    htmlFiles.some((f) => f.endsWith("field-van-vs-sportsmobile.html")),
+    "expected prerendered blog/field-van-vs-sportsmobile.html in .next/server/app"
   );
   assert.ok(
     htmlFiles.some((f) => f.endsWith("van-suspension.html")),

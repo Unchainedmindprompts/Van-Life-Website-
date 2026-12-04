@@ -90,7 +90,7 @@ export default function BlogPage() {
           textSide="left"
         />
 
-        {/* Interactive Category Filter + 23-Post Grid */}
+        {/* Interactive Category Filter + 24-Post Grid */}
         <Suspense
           fallback={
             <div className="py-12 px-6 max-w-7xl mx-auto text-sand-300 text-sm">

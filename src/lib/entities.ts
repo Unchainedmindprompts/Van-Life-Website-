@@ -109,6 +109,19 @@ export const ENTITIES: Record<string, EntityDef> = {
     "@type": "Product",
     name: "Sportsmobile Classic 4x4",
   },
+  "org:field-van": {
+    "@type": "Brand",
+    name: "Field Van",
+    sameAs: ["https://fieldvan.com"],
+  },
+  "model:field-van-shyft": {
+    "@type": "Product",
+    name: "Field Van SHYFT",
+  },
+  "model:field-van-classic-4x4": {
+    "@type": "Product",
+    name: "Field Van Classic 4x4",
+  },
   "org:remote-vans": {
     "@type": "Brand",
     name: "Remote Vans",
