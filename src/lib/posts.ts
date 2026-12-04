@@ -6,6 +6,7 @@ export interface BlogPost {
   readTime: string;
   date: string;
   featured: boolean;
+  fullWidthHero?: boolean;
   updated?: string;
   image: {
     src: string;
@@ -38,14 +39,15 @@ export const posts: BlogPost[] = [
     date: "2026-12-03",
     updated: "2026-12-03",
     featured: true,
+    fullWidthHero: true,
     image: {
-      src: "/images/heroes/sprinter-sonoran-saguaro-hero.webp",
-      ogSrc: "/images/heroes/sprinter-sonoran-saguaro-hero-og-1200x630.jpg",
-      width: 1600,
-      height: 900,
-      alt: "Side-profile elevation of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked in the Arizona Sonoran Desert beside a giant Saguaro cactus",
+      src: "/images/heroes/sportsmobile-canyon-hero-4k.webp",
+      ogSrc: "/images/heroes/sportsmobile-canyon-hero-og-1200x630.jpg",
+      width: 3840,
+      height: 2160,
+      alt: "Full-width side profile of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile camper van parked beside a rocky canyon cliffside with the sliding door open and matte-black Method 901 dually wheels",
       caption:
-        "The author's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile in Arizona—where the Sportsmobile Southwest crew in Gold Canyon supported him as a second owner.",
+        "The author's 2013 Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile—purchased pre-owned with 54,000 miles and supported by the Sportsmobile Southwest crew in Gold Canyon, Arizona.",
     },
     about: ["org:field-van", "org:sportsmobile"],
     mentions: [

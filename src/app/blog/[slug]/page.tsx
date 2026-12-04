@@ -432,23 +432,44 @@ export default async function BlogPostPage({
         </header>
 
         {/* Hero figure */}
-        <figure className="max-w-5xl mx-auto px-6 pt-10">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={post.image.src}
-            alt={post.image.alt}
-            width={post.image.width}
-            height={post.image.height}
-            loading="eager"
-            decoding="async"
-            className="w-full h-auto rounded-lg border border-charcoal-700"
-          />
-          {post.image.caption && (
-            <figcaption className="text-xs text-sand-400 mt-2.5 leading-relaxed">
-              <RichText text={post.image.caption} />
-            </figcaption>
-          )}
-        </figure>
+        {post.fullWidthHero ? (
+          <figure className="w-full bg-charcoal-950 border-b border-charcoal-700">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={post.image.src}
+              alt={post.image.alt}
+              width={post.image.width}
+              height={post.image.height}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="w-full max-h-[78vh] object-cover object-center block"
+            />
+            {post.image.caption && (
+              <figcaption className="max-w-5xl mx-auto px-6 py-3 text-xs text-sand-400 leading-relaxed">
+                <RichText text={post.image.caption} />
+              </figcaption>
+            )}
+          </figure>
+        ) : (
+          <figure className="max-w-5xl mx-auto px-6 pt-10">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={post.image.src}
+              alt={post.image.alt}
+              width={post.image.width}
+              height={post.image.height}
+              loading="eager"
+              decoding="async"
+              className="w-full h-auto rounded-lg border border-charcoal-700"
+            />
+            {post.image.caption && (
+              <figcaption className="text-xs text-sand-400 mt-2.5 leading-relaxed">
+                <RichText text={post.image.caption} />
+              </figcaption>
+            )}
+          </figure>
+        )}
 
         {/* Article body */}
         <div className="max-w-3xl mx-auto px-6 py-12">
