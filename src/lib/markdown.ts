@@ -6,7 +6,7 @@
  */
 
 import { BUSINESS, ORIGIN } from "./business";
-import { vans } from "./vans";
+import { vans, VEHICLE_TYPE_LABELS } from "./vans";
 import { getModelPage, MODEL_PAGE_SLUGS } from "./model-pages";
 import { MARKET, MODEL_COUNT, BRAND_COUNT, VERIFIED_COUNT } from "./market";
 import { steps } from "./quiz";
@@ -135,8 +135,8 @@ function nextStepFooter(): string {
     `- **Pacific Northwest Custom Van Builders & Outfitters:** [${ORIGIN}/builders](${ORIGIN}/builders)`,
     `- **List a Van or Builder Slot (1200×1200 Spec Card):** [${ORIGIN}/sell](${ORIGIN}/sell)`,
     `- **Interactive Side-by-Side Spec Engine:** [${ORIGIN}/compare](${ORIGIN}/compare) (supports \`?vans=slugA,slugB[,slugC]\`)`,
-    `- **8-Question Class B Match Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
-    `- **82-Model Class B Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
+    `- **8-Question Class B & 4x4 Crossover Match Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
+    `- **${MODEL_COUNT}-Model Class B & 4x4 Crossover Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
     `- **Contact ${BUSINESS.founder.name}:** [${ORIGIN}/contact](${ORIGIN}/contact) (${BUSINESS.email})`,
     `- **LLM Directories & Manifest:** [${ORIGIN}/llms.txt](${ORIGIN}/llms.txt) · [${ORIGIN}/llms-full.txt](${ORIGIN}/llms-full.txt) · [${ORIGIN}/.well-known/agent.json](${ORIGIN}/.well-known/agent.json)`,
   ].join("\n");
@@ -156,8 +156,8 @@ function renderNotFoundMarkdown(requestedPath: string): {
     `- **Vans For Sale & FB Marketplace Spec Checker:** [${ORIGIN}/for-sale](${ORIGIN}/for-sale)`,
     `- **Pacific Northwest Custom Builders & Outfitters:** [${ORIGIN}/builders](${ORIGIN}/builders)`,
     `- **List a Van or Custom Build Slot:** [${ORIGIN}/sell](${ORIGIN}/sell)`,
-    `- **Compare Class B Vans Side-by-Side:** [${ORIGIN}/compare](${ORIGIN}/compare)`,
-    `- **82-Model Class B Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
+    `- **Compare Class B Vans & 4x4 Crossovers Side-by-Side:** [${ORIGIN}/compare](${ORIGIN}/compare)`,
+    `- **${MODEL_COUNT}-Model Class B & 4x4 Crossover Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
     `- **8-Question Find My Van Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
     `- **Guides, Reviews & Buying Advice:** [${ORIGIN}/blog](${ORIGIN}/blog)`,
     `- **About & Verification Rules:** [${ORIGIN}/about](${ORIGIN}/about)`,
@@ -322,15 +322,14 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
       status: 200,
       body: frontmatter(
         {
-          title:
-            "Every Class B Camper Van You Can Buy (82-Model Market Index) | Starry Van",
-          description: `${MODEL_COUNT} current Class B models across ${BRAND_COUNT} factory brands and custom builders, including ${VERIFIED_COUNT} full fact-checked model dossiers.`,
+          title: `Class B Vans & 4x4 Expedition Crossovers (${MODEL_COUNT}-Model Market Index) | Starry Van`,
+          description: `${MODEL_COUNT} current Class B vans and zero-slide 4x4 crossovers & expedition trucks across ${BRAND_COUNT} factory brands and custom builders, including ${VERIFIED_COUNT} full fact-checked model dossiers.`,
           canonical: `${ORIGIN}/market`,
         },
         [
-          "# Every Class B Camper Van You Can Buy — Full Market Index",
+          "# Every Class B Van & 4x4 Crossover You Can Buy — Full Market Index",
           "",
-          `${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and builders. ${VERIFIED_COUNT} carry full manufacturer-verified dossiers on Starry Van; listed-only models link directly to the manufacturer.`,
+          `${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and builders. ${VERIFIED_COUNT} carry full manufacturer-verified dossiers on Starry Van (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks); listed-only models link directly to the manufacturer.`,
           "",
           ...MARKET.flatMap((b) => [
             `## ${b.brand} (${b.type === "factory" ? "Factory Brand" : "Builder / Upfitter"}) — [Official Site](${b.url})`,
@@ -387,8 +386,7 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
         {
           title:
             "Starry Van Articles | Class B Camper Van Guides, Reviews & Buying Advice",
-          description:
-            "23 manufacturer-sourced Class B camper van guides, head-to-head comparisons, four-season plumbing & lithium power breakdowns, and used-van inspection checklists.",
+          description: `${posts.length} manufacturer-sourced Class B camper van guides, head-to-head comparisons, four-season plumbing & lithium power breakdowns, and used-van inspection checklists.`,
           canonical: `${ORIGIN}/blog`,
         },
         [
@@ -509,6 +507,17 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
             `- **${a.attribute}:** ${a.value}${a.unit && a.unit !== "USD" ? ` ${a.unit}` : ""} ([Source](${a.sourceUrl}))`
         );
 
+      const crossoverTradeoffLines =
+        van.vehicleType === "crossover-truck"
+          ? [
+              "## 3 Real-World Trade-Offs vs. Steel-Body Class B Vans",
+              `- **Wider 84\"–96\" Body Width:** ${van.bodyWidth ? `Published body width: ${van.bodyWidth}. ` : ""}Square composite boxes add sleeping and elbow room vs. ~79\"–81\" cargo vans, but catch branches on tight forest two-tracks and overhang urban parking spaces.`,
+              `- **10' 0\"–12' 7\" Roof Height & Shop Doors:** AWD crossovers (10' 6\" EKKO 22A, 10' 11\" EKKO 23B, 11' 2\" Open Trail) strictly require a 12-ft RV shop door, and the 12' 7\" Storyteller GXV HILT requires a 14-ft commercial bay door ([Garage Fit-Test Guide](${ORIGIN}/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth)).`,
+              "- **Composite Box Thermal, Water & Gear-Garage Payoff:** Continuous foam-core insulation (R-15 on AEONrv, hydronic radiant floors on Baja & Megatron), 2×–5× the fresh water (40–120 gal vs. 18–37 gal in Class Bs), and 50–93 cu. ft. heated pass-through garages.",
+              "",
+            ]
+          : [];
+
       return {
         status: 200,
         body: frontmatter(
@@ -520,16 +529,24 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           [
             `# ${van.maker} ${van.name} (${content.ledger.modelYear})`,
             "",
-            `*${content.tagline}*`,
+            `*${VEHICLE_TYPE_LABELS[van.vehicleType]} · ${content.tagline}*`,
+            ...(van.orderStatus === "production-hiatus" && van.orderStatusNote
+              ? ["", `> **Production Hiatus — Orders Paused:** ${van.orderStatusNote}`]
+              : []),
             "",
             absolutizeInternalLinks(content.intro),
             "",
+            ...crossoverTradeoffLines,
             `## Who Is the ${van.name} For?`,
             ...content.whoFor.flatMap((p) => [absolutizeInternalLinks(p), ""]),
             "### Best For",
             ...van.bestFor.map((b) => `- ${b}`),
             "",
             `## Verified Specifications (Checked ${content.verifiedDate})`,
+            `- **Vehicle Type:** ${VEHICLE_TYPE_LABELS[van.vehicleType]}`,
+            ...(van.bodyWidth
+              ? [`- **Exterior Body Width:** ${van.bodyWidth}`]
+              : []),
             `- **Display Starting Price:** ${van.msrp} — ${van.priceNote}`,
             ...specLines,
             "",

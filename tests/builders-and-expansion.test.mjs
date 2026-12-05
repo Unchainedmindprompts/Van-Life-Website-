@@ -13,11 +13,11 @@ import { ORIGIN } from "../src/lib/business.ts";
 
 const ROOT = process.cwd();
 
-test("Remote Vans T-45 ($174,900), Oasis ($224,900), and 5 Ford Transit AWD flagships expand verified pool cleanly to 19 models", () => {
-  assert.equal(vans.length, 19);
-  assert.equal(modelPages.length, 19);
-  assert.equal(COMPARE_PROFILES.length, 19);
-  assert.equal(VERIFIED_COUNT, 19);
+test("Remote Vans T-45 ($174,900), Oasis ($224,900), 5 Ford Transit AWD flagships, and 8 4x4 Crossovers/Trucks expand verified pool cleanly to 27 models", () => {
+  assert.equal(vans.length, 27);
+  assert.equal(modelPages.length, 27);
+  assert.equal(COMPARE_PROFILES.length, 27);
+  assert.equal(VERIFIED_COUNT, 27);
 
   const t45 = vans.find((v) => v.id === "remote-vans-t45");
   const oasis = vans.find((v) => v.id === "remote-vans-oasis");
@@ -131,11 +131,11 @@ test("all 8 PNW builder profiles carry verified specs, Yozzy links all 4 Remote 
     assert.equal(orgNodes[0]["@id"], ORGANIZATION_ID);
   }
 
-  // agent.json reflects 19 models and 8 builders
+  // agent.json reflects 27 models and 8 builders
   const agentJson = JSON.parse(
     fs.readFileSync(path.join(ROOT, "public/agent.json"), "utf8")
   );
-  assert.equal(agentJson.verified_models.length, 19);
+  assert.equal(agentJson.verified_models.length, 27);
   assert.equal(agentJson.verified_builders.length, 8);
 });
 
@@ -185,5 +185,88 @@ test("all 5 Ford Transit AWD dossiers wire presets, quiz constraints, and valid 
     lineageRank.tier,
     0,
     "Grand Design Lineage VT ($208,813, sleeps 4 w/ LVT1-POP, wet bath) must sit in tier 0 for family+wet-bath+$200k-$275k"
+  );
+});
+
+test("all 8 4x4 Crossover & Expedition Truck dossiers enforce vehicleType counts, hiatus exclusion, vehicleScope filtering, and presets", () => {
+  const classBVans = vans.filter((v) => v.vehicleType === "class-b-van");
+  const crossoverTrucks = vans.filter((v) => v.vehicleType === "crossover-truck");
+  assert.equal(classBVans.length, 19, "expected 19 Class B vans");
+  assert.equal(crossoverTrucks.length, 8, "expected 8 4x4 crossovers & expedition trucks");
+
+  const expectedCrossoverIds = [
+    "winnebago-ekko-22a",
+    "winnebago-ekko-23b",
+    "aeonrv",
+    "tiffin-open-trail-25ao",
+    "supertramp-paragon",
+    "supertramp-megatron",
+    "rossmonster-baja",
+    "storyteller-gxv-hilt",
+  ];
+  assert.deepEqual(
+    crossoverTrucks.map((v) => v.id),
+    expectedCrossoverIds
+  );
+
+  for (const id of expectedCrossoverIds) {
+    const page = getModelPage(id);
+    const profile = COMPARE_PROFILES.find((p) => p.van.id === id);
+    assert.ok(page && profile, `missing dossier or compare profile for ${id}`);
+    assert.ok(page.faqs.length >= 5, `${id} must have >= 5 FAQs`);
+    assert.equal(profile.specs.vehicleType.text, "4x4 Crossover / Expedition Truck");
+  }
+
+  for (const presetId of [
+    "crossover-vs-van-benchmark",
+    "sprinter-crossover-showdown",
+    "expedition-truck-trio",
+  ]) {
+    assert.ok(
+      COMPARE_PRESETS.some((p) => p.id === presetId),
+      `missing crossover/truck compare preset: ${presetId}`
+    );
+  }
+
+  // Megatron production-hiatus must be excluded from active quiz purchase rankings
+  const truckAnswers = {
+    usage: "multiweek",
+    terrain: "offroad",
+    party: "couple",
+    winter: "serious",
+    bathroom: "full",
+    budget: "275plus",
+    priority: "offroad",
+  };
+  const allRanked = rankVans(truckAnswers, "all");
+  assert.equal(
+    allRanked.some((r) => r.van.id === "supertramp-megatron"),
+    false,
+    "supertramp-megatron (production-hiatus) must be excluded from active quiz rankings"
+  );
+
+  const trucksOnly = rankVans(truckAnswers, "crossover-truck");
+  assert.equal(trucksOnly.length, 7, "expected 7 active crossover-truck rigs in quiz");
+  assert.ok(
+    trucksOnly.every((r) => r.van.vehicleType === "crossover-truck"),
+    "crossover-truck scope must return only crossover-truck models"
+  );
+
+  const classBOnly = rankVans(
+    {
+      usage: "multiweek",
+      terrain: "gravel",
+      party: "couple",
+      winter: "occasional",
+      bathroom: "flexible",
+      budget: "275plus",
+      priority: "comfort",
+    },
+    "class-b-van"
+  );
+  assert.equal(classBOnly.length, 19, "class-b-van scope must return all 19 Class B vans");
+  assert.ok(
+    classBOnly.every((r) => r.van.vehicleType === "class-b-van"),
+    "class-b-van scope must never include crossover-truck models"
   );
 });

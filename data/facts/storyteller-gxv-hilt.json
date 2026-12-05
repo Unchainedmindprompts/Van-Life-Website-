@@ -1,0 +1,256 @@
+{
+  "model": "storyteller-gxv-hilt",
+  "name": "GXV HILT",
+  "builder": "Storyteller Overland",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-04",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Ram 5500 Crew Cab 4x4 (197\" wheelbase, Laramie Level 2), No-Torsion Subframe & Carbon/Kevlar Vacuum-Infused Composite Capsule",
+      "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "4x4 · 6.7L Cummins turbo diesel (360 hp / 800 lb-ft), 8-speed HD automatic w/ transfer case skid plate",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 505222,
+      "unit": "USD",
+      "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "Storyteller See-Through, No-Haggle Nationwide Sales Price ($505,222 on web / $505,222.25 w/ destination on window sticker); official window sticker also prints $707,311.15 MSRP."
+    },
+    {
+      "attribute": "suspension",
+      "value": "LiquidSpring Smart Suspension w/ Tru-Earth Leveling, proprietary no-torsion subframe, 20,000-lb front winch & dual ARB air compressors",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "tires",
+      "value": "41\" multi-purpose tires on EVICTUS Expedition forged aluminum wheels + full-size spare w/ electric winch",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "groundClearance",
+      "value": "10.5 in",
+      "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "29' 0\"",
+      "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "8' 0\" (96\") body · 8' 7\" (103\") mirror-to-mirror",
+      "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "12' 7\"",
+      "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 7\" main cabin (6' 5\" in wet/dry bath)",
+      "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 19500,
+      "unit": "lbs",
+      "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 74,
+      "unit": "gal",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "52 gal main Ram tank + 22 gal auxiliary diesel tank (74 gal total)."
+    },
+    {
+      "attribute": "sleeps",
+      "value": "2–3 (two RV Queen beds)",
+      "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "Front loft RV Queen bed w/ sky-facing window + rear dinette converting to second RV Queen bed; 4 belted seats."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Full enclosed wet/dry bath (28\" W × 42\" L × 78\" H; 6' 5\" shower height) w/ freshwater-flushing 4.75-gal cassette toilet",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "wetBath",
+      "value": "28\" × 42\" × 78\" wet/dry bath",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 120,
+      "unit": "gal",
+      "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "120 gal internal fresh water w/ Guzzle H2O purification system."
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 40,
+      "unit": "gal",
+      "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "cassetteToiletGal",
+      "value": 4.75,
+      "unit": "gal",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "battery",
+      "value": "16.8 kWh M-Power System (powered by Lithionics)",
+      "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "batteryWarranty",
+      "value": "5-year M-Power Lithionics battery warranty",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "inverter",
+      "value": "Dual 3,000W heavy-duty high-efficiency inverters (6,000W total)",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "solar",
+      "value": "1,320W rated rooftop solar array",
+      "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "alternatorCharging",
+      "value": "Voltage-monitoring Auto-Idle-Up chassis charging system",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "starlink",
+      "value": "Starlink-ready integrated provisions",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "Ducted 15,000 BTU air conditioner",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "winter",
+      "value": "Carbon-fiber & Kevlar-reinforced vacuum-infused composite shell w/ 2\" closed-cell foam insulation, 10,000 BTU hydronic heating w/ dual air handlers, engine block heater, and 24 cu. ft. lockable pass-through storage",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "warranty",
+      "value": "1-year / 15,000-mile Storyteller vehicle limited; 3-year / 36,000-mile capsule structural; 5-year M-Power battery",
+      "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    }
+  ],
+  "conflicts": [
+    {
+      "attribute": "startingPrice",
+      "values": [
+        {
+          "value": 505222,
+          "sourceUrl": "https://www.storytelleroverland.com/pages/gxv-hilt"
+        },
+        {
+          "value": 707311.15,
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0625/3907/1747/files/2026.5_GXV_HILT_Window_Sticker_-_01-29-26_0a6eb27a-d9a3-4ed9-b477-c5b40058ea8a.pdf?v=1769809829"
+        }
+      ],
+      "note": "Storyteller's 2026.5 window sticker prints a $707,311.15 MSRP alongside a $505,222.25 Storyteller See-Through Nationwide Sales Price (destination included), matching the $505,222 price on storytelleroverland.com/pages/gxv-hilt. Consistent with our Remote Vans rule, we display the published See-Through transaction price ($505,222) and document both.",
+      "chosen": {
+        "value": 505222,
+        "source": "Storyteller See-Through Nationwide Sales Price"
+      }
+    }
+  ],
+  "notes": "Storyteller Overland's Global Expedition Vehicles (GXV) HILT built on a Ram 5500 Crew Cab 4x4 (19,500 lbs GVWR, 6.7L Cummins, LiquidSpring Smart Suspension, 41\" tires, 120 gal fresh water, 16.8 kWh Lithionics M-Power, 6,000W dual inverters, 1,320W solar, 74 gal diesel). At 29' 0\" L × 96\" body width × 12' 7\" H, it exceeds 12-ft RV shop doors and requires a 14-ft commercial/ag bay door."
+}

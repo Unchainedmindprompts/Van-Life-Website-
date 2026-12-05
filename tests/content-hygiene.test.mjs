@@ -79,7 +79,7 @@ test("trust anchor pages /about, /contact, and /privacy each carry >= 500 chars 
   }
 });
 
-test("stripInlineMarkdown cleans all FAQ answers across 24 blog posts and 19 model guides", () => {
+test("stripInlineMarkdown cleans all FAQ answers across 24 blog posts and 27 model guides", () => {
   const rawMdLinkRe = /\[[^\]]+\]\([^)]+\)/;
   const rawBoldRe = /\*\*[^*\n]+\*\*/;
 
@@ -147,7 +147,7 @@ test("stripInlineMarkdown cleans all FAQ answers across 24 blog posts and 19 mod
     }
   }
 
-  assert.equal(modelPages.length, 19);
+  assert.equal(modelPages.length, 27);
   for (const model of modelPages) {
     for (const faq of model.faqs) {
       const cleanedQ = stripInlineMarkdown(faq.question);
@@ -188,13 +188,28 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    65,
-    `expected 65 prerendered HTML pages, found ${htmlFiles.length}`
+    73,
+    `expected 73 prerendered HTML pages, found ${htmlFiles.length}`
   );
   assert.ok(
     htmlFiles.some((f) => f.endsWith("field-van-vs-sportsmobile.html")),
     "expected prerendered blog/field-van-vs-sportsmobile.html in .next/server/app"
   );
+  for (const crossoverSlug of [
+    "winnebago-ekko-22a",
+    "winnebago-ekko-23b",
+    "aeonrv",
+    "tiffin-open-trail-25ao",
+    "supertramp-paragon",
+    "supertramp-megatron",
+    "rossmonster-baja",
+    "storyteller-gxv-hilt",
+  ]) {
+    assert.ok(
+      htmlFiles.some((f) => f.endsWith(`${crossoverSlug}.html`)),
+      `expected prerendered models/${crossoverSlug}.html in .next/server/app`
+    );
+  }
   assert.ok(
     htmlFiles.some((f) => f.endsWith("van-suspension.html")),
     "expected prerendered systems/van-suspension.html in .next/server/app"
@@ -562,7 +577,7 @@ test("modelPages hub-to-spoke internal linking covers core sleeping & comparison
   const validSlugs = new Set(posts.map((p) => p.slug));
   const inboundCounts = new Map();
 
-  assert.equal(modelPages.length, 19);
+  assert.equal(modelPages.length, 27);
   for (const model of modelPages) {
     assert.ok(
       Array.isArray(model.relatedSlugs) && model.relatedSlugs.length >= 4,

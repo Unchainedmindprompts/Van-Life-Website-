@@ -1,0 +1,214 @@
+{
+  "model": "tiffin-open-trail-25ao",
+  "name": "Open Trail 25 AO",
+  "builder": "Tiffin",
+  "modelYear": 2027,
+  "retrievedAt": "2026-12-04",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Mercedes-Benz Sprinter 3500XD AWD Cutaway, 170.3\" wheelbase, DRW Molded-Cap Composite Coach (0 slideouts)",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "AWD · 2.0L I4 twin-turbo high-output diesel (208 hp / 332 lb-ft), 9G-Tronic automatic",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 260379,
+      "unit": "USD",
+      "sourceUrl": "https://www.campersinn.com/product/new-2026-tiffin-motorhomes-open-trail-25-ao-3376163-17",
+      "sourceType": "dealer_spec_table",
+      "status": "dealer-sourced",
+      "retrievedAt": "2026-12-04",
+      "note": "Tiffin Motorhomes publishes no MSRP on tiffinmotorhomes.com (including Build Your Own). Verified dealer MSRP window stickers span ~$260,379–$270,207+ (with lot sale prices often discounted into the $170k–$215k band)."
+    },
+    {
+      "attribute": "suspension",
+      "value": "Rear SumoSprings standard; optional Agile Offroad Premium RIP Kit w/ Bilstein struts & 7,500-lb leaf springs",
+      "sourceUrl": "https://tiffinmotorhomes.com/models/27-open-trail/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "tires",
+      "value": "LT245/70R16 tires on custom Tiffin Adventure black alloy wheels",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "25' 6\"",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "7' 0\" (84\")",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "11' 2\"",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 8\" (80\")",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 11030,
+      "unit": "lbs",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "15,250 lbs GCWR; 5,000-lb hitch rating."
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 24.5,
+      "unit": "gal",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "24.5 gal diesel + 4.8 gal DEF + 12.2 gal LPG (LPG omitted if 3.2 kW diesel generator optioned)."
+    },
+    {
+      "attribute": "sleeps",
+      "value": 3,
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "78\" × 80\" rear dual twin/king bed conversion + 58\" × 46\" hinged sleeper sofa; 4 belted seats."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Large enclosed wet bath w/ 4.5-gallon Thetford C220 indexable cassette toilet",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 48,
+      "unit": "gal",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "MY2027 official spec sheet lists 48 gal in-house fresh water on 25 AO (38 gal on 25 CO; earlier 2025/2026 literature listed 52 gal)."
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 48,
+      "unit": "gal",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "cassetteToiletGal",
+      "value": 4.5,
+      "unit": "gal",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "battery",
+      "value": "310Ah (~4.0 kWh) Lithionics lithium house battery w/ Bluetooth BMS",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "inverter",
+      "value": "Victron MultiPlus-II 3,000W inverter + 4.0 kW RVMP Flex Power LP generator standard (3.2 kW diesel generator optional)",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "solar",
+      "value": "Solar prep w/ 30A controller & portable panel dock standard; optional dual 200W (400W) rooftop panels",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "alternatorCharging",
+      "value": "Nations secondary alternator + 220A chassis alternator",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "starlink",
+      "value": "Starlink Mini prepped standard (factory-installed Starlink Mini optional)",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "Ducted rooftop air conditioner",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "winter",
+      "value": "In-house water tanks, dual-pane glass windows, 30,000 BTU furnace, Truma AquaGo Comfort Plus water heater, Spyder multiplex controls, and 93 cu. ft. basement storage",
+      "sourceUrl": "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "warranty",
+      "value": "12-month / 12,000-mile Tiffin Motorhomes factory limited warranty",
+      "sourceUrl": "https://tiffinmotorhomes.com/faqs/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Tiffin's narrow-body 84\"-wide zero-slide Mercedes-Benz Sprinter 3500XD AWD crossover (25' 6\" L × 11' 2\" H) with 93 cu. ft. of basement storage, 48 gal fresh / 48 gal gray in-house tanks, Victron MultiPlus-II 3,000W inverter, 310Ah Lithionics battery, Starlink Mini prep, and optional Agile Offroad RIP Kit. Tiffin publishes no factory MSRP; price is dealer-sourced. Ground clearance is not published by Tiffin."
+}

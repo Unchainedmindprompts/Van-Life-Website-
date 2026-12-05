@@ -1,4 +1,4 @@
-import { vans, type VanModel } from "./vans";
+import { vans, VEHICLE_TYPE_LABELS, type VanModel } from "./vans";
 import { getModelPage, MODEL_PAGE_SLUGS, type FactAttribute } from "./model-pages";
 
 export interface CompareSpecValue {
@@ -13,6 +13,7 @@ export interface CompareVanProfile {
   tagline: string;
   hasGuide: boolean;
   specs: {
+    vehicleType: CompareSpecValue;
     startingPrice: CompareSpecValue;
     chassis: CompareSpecValue;
     drivetrain: CompareSpecValue;
@@ -20,6 +21,7 @@ export interface CompareVanProfile {
     groundClearance: CompareSpecValue;
     offRoadRating: CompareSpecValue;
     exteriorLength: CompareSpecValue;
+    exteriorWidth: CompareSpecValue;
     exteriorHeight: CompareSpecValue;
     interiorHeight: CompareSpecValue;
     gvwr: CompareSpecValue;
@@ -46,6 +48,24 @@ export interface ComparePreset {
 }
 
 export const COMPARE_PRESETS: ComparePreset[] = [
+  {
+    id: "crossover-vs-van-benchmark",
+    label: "Crossover vs. Van: EKKO 22A ($215.6k) vs. AEONrv ($229.5k) vs. Revel ($223.5k)",
+    sub: "Composite AWD Crossovers vs. Steel-Body Class B Benchmark",
+    vans: ["winnebago-ekko-22a", "aeonrv", "winnebago-revel"],
+  },
+  {
+    id: "sprinter-crossover-showdown",
+    label: "Sprinter AWD Crossovers: EKKO 23B ($250k) vs. Open Trail 25 AO (~$260.4k)",
+    sub: "Zero-Slide Sprinter 3500 AWD Composite Coaches",
+    vans: ["winnebago-ekko-23b", "tiffin-open-trail-25ao"],
+  },
+  {
+    id: "expedition-truck-trio",
+    label: "4x4 Expedition Trucks: Paragon ($199k) vs. Baja Trail ($385k) vs. GXV HILT ($505.2k)",
+    sub: "F-350 Bed-Delete vs. Hard Pop-Top vs. Ram 5500 Flagship",
+    vans: ["supertramp-paragon", "rossmonster-baja", "storyteller-gxv-hilt"],
+  },
   {
     id: "transit-awd-showdown",
     label: "Ford Transit AWD Trio: Lineage VT ($208.8k) vs. Ontour 2.2 ($208k) vs. Beyond (~$215k)",
@@ -156,6 +176,7 @@ export const COMPARE_PROFILES: CompareVanProfile[] = vans.map((van) => {
 
   const clearanceVal = formatLedgerAttr(getAttr("groundClearance"));
   const extLengthVal = formatLedgerAttr(getAttr("exteriorLength"));
+  const extWidthVal = formatLedgerAttr(getAttr("exteriorWidth"));
   const extHeightVal = formatLedgerAttr(getAttr("exteriorHeight"));
   const intHeightVal = formatLedgerAttr(getAttr("interiorHeight"));
   const gvwrVal = formatLedgerAttr(getAttr("gvwr"));
@@ -232,6 +253,15 @@ export const COMPARE_PROFILES: CompareVanProfile[] = vans.map((van) => {
     tagline: page?.tagline ?? `${van.maker} ${van.name}`,
     hasGuide: MODEL_PAGE_SLUGS.includes(van.id),
     specs: {
+      vehicleType: {
+        text: VEHICLE_TYPE_LABELS[van.vehicleType],
+        subtext:
+          van.orderStatus === "production-hiatus"
+            ? van.orderStatusNote ?? "Production hiatus — orders paused"
+            : van.vehicleType === "crossover-truck"
+              ? "Zero-slide composite cabin on AWD cutaway or 4x4 truck chassis"
+              : "Steel-body Class B cargo van conversion",
+      },
       startingPrice: {
         text: van.priceRange,
         subtext: `${van.msrp} — ${van.priceNote}`,
@@ -256,14 +286,37 @@ export const COMPARE_PROFILES: CompareVanProfile[] = vans.map((van) => {
       exteriorLength: extLengthVal
         ? { text: extLengthVal }
         : notPublished(van.maker),
-      exteriorHeight: extHeightVal
+      exteriorWidth: extWidthVal
         ? {
-            text: extHeightVal,
-            subtext: "Exceeds standard 7–8 ft residential garage doors",
+            text: extWidthVal,
+            subtext:
+              van.vehicleType === "crossover-truck"
+                ? "Wider composite box vs. ~79–81 in steel cargo vans"
+                : undefined,
           }
         : notPublished(
             van.maker,
-            "High-roof Class B (~9.5–11+ ft typical with roof A/C; exceeds 7–8 ft home garages)"
+            van.vehicleType === "class-b-van"
+              ? "Standard cargo-van shell (~79–81 in body width)"
+              : "Check exact composite box width with builder"
+          ),
+      exteriorHeight: extHeightVal
+        ? {
+            text: extHeightVal,
+            subtext:
+              van.id === "storyteller-gxv-hilt"
+                ? "12' 7\" exceeds 12-ft RV shop doors — requires a 14-ft commercial/ag bay door"
+                : van.id === "rossmonster-baja"
+                  ? "9' 11\" lowered hard pop-top (1\" margin under 10-ft door); requires 12-ft RV shop door raised/loaded"
+                  : van.vehicleType === "crossover-truck"
+                    ? "Requires a 12-ft RV shop door — never fits a 7–8 ft home garage or 10-ft door"
+                    : "Exceeds standard 7–8 ft residential garage doors",
+          }
+        : notPublished(
+            van.maker,
+            van.vehicleType === "crossover-truck"
+              ? "Composite truck build — verify exact roof height for 12-ft or 14-ft shop door clearance"
+              : "High-roof Class B (~9.5–11+ ft typical with roof A/C; exceeds 7–8 ft home garages)"
           ),
       interiorHeight: intHeightVal
         ? { text: intHeightVal }
@@ -326,6 +379,7 @@ export const COMPARE_SPEC_GROUPS: SpecGroupDefinition[] = [
     id: "pricing",
     title: "Pricing & Positioning",
     rows: [
+      { key: "vehicleType", label: "Vehicle Type" },
       { key: "startingPrice", label: "Verified Starting Price" },
       { key: "buildAndWarranty", label: "Build Tier & Warranty" },
     ],
@@ -346,6 +400,7 @@ export const COMPARE_SPEC_GROUPS: SpecGroupDefinition[] = [
     title: "Dimensions, Garage Clearance & Weight",
     rows: [
       { key: "exteriorLength", label: "Exterior Length" },
+      { key: "exteriorWidth", label: "Exterior Body Width" },
       { key: "exteriorHeight", label: "Exterior Height / Garage Clearance" },
       { key: "interiorHeight", label: "Interior Standing Height" },
       { key: "gvwr", label: "GVWR (Gross Vehicle Weight Rating)" },

@@ -1,8 +1,13 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { vans } from "@/lib/vans";
-import type { CapabilityLevel, BuildQuality } from "@/lib/vans";
+import {
+  vans,
+  VEHICLE_TYPE_SHORT_LABELS,
+  type CapabilityLevel,
+  type BuildQuality,
+} from "@/lib/vans";
+import { MODEL_COUNT } from "@/lib/market";
 import { COMPARE_PROFILES } from "@/lib/compare-data";
 import CompareWorkbench from "@/components/CompareWorkbench";
 import PageHeroBanner from "@/components/PageHeroBanner";
@@ -15,9 +20,9 @@ import {
 } from "@/lib/schema";
 
 const PAGE_TITLE =
-  "Compare Class B Camper Vans Side-by-Side (2026–2027 Specs) | Starry Van";
+  "Compare Class B Vans & 4x4 Expedition Crossovers (2026–2027 Specs) | Starry Van";
 const PAGE_DESCRIPTION =
-  "Interactive side-by-side Class B camper van comparison engine: compare Winnebago Revel, Storyteller Overland MODE, Winnebago Travato, Solis, Thor Sequence, Grech Terreno, Airstream Interstate, and Remote Vans across verified manufacturer specs.";
+  `Interactive side-by-side comparison across ${vans.length} manufacturer-verified models (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks): Winnebago Revel & EKKO, AEONrv, Tiffin Open Trail, Storyteller MODE & GXV HILT, Rossmönster Baja, Supertramp Paragon, Remote Vans, and Ford Transit AWD coaches.`;
 const HERO_ALT =
   "Side-profile elevation of a high-roof Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked in the Sonoran Desert beside a giant Saguaro cactus";
 
@@ -97,8 +102,8 @@ export default function ComparePage() {
         <PageHeroBanner
           breadcrumbLabel="Compare Vans"
           eyebrow="Side-by-Side Spec Engine"
-          title="Compare Class B Camper Vans"
-          subtitle="Select any 2 or 3 verified Class B models below—or tap a popular matchup—to compare manufacturer-published pricing, chassis, drivetrain, water tanks, toilet type, lithium capacity, and four-season plumbing side by side."
+          title="Compare Class B Vans & 4x4 Crossovers"
+          subtitle={`Select any 2 or 3 of our ${vans.length} verified models below—19 steel-body Class B vans plus 8 zero-slide 4x4 crossovers & expedition trucks—to compare manufacturer-published pricing, body width, garage door clearance, water tanks, lithium capacity, and four-season plumbing side by side.`}
           imageSrc="/images/heroes/sprinter-sonoran-saguaro-hero.webp"
           imageAlt={HERO_ALT}
           objectPosition="center 58%"
@@ -166,6 +171,22 @@ export default function ComparePage() {
                       }`}
                     >
                       <td className="p-4">
+                        <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                          <span
+                            className={`font-display text-[9px] font-bold tracking-widest uppercase px-1.5 py-0.5 rounded border ${
+                              van.vehicleType === "crossover-truck"
+                                ? "bg-earth-900/50 border-earth-600 text-earth-300"
+                                : "bg-charcoal-800 border-charcoal-600 text-sand-300"
+                            }`}
+                          >
+                            {VEHICLE_TYPE_SHORT_LABELS[van.vehicleType]}
+                          </span>
+                          {van.orderStatus === "production-hiatus" && (
+                            <span className="font-display text-[9px] font-bold tracking-widest uppercase px-1.5 py-0.5 rounded border bg-amber-950/70 border-amber-500/80 text-amber-300">
+                              Orders Paused
+                            </span>
+                          )}
+                        </div>
                         <p className="font-display font-bold text-sm text-sand-100">
                           <Link
                             href={`/models/${van.id}`}
@@ -252,7 +273,7 @@ export default function ComparePage() {
               href="/market"
               className="text-earth-400 underline hover:text-earth-300"
             >
-              browse all 82 Class B vans in the Market Index
+              browse all {MODEL_COUNT} models in the Market Index
             </Link>
             .
           </p>

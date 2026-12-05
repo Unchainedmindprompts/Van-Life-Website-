@@ -1,0 +1,103 @@
+{
+  "model": "supertramp-megatron",
+  "name": "Megatron",
+  "builder": "Supertramp Campers",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-04",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Elevation Off Grid (EOG) Black-Edition Ford F-550 4x4, Super 60 front axle (~45° steering angle), Torsion-Free Subframe & One-Piece Infused Composite Habitat",
+      "sourceUrl": "https://supertrampcampers.com/megatron/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "4x4 Class 5 Heavy-Duty EOG F-550 platform (5,000 lbs payload & 18,500 lbs towing; exact engine/transmission omitted on /megatron/)",
+      "sourceUrl": "https://supertrampcampers.com/megatron/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 495975,
+      "unit": "USD",
+      "sourceUrl": "https://supertrampcampers.com/megatron/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "Supertramp published starting price ($495,975 turnkey). Production status note on supertrampcampers.com/megatron/: 'Megatron is taking a hiatus from our production schedule, and we are not accepting new orders at this time.'"
+    },
+    {
+      "attribute": "suspension",
+      "value": "Custom-tuned LiquidSpring Smart Suspension w/ 3 on-the-fly drive modes + proprietary torsion-free subframe",
+      "sourceUrl": "https://supertrampcampers.com/megatron/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "tires",
+      "value": "41\" military-grade super-single tires",
+      "sourceUrl": "https://supertrampcampers.com/megatron/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "sleeps",
+      "value": "2 (California King bed)",
+      "sourceUrl": "https://supertrampcampers.com/megatron/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "California King bed; numeric passenger/berth count is not published on supertrampcampers.com/megatron/."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Full-size enclosed wet bath (toilet/black capacity not published on page)",
+      "sourceUrl": "https://supertrampcampers.com/megatron/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": "Up to 60 gal",
+      "sourceUrl": "https://supertrampcampers.com/megatron/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 25,
+      "unit": "gal",
+      "sourceUrl": "https://supertrampcampers.com/megatron/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "Optional air conditioning",
+      "sourceUrl": "https://supertrampcampers.com/megatron/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "winter",
+      "value": "One-piece vacuum-infused composite shell, forced-air Rixen hydronic heat + hydronic heated floors, and 8 Outbound dual-pane glass windows",
+      "sourceUrl": "https://supertrampcampers.com/megatron/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Supertramp Campers' flagship EOG Black-Edition Ford F-550 4x4 expedition truck ($495,975 starting) with LiquidSpring Smart Suspension, 41\" super-single tires, Rixen hydronic radiant floor heating, and torsion-free composite habitat. Production hiatus: Supertramp states on /megatron/ that it is not accepting new Megatron orders at this time. Exterior dimensions, interior height, ground clearance, GVWR (5,000 lbs payload / 18,500 lbs towing noted), fuel, cassette, battery, inverter, solar, and warranty figures are omitted on /megatron/."
+}

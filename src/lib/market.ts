@@ -11,11 +11,14 @@
  * Brand URLs were checked live on Oct 14, 2026.
  */
 
+import type { VehicleType } from "./vans";
+
 export interface MarketModel {
   id: string;
   name: string;
   chassis?: string;
   verified?: boolean;
+  vehicleType?: VehicleType;
 }
 
 export interface MarketBrand {
@@ -37,6 +40,8 @@ export const MARKET: MarketBrand[] = [
       { id: "winnebago-travato", name: "Travato", chassis: "ProMaster", verified: true },
       { id: "winnebago-solis", name: "Solis", chassis: "ProMaster", verified: true },
       { id: "winnebago-solis-pocket", name: "Solis Pocket", chassis: "ProMaster" },
+      { id: "winnebago-ekko-22a", name: "EKKO 22A", chassis: "Transit AWD Cutaway", verified: true, vehicleType: "crossover-truck" },
+      { id: "winnebago-ekko-23b", name: "EKKO 23B", chassis: "Sprinter AWD Cutaway", verified: true, vehicleType: "crossover-truck" },
     ],
   },
   {
@@ -118,11 +123,13 @@ export const MARKET: MarketBrand[] = [
   },
   {
     brand: "Tiffin",
-    url: "https://www.tiffinmotorhomes.com",
+    url: "https://tiffinmotorhomes.com",
     type: "factory",
     models: [
       { id: "tiffin-gh1", name: "GH1", chassis: "Sprinter" },
       { id: "tiffin-gh2", name: "GH2", chassis: "Sprinter" },
+      { id: "tiffin-open-trail-25ao", name: "Open Trail 25 AO", chassis: "Sprinter 3500XD AWD Cutaway", verified: true, vehicleType: "crossover-truck" },
+      { id: "tiffin-open-trail-25co", name: "Open Trail 25 CO", chassis: "Sprinter 3500XD AWD Cutaway", vehicleType: "crossover-truck" },
     ],
   },
   {
@@ -198,6 +205,7 @@ export const MARKET: MarketBrand[] = [
       { id: "storyteller-mode-xo", name: "MODE XO", chassis: "Sprinter" },
       { id: "storyteller-mode-xl-crew", name: "MODE XL CREW", chassis: "Sprinter" },
       { id: "storyteller-mode-xl-tour", name: "MODE XL TOUR", chassis: "Sprinter" },
+      { id: "storyteller-gxv-hilt", name: "GXV HILT", chassis: "Ram 5500 4x4", verified: true, vehicleType: "crossover-truck" },
     ],
   },
   {
@@ -230,10 +238,15 @@ export const MARKET: MarketBrand[] = [
     ],
   },
   {
-    brand: "Rossmonster",
-    url: "https://www.rossmonster.com",
+    brand: "Rossmönster",
+    url: "https://rossmonster.com",
     type: "builder",
-    models: [{ id: "rossmonster-skye", name: "Skye", chassis: "Sprinter" }],
+    note: "Longmont, Colorado builder of Sprinter vans and F-350 / Class 5 hard-sided actuated pop-top expedition trucks.",
+    models: [
+      { id: "rossmonster-skye", name: "Skye", chassis: "Sprinter" },
+      { id: "rossmonster-baja", name: "Baja Trail", chassis: "Ford F-350 4x4", verified: true, vehicleType: "crossover-truck" },
+      { id: "rossmonster-baja-plus", name: "Baja Plus", chassis: "Ram 5500 / Ford F-550 4x4", vehicleType: "crossover-truck" },
+    ],
   },
   {
     brand: "Dave & Matt Vans",
@@ -301,6 +314,26 @@ export const MARKET: MarketBrand[] = [
     type: "builder",
     note: "Fully custom overland builds. No production line.",
     models: [{ id: "benchmark-custom", name: "Custom builds", chassis: "Sprinter" }],
+  },
+  {
+    brand: "AEONrv",
+    url: "https://www.aeonrv.com",
+    type: "builder",
+    note: "Reno, Nevada builder of all-electric R-15 composite AWD Transit crossovers.",
+    models: [
+      { id: "aeonrv", name: "AEONrv", chassis: "Ford Transit AWD Cutaway", verified: true, vehicleType: "crossover-truck" },
+      { id: "aeonrv-ext", name: "AEONrv EXT", chassis: "Ford Transit DRW AWD Cutaway", vehicleType: "crossover-truck" },
+    ],
+  },
+  {
+    brand: "Supertramp Campers",
+    url: "https://supertrampcampers.com",
+    type: "builder",
+    note: "Golden, Colorado vacuum-infused composite 4x4 expedition truck builder.",
+    models: [
+      { id: "supertramp-paragon", name: "Paragon", chassis: "Ford F-350 4x4", verified: true, vehicleType: "crossover-truck" },
+      { id: "supertramp-megatron", name: "Megatron", chassis: "Ford F-550 4x4 (EOG)", verified: true, vehicleType: "crossover-truck" },
+    ],
   },
 ];
 

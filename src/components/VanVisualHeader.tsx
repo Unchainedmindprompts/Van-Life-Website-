@@ -5,7 +5,9 @@ export type BlueprintSilhouette =
   | "promaster-poptop"
   | "sprinter-144-awd"
   | "sprinter-170-ext-awd"
-  | "transit-awd";
+  | "transit-awd"
+  | "crossover-cutaway-awd"
+  | "expedition-truck-4x4";
 
 export interface VanVisualSpec {
   kind: "photo" | "blueprint";
@@ -20,7 +22,7 @@ export interface VanVisualSpec {
   driveBadge: string;
   driveMode: "FWD" | "AWD" | "RWD_AWD";
   chassisCallout: string;
-  garageRefFeet: 10 | 12;
+  garageRefFeet: 10 | 12 | 14;
 }
 
 const VAN_VISUAL_MAP: Record<string, VanVisualSpec> = {
@@ -242,6 +244,94 @@ const VAN_VISUAL_MAP: Record<string, VanVisualSpec> = {
     garageRefFeet: 12,
     caption: "Scale elevation · Ford Transit 350HD 148\" EXT DRW High Roof AWD (22' 2\" L × 9' 11\" H)",
   },
+  "winnebago-ekko-22a": {
+    kind: "blueprint",
+    silhouette: "crossover-cutaway-awd",
+    lengthLabel: "23' 0\"",
+    roofLabel: "10' 6\" H · 86.5\" W",
+    driveBadge: "AWD",
+    driveMode: "AWD",
+    chassisCallout: "Transit AWD Cutaway · Composite Crossover",
+    garageRefFeet: 12,
+    caption: "Scale elevation · Winnebago EKKO 22A Ford Transit AWD Composite Crossover (23' 0\" L × 10' 6\" H · 86.5\" W)",
+  },
+  "winnebago-ekko-23b": {
+    kind: "blueprint",
+    silhouette: "crossover-cutaway-awd",
+    lengthLabel: "24' 6\"",
+    roofLabel: "10' 11\" H · 86.5\" W",
+    driveBadge: "AWD",
+    driveMode: "AWD",
+    chassisCallout: "Sprinter 3500 AWD Cutaway · Composite Crossover",
+    garageRefFeet: 12,
+    caption: "Scale elevation · Winnebago EKKO 23B Sprinter 3500 AWD Composite Crossover (24' 6\" L × 10' 11\" H · 86.5\" W)",
+  },
+  aeonrv: {
+    kind: "blueprint",
+    silhouette: "crossover-cutaway-awd",
+    lengthLabel: "22' 0\"",
+    roofLabel: "~10' 0\" H · 84\" W · R-15",
+    driveBadge: "AWD",
+    driveMode: "AWD",
+    chassisCallout: "Transit 350 AWD SRW · R-15 Composite Cabin",
+    garageRefFeet: 12,
+    caption: "Scale elevation · AEONrv Ford Transit 350 AWD SRW Composite Crossover w/ Van Compass 2\" Lift (22' 0\" L × 84\" W)",
+  },
+  "tiffin-open-trail-25ao": {
+    kind: "blueprint",
+    silhouette: "crossover-cutaway-awd",
+    lengthLabel: "25' 6\"",
+    roofLabel: "11' 2\" H · 84\" W",
+    driveBadge: "AWD",
+    driveMode: "AWD",
+    chassisCallout: "Sprinter 3500XD AWD · 93 cu. ft. Basement",
+    garageRefFeet: 12,
+    caption: "Scale elevation · Tiffin Open Trail 25 AO Sprinter 3500XD AWD Composite Coach (25' 6\" L × 11' 2\" H · 84\" W)",
+  },
+  "supertramp-paragon": {
+    kind: "blueprint",
+    silhouette: "expedition-truck-4x4",
+    lengthLabel: "Ext. L Not Pub.",
+    roofLabel: "7' 0\" Int. H · 35\" Tires",
+    driveBadge: "4x4",
+    driveMode: "AWD",
+    chassisCallout: "Ford F-350 4x4 Bed-Delete · Composite Truck",
+    garageRefFeet: 12,
+    caption: "Scale elevation · Supertramp Paragon Ford F-350 4x4 Vacuum-Infused Composite Expedition Truck (Ext. dims not published)",
+  },
+  "supertramp-megatron": {
+    kind: "blueprint",
+    silhouette: "expedition-truck-4x4",
+    lengthLabel: "Dim. Not Pub.",
+    roofLabel: "41\" Tires · Prod. Hiatus",
+    driveBadge: "4x4",
+    driveMode: "AWD",
+    chassisCallout: "EOG Ford F-550 4x4 · LiquidSpring (Hiatus)",
+    garageRefFeet: 14,
+    caption: "Scale elevation · Supertramp Megatron EOG Ford F-550 4x4 Expedition Truck (Production Hiatus — Dim. not published)",
+  },
+  "rossmonster-baja": {
+    kind: "blueprint",
+    silhouette: "expedition-truck-4x4",
+    lengthLabel: "23' 6\"",
+    roofLabel: "9' 11\" Lowered · 85\" W",
+    driveBadge: "4x4",
+    driveMode: "AWD",
+    chassisCallout: "Ford F-350 4x4 · Hard-Sided Actuated Pop-Top",
+    garageRefFeet: 12,
+    caption: "Scale elevation · Rossmönster Baja Trail Ford F-350 4x4 Hard-Sided Pop-Top Truck (23' 6\" L × 9' 11\" Lowered · 85\" W)",
+  },
+  "storyteller-gxv-hilt": {
+    kind: "blueprint",
+    silhouette: "expedition-truck-4x4",
+    lengthLabel: "29' 0\"",
+    roofLabel: "12' 7\" H · 14-Ft Bay Door",
+    driveBadge: "4x4",
+    driveMode: "AWD",
+    chassisCallout: "Ram 5500 4x4 · Carbon/Kevlar Capsule",
+    garageRefFeet: 14,
+    caption: "Scale elevation · Storyteller Overland GXV HILT Ram 5500 4x4 Expedition Truck (29' 0\" L × 12' 7\" H · 96\" W)",
+  },
   "used-winnebago-boldt": {
     kind: "blueprint",
     silhouette: "sprinter-170-ext-awd",
@@ -291,6 +381,10 @@ export function resolveVanVisualSpec(
   if (direct) return direct;
 
   const ch = (fallbackChassis ?? "").toLowerCase();
+  if (ch.includes("5500") || ch.includes("f-350") || ch.includes("f-550")) {
+    return VAN_VISUAL_MAP["rossmonster-baja"];
+  }
+  if (ch.includes("cutaway")) return VAN_VISUAL_MAP["winnebago-ekko-22a"];
   if (ch.includes("transit")) return VAN_VISUAL_MAP["transit-awd"];
   if (ch.includes("promaster")) return VAN_VISUAL_MAP["winnebago-travato"];
   if (ch.includes("170")) return VAN_VISUAL_MAP["coachmen-galleria"];
@@ -309,17 +403,28 @@ export function VanBlueprintSvg({
   const optionalFrontAwd = spec.driveMode === "RWD_AWD";
 
   const isLong170 = spec.silhouette === "sprinter-170-ext-awd";
-  const rearWheelX = isLong170 ? 156 : 168;
-  const frontWheelX = spec.silhouette.startsWith("promaster") ? 366 : 362;
-  const wheelY = spec.silhouette === "sprinter-144-awd" ? 189 : 192;
-  const wheelR = spec.silhouette === "sprinter-144-awd" ? 24 : 22;
+  const isCrossover = spec.silhouette === "crossover-cutaway-awd";
+  const isTruck = spec.silhouette === "expedition-truck-4x4";
+  const rearWheelX = isTruck ? 158 : isLong170 || isCrossover ? 156 : 168;
+  const frontWheelX = isTruck
+    ? 370
+    : spec.silhouette.startsWith("promaster")
+      ? 366
+      : 362;
+  const wheelY = isTruck ? 185 : spec.silhouette === "sprinter-144-awd" ? 189 : 192;
+  const wheelR = isTruck ? 29 : spec.silhouette === "sprinter-144-awd" ? 24 : 22;
 
-  const vanStartX = isLong170 ? 74 : 104;
-  const vanEndX = 414;
+  const vanStartX = isLong170 || isCrossover || isTruck ? 74 : 104;
+  const vanEndX = isTruck ? 420 : 414;
 
-  const doorLineY = spec.garageRefFeet === 10 ? 52 : 34;
+  const doorLineY =
+    spec.garageRefFeet === 10 ? 52 : spec.garageRefFeet === 14 ? 24 : 34;
   const doorLineLabel =
-    spec.garageRefFeet === 10 ? "10-FT DOOR REF" : "12-FT SHOP DOOR REF";
+    spec.garageRefFeet === 10
+      ? "10-FT DOOR REF"
+      : spec.garageRefFeet === 14
+        ? "14-FT BAY DOOR REF"
+        : "12-FT SHOP DOOR REF";
 
   return (
     <svg
@@ -752,6 +857,187 @@ export function VanBlueprintSvg({
         </g>
       )}
 
+      {/* ─── SILHOUETTE 6: AWD Composite Cutaway Crossover (EKKO / AEONrv / Open Trail) ─── */}
+      {spec.silhouette === "crossover-cutaway-awd" && (
+        <g>
+          {/* Rooftop Solar Array & Low-Profile A/C */}
+          <rect
+            x="92"
+            y="50"
+            width="136"
+            height="4"
+            rx="1.5"
+            fill="#2b2b27"
+            stroke="#d9b888"
+            strokeWidth="1.15"
+          />
+          <path
+            d="M238 54 Q256 44 280 45 L292 54 Z"
+            fill="#2b2b27"
+            stroke="#c9a06a"
+            strokeWidth="1.15"
+          />
+          {/* Square Composite Coach Box + Aerodynamic Cabover Nose + Cutaway Cab */}
+          <path
+            d="M74 185 L74 62 Q74 54 84 54 L306 54 Q326 54 344 78 L352 92 L380 128 L406 138 Q414 143 414 156 L414 184 Q414 190 404 190 L388 190 A26 26 0 0 0 336 190 L182 190 A26 26 0 0 0 130 190 L82 190 Q74 190 74 185 Z"
+            fill="#1e2226"
+            stroke="#f0e9d6"
+            strokeWidth="1.85"
+          />
+          {/* Composite Box Seam Line */}
+          <line
+            x1="316"
+            y1="56"
+            x2="316"
+            y2="188"
+            stroke="#c9a06a"
+            strokeOpacity="0.55"
+            strokeWidth="1.2"
+          />
+          {/* Cutaway Cab Window */}
+          <path
+            d="M324 90 L347 90 L374 128 L324 128 Z"
+            fill="#101316"
+            stroke="#ccb48a"
+            strokeWidth="1.15"
+          />
+          {/* Dual-Pane Acrylic Coach Windows */}
+          <rect
+            x="212"
+            y="78"
+            width="86"
+            height="34"
+            rx="4"
+            fill="#101316"
+            stroke="#d9b888"
+            strokeWidth="1.15"
+          />
+          <rect
+            x="92"
+            y="78"
+            width="92"
+            height="32"
+            rx="4"
+            fill="#101316"
+            stroke="#ccb48a"
+            strokeOpacity="0.85"
+            strokeWidth="1.1"
+          />
+          {/* Heated Pass-Through Gear Garage Door & Basement Bays */}
+          <rect
+            x="84"
+            y="122"
+            width="52"
+            height="56"
+            rx="3"
+            fill="#14181a"
+            stroke="#6a9e6c"
+            strokeWidth="1.35"
+          />
+          <rect
+            x="194"
+            y="148"
+            width="106"
+            height="30"
+            rx="2.5"
+            fill="#14181a"
+            stroke="#a8906a"
+            strokeOpacity="0.7"
+            strokeWidth="1"
+          />
+        </g>
+      )}
+
+      {/* ─── SILHOUETTE 7: 4x4 Expedition Truck (F-350 / F-550 / Ram 5500) ─── */}
+      {spec.silhouette === "expedition-truck-4x4" && (
+        <g>
+          {/* Rooftop Solar + Expedition Rack */}
+          <rect
+            x="84"
+            y="42"
+            width="176"
+            height="4.5"
+            rx="1.5"
+            fill="#2b2b27"
+            stroke="#d9b888"
+            strokeWidth="1.2"
+          />
+          {/* Torsion-Free Composite Habitat + Cabover Berth */}
+          <path
+            d="M74 168 L74 54 Q74 47 82 47 L286 47 L330 68 L330 88 L278 88 L278 168 Z"
+            fill="#1f2523"
+            stroke="#f0e9d6"
+            strokeWidth="1.85"
+          />
+          {/* Heavy-Duty Pickup Cab & Long Hood */}
+          <path
+            d="M282 174 L282 94 Q282 88 292 88 L334 88 L354 120 L408 126 Q418 128 418 142 L418 168 Q418 175 408 175 L402 175 A32 32 0 0 0 338 175 L282 175 Z"
+            fill="#191d20"
+            stroke="#f0e9d6"
+            strokeWidth="1.85"
+          />
+          {/* Subframe Beam & Heavy Rear Departure Angle */}
+          <line
+            x1="74"
+            y1="170"
+            x2="336"
+            y2="170"
+            stroke="#6a9e6c"
+            strokeWidth="2.4"
+            strokeOpacity="0.8"
+          />
+          {/* Cab Window + Expedition Glass Windows */}
+          <path
+            d="M294 96 L330 96 L348 122 L294 122 Z"
+            fill="#0f1215"
+            stroke="#ccb48a"
+            strokeWidth="1.15"
+          />
+          <rect
+            x="92"
+            y="70"
+            width="74"
+            height="34"
+            rx="3"
+            fill="#0f1215"
+            stroke="#d9b888"
+            strokeWidth="1.15"
+          />
+          <rect
+            x="184"
+            y="70"
+            width="76"
+            height="34"
+            rx="3"
+            fill="#0f1215"
+            stroke="#d9b888"
+            strokeWidth="1.15"
+          />
+          {/* Rear Gear Garage / Pass-Through Locker */}
+          <rect
+            x="84"
+            y="116"
+            width="48"
+            height="46"
+            rx="2.5"
+            fill="#131716"
+            stroke="#6a9e6c"
+            strokeWidth="1.25"
+          />
+          {/* Front Steel Winch Bumper */}
+          <rect
+            x="408"
+            y="156"
+            width="13"
+            height="17"
+            rx="2"
+            fill="#2b261e"
+            stroke="#d9b888"
+            strokeWidth="1.2"
+          />
+        </g>
+      )}
+
       {/* ─── Wheels & Live Driven-Axle Illumination ─── */}
       {[
         {
@@ -885,7 +1171,9 @@ export default function VanVisualHeader({
         : "aspect-[16/10]";
 
   const isAwd =
-    spec.driveMode === "AWD" || spec.driveBadge.toUpperCase().includes("AWD");
+    spec.driveMode === "AWD" ||
+    spec.driveBadge.toUpperCase().includes("AWD") ||
+    spec.driveBadge.toUpperCase().includes("4X4");
 
   return (
     <div className={className}>

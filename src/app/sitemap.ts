@@ -6,13 +6,13 @@ import { activeListings } from "@/lib/listings";
 import { BUILDERS } from "@/lib/builders";
 
 /**
- * Canonical sitemap across all 65+ indexable routes (`14` core/marketplace/builders/systems/trust pages,
- * `19` `/models/*` dossiers, `8` `/builders/*` dossiers, `24` `/blog/*` guides, plus any active `/for-sale/*` listings).
+ * Canonical sitemap across all 73+ indexable routes (`14` core/marketplace/builders/systems/trust pages,
+ * `27` `/models/*` dossiers [19 Class B vans + 8 4x4 crossovers & expedition trucks], `8` `/builders/*` dossiers, `24` `/blog/*` guides, plus any active `/for-sale/*` listings).
  * Root URL uses bare `ORIGIN` (`https://starryvan.com` with no trailing slash)
  * for 100% parity with `<link rel="canonical">` and JSON-LD `@id`s.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseline = new Date("2026-12-03T12:00:00Z");
+  const baseline = new Date("2026-12-04T12:00:00Z");
 
   const staticPages: MetadataRoute.Sitemap = [
     {

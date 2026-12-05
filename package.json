@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/audit-kodecite-site.mjs",
+    "audit:graph": "node scripts/audit-kodecite-site.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

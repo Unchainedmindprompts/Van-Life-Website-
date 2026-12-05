@@ -33,11 +33,11 @@ const ALL_INDEXABLE_ROUTES = [
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 65 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 73 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    65,
-    "expected 65 indexable routes (14 core/marketplace/systems/builders/trust + 19 models + 8 builders + 24 blog posts)"
+    73,
+    "expected 73 indexable routes (14 core/marketplace/systems/builders/trust + 27 models + 8 builders + 24 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -78,6 +78,11 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/models/remote-vans-oasis.md",
     "/models/grand-design-lineage-vt.md",
     "/models/pleasure-way-ontour-22.md",
+    "/models/winnebago-ekko-22a.md",
+    "/models/aeonrv.md",
+    "/models/supertramp-paragon.md",
+    "/models/rossmonster-baja.md",
+    "/models/storyteller-gxv-hilt.md",
     "/blog/revel-vs-travato.md",
     "/blog/field-van-vs-sportsmobile.md",
   ]) {

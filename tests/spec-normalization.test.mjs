@@ -6,12 +6,16 @@ import { COMPARE_PROFILES } from "../src/lib/compare-data.ts";
 
 const ROOT = process.cwd();
 
-test("all 19 COMPARE_PROFILES explicitly state tonnage and roof configuration in both van.chassis and specs.chassis.text", () => {
-  assert.equal(COMPARE_PROFILES.length, 19);
+test("all 19 Class B COMPARE_PROFILES explicitly state tonnage and roof configuration in both van.chassis and specs.chassis.text (out of 27 total)", () => {
+  assert.equal(COMPARE_PROFILES.length, 27);
+  const classBProfiles = COMPARE_PROFILES.filter(
+    (p) => p.van.vehicleType === "class-b-van"
+  );
+  assert.equal(classBProfiles.length, 19);
   const tonnageRe = /\b(2500|3500XD|3500\s*EXT|3500|350HD|350)\b/;
   const roofRe = /(High Roof|Pop-Top)/i;
 
-  for (const p of COMPARE_PROFILES) {
+  for (const p of classBProfiles) {
     assert.match(
       p.van.chassis,
       tonnageRe,
@@ -162,7 +166,10 @@ test("exteriorHeight is populated on all 15 OEM-published models and core platfo
     );
   }
 
-  for (const p of COMPARE_PROFILES) {
+  const classBProfiles = COMPARE_PROFILES.filter(
+    (p) => p.van.vehicleType === "class-b-van"
+  );
+  for (const p of classBProfiles) {
     for (const requiredKey of [
       "exteriorLength",
       "interiorHeight",
@@ -178,6 +185,71 @@ test("exteriorHeight is populated on all 15 OEM-published models and core platfo
       );
     }
   }
+});
+
+test("all 8 crossover-truck profiles populate published exteriorWidth/exteriorHeight and honor unpublished omissions on Supertramp", () => {
+  const crossoverProfiles = COMPARE_PROFILES.filter(
+    (p) => p.van.vehicleType === "crossover-truck"
+  );
+  assert.equal(crossoverProfiles.length, 8);
+
+  const publishedDimsIds = [
+    "winnebago-ekko-22a",
+    "winnebago-ekko-23b",
+    "aeonrv",
+    "tiffin-open-trail-25ao",
+    "rossmonster-baja",
+    "storyteller-gxv-hilt",
+  ];
+  for (const id of publishedDimsIds) {
+    const p = crossoverProfiles.find((x) => x.van.id === id);
+    assert.ok(p, `missing crossover profile for ${id}`);
+    assert.notEqual(
+      p.specs.exteriorWidth.unpublished,
+      true,
+      `${id} exteriorWidth must be published`
+    );
+    assert.notEqual(
+      p.specs.exteriorHeight.unpublished,
+      true,
+      `${id} exteriorHeight must be published`
+    );
+    assert.match(
+      p.specs.exteriorHeight.text,
+      /\d+'/,
+      `${id} exteriorHeight should contain feet measurement: "${p.specs.exteriorHeight.text}"`
+    );
+  }
+
+  const hilt = crossoverProfiles.find((x) => x.van.id === "storyteller-gxv-hilt");
+  assert.ok(hilt);
+  assert.match(hilt.specs.exteriorHeight.subtext ?? "", /14-ft/);
+
+  const paragon = crossoverProfiles.find((x) => x.van.id === "supertramp-paragon");
+  const megatron = crossoverProfiles.find((x) => x.van.id === "supertramp-megatron");
+  assert.ok(paragon && megatron);
+
+  for (const key of [
+    "exteriorLength",
+    "exteriorWidth",
+    "exteriorHeight",
+    "gvwr",
+    "fuelCapacity",
+    "groundClearance",
+  ]) {
+    assert.equal(
+      paragon.specs[key].unpublished,
+      true,
+      `supertramp-paragon specs.${key} must remain transparently unpublished`
+    );
+    assert.equal(
+      megatron.specs[key].unpublished,
+      true,
+      `supertramp-megatron specs.${key} must remain transparently unpublished`
+    );
+  }
+  assert.equal(megatron.specs.houseBattery.unpublished, true);
+  assert.equal(megatron.specs.inverter.unpublished, true);
 });
 
 test("VanVisualHeader renders remote-vans-friday as a blueprint and uses Verified Photo for photo cards", () => {

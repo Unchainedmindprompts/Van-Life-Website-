@@ -6,7 +6,7 @@ import {
   getModelPage,
   type FactAttribute,
 } from "@/lib/model-pages";
-import { vans } from "@/lib/vans";
+import { vans, VEHICLE_TYPE_LABELS } from "@/lib/vans";
 import { posts } from "@/lib/posts";
 import { getListingsForModel } from "@/lib/listings";
 import { entityId, resolveEntity } from "@/lib/entities";
@@ -21,6 +21,7 @@ import {
 import RichText from "@/components/RichText";
 import { stripInlineMarkdown } from "@/lib/text-utils";
 import VanVisualHeader from "@/components/VanVisualHeader";
+import CrossoverTradeoffBanner from "@/components/CrossoverTradeoffBanner";
 import {
   SpecMeterBar,
   SpecPillRow,
@@ -105,6 +106,7 @@ const SPEC_ORDER: { key: string; aliases?: string[]; label: string }[] = [
   { key: "tires", label: "Factory tires" },
   { key: "groundClearance", label: "Ground clearance" },
   { key: "exteriorLength", label: "Exterior length" },
+  { key: "exteriorWidth", label: "Exterior body width" },
   { key: "exteriorHeight", label: "Exterior height" },
   { key: "interiorHeight", label: "Interior standing height" },
   { key: "gvwr", label: "GVWR" },
@@ -142,7 +144,13 @@ export default async function ModelPage({
   const telemetry = getVerifiedTelemetry(slug);
   const pageUrl = `${ORIGIN}/models/${slug}`;
   const modelKey = `model:${slug}`;
-  const orgKey = `org:${van.maker.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+  const orgKey = `org:${van.maker
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")}`;
+  const isCrossoverTruck = van.vehicleType === "crossover-truck";
   const manufacturerUrl = van.sourceUrl;
   const clearedPhoto = MODEL_CLEARED_PHOTOS[slug];
   const ogImgUrl = absoluteImageUrl(
@@ -314,9 +322,34 @@ export default async function ModelPage({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               {/* Left Column: Headline, Pill Row, Intro & Actions */}
               <div className="lg:col-span-7">
-                <p className="font-display text-earth-400 text-xs font-bold tracking-[0.28em] uppercase mb-3">
-                  Verified Model Dossier · {ledger.modelYear} · {van.maker}
-                </p>
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  <span
+                    className={`font-display text-[10px] font-bold tracking-[0.2em] uppercase px-2.5 py-1 rounded border ${
+                      isCrossoverTruck
+                        ? "bg-earth-900/50 border-earth-500 text-earth-300"
+                        : "bg-charcoal-800 border-charcoal-600 text-sand-300"
+                    }`}
+                  >
+                    {VEHICLE_TYPE_LABELS[van.vehicleType]}
+                  </span>
+                  {van.orderStatus === "production-hiatus" && (
+                    <span className="font-display text-[10px] font-bold tracking-[0.2em] uppercase px-2.5 py-1 rounded border bg-amber-950/70 border-amber-500/80 text-amber-300">
+                      Production Hiatus — Orders Paused
+                    </span>
+                  )}
+                  <span className="font-display text-earth-400 text-xs font-bold tracking-[0.22em] uppercase">
+                    {ledger.modelYear} · {van.maker}
+                  </span>
+                </div>
+
+                {van.orderStatus === "production-hiatus" && van.orderStatusNote && (
+                  <div className="mb-4 rounded-xl border border-amber-500/70 bg-amber-950/35 px-4 py-3 text-sm text-amber-200 leading-relaxed">
+                    <strong className="font-display uppercase tracking-wider text-xs text-amber-300 block mb-0.5">
+                      Production Hiatus — Orders Paused
+                    </strong>
+                    {van.orderStatusNote}
+                  </div>
+                )}
 
                 <h1 className="font-display font-black text-3xl md:text-5xl text-sand-100 leading-tight mb-2">
                   {van.maker} {van.name}
@@ -388,7 +421,7 @@ export default async function ModelPage({
                     icon="price"
                     valueText={van.priceRange}
                     numericValue={telemetry.priceUsd}
-                    maxValue={315000}
+                    maxValue={isCrossoverTruck ? 510000 : 315000}
                     tone="earth"
                     surface="dark"
                   />
@@ -406,7 +439,7 @@ export default async function ModelPage({
                     icon="water"
                     valueText={telemetry.freshShort}
                     numericValue={telemetry.freshGal}
-                    maxValue={40}
+                    maxValue={isCrossoverTruck ? 120 : 40}
                     tone="forest"
                     surface="dark"
                   />
@@ -415,6 +448,14 @@ export default async function ModelPage({
             </div>
           </div>
         </header>
+
+        {isCrossoverTruck && (
+          <CrossoverTradeoffBanner
+            context="model"
+            modelName={`${van.maker} ${van.name}`}
+            requires14FtDoor={slug === "storyteller-gxv-hilt"}
+          />
+        )}
 
         {/* ─── Band 2: Warm Sunlit Sand Fit Profile & Verified Specification Ledger ─── */}
         <section className="bg-sand-100 text-charcoal-950 border-b border-sand-300 py-14 px-6">

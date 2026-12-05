@@ -32,6 +32,16 @@ export const ENTITIES: Record<string, EntityDef> = {
     name: "Ram ProMaster",
     sameAs: ["https://en.wikipedia.org/wiki/Ram_ProMaster"],
   },
+  "chassis:ford-super-duty": {
+    "@type": "Thing",
+    name: "Ford Super Duty",
+    sameAs: ["https://en.wikipedia.org/wiki/Ford_Super_Duty"],
+  },
+  "chassis:ram-5500": {
+    "@type": "Thing",
+    name: "Ram 5500 Chassis Cab",
+    sameAs: ["https://en.wikipedia.org/wiki/Ram_pickup"],
+  },
   "model:storyteller-overland-mode": {
     "@type": "Product",
     name: "Storyteller Overland MODE",
@@ -167,6 +177,58 @@ export const ENTITIES: Record<string, EntityDef> = {
   "model:airstream-interstate-24glx": {
     "@type": "Product",
     name: "Airstream Interstate 24GLX",
+  },
+  "org:aeonrv": {
+    "@type": "Brand",
+    name: "AEONrv",
+    sameAs: ["https://www.aeonrv.com"],
+  },
+  "org:tiffin": {
+    "@type": "Brand",
+    name: "Tiffin Motorhomes",
+    sameAs: ["https://tiffinmotorhomes.com"],
+  },
+  "org:supertramp-campers": {
+    "@type": "Brand",
+    name: "Supertramp Campers",
+    sameAs: ["https://supertrampcampers.com"],
+  },
+  "org:rossmonster": {
+    "@type": "Brand",
+    name: "Rossmönster",
+    sameAs: ["https://rossmonster.com"],
+  },
+  "model:winnebago-ekko-22a": {
+    "@type": "Product",
+    name: "Winnebago EKKO 22A",
+  },
+  "model:winnebago-ekko-23b": {
+    "@type": "Product",
+    name: "Winnebago EKKO 23B",
+  },
+  "model:aeonrv": {
+    "@type": "Product",
+    name: "AEONrv",
+  },
+  "model:tiffin-open-trail-25ao": {
+    "@type": "Product",
+    name: "Tiffin Open Trail 25 AO",
+  },
+  "model:supertramp-paragon": {
+    "@type": "Product",
+    name: "Supertramp Campers Paragon",
+  },
+  "model:supertramp-megatron": {
+    "@type": "Product",
+    name: "Supertramp Campers Megatron",
+  },
+  "model:rossmonster-baja": {
+    "@type": "Product",
+    name: "Rossmönster Baja Trail",
+  },
+  "model:storyteller-gxv-hilt": {
+    "@type": "Product",
+    name: "Storyteller Overland GXV HILT",
   },
   "topic:lifepo4": {
     "@type": "Thing",

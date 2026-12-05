@@ -1,0 +1,213 @@
+{
+  "model": "winnebago-ekko-22a",
+  "name": "EKKO 22A",
+  "builder": "Winnebago",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-04",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Ford Transit AWD Cutaway, 156\" wheelbase, DRW Composite Coach",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "AWD · 3.5L EcoBoost V6 twin-turbo gas (310 hp / 400 lb-ft), 10-speed SelectShift automatic",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 215551,
+      "unit": "USD",
+      "sourceUrl": "https://www.winnebago.com/models/product/motorhomes/class-c/ekko",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "Winnebago published base MSRP ($215,551) before freight, pop-top, or options."
+    },
+    {
+      "attribute": "suspension",
+      "value": "Ford AWD dual-rear-wheel cutaway suspension w/ stylized aluminum wheels",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD750",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "tires",
+      "value": "All-season tires w/ spare",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD750",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "23' 0\"",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "7' 2.5\" (86.5\")",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "10' 6\"",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 8\"",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 11000,
+      "unit": "lbs",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "15,000 lbs GCWR; 5,000-lb hitch / 500-lb tongue rating."
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 31,
+      "unit": "gal",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "31 gal gasoline + two removable 20-lb LP cylinders (40 lbs total)."
+    },
+    {
+      "attribute": "sleeps",
+      "value": "4 (w/ optional pop-top)",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "32\" × 76\" WinnSleep twin/flex beds standard; sleeps up to 4 with optional pop-top loft (plus optional inflatable cab bed)."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Pivoting-wall dry/wet bath (24\" × 30\" shower) w/ 5-gallon swiveling cassette toilet",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD750",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "wetBath",
+      "value": "24\" × 30\" shower w/ pivoting dry-wall sink partition",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD750",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 50,
+      "unit": "gal",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 51,
+      "unit": "gal",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "cassetteToiletGal",
+      "value": 5,
+      "unit": "gal",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "battery",
+      "value": "320Ah (~4.1 kWh) heated Lithionics lithium-ion w/ Bluetooth (optional 2nd 320Ah w/ generator delete)",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD750",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "inverter",
+      "value": "2,000W pure sine wave inverter / 80A charger + 2,800W gas generator (deletable)",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD750",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "solar",
+      "value": "455W rooftop solar (2×190W + 1×120W; 220W flexible panel w/ pop-top)",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD750",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "alternatorCharging",
+      "value": "Dedicated second under-hood alternator",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD750",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "13,500 BTU roof air conditioner",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD750",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "winter",
+      "value": "All tanks & water lines inside coach above floor in heated compartment, dual-pane acrylic windows, Truma VarioHeat furnace & AquaGo water heater, and 65.3 cu. ft. heated pass-through gear garage (Winnebago includes freezing-weather winterization disclaimer)",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD750",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "warranty",
+      "value": "12-month / 15,000-mile basic limited; 36-month / 36,000-mile structural; 10-year roof skin",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Winnebago's original Ford Transit AWD composite adventure crossover (0 slideouts): 50 gal fresh / 51 gal gray in a heated above-floor tank compartment, 65.3 cu. ft. heated pass-through gear garage, pivoting-wall dry/wet bath, and optional 4-sleeper pop-top at 23' 0\" L × 86.5\" W × 10' 6\" H. Ground clearance is not published by Winnebago."
+}

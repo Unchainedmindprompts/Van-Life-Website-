@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "Starry Van",
   "alternate_name": "StarryVan",
-  "description": "Independent Class B camper and adventure van buyer's guide, Pacific Northwest custom builder directory, and specification-verified marketplace founded by Mark Abplanalp in Post Falls, Idaho. Provides 19 manufacturer-verified Class B model dossiers across Sprinter, Ford Transit AWD, and Ram ProMaster, side-by-side comparisons with a 20-year RV payment & upfit-tax calculator, 8 verified PNW custom builder/outfitter profiles, an interactive Facebook Marketplace Van Spec Checker, curated turnkey & custom builder-slot listings with 1200x1200 Spec Cards, an 82-model market index, and owner-led buying guides grounded in real ownership of a 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile.",
+  "description": "Independent Class B camper van and 4x4 adventure crossover buyer's guide, Pacific Northwest custom builder directory, and specification-verified marketplace founded by Mark Abplanalp in Post Falls, Idaho. Provides 27 manufacturer-verified model dossiers (19 Class B vans across Sprinter, Ford Transit AWD, and Ram ProMaster + 8 zero-slide 4x4 Adventure Crossovers & Expedition Trucks including Winnebago EKKO 22A/23B, AEONrv, Tiffin Open Trail 25 AO, Supertramp Paragon/Megatron, Rossmönster Baja Trail, and Storyteller GXV HILT), side-by-side comparisons with a 20-year RV payment & upfit-tax calculator, 8 verified PNW custom builder/outfitter profiles, an interactive Facebook Marketplace Van Spec Checker, curated turnkey & custom builder-slot listings with 1200x1200 Spec Cards, a 93-model market index, and owner-led buying guides grounded in real ownership of a 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile.",
   "url": "https://starryvan.com",
   "contact": {
     "name": "Mark Abplanalp",
@@ -22,7 +22,7 @@
   "capabilities": [
     {
       "name": "Verified Class B Marketplace & Facebook Spec Checker",
-      "description": "Browse specification-verified turnkey Class B camper vans and open custom builder slots standardized across lithium kWh, garage-door height, standing room, water/toilet architecture, and winter plumbing—or benchmark any Facebook Marketplace van against 19 verified factory baselines.",
+      "description": "Browse specification-verified turnkey Class B camper vans and open custom builder slots standardized across lithium kWh, garage-door height, standing room, water/toilet architecture, and winter plumbing—or benchmark any Facebook Marketplace van against 27 verified factory baselines.",
       "url": "https://starryvan.com/for-sale",
       "type": "marketplace",
       "cost": "free"
@@ -59,22 +59,22 @@
       "cost": "free"
     },
     {
-      "name": "Compare Class B Camper Vans Side-by-Side & 20-Year RV Payment Calculator",
-      "description": "Interactive 2-or-3 van specification matrix comparing 19 manufacturer-verified Class B models across Sprinter, Ford Transit AWD, and Ram ProMaster on starting price, chassis, drivetrain, water capacities, toilet setup, lithium battery capacity, cold-weather hardware, and 20-year RV loan payments vs. aftermarket upfit costs. Supports shareable ?vans=slugA,slugB[,slugC] URLs.",
+      "name": "Compare Class B Vans & 4x4 Crossovers Side-by-Side & 20-Year RV Payment Calculator",
+      "description": "Interactive 2-or-3 rig specification matrix comparing 27 manufacturer-verified models (19 Class B vans + 8 zero-slide 4x4 Adventure Crossovers & Expedition Trucks) on starting price, vehicle type, chassis, drivetrain, body width, garage door clearance, water capacities, toilet setup, lithium battery capacity, cold-weather hardware, and 20-year RV loan payments vs. aftermarket upfit costs. Supports shareable ?vans=slugA,slugB[,slugC] URLs.",
       "url": "https://starryvan.com/compare",
       "type": "tool",
       "cost": "free"
     },
     {
-      "name": "Find My Van — 8-Question Class B Matcher",
-      "description": "Ungated 8-question buyer matching engine enforcing hard constraints on budget ceiling, 3+ berth sleeping capacity, and enclosed wet baths across 19 verified Class B models.",
+      "name": "Find My Van — 8-Question Class B & 4x4 Crossover Matcher",
+      "description": "Ungated 8-question buyer matching engine enforcing hard constraints on budget ceiling, 3+ berth sleeping capacity, enclosed wet baths, and production-hiatus status across 27 verified models (filterable to Class B Vans Only, All Verified Rigs, or 4x4 Crossovers & Trucks Only).",
       "url": "https://starryvan.com/find-my-van",
       "type": "tool",
       "cost": "free"
     },
     {
-      "name": "82-Model Class B Market Index",
-      "description": "Complete census of 82 current Class B camper vans across 28 factory brands and custom upfitters, filterable by chassis (Sprinter, Transit, ProMaster), drivetrain, and verification status.",
+      "name": "93-Model Class B & 4x4 Crossover Market Index",
+      "description": "Complete census of 93 current Class B camper vans and zero-slide 4x4 adventure crossovers & expedition trucks across 30 factory brands and custom upfitters, filterable by vehicle type, chassis (Sprinter, Transit, ProMaster, Truck), drivetrain, and verification status.",
       "url": "https://starryvan.com/market",
       "type": "directory",
       "cost": "free"
@@ -110,7 +110,15 @@
     { "id": "pleasure-way-ontour-22", "name": "Pleasure-Way Ontour 2.2", "url": "https://starryvan.com/models/pleasure-way-ontour-22" },
     { "id": "grand-design-lineage-vt", "name": "Grand Design Lineage Series VT", "url": "https://starryvan.com/models/grand-design-lineage-vt" },
     { "id": "entegra-expanse", "name": "Entegra Coach Expanse", "url": "https://starryvan.com/models/entegra-expanse" },
-    { "id": "coachmen-beyond", "name": "Coachmen Beyond", "url": "https://starryvan.com/models/coachmen-beyond" }
+    { "id": "coachmen-beyond", "name": "Coachmen Beyond", "url": "https://starryvan.com/models/coachmen-beyond" },
+    { "id": "winnebago-ekko-22a", "name": "Winnebago EKKO 22A", "url": "https://starryvan.com/models/winnebago-ekko-22a" },
+    { "id": "winnebago-ekko-23b", "name": "Winnebago EKKO 23B", "url": "https://starryvan.com/models/winnebago-ekko-23b" },
+    { "id": "aeonrv", "name": "AEONrv", "url": "https://starryvan.com/models/aeonrv" },
+    { "id": "tiffin-open-trail-25ao", "name": "Tiffin Open Trail 25 AO", "url": "https://starryvan.com/models/tiffin-open-trail-25ao" },
+    { "id": "supertramp-paragon", "name": "Supertramp Campers Paragon", "url": "https://starryvan.com/models/supertramp-paragon" },
+    { "id": "supertramp-megatron", "name": "Supertramp Campers Megatron", "url": "https://starryvan.com/models/supertramp-megatron" },
+    { "id": "rossmonster-baja", "name": "Rossmönster Baja Trail", "url": "https://starryvan.com/models/rossmonster-baja" },
+    { "id": "storyteller-gxv-hilt", "name": "Storyteller Overland GXV HILT", "url": "https://starryvan.com/models/storyteller-gxv-hilt" }
   ],
   "verified_builders": [
     { "slug": "yozzy-overland", "name": "Yozzy Overland", "location": "Post Falls, ID", "url": "https://starryvan.com/builders/yozzy-overland" },

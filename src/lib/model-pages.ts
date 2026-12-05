@@ -17,6 +17,14 @@ import ontour22Facts from "../../data/facts/pleasure-way-ontour-22.json" with { 
 import lineageVtFacts from "../../data/facts/grand-design-lineage-vt.json" with { type: "json" };
 import expanseFacts from "../../data/facts/entegra-expanse.json" with { type: "json" };
 import beyondFacts from "../../data/facts/coachmen-beyond.json" with { type: "json" };
+import ekko22aFacts from "../../data/facts/winnebago-ekko-22a.json" with { type: "json" };
+import ekko23bFacts from "../../data/facts/winnebago-ekko-23b.json" with { type: "json" };
+import aeonrvFacts from "../../data/facts/aeonrv.json" with { type: "json" };
+import openTrail25aoFacts from "../../data/facts/tiffin-open-trail-25ao.json" with { type: "json" };
+import paragonFacts from "../../data/facts/supertramp-paragon.json" with { type: "json" };
+import megatronFacts from "../../data/facts/supertramp-megatron.json" with { type: "json" };
+import bajaFacts from "../../data/facts/rossmonster-baja.json" with { type: "json" };
+import gxvHiltFacts from "../../data/facts/storyteller-gxv-hilt.json" with { type: "json" };
 
 /**
  * Model pages: the /models/<slug> guides. Display specs come from
@@ -965,6 +973,382 @@ export const modelPages: ModelPageContent[] = [
     ],
     ledger: beyondFacts as unknown as FactLedger,
     verifiedDate: "2026-12-03",
+  },
+  {
+    slug: "winnebago-ekko-22a",
+    tagline: "2026 · Ford Transit AWD Cutaway · 50-gal heated water & 65.3 cu. ft. gear garage",
+    intro:
+      "The Winnebago EKKO 22A is the zero-slide composite crossover that created a new category between Class B vans and traditional Class C motorhomes: built on the 310-hp Ford Transit AWD dual-rear-wheel cutaway, it carries 50 gallons of fresh water, 51 gallons of gray water, a 65.3-cubic-foot heated pass-through gear garage, and a pivoting-wall dry/wet bath in a 23-foot footprint. Winnebago lists the 2026 EKKO 22A from $215,551 base MSRP before freight, pop-top, or options.",
+    whoFor: [
+      "The EKKO 22A is built for couples and families who tried a steel-body Class B van and immediately hit its water, insulation, and bike-storage ceilings—without wanting the bulk or mechanical complexity of slide-out Class C motorhomes. Putting all tanks and water lines inside a heated above-floor compartment while enclosing a full pass-through gear garage changes multi-day mountain and ski travel.",
+      "The physical trade-offs versus a steel Class B van are real and worth measuring before you buy. At 86.5 inches wide and 10 feet 6 inches tall, the EKKO 22A overhangs tight urban parking spots, catches branches on narrow forest two-tracks, and strictly requires a 12-foot RV shop door. Winnebago also ships all-season tires standard and does not publish ground clearance.",
+    ],
+    priceStory:
+      "Winnebago publishes a $215,551 base MSRP for the 2026 EKKO 22A on winnebago.com before destination, pop-top, batwing awning, or lithium/generator-delete options. At that starting number, it actually undercuts the steel-body [Winnebago Revel](/models/winnebago-revel) ($223,495) while carrying more than twice the fresh water and a much larger gear garage, though it sits $34,463 below its Sprinter diesel sibling, the [Winnebago EKKO 23B](/models/winnebago-ekko-23b) ($250,014). Compare it against the direct-to-consumer [AEONrv](/models/aeonrv) ($229,500) and [Winnebago Revel](/models/winnebago-revel) in our [Crossover vs. Van benchmark](/compare?vans=winnebago-ekko-22a,aeonrv,winnebago-revel) or verify every source link in our [fact ledger](/about).",
+    faqs: [
+      {
+        question: "How much does the 2026 Winnebago EKKO 22A cost?",
+        answer:
+          "Winnebago publishes a $215,551 base MSRP for the 2026 EKKO 22A before freight, pop-top loft, awning, and electrical options. Optioned dealer stickers commonly run higher, though nationwide Winnebago dealer discounting varies by season.",
+      },
+      {
+        question: "Will a Winnebago EKKO 22A fit in a 10-foot garage door?",
+        answer:
+          "No. The EKKO 22A measures 10 feet 6 inches tall, 23 feet 0 inches long, and 7 feet 2.5 inches (86.5 inches) wide. It never fits a 7-foot, 8-foot, or 10-foot garage door and strictly requires a 12-foot RV shop door.",
+      },
+      {
+        question: "How much fresh and gray water does the Winnebago EKKO 22A hold?",
+        answer:
+          "The EKKO 22A carries 50 gallons of fresh water and 51 gallons of gray water—all mounted above the floor inside a heated compartment—plus a 5-gallon swiveling cassette toilet. That is more than double the 21-gallon fresh tank of a Winnebago Revel.",
+      },
+      {
+        question: "Can the Winnebago EKKO 22A sleep four people?",
+        answer:
+          "Standard rear 32-by-76-inch WinnSleep twin/flex beds sleep two adults, and adding Winnebago's optional pop-top loft expands sleeping capacity to four (with an optional inflatable cab bed also available).",
+      },
+      {
+        question: "How does the EKKO 22A electrical system work?",
+        answer:
+          "Winnebago equips the EKKO 22A with a 320Ah (~4.1 kWh) heated Lithionics lithium battery, a 2,000W pure sine wave inverter, a dedicated second under-hood alternator, 455W of rooftop solar (220W flexible with the pop-top), and a 2,800W gas generator that can be deleted in favor of a second 320Ah lithium pack.",
+      },
+    ],
+    relatedSlugs: [
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "class-b-fresh-water-capacity-compared",
+      "best-class-b-vans-for-winter",
+      "best-transit-based-class-b-vans",
+    ],
+    ledger: ekko22aFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-04",
+  },
+  {
+    slug: "winnebago-ekko-23b",
+    tagline: "2026 · Mercedes-Benz Sprinter 3500 AWD Cutaway · 530W solar & 3–5 sleeper lounge",
+    intro:
+      "The Winnebago EKKO 23B takes the EKKO zero-slide composite blueprint and moves it onto the elevated 170-inch Mercedes-Benz Sprinter 3500 AWD cutaway chassis, adding standard all-terrain tires, 530W of rooftop solar, a 4-mode multifunctional front lounge, and sleeping for three standard—or up to five with the optional pop-top. Winnebago lists the 2026 EKKO 23B from $250,014 base MSRP.",
+    whoFor: [
+      "The EKKO 23B is aimed at buyers who want Mercedes-Benz diesel AWD range, longer 80-inch rear flex beds, and a true living lounge that seats four belted passengers and sleeps three without opening a pop-top. You keep the EKKO's signature 50-gallon fresh / 51-gallon gray heated tank core and 54.6-cubic-foot heated rear gear garage, backed by Winnebago's nationwide dealer network.",
+      "Compared with a 144-inch steel Sprinter van, the EKKO 23B asks for real real-estate compromises: 24 feet 6 inches long, 86.5 inches wide, and 10 feet 11 inches tall. It strictly demands a 12-foot RV shop door for indoor storage, uses dual 20-pound propane cylinders for heating and hot water, and Winnebago does not publish a ground clearance number.",
+    ],
+    priceStory:
+      "Winnebago publishes a $250,014 starting MSRP for the 2026 EKKO Sprinter 23B—$34,463 above the Ford Transit [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551) and roughly $10,365 below the dealer-sourced starting sticker of its direct Sprinter AWD composite rival, the [Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao) (~$260,379). Compare both zero-slide Sprinter crossovers side by side in our [Sprinter AWD Crossover Showdown](/compare?vans=winnebago-ekko-23b,tiffin-open-trail-25ao) and inspect every verified receipt in our [fact ledger](/about).",
+    faqs: [
+      {
+        question: "How much does the 2026 Winnebago EKKO 23B Sprinter cost?",
+        answer:
+          "Winnebago publishes a $250,014 starting MSRP for the 2026 EKKO 23B before options such as the pop-top loft, 630Ah lithium upgrade with generator delete, and freight.",
+      },
+      {
+        question: "What are the key differences between the EKKO 22A and EKKO 23B?",
+        answer:
+          "The EKKO 22A ($215,551) rides on the 23' 0\" Ford Transit EcoBoost gas AWD cutaway with 455W solar and 65.3 cu. ft. of garage volume. The EKKO 23B ($250,014) moves to the 24' 6\" Mercedes-Benz Sprinter 3500 diesel AWD cutaway with standard all-terrain tires, 530W solar, longer 80-inch rear beds, a 4-mode lounge sleeping 3 standard (5 with pop-top), and a 54.6 cu. ft. heated gear garage (64 cu. ft. total exterior storage).",
+      },
+      {
+        question: "What garage door height is required for a Winnebago EKKO 23B?",
+        answer:
+          "At 10 feet 11 inches tall and 86.5 inches wide, the EKKO 23B requires a 12-foot RV shop door. It will not fit inside standard residential garages or 10-foot doors.",
+      },
+      {
+        question: "Can you get the EKKO 23B without a generator?",
+        answer:
+          "Yes. Standard equipment includes a 320Ah (~4.1 kWh) heated Lithionics battery and a 2,500W LP generator, and Winnebago offers an optional 630Ah (~8.1 kWh) Lithionics upgrade paired with a generator delete.",
+      },
+      {
+        question: "Does Winnebago publish ground clearance for the EKKO 23B?",
+        answer:
+          "No. Winnebago specifies an elevated Mercedes-Benz Sprinter 3500 AWD cutaway stance with standard all-terrain tires and a 11,030-lb GVWR, but does not publish an official ground clearance figure on winnebago.com.",
+      },
+    ],
+    relatedSlugs: [
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "class-b-vans-that-sleep-four",
+      "class-b-fresh-water-capacity-compared",
+      "best-class-b-vans-for-winter",
+    ],
+    ledger: ekko23bFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-04",
+  },
+  {
+    slug: "aeonrv",
+    tagline: "2026 · Ford Transit 350 AWD SRW Cutaway · R-15 all-electric cabin & Van Compass 2\" lift",
+    intro:
+      "Built direct-to-consumer in Reno, Nevada, the AEONrv is an all-electric, 100% propane-free Ford Transit 350 AWD single-rear-wheel composite crossover engineered from the ground up for four-season off-grid travel. Starting at $229,500 factory direct, every 22-foot AEONrv ships standard with a thermal-bridge-free R-15 composite cabin, Van Compass 2-inch lift with Falcon shocks, BFG KO3 tires, 59 gallons of internal fresh water, 800W of solar, a 24V Victron system expandable to 15.36 kWh, and a 65+ cubic-foot heated bike garage.",
+    whoFor: [
+      "The AEONrv is tailor-made for ski-town boondockers, remote workers, and cyclists who want genuine R-15 composite thermal integrity without propane tanks or noisy generators. Its insulated lockable cab bulkhead door separates the glass windshield from the heated cabin in sub-zero snowstorms, while a 26–37 dB 24V mini-split heat pump handles cooling and shoulder-season heating down to -13°F alongside a high-altitude Espar gas heater.",
+      "Shoppers must weigh direct-to-consumer logistics and crossover dimensions. At 84 inches wide and roughly 10 feet tall, the composite box is wider than a steel cargo van and needs a 12-foot RV shop door for comfortable clearance. House warranty and specialty composite work run through AEONrv's Reno factory and mobile partners rather than a nationwide RV dealer chain, though the Transit EcoBoost drivetrain is serviced at Ford dealers everywhere.",
+    ],
+    priceStory:
+      "AEONrv sells factory-direct at $229,500 base for the 22-foot single-rear-wheel model, with extra 5.12 kWh Victron NG lithium packs priced at $3,000 each (up to 15.36 kWh total). Buyers needing four full adult berths, 70 gallons of fresh water, 1,200W solar, and 2,350 lbs of payload can step up to the 23' 6\" dual-rear-wheel AEONrv EXT at $239,500. Compare the AEONrv against the dealer-sold [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551) and [Winnebago Revel](/models/winnebago-revel) ($223,495) in our [Crossover vs. Van benchmark](/compare?vans=winnebago-ekko-22a,aeonrv,winnebago-revel) or audit the full datasheet in our [fact ledger](/about).",
+    faqs: [
+      {
+        question: "How much does a 2026 AEONrv cost?",
+        answer:
+          "AEONrv publishes a $229,500 direct factory base price for the 22' 0\" single-rear-wheel model, and $239,500 for the 23' 6\" 4-sleeper dual-rear-wheel AEONrv EXT. Optional 5.12 kWh Victron NG lithium expansion packs add $3,000 each.",
+      },
+      {
+        question: "How much fresh water and battery capacity does the AEONrv have?",
+        answer:
+          "The 22-foot AEONrv holds 59 gallons of internal fresh water (70 gallons on the EXT) with Clearsource dual-stage filtration and a 25-gallon freeze-protected gray tank. Electrical starts at 5.12 kWh (24V 200Ah Victron NG) with 800W of rigid rooftop solar and up to 1,400W of dual Victron Orion XS alternator charging, expandable to 10.24 kWh or 15.36 kWh.",
+      },
+      {
+        question: "What off-road suspension comes standard on the AEONrv?",
+        answer:
+          "Every AEONrv ships standard with a Van Compass 2-inch lift kit, custom heavy-duty front coil springs, upgraded rear leaf springs, custom-tuned Falcon rear shocks, a 1/4-inch steel differential skid plate, and BFGoodrich KO3 LT245/75R16 all-terrain tires. AEONrv does not publish an official ground clearance figure.",
+      },
+      {
+        question: "What warranty covers the AEONrv and its lithium batteries?",
+        answer:
+          "AEONrv publishes a 2-year / 24,000-mile bumper-to-bumper coach warranty plus a 10-year structural box integrity warranty. Note a live discrepancy logged in our ledger: AEONrv's /features and /ext pages list a 3-year lithium battery warranty, whereas /features/warranty lists a 10-year battery warranty—confirm the written Victron battery term on your purchase agreement.",
+      },
+      {
+        question: "Does the AEONrv use propane?",
+        answer:
+          "No. The AEONrv cabin is 100% propane-free, pairing induction cooking, an 8-gallon Isotemp coolant/115V marine water heater, a 9,000 BTU 24V mini-split A/C heat pump, and an Espar Airtronic S3 B2L 2kW heater plumbed directly to the 31-gallon Ford Transit gasoline tank.",
+      },
+    ],
+    relatedSlugs: [
+      "best-class-b-vans-for-winter",
+      "off-grid-power-systems-class-b",
+      "class-b-fresh-water-capacity-compared",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+    ],
+    ledger: aeonrvFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-04",
+  },
+  {
+    slug: "tiffin-open-trail-25ao",
+    tagline: "2027 · Mercedes-Benz Sprinter 3500XD AWD Cutaway · 93 cu. ft. basement & 84\" narrow body",
+    intro:
+      "The Tiffin Open Trail 25 AO brings Tiffin's motorhome cabinetry and massive 93-cubic-foot basement storage into an 84-inch-wide, zero-slide Mercedes-Benz Sprinter 3500XD AWD composite coach. Built with 48 gallons of fresh water, 48 gallons of gray water, dual-pane glass windows, a Victron MultiPlus-II 3,000W inverter, 310Ah Lithionics lithium, and optional Agile Offroad RIP Kit suspension, it targets buyers cross-shopping the Winnebago EKKO 23B. Tiffin publishes no factory MSRP; verified dealer MSRP stickers start near ~$260,379.",
+    whoFor: [
+      "The Open Trail 25 AO appeals to touring couples who want maximum dry gear storage (93 cubic feet across pass-through basement bays), a full 78-by-80-inch rear twin/king bed conversion, and Tiffin's interior finish in a trim 7-foot-wide zero-slide shell. Standard Starlink Mini prep, Nations secondary alternator charging, and a choice between a 4.0 kW LP or optional 3.2 kW diesel generator make it a versatile cross-country cruiser.",
+      "Buyers should look closely at pricing transparency, dimensions, and options. Tiffin publishes no MSRP on tiffinmotorhomes.com, so negotiating off dealer stickers is essential (with lot prices frequently advertised well below window MSRP). At 25 feet 6 inches long and 11 feet 2 inches tall, it is the longest and tallest cutaway crossover in our lineup, requires a 12-foot RV shop door, and treats rooftop solar (400W) and Agile Offroad suspension as optional upgrades.",
+    ],
+    priceStory:
+      "Consistent with Coachmen and Entegra Coach, Tiffin Motorhomes publishes no MSRP on tiffinmotorhomes.com or its Build Your Own tool. Our displayed ~$260,379 baseline is transparently marked dealer-sourced from verified window stickers (~$260,379–$270,207+ MSRP, with real-world dealer lot discounts often landing in the $170,000–$215,000 range). Compare it directly with the [Winnebago EKKO 23B](/models/winnebago-ekko-23b) ($250,014 factory MSRP) in our [Sprinter AWD Crossover Showdown](/compare?vans=winnebago-ekko-23b,tiffin-open-trail-25ao) and review the MY2027 spec sheet citation in our [fact ledger](/about).",
+    faqs: [
+      {
+        question: "How much does a Tiffin Open Trail 25 AO cost?",
+        answer:
+          "Tiffin does not publish factory MSRP on tiffinmotorhomes.com. Verified dealer MSRP window stickers for the Open Trail 25 AO span roughly $260,379 to $270,207+, though advertised dealer sale prices frequently discount into the $170,000 to $215,000 band.",
+      },
+      {
+        question: "What are the exterior dimensions of the Tiffin Open Trail 25 AO?",
+        answer:
+          "Per Tiffin's official MY2027 specification sheet, the Open Trail 25 AO measures 25 feet 6 inches long, 7 feet 0 inches (84 inches) wide, and 11 feet 2 inches tall, with 6 feet 8 inches of interior standing height and an 11,030-lb GVWR. It strictly requires a 12-foot RV shop door.",
+      },
+      {
+        question: "How much fresh and gray water does the MY2027 Open Trail 25 AO hold?",
+        answer:
+          "Tiffin's MY2027 official spec sheet lists 48 gallons of in-house fresh water and 48 gallons of gray water on the 25 AO floor plan (38 gallons fresh on the sibling 25 CO), plus a 4.5-gallon Thetford C220 cassette toilet.",
+      },
+      {
+        question: "Does the Open Trail 25 AO come with solar and off-road suspension standard?",
+        answer:
+          "Solar prep with a 30A controller and rear SumoSprings are standard; dual 200W (400W) rooftop solar panels and the Agile Offroad Premium RIP Kit with Bilstein struts and 7,500-lb leaf springs are factory options.",
+      },
+      {
+        question: "What warranty covers the Tiffin Open Trail 25 AO?",
+        answer:
+          "Tiffin Motorhomes backs the Open Trail with a 12-month / 12,000-mile factory limited coach warranty alongside Mercedes-Benz chassis coverage.",
+      },
+    ],
+    relatedSlugs: [
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "class-b-fresh-water-capacity-compared",
+      "how-much-does-a-class-b-van-cost",
+      "off-grid-power-systems-class-b",
+    ],
+    ledger: openTrail25aoFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-04",
+  },
+  {
+    slug: "supertramp-paragon",
+    tagline: "2026 · Ford F-350 4x4 Bed-Delete · Turnkey $199k vacuum-infused composite expedition truck",
+    intro:
+      "Built in Golden, Colorado, the Supertramp Paragon disrupts the expedition-truck price wall: a turnkey Ford F-350 4x4 long-bed bed-delete truck fitted with a one-piece vacuum-infused composite habitat starting at $199,000—less than many AWD Class B Sprinter vans. Standard hardware includes Ford's 7.3L Godzilla V8 gas engine, 4x4 low-range with a rear differential locker, 35-inch Falken Wildpeak AT4 tires, a towering 7-foot-0-inch interior ceiling, 40 gallons of fresh water, an enclosed wet bath, and a 50-square-foot pass-through bike garage.",
+    whoFor: [
+      "The Paragon is built for backcountry hunters, desert overlanders, and mountain families who need true solid-axle F-350 4x4 low-range traction and a rear locker—capability no unibody AWD Sprinter or Transit can match—without spending $385,000 to $505,000 on a boutique expedition rig. You can configure it from a nimble Regular Cab gas setup up to a Crew Cab 6.7L Power Stroke diesel with Carli Stage 2 suspension and 900Ah of lithium.",
+      "Go in with clear eyes on spec transparency and options. Supertramp does not publish exterior length, body width, exterior roof height, GVWR, ground clearance, fuel capacity, or warranty term on its live /paragon/ pages—so you must verify exact build dimensions and payload directly with Golden before assuming 12-foot shop door clearance. Options like Crew Cab (+$5,100), Power Stroke diesel (+$14,590), Carli Stage 2 (+$14,500), air conditioning (+$5,300), and Stage 2 900Ah lithium (+$10,000) also push final out-the-door builds well above the $199,000 entry mark.",
+    ],
+    priceStory:
+      "Supertramp Campers publishes a $199,000 turnkey introductory base price on supertrampcampers.com/paragon/ including the Regular Cab Ford F-350 4x4 truck and composite camper. That undercuts the [Winnebago Revel](/models/winnebago-revel) ($223,495) by $24,495 and sits nearly $186,000 below the [Rossmönster Baja Trail](/models/rossmonster-baja) ($384,979) and $306,222 below the [Storyteller GXV HILT](/models/storyteller-gxv-hilt) ($505,222). Compare all three expedition trucks side by side in our [4x4 Expedition Truck Trio](/compare?vans=supertramp-paragon,rossmonster-baja,storyteller-gxv-hilt) and check every omitted field in our [fact ledger](/about).",
+    faqs: [
+      {
+        question: "How much does the Supertramp Paragon cost turnkey?",
+        answer:
+          "Supertramp Campers publishes a $199,000 turnkey introductory base price including the Regular Cab Ford F-350 4x4 7.3L gas truck and composite camper. Configurator options include Extended Cab (+$3,200), Crew Cab (+$5,100), 6.7L Power Stroke diesel (+$14,590), Carli Stage 1 (+$5,750) or Stage 2 (+$14,500), air conditioning (+$5,300), and 600Ah (+$6,000) or 900Ah (+$10,000) lithium.",
+      },
+      {
+        question: "Does Supertramp publish exterior length, width, height, or GVWR for the Paragon?",
+        answer:
+          "No. As of December 4, 2026, Supertramp publishes the 7' 0\" (84\") interior ceiling height and 50 sq. ft. garage, but omits exterior length, body width, exterior height, ground clearance, GVWR, fuel capacity, cassette capacity, and warranty term on its live /paragon/ and /products/paragon/ pages. Confirm exact exterior height with Supertramp for 12-foot shop door clearance.",
+      },
+      {
+        question: "How many people can sleep in the Supertramp Paragon?",
+        answer:
+          "The Paragon sleeps 2 to 4 via a 68-by-80-inch north-south Super-Queen cabover bed and a convertible rear dinette full bed, with optional twin-bed conversion (+$1,000) or an integrated rooftop tent (+$15,000).",
+      },
+      {
+        question: "What bathroom and water tanks are in the Paragon?",
+        answer:
+          "Every Paragon includes a 40-gallon fresh water tank, up to 20 gallons of gray water, a full enclosed wet bath (32\" × 26\" with 6' 3\" shower height), a portable Thetford cassette toilet, and a 10-foot hot exterior/garage shower.",
+      },
+      {
+        question: "Does the Supertramp Paragon come with air conditioning standard?",
+        answer:
+          "No. Air conditioning is a +$5,300 factory option on Supertramp's configurator; base builds include a 300Ah (~3.84 kWh) lithium battery, 3,000W inverter, 330W solar, and 50A DC-DC alternator charging.",
+      },
+    ],
+    relatedSlugs: [
+      "4x4-van-is-it-worth-it",
+      "best-class-b-vans-for-winter",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "off-grid-power-systems-class-b",
+    ],
+    ledger: paragonFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-04",
+  },
+  {
+    slug: "supertramp-megatron",
+    tagline: "2026 · EOG Ford F-550 4x4 · Production Hiatus (Not Accepting New Orders)",
+    intro:
+      "The Supertramp Megatron is Supertramp Campers' flagship Class 5 expedition truck built on an Elevation Off Grid (EOG) Black-Edition Ford F-550 4x4 with custom-tuned LiquidSpring Smart Suspension, 41-inch military-grade super-single tires, a Super 60 front axle, and a torsion-free one-piece vacuum-infused composite habitat starting at $495,975. Important availability notice: Supertramp states on supertrampcampers.com/megatron/ that the Megatron is on production hiatus and is not accepting new orders at this time.",
+    whoFor: [
+      "We document the Megatron in our verified ledger so shoppers comparing Class 5 41-inch-tire LiquidSpring expedition trucks—especially against the active Storyteller GXV HILT—can benchmark its published hardware and secondary-market specs honestly. Its EOG F-550 platform delivers 5,000 pounds of payload, 18,500 pounds of towing, a ~45-degree steering cut, Rixen hydronic radiant heated floors, and up to 60 gallons of fresh water.",
+      "Because Supertramp has paused new Megatron orders, our Match Quiz automatically excludes it from active new-purchase recommendations. In addition, Supertramp's /megatron/ page omits exterior length, width, exterior/interior height, GVWR, battery Ah, inverter wattage, solar wattage, and warranty term—so anyone evaluating a pre-owned unit must inspect the specific build sheet and plan for Class 5 bay-door clearance (12-foot to 14-foot commercial doors).",
+    ],
+    priceStory:
+      "Supertramp Campers lists a $495,975 turnkey starting price on supertrampcampers.com/megatron/ alongside its explicit production-hiatus notice. Buyers actively ordering a Class 5 LiquidSpring 41-inch-tire expedition truck today should cross-shop the actively produced [Storyteller Overland GXV HILT](/models/storyteller-gxv-hilt) ($505,222 See-Through price) or the smaller active [Rossmönster Baja Trail](/models/rossmonster-baja) ($384,979) and [Supertramp Paragon](/models/supertramp-paragon) ($199,000). Every verified and omitted specification is logged transparently in our [fact ledger](/about).",
+    faqs: [
+      {
+        question: "Can I order a new Supertramp Megatron right now?",
+        answer:
+          "No. As verified on supertrampcampers.com/megatron/ on December 4, 2026, Supertramp states: 'Megatron is taking a hiatus from our production schedule, and we are not accepting new orders at this time.'",
+      },
+      {
+        question: "How much did the Supertramp Megatron start at?",
+        answer:
+          "Supertramp publishes a $495,975 turnkey starting price on its Megatron page for the Elevation Off Grid Black-Edition Ford F-550 4x4 truck and one-piece infused composite habitat.",
+      },
+      {
+        question: "What suspension and tires are on the Supertramp Megatron?",
+        answer:
+          "The Megatron rides on an EOG Black-Edition Ford F-550 4x4 with a Super 60 front axle (~45-degree steering angle), custom-tuned LiquidSpring Smart Suspension with 3 on-the-fly drive modes, a proprietary torsion-free subframe, and 41-inch military-grade super-single tires.",
+      },
+      {
+        question: "Why do many Megatron rows show 'Not published by Supertramp Campers'?",
+        answer:
+          "StarryVan never backfills unpublished specs from third-party blogs. Supertramp's live /megatron/ page publishes price ($495,975), payload (5,000 lbs), towing (18,500 lbs), water (up to 60 gal fresh / 25 gal gray), and Rixen hydronic heated floors, but omits exterior dimensions, interior height, ground clearance, GVWR, battery Ah, solar, inverter, and warranty terms.",
+      },
+      {
+        question: "How does the Megatron compare with the Storyteller GXV HILT?",
+        answer:
+          "Both are ~$500k Class 5 4x4 expedition trucks on 41-inch tires with LiquidSpring Smart Suspension and torsion-free composite shells. The key differences are availability and disclosure: the GXV HILT ($505,222) is actively built on a Ram 5500 Cummins with a full published window sticker (120 gal fresh water, 16.8 kWh lithium, 1,320W solar, 12' 7\" height), while the F-550 Megatron is currently on production hiatus.",
+      },
+    ],
+    relatedSlugs: [
+      "4x4-van-is-it-worth-it",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "best-class-b-vans-for-winter",
+      "how-much-does-a-class-b-van-cost",
+    ],
+    ledger: megatronFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-04",
+  },
+  {
+    slug: "rossmonster-baja",
+    tagline: "2027 · Ford F-350 Lariat 4x4 · 9' 11\" hard-sided actuated pop-top & 12.8 kWh lithium",
+    intro:
+      "Built in Longmont, Colorado, the 2027 Rossmönster Baja Trail solves the expedition-truck height penalty with an electrically actuated, hard-sided composite pop-top that drops driving height to 9 feet 11 inches—with zero soft canvas to flap or freeze in winter wind. Priced at $384,979 Adventure Ready on a Ford F-350 SuperDuty Lariat 4x4 6.7L Power Stroke diesel, it ships standard with Carli Pintop 3.5-inch suspension, 37-inch BFG KO3 tires, a 1,000Ah (~12.8 kWh) lithium bank, 600W solar, Rixen hydronic radiant heated floors, and a 24-by-36-inch insulated cab pass-through.",
+    whoFor: [
+      "The Baja Trail is engineered for adventurous couples and families of four who run tight mountain shelf roads where 12-foot-tall expedition boxes lean uncomfortably into branches and off-camber ruts. Because the pop-top walls are rigid insulated composite panels rather than tent fabric, you keep four-season thermal performance and quiet sleep while gaining 6 feet 6 inches of standing height at camp.",
+      "Trade-offs center on price, gray water capacity, and lowered ceiling height. At $384,979, the Baja Trail costs nearly double a factory AWD Class B van, carries a modest 11-gallon gray tank against 40 gallons of fresh water unless optioned with the Infinity recirculating shower, and drops to 5 feet 2 inches of interior headroom when driving with the roof down. At 85 inches wide and 9 feet 11 inches lowered, it leaves just 1 inch of margin under a 10-foot door and realistically requires a 12-foot RV shop door.",
+    ],
+    priceStory:
+      "Rossmönster publishes a $384,979 2027 Adventure Ready price for the F-350 Baja Trail on rossmonster.com/pages/baja—sitting squarely between the $199,000 base [Supertramp Paragon](/models/supertramp-paragon) and the $505,222 Class 5 [Storyteller GXV HILT](/models/storyteller-gxv-hilt). Buyers wanting Class 5 payload (19,500 lbs GVWR, 94-inch body width, 65 gallons fresh water, 800W solar) can step up to Rossmönster's Ram 5500 / Ford F-550 Baja Plus at $454,623. Compare all three expedition trucks in our [4x4 Expedition Truck Trio](/compare?vans=supertramp-paragon,rossmonster-baja,storyteller-gxv-hilt) or check our [fact ledger](/about).",
+    faqs: [
+      {
+        question: "How much does the 2027 Rossmönster Baja Trail cost?",
+        answer:
+          "Rossmönster publishes a $384,979 2027 Adventure Ready price for the Ford F-350 Baja Trail. The larger Class 5 Baja Plus on a Ram 5500 or Ford F-550 chassis (94\" wide, 19,500 lbs GVWR) is published at $454,623.",
+      },
+      {
+        question: "How tall is the Rossmönster Baja Trail for driving and garage storage?",
+        answer:
+          "With its actuated hard-sided pop-top lowered, the Baja Trail measures 9 feet 11 inches tall, 23 feet 6 inches long, and 7 feet 1 inch (85 inches) wide. That leaves only 1 inch under a 10-foot opening (before roof racks or tire pressure variation), so a 12-foot RV shop door is the safe storage standard.",
+      },
+      {
+        question: "Does the Baja Trail have a cab pass-through and four-season heat?",
+        answer:
+          "Yes. Rossmönster builds a 24-by-36-inch insulated pass-through between the Ford F-350 cab and composite habitat, paired with diesel-fired Rixen hydronic radiant floor heating, on-demand hot water, hard insulated pop-top walls (zero canvas), and a 40-gallon insulated internal fresh water tank.",
+      },
+      {
+        question: "What lithium battery and solar system come standard on the Baja Trail?",
+        answer:
+          "Standard electrical includes a 1,000Ah (~12.8 kWh) lithium battery bank, a 3,000VA inverter, 600W of roof-mounted solar, high-output alternator charging, an Eberspächer Breezonic Performance Plus HP air conditioner, and Starlink Mini wiring prep.",
+      },
+      {
+        question: "What warranty covers the Rossmönster Baja Trail?",
+        answer:
+          "Rossmönster backs the Baja Trail with a 3-year / 36,000-mile Rossmönster Limited Warranty—one of the strongest conversion warranties in the expedition segment—alongside Ford's 5-year / 100,000-mile diesel powertrain warranty.",
+      },
+    ],
+    relatedSlugs: [
+      "4x4-van-is-it-worth-it",
+      "best-class-b-vans-for-winter",
+      "off-grid-power-systems-class-b",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+    ],
+    ledger: bajaFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-04",
+  },
+  {
+    slug: "storyteller-gxv-hilt",
+    tagline: "2026 · Ram 5500 Crew Cab 4x4 · 120 gal fresh water, 16.8 kWh & 14-ft bay door clearance",
+    intro:
+      "The Storyteller Overland GXV HILT is the heavyweight flagship of our verified 27-model pool: a 19,500-lb GVWR Ram 5500 Crew Cab 4x4 (6.7L Cummins, 800 lb-ft) carrying a carbon-fiber and Kevlar vacuum-infused composite capsule on a no-torsion subframe with LiquidSpring Smart Suspension and 41-inch tires. With 120 gallons of internal fresh water, 74 gallons of diesel, 16.8 kWh of Lithionics M-Power lithium, 6,000W of dual inverters, and 1,320W of solar, Storyteller publishes a $505,222 See-Through Nationwide Sales Price (window-sticker MSRP $707,311.15).",
+    whoFor: [
+      "The GXV HILT is built for multi-week autonomous backcountry travel where steel Class B vans run out of water in three days and payload before the bikes are loaded. Carrying 120 gallons of purified fresh water, 74 gallons of diesel, a 20,000-lb front winch, dual ARB compressors, and two RV Queen beds, it bridges the gap between boutique million-dollar European expedition trucks and production dealer support.",
+      "Do not confuse a Ram 5500 expedition truck with a camper van. At 29 feet 0 inches long, 96 inches wide (103 inches mirror-to-mirror), and 12 feet 7 inches tall, the GXV HILT cannot fit under standard 12-foot RV shop doors—it strictly requires a 14-foot commercial or agricultural bay door. It also needs wide forest corridors and careful gray-water pacing (40 gallons gray vs. 120 gallons fresh).",
+    ],
+    priceStory:
+      "Storyteller Overland's official 2026.5 window sticker prints two numbers side by side: a $707,311.15 MSRP and a $505,222.25 Storyteller See-Through Nationwide Sales Price (destination included), matching the $505,222 price published on storytelleroverland.com/pages/gxv-hilt. Consistent with our Remote Vans policy, we display the published See-Through transaction price ($505,222) and log both figures in our [fact ledger](/about). Compare it directly against the [Supertramp Paragon](/models/supertramp-paragon) ($199,000) and [Rossmönster Baja Trail](/models/rossmonster-baja) ($384,979) in our [4x4 Expedition Truck Trio](/compare?vans=supertramp-paragon,rossmonster-baja,storyteller-gxv-hilt), or contrast its size with its nimble Class B sibling, the [Storyteller Classic MODE OG](/models/storyteller-overland-mode) ($192,206).",
+    faqs: [
+      {
+        question: "How much does the 2026 Storyteller GXV HILT cost?",
+        answer:
+          "Storyteller publishes a $505,222 See-Through, No-Haggle Nationwide Sales Price on its website ($505,222.25 including destination on the 2026.5 window sticker). The same window sticker also prints a $707,311.15 MSRP; both figures are recorded in our fact ledger.",
+      },
+      {
+        question: "Will the Storyteller GXV HILT fit in a 12-foot RV garage door?",
+        answer:
+          "No. At 12 feet 7 inches tall, 29 feet 0 inches long, and 8 feet 0 inches (96 inches) body width (103 inches mirror-to-mirror), the GXV HILT exceeds standard 12-foot RV shop doors and requires a 14-foot commercial or agricultural bay door.",
+      },
+      {
+        question: "How much fresh water, fuel, and battery power does the GXV HILT carry?",
+        answer:
+          "The GXV HILT carries 120 gallons of internal fresh water with a Guzzle H2O purification system (40 gal gray, 4.75-gal freshwater-flushing cassette), 74 gallons of diesel (52 gal main + 22 gal auxiliary), a 16.8 kWh Lithionics M-Power lithium bank, dual 3,000W inverters (6,000W total), and 1,320W of rooftop solar.",
+      },
+      {
+        question: "What chassis and suspension power the Storyteller GXV HILT?",
+        answer:
+          "It is built on a 197-inch-wheelbase Ram 5500 Crew Cab 4x4 (Laramie Level 2, 19,500 lbs GVWR) with a 6.7L Cummins turbo diesel (360 hp / 800 lb-ft), LiquidSpring Smart Suspension with Tru-Earth Leveling, a proprietary no-torsion subframe, 41-inch tires on forged wheels, 10.5 inches of ground clearance, and a 20,000-lb front winch.",
+      },
+      {
+        question: "What warranty covers the Storyteller GXV HILT?",
+        answer:
+          "Per the official 2026.5 window sticker, the GXV HILT carries a 1-year / 15,000-mile Storyteller vehicle limited warranty, a 3-year / 36,000-mile composite capsule structural warranty, and a 5-year M-Power Lithionics battery warranty alongside Ram chassis coverage.",
+      },
+    ],
+    relatedSlugs: [
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "4x4-van-is-it-worth-it",
+      "class-b-fresh-water-capacity-compared",
+      "off-grid-power-systems-class-b",
+    ],
+    ledger: gxvHiltFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-04",
   },
 ];
 

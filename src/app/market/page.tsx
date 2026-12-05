@@ -20,9 +20,9 @@ import CompareRequest from "@/components/CompareRequest";
 import PageHeroBanner from "@/components/PageHeroBanner";
 
 const PAGE_TITLE =
-  "Every Class B Camper Van You Can Buy (82-Model Market Index) | Starry Van";
+  `Class B Vans & 4x4 Expedition Crossovers (${MODEL_COUNT}-Model Market Index) | Starry Van`;
 const PAGE_DESCRIPTION =
-  `The complete Class B camper van market index: ${MODEL_COUNT} current factory models and custom builders across Mercedes Sprinter, Ford Transit, and Ram ProMaster chassis, with direct links to our ${VERIFIED_COUNT} manufacturer-verified spec guides.`;
+  `Complete market index of ${MODEL_COUNT} current Class B vans and zero-slide 4x4 adventure crossovers & expedition trucks across Sprinter, Transit, ProMaster, Ford Super Duty, and Ram 5500 platforms, with ${VERIFIED_COUNT} manufacturer-verified spec guides.`;
 const HERO_ALT =
   "Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked beside golden-hour ponderosa pines at sunset";
 
@@ -98,8 +98,8 @@ export default function MarketPage() {
         <PageHeroBanner
           breadcrumbLabel="Market Index"
           eyebrow="The Market Index"
-          title="Every Class B camper van you can buy"
-          subtitle={`${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and builders, in one ledger. ${VERIFIED_COUNT} carry our full manufacturer-verified spec dossier and side-by-side comparison. The rest are listed with chassis notes and official manufacturer links, joining our verification queue in the order shoppers request them.`}
+          title="Every Class B van & 4x4 crossover you can buy"
+          subtitle={`${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and builders, in one ledger. ${VERIFIED_COUNT} carry our full manufacturer-verified spec dossier and side-by-side comparison (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks). Filter by vehicle type or chassis in one click.`}
           imageSrc="/images/heroes/sprinter-sunset-pines-camp-hero.webp"
           imageAlt={HERO_ALT}
           objectPosition="center 52%"
@@ -165,14 +165,16 @@ export default function MarketPage() {
             <CompareRequest />
 
             <p className="text-sm text-sand-400 leading-relaxed mt-12">
-              Deliberately excluded from the new-van index: discontinued models
+              Deliberately excluded from the new-rig index: discontinued models
               such as the Winnebago Boldt and Pleasure-Way Tofino (covered for
               used-market buyers in our{" "}
               <Link href="/blog" className="text-earth-400 underline">
                 articles
               </Link>
-              ), and Class B+ motorhomes built on wider cutaway chassis rather
-              than true cargo-van bodies. How we verify every number:{" "}
+              ), 2WD slide-out Class C campground motorhomes, Class A motorhomes,
+              towables, and slide-in pickup campers. Curated zero-slide 4x4/AWD
+              composite crossovers and bed-delete expedition trucks are clearly
+              badged and filterable. How we verify every number:{" "}
               <Link href="/about" className="text-earth-400 underline">
                 read our editorial verification rule
               </Link>

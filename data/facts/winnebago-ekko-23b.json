@@ -1,0 +1,213 @@
+{
+  "model": "winnebago-ekko-23b",
+  "name": "EKKO 23B",
+  "builder": "Winnebago",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-04",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Mercedes-Benz Sprinter 3500 AWD Cutaway, 170\" wheelbase, DRW Composite Coach",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko-sprinter?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "AWD · 2.0L high-output twin-turbo I4 diesel, 9-speed automatic",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko-sprinter?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 250014,
+      "unit": "USD",
+      "sourceUrl": "https://www.winnebago.com/models/product/motorhomes/class-c/ekko-sprinter",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "Winnebago published starting MSRP ($250,014) for the EKKO Sprinter 23B."
+    },
+    {
+      "attribute": "suspension",
+      "value": "Elevated Mercedes-Benz AWD Sprinter cutaway stance w/ aluminum cab steps",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD757",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "tires",
+      "value": "Standard all-terrain tires on stylized performance aluminum wheels + spare",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD757",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "24' 6\"",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko-sprinter?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "7' 2.5\" (86.5\")",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko-sprinter?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "10' 11\"",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko-sprinter?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 8\"",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko-sprinter?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 11030,
+      "unit": "lbs",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko-sprinter?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "15,250 lbs GCWR; 5,000-lb trailer hitch."
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 24.5,
+      "unit": "gal",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko-sprinter?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "24.5 gal diesel + two removable 20-lb LP cylinders (40 lbs total)."
+    },
+    {
+      "attribute": "sleeps",
+      "value": "3 (up to 5 w/ optional pop-top)",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko-sprinter?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "32\" × 80\" twin/flex beds + 4-mode multifunctional lounge sleep 3 standard, or up to 5 with the optional pop-top; 4 belted seats."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Pivoting-wall dry/wet bath (24\" × 30\" shower) w/ 5-gallon swiveling cassette toilet",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD757",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "wetBath",
+      "value": "24\" × 30\" shower w/ pivoting dry-wall sink partition",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD757",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 50,
+      "unit": "gal",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko-sprinter?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 51,
+      "unit": "gal",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko-sprinter?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "cassetteToiletGal",
+      "value": 5,
+      "unit": "gal",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko-sprinter?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "battery",
+      "value": "320Ah (~4.1 kWh) heated Lithionics lithium-ion standard (optional 630Ah / ~8.1 kWh Lithionics w/ generator delete & pop-top)",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD757",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "inverter",
+      "value": "2,000W pure sine wave inverter / 80A charger + 2,500W LP generator (deletable)",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD757",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "solar",
+      "value": "530W rooftop solar (2×215W + 1×100W; 220W flexible panel w/ pop-top)",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD757",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "alternatorCharging",
+      "value": "Dedicated second under-hood alternator",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD757",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "13,500 BTU roof air conditioner",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD757",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "winter",
+      "value": "Heated above-floor holding tank compartment, dual-pane euro acrylic windows, Truma VarioHeat & AquaGo, and 64 cu. ft. exterior storage (54.6 cu. ft. heated rear gear garage); Winnebago includes freezing-weather winterization disclaimer",
+      "sourceUrl": "https://www.winnebago.com/models/product/features?ProductID=PROD757",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "warranty",
+      "value": "12-month / 15,000-mile basic limited; 36-month / 36,000-mile structural; 10-year roof skin",
+      "sourceUrl": "https://www.winnebago.com/models/product/specifications/ekko-sprinter?GroupID=GROUP274",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Winnebago's Mercedes-Benz Sprinter 3500 AWD composite crossover (24' 6\" L × 86.5\" W × 10' 11\" H) pairing standard all-terrain tires, 530W solar, a 4-mode multifunctional lounge, 50 gal fresh / 51 gal gray heated tanks, 54.6 cu. ft. heated gear garage, and up to 5-person sleeping with the optional pop-top. Ground clearance is not published by Winnebago."
+}

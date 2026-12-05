@@ -1,0 +1,186 @@
+{
+  "model": "rossmonster-baja",
+  "name": "Baja Trail",
+  "builder": "Rossmönster",
+  "modelYear": 2027,
+  "retrievedAt": "2026-12-04",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Ford F-350 SuperDuty Lariat 4x4, Actuated Hard-Sided Pop-Top Composite Expedition Truck (Class 5 Ram 5500 / F-550 on $454,623 Baja Plus)",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "4x4 · 6.7L Power Stroke V8 turbo diesel, 10-speed TorqShift automatic",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 384979,
+      "unit": "USD",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "Rossmönster published 2027 Adventure Ready price ($384,979) for the F-350 Baja Trail. The larger Class 5 Baja Plus (Ram 5500 / Ford F-550, 94\" width, 19,500 lbs GVWR) is published at $454,623."
+    },
+    {
+      "attribute": "suspension",
+      "value": "Carli Pintop 3.5\" suspension system, Super Single conversion, Bodyguard front bumper, ARB onboard air & MORRFlate Duo",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "tires",
+      "value": "4 × 37\" BFGoodrich KO3 tires on Method HD wheels",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "23' 6\" (23.5 ft)",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "7' 1\" (85\"; 94\" on Baja Plus)",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "9' 11\" lowered driving height (actuated hard-sided pop-top)",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 6\" (78\") top lifted · 5' 2\" (62\") top lowered",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "sleeps",
+      "value": 4,
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "59\" × 74\" cabover bed (31\" headroom lifted) + 43\" × 74\" convertible rear dinette bed; 24\" × 36\" insulated cab pass-through."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Full interior hot shower w/ Thetford cassette toilet (optional Infinity recirculating shower)",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 40,
+      "unit": "gal",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "40 gal four-season insulated internal fresh tank (65 gal total on Baja Plus)."
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 11,
+      "unit": "gal",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "11 gal gray tank on Baja Trail (15 gal on Baja Plus)."
+    },
+    {
+      "attribute": "battery",
+      "value": "1,000Ah (~12.8 kWh) lithium battery bank",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "inverter",
+      "value": "3,000VA inverter",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "solar",
+      "value": "600W roof-mounted solar array (800W on Baja Plus)",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "alternatorCharging",
+      "value": "High-output alternator charging + heavy-duty shore power inlet",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "starlink",
+      "value": "Starlink Mini wiring prep standard",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "Eberspächer Breezonic Performance Plus HP air conditioning",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "winter",
+      "value": "Four-season composite insulation, actuated hard-sided pop-top (zero soft canvas), diesel-fired Rixen hydronic heating w/ in-floor radiant heat, and on-demand hot water",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "warranty",
+      "value": "3-year / 36,000-mile Rossmönster Limited Warranty + 5-year / 100,000-mile Ford powertrain/diesel",
+      "sourceUrl": "https://rossmonster.com/pages/baja",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Rossmönster's Longmont, CO 2027 F-350 SuperDuty Lariat 4x4 hard-sided actuated pop-top expedition truck ($384,979 Adventure Ready): 9' 11\" lowered driving height, 85\" body width, Carli Pintop 3.5\" suspension on 37\" KO3s, 1,000Ah (~12.8 kWh) lithium, 600W solar, Rixen hydronic radiant floor heat, and 4-sleeper layout with 24\" × 36\" insulated cab pass-through. Ground clearance, GVWR (~11,600 lbs build weight published; 19,500 lbs GVWR published on Baja Plus), fuel capacity, and cassette capacity are not published on /pages/baja."
+}

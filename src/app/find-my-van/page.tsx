@@ -10,9 +10,9 @@ import {
   websiteRef,
 } from "@/lib/schema";
 
-const PAGE_TITLE = "Find My Van | 8-Question Class B Match Quiz | Starry Van";
+const PAGE_TITLE = "Find My Van | 8-Question Class B & 4x4 Crossover Match Quiz | Starry Van";
 const PAGE_DESCRIPTION =
-  "Answer eight questions about how you travel, sleep, camp in winter, and set your budget to get matched with the right Class B camper van—using manufacturer-verified prices and specs.";
+  `Answer eight questions about how you travel, sleep, camp in winter, and set your budget to get matched across ${vans.length} manufacturer-verified Class B camper vans and 4x4 adventure crossovers & expedition trucks.`;
 const HERO_ALT =
   "Front fender and all-terrain tire of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile reflecting a golden pine-ridge twilight horizon";
 
@@ -77,8 +77,8 @@ export default function FindMyVanPage() {
         <PageHeroBanner
           breadcrumbLabel="Find My Van"
           eyebrow="8 Questions · Zero Email Gate"
-          title="Find Your Class B Match in 8 Questions"
-          subtitle={`Filter ${vans.length} manufacturer-verified Class B camper vans by terrain, sleeping count, winter plumbing, bathroom setup, and real budget ceilings—with instant ungated results.`}
+          title="Find Your Class B or 4x4 Crossover Match"
+          subtitle={`Filter ${vans.length} manufacturer-verified rigs (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks) by vehicle scope, terrain, sleeping count, winter plumbing, bathroom setup, and real budget ceilings—with instant ungated results.`}
           imageSrc="/images/heroes/sprinter-twilight-horizon-hero.webp"
           imageAlt={HERO_ALT}
           objectPosition="left 55%"

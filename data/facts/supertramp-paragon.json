@@ -1,0 +1,151 @@
+{
+  "model": "supertramp-paragon",
+  "name": "Paragon",
+  "builder": "Supertramp Campers",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-04",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Ford F-350 4x4 Long Bed (8-ft bed-delete), Regular Cab base (Extended Cab +$3,200 / Crew Cab +$5,100), Vacuum-Infused Composite Habitat",
+      "sourceUrl": "https://supertrampcampers.com/products/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "4x4 w/ rear differential locker · 7.3L Godzilla V8 gas standard (optional 6.7L High-Output Power Stroke turbo diesel +$14,590)",
+      "sourceUrl": "https://supertrampcampers.com/products/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 199000,
+      "unit": "USD",
+      "sourceUrl": "https://supertrampcampers.com/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "Supertramp published turnkey introductory base price ($199,000 including Ford F-350 4x4 truck + composite camper)."
+    },
+    {
+      "attribute": "suspension",
+      "value": "OEM Ford 4x4 suspension w/ Alcan rear leaf pack base; optional custom-valved Supertramp × Carli Stage 1 (+$5,750) or Stage 2 (+$14,500, requires 37\" tire upgrade)",
+      "sourceUrl": "https://supertrampcampers.com/products/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "tires",
+      "value": "35\" Falken Wildpeak AT4 tires on 18\" black Foundation wheels w/ full-size spare (37\" tire upgrade available)",
+      "sourceUrl": "https://supertrampcampers.com/products/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "7' 0\" (84\")",
+      "sourceUrl": "https://supertrampcampers.com/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "sleeps",
+      "value": "2–4",
+      "sourceUrl": "https://supertrampcampers.com/products/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04",
+      "note": "68\" × 80\" north-south Super-Queen cabover bed + convertible rear dinette full bed (optional twin conversion +$1,000 or rooftop tent +$15,000)."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Full enclosed wet bath (32\" L × 26\" W × 6' 3\" H) + 10-ft hot garage shower + portable Thetford cassette toilet",
+      "sourceUrl": "https://supertrampcampers.com/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "wetBath",
+      "value": "32\" × 26\" footprint w/ 6' 3\" shower standing height",
+      "sourceUrl": "https://supertrampcampers.com/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 40,
+      "unit": "gal",
+      "sourceUrl": "https://supertrampcampers.com/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": "Up to 20 gal",
+      "sourceUrl": "https://supertrampcampers.com/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "battery",
+      "value": "300Ah 12V (~3.84 kWh) lithium base; optional Stage 1 600Ah (+$6,000) or Stage 2 900Ah (+$10,000)",
+      "sourceUrl": "https://supertrampcampers.com/products/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "inverter",
+      "value": "3,000W inverter",
+      "sourceUrl": "https://supertrampcampers.com/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "solar",
+      "value": "330W rooftop solar standard (expandable up to 1,260W)",
+      "sourceUrl": "https://supertrampcampers.com/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "alternatorCharging",
+      "value": "50A DC-DC alternator charging standard (up to 100A available) + 100A shore charging",
+      "sourceUrl": "https://supertrampcampers.com/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "Optional air conditioning (+$5,300 on configurator)",
+      "sourceUrl": "https://supertrampcampers.com/products/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    },
+    {
+      "attribute": "winter",
+      "value": "One-piece vacuum-infused composite shell (made in Golden, CO), dual-pane Arctic Tern windows, fuel-plumbed Truma Combi furnace/water heater, and 50 sq. ft. pass-through bike garage",
+      "sourceUrl": "https://supertrampcampers.com/paragon/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-04"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Supertramp Campers' Golden, CO turnkey Ford F-350 4x4 bed-delete composite expedition truck starting at $199,000 (7.3L Godzilla V8 gas base, 35\" AT4 tires, 7' 0\" interior ceiling, 40 gal fresh water, 50 sq. ft. pass-through bike garage). Supertramp does not publish exterior length, exterior width, exterior height, ground clearance, GVWR, fuel capacity, cassette capacity, or warranty term on its live /paragon/ or /products/paragon/ pages."
+}

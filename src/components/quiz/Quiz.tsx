@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { steps, rankVans, buildReasons } from "@/lib/quiz";
+import {
+  steps,
+  rankVans,
+  buildReasons,
+  type VehicleScope,
+} from "@/lib/quiz";
+import { vans, VEHICLE_TYPE_LABELS } from "@/lib/vans";
 import { BUSINESS, ORIGIN } from "@/lib/business";
 import {
   getWeb3FormsKey,
@@ -10,8 +16,32 @@ import {
   submitWeb3Forms,
 } from "@/lib/web3forms";
 
+const CLASS_B_COUNT = vans.filter((v) => v.vehicleType === "class-b-van").length;
+const CROSSOVER_COUNT = vans.filter(
+  (v) => v.vehicleType === "crossover-truck"
+).length;
+
+const SCOPE_OPTIONS: { id: VehicleScope; label: string; sub: string }[] = [
+  {
+    id: "class-b-van",
+    label: `Class B Vans Only (${CLASS_B_COUNT})`,
+    sub: "Pure steel-body cargo vans that park in standard spaces",
+  },
+  {
+    id: "all",
+    label: `All Verified Rigs (${vans.length})`,
+    sub: "Class B vans + 4x4 crossovers & expedition trucks",
+  },
+  {
+    id: "crossover-truck",
+    label: `4x4 Crossovers & Trucks Only (${CROSSOVER_COUNT})`,
+    sub: "Wider composite AWD cutaways & 4x4 expedition trucks",
+  },
+];
+
 export default function Quiz() {
   const [step, setStep] = useState(0); // 0 = intro, 1..8 = questions, 9 = result
+  const [vehicleScope, setVehicleScope] = useState<VehicleScope>("all");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<string | null>(null);
 
@@ -72,7 +102,7 @@ export default function Quiz() {
     setSubState("sending");
     setSubError("");
 
-    const ranked = rankVans(answers);
+    const ranked = rankVans(answers, vehicleScope);
     const winner = ranked[0]?.van;
     const runnerUp = ranked[1]?.van;
     const web3Key =
@@ -163,7 +193,8 @@ export default function Quiz() {
         <div className="max-w-2xl mx-auto bg-charcoal-800 border border-charcoal-600 rounded-2xl p-8 md:p-10 text-center shadow-lg">
           <div className="flex flex-wrap justify-center gap-2 mb-5">
             <span className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-earth-300 bg-earth-900/45 border border-earth-700/60 px-3 py-1 rounded-full">
-              12 Verified Ledger Models
+              {vans.length} Verified Models ({CLASS_B_COUNT} Class B +{" "}
+              {CROSSOVER_COUNT} 4x4 Crossovers)
             </span>
             <span className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-forest-400 bg-forest-900/40 border border-forest-800 px-3 py-1 rounded-full">
               Hard Constraints Enforced
@@ -176,11 +207,44 @@ export default function Quiz() {
             Ready to Match Your{" "}
             <span className="text-earth-400">Travel Style?</span>
           </h2>
-          <p className="text-sand-300 text-base leading-relaxed mb-7 max-w-xl mx-auto">
+          <p className="text-sand-300 text-base leading-relaxed mb-6 max-w-xl mx-auto">
             Answer eight quick questions about your roads, sleeping berths,
             cold-weather camping, bathroom non-negotiables, and budget ceiling
-            to rank the Class B vans built for your trips.
+            to rank the rigs built for your trips.
           </p>
+
+          {/* Vehicle Scope Selector */}
+          <div className="text-left mb-7">
+            <p className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-earth-400 mb-2.5 text-center">
+              Choose Vehicle Scope
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              {SCOPE_OPTIONS.map((opt) => {
+                const active = vehicleScope === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setVehicleScope(opt.id)}
+                    className={`text-left p-3.5 rounded-xl border transition-colors ${
+                      active
+                        ? "bg-earth-900/45 border-earth-500 text-sand-100"
+                        : "bg-charcoal-900 border-charcoal-600 hover:border-earth-600 text-sand-300"
+                    }`}
+                  >
+                    <span className="block font-display font-bold text-xs tracking-wide text-sand-100 mb-1">
+                      {opt.label}
+                    </span>
+                    <span className="block text-[11px] text-sand-400 leading-snug">
+                      {opt.sub}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <button
             type="button"
             onClick={() => setStep(1)}
@@ -199,11 +263,11 @@ export default function Quiz() {
 
   /* ── Result ── */
   if (isDone) {
-    const ranked = rankVans(answers);
+    const ranked = rankVans(answers, vehicleScope);
     const winner = ranked[0].van;
-    const runnerUp = ranked[1].van;
+    const runnerUp = ranked[1]?.van ?? ranked[0].van;
     const winnerOver = ranked[0].tier > 0 ? ranked[0].overBy : 0;
-    const runnerUpOver = ranked[1].tier > 0 ? ranked[1].overBy : 0;
+    const runnerUpOver = ranked[1] && ranked[1].tier > 0 ? ranked[1].overBy : 0;
     const reasons = buildReasons(winner, ranked[0].byStep, answers);
     const budgetLabel = steps
       .find((s) => s.id === "budget")
@@ -222,12 +286,34 @@ export default function Quiz() {
             We matched you with:
           </h2>
           {(budgetLabel || timelineLabel) && (
-            <p className="text-sand-400 text-sm text-center mb-2">
+            <p className="text-sand-400 text-sm text-center mb-4">
               Based on your answers
               {budgetLabel ? `: ${budgetLabel}` : ""}
               {timelineLabel ? ` · ${timelineLabel}` : ""}
             </p>
           )}
+
+          {/* Toggleable Vehicle Scope Switcher on Results */}
+          <div className="flex flex-wrap justify-center gap-2 mb-4">
+            {SCOPE_OPTIONS.map((opt) => {
+              const active = vehicleScope === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setVehicleScope(opt.id)}
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-display font-bold tracking-wider uppercase transition-colors ${
+                    active
+                      ? "bg-earth-600 text-sand-100 border border-earth-500"
+                      : "bg-charcoal-800 text-sand-300 border border-charcoal-600 hover:border-earth-600"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
 
           {winnerOver > 0 && (
             <div className="mt-6 bg-charcoal-800 border border-yellow-600/60 rounded-xl px-6 py-4">
@@ -245,9 +331,20 @@ export default function Quiz() {
 
           <div className="mt-8 bg-charcoal-800 border-2 border-earth-600 rounded-xl overflow-hidden">
             <div className="bg-earth-900/30 px-6 py-5 border-b border-earth-800">
-              <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-0.5">
-                Top Match · {winner.maker}
-              </p>
+              <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
+                  Top Match · {winner.maker}
+                </p>
+                <span
+                  className={`font-display text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border ${
+                    winner.vehicleType === "crossover-truck"
+                      ? "bg-earth-900/60 border-earth-500 text-earth-300"
+                      : "bg-charcoal-900 border-charcoal-600 text-sand-300"
+                  }`}
+                >
+                  {VEHICLE_TYPE_LABELS[winner.vehicleType]}
+                </span>
+              </div>
               <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100">
                 <Link
                   href={`/models/${winner.id}`}
@@ -371,9 +468,20 @@ export default function Quiz() {
           {/* Runner-up */}
           <div className="mt-6 bg-charcoal-800 border border-charcoal-600 rounded-xl p-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-              <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-400">
-                Runner-Up Alternative
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-400">
+                  Runner-Up Alternative
+                </p>
+                <span
+                  className={`font-display text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border ${
+                    runnerUp.vehicleType === "crossover-truck"
+                      ? "bg-earth-900/50 border-earth-600 text-earth-300"
+                      : "bg-charcoal-900 border-charcoal-600 text-sand-300"
+                  }`}
+                >
+                  {VEHICLE_TYPE_LABELS[runnerUp.vehicleType]}
+                </span>
+              </div>
               <Link
                 href={`/models/${runnerUp.id}`}
                 className="text-xs font-display font-bold tracking-wider uppercase text-earth-400 hover:text-earth-300"
@@ -509,7 +617,7 @@ export default function Quiz() {
               href="/compare"
               className="text-xs font-display font-bold tracking-widest uppercase text-earth-400 hover:text-earth-300 underline underline-offset-4"
             >
-              Browse All 12 Verified Models &rarr;
+              Browse All {vans.length} Verified Models &rarr;
             </Link>
           </div>
         </div>
