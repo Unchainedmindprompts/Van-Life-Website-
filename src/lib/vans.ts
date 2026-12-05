@@ -11,8 +11,19 @@ export const VEHICLE_TYPE_LABELS: Record<VehicleType, string> = {
 
 export const VEHICLE_TYPE_SHORT_LABELS: Record<VehicleType, string> = {
   "class-b-van": "Class B Van",
-  "crossover-truck": "4x4 Crossover & Truck",
+  "crossover-truck": "4x4 Class C / Truck",
 };
+
+/** Avoids duplicate brand prefixes such as "AEONrv AEONrv". */
+export function formatVanName(maker: string, name: string): string {
+  const m = maker.trim();
+  const n = name.trim();
+  if (!m) return n;
+  if (n.toLowerCase() === m.toLowerCase() || n.toLowerCase().startsWith(`${m.toLowerCase()} `)) {
+    return n;
+  }
+  return `${m} ${n}`;
+}
 
 /**
  * Display data for every model in the pool.

@@ -2,10 +2,12 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  formatVanName,
   vans,
   VEHICLE_TYPE_SHORT_LABELS,
   type CapabilityLevel,
   type BuildQuality,
+  type VanModel,
 } from "@/lib/vans";
 import { MODEL_COUNT } from "@/lib/market";
 import { COMPARE_PROFILES } from "@/lib/compare-data";
@@ -71,7 +73,7 @@ const jsonLd = buildPageGraph([
     itemListElement: vans.map((van, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
-      name: `${van.maker} ${van.name}`,
+      name: formatVanName(van.maker, van.name),
       url: `${ORIGIN}/models/${van.id}`,
     })),
   },
@@ -90,7 +92,139 @@ const jsonLd = buildPageGraph([
   },
 ]);
 
+function LedgerSummaryTable({
+  heading,
+  eyebrow,
+  models,
+}: {
+  heading: string;
+  eyebrow: string;
+  models: VanModel[];
+}) {
+  return (
+    <div className="mb-14 last:mb-0">
+      <p className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-400 mb-2">
+        {eyebrow}
+      </p>
+      <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-6">
+        {heading}
+      </h2>
+
+      <div className="overflow-x-auto rounded-lg border border-charcoal-700">
+        <table className="w-full min-w-[900px]">
+          <thead>
+            <tr className="bg-charcoal-800 border-b border-charcoal-700">
+              <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
+                Model
+              </th>
+              <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
+                Starting Price
+              </th>
+              <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
+                AWD / 4x4
+              </th>
+              <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
+                Off-Road
+              </th>
+              <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
+                Sleeps
+              </th>
+              <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
+                Season Rating
+              </th>
+              <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
+                Build Tier
+              </th>
+              <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
+                Chassis
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {models.map((van, i) => (
+              <tr
+                key={van.id}
+                className={`border-b border-charcoal-700 last:border-b-0 ${
+                  i % 2 === 0 ? "bg-charcoal-900/50" : "bg-charcoal-800/30"
+                }`}
+              >
+                <td className="p-4">
+                  <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span
+                      className={`font-display text-[9px] font-bold tracking-widest uppercase px-1.5 py-0.5 rounded border ${
+                        van.vehicleType === "crossover-truck"
+                          ? "bg-earth-900/50 border-earth-600 text-earth-300"
+                          : "bg-charcoal-800 border-charcoal-600 text-sand-300"
+                      }`}
+                    >
+                      {VEHICLE_TYPE_SHORT_LABELS[van.vehicleType]}
+                    </span>
+                    {van.orderStatus === "production-hiatus" && (
+                      <span className="font-display text-[9px] font-bold tracking-widest uppercase px-1.5 py-0.5 rounded border bg-amber-950/70 border-amber-500/80 text-amber-300">
+                        Orders Paused
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-display font-bold text-sm text-sand-100">
+                    <Link
+                      href={`/models/${van.id}`}
+                      className="underline decoration-charcoal-600 underline-offset-4 hover:text-earth-300 transition-colors"
+                    >
+                      {van.name}
+                    </Link>
+                  </p>
+                  <p className="text-xs text-sand-400">{van.maker}</p>
+                </td>
+                <td className="p-4 text-sm text-earth-300 font-semibold">
+                  {van.priceRange}
+                </td>
+                <td className="p-4">
+                  <span
+                    className={`inline-block text-xs font-bold px-2 py-0.5 rounded ${
+                      van.has4x4
+                        ? "text-forest-400 bg-forest-900/40"
+                        : "text-sand-400 bg-charcoal-700"
+                    }`}
+                  >
+                    {van.has4x4 ? "Yes" : "No"}
+                  </span>
+                </td>
+                <td className="p-4">
+                  <span
+                    className={`inline-block text-xs font-bold px-2 py-0.5 rounded ${offRoadColors[van.offRoadCapability]}`}
+                  >
+                    {van.offRoadCapability}
+                  </span>
+                </td>
+                <td className="p-4 text-sm text-sand-200">
+                  {van.sleepsDisplay}
+                </td>
+                <td className="p-4 text-sm text-sand-300">
+                  {van.winterRating}
+                </td>
+                <td className="p-4">
+                  <span
+                    className={`text-sm font-semibold ${buildQualityColors[van.buildQuality]}`}
+                  >
+                    {van.buildQuality}
+                  </span>
+                </td>
+                <td className="p-4 text-sm text-sand-400">{van.chassis}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 export default function ComparePage() {
+  const classBVans = vans.filter((v) => v.vehicleType === "class-b-van");
+  const crossoverTrucks = vans.filter(
+    (v) => v.vehicleType === "crossover-truck"
+  );
+
   return (
     <>
       <script
@@ -122,123 +256,19 @@ export default function ComparePage() {
           <CompareWorkbench profiles={COMPARE_PROFILES} />
         </Suspense>
 
-        {/* Server-Rendered All-Models Quick Reference Table */}
+        {/* Server-Rendered Separate Quick Reference Ledgers (Class B vs. Class C) */}
         <section className="py-16 px-6 bg-charcoal-950 border-t border-charcoal-700">
           <div className="max-w-7xl mx-auto">
-            <p className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-400 mb-2">
-              Complete Pool Ledger
-            </p>
-            <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-10">
-              All {vans.length} Verified Models at a Glance
-            </h2>
-
-            <div className="overflow-x-auto rounded-lg border border-charcoal-700">
-              <table className="w-full min-w-[900px]">
-                <thead>
-                  <tr className="bg-charcoal-800 border-b border-charcoal-700">
-                    <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
-                      Model
-                    </th>
-                    <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
-                      Starting Price
-                    </th>
-                    <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
-                      AWD / 4x4
-                    </th>
-                    <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
-                      Off-Road
-                    </th>
-                    <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
-                      Sleeps
-                    </th>
-                    <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
-                      Season Rating
-                    </th>
-                    <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
-                      Build Tier
-                    </th>
-                    <th className="text-left p-4 font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
-                      Chassis
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {vans.map((van, i) => (
-                    <tr
-                      key={van.id}
-                      className={`border-b border-charcoal-700 last:border-b-0 ${
-                        i % 2 === 0 ? "bg-charcoal-900/50" : "bg-charcoal-800/30"
-                      }`}
-                    >
-                      <td className="p-4">
-                        <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                          <span
-                            className={`font-display text-[9px] font-bold tracking-widest uppercase px-1.5 py-0.5 rounded border ${
-                              van.vehicleType === "crossover-truck"
-                                ? "bg-earth-900/50 border-earth-600 text-earth-300"
-                                : "bg-charcoal-800 border-charcoal-600 text-sand-300"
-                            }`}
-                          >
-                            {VEHICLE_TYPE_SHORT_LABELS[van.vehicleType]}
-                          </span>
-                          {van.orderStatus === "production-hiatus" && (
-                            <span className="font-display text-[9px] font-bold tracking-widest uppercase px-1.5 py-0.5 rounded border bg-amber-950/70 border-amber-500/80 text-amber-300">
-                              Orders Paused
-                            </span>
-                          )}
-                        </div>
-                        <p className="font-display font-bold text-sm text-sand-100">
-                          <Link
-                            href={`/models/${van.id}`}
-                            className="underline decoration-charcoal-600 underline-offset-4 hover:text-earth-300 transition-colors"
-                          >
-                            {van.name}
-                          </Link>
-                        </p>
-                        <p className="text-xs text-sand-400">{van.maker}</p>
-                      </td>
-                      <td className="p-4 text-sm text-earth-300 font-semibold">
-                        {van.priceRange}
-                      </td>
-                      <td className="p-4">
-                        <span
-                          className={`inline-block text-xs font-bold px-2 py-0.5 rounded ${
-                            van.has4x4
-                              ? "text-forest-400 bg-forest-900/40"
-                              : "text-sand-400 bg-charcoal-700"
-                          }`}
-                        >
-                          {van.has4x4 ? "Yes" : "No"}
-                        </span>
-                      </td>
-                      <td className="p-4">
-                        <span
-                          className={`inline-block text-xs font-bold px-2 py-0.5 rounded ${offRoadColors[van.offRoadCapability]}`}
-                        >
-                          {van.offRoadCapability}
-                        </span>
-                      </td>
-                      <td className="p-4 text-sm text-sand-200">
-                        {van.sleepsDisplay}
-                      </td>
-                      <td className="p-4 text-sm text-sand-300">
-                        {van.winterRating}
-                      </td>
-                      <td className="p-4">
-                        <span
-                          className={`text-sm font-semibold ${buildQualityColors[van.buildQuality]}`}
-                        >
-                          {van.buildQuality}
-                        </span>
-                      </td>
-                      <td className="p-4 text-sm text-sand-400">
-                        {van.chassis}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <LedgerSummaryTable
+              eyebrow="Class B Pool Ledger"
+              heading={`All ${classBVans.length} Verified Class B Camper Vans at a Glance`}
+              models={classBVans}
+            />
+            <LedgerSummaryTable
+              eyebrow="4x4 Class C & Expedition Pool Ledger"
+              heading={`All ${crossoverTrucks.length} Verified Compact 4x4 Class C & Expedition Trucks`}
+              models={crossoverTrucks}
+            />
           </div>
         </section>
 

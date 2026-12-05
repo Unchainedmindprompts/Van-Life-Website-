@@ -8,7 +8,7 @@ import {
   buildReasons,
   type VehicleScope,
 } from "@/lib/quiz";
-import { vans, VEHICLE_TYPE_LABELS } from "@/lib/vans";
+import { formatVanName, vans, VEHICLE_TYPE_LABELS } from "@/lib/vans";
 import { BUSINESS, ORIGIN } from "@/lib/business";
 import {
   getWeb3FormsKey,
@@ -350,7 +350,7 @@ export default function Quiz() {
                   href={`/models/${winner.id}`}
                   className="hover:text-earth-300 underline decoration-earth-700 underline-offset-4 transition-colors"
                 >
-                  {winner.maker} {winner.name}
+                  {formatVanName(winner.maker, winner.name)}
                 </Link>
               </h2>
               <p className="text-sand-300 text-sm mt-1">{winner.chassis}</p>
@@ -494,7 +494,7 @@ export default function Quiz() {
                 href={`/models/${runnerUp.id}`}
                 className="hover:text-earth-300 underline decoration-charcoal-600 underline-offset-4"
               >
-                {runnerUp.maker} {runnerUp.name}
+                {formatVanName(runnerUp.maker, runnerUp.name)}
               </Link>{" "}
               <span className="text-earth-300 text-base font-semibold">
                 {runnerUp.priceRange}
@@ -584,7 +584,7 @@ export default function Quiz() {
                       Used Class B Van Alerts
                     </strong>{" "}
                     when vetted used {winner.maker} {winner.name} or{" "}
-                    {runnerUp.maker} {runnerUp.name} builds matching my budget
+                    {formatVanName(runnerUp.maker, runnerUp.name)} builds matching my budget
                     and drivetrain become available.
                   </span>
                 </label>

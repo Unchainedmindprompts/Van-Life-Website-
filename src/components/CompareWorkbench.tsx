@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -9,6 +9,7 @@ import {
   type CompareVanProfile,
 } from "@/lib/compare-data";
 import {
+  formatVanName,
   VEHICLE_TYPE_LABELS,
   VEHICLE_TYPE_SHORT_LABELS,
   type CapabilityLevel,
@@ -95,38 +96,35 @@ export default function CompareWorkbench({
     [searchParams, validIds]
   );
 
-  const [selectedIds, setSelectedIds] = useState<string[]>(urlSlugs);
-  const [vehicleFilter, setVehicleFilter] = useState<"all" | VehicleType>("all");
+  const byId = useMemo(
+    () => new Map(profiles.map((p) => [p.van.id, p])),
+    [profiles]
+  );
+
+  const classBProfiles = useMemo(
+    () => profiles.filter((p) => p.van.vehicleType === "class-b-van"),
+    [profiles]
+  );
+  const crossoverProfiles = useMemo(
+    () => profiles.filter((p) => p.van.vehicleType === "crossover-truck"),
+    [profiles]
+  );
+
+  const [manualIds, setManualIds] = useState<string[] | null>(null);
+  const [manualCategory, setManualCategory] = useState<VehicleType | null>(null);
   const [differencesOnly, setDifferencesOnly] = useState(false);
   const [copied, setCopied] = useState(false);
   const [downPct, setDownPct] = useState<10 | 20 | 30>(20);
   const [aprPct, setAprPct] = useState<number>(7.25);
   const [termYears, setTermYears] = useState<10 | 15 | 20>(20);
 
-  const classBCount = useMemo(
-    () => profiles.filter((p) => p.van.vehicleType === "class-b-van").length,
-    [profiles]
-  );
-  const crossoverCount = useMemo(
-    () => profiles.filter((p) => p.van.vehicleType === "crossover-truck").length,
-    [profiles]
-  );
-  const filteredProfiles = useMemo(
-    () =>
-      vehicleFilter === "all"
-        ? profiles
-        : profiles.filter((p) => p.van.vehicleType === vehicleFilter),
-    [profiles, vehicleFilter]
-  );
-
-  useEffect(() => {
-    setSelectedIds(urlSlugs);
-  }, [urlSlugs]);
-
-  const byId = useMemo(
-    () => new Map(profiles.map((p) => [p.van.id, p])),
-    [profiles]
-  );
+  const selectedIds = manualIds ?? urlSlugs;
+  const derivedCategory: VehicleType = selectedIds.some(
+    (id) => byId.get(id)?.van.vehicleType === "crossover-truck"
+  )
+    ? "crossover-truck"
+    : "class-b-van";
+  const activeCategory: VehicleType = manualCategory ?? derivedCategory;
 
   const activeProfiles = useMemo(
     () =>
@@ -136,12 +134,44 @@ export default function CompareWorkbench({
     [selectedIds, byId]
   );
 
+  const visiblePresets = useMemo(
+    () =>
+      COMPARE_PRESETS.filter(
+        (p) => p.featured && p.category === activeCategory
+      ),
+    [activeCategory]
+  );
+
+  function switchCategory(nextCategory: VehicleType) {
+    setManualCategory(nextCategory);
+    if (nextCategory === "crossover-truck") {
+      const alreadyHasCrossover = activeProfiles.some(
+        (p) => p.van.vehicleType === "crossover-truck"
+      );
+      if (!alreadyHasCrossover) {
+        commitSelection(["winnebago-ekko-22a", "aeonrv"]);
+      }
+    } else {
+      const alreadyOnlyClassB = activeProfiles.every(
+        (p) => p.van.vehicleType === "class-b-van"
+      );
+      if (!alreadyOnlyClassB) {
+        commitSelection(["winnebago-revel", "storyteller-overland-mode"]);
+      }
+    }
+  }
+
   function commitSelection(nextIds: string[], scrollToMatrix = false) {
     const cleaned = Array.from(
       new Set(nextIds.filter((id) => validIds.has(id)))
     ).slice(0, 3);
     if (cleaned.length < 2) return;
-    setSelectedIds(cleaned);
+    setManualIds(cleaned);
+    setManualCategory(
+      cleaned.some((id) => byId.get(id)?.van.vehicleType === "crossover-truck")
+        ? "crossover-truck"
+        : "class-b-van"
+    );
     const params = new URLSearchParams(searchParams.toString());
     params.set("vans", cleaned.join(","));
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
@@ -165,7 +195,11 @@ export default function CompareWorkbench({
 
   function addThirdVan() {
     if (selectedIds.length >= 3) return;
-    const candidate = profiles.find((p) => !selectedIds.includes(p.van.id));
+    const preferredPool =
+      activeCategory === "crossover-truck" ? crossoverProfiles : classBProfiles;
+    const candidate =
+      preferredPool.find((p) => !selectedIds.includes(p.van.id)) ??
+      profiles.find((p) => !selectedIds.includes(p.van.id));
     if (candidate) {
       commitSelection([...selectedIds, candidate.van.id]);
     }
@@ -207,8 +241,6 @@ export default function CompareWorkbench({
   const hasCrossoverSelected = activeProfiles.some(
     (p) => p.van.vehicleType === "crossover-truck"
   );
-  const showCrossoverBanner =
-    hasCrossoverSelected || vehicleFilter === "crossover-truck";
   const has14FtSelected = activeProfiles.some(
     (p) => p.van.id === "storyteller-gxv-hilt"
   );
@@ -221,70 +253,73 @@ export default function CompareWorkbench({
         className="py-12 px-6 bg-charcoal-950 border-b border-charcoal-700 scroll-mt-20"
       >
         <div className="max-w-7xl mx-auto">
-          {/* Preset Matchup Pills */}
-          <div className="mb-8">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-              <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400">
-                1-Click Popular Matchups
-              </p>
+          {/* Clean 2-Category Switcher: Class B Vans vs. Compact 4x4 Class C & Expedition Trucks */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+            <button
+              type="button"
+              aria-pressed={activeCategory === "class-b-van"}
+              onClick={() => switchCategory("class-b-van")}
+              className={`text-left rounded-xl p-5 border-2 transition-all ${
+                activeCategory === "class-b-van"
+                  ? "bg-earth-900/35 border-earth-500 shadow-md"
+                  : "bg-charcoal-900 border-charcoal-700 hover:border-charcoal-500"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="font-display font-black text-lg text-sand-100">
+                  Class B Camper Vans
+                </span>
+                <span className="font-display text-[10px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-charcoal-950 border border-charcoal-600 text-earth-300">
+                  {classBProfiles.length} Verified
+                </span>
+              </div>
               <p className="text-xs text-sand-400">
-                Shopping Ford Transit AWD? See our{" "}
-                <Link
-                  href="/blog/best-transit-based-class-b-vans"
-                  className="text-earth-400 underline hover:text-earth-300"
-                >
-                  Transit Class B lineup guide
-                </Link>{" "}
-                &amp;{" "}
-                <Link
-                  href="/blog/promaster-vs-sprinter-vs-transit-class-b"
-                  className="text-earth-400 underline hover:text-earth-300"
-                >
-                  3-chassis breakdown
-                </Link>
-                .
+                Steel-body Mercedes Sprinter, Ford Transit AWD &amp; Ram ProMaster vans
               </p>
-            </div>
-            <div className="flex flex-wrap gap-2.5">
-              {COMPARE_PRESETS.map((preset) => {
-                const isActive =
-                  preset.vans.length === selectedIds.length &&
-                  preset.vans.every((v, idx) => v === selectedIds[idx]);
-                return (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => commitSelection(preset.vans)}
-                    aria-pressed={isActive}
-                    className={`text-left px-3.5 py-2 rounded-lg border transition-colors ${
-                      isActive
-                        ? "bg-earth-900/50 border-earth-500 text-sand-100"
-                        : "bg-charcoal-800 border-charcoal-600 hover:border-earth-600 text-sand-300"
-                    }`}
-                  >
-                    <span className="block font-display font-bold text-xs tracking-wide text-sand-100">
-                      {preset.label}
-                    </span>
-                    <span className="block text-[11px] text-sand-400">
-                      {preset.sub}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={activeCategory === "crossover-truck"}
+              onClick={() => switchCategory("crossover-truck")}
+              className={`text-left rounded-xl p-5 border-2 transition-all ${
+                activeCategory === "crossover-truck"
+                  ? "bg-earth-900/35 border-earth-500 shadow-md"
+                  : "bg-charcoal-900 border-charcoal-700 hover:border-charcoal-500"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="font-display font-black text-lg text-sand-100">
+                  Compact 4x4 Class C &amp; Expedition Trucks
+                </span>
+                <span className="font-display text-[10px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-charcoal-950 border border-charcoal-600 text-earth-300">
+                  {crossoverProfiles.length} Verified
+                </span>
+              </div>
+              <p className="text-xs text-sand-400">
+                Zero-slide composite AWD cutaways &amp; 4x4 trucks (EKKO, AEONrv, Open Trail, Paragon, Baja, GXV HILT)
+              </p>
+            </button>
           </div>
 
-          {/* Van Selector Controls + Share & Filter Bar */}
+          {/* Van Selector Controls + 1-Row Quick Matchups */}
           <div className="bg-charcoal-900 border border-charcoal-700 rounded-xl p-5 md:p-6 mb-8">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5">
               <div>
                 <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100">
-                  Side-by-Side Spec Matrix
+                  {activeCategory === "crossover-truck"
+                    ? "4x4 Class C & Expedition Truck Matrix"
+                    : "Class B Side-by-Side Spec Matrix"}
                 </h2>
                 <p className="text-sand-400 text-sm mt-1">
-                  Compare 2 or 3 verified models across {classBCount} Class B
-                  vans and {crossoverCount} 4x4 crossovers &amp; expedition
-                  trucks—with scale silhouettes and proportional spec meters.
+                  Pick any 2 or 3 models below—or jump straight to the{" "}
+                  <a
+                    href="#class-c-section"
+                    className="text-earth-400 underline hover:text-earth-300"
+                  >
+                    Class C &amp; Expedition directory
+                  </a>{" "}
+                  further down the page.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -295,7 +330,7 @@ export default function CompareWorkbench({
                     onChange={(e) => setDifferencesOnly(e.target.checked)}
                     className="accent-earth-500"
                   />
-                  Highlight Differences Only
+                  Differences Only
                 </label>
                 {selectedIds.length < 3 && (
                   <button
@@ -303,7 +338,7 @@ export default function CompareWorkbench({
                     onClick={addThirdVan}
                     className="px-3.5 py-2.5 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-800 hover:bg-charcoal-700 border border-earth-700 text-earth-300 rounded transition-colors"
                   >
-                    + Add 3rd Van
+                    + Add 3rd Rig
                   </button>
                 )}
                 <button
@@ -311,46 +346,47 @@ export default function CompareWorkbench({
                   onClick={handleCopyShareUrl}
                   className="px-3.5 py-2.5 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
                 >
-                  {copied ? "Matchup Link Copied ✓" : "Share This Matchup"}
+                  {copied ? "Link Copied ✓" : "Share Matchup"}
                 </button>
               </div>
             </div>
 
-            {/* Vehicle Type Filter Bar */}
-            <div className="flex flex-wrap items-center gap-2 mb-5 pb-4 border-b border-charcoal-800">
-              <span className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-400 mr-1">
-                Vehicle Type:
-              </span>
-              {(
-                [
-                  { id: "all", label: `All Verified (${profiles.length})` },
-                  {
-                    id: "class-b-van",
-                    label: `Class B Vans Only (${classBCount})`,
-                  },
-                  {
-                    id: "crossover-truck",
-                    label: `4x4 Crossovers & Trucks (${crossoverCount})`,
-                  },
-                ] as const
-              ).map((tab) => {
-                const active = vehicleFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setVehicleFilter(tab.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-display font-bold tracking-wider uppercase transition-colors ${
-                      active
-                        ? "bg-earth-600 text-sand-100 border border-earth-500"
-                        : "bg-charcoal-800 text-sand-300 border border-charcoal-600 hover:border-earth-600"
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
+            {/* Clean Single-Row Quick Matchups (Only 3–4 Short Pills for Active Category) */}
+            <div className="mb-5 pb-5 border-b border-charcoal-800">
+              <p className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-sand-400 mb-2.5">
+                Quick{" "}
+                {activeCategory === "crossover-truck"
+                  ? "Class C & Expedition"
+                  : "Class B"}{" "}
+                Matchups
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                {visiblePresets.map((preset) => {
+                  const isActive =
+                    preset.vans.length === selectedIds.length &&
+                    preset.vans.every((v, idx) => v === selectedIds[idx]);
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => commitSelection(preset.vans)}
+                      aria-pressed={isActive}
+                      className={`text-left px-3.5 py-2.5 rounded-lg border transition-colors ${
+                        isActive
+                          ? "bg-earth-900/50 border-earth-500 text-sand-100"
+                          : "bg-charcoal-800 border-charcoal-600 hover:border-earth-600 text-sand-300"
+                      }`}
+                    >
+                      <span className="block font-display font-bold text-xs text-sand-100 leading-snug">
+                        {preset.shortLabel}
+                      </span>
+                      <span className="block text-[11px] text-sand-400 mt-0.5 truncate">
+                        {preset.sub}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div
@@ -359,64 +395,89 @@ export default function CompareWorkbench({
               }`}
             >
               {activeProfiles.map((profile, idx) => {
-                const slotOptions = filteredProfiles.some(
-                  (opt) => opt.van.id === profile.van.id
-                )
-                  ? filteredProfiles
-                  : [profile, ...filteredProfiles];
+                const primaryGroup =
+                  activeCategory === "crossover-truck"
+                    ? {
+                        label: `Compact 4x4 Class C & Expedition Trucks (${crossoverProfiles.length})`,
+                        items: crossoverProfiles,
+                      }
+                    : {
+                        label: `Class B Camper Vans (${classBProfiles.length})`,
+                        items: classBProfiles,
+                      };
+                const secondaryGroup =
+                  activeCategory === "crossover-truck"
+                    ? {
+                        label: `Class B Camper Vans (${classBProfiles.length})`,
+                        items: classBProfiles,
+                      }
+                    : {
+                        label: `Compact 4x4 Class C & Expedition Trucks (${crossoverProfiles.length})`,
+                        items: crossoverProfiles,
+                      };
                 return (
-                <div
-                  key={`${profile.van.id}-${idx}`}
-                  className="bg-charcoal-800 border border-charcoal-600 rounded-lg p-4"
-                >
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <label
-                      htmlFor={`compare-slot-${idx}`}
-                      className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400"
-                    >
-                      Rig {idx + 1}
-                    </label>
-                    {colCount > 2 && (
-                      <button
-                        type="button"
-                        onClick={() => removeSlot(idx)}
-                        className="text-xs text-sand-400 hover:text-earth-300 underline"
-                      >
-                        Remove
-                      </button>
-                    )}
-                  </div>
-                  <select
-                    id={`compare-slot-${idx}`}
-                    value={profile.van.id}
-                    onChange={(e) => updateSlot(idx, e.target.value)}
-                    className="w-full bg-charcoal-950 border border-charcoal-600 rounded px-3 py-2.5 text-sand-100 text-sm font-medium focus:border-earth-500 focus:outline-none"
+                  <div
+                    key={`${profile.van.id}-${idx}`}
+                    className="bg-charcoal-800 border border-charcoal-600 rounded-lg p-4"
                   >
-                    {slotOptions.map((opt) => (
-                      <option key={opt.van.id} value={opt.van.id}>
-                        {opt.van.maker} {opt.van.name} ({opt.van.priceRange} ·{" "}
-                        {opt.van.drive})
-                      </option>
-                    ))}
-                  </select>
-                  <div className="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-charcoal-700 text-xs">
-                    <span className="text-earth-300 font-semibold">
-                      {profile.van.priceRange}
-                    </span>
-                    <Link
-                      href={`/models/${profile.van.id}`}
-                      className="font-display font-bold tracking-wider uppercase text-earth-400 hover:text-earth-300"
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <label
+                        htmlFor={`compare-slot-${idx}`}
+                        className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400"
+                      >
+                        Rig {idx + 1}
+                      </label>
+                      {colCount > 2 && (
+                        <button
+                          type="button"
+                          onClick={() => removeSlot(idx)}
+                          className="text-xs text-sand-400 hover:text-earth-300 underline"
+                        >
+                          Remove
+                        </button>
+                      )}
+                    </div>
+                    <select
+                      id={`compare-slot-${idx}`}
+                      value={profile.van.id}
+                      onChange={(e) => updateSlot(idx, e.target.value)}
+                      className="w-full bg-charcoal-950 border border-charcoal-600 rounded px-3 py-2.5 text-sand-100 text-sm font-medium focus:border-earth-500 focus:outline-none"
                     >
-                      Full {profile.van.name} Guide &rarr;
-                    </Link>
+                      <optgroup label={primaryGroup.label}>
+                        {primaryGroup.items.map((opt) => (
+                          <option key={opt.van.id} value={opt.van.id}>
+                            {formatVanName(opt.van.maker, opt.van.name)} (
+                            {opt.van.priceRange} · {opt.van.drive})
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label={secondaryGroup.label}>
+                        {secondaryGroup.items.map((opt) => (
+                          <option key={opt.van.id} value={opt.van.id}>
+                            {formatVanName(opt.van.maker, opt.van.name)} (
+                            {opt.van.priceRange} · {opt.van.drive})
+                          </option>
+                        ))}
+                      </optgroup>
+                    </select>
+                    <div className="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-charcoal-700 text-xs">
+                      <span className="text-earth-300 font-semibold">
+                        {profile.van.priceRange}
+                      </span>
+                      <Link
+                        href={`/models/${profile.van.id}`}
+                        className="font-display font-bold tracking-wider uppercase text-earth-400 hover:text-earth-300"
+                      >
+                        Full {profile.van.name} Guide &rarr;
+                      </Link>
+                    </div>
                   </div>
-                </div>
                 );
               })}
             </div>
           </div>
 
-          {showCrossoverBanner && (
+          {hasCrossoverSelected && (
             <div className="mb-8 rounded-2xl overflow-hidden border border-earth-700/60">
               <CrossoverTradeoffBanner
                 context="compare"
@@ -615,65 +676,41 @@ export default function CompareWorkbench({
         </div>
       </section>
 
-      {/* ─── Warm Sand Band: All Verified Models Directory Cards ─── */}
-      <section className="py-16 px-6 bg-sand-100 text-charcoal-950 border-b border-sand-300">
+      {/* ─── Section 1 (Warm Sand): Verified Class B Camper Vans (19) ─── */}
+      <section
+        id="class-b-section"
+        className="py-16 px-6 bg-sand-100 text-charcoal-950 border-b border-sand-300 scroll-mt-20"
+      >
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <p className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-800 mb-2">
-                Verified Pool ({filteredProfiles.length} of {profiles.length}{" "}
-                Models)
+                Section 1 · Class B Camper Vans ({classBProfiles.length} Verified)
               </p>
               <h2 className="font-display font-black text-2xl md:text-4xl text-charcoal-950">
-                All Manufacturer-Verified Guides
+                Steel-Body Class B Camper Vans
               </h2>
+              <p className="text-sm text-charcoal-700 mt-1.5 max-w-2xl">
+                Sprinter, Ford Transit AWD, and Ram ProMaster cargo-van conversions that park in standard spaces. Looking for wider composite AWD Class Cs or 4x4 trucks?{" "}
+                <a
+                  href="#class-c-section"
+                  className="text-earth-800 font-semibold underline hover:text-charcoal-950"
+                >
+                  Jump to Class C &amp; Expedition Trucks &darr;
+                </a>
+              </p>
             </div>
-            <p className="text-sm text-charcoal-700">
+            <p className="text-sm text-charcoal-700 shrink-0">
               Click{" "}
-              <strong className="text-charcoal-950">+ Compare This Rig</strong>{" "}
-              on any card to load it into the side-by-side matrix above.
+              <strong className="text-charcoal-950">+ Compare This Van</strong>{" "}
+              to load any model into the matrix above.
             </p>
           </div>
 
-          {/* Warm Sand Vehicle Type Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2 mb-8">
-            {(
-              [
-                { id: "all", label: `All Verified (${profiles.length})` },
-                {
-                  id: "class-b-van",
-                  label: `Class B Vans Only (${classBCount})`,
-                },
-                {
-                  id: "crossover-truck",
-                  label: `4x4 Crossovers & Trucks (${crossoverCount})`,
-                },
-              ] as const
-            ).map((tab) => {
-              const active = vehicleFilter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setVehicleFilter(tab.id)}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-display font-bold tracking-wider uppercase transition-colors ${
-                    active
-                      ? "bg-charcoal-950 text-sand-100"
-                      : "bg-white text-charcoal-800 border border-sand-300 hover:border-earth-700"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {filteredProfiles.map(({ van, modelYear }) => {
+            {classBProfiles.map(({ van, modelYear }) => {
               const inCompare = selectedIds.includes(van.id);
               const tel = getVerifiedTelemetry(van.id);
-              const isCrossover = van.vehicleType === "crossover-truck";
               return (
                 <article
                   key={van.id}
@@ -691,22 +728,6 @@ export default function CompareWorkbench({
                   />
 
                   <div className="p-5 flex flex-col flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                      <span
-                        className={`font-display text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border ${
-                          isCrossover
-                            ? "bg-earth-100 border-earth-400 text-earth-900"
-                            : "bg-sand-100 border-sand-300 text-charcoal-700"
-                        }`}
-                      >
-                        {VEHICLE_TYPE_LABELS[van.vehicleType]}
-                      </span>
-                      {van.orderStatus === "production-hiatus" && (
-                        <span className="font-display text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border bg-amber-100 border-amber-400 text-amber-900">
-                          Orders Paused
-                        </span>
-                      )}
-                    </div>
                     <div className="flex items-start justify-between gap-2 mb-1.5">
                       <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-800">
                         {van.maker} · {modelYear}
@@ -771,7 +792,7 @@ export default function CompareWorkbench({
                         icon="water"
                         valueText={tel.freshShort}
                         numericValue={tel.freshGal}
-                        maxValue={isCrossover ? 120 : 40}
+                        maxValue={40}
                         tone="forest"
                         surface="light"
                       />
@@ -780,7 +801,7 @@ export default function CompareWorkbench({
                         icon="price"
                         valueText={van.priceRange}
                         numericValue={tel.priceUsd}
-                        maxValue={isCrossover ? 510000 : 315000}
+                        maxValue={315000}
                         tone="earth"
                         surface="light"
                       />
@@ -796,7 +817,7 @@ export default function CompareWorkbench({
                             : "bg-charcoal-950 hover:bg-earth-800 text-sand-100"
                         }`}
                       >
-                        {inCompare ? "In Matrix Above ↑" : "+ Compare This Rig"}
+                        {inCompare ? "In Matrix Above ↑" : "+ Compare This Van"}
                       </button>
                       <Link
                         href={`/models/${van.id}`}
@@ -820,9 +841,177 @@ export default function CompareWorkbench({
               );
             })}
           </div>
+        </div>
+      </section>
 
-          {/* Key Buying Guides Cross-Link Strip */}
-          <div className="mt-12 pt-10 border-t border-sand-300">
+      {/* ─── Section 2 (Dedicated Separate Wing): Compact 4x4 Class C & Expedition Trucks (8) ─── */}
+      <section
+        id="class-c-section"
+        className="py-16 px-6 bg-charcoal-900 text-sand-100 border-b border-charcoal-700 scroll-mt-20"
+      >
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-400 mb-2">
+                Section 2 · Separate Wing ({crossoverProfiles.length} Verified)
+              </p>
+              <h2 className="font-display font-black text-2xl md:text-4xl text-sand-100">
+                Compact 4x4 Class C Crossovers &amp; Expedition Trucks
+              </h2>
+              <p className="text-sm text-sand-300 mt-2 max-w-3xl leading-relaxed">
+                Zero-slide AWD composite cutaways (Winnebago EKKO 22A &amp; 23B, AEONrv, Tiffin Open Trail 25 AO) and true 4x4 bed-delete expedition trucks (Supertramp Paragon &amp; Megatron, Rossmönster Baja Trail, Storyteller GXV HILT) — kept completely separate from steel-body Class B vans.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                switchCategory("crossover-truck");
+                document
+                  .getElementById("side-by-side-engine")
+                  ?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className="px-4 py-2.5 rounded-lg text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 transition-colors shrink-0 w-fit"
+            >
+              Load Class C Matrix Above &uarr;
+            </button>
+          </div>
+
+          <div className="mb-10 rounded-2xl overflow-hidden border border-earth-700/60">
+            <CrossoverTradeoffBanner context="compare" requires14FtDoor />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {crossoverProfiles.map(({ van, modelYear }) => {
+              const inCompare = selectedIds.includes(van.id);
+              const tel = getVerifiedTelemetry(van.id);
+              return (
+                <article
+                  key={van.id}
+                  className={`group bg-charcoal-800 border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col ${
+                    inCompare
+                      ? "border-earth-500 ring-2 ring-earth-500/35"
+                      : "border-charcoal-600 hover:border-earth-500"
+                  }`}
+                >
+                  <VanVisualHeader
+                    modelId={van.id}
+                    fallbackChassis={van.chassis}
+                    aspect="16/9"
+                    className="border-b border-charcoal-700"
+                  />
+
+                  <div className="p-5 flex flex-col flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <span className="font-display text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border bg-earth-900/50 border-earth-600 text-earth-300">
+                        {VEHICLE_TYPE_LABELS[van.vehicleType]}
+                      </span>
+                      {van.orderStatus === "production-hiatus" ? (
+                        <span className="font-display text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border bg-amber-950/70 border-amber-500/80 text-amber-300">
+                          Orders Paused
+                        </span>
+                      ) : (
+                        <span className="font-display text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border bg-forest-900/40 border-forest-700 text-forest-400">
+                          {van.offRoadCapability} off-road
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-0.5">
+                      {van.maker} · {modelYear}
+                    </p>
+                    <h3 className="font-display font-black text-2xl text-sand-100 mb-1">
+                      <Link
+                        href={`/models/${van.id}`}
+                        className="hover:text-earth-300 transition-colors"
+                      >
+                        {van.name}
+                      </Link>
+                    </h3>
+                    <p className="text-sand-400 text-xs mb-3">{van.chassis}</p>
+
+                    <div className="mb-4">
+                      <SpecPillRow
+                        surface="dark"
+                        items={[
+                          {
+                            icon: "drive",
+                            label: van.drive,
+                            highlight: van.has4x4,
+                          },
+                          {
+                            icon: "winter",
+                            label: van.winterRating,
+                            highlight: van.winterRating === "Four-season",
+                          },
+                          {
+                            icon: "garage",
+                            label: tel.garageShort,
+                          },
+                        ]}
+                      />
+                    </div>
+
+                    <div className="space-y-3 mb-5">
+                      <SpecMeterBar
+                        label="House Power"
+                        icon="power"
+                        valueText={tel.batteryShort}
+                        numericValue={tel.batteryKwh}
+                        maxValue={17}
+                        tone="forest"
+                        surface="dark"
+                      />
+                      <SpecMeterBar
+                        label="Fresh Water"
+                        icon="water"
+                        valueText={tel.freshShort}
+                        numericValue={tel.freshGal}
+                        maxValue={120}
+                        tone="forest"
+                        surface="dark"
+                      />
+                      <SpecMeterBar
+                        label="Starting Price"
+                        icon="price"
+                        valueText={van.priceRange}
+                        numericValue={tel.priceUsd}
+                        maxValue={510000}
+                        tone="earth"
+                        surface="dark"
+                      />
+                    </div>
+
+                    <div className="mt-auto pt-4 border-t border-charcoal-700 flex items-center justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => toggleCardInComparison(van.id)}
+                        className={`px-3.5 py-2 rounded-lg font-display font-bold text-xs tracking-wider uppercase transition-colors ${
+                          inCompare
+                            ? "bg-earth-600 text-sand-100"
+                            : "bg-charcoal-950 hover:bg-earth-600 border border-charcoal-600 text-sand-100"
+                        }`}
+                      >
+                        {inCompare ? "In Matrix Above ↑" : "+ Compare This Rig"}
+                      </button>
+                      <Link
+                        href={`/models/${van.id}`}
+                        className="text-xs font-display font-bold tracking-wider uppercase text-earth-400 hover:text-earth-300 transition-colors"
+                      >
+                        Full Guide &rarr;
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Key Buying Guides Cross-Link Strip ─── */}
+      <section className="py-12 px-6 bg-sand-100 text-charcoal-950 border-b border-sand-300">
+        <div className="max-w-7xl mx-auto">
+          <div>
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
               <div>
                 <p className="font-display text-[11px] font-bold tracking-[0.25em] uppercase text-earth-800 mb-1">

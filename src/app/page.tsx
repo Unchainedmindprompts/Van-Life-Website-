@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { vans } from "@/lib/vans";
+import { formatVanName, vans } from "@/lib/vans";
+import { MODEL_COUNT } from "@/lib/market";
 import { getModelPage } from "@/lib/model-pages";
 import { BUSINESS, ORIGIN } from "@/lib/business";
 import {
@@ -49,6 +50,26 @@ const featuredVans = FEATURED_SLUGS.map((slug) => {
   const telemetry = getVerifiedTelemetry(slug);
   return { van, content, telemetry };
 }).filter((f): f is NonNullable<typeof f> => f !== null);
+
+const FEATURED_CLASS_C_SLUGS = [
+  "winnebago-ekko-22a",
+  "aeonrv",
+  "rossmonster-baja",
+  "storyteller-gxv-hilt",
+];
+
+const featuredClassCRigs = FEATURED_CLASS_C_SLUGS.map((slug) => {
+  const van = vans.find((v) => v.id === slug);
+  const content = getModelPage(slug);
+  if (!van || !content) return null;
+  const telemetry = getVerifiedTelemetry(slug);
+  return { van, content, telemetry };
+}).filter((f): f is NonNullable<typeof f> => f !== null);
+
+const classBCount = vans.filter((v) => v.vehicleType === "class-b-van").length;
+const classCCount = vans.filter(
+  (v) => v.vehicleType === "crossover-truck"
+).length;
 
 const jsonLd = buildPageGraph([
   {
@@ -328,9 +349,9 @@ export default function HomePage() {
             Featured Class B Models
           </h2>
           <p className="text-sand-400 text-base md:text-lg leading-relaxed text-center max-w-2xl mx-auto mb-14">
-            Six of our {vans.length} full model guides, spanning entry-price
-            ProMasters to flagship AWD Sprinters—paired with scale chassis
-            profiles and visual spec meters.
+            Six of our {classBCount} verified steel-body Class B van guides,
+            spanning entry-price ProMasters to flagship AWD Sprinters—paired
+            with scale chassis profiles and visual spec meters.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
@@ -425,10 +446,99 @@ export default function HomePage() {
               href="/market"
               className="text-earth-400 underline hover:text-earth-300 font-medium"
             >
-              Browse the full 82-van market index
+              Browse the full {MODEL_COUNT}-model market index
             </Link>{" "}
             — every factory and builder Class B on sale today.
           </p>
+        </div>
+      </section>
+
+      {/* ─── Band 3B: Dedicated Separate Wing — Compact 4x4 Class C & Expedition Trucks ─── */}
+      <section className="py-20 px-6 bg-charcoal-950 border-b border-charcoal-700">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div>
+              <p className="font-display text-earth-400 text-xs font-bold tracking-[0.3em] uppercase mb-3">
+                Separate Wing · {classCCount} Verified Composite &amp; 4x4 Rigs
+              </p>
+              <h2 className="font-display font-black text-3xl md:text-4xl text-sand-100 leading-tight">
+                Compact 4x4 Class C Crossovers &amp; Expedition Trucks
+              </h2>
+              <p className="text-sand-400 text-base leading-relaxed max-w-2xl mt-3">
+                Outgrowing a steel Class B&apos;s water tank or gear storage without
+                wanting a slide-out motorhome? We track {classCCount} zero-slide AWD
+                composite Class Cs and 4x4 bed-delete trucks in their own dedicated
+                section—with honest 84&Prime;&ndash;96&Prime; width and 12-ft/14-ft
+                shop door disclosures.
+              </p>
+            </div>
+            <Link
+              href="/compare#class-c-section"
+              className="px-5 py-3 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors shrink-0 w-fit"
+            >
+              Compare All {classCCount} Class C &amp; 4x4 Rigs &rarr;
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+            {featuredClassCRigs.map(({ van, content, telemetry }) => (
+              <Link
+                key={van.id}
+                href={`/models/${van.id}`}
+                className="group bg-charcoal-900 border border-charcoal-700 rounded-2xl overflow-hidden flex flex-col hover:border-earth-500 transition-all"
+              >
+                <VanVisualHeader
+                  modelId={van.id}
+                  fallbackChassis={van.chassis}
+                  aspect="16/10"
+                  compact
+                  className="border-b border-charcoal-800"
+                />
+
+                <div className="p-5 flex flex-col flex-1">
+                  <span className="block font-display text-[10px] font-bold tracking-[0.2em] uppercase text-earth-400 mb-1">
+                    {van.maker} · {content.ledger.modelYear}
+                  </span>
+                  <h3 className="font-display font-black text-xl text-sand-100 group-hover:text-earth-300 transition-colors mb-1">
+                    {formatVanName(van.maker, van.name)}
+                  </h3>
+                  <p className="text-xs text-sand-400 mb-4 line-clamp-2">
+                    {telemetry.garageShort}
+                  </p>
+
+                  <div className="space-y-2.5 mb-4">
+                    <SpecMeterBar
+                      label="Fresh Water"
+                      icon="water"
+                      valueText={telemetry.freshShort}
+                      numericValue={telemetry.freshGal}
+                      maxValue={120}
+                      tone="forest"
+                      surface="dark"
+                    />
+                    <SpecMeterBar
+                      label="Base Price"
+                      icon="price"
+                      valueText={van.priceRange}
+                      numericValue={telemetry.priceUsd}
+                      maxValue={510000}
+                      tone="earth"
+                      surface="dark"
+                    />
+                  </div>
+
+                  <div className="mt-auto pt-3 border-t border-charcoal-800 flex items-center justify-between text-xs">
+                    <span className="text-sand-400 truncate pr-2">
+                      {telemetry.batteryShort}
+                    </span>
+                    <span className="font-display font-bold tracking-wider uppercase text-earth-400 group-hover:text-earth-300 shrink-0">
+                      Dossier &rarr;
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -590,7 +700,7 @@ export default function HomePage() {
               href="/compare"
               className="inline-block px-8 py-4 font-display font-bold text-sm tracking-widest uppercase bg-charcoal-950/80 border border-sand-200/50 hover:border-earth-300 text-sand-100 hover:text-earth-300 rounded transition-colors"
             >
-              Compare All 12 Models
+              Compare All {vans.length} Models
             </Link>
           </div>
         </div>

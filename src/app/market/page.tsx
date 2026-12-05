@@ -7,7 +7,7 @@ import {
   VERIFIED_COUNT,
 } from "@/lib/market";
 import { MODEL_PAGE_SLUGS } from "@/lib/model-pages";
-import { vans } from "@/lib/vans";
+import { formatVanName, vans } from "@/lib/vans";
 import { ORIGIN } from "@/lib/business";
 import {
   buildPageGraph,
@@ -39,7 +39,7 @@ export default function MarketPage() {
 
   const marketItems = MARKET.flatMap((b) =>
     b.models.map((m) => ({
-      name: `${b.brand} ${m.name}`,
+      name: formatVanName(b.brand, m.name),
       url: MODEL_PAGE_SLUGS.includes(m.id)
         ? `${ORIGIN}/models/${m.id}`
         : b.url,

@@ -6,7 +6,7 @@ import {
   getModelPage,
   type FactAttribute,
 } from "@/lib/model-pages";
-import { vans, VEHICLE_TYPE_LABELS } from "@/lib/vans";
+import { formatVanName, vans, VEHICLE_TYPE_LABELS } from "@/lib/vans";
 import { posts } from "@/lib/posts";
 import { getListingsForModel } from "@/lib/listings";
 import { entityId, resolveEntity } from "@/lib/entities";
@@ -58,15 +58,16 @@ export async function generateMetadata({
   const van = vans.find((v) => v.id === slug);
   if (!content || !van) return {};
   const clearedPhoto = MODEL_CLEARED_PHOTOS[slug];
+  const displayName = formatVanName(van.maker, van.name);
 
   return buildPageMetadata({
-    title: `${van.maker} ${van.name} (${content.ledger.modelYear}): Price, Specs & Trade-Offs | Starry Van`,
-    description: `${van.maker} ${van.name} model guide: verified starting price (${van.priceRange}), full manufacturer specification ledger, water and battery capacities, strengths, and honest trade-offs.`,
+    title: `${displayName} (${content.ledger.modelYear}): Price, Specs & Trade-Offs | Starry Van`,
+    description: `${displayName} model guide: verified starting price (${van.priceRange}), full manufacturer specification ledger, water and battery capacities, strengths, and honest trade-offs.`,
     path: `/models/${slug}`,
     image: clearedPhoto?.src ?? "/images/chassis-comparison.png",
     imageAlt:
       clearedPhoto?.alt ??
-      `${van.maker} ${van.name} Class B camper van specification guide on Starry Van`,
+      `${displayName} specification guide on Starry Van`,
   });
 }
 
@@ -151,6 +152,7 @@ export default async function ModelPage({
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")}`;
   const isCrossoverTruck = van.vehicleType === "crossover-truck";
+  const displayName = formatVanName(van.maker, van.name);
   const manufacturerUrl = van.sourceUrl;
   const clearedPhoto = MODEL_CLEARED_PHOTOS[slug];
   const ogImgUrl = absoluteImageUrl(
@@ -220,7 +222,7 @@ export default async function ModelPage({
       "@type": "WebPage",
       "@id": `${pageUrl}#webpage`,
       url: pageUrl,
-      name: `${van.maker} ${van.name} (${ledger.modelYear}): Price, Specs & Trade-Offs`,
+      name: `${displayName} (${ledger.modelYear}): Price, Specs & Trade-Offs`,
       description: stripInlineMarkdown(content.intro),
       isPartOf: websiteRef,
       primaryImageOfPage: {
@@ -269,7 +271,7 @@ export default async function ModelPage({
         {
           "@type": "ListItem",
           position: 3,
-          name: `${van.maker} ${van.name}`,
+          name: displayName,
           item: pageUrl,
         },
       ],
@@ -315,7 +317,7 @@ export default async function ModelPage({
               </Link>
               <span>/</span>
               <span className="text-sand-300">
-                {van.maker} {van.name}
+                {displayName}
               </span>
             </nav>
 
@@ -352,7 +354,7 @@ export default async function ModelPage({
                 )}
 
                 <h1 className="font-display font-black text-3xl md:text-5xl text-sand-100 leading-tight mb-2">
-                  {van.maker} {van.name}
+                  {displayName}
                 </h1>
                 <p className="text-sand-400 text-sm md:text-base tracking-wide mb-5">
                   {content.tagline}
@@ -452,7 +454,7 @@ export default async function ModelPage({
         {isCrossoverTruck && (
           <CrossoverTradeoffBanner
             context="model"
-            modelName={`${van.maker} ${van.name}`}
+            modelName={displayName}
             requires14FtDoor={slug === "storyteller-gxv-hilt"}
           />
         )}
