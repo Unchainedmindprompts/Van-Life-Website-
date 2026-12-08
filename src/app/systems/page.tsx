@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ORIGIN } from "@/lib/business";
 import { POWER_KITS } from "@/lib/power-kits";
 import { SUSPENSION_KITS } from "@/lib/suspension-kits";
+import { PAYLOAD_PROFILES } from "@/lib/payload-calculator";
 import {
   buildPageGraph,
   buildPageMetadata,
@@ -88,7 +89,7 @@ const jsonLd = buildPageGraph([
     "@type": "ItemList",
     "@id": `${ORIGIN}/systems#list`,
     name: "Starry Van Verified Hardware Ledgers & Subsystem Guides",
-    numberOfItems: 2 + SUBSYSTEM_GUIDES.length,
+    numberOfItems: 3 + SUBSYSTEM_GUIDES.length,
     itemListElement: [
       {
         "@type": "ListItem",
@@ -102,9 +103,15 @@ const jsonLd = buildPageGraph([
         name: "Verified Van Suspension, Anti-Sway & Wheel Upgrades Ledger & Matcher",
         url: `${ORIGIN}/systems/van-suspension`,
       },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Real Camper Van Payload (OCCC), GVWR & Fresh Water Weight Calculator",
+        url: `${ORIGIN}/systems/payload-calculator`,
+      },
       ...SUBSYSTEM_GUIDES.map((g, idx) => ({
         "@type": "ListItem",
-        position: idx + 3,
+        position: idx + 4,
         name: g.title,
         url: `${ORIGIN}${g.href}`,
       })),
@@ -170,10 +177,16 @@ export default function SystemsHubPage() {
               Suspension, Anti-Sway &amp; Wheels &rarr;
             </Link>
             <Link
+              href="/systems/payload-calculator"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950/80 hover:bg-charcoal-800 border border-sand-200/45 text-sand-100 rounded-lg transition-colors backdrop-blur-xs"
+            >
+              Payload &amp; Water Weight Calc &rarr;
+            </Link>
+            <Link
               href="/compare"
               className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950/80 hover:bg-charcoal-800 border border-sand-200/45 text-sand-100 rounded-lg transition-colors backdrop-blur-xs"
             >
-              Compare 19 Factory Class B Vans &rarr;
+              Compare {PAYLOAD_PROFILES.length} Verified Models &rarr;
             </Link>
           </div>
         </PageHeroBanner>
@@ -294,6 +307,89 @@ export default function SystemsHubPage() {
                       </span>
                       <span className="block text-xs font-semibold text-charcoal-700 mt-1.5">
                         {kit.partsDisplay}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Third Flagship Pillar Card: Real Payload (OCCC) & Wet-Weight Calculator */}
+            <div className="rounded-2xl bg-white border border-sand-300 p-6 sm:p-10 shadow-sm">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-7">
+                  <span className="inline-block rounded bg-charcoal-900 text-earth-300 font-display text-[10px] font-bold tracking-[0.22em] uppercase px-2.5 py-1 mb-3">
+                    Live OCCC Weight Audit · {PAYLOAD_PROFILES.length} Verified
+                    Models
+                  </span>
+                  <h2 className="font-display font-black text-2xl sm:text-4xl text-charcoal-950 leading-tight mb-3">
+                    Real Camper Van Payload (OCCC), GVWR &amp; 4-Sleeper
+                    Wet-Weight Calculator
+                  </h2>
+                  <p className="text-sm sm:text-base text-charcoal-700 leading-relaxed mb-5">
+                    Test real passenger weight, 100% fresh water at{" "}
+                    <strong>8.34 lbs/gal</strong> (from 18-gal Class Bs up to
+                    59-gal AEONrv and 120-gal GXV HILT), hitch e-bikes, and
+                    aftermarket winch bumpers against{" "}
+                    <strong>9,050–19,500 lb GVWR ceilings</strong> and federal
+                    49 CFR § 571.110 yellow door-jamb OCCC rules.
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <Link
+                      href="/systems/payload-calculator"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-earth-600 hover:bg-earth-500 text-sand-100 font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                    >
+                      Open Payload &amp; Water Weight Calculator &rarr;
+                    </Link>
+                    <Link
+                      href="/blog/class-b-vans-that-sleep-four"
+                      className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-charcoal-300 hover:border-earth-600 text-charcoal-900 font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                    >
+                      Read 4-Sleeper Class B Guide
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {[
+                    {
+                      modelId: "winnebago-revel",
+                      badge: "9,050 lb GVWR · 21 Gal",
+                      title: "Sprinter 2500 AWD",
+                      sub: "175 lbs full fresh water",
+                    },
+                    {
+                      modelId: "winnebago-ekko-22a",
+                      badge: "11,000 lb GVWR · 50 Gal",
+                      title: "Transit 350HD Cutaway",
+                      sub: "417 lbs full fresh water",
+                    },
+                    {
+                      modelId: "aeonrv",
+                      badge: "1,450–1,650 lb Pub. OCCC",
+                      title: "AEONrv Composite AWD",
+                      sub: "492 lbs full water (59 gal)",
+                    },
+                    {
+                      modelId: "storyteller-gxv-hilt",
+                      badge: "19,500 lb GVWR · 120 Gal",
+                      title: "Class 5 Ram 5500 4x4",
+                      sub: "1,001 lbs full fresh water",
+                    },
+                  ].map((card) => (
+                    <Link
+                      key={card.modelId}
+                      href={`/systems/payload-calculator?model=${card.modelId}`}
+                      className="rounded-xl bg-[#f6f1e7] border border-sand-300 hover:border-earth-500 p-4 transition-colors group"
+                    >
+                      <span className="block font-display text-[10px] font-bold tracking-wider uppercase text-earth-700">
+                        {card.badge}
+                      </span>
+                      <span className="block font-display font-bold text-sm text-charcoal-950 group-hover:text-earth-700 mt-1 leading-snug">
+                        {card.title}
+                      </span>
+                      <span className="block text-xs font-semibold text-charcoal-700 mt-1.5">
+                        {card.sub}
                       </span>
                     </Link>
                   ))}

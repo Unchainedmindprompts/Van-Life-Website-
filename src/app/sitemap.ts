@@ -4,15 +4,17 @@ import { posts } from "@/lib/posts";
 import { modelPages } from "@/lib/model-pages";
 import { activeListings } from "@/lib/listings";
 import { BUILDERS } from "@/lib/builders";
+import { COMPARE_MATCHUP_SLUGS } from "@/lib/compare-matchups";
 
 /**
- * Canonical sitemap across all 73+ indexable routes (`14` core/marketplace/builders/systems/trust pages,
- * `27` `/models/*` dossiers [19 Class B vans + 8 4x4 crossovers & expedition trucks], `8` `/builders/*` dossiers, `24` `/blog/*` guides, plus any active `/for-sale/*` listings).
+ * Canonical sitemap across all 86+ indexable routes (`15` core/marketplace/builders/systems/trust pages,
+ * `12` `/compare/*` static head-to-head dossiers, `27` `/models/*` dossiers [19 Class B vans + 8 4x4 crossovers & expedition trucks],
+ * `8` `/builders/*` dossiers, `24` `/blog/*` guides, plus any active `/for-sale/*` listings).
  * Root URL uses bare `ORIGIN` (`https://starryvan.com` with no trailing slash)
  * for 100% parity with `<link rel="canonical">` and JSON-LD `@id`s.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseline = new Date("2026-12-04T12:00:00Z");
+  const baseline = new Date("2026-12-08T12:00:00Z");
 
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -53,6 +55,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${ORIGIN}/systems/van-suspension`,
+      lastModified: baseline,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${ORIGIN}/systems/payload-calculator`,
       lastModified: baseline,
       changeFrequency: "weekly",
       priority: 0.9,
@@ -131,8 +139,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  const compareMatchupPages: MetadataRoute.Sitemap = COMPARE_MATCHUP_SLUGS.map(
+    (slug) => ({
+      url: `${ORIGIN}/compare/${slug}`,
+      lastModified: baseline,
+      changeFrequency: "weekly",
+      priority: 0.85,
+    })
+  );
+
   return [
     ...staticPages,
+    ...compareMatchupPages,
     ...listingPages,
     ...builderPagesList,
     ...modelPagesList,

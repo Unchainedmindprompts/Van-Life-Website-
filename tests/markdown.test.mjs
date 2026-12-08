@@ -9,6 +9,7 @@ import {
 } from "../src/lib/markdown.ts";
 import { MODEL_PAGE_SLUGS } from "../src/lib/model-pages.ts";
 import { BUILDER_SLUGS } from "../src/lib/builders.ts";
+import { COMPARE_MATCHUP_SLUGS } from "../src/lib/compare-matchups.ts";
 import { posts } from "../src/lib/posts.ts";
 
 const ROOT = process.cwd();
@@ -21,6 +22,7 @@ const ALL_INDEXABLE_ROUTES = [
   "/systems",
   "/systems/off-grid-power-kits",
   "/systems/van-suspension",
+  "/systems/payload-calculator",
   "/builders",
   "/market",
   "/find-my-van",
@@ -28,16 +30,17 @@ const ALL_INDEXABLE_ROUTES = [
   "/about",
   "/contact",
   "/privacy",
+  ...COMPARE_MATCHUP_SLUGS.map((s) => `/compare/${s}`),
   ...MODEL_PAGE_SLUGS.map((s) => `/models/${s}`),
   ...BUILDER_SLUGS.map((s) => `/builders/${s}`),
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 73 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 86 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    73,
-    "expected 73 indexable routes (14 core/marketplace/systems/builders/trust + 27 models + 8 builders + 24 blog posts)"
+    86,
+    "expected 86 indexable routes (15 core/marketplace/systems/builders/trust + 12 compare matchups + 27 models + 8 builders + 24 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -66,7 +69,10 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/for-sale.md",
     "/sell.md",
     "/compare.md",
+    "/compare/winnebago-revel-vs-storyteller-mode.md",
+    "/compare/winnebago-ekko-22a-vs-aeonrv.md",
     "/systems/van-suspension.md",
+    "/systems/payload-calculator.md",
     "/builders.md",
     "/builders/yozzy-overland.md",
     "/market.md",

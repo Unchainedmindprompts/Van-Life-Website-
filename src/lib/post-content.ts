@@ -1353,6 +1353,10 @@ export const postContent: Record<string, PostContent> = {
         text: "Before you compare floor plans, compare the three commercial cargo shells underneath every North American Class B van. High-roof Ford Transits give tall buyers the most standing headroom (81.5 inches in bare cargo trim, roughly four inches taller than the high-roof Sprinter at 76.7 inches), Ram ProMasters carry the widest box between the wheel wells (roughly 60 inches vs. 48 inches on the Sprinter, enabling crosswise sleeping for medium-height adults), and Mercedes-Benz Sprinters own the diesel, high-clearance AWD, and extended 170-inch touring market. Once you settle those physical trade-offs, here is exactly which current factory models sit on each chassis, with the wheelbase and drivetrain the manufacturer publishes. Prices are kept in our [cost guide](/blog/how-much-does-a-class-b-van-cost) and [under $175,000 guide](/blog/best-class-b-vans-under-175k) with their source labels intact.",
       },
       {
+        type: "callout",
+        text: "**How Sprinter vs. Transit Also Divides Compact 4x4 Class C Crossovers:** If you outgrow ~79–81 inch steel cargo-van walls and want 48–59 gallons of fresh water plus an insulated composite box without slide-outs, the exact same **Sprinter vs. Transit** split governs zero-slide AWD crossovers. The [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551+) and [AEONrv](/models/aeonrv) ($229,500+) build onto the **Ford Transit 3.5L EcoBoost V6 AWD** cutaway, while the [Winnebago EKKO 23B](/models/winnebago-ekko-23b) ($250,014+) and [Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao) (~$260,379+) build onto the **Mercedes-Benz Sprinter 3500 AWD** 2.0L turbo-diesel cutaway. Ram offers no AWD ProMaster cutaway. Compare them directly in [EKKO 22A vs. EKKO 23B](/compare/winnebago-ekko-22a-vs-winnebago-ekko-23b) and [EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv), or check real passenger and water weight in our [Payload & Wet-Weight Calculator](/systems/payload-calculator).",
+      },
+      {
         type: "table",
         caption:
           "Class B Cargo Chassis Platform Comparison: Sprinter vs. Transit vs. ProMaster (19 Verified Models)",
@@ -1941,6 +1945,10 @@ export const postContent: Record<string, PostContent> = {
         text: "A wet bath is a single waterproof room: the shower, the toilet and usually a small sink share one space, and shower water runs across the floor of the whole room to one drain. A dry bath keeps the shower in its own separate space, so the toilet sits outside the shower and stays dry. That second layout needs more floor space than a Class B van usually has, and in this pool it does not exist: no verified model separates the shower from the toilet. So the real choice in a factory Class B is not wet against dry. It is an enclosed wet bath against no fixed bath at all, and then, inside the wet bath group, a plumbed flush toilet against a removable cassette.",
       },
       {
+        type: "callout",
+        text: "**Want a Dry Toilet Without Slide-Outs? Look at Pivoting-Wall AWD Class C Crossovers:** While no ~79–81 inch steel cargo van has the floor width for a dry bath, stepping up to an 86.5-inch-wide zero-slide AWD crossover unlocks a **pivoting-wall dry/wet bath**. Both the Ford Transit AWD [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551+) and Sprinter 3500 AWD [Winnebago EKKO 23B](/models/winnebago-ekko-23b) ($250,014+) swing the sink wall over the 5-gallon cassette toilet to create a dedicated shower stall—keeping the toilet paper, vanity, and commode completely dry while carrying **50 gallons of fresh water**. See the exact trade-offs in our [Winnebago EKKO 22A vs. Winnebago Revel dossier](/compare/winnebago-ekko-22a-vs-winnebago-revel) and [EKKO 23B vs. Tiffin Open Trail 25 AO comparison](/compare/winnebago-ekko-23b-vs-tiffin-open-trail-25ao).",
+      },
+      {
         type: "ul",
         heading: "Bathroom type by model, from the verified ledger",
         items: [
@@ -2198,6 +2206,10 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "p",
         text: "The short answer is to buy the features, not the phrase four-season. Only one model in this pool, the Storyteller MODE, is even marketed as a four-season design, and this article still judges it on the features underneath that marketing: diesel-fired heat, a gray tank heating loop and a fresh tank inside the cabin. Two models are described by their own makers in weaker terms: Winnebago attaches winter use guidelines to the Solis and does not market it as true four-season, and the Travato is marketed for extended-season camping. The rest publish features without a season rating at all. So the comparison that matters is four checks per van: how the cabin is heated, whether the tanks are heated or placed inside, what insulation is published, and which wheels drive the van.",
+      },
+      {
+        type: "callout",
+        text: "**Sub-Zero Ski Resort Reality — Steel Van Ribs vs. Composite 4x4 Crossovers:** Even the best-insulated steel Sprinter or Transit cargo shell still has stamped steel structural ribs and uninsulated sliding/rear door seams that conduct cold below 15°F. Buyers who camp multi-day at ski areas in single-digit weather increasingly cross-shop zero-slide **composite-body AWD crossovers and 4x4 expedition trucks**: the [AEONrv](/models/aeonrv) ($229,500+) builds a thermal-bridge-free vacuum-bonded **R-15 closed-cell foam** habitat with 59 gallons of internal water, the [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551+) places all holding tanks inside a heated double-floor basement, and the [Rossmönster Baja Trail](/models/rossmonster-baja) ($384,979+) runs **hydronic radiant-floor heating** with 1,000Ah of lithium. Compare them side by side in [Winnebago EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv) and [EKKO 22A vs. Winnebago Revel](/compare/winnebago-ekko-22a-vs-winnebago-revel).",
       },
       {
         type: "ul",

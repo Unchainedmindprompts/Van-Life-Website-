@@ -11,6 +11,7 @@ import {
 } from "@/lib/vans";
 import { MODEL_COUNT } from "@/lib/market";
 import { COMPARE_PROFILES } from "@/lib/compare-data";
+import { COMPARE_MATCHUPS } from "@/lib/compare-matchups";
 import CompareWorkbench from "@/components/CompareWorkbench";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import { ORIGIN } from "@/lib/business";
@@ -224,6 +225,12 @@ export default function ComparePage() {
   const crossoverTrucks = vans.filter(
     (v) => v.vehicleType === "crossover-truck"
   );
+  const classBMatchups = COMPARE_MATCHUPS.filter(
+    (m) => m.category === "class-b-van"
+  );
+  const crossoverMatchups = COMPARE_MATCHUPS.filter(
+    (m) => m.category !== "class-b-van"
+  );
 
   return (
     <>
@@ -255,6 +262,85 @@ export default function ComparePage() {
         >
           <CompareWorkbench profiles={COMPARE_PROFILES} />
         </Suspense>
+
+        {/* Clean Two-Column Head-to-Head Dossier Directory (Class B vs. 4x4 Class C) */}
+        <section className="py-14 px-6 bg-charcoal-900 border-t border-charcoal-700">
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
+              <div>
+                <p className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-400 mb-2">
+                  Dedicated Head-to-Head Dossiers
+                </p>
+                <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100">
+                  12 Most-Cross-Shopped Buyer Rivalries
+                </h2>
+              </div>
+              <Link
+                href="/systems/payload-calculator"
+                className="text-xs font-display font-bold uppercase tracking-wider text-earth-400 hover:text-earth-300 underline"
+              >
+                Check Real 4-Adult &amp; Full-Water Payload Math &rarr;
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="bg-charcoal-950/70 border border-charcoal-700 rounded-2xl p-6">
+                <p className="font-display font-bold text-[11px] tracking-[0.22em] uppercase text-sand-400 mb-4">
+                  Class B Camper Van Matchups ({classBMatchups.length})
+                </p>
+                <div className="space-y-2.5">
+                  {classBMatchups.map((m) => (
+                    <Link
+                      key={m.slug}
+                      href={`/compare/${m.slug}`}
+                      className="flex items-center justify-between gap-3 bg-charcoal-900 border border-charcoal-800 hover:border-earth-500 rounded-xl px-4 py-3 transition-colors group"
+                    >
+                      <div>
+                        <span className="font-display font-bold text-sm text-sand-100 group-hover:text-earth-300 transition-colors block">
+                          {m.shortLabel}
+                        </span>
+                        <span className="text-xs text-sand-400">
+                          {m.eyebrow}
+                        </span>
+                      </div>
+                      <span className="font-display font-bold text-xs text-earth-400 shrink-0">
+                        Read &rarr;
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-charcoal-950/70 border border-earth-800/60 rounded-2xl p-6">
+                <p className="font-display font-bold text-[11px] tracking-[0.22em] uppercase text-earth-300 mb-4">
+                  4x4 Class C Crossover &amp; Expedition Matchups (
+                  {crossoverMatchups.length})
+                </p>
+                <div className="space-y-2.5">
+                  {crossoverMatchups.map((m) => (
+                    <Link
+                      key={m.slug}
+                      href={`/compare/${m.slug}`}
+                      className="flex items-center justify-between gap-3 bg-charcoal-900 border border-charcoal-800 hover:border-earth-500 rounded-xl px-4 py-3 transition-colors group"
+                    >
+                      <div>
+                        <span className="font-display font-bold text-sm text-sand-100 group-hover:text-earth-300 transition-colors block">
+                          {m.shortLabel}
+                        </span>
+                        <span className="text-xs text-sand-400">
+                          {m.eyebrow}
+                        </span>
+                      </div>
+                      <span className="font-display font-bold text-xs text-earth-400 shrink-0">
+                        Read &rarr;
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Server-Rendered Separate Quick Reference Ledgers (Class B vs. Class C) */}
         <section className="py-16 px-6 bg-charcoal-950 border-t border-charcoal-700">

@@ -10,6 +10,14 @@ import { rankVans } from "../src/lib/quiz.ts";
 import { BUILDERS, getBuilderBySlug } from "../src/lib/builders.ts";
 import { buildPageGraph, ORGANIZATION_ID } from "../src/lib/schema.ts";
 import { ORIGIN } from "../src/lib/business.ts";
+import {
+  COMPARE_MATCHUPS,
+  buildMatchupAnalysis,
+} from "../src/lib/compare-matchups.ts";
+import {
+  buildModelSeoMeta,
+  buildModelSpecReceipt,
+} from "../src/lib/spec-receipt.ts";
 
 const ROOT = process.cwd();
 
@@ -269,4 +277,35 @@ test("all 8 4x4 Crossover & Expedition Truck dossiers enforce vehicleType counts
     classBOnly.every((r) => r.van.vehicleType === "class-b-van"),
     "class-b-van scope must never include crossover-truck models"
   );
+});
+
+test("all 12 static /compare/[matchup] dossiers and 27 model SERP titles / 5-line spec receipts generate verified, duplicate-free output", () => {
+  assert.equal(COMPARE_MATCHUPS.length, 12);
+  const seenSlugs = new Set();
+
+  for (const m of COMPARE_MATCHUPS) {
+    assert.equal(seenSlugs.has(m.slug), false, `duplicate matchup slug: ${m.slug}`);
+    seenSlugs.add(m.slug);
+    assert.notEqual(m.leftId, m.rightId);
+
+    const analysis = buildMatchupAnalysis(m);
+    assert.ok(analysis, `failed to build analysis for ${m.slug}`);
+    assert.equal(analysis.deltas.length, 4);
+    assert.equal(analysis.faqs.length, 5);
+    assert.equal(
+      /AEONrv AEONrv/.test(analysis.seoTitle),
+      false,
+      `${m.slug} seoTitle leaked duplicate brand prefix`
+    );
+  }
+
+  for (const van of vans) {
+    const seo = buildModelSeoMeta(van.id);
+    const receipt = buildModelSpecReceipt(van.id);
+    assert.ok(seo, `missing seo meta for ${van.id}`);
+    assert.ok(seo.title.includes(van.priceRange), `${van.id} SERP title missing priceRange`);
+    assert.equal(/AEONrv AEONrv/.test(seo.title), false);
+    assert.equal(receipt.split("\n").length, 5, `${van.id} spec receipt must be 5 lines`);
+    assert.ok(receipt.includes(`${ORIGIN}/models/${van.id}`));
+  }
 });

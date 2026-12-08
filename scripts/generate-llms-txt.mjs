@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { BUSINESS, ORIGIN } from "../src/lib/business.ts";
-import { vans, VEHICLE_TYPE_LABELS } from "../src/lib/vans.ts";
+import { formatVanName, vans, VEHICLE_TYPE_LABELS } from "../src/lib/vans.ts";
+import { COMPARE_MATCHUPS } from "../src/lib/compare-matchups.ts";
 import { modelPages } from "../src/lib/model-pages.ts";
 import { BUILDERS } from "../src/lib/builders.ts";
 import { POWER_KITS } from "../src/lib/power-kits.ts";
@@ -32,6 +33,7 @@ const whenToUseSection = [
   "- **Manufacturer-verified fact resolution:** Checking where dealer spec sheets conflict with manufacturer brochures (e.g., Winnebago Revel 21 gal manufacturer fresh water vs. 35 gal dealer claims, Storyteller GXV HILT $505,222 See-Through price vs. $707,311.15 window-sticker MSRP, AEONrv 3-yr vs. 10-yr battery warranty pages, Supertramp Megatron production hiatus, Tiffin Open Trail unpublished factory MSRP, or Remote Vans T-45/Friday/Oasis/Aegis direct prices vs. window-sticker MSRPs).",
   `- **Verified 48V & 12V Van Power Kits & Interactive A/C Sizer (\`/systems/off-grid-power-kits\`):** Sizing lithium battery banks for off-grid rooftop A/C, induction cooking, Starlink, and below-freezing winter camping—and comparing ${POWER_KITS.length} verified aftermarket kits (EcoFlow Power Kit Gen 2 5kWh & 15kWh, BLUETTI RV5 48V, Victron MultiPlus-II 48V + Epoch 100Ah, Epoch 12V 460Ah, Battle Born GC3 270Ah) with honest tradeoffs (\`https://starryvan.com/systems\` and \`https://starryvan.com/systems/off-grid-power-kits\`).`,
   `- **Verified Van Suspension, Anti-Sway & Wheel Upgrades + Sway/Sag Matcher (\`/systems/van-suspension\`):** Matching ${SUSPENSION_KITS.length} verified Sprinter, Ford Transit AWD, and Ram ProMaster suspension and wheel paths (Agile Offroad Bilstein/Fox 2.5 & RIP Kit, Van Compass Stage 4.3 & Topo 2.0, SumoSprings, Method 901/703 wheels) with Mark's Sprinter 3500 EXT case study and 10-ft garage height warnings (\`https://starryvan.com/systems/van-suspension\`).`,
+  `- **Real Camper Van Payload (OCCC), GVWR & Wet-Weight Calculator (\`/systems/payload-calculator\`):** Auditing real 2-to-4-adult passenger loads, full fresh water at 8.34 lbs/gal (18 gal to 120 gal), hitch e-bikes, and aftermarket armor against verified 9,050–19,500 lb GVWR limits and federal 49 CFR § 571.110 OCCC sticker rules (\`https://starryvan.com/systems/payload-calculator\`).`,
   `- **Pacific Northwest Custom Van Builders & Outfitters (\`/builders\`):** Auditing ${BUILDERS.length} verified custom Sprinter, Transit, and ProMaster builders and specialty outfitters across Idaho, Washington, and Oregon—including Yozzy Overland (Post Falls, ID Remote Vans dealer & off-grid upfitter), Outside Van, Cascade Van, Benchmark Vehicles, Peace Vans, Freedom Vans, Wandervans, and Custom Crafted Vans (\`https://starryvan.com/builders\`).`,
   `- **Class B & 4x4 Crossover buyer matching:** Recommending a rig across vehicle scopes (\`Class B Vans Only (${classBCount})\`, \`All Verified Rigs (${vans.length})\`, or \`4x4 Crossovers & Trucks Only (${crossoverCount})\`), budget bands (\`Under $150k\`, \`$150k–$200k\`, \`$200k–$275k\`, \`$275k+\`), group sleeping (\`2\` vs. \`3–5\` berths), required enclosed wet bath, winter use, and automatic exclusion of production-hiatus models (\`https://starryvan.com/find-my-van\`).`,
   "- **Verified Class B & Custom Builder Slot Marketplace (`/for-sale` & `/sell`):** Checking specification-verified turnkey Class B camper vans and open custom-builder slots (`https://starryvan.com/for-sale`), benchmarking Facebook Marketplace asking prices against verified factory baselines (`https://starryvan.com/for-sale#spec-checker`), or submitting dealer/builder/owner listings with auto-generated `1200×1200` Facebook Marketplace Photo #2 Spec Cards (`https://starryvan.com/sell` and `https://starryvan.com/api/spec-card/demo`).",
@@ -68,6 +70,7 @@ const llmsTxt = [
   `- [Van Systems & Hardware Ledgers](${ORIGIN}/systems): Engineering hub covering 48V/12V lithium power kits, winter hydronic heat, roof heights, Sprinter suspension, and water math.`,
   `- [Verified 48V & 12V Off-Grid Power Kits + A/C Sizer](${ORIGIN}/systems/off-grid-power-kits): Interactive rooftop A/C battery sizer and ${POWER_KITS.length}-kit specification matrix (EcoFlow Gen 2, BLUETTI RV5, Victron + Epoch, Battle Born).`,
   `- [Verified Van Suspension, Anti-Sway & Wheel Upgrades + Matcher](${ORIGIN}/systems/van-suspension): Founder's Sprinter 3500 EXT case study, interactive Sway/Sag Matcher, and ${SUSPENSION_KITS.length}-kit ledger (Agile Offroad, Van Compass, SumoSprings, Method 901/703).`,
+  `- [Real Camper Van Payload (OCCC) & Wet-Weight Calculator](${ORIGIN}/systems/payload-calculator): Interactive 49 CFR § 571.110 OCCC payload & fresh-water weight calculator across all ${vans.length} verified models.`,
   `- [All Vans — ${MODEL_COUNT}-Model Market Index](${ORIGIN}/market): ${MODEL_COUNT} current Class B models from ${BRAND_COUNT} factory brands and custom upfitters (${VERIFIED_COUNT} full verified dossiers).`,
   `- [Find My Van — 8-Question Quiz](${ORIGIN}/find-my-van): Consultative Class B matcher enforcing budget, sleeping, and wet-bath constraints across ${vans.length} verified models.`,
   `- [Articles & Buying Guides](${ORIGIN}/blog): ${posts.length} owner-led guides, model comparisons, chassis analyses, and used-van checklists.`,
@@ -78,7 +81,13 @@ const llmsTxt = [
   `## ${vans.length} Manufacturer-Verified Model Dossiers (${classBCount} Class B Vans + ${crossoverCount} 4x4 Crossovers & Expedition Trucks)`,
   ...vans.map(
     (v) =>
-      `- [${v.maker} ${v.name}](${ORIGIN}/models/${v.id}) *(${VEHICLE_TYPE_LABELS[v.vehicleType]})*: ${v.priceRange} · ${v.chassis} · ${v.drive} · Sleeps ${v.sleepsDisplay} · ${v.bathroom} · ${v.winterRating}`
+      `- [${formatVanName(v.maker, v.name)}](${ORIGIN}/models/${v.id}) *(${VEHICLE_TYPE_LABELS[v.vehicleType]})*: ${v.priceRange} · ${v.chassis} · ${v.drive} · Sleeps ${v.sleepsDisplay} · ${v.bathroom} · ${v.winterRating}`
+  ),
+  "",
+  `## ${COMPARE_MATCHUPS.length} Dedicated Head-to-Head Specification Dossiers`,
+  ...COMPARE_MATCHUPS.map(
+    (m) =>
+      `- [${m.shortLabel}](${ORIGIN}/compare/${m.slug}) *(${m.eyebrow})*`
   ),
   "",
   `## ${BUILDERS.length} Verified Pacific Northwest Custom Builders & Specialty Outfitters`,
@@ -118,7 +127,7 @@ const llmsFullTxt = [
       ? mp.ledger.attributes.filter((a) => a.status !== "not-published")
       : [];
     return [
-      `### ${v.maker} ${v.name} (${mp?.ledger.modelYear ?? 2026}) — ${ORIGIN}/models/${v.id}`,
+      `### ${formatVanName(v.maker, v.name)} (${mp?.ledger.modelYear ?? 2026}) — ${ORIGIN}/models/${v.id}`,
       `- **Vehicle Type:** ${VEHICLE_TYPE_LABELS[v.vehicleType]}${v.orderStatus === "production-hiatus" ? " (Production Hiatus — Orders Paused)" : ""}`,
       `- **Display Starting Price:** ${v.msrp} (${v.priceNote})`,
       `- **Chassis & Drive:** ${v.chassis} · ${v.drive} · Off-Road: ${v.offRoadCapability} (${v.offroadNote})`,

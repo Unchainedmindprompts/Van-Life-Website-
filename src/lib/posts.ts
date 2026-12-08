@@ -304,21 +304,21 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "promaster-vs-sprinter-vs-transit-class-b",
-    title: "ProMaster vs Sprinter vs Transit: Which Chassis Fits Your Class B?",
+    title: "Sprinter vs. Transit vs. ProMaster: Which Chassis Fits Your 2026–2027 Camper Van?",
     excerpt:
-      "Pick a chassis first and the Class B market sorts itself into three distinct short lists. Across our 19 verified factory models, nine sit on the Mercedes-Benz Sprinter (diesel), five sit on the Ford Transit AWD (3.5L EcoBoost V6 gas), and five sit on the Ram ProMaster (3.6L Pentastar V6 FWD). The full model finder, placement by placement from our verified ledger, with cargo-shell geometry, brand splits, the Galleria AWD exception, and direct comparison links.",
+      "Pick a chassis first and the camper van market sorts itself into three distinct short lists. Across our verified factory Class B models, nine sit on the Mercedes-Benz Sprinter (diesel), five sit on the Ford Transit AWD (3.5L EcoBoost V6 gas), and five sit on the Ram ProMaster (3.6L Pentastar V6 FWD)—while Sprinter 3500 AWD and Transit AWD cutaways also divide zero-slide 4x4 Class C crossovers.",
     category: "Buying Guide",
-    readTime: "11 min",
+    readTime: "12 min",
     date: "2026-10-27",
-    updated: "2026-12-03",
+    updated: "2026-12-08",
     featured: true,
     image: {
       src: "/images/chassis-comparison.png",
       alt: "Bar charts comparing interior standing height and width between wheel wells for the Sprinter, Transit, and ProMaster",
-      caption: "Chassis first, model second. Our 19 verified factory models split nine Sprinter, five Ford Transit AWD, and five Ram ProMaster—deciding your short list before floor plans do.",
+      caption: "Chassis first, model second. Our 19 verified factory Class B models split nine Sprinter, five Ford Transit AWD, and five Ram ProMaster—while Sprinter and Transit cutaways power compact AWD Class C crossovers.",
     },
     about: ["class-b", "chassis:sprinter", "chassis:transit", "chassis:promaster"],
-    mentions: ["model:winnebago-revel", "model:storyteller-overland-mode", "model:remote-vans-t45", "model:remote-vans-friday", "model:remote-vans-oasis", "model:remote-vans-aegis", "model:coachmen-galleria", "model:grech-terreno", "model:airstream-interstate-24glx", "model:thor-palladium", "model:pleasure-way-ontour-22", "model:grand-design-lineage-vt", "model:entegra-expanse", "model:coachmen-beyond", "model:thor-tellaro", "model:thor-sequence", "model:winnebago-solis", "model:winnebago-travato", "model:coachmen-nova", "model:thor-talavera", "model:forest-river-lucent", "org:sportsmobile"],
+    mentions: ["model:winnebago-revel", "model:storyteller-overland-mode", "model:remote-vans-t45", "model:remote-vans-friday", "model:remote-vans-oasis", "model:remote-vans-aegis", "model:coachmen-galleria", "model:grech-terreno", "model:airstream-interstate-24glx", "model:thor-palladium", "model:pleasure-way-ontour-22", "model:grand-design-lineage-vt", "model:entegra-expanse", "model:coachmen-beyond", "model:thor-tellaro", "model:thor-sequence", "model:winnebago-solis", "model:winnebago-travato", "model:coachmen-nova", "model:thor-talavera", "model:forest-river-lucent", "model:winnebago-ekko-22a", "model:winnebago-ekko-23b", "model:aeonrv", "model:tiffin-open-trail-25ao", "org:sportsmobile"],
     citations: [
       { name: "Mercedes-Benz Vans USA — Sprinter Specifications", url: "https://www.mbvans.com/en/sprinter" },
       { name: "Ram Trucks — ProMaster Commercial Van Specifications", url: "https://www.ramtrucks.com/ram-promaster.html" },
@@ -328,10 +328,10 @@ export const posts: BlogPost[] = [
     ],
     schema: {
       "@type": "Article",
-      headline: "ProMaster vs Sprinter vs Transit: Which Chassis Fits Your Class B?",
+      headline: "Sprinter vs. Transit vs. ProMaster: Which Chassis Fits Your 2026–2027 Camper Van?",
       description:
-        "A Class B model finder by chassis from Starry Van's 19-model verified ledger: nine Mercedes-Benz Sprinter diesel models, five Ford Transit AWD 3.5L EcoBoost V6 models (Thor Palladium, Pleasure-Way Ontour 2.2, Grand Design Lineage Series VT, Entegra Expanse, Coachmen Beyond), and five Ram ProMaster FWD models, with cargo dimensions, drivetrain physics, and brand splits.",
-      keywords: ["ProMaster vs Sprinter vs Transit", "which chassis Class B van", "Sprinter Class B vans list", "ProMaster Class B vans list", "Transit Class B vans list", "Class B vans by chassis", "Sprinter vs ProMaster camper van models", "Ford Transit Class B models", "Ram ProMaster camper van models", "Mercedes Sprinter camper van models"],
+        "Sprinter vs. Transit vs. ProMaster compared across Starry Van's 27-model verified ledger: nine Mercedes-Benz Sprinter diesel Class B models, five Ford Transit AWD 3.5L EcoBoost V6 Class B models, five Ram ProMaster FWD Class B models, plus how Sprinter 3500 AWD and Transit AWD cutaways split zero-slide 4x4 Class C crossovers (EKKO 22A, EKKO 23B, AEONrv, Open Trail 25 AO).",
+      keywords: ["Sprinter vs Transit vs ProMaster", "Sprinter vs Transit vs ProMaster camper van", "ProMaster vs Sprinter vs Transit", "which chassis Class B van", "Sprinter Class B vans list", "Transit Class B vans list", "ProMaster Class B vans list", "Sprinter vs Transit AWD crossover", "Ford Transit Class B models", "Mercedes Sprinter camper van models"],
     },
   },
   {
@@ -402,23 +402,23 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "class-b-van-bathrooms-wet-bath-dry-bath",
-    title: "Class B Bathrooms: Wet Bath, Dry Bath, and What You Actually Get",
+    title: "Camper Van Bathrooms: Wet Bath vs. Dry Bath & What You Actually Get (2026–2027)",
     excerpt:
-      "No Class B van in the verified pool offers a true dry bath. Nine of the twelve verified models have an enclosed wet bath: five with a plumbed flush toilet on every floor plan, two Winnebago models with a fixed cassette, and the Thor Sequence and Tellaro split by floor plan, cassette on the 20U and flush on the 20L and 20Y. The other three, the Storyteller MODE and the Remote Vans Aegis and Friday, have no fixed bath at all, with a stowable shower and a portable toilet instead. The full per model table, from the verified ledger, with the Winnebago Revel bathroom re-verified on Winnebago own page on October 24, 2026.",
+      "No steel-body Class B van in our verified pool offers a true separate dry bath—you choose between an enclosed wet bath (plumbed black tank or fixed 5-gal cassette) and a stowable Halo/Cyber shower with a portable toilet. Buyers who want a pivoting-wall dry toilet separate from the shower without slide-outs step up to 86.5-inch-wide AWD Class C crossovers like the Winnebago EKKO 22A and EKKO 23B.",
     category: "Buying Guide",
     readTime: "11 min",
     date: "2026-10-24",
-    updated: "2026-10-24",
+    updated: "2026-12-08",
     featured: true,
     image: {
       src: "/images/blog-covers/modern-class-b-wet-bath-interior.jpg",
       width: 1600,
       height: 900,
       alt: "Compact enclosed wet bath inside a modern Class B camper van showing waterproof fiberglass walls, slatted teak shower mat, handheld shower riser, and swiveling RV toilet",
-      caption: "Nine of the twelve verified Class B models use an enclosed wet bath combining shower pan and toilet inside one waterproof compartment, while three adventure vans use stowable showers instead.",
+      caption: "Steel-body Class B vans split between enclosed wet baths and stowable showers, while compact AWD Class C crossovers introduce pivoting-wall dry baths.",
     },
     about: ["class-b"],
-    mentions: ["model:airstream-interstate-24glx", "model:coachmen-galleria", "model:coachmen-nova", "model:grech-terreno", "model:winnebago-travato", "model:thor-sequence", "model:thor-tellaro", "model:winnebago-solis", "model:winnebago-revel", "model:storyteller-overland-mode", "model:remote-vans-aegis", "model:remote-vans-friday"],
+    mentions: ["model:airstream-interstate-24glx", "model:coachmen-galleria", "model:coachmen-nova", "model:grech-terreno", "model:winnebago-travato", "model:thor-sequence", "model:thor-tellaro", "model:winnebago-solis", "model:winnebago-revel", "model:storyteller-overland-mode", "model:remote-vans-aegis", "model:remote-vans-friday", "model:winnebago-ekko-22a", "model:winnebago-ekko-23b", "model:aeonrv", "model:tiffin-open-trail-25ao"],
     citations: [
       { name: "Winnebago — Revel 44E Wet Bath & Cassette Specifications", url: "https://www.winnebago.com/models/revel-series/revel" },
       { name: "Storyteller Overland — MODE Halo Shower & FlexSpace Bath", url: "https://www.storytelleroverland.com/" },
@@ -427,29 +427,29 @@ export const posts: BlogPost[] = [
     ],
     schema: {
       "@type": "Article",
-      headline: "Class B Bathrooms: Wet Bath, Dry Bath, and What You Actually Get",
+      headline: "Camper Van Bathrooms: Wet Bath vs. Dry Bath & What You Actually Get (2026–2027)",
       description:
-        "Class B bathrooms compared from the verified ledger: no verified model offers a true dry bath, nine models have an enclosed wet bath split between plumbed flush toilets and fixed cassettes, the Thor Sequence and Tellaro split by floor plan, and the Storyteller MODE and Remote Vans Aegis and Friday have no fixed bath, with stowable showers and portable toilets. The Winnebago Revel wet bath, 31 by 26 inches with a 5 gallon swiveling cassette, was re-verified on Winnebago own page on October 24, 2026.",
-      keywords: ["Class B van bathroom", "wet bath vs dry bath camper van", "Class B dry bath", "Winnebago Revel wet bath size", "Winnebago Solis bathroom", "Storyteller MODE Halo Shower", "Remote Vans Cyber Shower", "Thor Tellaro bathroom", "Class B wet bath dimensions", "camper van bathroom types"],
+        "Dry bath vs. wet bath camper van comparison from Starry Van's verified ledger: zero steel-body Class B vans offer a separate dry bath (splitting instead between plumbed or cassette enclosed wet baths and stowable Halo/Cyber showers), while compact zero-slide AWD Class C crossovers like the Winnebago EKKO 22A and EKKO 23B add a pivoting-wall dry toilet and vanity.",
+      keywords: ["dry bath vs wet bath", "wet bath vs dry bath camper van", "Class B van bathroom", "Class B dry bath", "Winnebago EKKO pivoting dry bath", "Winnebago Revel wet bath size", "Storyteller MODE Halo Shower", "Remote Vans Cyber Shower", "Class B wet bath dimensions", "camper van bathroom types"],
     },
   },
   {
     slug: "best-class-b-vans-for-winter",
-    title: "Best Class B Vans for Winter and Four-Season Use",
+    title: "Best Class B Vans & 4x4 Crossovers for Winter and Four-Season Camping",
     excerpt:
-      "No Class B van in the verified pool carries a published four-season rating you can compare across brands. What can be compared is the hardware: heated tanks, hydronic heat, insulation and drivetrain. The Grech Terreno heats all three tanks, the Airstream Interstate heats fresh and gray, and the Storyteller MODE keeps its fresh tank inside the cabin. The Coachmen Galleria and Nova put their tank heating in option packages, the Remote Vans Aegis and Friday publish no four-season rating at all, and Thor publishes no insulation rating for the Sequence or Tellaro. The full per model table, from the verified ledger.",
+      "No North American camper van carries a standardized four-season rating you can compare on labels alone—winter survival comes down to hydronic heat, internal or 12V-heated tanks, self-heating lithium, and thermal-bridge-free insulation. Here is the verified cold-weather hardware across steel-body Class B vans (Grech Terreno, Airstream Interstate, Storyteller MODE, Revel) plus R-15 composite AWD crossovers (AEONrv, Winnebago EKKO 22A) and radiant-floor expedition trucks.",
     category: "Buying Guide",
-    readTime: "11 min",
+    readTime: "12 min",
     date: "2026-10-23",
-    updated: "2026-12-02",
+    updated: "2026-12-08",
     featured: true,
     image: {
       src: "/hero-storyteller-mode.jpg",
       alt: "A Storyteller Overland MODE Mercedes-Benz Sprinter AWD camper van splashing through a muddy late-autumn forest track",
-      caption: "Winter use is decided by systems, not labels: the heating system, where the tanks sit and whether they are heated, the insulation, and AWD traction. Photo: Storyteller Overland.",
+      caption: "Winter use is decided by systems, not labels: hydronic heat, internal or heated tanks, thermal-bridge insulation, and AWD/4x4 traction. Photo: Storyteller Overland.",
     },
     about: ["class-b"],
-    mentions: ["model:grech-terreno", "model:airstream-interstate-24glx", "model:storyteller-overland-mode", "model:winnebago-revel", "model:remote-vans-aegis", "model:remote-vans-friday", "model:remote-vans-oasis", "model:remote-vans-t45", "model:coachmen-galleria", "model:coachmen-nova", "model:winnebago-travato", "model:winnebago-solis", "model:thor-sequence", "model:thor-tellaro"],
+    mentions: ["model:grech-terreno", "model:airstream-interstate-24glx", "model:storyteller-overland-mode", "model:winnebago-revel", "model:remote-vans-aegis", "model:remote-vans-friday", "model:remote-vans-oasis", "model:remote-vans-t45", "model:coachmen-galleria", "model:coachmen-nova", "model:winnebago-travato", "model:winnebago-solis", "model:thor-sequence", "model:thor-tellaro", "model:aeonrv", "model:winnebago-ekko-22a", "model:rossmonster-baja"],
     citations: [
       { name: "Grech RV — Terreno Heated Tank & Winter System Specs", url: "https://grechrv.com/" },
       { name: "Airstream — Interstate 24GT & 24GLX Specifications", url: "https://www.airstream.com/explore-products/touring-coaches/interstate/interstate-24GT/" },
@@ -458,10 +458,10 @@ export const posts: BlogPost[] = [
     ],
     schema: {
       "@type": "Article",
-      headline: "Best Class B Vans for Winter and Four-Season Use",
+      headline: "Best Class B Vans & 4x4 Crossovers for Winter and Four-Season Camping",
       description:
-        "The best Class B vans for winter, compared on verified features rather than four-season labels: heated tanks on the Grech Terreno and Airstream Interstate, the Storyteller MODE in-cabin fresh tank, Revel hydronic heat re-verified on Winnebago own page on October 23, 2026, Coachmen Galleria and Nova tank heating as options, no four-season rating published for the Remote Vans Aegis and Friday, and no insulation rating published by Thor for the Sequence and Tellaro.",
-      keywords: ["best Class B vans for winter", "four season Class B van", "Class B winter camping", "heated tanks camper van", "Grech Terreno winter", "Airstream Interstate winter", "Winnebago Revel winter", "Storyteller MODE four season", "Coachmen Galleria Polar Package", "Class B AWD winter"],
+        "Best Class B vans and compact 4x4 crossovers for winter ski and sub-freezing camping, audited on verified hardware: 12V-heated tanks on Grech Terreno and Airstream Interstate, Storyteller MODE's 37-gal in-cabin fresh tank, Revel hydronic heat, plus thermal-bridge-free R-15 composite AWD crossovers (AEONrv, Winnebago EKKO 22A) and Rossmönster Baja hydronic radiant floors.",
+      keywords: ["best Class B vans for winter", "four season Class B van", "Class B winter camping", "4 season 4x4 camper van", "AEONrv R-15 winter", "Winnebago EKKO winter camping", "Grech Terreno winter", "Storyteller MODE four season", "Winnebago Revel winter", "Class B AWD winter"],
     },
   },
   {

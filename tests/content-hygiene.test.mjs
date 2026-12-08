@@ -6,6 +6,7 @@ import { posts } from "../src/lib/posts.ts";
 import { postContent } from "../src/lib/post-content.ts";
 import { modelPages, MODEL_PAGE_SLUGS } from "../src/lib/model-pages.ts";
 import { BUILDER_SLUGS } from "../src/lib/builders.ts";
+import { COMPARE_MATCHUP_SLUGS } from "../src/lib/compare-matchups.ts";
 import { ENTITIES } from "../src/lib/entities.ts";
 import { stripInlineMarkdown } from "../src/lib/text-utils.ts";
 
@@ -188,8 +189,16 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    73,
-    `expected 73 prerendered HTML pages, found ${htmlFiles.length}`
+    86,
+    `expected 86 prerendered HTML pages, found ${htmlFiles.length}`
+  );
+  assert.ok(
+    htmlFiles.some((f) => f.endsWith("payload-calculator.html")),
+    "expected prerendered systems/payload-calculator.html in .next/server/app"
+  );
+  assert.ok(
+    htmlFiles.some((f) => f.endsWith("winnebago-ekko-22a-vs-aeonrv.html")),
+    "expected prerendered compare/winnebago-ekko-22a-vs-aeonrv.html in .next/server/app"
   );
   assert.ok(
     htmlFiles.some((f) => f.endsWith("field-van-vs-sportsmobile.html")),
@@ -381,6 +390,7 @@ test("every article internal link, relatedSlugs entry, entity reference, and pub
     "/systems",
     "/systems/off-grid-power-kits",
     "/systems/van-suspension",
+    "/systems/payload-calculator",
     "/builders",
     "/market",
     "/find-my-van",
@@ -388,6 +398,7 @@ test("every article internal link, relatedSlugs entry, entity reference, and pub
     "/about",
     "/contact",
     "/privacy",
+    ...COMPARE_MATCHUP_SLUGS.map((s) => `/compare/${s}`),
     ...MODEL_PAGE_SLUGS.map((s) => `/models/${s}`),
     ...BUILDER_SLUGS.map((s) => `/builders/${s}`),
     ...posts.map((p) => `/blog/${p.slug}`),

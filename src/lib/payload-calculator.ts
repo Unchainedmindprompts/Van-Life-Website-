@@ -1,0 +1,405 @@
+import { COMPARE_PROFILES } from "./compare-data";
+import { getModelPage } from "./model-pages";
+import { formatVanName, vans, type VehicleType } from "./vans";
+import { getVerifiedTelemetry } from "./spec-telemetry";
+
+export const FRESH_WATER_LBS_PER_GAL = 8.34;
+export const DIESEL_LBS_PER_GAL = 7.1;
+export const GASOLINE_LBS_PER_GAL = 6.1;
+
+export type FuelKind = "diesel" | "gas";
+
+export interface PayloadModelProfile {
+  id: string;
+  displayName: string;
+  maker: string;
+  name: string;
+  vehicleType: VehicleType;
+  chassis: string;
+  drive: string;
+  sleepsDisplay: string;
+  priceRange: string;
+  gvwrLbs: number | null;
+  gvwrDisplay: string;
+  freshWaterGal: number | null;
+  freshWaterDisplay: string;
+  fullFreshWaterLbs: number;
+  fuelGal: number | null;
+  fuelType: FuelKind;
+  fullFuelWeightLbs: number | null;
+  publishedOcccLbs: number | null;
+  publishedOcccNote?: string;
+  defaultStickerOcccLbs: number;
+  typicalOcccBandNote: string;
+}
+
+export interface PayloadPlanInput {
+  modelId: string;
+  doorStickerOcccLbs?: number;
+  adultsCount: number;
+  avgAdultWeightLbs: number;
+  kidsAndPetsLbs: number;
+  waterFillPct: number;
+  gearFoodToolsLbs: number;
+  bikesRackTongueLbs: number;
+  aftermarketUpfitsLbs: number;
+}
+
+export type PayloadSafetyStatus = "safe" | "caution" | "overweight";
+
+export interface PayloadPlanResult {
+  profile: PayloadModelProfile;
+  effectiveOcccLbs: number;
+  isPublishedOccc: boolean;
+  occupantsTotalLbs: number;
+  waterGallonsLoaded: number;
+  freshWaterWeightLbs: number;
+  cargoAndUpfitsLbs: number;
+  totalPayloadUsedLbs: number;
+  remainingMarginLbs: number;
+  estimatedLoadedWeightLbs: number | null;
+  utilizationPct: number;
+  status: PayloadSafetyStatus;
+  headlineVerdict: string;
+  engineeringNotes: string[];
+}
+
+function parseLeadingNumber(raw: unknown): number | null {
+  if (typeof raw === "number" && Number.isFinite(raw)) return raw;
+  if (typeof raw !== "string") return null;
+  const cleaned = raw.replace(/,/g, "");
+  const m = cleaned.match(/(\d+(?:\.\d+)?)/);
+  if (!m) return null;
+  const n = Number.parseFloat(m[1]);
+  return Number.isFinite(n) ? n : null;
+}
+
+function inferFuelKind(chassis: string, drive: string): FuelKind {
+  const combined = `${chassis} ${drive}`.toLowerCase();
+  if (
+    combined.includes("sprinter") ||
+    combined.includes("diesel") ||
+    combined.includes("cummins") ||
+    combined.includes("ram 5500")
+  ) {
+    return "diesel";
+  }
+  return "gas";
+}
+
+function estimateTypicalDoorStickerOccc(
+  id: string,
+  gvwrLbs: number | null,
+  chassis: string
+): { defaultLbs: number; bandNote: string } {
+  if (id === "aeonrv") {
+    return {
+      defaultLbs: 1550,
+      bandNote:
+        "Manufacturer-published payload: 1,450–1,650 lbs on SRW (up to 2,350 lbs on EXT).",
+    };
+  }
+  if (id === "supertramp-megatron") {
+    return {
+      defaultLbs: 5000,
+      bandNote:
+        "Manufacturer-published payload capacity: 5,000 lbs on Ford F-550 Class 5 chassis.",
+    };
+  }
+  if (id === "storyteller-gxv-hilt" || (gvwrLbs !== null && gvwrLbs >= 18000)) {
+    return {
+      defaultLbs: 3400,
+      bandNote:
+        "Typical Class 5 19,500-lb GVWR expedition truck estimate (verify yellow door-jamb OCCC label on individual VIN).",
+    };
+  }
+  const cLower = chassis.toLowerCase();
+  if (cLower.includes("f-350") || cLower.includes("super duty")) {
+    return {
+      defaultLbs: 2200,
+      bandNote:
+        "Typical 1-ton 4x4 bed-delete composite truck estimate (depends on SRW vs. DRW & diesel vs. gas chassis spec).",
+    };
+  }
+  if (gvwrLbs !== null && gvwrLbs >= 10900) {
+    if (cLower.includes("sprinter")) {
+      return {
+        defaultLbs: 1750,
+        bandNote:
+          "Typical 11,030-lb GVWR Sprinter 3500XD / 3500 EXT DRW yellow-sticker band (~1,400–2,100 lbs depending on length & options).",
+      };
+    }
+    return {
+      defaultLbs: 1550,
+      bandNote:
+        "Typical 11,000-lb GVWR Ford Transit 350HD DRW yellow-sticker band (~1,350–1,850 lbs depending on options).",
+    };
+  }
+  if (cLower.includes("promaster")) {
+    return {
+      defaultLbs: 1450,
+      bandNote:
+        "Typical 9,350-lb GVWR Ram ProMaster 3500 yellow-sticker band (~1,250–1,750 lbs; lighter FWD transaxle saves curb weight).",
+    };
+  }
+  if (cLower.includes("transit")) {
+    return {
+      defaultLbs: 1250,
+      bandNote:
+        "Typical Ford Transit 350 SRW AWD yellow-sticker band (~1,050–1,450 lbs; verify VIN door-jamb label).",
+    };
+  }
+  return {
+    defaultLbs: 1100,
+    bandNote:
+      "Typical 9,050-lb GVWR Sprinter 2500 144\" AWD yellow-sticker band (~850–1,350 lbs depending on build weight; verify VIN door-jamb label).",
+  };
+}
+
+export const PAYLOAD_PROFILES: PayloadModelProfile[] = vans.map((van) => {
+  const page = getModelPage(van.id);
+  const compareProfile = COMPARE_PROFILES.find((p) => p.van.id === van.id);
+  const telemetry = getVerifiedTelemetry(van.id);
+  const attrs = page?.ledger.attributes ?? [];
+
+  const gvwrAttr = attrs.find(
+    (a) => a.attribute === "gvwr" && a.status !== "not-published"
+  );
+  const gvwrLbs = gvwrAttr ? parseLeadingNumber(gvwrAttr.value) : null;
+  const gvwrDisplay =
+    compareProfile?.specs.gvwr.text ??
+    (gvwrLbs ? `${gvwrLbs.toLocaleString("en-US")} lbs` : `Not published by ${van.maker}`);
+
+  const fuelAttr = attrs.find(
+    (a) => a.attribute === "fuelGal" && a.status !== "not-published"
+  );
+  const fuelGal = fuelAttr ? parseLeadingNumber(fuelAttr.value) : null;
+  const fuelType = inferFuelKind(van.chassis, van.drive);
+  const fuelLbsPerGal =
+    fuelType === "diesel" ? DIESEL_LBS_PER_GAL : GASOLINE_LBS_PER_GAL;
+  const fullFuelWeightLbs =
+    fuelGal !== null ? Math.round(fuelGal * fuelLbsPerGal) : null;
+
+  const freshWaterGal = telemetry.freshGal;
+  const fullFreshWaterLbs =
+    freshWaterGal !== null
+      ? Math.round(freshWaterGal * FRESH_WATER_LBS_PER_GAL)
+      : 0;
+
+  const publishedOcccLbs =
+    van.id === "aeonrv"
+      ? 1550
+      : van.id === "supertramp-megatron"
+        ? 5000
+        : null;
+  const publishedOcccNote =
+    van.id === "aeonrv"
+      ? "1,450–1,650 lbs published by AEONrv (SRW); up to 2,350 lbs on EXT"
+      : van.id === "supertramp-megatron"
+        ? "5,000 lbs published payload capacity by Supertramp Campers"
+        : undefined;
+
+  const { defaultLbs, bandNote } = estimateTypicalDoorStickerOccc(
+    van.id,
+    gvwrLbs,
+    van.chassis
+  );
+
+  return {
+    id: van.id,
+    displayName: formatVanName(van.maker, van.name),
+    maker: van.maker,
+    name: van.name,
+    vehicleType: van.vehicleType,
+    chassis: van.chassis,
+    drive: van.drive,
+    sleepsDisplay: van.sleepsDisplay,
+    priceRange: van.priceRange,
+    gvwrLbs,
+    gvwrDisplay,
+    freshWaterGal,
+    freshWaterDisplay: telemetry.freshShort,
+    fullFreshWaterLbs,
+    fuelGal,
+    fuelType,
+    fullFuelWeightLbs,
+    publishedOcccLbs,
+    publishedOcccNote,
+    defaultStickerOcccLbs: defaultLbs,
+    typicalOcccBandNote: bandNote,
+  };
+});
+
+export function getPayloadProfile(
+  modelId: string
+): PayloadModelProfile | undefined {
+  return PAYLOAD_PROFILES.find((p) => p.id === modelId);
+}
+
+export function calculatePayloadPlan(
+  input: PayloadPlanInput
+): PayloadPlanResult {
+  const profile =
+    getPayloadProfile(input.modelId) ?? PAYLOAD_PROFILES[0];
+
+  const effectiveOcccLbs = Math.max(
+    300,
+    Math.round(input.doorStickerOcccLbs ?? profile.defaultStickerOcccLbs)
+  );
+  const isPublishedOccc =
+    profile.publishedOcccLbs !== null &&
+    effectiveOcccLbs === profile.publishedOcccLbs;
+
+  const adultsCount = Math.max(1, Math.min(8, Math.round(input.adultsCount)));
+  const avgAdultWeightLbs = Math.max(
+    90,
+    Math.min(350, Math.round(input.avgAdultWeightLbs))
+  );
+  const kidsAndPetsLbs = Math.max(0, Math.round(input.kidsAndPetsLbs));
+  const occupantsTotalLbs = adultsCount * avgAdultWeightLbs + kidsAndPetsLbs;
+
+  const clampedWaterPct = Math.max(0, Math.min(100, input.waterFillPct));
+  const waterGallonsLoaded =
+    profile.freshWaterGal !== null
+      ? Math.round(((profile.freshWaterGal * clampedWaterPct) / 100) * 10) / 10
+      : 0;
+  const freshWaterWeightLbs = Math.round(
+    waterGallonsLoaded * FRESH_WATER_LBS_PER_GAL
+  );
+
+  const gearFoodToolsLbs = Math.max(0, Math.round(input.gearFoodToolsLbs));
+  const bikesRackTongueLbs = Math.max(0, Math.round(input.bikesRackTongueLbs));
+  const aftermarketUpfitsLbs = Math.max(
+    0,
+    Math.round(input.aftermarketUpfitsLbs)
+  );
+  const cargoAndUpfitsLbs =
+    gearFoodToolsLbs + bikesRackTongueLbs + aftermarketUpfitsLbs;
+
+  const totalPayloadUsedLbs =
+    occupantsTotalLbs + freshWaterWeightLbs + cargoAndUpfitsLbs;
+  const remainingMarginLbs = effectiveOcccLbs - totalPayloadUsedLbs;
+  const estimatedLoadedWeightLbs =
+    profile.gvwrLbs !== null ? profile.gvwrLbs - remainingMarginLbs : null;
+  const utilizationPct = Math.round(
+    (totalPayloadUsedLbs / Math.max(effectiveOcccLbs, 1)) * 100
+  );
+
+  let status: PayloadSafetyStatus = "safe";
+  if (remainingMarginLbs < 0) {
+    status = "overweight";
+  } else if (utilizationPct >= 85) {
+    status = "caution";
+  }
+
+  let headlineVerdict: string;
+  if (status === "overweight") {
+    headlineVerdict = `Over OCCC budget by ${Math.abs(remainingMarginLbs).toLocaleString("en-US")} lbs (${utilizationPct}% of ${effectiveOcccLbs.toLocaleString("en-US")}-lb capacity). Reduce travel water fill, trim heavy bolt-on armor, or step up to an 11,000+ lb DRW / Class 3–5 chassis.`;
+  } else if (status === "caution") {
+    headlineVerdict = `Near full GVWR ceiling with ${remainingMarginLbs.toLocaleString("en-US")} lbs of reserve margin (${utilizationPct}% utilized). Expect stock rear springs and factory shocks to sag or wallow in crosswinds without tuned dampers.`;
+  } else {
+    headlineVerdict = `Within OCCC budget with ${remainingMarginLbs.toLocaleString("en-US")} lbs of reserve margin (${utilizationPct}% utilized). Confirm individual front and rear GAWR axle weights on a CAT scale once packed.`;
+  }
+
+  const engineeringNotes: string[] = [
+    `Federal RVIA yellow door-jamb OCCC stickers already assume a full chassis fuel tank${profile.fullFuelWeightLbs ? ` (~${profile.fullFuelWeightLbs} lbs for ${profile.fuelGal} gal ${profile.fuelType})` : ""}, whereas fresh water (${FRESH_WATER_LBS_PER_GAL} lbs/gal) counts directly against your OCCC.`,
+  ];
+
+  if (freshWaterWeightLbs >= 250) {
+    const halfSavings = Math.round(freshWaterWeightLbs * 0.5);
+    engineeringNotes.push(
+      `Traveling to your trailhead with 50% fresh water instead of 100% saves ~${halfSavings} lbs on highway passes before topping off near camp.`
+    );
+  }
+
+  if (aftermarketUpfitsLbs > 0) {
+    engineeringNotes.push(
+      `Every pound of aftermarket winch bumpers, skid plates, roof boxes, or extra lithium (${aftermarketUpfitsLbs} lbs entered) added after leaving the RV factory subtracts pound-for-pound from the printed yellow OCCC sticker.`
+    );
+  }
+
+  if (utilizationPct >= 80) {
+    engineeringNotes.push(
+      `Important legal distinction: upgraded leaf packs and Fox / Bilstein shocks control sag, sway, and bottoming near GVWR, but aftermarket suspension NEVER increases a vehicle's legal federal GVWR.`
+    );
+  }
+
+  return {
+    profile,
+    effectiveOcccLbs,
+    isPublishedOccc,
+    occupantsTotalLbs,
+    waterGallonsLoaded,
+    freshWaterWeightLbs,
+    cargoAndUpfitsLbs,
+    totalPayloadUsedLbs,
+    remainingMarginLbs,
+    estimatedLoadedWeightLbs,
+    utilizationPct,
+    status,
+    headlineVerdict,
+    engineeringNotes,
+  };
+}
+
+export const PAYLOAD_FAQS: { question: string; answer: string }[] = [
+  {
+    question:
+      "Does the yellow RVIA OCCC door-jamb sticker include fresh water and fuel?",
+    answer:
+      "Under federal NHTSA (49 CFR 571.110) and RVIA motorhome weight-labeling rules, Occupant and Cargo Carrying Capacity (OCCC) already accounts for a full chassis fuel tank, engine fluids, and full LP propane (if equipped), because those are included in Unloaded Vehicle Weight (UVW). Fresh water is NOT subtracted from OCCC on the sticker—every gallon of fresh water you put in the tank subtracts 8.34 pounds directly from your available OCCC.",
+  },
+  {
+    question:
+      "Why do most Class B camper van manufacturers omit OCCC and curb weight from national brochures?",
+    answer:
+      "Because options like AWD drivetrains, pop-top roofs, dual-pane windows, 16.8 kWh lithium banks, awnings, and cabinetry finishes shift curb weight by 200 to 600 pounds per unit, most factory brands weigh each finished VIN on exit scales and print the exact OCCC solely on that vehicle's yellow driver-side B-pillar sticker rather than publishing a single brochure figure. Always ask the dealer or seller for a photo of the yellow OCCC sticker before placing a deposit.",
+  },
+  {
+    question:
+      "Why can a 9,050-lb GVWR Sprinter 2500 AWD run out of payload with four adults and full water?",
+    answer:
+      "A heavily equipped 144-inch Sprinter 2500 AWD conversion often leaves only 900 to 1,250 pounds of yellow-sticker OCCC. Four 185-pound adults equal 740 pounds before loading a single bag; add 30 to 37 gallons of fresh water (250 to 309 pounds), two e-bikes on a hitch rack (160 pounds), and 200 pounds of food and camping gear (1,350+ pounds total), and the van exceeds its 9,050-pound GVWR.",
+  },
+  {
+    question:
+      "Do aftermarket suspension upgrades (Van Compass, Agile Offroad, SumoSprings) increase legal GVWR or payload?",
+    answer:
+      "No. Upgraded leaf springs, coilovers, SumoSprings, and tuned Fox or Bilstein dampers dramatically reduce rear sag, bottoming, and crosswind sway when driving near your van's weight limit, and we strongly recommend them for heavy builds—but your legal GVWR and GAWR axle ratings remain fixed to the federal chassis certification plate.",
+  },
+  {
+    question:
+      "Which Class B vans and 4x4 crossovers offer the highest real-world payload margins?",
+    answer:
+      "Dual-rear-wheel (DRW) 11,000-pound GVWR Ford Transit 350HD coaches (Grand Design Lineage VT, Pleasure-Way Ontour 2.2, Winnebago EKKO 22A), 11,030-pound GVWR Mercedes-Benz Sprinter 3500XD / 3500 AWD builds (Grech Terreno, Winnebago EKKO 23B, Tiffin Open Trail 25 AO), single-rear-wheel AEONrv (1,450 to 1,650 pounds published payload, up to 2,350 pounds on EXT), and 1-ton F-350 or Class 5 19,500-pound GVWR expedition trucks (Supertramp Paragon, Rossmönster Baja Trail, Storyteller GXV HILT) carry substantially higher payload reserves than 9,050-pound Sprinter 2500 vans.",
+  },
+  {
+    question:
+      "Why should I weigh my loaded camper van on a CAT scale even if total weight is under GVWR?",
+    answer:
+      "A camper van can be under total GVWR while still overloading its Rear Gross Axle Weight Rating (GAWR)—especially when a 35-to-50-gallon water tank, lithium bank, rear lift bed, and hitch-mounted e-bikes or spare tire carrier sit behind the rear axle. A $14 two-axle CAT scale ticket confirms both front and rear axle loads independently.",
+  },
+];
+
+export const PAYLOAD_CITATIONS: { name: string; url: string }[] = [
+  {
+    name: "eCFR — 49 CFR § 571.110 Tire Selection, Rims & Motor Home Occupant and Cargo Carrying Capacity (OCCC) Labeling",
+    url: "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.110",
+  },
+  {
+    name: "Mercedes-Benz Vans USA — Sprinter 2500 (9,050 lb GVWR) & 3500XD (11,030 lb GVWR) Official Specifications",
+    url: "https://www.mbvans.com/en/sprinter",
+  },
+  {
+    name: "Ford Pro — Transit & Transit Cutaway AWD (9,500–11,000 lb GVWR) Specifications",
+    url: "https://www.fordpro.com/en-us/fleet-vehicles/transit/",
+  },
+  {
+    name: "Ram Trucks — ProMaster 3500 (9,350 lb GVWR) Commercial Van Specifications",
+    url: "https://www.ramtrucks.com/ram-promaster.html",
+  },
+  {
+    name: "AEONrv — Published 2026 Payload (1,450–1,650 lbs SRW / 2,350 lbs EXT), 59-Gal Water & GVWR Specs",
+    url: "https://www.aeonrv.com/specs",
+  },
+];

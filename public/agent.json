@@ -42,6 +42,13 @@
       "cost": "free"
     },
     {
+      "name": "Real Camper Van Payload (OCCC), GVWR & Wet-Weight Calculator",
+      "description": "Interactive 49 CFR § 571.110 OCCC payload calculator (/systems/payload-calculator) testing real 2-to-4-passenger weight, full fresh-water tank weight (8.34 lbs/gal), hitch e-bikes, and aftermarket armor against verified 9,050–19,500 lb GVWR specs across all 27 Class B vans and 4x4 crossovers.",
+      "url": "https://starryvan.com/systems/payload-calculator",
+      "type": "tool",
+      "cost": "free"
+    },
+    {
       "name": "Pacific Northwest Custom Van Builders & Outfitters Hub",
       "description": "Filterable directory and verified dossiers for 8 custom Sprinter, Transit, and ProMaster builders and specialty outfitters across Idaho, Washington, and Oregon—with normalized Ah-to-kWh lithium specs, build-only vs. turnkey pricing, and factory Class B comparisons.",
       "url": "https://starryvan.com/builders",
@@ -60,7 +67,7 @@
     },
     {
       "name": "Compare Class B Vans & 4x4 Crossovers Side-by-Side & 20-Year RV Payment Calculator",
-      "description": "Interactive 2-or-3 rig specification matrix comparing 27 manufacturer-verified models (19 Class B vans + 8 zero-slide 4x4 Adventure Crossovers & Expedition Trucks) on starting price, vehicle type, chassis, drivetrain, body width, garage door clearance, water capacities, toilet setup, lithium battery capacity, cold-weather hardware, and 20-year RV loan payments vs. aftermarket upfit costs. Supports shareable ?vans=slugA,slugB[,slugC] URLs.",
+      "description": "Interactive 2-or-3 rig specification matrix (/compare?vans=slugA,slugB[,slugC]) plus 12 dedicated static head-to-head comparison dossiers (/compare/[matchup]) comparing 27 manufacturer-verified models (19 Class B vans + 8 zero-slide 4x4 Adventure Crossovers & Expedition Trucks) on starting price, vehicle type, chassis, drivetrain, body width, garage door clearance, water capacities, toilet setup, lithium battery capacity, cold-weather hardware, and 20-year RV loan payments.",
       "url": "https://starryvan.com/compare",
       "type": "tool",
       "cost": "free"

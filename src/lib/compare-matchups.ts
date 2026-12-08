@@ -1,0 +1,444 @@
+import {
+  COMPARE_PROFILES,
+  type CompareVanProfile,
+} from "./compare-data";
+import { formatVanName, VEHICLE_TYPE_LABELS } from "./vans";
+import {
+  getVerifiedTelemetry,
+  type VerifiedVanTelemetry,
+} from "./spec-telemetry";
+
+export type MatchupCategory = "class-b-van" | "crossover-truck" | "cross-segment";
+
+export interface CompareMatchupDef {
+  slug: string;
+  leftId: string;
+  rightId: string;
+  category: MatchupCategory;
+  shortLabel: string;
+  eyebrow: string;
+  verdictSummary: string;
+  chooseLeftWhen: string[];
+  chooseRightWhen: string[];
+}
+
+export interface MatchupDeltaCard {
+  label: string;
+  headline: string;
+  detail: string;
+}
+
+export interface MatchupFaq {
+  question: string;
+  answer: string;
+}
+
+export interface MatchupAnalysis {
+  matchup: CompareMatchupDef;
+  leftProfile: CompareVanProfile;
+  rightProfile: CompareVanProfile;
+  leftTelemetry: VerifiedVanTelemetry;
+  rightTelemetry: VerifiedVanTelemetry;
+  leftName: string;
+  rightName: string;
+  seoTitle: string;
+  webPageName: string;
+  seoDescription: string;
+  deltaHeadline: string;
+  deltas: MatchupDeltaCard[];
+  faqs: MatchupFaq[];
+}
+
+export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
+  {
+    slug: "winnebago-revel-vs-storyteller-mode",
+    leftId: "winnebago-revel",
+    rightId: "storyteller-overland-mode",
+    category: "class-b-van",
+    shortLabel: "Winnebago Revel vs. Storyteller MODE",
+    eyebrow: "Sprinter 144 AWD Class B Benchmark",
+    verdictSummary:
+      "Both sit on the 144-inch Mercedes-Benz Sprinter 2500 AWD diesel chassis with 8.4 kWh of lithium power, but they split sharply on price, water, and bathroom architecture: the Storyteller Classic MODE OG starts $31,289 lower ($192,206+ vs. $223,495+) and carries nearly double the fresh water (37 gal vs. 21 gal), while the Winnebago Revel gives you a permanent hard-walled wet bath/gear closet instead of Storyteller's fold-away Halo shower curtain.",
+    chooseLeftWhen: [
+      "You want a permanent, hard-walled enclosed wet bath and gear closet rather than a fold-out Halo curtain shower.",
+      "You want Winnebago's nationwide factory dealer service network and Power Lift Bed over a rear garage.",
+      "21 gallons of fresh water is sufficient for your 2-to-4-day off-grid loops between fills.",
+    ],
+    chooseRightWhen: [
+      "You want 37 gallons of fresh water (+16 gal / 76% more than Revel) and a $31,289 lower published starting price.",
+      "You prefer an open cabin sightline with the fold-away Halo interior shower and portable cassette toilet.",
+      "You need secondary GrooveLounge seating and sleeping flexibility for up to 3–4 travelers.",
+    ],
+  },
+  {
+    slug: "winnebago-ekko-22a-vs-winnebago-revel",
+    leftId: "winnebago-ekko-22a",
+    rightId: "winnebago-revel",
+    category: "cross-segment",
+    shortLabel: "Winnebago EKKO 22A vs. Winnebago Revel",
+    eyebrow: "AWD Class C Crossover vs. Sprinter AWD Class B",
+    verdictSummary:
+      "Cross-shopping Winnebago's own AWD icons reveals why the compact 4x4 Class C crossover segment exploded: the Ford Transit AWD-based EKKO 22A actually starts $7,944 below the Sprinter AWD Revel ($215,551+ vs. $223,495+) while delivering more than double the fresh water (50 gal vs. 21 gal), a pivoting-wall dry/wet bath, twin beds, and a heated pass-through gear garage—at the cost of an 86.5-inch-wide, 23-foot composite body.",
+    chooseLeftWhen: [
+      "You want 50 gallons of fresh water (+29 gal over Revel), a pivoting-wall dry toilet/vanity separate from the shower, and a heated rear bike garage.",
+      "You prefer Ford's twin-turbo 3.5L EcoBoost V6 AWD service network and an 11,000-lb GVWR cutaway chassis.",
+      "You have 12-foot RV shop clearance (10' 6\" exterior height) and don't mind an 86.5-inch-wide composite box.",
+    ],
+    chooseRightWhen: [
+      "You want a nimble 19' 7\" steel-body Sprinter 144 AWD diesel that fits regular urban parking spaces and tight forest two-tracks.",
+      "You want double the base lithium energy out of the box (8.4 kWh Power MAX vs. EKKO 22A's 320Ah / ~4.1 kWh 12V bank).",
+      "You prioritize higher ground clearance and short rear overhang on steep desert washouts.",
+    ],
+  },
+  {
+    slug: "winnebago-ekko-22a-vs-aeonrv",
+    leftId: "winnebago-ekko-22a",
+    rightId: "aeonrv",
+    category: "crossover-truck",
+    shortLabel: "Winnebago EKKO 22A vs. AEONrv",
+    eyebrow: "Ford Transit AWD Composite Crossover Showdown",
+    verdictSummary:
+      "Both build zero-slide composite habitats onto the Ford Transit 3.5L EcoBoost AWD cutaway chassis, eliminating steel cargo-van thermal bridges. Winnebago's EKKO 22A starts $13,949 lower ($215,551+ vs. $229,500+) with dual-rear-wheel 11,000-lb GVWR stability and a pivoting-wall dry bath, while AEONrv builds an all-electric, propane-free R-15 vacuum-bonded shell on a single-rear-wheel lifted Transit AWD with 59 gallons of fresh water and published 1,450–1,650 lb payload.",
+    chooseLeftWhen: [
+      "You want Winnebago's pivoting-wall dry bath, twin-to-king rear beds, and nationwide dealer warranty network at a $13,949 lower base price.",
+      "You prefer dual-rear-wheel (DRW) highway crosswind stability and an 11,000-lb GVWR cutaway platform.",
+      "You want propane heating autonomy alongside 320Ah of lithium.",
+    ],
+    chooseRightWhen: [
+      "You want a true single-rear-wheel (SRW) off-road footprint with lifted suspension, 59 gallons of fresh water (+9 gal), and R-15 closed-cell composite walls.",
+      "You want a 100% propane-free 24V electrical architecture (5.12 kWh base, expandable to 15.4 kWh) and transparent manufacturer-published payload (1,450–1,650 lbs).",
+      "You want a shorter 22-foot overall length for backcountry switchbacks.",
+    ],
+  },
+  {
+    slug: "winnebago-ekko-22a-vs-winnebago-ekko-23b",
+    leftId: "winnebago-ekko-22a",
+    rightId: "winnebago-ekko-23b",
+    category: "crossover-truck",
+    shortLabel: "Winnebago EKKO 22A vs. EKKO 23B",
+    eyebrow: "Transit EcoBoost AWD vs. Sprinter Diesel AWD",
+    verdictSummary:
+      "Winnebago's two zero-slide EKKO crossovers share the same 50-gallon fresh-water tank, 86.5-inch composite body width, heated L-track gear garage, and pivoting-wall dry bath—but swap chassis and $34,463 in base price. The EKKO 22A ($215,551+) rides the Ford Transit 350HD AWD gas V6 at 23' 0\" long, while the EKKO 23B ($250,014+) steps up to the Mercedes-Benz Sprinter 3500 AWD turbo-diesel at 24' 6\" long with a multi-mode lounge.",
+    chooseLeftWhen: [
+      "You want to save $34,463 at base MSRP while getting the exact same 50-gallon fresh water capacity and heated pass-through garage.",
+      "You prefer unleaded gasoline availability and Ford Transit dealership coverage in small rural Western towns.",
+      "You want a 1.5-foot shorter 23' 0\" overall length and 5-inch lower roof height (10' 6\" vs. 10' 11\").",
+    ],
+    chooseRightWhen: [
+      "You prefer Mercedes-Benz's 2.0L high-output twin-turbo diesel torque and Sprinter 3500 AWD 11,030-lb GVWR cockpit ergonomics.",
+      "You want the extra 18 inches of cabin length (24' 6\") and multi-use front lounge layout.",
+      "You plan to option Winnebago's 630Ah lithium package for extended off-grid A/C runtime.",
+    ],
+  },
+  {
+    slug: "winnebago-ekko-23b-vs-tiffin-open-trail-25ao",
+    leftId: "winnebago-ekko-23b",
+    rightId: "tiffin-open-trail-25ao",
+    category: "crossover-truck",
+    shortLabel: "Winnebago EKKO 23B vs. Tiffin Open Trail 25 AO",
+    eyebrow: "Sprinter 3500 AWD Class C Crossover Rivalry",
+    verdictSummary:
+      "Built on the exact same 11,030-lb GVWR Mercedes-Benz Sprinter 3500 AWD dual-rear-wheel cutaway, these two diesel adventure crossovers compete within ~$10,365 of each other ($250,014+ EKKO 23B vs. ~$260,379+ Open Trail 25 AO). EKKO 23B is 1 foot shorter (24' 6\" vs. 25' 6\") with 50 gal fresh water and a cassette toilet, whereas Tiffin's Open Trail 25 AO is 2.5 inches narrower (84\" vs. 86.5\") and adds a plumbed 29-gal black tank plus a standard 4,000W diesel generator.",
+    chooseLeftWhen: [
+      "You prefer a 5-gallon cassette toilet you can dump in any restroom without hunting down seasonal RV dump stations in winter.",
+      "You want a 1-foot shorter overall length (24' 6\" vs. 25' 6\") and 3 inches less roof height (10' 11\" vs. 11' 2\").",
+      "You want a $10,365 lower verified starting price and optional 630Ah factory lithium.",
+    ],
+    chooseRightWhen: [
+      "You want a traditional plumbed flush toilet with a 29-gallon heated black tank and 43.9-gallon gray capacity.",
+      "You want a slightly trimmer 84-inch exterior body width and a built-in 4,000W diesel generator paired with 310Ah Battle Born lithium + Victron 3,000W inverter.",
+      "You value Tiffin's Red Bay composite cabinetry and extra foot of twin-bed cabin stretch.",
+    ],
+  },
+  {
+    slug: "winnebago-revel-vs-remote-vans-oasis",
+    leftId: "winnebago-revel",
+    rightId: "remote-vans-oasis",
+    category: "class-b-van",
+    shortLabel: "Winnebago Revel vs. Remote Vans Oasis",
+    eyebrow: "$224K Sprinter 144 AWD Head-to-Head",
+    verdictSummary:
+      "Separated by just $1,405 at starting price ($223,495+ Winnebago Revel vs. $224,900 Remote Vans Oasis Series), this matchup highlights factory RV dealership scale vs. modern 51V direct-price engineering. For nearly the exact same money on the same Sprinter 144 AWD chassis, Remote Vans doubles the lithium bank (16.8 kWh 51V Lithionics vs. 8.4 kWh), adds 9 gallons of fresh water (30 gal vs. 21 gal), and includes Van Compass Stage 4.3 suspension + Starlink standard—while Revel counters with a permanent hard-walled wet bath.",
+    chooseLeftWhen: [
+      "A permanent hard-walled enclosed wet bath and gear closet is non-negotiable (Oasis uses a Recirculating CyberShower / stowable setup).",
+      "You want local Winnebago RV dealer trade-in and service proximity near home.",
+      "You prefer Winnebago's Power Lift Bed layout over a dedicated front Swingarm work desk.",
+    ],
+    chooseRightWhen: [
+      "You want double the off-grid lithium capacity (16.8 kWh 51V vs. 8.4 kWh) to run the 48V DC air conditioner overnight without shore power.",
+      "You want Van Compass Stage 4.3 suspension, Starlink hardware, and 30 gallons of internal fresh water included in the $224,900 transparent direct price instead of paying $15k+ in aftermarket upfits.",
+      "You work remotely from the road and want a dedicated ergonomic desk + 90-gallon recirculating CyberShower loop.",
+    ],
+  },
+  {
+    slug: "remote-vans-t45-vs-storyteller-mode",
+    leftId: "remote-vans-t45",
+    rightId: "storyteller-overland-mode",
+    category: "class-b-van",
+    shortLabel: "Remote Vans T-45 vs. Storyteller MODE",
+    eyebrow: "Sub-$200K Sprinter 144 AWD Contenders",
+    verdictSummary:
+      "Both break the $200,000 barrier on a brand-new Mercedes-Benz Sprinter 144 AWD diesel with 8.4 kWh of lithium power—a rare feat in 2026. The Remote Vans T-45 Series undercuts the Storyteller Classic MODE OG by $17,306 ($174,900 transparent direct price vs. $192,206+) with a 51V Lithionics bank and 48V Nomadic Cooling A/C, while Storyteller MODE justifies its premium with 37 gallons of fresh water (+7 gal), an interior Halo shower, and GrooveLounge 3–4 person seating.",
+    chooseLeftWhen: [
+      "You want the lowest verified entry price into a turnkey 51V Lithionics Sprinter 144 AWD ($174,900, saving $17,306).",
+      "You travel as a couple or solo adventurer comfortable with a rear exterior shower and dry-flush/portable toilet rather than an indoor shower.",
+      "You want native 51V / 48V DC air conditioning architecture at a sub-$175k price point.",
+    ],
+    chooseRightWhen: [
+      "You want an indoor hot-water shower (Storyteller's fold-down Halo shower) and 37 gallons of fresh water (+7 gal over T-45).",
+      "You need belted travel seating and sleeping versatility for 3 to 4 people via the GrooveLounge.",
+      "You want Storyteller Overland's broad dealer service footprint and M-Power system.",
+    ],
+  },
+  {
+    slug: "thor-sequence-vs-thor-tellaro",
+    leftId: "thor-sequence",
+    rightId: "thor-tellaro",
+    category: "class-b-van",
+    shortLabel: "Thor Sequence vs. Thor Tellaro",
+    eyebrow: "Corporate Ram ProMaster Twin Audit",
+    verdictSummary:
+      "Thor Motor Coach builds the Sequence ($151,060+) and Tellaro ($140,560+) down the same corporate Ram ProMaster 3500 XT 159-inch extended-body platform with identical 20' 11\" length, 9' 6\" roof height, 9,350-lb GVWR, Dual AGM base batteries, and 20A/20L/20U/20K floorplan geometry (22–35 gal fresh water). The $10,500 published base MSRP gap comes down almost entirely to interior cabinetry finishes, trim packaging, and which local Thor dealer is discounting lot inventory harder.",
+    chooseLeftWhen: [
+      "Your local Thor Sequence dealer has a sharper out-the-door lot discount than the competing Tellaro dealer across town.",
+      "You prefer the Sequence's specific cabinetry colorway and standard Thule roof rack / patio package on the floorplan you want (20L, 20A, or 20U).",
+      "You find a Sequence already optioned with the SkyBunk pop-top or lithium upgrade at clearance pricing.",
+    ],
+    chooseRightWhen: [
+      "You want the lowest published factory base MSRP in our entire 27-model verified ledger ($140,560+, $10,500 below Sequence).",
+      "You want the exact same 20' 11\" Ram ProMaster 3500 chassis, enclosed wet bath, and optional 4-sleeper SkyBunk pop-top without paying for trim differentiation.",
+      "You plan to invest the $10,500 savings into an aftermarket 460Ah heated lithium bank upgrade.",
+    ],
+  },
+  {
+    slug: "grand-design-lineage-vt-vs-pleasure-way-ontour-22",
+    leftId: "grand-design-lineage-vt",
+    rightId: "pleasure-way-ontour-22",
+    category: "class-b-van",
+    shortLabel: "Grand Design Lineage VT vs. Pleasure-Way Ontour 2.2",
+    eyebrow: "Ford Transit 350HD AWD Class B Rivalry",
+    verdictSummary:
+      "Separated by just $818 at base MSRP ($208,813+ Grand Design Lineage Series VT vs. $207,995+ Pleasure-Way Ontour 2.2), these are the two benchmark Ford Transit AWD Class B vans in North America. Grand Design attacks off-grid capability with an 8.4 kWh 51V Lithionics battery, Fox 2.0 rear shocks, lifted suspension, and 34 gallons of fresh water on a 20' 11\" body, while Pleasure-Way prioritizes hand-fitted Saskatoon luxury cabinetry, a huge private rear wet bath, and a 5-year conversion warranty on a 21' 10\" dual-rear-wheel body.",
+    chooseLeftWhen: [
+      "You want 42% more lithium energy (8.4 kWh 51V Lithionics vs. ~5.9 kWh / 460Ah 12V), 34 gallons of fresh water (+5.8 gal), and factory Fox 2.0 shocks.",
+      "You want a 11-inch shorter 20' 11\" overall length for easier trailhead and street parking.",
+      "You camp off-grid on unpaved Forest Service roads where lifted Transit AWD clearance matters.",
+    ],
+    chooseRightWhen: [
+      "You prioritize ultra-quiet, custom-scribed Canadian cabinetry, a spacious full-width rear wet bath, and a 5-year / 60,000-mile conversion warranty.",
+      "You travel primarily on paved highways and national park loops where dual-rear-wheel (DRW) 11,000-lb GVWR stability shines.",
+      "You prefer a traditional rear-lounge / power-sofa touring coach layout over an overland gear-garage bed.",
+    ],
+  },
+  {
+    slug: "grech-terreno-vs-airstream-interstate-24glx",
+    leftId: "grech-terreno",
+    rightId: "airstream-interstate-24glx",
+    category: "class-b-van",
+    shortLabel: "Grech Terreno vs. Airstream Interstate 24GLX",
+    eyebrow: "Flagship Luxury Sprinter 3500 AWD Touring Coaches",
+    verdictSummary:
+      "At the flagship luxury end of the Mercedes-Benz Sprinter 3500 AWD dual-rear-wheel segment, the Grech Terreno-ion ($290,400+) and Airstream Interstate 24GLX ($312,600+) target discerning pavement and all-weather touring couples. Grech starts $22,200 lower on a 22' 0\" (170\" non-extended) chassis with a massive 16.8 kWh 51V Lithionics battery bank and Timberline 2.0 hydronic heat, whereas Airstream stretches to 24' 9\" (170\" EXT) with iconic aluminum-trimmed lounge seating for up to 9 passengers and a 10.3 kWh lithium bank.",
+    chooseLeftWhen: [
+      "You want 63% more lithium capacity (16.8 kWh 51V Lithionics vs. 10.3 kWh) and a $22,200 lower starting price.",
+      "You prefer the 22' 0\" non-extended 170\" Sprinter wheelbase (2 feet 9 inches shorter than the 24' 9\" Airstream) to avoid tail-swing scraping in steep driveways.",
+      "You want standard VB Air Ride rear air suspension and Timberline 2.0 diesel hydronic heating.",
+    ],
+    chooseRightWhen: [
+      "You want the full 24' 9\" extended Sprinter cabin to entertain or transport up to 7–9 belted day passengers in luxury captain's chairs.",
+      "You value Airstream's iconic resale liquidity and nationwide Five Rivet dealer network.",
+      "You want a slightly lower 9' 9\" published roof height (vs. 10' 1\" on Grech Terreno) under a 10-foot home RV bay.",
+    ],
+  },
+  {
+    slug: "supertramp-paragon-vs-rossmonster-baja",
+    leftId: "supertramp-paragon",
+    rightId: "rossmonster-baja",
+    category: "crossover-truck",
+    shortLabel: "Supertramp Paragon vs. Rossmönster Baja Trail",
+    eyebrow: "Ford F-350 4x4 Bed-Delete Expedition Trucks",
+    verdictSummary:
+      "Both ditch cargo-van sheetmetal altogether for a true two-speed 4x4 heavy-duty pickup chassis with low-range transfer cases and vacuum-infused composite cabins. Supertramp's Paragon ($199,000+ including base Ford F-350 7.3L Godzilla V8 4x4) delivers a fixed full-height 7' 0\" interior cabin at nearly half the price, while Rossmönster's Baja Trail ($384,979+) engineers an actuating hard-sided pop-top that drops to 9' 11\" for low center-of-gravity trail running and packs 1,000Ah (~12.8 kWh) of lithium plus hydronic radiant-floor heating.",
+    chooseLeftWhen: [
+      "You want true Ford F-350 4x4 low-range truck capability with a permanent 7-foot full-height composite cabin for $185,979 less than the Baja Trail.",
+      "You prefer never raising or lowering a roof mechanism in high winds or sub-zero blizzards.",
+      "You plan to scale battery capacity selectively via Supertramp's optional 900Ah lithium upgrade.",
+    ],
+    chooseRightWhen: [
+      "You want a lowered 9' 11\" travel height (low center of gravity off-road + 1-inch clearance margin under a 10-ft door unloaded) from a hard-sided actuating pop-top.",
+      "You want 3.3× the standard lithium power (1,000Ah / ~12.8 kWh vs. 300Ah / ~3.84 kWh base) and hydronic radiant-floor heat included.",
+      "You want a turn-key luxury overland truck with a 5,000W inverter and bespoke Colorado composite finish.",
+    ],
+  },
+  {
+    slug: "rossmonster-baja-vs-storyteller-gxv-hilt",
+    leftId: "rossmonster-baja",
+    rightId: "storyteller-gxv-hilt",
+    category: "crossover-truck",
+    shortLabel: "Rossmönster Baja Trail vs. Storyteller GXV HILT",
+    eyebrow: "Class 3 Pop-Top 4x4 vs. Class 5 Ram 5500 Expedition Rig",
+    verdictSummary:
+      "At the pinnacle of turnkey North American 4x4 expedition vehicles, the Rossmönster Baja Trail ($384,979+) and Storyteller Overland GXV HILT ($505,222+) represent two distinct weight classes. Baja Trail stays on a Class 3 pickup footprint (23' 6\" long × 85\" wide × 9' 11\" lowered roof) that threads tight Colorado shelf roads, while the GXV HILT moves to a 19,500-lb GVWR Class 5 Ram 5500 6.7L Cummins diesel with LiquidSpring smart hydraulic suspension, 120 gallons of fresh water (3× Baja), and a 16.8 kWh M-Power lithium system—requiring a 14-foot commercial bay door.",
+    chooseLeftWhen: [
+      "You drive narrow Rocky Mountain or Pacific Northwest trails where an 85-inch width, 23' 6\" length, and 9' 11\" lowered pop-top go places a 96-inch-wide, 12' 7\"-tall Class 5 truck cannot.",
+      "You want to save $120,243 while still getting 1,000Ah (~12.8 kWh) of lithium, 40 gallons of water, and hydronic radiant floors.",
+      "You store your rig inside a 12-foot RV shop bay rather than a 14-foot commercial/agricultural building.",
+    ],
+    chooseRightWhen: [
+      "You want uncompromising multi-week expedition autonomy: 120 gallons of fresh water (1,001 lbs of water alone!), 16.8 kWh 48V M-Power lithium, and 1,325W of solar.",
+      "You need a 19,500-lb Class 5 Ram 5500 Cummins chassis with LiquidSpring active hydraulic suspension and carbon-Kevlar vacuum-infused walls.",
+      "You have 14-foot bay door clearance (or outdoor storage) for its 29-foot length, 96-inch width, and 12' 7\" height.",
+    ],
+  },
+];
+
+export const COMPARE_MATCHUP_SLUGS: string[] = COMPARE_MATCHUPS.map(
+  (m) => m.slug
+);
+
+export function getCompareMatchup(slug: string): CompareMatchupDef | undefined {
+  return COMPARE_MATCHUPS.find((m) => m.slug === slug);
+}
+
+export function getMatchupsForModel(modelId: string): CompareMatchupDef[] {
+  return COMPARE_MATCHUPS.filter(
+    (m) => m.leftId === modelId || m.rightId === modelId
+  );
+}
+
+function formatUsd(n: number): string {
+  return `$${n.toLocaleString("en-US")}`;
+}
+
+export function buildMatchupAnalysis(
+  matchup: CompareMatchupDef
+): MatchupAnalysis | null {
+  const leftProfile = COMPARE_PROFILES.find((p) => p.van.id === matchup.leftId);
+  const rightProfile = COMPARE_PROFILES.find(
+    (p) => p.van.id === matchup.rightId
+  );
+  if (!leftProfile || !rightProfile) return null;
+
+  const leftTelemetry = getVerifiedTelemetry(matchup.leftId);
+  const rightTelemetry = getVerifiedTelemetry(matchup.rightId);
+  const leftVan = leftProfile.van;
+  const rightVan = rightProfile.van;
+
+  const leftName = formatVanName(leftVan.maker, leftVan.name);
+  const rightName = formatVanName(rightVan.maker, rightVan.name);
+
+  // 1. Price delta
+  const lPrice = leftTelemetry.priceUsd ?? leftVan.priceFrom;
+  const rPrice = rightTelemetry.priceUsd ?? rightVan.priceFrom;
+  const priceDiff = Math.abs(lPrice - rPrice);
+  const cheaperName = lPrice <= rPrice ? leftName : rightName;
+  const pricierName = lPrice <= rPrice ? rightName : leftName;
+  const priceHeadline =
+    priceDiff === 0
+      ? `Tied at ${formatUsd(lPrice)}+`
+      : `${cheaperName} starts ${formatUsd(priceDiff)} lower`;
+  const priceDetail = `${leftName}: ${leftVan.priceRange} vs. ${rightName}: ${rightVan.priceRange} (verified manufacturer base MSRPs before options).`;
+
+  // 2. Fresh water & bathroom delta
+  const lGal = leftTelemetry.freshGal;
+  const rGal = rightTelemetry.freshGal;
+  let waterHeadline = `${leftTelemetry.freshShort} vs. ${rightTelemetry.freshShort}`;
+  if (lGal !== null && rGal !== null) {
+    const galDiff = Math.round((Math.abs(lGal - rGal) + Number.EPSILON) * 10) / 10;
+    if (galDiff === 0) {
+      waterHeadline = `Tied at ${leftTelemetry.freshShort} fresh water`;
+    } else {
+      const moreWaterName = lGal > rGal ? leftName : rightName;
+      waterHeadline = `+${galDiff} gal fresh water on ${moreWaterName}`;
+    }
+  }
+  const waterDetail = `${leftName} carries ${leftTelemetry.freshShort} (${leftVan.bathroom.toLowerCase()}) vs. ${rightName} at ${rightTelemetry.freshShort} (${rightVan.bathroom.toLowerCase()}).`;
+
+  // 3. Battery delta
+  const lKwh = leftTelemetry.batteryKwh;
+  const rKwh = rightTelemetry.batteryKwh;
+  let powerHeadline = `${leftTelemetry.batteryShort} vs. ${rightTelemetry.batteryShort}`;
+  if (lKwh !== null && rKwh !== null) {
+    const kwhDiff =
+      Math.round((Math.abs(lKwh - rKwh) + Number.EPSILON) * 100) / 100;
+    if (kwhDiff === 0) {
+      powerHeadline = `Matched at ~${lKwh} kWh house energy`;
+    } else {
+      const morePowerName = lKwh > rKwh ? leftName : rightName;
+      powerHeadline = `+${kwhDiff} kWh usable power on ${morePowerName}`;
+    }
+  }
+  const powerDetail = `${leftName}: ${leftProfile.specs.houseBattery.text} vs. ${rightName}: ${rightProfile.specs.houseBattery.text}.`;
+
+  // 4. Body dimensions & shop door clearance
+  const dimHeadline = `${leftTelemetry.garageShort} vs. ${rightTelemetry.garageShort}`;
+  const dimDetail = `${leftName} (${VEHICLE_TYPE_LABELS[leftVan.vehicleType]}, width: ${leftProfile.specs.exteriorWidth.text}) vs. ${rightName} (${VEHICLE_TYPE_LABELS[rightVan.vehicleType]}, width: ${rightProfile.specs.exteriorWidth.text}).`;
+
+  const deltas: MatchupDeltaCard[] = [
+    {
+      label: "Starting Price Delta",
+      headline: priceHeadline,
+      detail: priceDetail,
+    },
+    {
+      label: "Fresh Water & Bath",
+      headline: waterHeadline,
+      detail: waterDetail,
+    },
+    {
+      label: "Lithium House Power",
+      headline: powerHeadline,
+      detail: powerDetail,
+    },
+    {
+      label: "Footprint & Door Fit",
+      headline: dimHeadline,
+      detail: dimDetail,
+    },
+  ];
+
+  const deltaHeadline = `${priceHeadline} · ${waterHeadline} · ${powerHeadline}`;
+
+  const coreTitle = `${leftName} vs. ${rightName} (2026): ${leftVan.priceRange} vs. ${rightVan.priceRange} Specs`;
+  const seoTitle = `${coreTitle} | Starry Van`;
+  const seoDescription = `Verified ${leftName} (${leftVan.priceRange}) vs. ${rightName} (${rightVan.priceRange}) comparison: ${priceHeadline.toLowerCase()}, ${leftTelemetry.freshShort} vs. ${rightTelemetry.freshShort} water, ${leftTelemetry.batteryShort} vs. ${rightTelemetry.batteryShort} power, dimensions, and honest trade-offs.`;
+
+  const faqs: MatchupFaq[] = [
+    {
+      question: `How much does the ${leftName} cost compared to the ${rightName}?`,
+      answer: `Based on verified manufacturer pricing, the ${leftName} starts at ${leftVan.priceRange} (${leftVan.msrp}) while the ${rightName} starts at ${rightVan.priceRange} (${rightVan.msrp})—meaning ${cheaperName} has a ${formatUsd(priceDiff)} lower base starting price than ${pricierName} before dealer options, freight, or aftermarket suspension and lithium upgrades.`,
+    },
+    {
+      question: `Which has more fresh water and a better bathroom: ${leftName} or ${rightName}?`,
+      answer: `For fresh water, the ${leftName} holds ${leftProfile.specs.freshWater.text} (gray: ${leftProfile.specs.grayWater.text}) and features a ${leftProfile.specs.bathroomAndToilet.text.toLowerCase()} (${leftProfile.specs.wasteCapacity.text}), whereas the ${rightName} holds ${rightProfile.specs.freshWater.text} (gray: ${rightProfile.specs.grayWater.text}) with a ${rightProfile.specs.bathroomAndToilet.text.toLowerCase()} (${rightProfile.specs.wasteCapacity.text}).`,
+    },
+    {
+      question: `How do off-grid lithium battery and inverter specs compare between the ${leftName} and ${rightName}?`,
+      answer: `The ${leftName} ships with ${leftProfile.specs.houseBattery.text} and a ${leftProfile.specs.inverter.text} inverter (${leftProfile.specs.solarAndCharging.text}). The ${rightName} ships with ${rightProfile.specs.houseBattery.text} and a ${rightProfile.specs.inverter.text} inverter (${rightProfile.specs.solarAndCharging.text}).`,
+    },
+    {
+      question: `What are the chassis, drivetrain, and GVWR differences between the ${leftName} and ${rightName}?`,
+      answer: `The ${leftName} is built on the ${leftProfile.specs.chassis.text} chassis with ${leftProfile.specs.drivetrain.text} and a GVWR of ${leftProfile.specs.gvwr.text} (off-road rating: ${leftVan.offRoadCapability}). The ${rightName} rides on the ${rightProfile.specs.chassis.text} chassis with ${rightProfile.specs.drivetrain.text} and a GVWR of ${rightProfile.specs.gvwr.text} (off-road rating: ${rightVan.offRoadCapability}).`,
+    },
+    {
+      question: `Will the ${leftName} or ${rightName} fit in a residential garage or 12-foot RV shop door?`,
+      answer: `Neither fits a standard 7-to-8-foot residential garage door. The ${leftName} measures ${leftProfile.specs.exteriorLength.text} long, ${leftProfile.specs.exteriorWidth.text} wide, and ${leftProfile.specs.exteriorHeight.text} tall, while the ${rightName} measures ${rightProfile.specs.exteriorLength.text} long, ${rightProfile.specs.exteriorWidth.text} wide, and ${rightProfile.specs.exteriorHeight.text} tall. Always verify loaded roof height including A/C shrouds and racks against a 12-foot RV bay door (or a 14-foot commercial bay door for 12-foot-7-inch Class 5 expedition trucks).`,
+    },
+  ];
+
+  return {
+    matchup,
+    leftProfile,
+    rightProfile,
+    leftTelemetry,
+    rightTelemetry,
+    leftName,
+    rightName,
+    seoTitle,
+    webPageName: coreTitle,
+    seoDescription,
+    deltaHeadline,
+    deltas,
+    faqs,
+  };
+}

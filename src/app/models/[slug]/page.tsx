@@ -27,6 +27,12 @@ import {
   SpecPillRow,
   getVerifiedTelemetry,
 } from "@/components/SpecTelemetry";
+import CopySpecReceiptButton from "@/components/CopySpecReceiptButton";
+import {
+  buildModelSeoMeta,
+  buildModelSpecReceipt,
+} from "@/lib/spec-receipt";
+import { getMatchupsForModel } from "@/lib/compare-matchups";
 
 /** Cleared model-specific photography/graphics on disk for OpenGraph & JSON-LD image metadata. */
 const MODEL_CLEARED_PHOTOS: Record<string, { src: string; alt: string }> = {
@@ -59,10 +65,15 @@ export async function generateMetadata({
   if (!content || !van) return {};
   const clearedPhoto = MODEL_CLEARED_PHOTOS[slug];
   const displayName = formatVanName(van.maker, van.name);
+  const seoMeta = buildModelSeoMeta(slug);
 
   return buildPageMetadata({
-    title: `${displayName} (${content.ledger.modelYear}): Price, Specs & Trade-Offs | Starry Van`,
-    description: `${displayName} model guide: verified starting price (${van.priceRange}), full manufacturer specification ledger, water and battery capacities, strengths, and honest trade-offs.`,
+    title:
+      seoMeta?.title ??
+      `${displayName} (${content.ledger.modelYear}): Price, Specs & Trade-Offs | Starry Van`,
+    description:
+      seoMeta?.description ??
+      `${displayName} model guide: verified starting price (${van.priceRange}), full manufacturer specification ledger, water and battery capacities, strengths, and honest trade-offs.`,
     path: `/models/${slug}`,
     image: clearedPhoto?.src ?? "/images/chassis-comparison.png",
     imageAlt:
@@ -153,6 +164,9 @@ export default async function ModelPage({
     .replace(/^-|-$/g, "")}`;
   const isCrossoverTruck = van.vehicleType === "crossover-truck";
   const displayName = formatVanName(van.maker, van.name);
+  const seoMeta = buildModelSeoMeta(slug);
+  const specReceipt = buildModelSpecReceipt(slug);
+  const modelMatchups = getMatchupsForModel(slug);
   const manufacturerUrl = van.sourceUrl;
   const clearedPhoto = MODEL_CLEARED_PHOTOS[slug];
   const ogImgUrl = absoluteImageUrl(
@@ -222,7 +236,9 @@ export default async function ModelPage({
       "@type": "WebPage",
       "@id": `${pageUrl}#webpage`,
       url: pageUrl,
-      name: `${displayName} (${ledger.modelYear}): Price, Specs & Trade-Offs`,
+      name:
+        seoMeta?.webPageName ??
+        `${displayName} (${ledger.modelYear}): Price, Specs & Trade-Offs`,
       description: stripInlineMarkdown(content.intro),
       isPartOf: websiteRef,
       primaryImageOfPage: {
@@ -252,6 +268,11 @@ export default async function ModelPage({
             "@id": offerId,
             price: startingPrice,
             priceCurrency: "USD",
+            availability:
+              van.orderStatus === "production-hiatus"
+                ? "https://schema.org/OutOfStock"
+                : "https://schema.org/InStock",
+            itemCondition: "https://schema.org/NewCondition",
             url: priceSourceUrl,
           },
         ]
@@ -392,14 +413,25 @@ export default async function ModelPage({
 
                 <div className="flex flex-wrap gap-3">
                   <Link
-                    href={`/compare?vans=${slug},${comparePartner}`}
+                    href={
+                      modelMatchups[0]
+                        ? `/compare/${modelMatchups[0].slug}`
+                        : `/compare?vans=${slug},${comparePartner}`
+                    }
                     className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors"
                   >
                     Compare Side-by-Side &rarr;
                   </Link>
+                  <CopySpecReceiptButton receiptText={specReceipt} />
+                  <Link
+                    href={`/systems/payload-calculator?model=${slug}`}
+                    className="px-4 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 hover:border-earth-500 text-sand-200 rounded-lg transition-colors"
+                  >
+                    Payload &amp; Water Weight
+                  </Link>
                   <Link
                     href={`/for-sale?model=${slug}#buyer-alert`}
-                    className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-sand-200 rounded-lg transition-colors"
+                    className="px-4 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-sand-200 rounded-lg transition-colors"
                   >
                     Set Buyer Alert
                   </Link>
@@ -731,22 +763,42 @@ export default async function ModelPage({
 
           <div className="bg-charcoal-800 border border-charcoal-600 rounded-xl p-6 mb-12">
             <p className="font-display font-bold text-xs tracking-[0.2em] uppercase text-earth-400 mb-2">
-              Head-to-Head Spec Matrix
+              Head-to-Head Spec Matrix &amp; Payload Math
             </p>
             <h3 className="font-display font-black text-xl text-sand-100 mb-2">
-              Compare the {van.name} against any rival side by side.
+              Compare the {van.name} against top rivals side by side.
             </h3>
             <p className="text-sand-300 text-sm mb-4">
-              Load the {van.maker} {van.name} into our interactive spec engine
-              to compare water capacity, lithium kWh, toilet setup, and winter
-              equipment against 1 or 2 competitors.
+              Open a verified head-to-head spec dossier, test real passenger + full
+              water-tank payload margins, or load any 2–3 models into our interactive
+              matrix.
             </p>
+            {modelMatchups.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+                {modelMatchups.map((m) => (
+                  <Link
+                    key={m.slug}
+                    href={`/compare/${m.slug}`}
+                    className="flex items-center justify-between gap-2 bg-charcoal-900 border border-charcoal-700 hover:border-earth-500 rounded-lg px-3.5 py-2.5 text-xs font-display font-bold text-sand-100 hover:text-earth-300 transition-colors"
+                  >
+                    <span>{m.shortLabel}</span>
+                    <span className="text-earth-400 shrink-0">&rarr;</span>
+                  </Link>
+                ))}
+              </div>
+            )}
             <div className="flex flex-wrap gap-3">
               <Link
                 href={`/compare?vans=${slug},${comparePartner}`}
                 className="inline-block px-6 py-3 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
               >
-                Compare {van.name} Side-by-Side &rarr;
+                Interactive 3-Rig Matrix &rarr;
+              </Link>
+              <Link
+                href={`/systems/payload-calculator?model=${slug}`}
+                className="inline-block px-6 py-3 font-display font-bold text-xs tracking-wider uppercase border border-charcoal-600 hover:border-earth-500 text-sand-200 hover:text-earth-300 rounded transition-colors"
+              >
+                Check {van.name} Payload &amp; Water Weight
               </Link>
               <Link
                 href="/find-my-van"

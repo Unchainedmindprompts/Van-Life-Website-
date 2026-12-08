@@ -16,6 +16,12 @@ import {
   calculateSuspensionPlan,
 } from "../src/lib/suspension-kits.ts";
 import {
+  PAYLOAD_PROFILES,
+  PAYLOAD_FAQS,
+  PAYLOAD_CITATIONS,
+  calculatePayloadPlan,
+} from "../src/lib/payload-calculator.ts";
+import {
   PARTNER_LINKS,
   getPartnerLinkProps,
 } from "../src/lib/partner-links.ts";
@@ -345,4 +351,81 @@ test("/systems/van-suspension renders 200 Markdown mirror and prerendered HTML p
     assert.equal(entry.item.offers["@type"], "AggregateOffer");
     assert.equal(entry.item.offers.priceCurrency, "USD");
   }
+});
+
+test("Payload & Wet-Weight Calculator verifies 27 models, 8.34 lbs/gal water math, published OCCC, and safe vs overweight plans", (t) => {
+  assert.equal(PAYLOAD_PROFILES.length, 27);
+  assert.equal(PAYLOAD_FAQS.length, 6);
+  assert.ok(PAYLOAD_CITATIONS.length >= 5);
+
+  const aeon = PAYLOAD_PROFILES.find((p) => p.id === "aeonrv");
+  assert.ok(aeon);
+  assert.equal(aeon.publishedOcccLbs, 1550);
+  assert.equal(aeon.fullFreshWaterLbs, 492); // 59 * 8.34 = 492.06 -> 492
+
+  const hilt = PAYLOAD_PROFILES.find((p) => p.id === "storyteller-gxv-hilt");
+  assert.ok(hilt);
+  assert.equal(hilt.gvwrLbs, 19500);
+  assert.equal(hilt.fullFreshWaterLbs, 1001); // 120 * 8.34 = 1000.8 -> 1001
+
+  // Unpublished GVWR models remain transparently null (never fabricated)
+  const paragon = PAYLOAD_PROFILES.find((p) => p.id === "supertramp-paragon");
+  assert.ok(paragon);
+  assert.equal(paragon.gvwrLbs, null);
+
+  // Overweight scenario: 4 adults + 100% water + 2 e-bikes + gear on Sprinter 2500 AWD
+  const overloadedSprinter = calculatePayloadPlan({
+    modelId: "storyteller-overland-mode",
+    doorStickerOcccLbs: 1100,
+    adultsCount: 4,
+    avgAdultWeightLbs: 185,
+    kidsAndPetsLbs: 0,
+    waterFillPct: 100, // 37 gal = 309 lbs
+    gearFoodToolsLbs: 220,
+    bikesRackTongueLbs: 150,
+    aftermarketUpfitsLbs: 0,
+  });
+  assert.equal(overloadedSprinter.status, "overweight");
+  assert.ok(overloadedSprinter.remainingMarginLbs < 0);
+
+  // Safe scenario: 2 adults + 50% water on AEONrv
+  const safeAeon = calculatePayloadPlan({
+    modelId: "aeonrv",
+    adultsCount: 2,
+    avgAdultWeightLbs: 180,
+    kidsAndPetsLbs: 55,
+    waterFillPct: 50,
+    gearFoodToolsLbs: 200,
+    bikesRackTongueLbs: 0,
+    aftermarketUpfitsLbs: 0,
+  });
+  assert.equal(safeAeon.status, "safe");
+  assert.ok(safeAeon.remainingMarginLbs > 400);
+
+  // Markdown mirror check
+  const md = renderMarkdownForPath("/systems/payload-calculator");
+  assert.equal(md.status, 200);
+  assert.match(md.body, /\| Model \| Chassis & Drive \| Verified GVWR \|/);
+  assert.ok(md.body.includes("49 CFR § 571.110"));
+
+  const htmlPath = path.join(
+    ROOT,
+    ".next/server/app/systems/payload-calculator.html"
+  );
+  if (!fs.existsSync(htmlPath)) {
+    t.skip("payload-calculator built HTML not present yet");
+    return;
+  }
+
+  const html = fs.readFileSync(htmlPath, "utf8");
+  const ldMatch = html.match(
+    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/
+  );
+  assert.ok(ldMatch, "payload-calculator.html missing JSON-LD");
+  const parsed = JSON.parse(ldMatch[1]);
+  const orgNodes = parsed["@graph"].filter(
+    (n) => n["@type"] === "Organization"
+  );
+  assert.equal(orgNodes.length, 1);
+  assert.equal(orgNodes[0]["@id"], ORGANIZATION_ID);
 });

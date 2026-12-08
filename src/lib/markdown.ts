@@ -6,8 +6,21 @@
  */
 
 import { BUSINESS, ORIGIN } from "./business";
-import { vans, VEHICLE_TYPE_LABELS } from "./vans";
+import { formatVanName, vans, VEHICLE_TYPE_LABELS } from "./vans";
 import { getModelPage, MODEL_PAGE_SLUGS } from "./model-pages";
+import { COMPARE_SPEC_GROUPS } from "./compare-data";
+import {
+  buildMatchupAnalysis,
+  COMPARE_MATCHUPS,
+  getCompareMatchup,
+} from "./compare-matchups";
+import { buildModelSeoMeta } from "./spec-receipt";
+import {
+  FRESH_WATER_LBS_PER_GAL,
+  PAYLOAD_CITATIONS,
+  PAYLOAD_FAQS,
+  PAYLOAD_PROFILES,
+} from "./payload-calculator";
 import { MARKET, MODEL_COUNT, BRAND_COUNT, VERIFIED_COUNT } from "./market";
 import { steps } from "./quiz";
 import { posts } from "./posts";
@@ -274,10 +287,10 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           "",
           `${BUSINESS.description}`,
           "",
-          `## Verified Class B Model Guides (${vans.length} Models)`,
+          `## Verified Class B & 4x4 Crossover Model Guides (${vans.length} Models)`,
           ...vans.map(
             (v) =>
-              `- **[${v.maker} ${v.name}](${ORIGIN}/models/${v.id}):** ${v.priceRange} · ${v.chassis} · ${v.drive} · Sleeps ${v.sleepsDisplay} · ${v.bathroom} · ${v.winterRating}`
+              `- **[${formatVanName(v.maker, v.name)}](${ORIGIN}/models/${v.id}):** ${v.priceRange} · ${v.chassis} · ${v.drive} · Sleeps ${v.sleepsDisplay} · ${v.bathroom} · ${v.winterRating}`
           ),
           "",
           "## Editorial Verification Rules",
@@ -296,24 +309,97 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
       body: frontmatter(
         {
           title:
-            "Compare Class B Camper Vans Side-by-Side (2026–2027 Specs) | Starry Van",
-          description: `Side-by-side specification comparison across all ${vans.length} manufacturer-verified Class B camper vans.`,
+            "Compare Class B Vans & 4x4 Expedition Crossovers (2026–2027 Specs) | Starry Van",
+          description: `Side-by-side specification comparison across all ${vans.length} manufacturer-verified Class B camper vans and 4x4 crossovers.`,
           canonical: `${ORIGIN}/compare`,
         },
         [
-          "# Compare Class B Camper Vans Side-by-Side",
+          "# Compare Class B Vans & 4x4 Crossovers Side-by-Side",
           "",
           `Interactive URL format for human browsers: \`${ORIGIN}/compare?vans=winnebago-revel,storyteller-overland-mode\` (supports 2 or 3 model slugs separated by commas, plus an interactive 20-year RV payment and aftermarket upfit-tax calculator).`,
+          "",
+          `## 12 Dedicated Head-to-Head Matchup Dossiers`,
+          ...COMPARE_MATCHUPS.map(
+            (m) =>
+              `- **[${m.shortLabel}](${ORIGIN}/compare/${m.slug})** (*${m.eyebrow}*)`
+          ),
           "",
           `## All ${vans.length} Manufacturer-Verified Models Summary`,
           ...vans.map(
             (v) =>
-              `### [${v.maker} ${v.name}](${ORIGIN}/models/${v.id})\n- **Starting Price:** ${v.msrp} (${v.priceNote})\n- **Chassis & Drive:** ${v.chassis} · ${v.drive} (Off-road: ${v.offRoadCapability})\n- **Sleeps & Bath:** Sleeps ${v.sleepsDisplay} · ${v.bathroom}\n- **Cold-Weather Rating:** ${v.winterRating} — ${v.winterNote}\n- **Strengths:** ${v.highlights.join("; ")}\n- **Trade-Offs:** ${v.considerations.join("; ")}\n`
+              `### [${formatVanName(v.maker, v.name)}](${ORIGIN}/models/${v.id})\n- **Starting Price:** ${v.msrp} (${v.priceNote})\n- **Chassis & Drive:** ${v.chassis} · ${v.drive} (Off-road: ${v.offRoadCapability})\n- **Sleeps & Bath:** Sleeps ${v.sleepsDisplay} · ${v.bathroom}\n- **Cold-Weather Rating:** ${v.winterRating} — ${v.winterNote}\n- **Strengths:** ${v.highlights.join("; ")}\n- **Trade-Offs:** ${v.considerations.join("; ")}\n`
           ),
           nextStepFooter(),
         ].join("\n")
       ),
     };
+  }
+
+  // 2b. /compare/[matchup]
+  if (pathname.startsWith("/compare/")) {
+    const matchupSlug = pathname.slice("/compare/".length);
+    const def = getCompareMatchup(matchupSlug);
+    const analysis = def ? buildMatchupAnalysis(def) : null;
+    if (def && analysis) {
+      const { leftProfile, rightProfile, leftName, rightName, deltas, faqs } =
+        analysis;
+      const escapeCell = (val: string) =>
+        val.replace(/\|/g, "\\|").replace(/\r?\n/g, " ").trim();
+
+      const tableBlocks = COMPARE_SPEC_GROUPS.flatMap((group) => [
+        `### ${group.title}`,
+        "",
+        `| Specification | ${escapeCell(leftName)} | ${escapeCell(rightName)} |`,
+        "| --- | --- | --- |",
+        ...group.rows.map((row) => {
+          const l = leftProfile.specs[row.key];
+          const r = rightProfile.specs[row.key];
+          return `| ${escapeCell(row.label)} | ${escapeCell(l.text)}${l.subtext ? ` *(${escapeCell(l.subtext)})*` : ""} | ${escapeCell(r.text)}${r.subtext ? ` *(${escapeCell(r.subtext)})*` : ""} |`;
+        }),
+        "",
+      ]);
+
+      return {
+        status: 200,
+        body: frontmatter(
+          {
+            title: analysis.seoTitle,
+            description: analysis.seoDescription,
+            canonical: `${ORIGIN}/compare/${matchupSlug}`,
+          },
+          [
+            `# ${leftName} vs. ${rightName}`,
+            "",
+            `*${def.eyebrow} · Primary-Source Verified Head-to-Head Dossier*`,
+            "",
+            def.verdictSummary,
+            "",
+            "## Key Verified Spec Deltas",
+            ...deltas.map(
+              (d) => `- **${d.label} — ${d.headline}:** ${d.detail}`
+            ),
+            "",
+            `## Choose ${leftName} (${leftProfile.van.priceRange}) When`,
+            ...def.chooseLeftWhen.map((item) => `- ${item}`),
+            "",
+            `## Choose ${rightName} (${rightProfile.van.priceRange}) When`,
+            ...def.chooseRightWhen.map((item) => `- ${item}`),
+            "",
+            "## Full Side-by-Side Specification Table",
+            "",
+            ...tableBlocks,
+            "## Frequently Asked Questions",
+            ...faqs.flatMap((f) => [`### ${f.question}`, "", f.answer, ""]),
+            "## Primary Manufacturer Dossiers",
+            `- **[${leftName} Full Dossier](${ORIGIN}/models/${leftProfile.van.id})** ([Official ${leftProfile.van.maker} Source](${leftProfile.van.sourceUrl}))`,
+            `- **[${rightName} Full Dossier](${ORIGIN}/models/${rightProfile.van.id})** ([Official ${rightProfile.van.maker} Source](${rightProfile.van.sourceUrl}))`,
+            `- **[Payload & Water Weight Calculator](${ORIGIN}/systems/payload-calculator?model=${leftProfile.van.id})**`,
+            "",
+            nextStepFooter(),
+          ].join("\n")
+        ),
+      };
+    }
   }
 
   // 3. /market
@@ -518,16 +604,23 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
             ]
           : [];
 
+      const displayName = formatVanName(van.maker, van.name);
+      const seoMeta = buildModelSeoMeta(slug);
+
       return {
         status: 200,
         body: frontmatter(
           {
-            title: `${van.maker} ${van.name} (${content.ledger.modelYear}): Price, Specs & Trade-Offs | Starry Van`,
-            description: `${van.maker} ${van.name} verified starting price (${van.priceRange}), full manufacturer specification ledger, strengths, and trade-offs.`,
+            title:
+              seoMeta?.title ??
+              `${displayName} (${content.ledger.modelYear}): Price, Specs & Trade-Offs | Starry Van`,
+            description:
+              seoMeta?.description ??
+              `${displayName} verified starting price (${van.priceRange}), full manufacturer specification ledger, strengths, and trade-offs.`,
             canonical: `${ORIGIN}/models/${slug}`,
           },
           [
-            `# ${van.maker} ${van.name} (${content.ledger.modelYear})`,
+            `# ${displayName} (${content.ledger.modelYear})`,
             "",
             `*${VEHICLE_TYPE_LABELS[van.vehicleType]} · ${content.tagline}*`,
             ...(van.orderStatus === "production-hiatus" && van.orderStatusNote
@@ -850,6 +943,7 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           "## Flagship Interactive Hardware Ledgers",
           `- **[Verified 48V & 12V Off-Grid Power Kits Ledger](${ORIGIN}/systems/off-grid-power-kits):** Side-by-side specification matrix and interactive load calculator comparing ${POWER_KITS.length} verified kits (EcoFlow Gen 2 5kWh & 15kWh, BLUETTI RV5 48V, Victron MultiPlus-II 48V + Epoch 100Ah, Epoch 12V 460Ah, and Battle Born GC3 270Ah heated).`,
           `- **[Verified Van Suspension, Anti-Sway & Wheel Upgrades Ledger](${ORIGIN}/systems/van-suspension):** Founder's 2013 Sprinter 3500 EXT Sportsmobile case study, interactive Sway/Sag Matcher, and ${SUSPENSION_KITS.length} verified upgrade paths (Agile Offroad Bilstein/Fox 2.5 & RIP Kit, Van Compass Stage 4.3 & Topo 2.0, SumoSprings, and Method 901/703 van wheels).`,
+          `- **[Real Camper Van Payload (OCCC), GVWR & Fresh Water Weight Calculator](${ORIGIN}/systems/payload-calculator):** Interactive 49 CFR § 571.110 OCCC payload audit across all ${PAYLOAD_PROFILES.length} verified Class B vans and 4x4 crossovers—calculating passenger loads, full fresh water at ${FRESH_WATER_LBS_PER_GAL} lbs/gal, e-bikes, and aftermarket armor.`,
           "",
           "## Core Subsystem Engineering Guides",
           `- **[Winter & Hydronic Heating Systems](${ORIGIN}/blog/best-class-b-vans-for-winter):** Timberline & Rixen hydronic heat, heated tanks, and four-season hardware across 19 verified Class B vans.`,
@@ -981,6 +1075,49 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           "## Primary Manufacturer Spec Sheets & Citations",
           "",
           ...SUSPENSION_CITATIONS.map((c) => `- [${c.name}](${c.url})`),
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 19. /systems/payload-calculator
+  if (pathname === "/systems/payload-calculator") {
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "Camper Van Payload (OCCC), GVWR & Fresh Water Weight Calculator (2026–2027) | Starry Van",
+          description:
+            "Interactive Class B camper van and 4x4 Class C crossover payload (OCCC) calculator across 27 verified models: passenger weight, fresh water at 8.34 lbs/gal, e-bikes, and federal 49 CFR § 571.110 OCCC rules.",
+          canonical: `${ORIGIN}/systems/payload-calculator`,
+        },
+        [
+          "# Real Camper Van Payload (OCCC), GVWR & Wet-Weight Calculator",
+          "",
+          `Interactive weight-budgeting ledger across all ${PAYLOAD_PROFILES.length} manufacturer-verified Class B camper vans and zero-slide 4x4 crossovers. Under federal 49 CFR § 571.110 / RVIA rules, the yellow driver-door OCCC sticker already includes a full chassis fuel tank, while fresh water (${FRESH_WATER_LBS_PER_GAL} lbs/gal), passengers, dogs, e-bikes, and post-factory armor subtract directly from OCCC.`,
+          "",
+          `## All ${PAYLOAD_PROFILES.length} Verified Models — GVWR, Full Water Weight & OEM OCCC Disclosure`,
+          "",
+          "| Model | Chassis & Drive | Verified GVWR | 100% Fresh Water Weight | OEM Payload (OCCC) Disclosure |",
+          "| --- | --- | --- | --- | --- |",
+          ...PAYLOAD_PROFILES.map(
+            (p) =>
+              `| [${p.displayName}](${ORIGIN}/models/${p.id}) | ${p.chassis} · ${p.drive} | ${p.gvwrDisplay} | ${p.freshWaterGal !== null ? `${p.fullFreshWaterLbs} lbs (${p.freshWaterDisplay})` : "Not published"} | ${p.publishedOcccNote ?? `VIN yellow sticker only (calc baseline ~${p.defaultStickerOcccLbs.toLocaleString("en-US")} lbs)`} |`
+          ),
+          "",
+          "## Frequently Asked Questions",
+          ...PAYLOAD_FAQS.flatMap((f) => [
+            `### ${f.question}`,
+            "",
+            f.answer,
+            "",
+          ]),
+          "## Primary Federal Standards & Manufacturer Chassis Citations",
+          "",
+          ...PAYLOAD_CITATIONS.map((c) => `- [${c.name}](${c.url})`),
           "",
           nextStepFooter(),
         ].join("\n")
