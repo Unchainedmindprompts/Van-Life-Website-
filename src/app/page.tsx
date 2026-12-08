@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { formatVanName, vans } from "@/lib/vans";
 import { MODEL_COUNT } from "@/lib/market";
 import { getModelPage } from "@/lib/model-pages";
+import { posts } from "@/lib/posts";
 import { BUSINESS, ORIGIN } from "@/lib/business";
 import {
   buildPageGraph,
@@ -70,6 +71,44 @@ const classBCount = vans.filter((v) => v.vehicleType === "class-b-van").length;
 const classCCount = vans.filter(
   (v) => v.vehicleType === "crossover-truck"
 ).length;
+
+const FLAGSHIP_GUIDE_SLUGS = [
+  "promaster-vs-sprinter-vs-transit-class-b",
+  "best-transit-based-class-b-vans",
+  "class-b-van-bathrooms-wet-bath-dry-bath",
+  "field-van-vs-sportsmobile",
+];
+
+const flagshipGuides = FLAGSHIP_GUIDE_SLUGS.map((slug) =>
+  posts.find((p) => p.slug === slug)
+).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const ENGINEERING_TOOLS = [
+  {
+    badge: "27-Model OCCC Audit",
+    title: "Real Payload & Water-Weight Calculator",
+    summary:
+      "Test 2-to-4 passengers, dogs, hitch e-bikes, and full fresh water at 8.34 lbs/gal against verified 9,050–19,500 lb GVWR ceilings before placing a deposit.",
+    href: "/systems/payload-calculator",
+    cta: "Run Payload Math",
+  },
+  {
+    badge: "6 Verified Kits · A/C Sizer",
+    title: "48V Off-Grid Power & Rooftop A/C Sizer",
+    summary:
+      "Size real overnight rooftop A/C, Starlink, and induction draw—comparing EcoFlow Gen 2, BLUETTI RV5, Victron MultiPlus-II + Epoch, and Battle Born.",
+    href: "/systems/off-grid-power-kits",
+    cta: "Size Battery Bank",
+  },
+  {
+    badge: "Founder Sprinter Tested",
+    title: "Van Suspension & Anti-Sway Matcher",
+    summary:
+      "Eliminate semi-truck crosswind push, driveway rocking, and rear leaf sag across Agile Offroad, Van Compass Stage 4.3 / Topo 2.0, and SumoSprings.",
+    href: "/systems/van-suspension",
+    cta: "Match Your Chassis",
+  },
+] as const;
 
 const jsonLd = buildPageGraph([
   {
@@ -328,8 +367,9 @@ export default function HomePage() {
                 Owner-Led Field Guides
               </h3>
               <p className="text-charcoal-700 text-sm leading-relaxed flex-1 mb-5">
-                Garage door &amp; shop depth math, 51V lithium runtime tables,
-                NHTSA used-van recall checks, and zero sponsored fluff.
+                Sprinter vs. Transit vs. ProMaster, 51V lithium runtime tables,
+                wet-bath vs. dry-bath breakdowns, and NHTSA used-van recall
+                checks.
               </p>
               <span className="text-xs font-display font-bold tracking-wider uppercase text-earth-800 group-hover:text-earth-900">
                 Read the Guides &rarr;
@@ -542,126 +582,105 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── Band 4: Warm Sunlit Sand 4K Sprinter RV Garage Fit-Test Spotlight ─── */}
+      {/* ─── Band 4: Interactive Engineering Calculators + Top 4 Most-Searched Guides ─── */}
       <section className="py-20 px-6 bg-sand-100 text-charcoal-950 border-b border-sand-300">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left: 4K Primary Fit-Test Photo + High-Lift Track Thumbnail */}
-          <div className="lg:col-span-7 space-y-3">
-            <Link
-              href="/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth"
-              className="group block relative aspect-[16/10] rounded-2xl overflow-hidden border border-sand-300 shadow-md bg-charcoal-900"
-            >
-              <Image
-                src="/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test.webp"
-                alt="Mark Abplanalp's 24 ft 2 in 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile centered inside a 12-foot residential RV shop bay"
-                fill
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
-              />
-              <div className="absolute top-3 left-3 rounded-full bg-charcoal-950/85 border border-charcoal-700 px-3 py-1 font-display text-[10px] font-bold tracking-widest uppercase text-earth-300">
-                Dec 1, 2026 Tape-Measure Field Test · 4K Nikon Z8
-              </div>
-            </Link>
-
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-white border border-sand-300 rounded-xl p-3 shadow-xs">
-              <div className="sm:col-span-4 relative aspect-[16/10] rounded-lg overflow-hidden bg-charcoal-900">
-                <Image
-                  src="/images/garage-fit-test/high-lift-rv-door-tracks-sprinter-ac-clearance.webp"
-                  alt="High-lift RV garage door tracks clearing the rooftop air conditioner shroud on a high-roof Sprinter camper van"
-                  fill
-                  sizes="(max-width: 640px) 100vw, 220px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="sm:col-span-8 px-1">
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 mb-0.5">
-                  Overhead Track Trap Verified
-                </p>
-                <p className="text-xs text-charcoal-800 leading-relaxed">
-                  Why standard horizontal garage tracks clip rooftop A/C shrouds
-                  even behind tall doors—and how{" "}
-                  <strong className="text-charcoal-950">
-                    high-lift ceiling tracks + jackshaft openers
-                  </strong>{" "}
-                  preserve full clearance.
-                </p>
-              </div>
-            </div>
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <p className="font-display text-xs font-bold tracking-[0.28em] uppercase text-earth-800 mb-3">
+              Proprietary Calculators &amp; Flagship Buying Guides
+            </p>
+            <h2 className="font-display font-black text-3xl md:text-5xl text-charcoal-950 leading-tight mb-4">
+              Size the Physics First. Skip the Brochure Spin.
+            </h2>
+            <p className="text-charcoal-800 text-base md:text-lg leading-relaxed">
+              Run real passenger and water payload, overnight 48V air-conditioning
+              draw, and crosswind suspension math—then read our most-searched
+              chassis, bathroom, and custom builder breakdowns.
+            </p>
           </div>
 
-          {/* Right: Editorial Copy + Tape-Measure Stat Chips */}
-          <div className="lg:col-span-5">
-            <p className="font-display text-xs font-bold tracking-[0.28em] uppercase text-earth-800 mb-3">
-              Firsthand Owner Measurement Report
-            </p>
-            <h2 className="font-display font-black text-3xl md:text-4xl text-charcoal-950 leading-tight mb-4">
-              Will a Class B Camper Van Actually Fit in Your Garage or RV Shop?
-            </h2>
-            <p className="text-charcoal-800 text-base leading-relaxed mb-6">
-              Standard 7-ft and 8-ft home doors block every high-roof Class B on
-              sale, 10-ft doors leave razor-thin margin on sloped aprons, and
-              nominal &ldquo;30-foot&rdquo; RV bays lose over 3.5 feet to stem
-              walls and door tracks. We backed our{" "}
-              <strong className="text-charcoal-950">
-                24&apos; 2&quot; Sprinter 170 EXT Sportsmobile
-              </strong>{" "}
-              into two new residential RV bays with a tape measure to verify the
-              real numbers.
-            </p>
+          {/* Row 1: 3 Proprietary Interactive Engineering Calculators */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-12">
+            {ENGINEERING_TOOLS.map((tool) => (
+              <Link
+                key={tool.href}
+                href={tool.href}
+                className="group bg-white border border-sand-300 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-earth-600 transition-all"
+              >
+                <div>
+                  <span className="inline-block font-display text-[10px] font-bold tracking-[0.2em] uppercase bg-charcoal-950 text-earth-300 px-2.5 py-1 rounded mb-4">
+                    {tool.badge}
+                  </span>
+                  <h3 className="font-display font-black text-xl text-charcoal-950 group-hover:text-earth-800 transition-colors leading-snug mb-2.5">
+                    {tool.title}
+                  </h3>
+                  <p className="text-sm text-charcoal-700 leading-relaxed mb-5">
+                    {tool.summary}
+                  </p>
+                </div>
+                <span className="font-display font-bold text-xs tracking-wider uppercase text-earth-800 group-hover:text-earth-900">
+                  {tool.cta} &rarr;
+                </span>
+              </Link>
+            ))}
+          </div>
 
-            <div className="grid grid-cols-2 gap-3 mb-7">
-              <div className="bg-white border border-sand-300 rounded-xl p-3.5 shadow-xs">
-                <span className="block font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 mb-0.5">
-                  Tested Bay Depths
-                </span>
-                <span className="font-display font-black text-lg text-charcoal-950">
-                  35&apos;0&quot; vs. 26&apos;5&quot;
-                </span>
-                <span className="block text-[11px] text-charcoal-600">
-                  Clear interior wall-to-door
-                </span>
+          {/* Row 2: Top 4 Most-Searched Flagship Buyer Guides */}
+          <div className="bg-white border border-sand-300 rounded-2xl p-6 sm:p-8 shadow-sm">
+            <div className="flex flex-wrap items-end justify-between gap-4 mb-6 pb-4 border-b border-sand-200">
+              <div>
+                <p className="font-display text-[11px] font-bold tracking-[0.22em] uppercase text-earth-800 mb-1">
+                  Most-Read Editorial Deep Dives
+                </p>
+                <h3 className="font-display font-black text-2xl text-charcoal-950">
+                  Start With Our 4 Core Decision Guides
+                </h3>
               </div>
-              <div className="bg-white border border-sand-300 rounded-xl p-3.5 shadow-xs">
-                <span className="block font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 mb-0.5">
-                  Verified Door Spec
-                </span>
-                <span className="font-display font-black text-lg text-charcoal-950">
-                  12-Ft (144&quot;)
-                </span>
-                <span className="block text-[11px] text-charcoal-600">
-                  Zero apron breakover stress
-                </span>
-              </div>
-              <div className="bg-white border border-sand-300 rounded-xl p-3.5 shadow-xs">
-                <span className="block font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 mb-0.5">
-                  Rig Bumper Length
-                </span>
-                <span className="font-display font-black text-lg text-charcoal-950">
-                  24&apos; 2&quot; (290&quot;)
-                </span>
-                <span className="block text-[11px] text-charcoal-600">
-                  Sprinter 3500 170&quot; EXT
-                </span>
-              </div>
-              <div className="bg-white border border-sand-300 rounded-xl p-3.5 shadow-xs">
-                <span className="block font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 mb-0.5">
-                  Winter LiFePO4 Bay
-                </span>
-                <span className="font-display font-black text-lg text-charcoal-950">
-                  50A + 45–55&deg;F
-                </span>
-                <span className="block text-[11px] text-charcoal-600">
-                  NEMA 14-50 &amp; mini-split
-                </span>
+              <div className="flex flex-wrap items-center gap-4 text-xs font-display font-bold uppercase tracking-wider">
+                <Link
+                  href="/systems"
+                  className="text-charcoal-700 hover:text-earth-800 underline"
+                >
+                  All Van Systems
+                </Link>
+                <Link
+                  href="/blog"
+                  className="text-earth-800 hover:text-charcoal-950 underline"
+                >
+                  Browse All {posts.length} Guides &rarr;
+                </Link>
               </div>
             </div>
 
-            <Link
-              href="/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth"
-              className="inline-block px-7 py-3.5 font-display font-bold text-xs tracking-widest uppercase bg-charcoal-950 hover:bg-earth-800 text-sand-100 rounded-lg transition-colors shadow-sm"
-            >
-              Read the 12-Model Garage Fit Guide &rarr;
-            </Link>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {flagshipGuides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/blog/${guide.slug}`}
+                  className="group rounded-xl bg-sand-100/75 border border-sand-300 hover:border-earth-600 p-5 flex flex-col justify-between transition-all"
+                >
+                  <div>
+                    <div className="flex items-center gap-2 mb-2.5">
+                      <span className="font-display text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded bg-earth-100 border border-earth-200 text-earth-800">
+                        {guide.category}
+                      </span>
+                      <span className="text-xs text-charcoal-600">
+                        {guide.readTime} read
+                      </span>
+                    </div>
+                    <h4 className="font-display font-black text-lg text-charcoal-950 group-hover:text-earth-800 transition-colors leading-snug mb-2">
+                      {guide.title}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-charcoal-700 leading-relaxed line-clamp-2 mb-4">
+                      {guide.excerpt}
+                    </p>
+                  </div>
+                  <span className="font-display font-bold text-xs tracking-wider uppercase text-earth-800 group-hover:text-earth-900">
+                    Read Verified Guide &rarr;
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
