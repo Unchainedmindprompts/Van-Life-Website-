@@ -10,13 +10,18 @@ import {
   getCompareMatchup,
 } from "@/lib/compare-matchups";
 import { entityId, resolveEntity } from "@/lib/entities";
+import { getModelPage } from "@/lib/model-pages";
 import {
   buildPageGraph,
   buildPageMetadata,
   serializeJsonLd,
   websiteRef,
 } from "@/lib/schema";
-import { buildMatchupSpecReceipt } from "@/lib/spec-receipt";
+import {
+  buildMatchupSpecReceipt,
+  getModelSchemaImageUrl,
+} from "@/lib/spec-receipt";
+import { stripInlineMarkdown } from "@/lib/text-utils";
 import { VEHICLE_TYPE_SHORT_LABELS } from "@/lib/vans";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import CrossoverTradeoffBanner from "@/components/CrossoverTradeoffBanner";
@@ -94,6 +99,16 @@ export default async function CompareMatchupPage({
   const rightOfferId = `${pageUrl}#offer-right`;
   const leftPrice = leftTelemetry.priceUsd ?? leftVan.priceFrom;
   const rightPrice = rightTelemetry.priceUsd ?? rightVan.priceFrom;
+  const leftModelContent = getModelPage(leftVan.id);
+  const rightModelContent = getModelPage(rightVan.id);
+  const leftProductDesc = stripInlineMarkdown(
+    leftModelContent?.intro ?? `${leftName}: ${leftProfile.tagline}`
+  );
+  const rightProductDesc = stripInlineMarkdown(
+    rightModelContent?.intro ?? `${rightName}: ${rightProfile.tagline}`
+  );
+  const leftImageUrl = getModelSchemaImageUrl(leftVan.id);
+  const rightImageUrl = getModelSchemaImageUrl(rightVan.id);
 
   const hasCrossover =
     leftVan.vehicleType === "crossover-truck" ||
@@ -148,6 +163,8 @@ export default async function CompareMatchupPage({
     },
     {
       ...resolveEntity(leftModelKey),
+      description: leftProductDesc,
+      image: leftImageUrl,
       sameAs: [leftVan.sourceUrl],
       brand: { "@id": entityId(leftOrgKey) },
       offers: { "@id": leftOfferId },
@@ -166,6 +183,8 @@ export default async function CompareMatchupPage({
     },
     {
       ...resolveEntity(rightModelKey),
+      description: rightProductDesc,
+      image: rightImageUrl,
       sameAs: [rightVan.sourceUrl],
       brand: { "@id": entityId(rightOrgKey) },
       offers: { "@id": rightOfferId },

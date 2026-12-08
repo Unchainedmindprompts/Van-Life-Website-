@@ -72,6 +72,7 @@ const jsonLd = buildPageGraph([
         "@type": "Product",
         "@id": `${PAGE_URL}#${kit.slug}`,
         name: kit.name,
+        image: `${ORIGIN}/images/heroes/van-48v-power-system-hero-og-1200x630.jpg`,
         description: `${kit.voltageLabel} · ${kit.usableKwh} kWh usable · ${kit.inverterLabel} · ${kit.coldHeatingNote}. Tradeoff: ${kit.honestTradeoff}`,
         category: "Camper Van Off-Grid Electrical Power Kit",
         brand: {
@@ -86,6 +87,8 @@ const jsonLd = buildPageGraph([
           lowPrice: kit.priceLowUsd,
           highPrice: kit.priceHighUsd,
           offerCount: 1,
+          availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
           url: kit.sourceUrl,
         },
       },

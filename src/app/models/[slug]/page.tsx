@@ -12,7 +12,6 @@ import { getListingsForModel } from "@/lib/listings";
 import { entityId, resolveEntity } from "@/lib/entities";
 import { ORIGIN } from "@/lib/business";
 import {
-  absoluteImageUrl,
   buildPageGraph,
   buildPageMetadata,
   serializeJsonLd,
@@ -31,24 +30,10 @@ import CopySpecReceiptButton from "@/components/CopySpecReceiptButton";
 import {
   buildModelSeoMeta,
   buildModelSpecReceipt,
+  getModelSchemaImageUrl,
+  MODEL_CLEARED_PHOTOS,
 } from "@/lib/spec-receipt";
 import { getMatchupsForModel } from "@/lib/compare-matchups";
-
-/** Cleared model-specific photography/graphics on disk for OpenGraph & JSON-LD image metadata. */
-const MODEL_CLEARED_PHOTOS: Record<string, { src: string; alt: string }> = {
-  "remote-vans-aegis": {
-    src: "/images/remote-vans-aegis-hero.jpg",
-    alt: "Gray Remote Vans Aegis Series Mercedes-Benz Sprinter 144 AWD camper van with front bumper, roof rack, side ladder, and all-terrain tires",
-  },
-  "remote-vans-friday": {
-    src: "/images/remote-vans-lineup.png",
-    alt: "Remote Vans 2026 Sprinter AWD lineup showing the Friday Series direct price and 16.8 kWh 51V battery",
-  },
-  "storyteller-overland-mode": {
-    src: "/hero-storyteller-profile.jpg",
-    alt: "Storyteller Overland MODE Mercedes-Benz Sprinter 2500 AWD camper van crossing a shallow forest creek",
-  },
-};
 
 export function generateStaticParams() {
   return modelPages.map((m) => ({ slug: m.slug }));
@@ -168,10 +153,7 @@ export default async function ModelPage({
   const specReceipt = buildModelSpecReceipt(slug);
   const modelMatchups = getMatchupsForModel(slug);
   const manufacturerUrl = van.sourceUrl;
-  const clearedPhoto = MODEL_CLEARED_PHOTOS[slug];
-  const ogImgUrl = absoluteImageUrl(
-    clearedPhoto?.src ?? "/images/chassis-comparison.png"
-  );
+  const ogImgUrl = getModelSchemaImageUrl(slug);
 
   const comparePartner =
     slug === "winnebago-revel" || slug === "remote-vans-t45"

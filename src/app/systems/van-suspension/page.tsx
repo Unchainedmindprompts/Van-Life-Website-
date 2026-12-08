@@ -89,6 +89,7 @@ const jsonLd = buildPageGraph([
         "@type": "Product",
         "@id": `${PAGE_URL}#${kit.slug}`,
         name: kit.name,
+        image: `${ORIGIN}/images/heroes/van-suspension-upgrade-hero-og-1200x630.jpg`,
         description: `${kit.platformFit} · ${kit.liftLabel} · ${kit.dampingLabel}. Tradeoff: ${kit.honestTradeoff}`,
         category: "Camper Van Suspension & Wheel Hardware",
         brand: {
@@ -103,6 +104,8 @@ const jsonLd = buildPageGraph([
           lowPrice: kit.partsLowUsd,
           highPrice: kit.partsHighUsd,
           offerCount: 1,
+          availability: "https://schema.org/InStock",
+          itemCondition: "https://schema.org/NewCondition",
           url: kit.sourceUrl,
         },
       },

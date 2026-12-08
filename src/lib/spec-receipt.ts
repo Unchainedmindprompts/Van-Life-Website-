@@ -1,8 +1,34 @@
 import { ORIGIN } from "./business";
 import { COMPARE_PROFILES } from "./compare-data";
 import { getModelPage } from "./model-pages";
+import { absoluteImageUrl } from "./schema";
 import { formatVanName, vans, VEHICLE_TYPE_SHORT_LABELS } from "./vans";
 import { getVerifiedTelemetry } from "./spec-telemetry";
+
+/** Cleared model-specific photography/graphics on disk for OpenGraph & Product JSON-LD image metadata. */
+export const MODEL_CLEARED_PHOTOS: Record<
+  string,
+  { src: string; alt: string }
+> = {
+  "remote-vans-aegis": {
+    src: "/images/remote-vans-aegis-hero.jpg",
+    alt: "Gray Remote Vans Aegis Series Mercedes-Benz Sprinter 144 AWD camper van with front bumper, roof rack, side ladder, and all-terrain tires",
+  },
+  "remote-vans-friday": {
+    src: "/images/remote-vans-lineup.png",
+    alt: "Remote Vans 2026 Sprinter AWD lineup showing the Friday Series direct price and 16.8 kWh 51V battery",
+  },
+  "storyteller-overland-mode": {
+    src: "/hero-storyteller-profile.jpg",
+    alt: "Storyteller Overland MODE Mercedes-Benz Sprinter 2500 AWD camper van crossing a shallow forest creek",
+  },
+};
+
+export function getModelSchemaImageUrl(slug: string): string {
+  return absoluteImageUrl(
+    MODEL_CLEARED_PHOTOS[slug]?.src ?? "/images/chassis-comparison.png"
+  );
+}
 
 export interface ModelSeoMeta {
   title: string;

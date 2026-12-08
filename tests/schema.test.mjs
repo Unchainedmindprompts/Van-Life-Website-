@@ -159,3 +159,113 @@ test("all 24 blog posts carry >= 2 verified https:// primary citations", () => {
     }
   }
 });
+
+test("every built HTML @type Product node carries absolute https:// image, description, Brand, and Offer price/currency/availability (GSC Rich Results gate)", (t) => {
+  const buildAppDir = path.join(ROOT, ".next/server/app");
+  if (!fs.existsSync(buildAppDir)) {
+    t.skip(".next/server/app not present yet");
+    return;
+  }
+
+  function walkHtml(dir) {
+    const out = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) out.push(...walkHtml(full));
+      else if (entry.name.endsWith(".html") && !entry.name.startsWith("_")) {
+        out.push(full);
+      }
+    }
+    return out;
+  }
+
+  let productCount = 0;
+
+  for (const file of walkHtml(buildAppDir)) {
+    const rel = path.relative(buildAppDir, file);
+    const html = fs.readFileSync(file, "utf8");
+    const m = html.match(
+      /<script type="application\/ld\+json">([\s\S]*?)<\/script>/
+    );
+    assert.ok(m, `${rel} missing JSON-LD`);
+    const graph = JSON.parse(m[1])["@graph"];
+    const byId = new Map(
+      graph.filter((n) => typeof n["@id"] === "string").map((n) => [n["@id"], n])
+    );
+
+    function inspect(node) {
+      if (!node || typeof node !== "object") return;
+      if (Array.isArray(node)) {
+        node.forEach(inspect);
+        return;
+      }
+      const types = Array.isArray(node["@type"])
+        ? node["@type"]
+        : node["@type"]
+          ? [node["@type"]]
+          : [];
+      if (types.includes("Product")) {
+        productCount++;
+        const label = `${rel} -> Product "${node.name ?? node["@id"]}"`;
+        assert.ok(
+          typeof node.name === "string" && node.name.trim().length > 0,
+          `${label} missing name`
+        );
+        const imgUrl = Array.isArray(node.image) ? node.image[0] : node.image;
+        assert.match(
+          String(imgUrl ?? ""),
+          /^https:\/\/starryvan\.com\/.+/,
+          `${label} missing absolute https://starryvan.com image URL (GSC critical field)`
+        );
+        assert.ok(
+          typeof node.description === "string" &&
+            node.description.trim().length >= 20,
+          `${label} missing description`
+        );
+
+        const brandNode = node.brand?.["@id"]
+          ? byId.get(node.brand["@id"])
+          : node.brand;
+        assert.ok(brandNode, `${label} missing brand`);
+        assert.equal(
+          brandNode["@type"],
+          "Brand",
+          `${label} brand must use @type "Brand"`
+        );
+
+        const offerNode = node.offers?.["@id"]
+          ? byId.get(node.offers["@id"])
+          : node.offers;
+        assert.ok(offerNode, `${label} missing offers`);
+        assert.equal(
+          offerNode.priceCurrency,
+          "USD",
+          `${label} offer missing priceCurrency USD`
+        );
+        assert.ok(
+          typeof offerNode.price === "number" ||
+            typeof offerNode.lowPrice === "number",
+          `${label} offer missing numeric price or lowPrice`
+        );
+        assert.match(
+          String(offerNode.availability ?? ""),
+          /^https:\/\/schema\.org\/(?:InStock|OutOfStock|PreOrder|LimitedAvailability)$/,
+          `${label} offer missing valid schema.org availability`
+        );
+      }
+
+      for (const val of Object.values(node)) {
+        if (val && typeof val === "object" && val !== node) inspect(val);
+      }
+    }
+
+    inspect(graph);
+  }
+
+  // 27 /models/* + 24 across 12 /compare/* + 6 power kits + 6 suspension kits = 63 Product nodes
+  assert.equal(
+    productCount,
+    63,
+    `expected 63 validated Product nodes across built HTML, found ${productCount}`
+  );
+});
