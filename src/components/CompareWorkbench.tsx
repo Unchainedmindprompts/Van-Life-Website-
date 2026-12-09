@@ -1025,11 +1025,31 @@ export default function CompareWorkbench({
                 href="/blog"
                 className="text-xs font-display font-bold tracking-wider uppercase text-earth-800 hover:text-charcoal-950 underline w-fit"
               >
-                Browse All 24 Guides &rarr;
+                Browse All 27 Guides &rarr;
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
               {[
+                {
+                  href: "/blog/best-compact-4x4-class-c-rvs",
+                  tag: "4x4 Class C & Trucks",
+                  title: "Best Compact 4x4 Class C RVs & Trucks (No Slides)",
+                },
+                {
+                  href: "/blog/best-sprinter-awd-camper-vans",
+                  tag: "Sprinter 2.0L AWD",
+                  title: "Best Mercedes Sprinter AWD Camper Vans (9 Models)",
+                },
+                {
+                  href: "/blog/best-transit-based-class-b-vans",
+                  tag: "Ford Transit AWD",
+                  title: "Best Transit-Based Class B Vans (81.5\" Roof)",
+                },
+                {
+                  href: "/blog/best-ram-promaster-class-b-vans",
+                  tag: "Ram ProMaster FWD",
+                  title: "Best Ram ProMaster Class B Vans ($140.6k–$183.8k)",
+                },
                 {
                   href: "/blog/class-b-vans-that-sleep-four",
                   tag: "Sleeping & Pop-Tops",
@@ -1038,27 +1058,17 @@ export default function CompareWorkbench({
                 {
                   href: "/blog/best-class-b-vans-for-winter",
                   tag: "4-Season Hardware",
-                  title: "Best Class B Vans for Winter & Heated Tanks",
-                },
-                {
-                  href: "/blog/best-transit-based-class-b-vans",
-                  tag: "Ford Transit AWD",
-                  title: "Best Transit-Based Class B Vans (81.5\" Roof)",
+                  title: "Best Class B Vans & Crossovers for Winter Camping",
                 },
                 {
                   href: "/blog/class-b-van-bathrooms-wet-bath-dry-bath",
-                  tag: "Wet Bath vs. Stowable",
-                  title: "Class B Bathrooms: Wet Bath, Dry Bath & Reality",
+                  tag: "Wet Bath vs. Dry Bath",
+                  title: "Camper Van Bathrooms: Wet Bath, Dry Bath & Reality",
                 },
                 {
                   href: "/blog/off-grid-power-systems-class-b",
                   tag: "Lithium & 48V A/C",
                   title: "Off-Grid Power Systems, Alternators & Cold BMS",
-                },
-                {
-                  href: "/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
-                  tag: "Garage Fit Test",
-                  title: "Will a Class B Fit in a Garage? 10-Ft vs. 12-Ft Doors",
                 },
                 {
                   href: "/blog/field-van-vs-sportsmobile",

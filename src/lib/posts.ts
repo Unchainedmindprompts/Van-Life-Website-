@@ -29,6 +29,249 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "best-compact-4x4-class-c-rvs",
+    title:
+      "Best Compact 4x4 & AWD Class C Motorhomes & Expedition Trucks (No Slide-Outs, 2026–2027)",
+    excerpt:
+      "A zero-slide 4x4 Class C crossover exists to break three hard physical limits of a 79-inch-wide steel Class B van—18-to-37-gallon water tanks, single-room wet baths, and stamped-steel thermal bridges—without adding leaky campground slide-outs. Across our 8 primary-source-verified models, four ride 9,950-to-11,030-lb AWD cutaway van chassis ($215,551 to ~$260,379) and four ride two-speed 4x4 heavy-duty pickup frames ($199,000 to $505,222, including one currently on production hiatus).",
+    category: "Buying Guide",
+    readTime: "14 min",
+    date: "2026-12-09",
+    updated: "2026-12-09",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/best-compact-4x4-class-c-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Engineering comparison chart of 8 verified zero-slide 4x4 and AWD Class C crossovers and bed-delete expedition trucks comparing AWD cutaways (Winnebago EKKO 22A, AEONrv, Winnebago EKKO 23B, Tiffin Open Trail 25 AO) against 2-speed 4x4 truck frames (Supertramp Paragon, Rossmönster Baja Trail, Supertramp Megatron, Storyteller GXV HILT)",
+      caption:
+        "Zero-slide composite adventure rigs split cleanly between AWD cutaway van chassis (no 4-Low transfer case, $215.6k–$260.4k) and true 2-speed 4x4 heavy-duty truck frames ($199k–$505.2k).",
+    },
+    about: [
+      "class-b",
+      "chassis:transit",
+      "chassis:sprinter",
+      "chassis:ford-super-duty",
+      "chassis:ram-5500",
+    ],
+    mentions: [
+      "model:winnebago-ekko-22a",
+      "model:aeonrv",
+      "model:winnebago-ekko-23b",
+      "model:tiffin-open-trail-25ao",
+      "model:supertramp-paragon",
+      "model:rossmonster-baja",
+      "model:supertramp-megatron",
+      "model:storyteller-gxv-hilt",
+      "model:winnebago-revel",
+      "org:winnebago",
+      "org:aeonrv",
+      "org:tiffin",
+      "org:supertramp-campers",
+      "org:rossmonster",
+      "org:storyteller-overland",
+      "org:field-van",
+    ],
+    citations: [
+      {
+        name: "Winnebago — EKKO 22A (Ford Transit AWD) & EKKO 23B (Sprinter 3500 AWD) Official Specifications",
+        url: "https://www.winnebago.com/models/product/motorhomes/class-c/ekko",
+      },
+      {
+        name: "AEONrv — Official 2026 All-Electric R-15 Composite AWD Specifications & Published Payload",
+        url: "https://www.aeonrv.com/",
+      },
+      {
+        name: "Tiffin Motorhomes — MY2027 Open Trail 25 AO Official Specification Brochure (PDF)",
+        url: "https://tiffinmotorhomes.com/wp-content/uploads/2026/02/MY27-Open-Trail-Specifications-10.27.pdf",
+      },
+      {
+        name: "Supertramp Campers — Paragon ($199,000+ F-350 4x4) & Megatron Official Model Pages",
+        url: "https://supertrampcampers.com/paragon/",
+      },
+      {
+        name: "Rossmönster — Baja Trail Actuated Hard-Sided Pop-Top 4x4 Specifications",
+        url: "https://rossmonster.com/pages/baja",
+      },
+      {
+        name: "Storyteller Overland — GXV HILT Class 5 Ram 5500 4x4 Official Specifications & See-Through Pricing",
+        url: "https://www.storytelleroverland.com/pages/gxv-hilt",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Best Compact 4x4 & AWD Class C Motorhomes & Expedition Trucks (No Slide-Outs, 2026–2027)",
+      description:
+        "Primary-source engineering comparison of all 8 verified zero-slide 4x4 and AWD Class C adventure crossovers and expedition trucks: Winnebago EKKO 22A ($215,551+), AEONrv ($229,500+), Winnebago EKKO 23B ($250,014+), Tiffin Open Trail 25 AO (~$260,379+), Supertramp Paragon ($199,000+), Rossmönster Baja Trail ($384,979+), Supertramp Megatron ($495,975+, hiatus), and Storyteller GXV HILT ($505,222)—with normalized lithium kWh, 40–120 gal water weight, body width, and 12-ft vs. 14-ft shop door rules.",
+      keywords: [
+        "best 4x4 Class C RV",
+        "compact AWD Class C motorhome no slides",
+        "Winnebago EKKO vs AEONrv",
+        "Winnebago EKKO 23B vs Tiffin Open Trail",
+        "4x4 expedition truck camper",
+        "Supertramp Paragon vs Rossmonster Baja",
+        "Storyteller GXV HILT specs",
+        "Class B+ AWD motorhome",
+      ],
+    },
+  },
+  {
+    slug: "best-sprinter-awd-camper-vans",
+    title:
+      "Best Mercedes-Benz Sprinter AWD Camper Vans (2026–2027): All 9 Verified Models Compared",
+    excerpt:
+      "Every new factory Sprinter camper van on sale today runs Mercedes-Benz's 2.0L twin-turbo diesel—yet the nine verified Sprinter Class B models in our ledger split sharply across two weight classes: six 9,050-lb GVWR 144-inch single-rear-wheel overland vans ($174,900 to $247,900) and three 11,030-lb GVWR 170-inch dual-rear-wheel touring coaches (~$236,822 to ~$312,600), plus two Sprinter 3500 AWD composite crossovers.",
+    category: "Buying Guide",
+    readTime: "13 min",
+    date: "2026-12-09",
+    updated: "2026-12-09",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/best-sprinter-awd-vans-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Horizontal bar chart comparing usable lithium battery kWh, fresh water gallons, wheelbase tonnage, and verified starting prices across all 9 Mercedes-Benz Sprinter Class B camper vans from Remote Vans T-45 ($174,900) to Airstream Interstate 24GLX (~$312,600)",
+      caption:
+        "Our 9 verified Sprinter Class B dossiers span $174,900 direct (Remote Vans T-45) to ~$312,600 (Airstream Interstate 24GLX), splitting cleanly between 144-inch 2500 SRW overland vans and 170-inch 3500 DRW coaches.",
+    },
+    about: ["class-b", "chassis:sprinter"],
+    mentions: [
+      "model:remote-vans-t45",
+      "model:storyteller-overland-mode",
+      "model:remote-vans-friday",
+      "model:winnebago-revel",
+      "model:remote-vans-oasis",
+      "model:remote-vans-aegis",
+      "model:coachmen-galleria",
+      "model:grech-terreno",
+      "model:airstream-interstate-24glx",
+      "model:winnebago-ekko-23b",
+      "model:tiffin-open-trail-25ao",
+      "org:remote-vans",
+      "org:storyteller-overland",
+      "org:winnebago",
+      "org:coachmen",
+      "org:grech-rv",
+      "org:airstream",
+      "org:sportsmobile",
+      "org:field-van",
+    ],
+    citations: [
+      {
+        name: "Mercedes-Benz Vans USA — Sprinter 2500 (9,050 lb GVWR) & 3500XD (11,030 lb GVWR) AWD Specifications",
+        url: "https://www.mbvans.com/en/sprinter",
+      },
+      {
+        name: "Remote Vans — 2026 Adventure Van Lineup Comparison (T-45, Friday, Oasis & Aegis Direct Pricing & 51V Specs)",
+        url: "https://remotevans.com/compare-adventure-vans/",
+      },
+      {
+        name: "Storyteller Overland — 2026 Classic MODE OG Official Specifications & See-Through Pricing",
+        url: "https://www.storytelleroverland.com/pages/2026-classic-mode-og",
+      },
+      {
+        name: "Winnebago — Revel 44E Sprinter AWD Specifications & Power MAX Lithium",
+        url: "https://www.winnebago.com/models/revel-series/revel",
+      },
+      {
+        name: "Grech RV — 2027 Terreno-ion AWD Sprinter 3500XD 16.8 kWh 51V Specifications",
+        url: "https://grechrv.com/model/2027-terreno-ion-awd/",
+      },
+      {
+        name: "Airstream — Interstate 24GLX Sprinter 3500 EXT AWD Touring Coach Specifications",
+        url: "https://www.airstream.com/explore-products/touring-coaches/interstate/interstate-24GLX/",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Best Mercedes-Benz Sprinter AWD Camper Vans (2026–2027): All 9 Verified Models Compared",
+      description:
+        "Engineering breakdown of all 9 verified Mercedes-Benz Sprinter Class B camper vans—six 144-inch 2500 AWD models (Remote Vans T-45, Friday, Oasis, Aegis, Storyteller Classic MODE OG, Winnebago Revel) and three 170-inch 3500 DRW coaches (Coachmen Galleria, Grech Terreno-ion, Airstream Interstate 24GLX)—covering 2.0L AWD vs. legacy V6 4x4, 9,050-lb payload limits, normalized 51V lithium kWh, and owner lessons from 13 model years in a Sprinter 3500 EXT.",
+      keywords: [
+        "best Sprinter AWD camper van",
+        "Mercedes Sprinter Class B vans",
+        "Sprinter 144 vs 170 camper van",
+        "Winnebago Revel vs Storyteller MODE vs Remote Vans",
+        "sub 200k AWD Sprinter camper van",
+        "Sprinter 2500 vs 3500XD camper van payload",
+        "Grech Terreno vs Airstream Interstate",
+        "2026 Sprinter AWD camper vans",
+      ],
+    },
+  },
+  {
+    slug: "best-ram-promaster-class-b-vans",
+    title:
+      "Best Ram ProMaster Class B Camper Vans (2026–2027): All 5 Verified Models Compared",
+    excerpt:
+      "Every Ram ProMaster camper van in North America trades away all-wheel drive for two decisive advantages: a 60-inch-wide cargo box that lets medium-height adults sleep crosswise without fiberglass body flares, and starting MSRPs $35,000 to $70,000 below diesel AWD Sprinters. Here is our verified audit across all five factory ProMaster models ($140,560 to ~$183,783), exposing corporate badge-twins, floorplan-split toilets, and AGM vs. 8.4 kWh lithium reality.",
+    category: "Buying Guide",
+    readTime: "11 min",
+    date: "2026-12-09",
+    updated: "2026-12-09",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/best-ram-promaster-vans-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Bar chart comparing verified starting prices, fresh water capacities, and battery systems across all 5 Ram ProMaster Class B camper vans: Thor Tellaro ($140,560+), Thor Sequence ($151,060+), Winnebago Solis 59P ($156,254+), Coachmen Nova (~$178,801), and Winnebago Travato (~$183,783)",
+      caption:
+        "All 5 verified Ram ProMaster Class B vans share the 159-inch wheelbase and 3.6L Pentastar V6 FWD powertrain—splitting on standard pop-top berths, cassette vs. black tanks, and AGM vs. 8.4 kWh Pure3 lithium.",
+    },
+    about: ["class-b", "chassis:promaster"],
+    mentions: [
+      "model:thor-tellaro",
+      "model:thor-sequence",
+      "model:winnebago-solis",
+      "model:coachmen-nova",
+      "model:winnebago-travato",
+      "org:thor-motor-coach",
+      "org:winnebago",
+      "org:coachmen",
+    ],
+    citations: [
+      {
+        name: "Ram Trucks — ProMaster 3500 High Roof 3.6L Pentastar V6 Commercial Van Specifications",
+        url: "https://www.ramtrucks.com/ram-promaster.html",
+      },
+      {
+        name: "Thor Motor Coach — Tellaro ($140,560+) & Sequence ($151,060+) Official Floor Plans & Tank Capacities",
+        url: "https://www.thormotorcoach.com/tellaro",
+      },
+      {
+        name: "Winnebago — Solis 59P & 59PX Official Pop-Top Pricing & Cassette Specifications",
+        url: "https://www.winnebago.com/models/solis-series/solis",
+      },
+      {
+        name: "Winnebago — Travato 59G, 59K & 59KL 8.4 kWh Power Max Lithium Specifications",
+        url: "https://www.winnebago.com/models/product/motorhomes/camper-van/travato",
+      },
+      {
+        name: "Coachmen RV — Nova Ram ProMaster 3500 Official Feature & Rockwool R-15 Spec Sheet",
+        url: "https://coachmenrv.com/print/features/nova",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Best Ram ProMaster Class B Camper Vans (2026–2027): All 5 Verified Models Compared",
+      description:
+        "Primary-source comparison of all 5 verified Ram ProMaster Class B camper vans—Thor Tellaro ($140,560+), Thor Sequence ($151,060+), Winnebago Solis 59P ($156,254+), Coachmen Nova (~$178,801 dealer MSRP), and Winnebago Travato (~$183,783 dealer base)—auditing 60-inch crosswise sleeping width, corporate Sequence/Tellaro floorplan twins, 20U cassette vs. 20L/20Y black tanks, Dual AGM vs. 8.4 kWh lithium, and FWD steep-gravel traction physics.",
+      keywords: [
+        "best Ram ProMaster Class B van",
+        "Ram ProMaster camper vans compared",
+        "Thor Sequence vs Thor Tellaro",
+        "Winnebago Solis vs Travato",
+        "Coachmen Nova vs Winnebago Travato",
+        "affordable Class B camper vans",
+        "ProMaster FWD winter snow traction",
+        "2026 Ram ProMaster Class B motorhomes",
+      ],
+    },
+  },
+  {
     slug: "field-van-vs-sportsmobile",
     title:
       "Field Van vs. Sportsmobile: The West Coast Split, Locations, Pricing & Build Differences",

@@ -80,11 +80,11 @@ test("trust anchor pages /about, /contact, and /privacy each carry >= 500 chars 
   }
 });
 
-test("stripInlineMarkdown cleans all FAQ answers across 24 blog posts and 27 model guides", () => {
+test("stripInlineMarkdown cleans all FAQ answers across 27 blog posts and 27 model guides", () => {
   const rawMdLinkRe = /\[[^\]]+\]\([^)]+\)/;
   const rawBoldRe = /\*\*[^*\n]+\*\*/;
 
-  assert.equal(posts.length, 24);
+  assert.equal(posts.length, 27);
   for (const post of posts) {
     const content = postContent[post.slug];
     assert.ok(content, `missing postContent for ${post.slug}`);
@@ -189,9 +189,19 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    86,
-    `expected 86 prerendered HTML pages, found ${htmlFiles.length}`
+    89,
+    `expected 89 prerendered HTML pages, found ${htmlFiles.length}`
   );
+  for (const newGuideSlug of [
+    "best-compact-4x4-class-c-rvs",
+    "best-sprinter-awd-camper-vans",
+    "best-ram-promaster-class-b-vans",
+  ]) {
+    assert.ok(
+      htmlFiles.some((f) => f.endsWith(`${newGuideSlug}.html`)),
+      `expected prerendered blog/${newGuideSlug}.html in .next/server/app`
+    );
+  }
   assert.ok(
     htmlFiles.some((f) => f.endsWith("payload-calculator.html")),
     "expected prerendered systems/payload-calculator.html in .next/server/app"

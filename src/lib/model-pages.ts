@@ -1013,6 +1013,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
       "class-b-fresh-water-capacity-compared",
       "best-class-b-vans-for-winter",
@@ -1060,6 +1061,8 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
+      "best-sprinter-awd-camper-vans",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
       "class-b-vans-that-sleep-four",
       "class-b-fresh-water-capacity-compared",
@@ -1107,6 +1110,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
       "best-class-b-vans-for-winter",
       "off-grid-power-systems-class-b",
       "class-b-fresh-water-capacity-compared",
@@ -1154,6 +1158,8 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
+      "best-sprinter-awd-camper-vans",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
       "class-b-fresh-water-capacity-compared",
       "how-much-does-a-class-b-van-cost",
@@ -1201,6 +1207,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
       "4x4-van-is-it-worth-it",
       "best-class-b-vans-for-winter",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
@@ -1248,6 +1255,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
       "4x4-van-is-it-worth-it",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
       "best-class-b-vans-for-winter",
@@ -1295,6 +1303,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
       "4x4-van-is-it-worth-it",
       "best-class-b-vans-for-winter",
       "off-grid-power-systems-class-b",
@@ -1342,6 +1351,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
       "4x4-van-is-it-worth-it",
       "class-b-fresh-water-capacity-compared",

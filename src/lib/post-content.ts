@@ -35,6 +35,508 @@ export interface PostContent {
 }
 
 export const postContent: Record<string, PostContent> = {
+  "best-compact-4x4-class-c-rvs": {
+    slug: "best-compact-4x4-class-c-rvs",
+    intro:
+      "A zero-slide 4x4 Class C crossover exists to solve three hard physical ceilings of a ~79-inch-wide steel Class B cargo van—18-to-37-gallon water tanks, cramped single-room wet baths, and stamped-steel thermal bridges—without taking on the heavy mechanisms and leaky seals of a slide-out campground Class C. Across the eight composite models in our primary-source-verified ledger, the market splits straight down the frame rails: four build onto 9,950-to-11,030-lb AWD cutaway van chassis with no low-range transfer case ($215,551 to ~$260,379), and four bolt torsion-isolated composite habitats onto true two-speed 4x4 heavy-duty pickup truck frames ($199,000 to $505,222, including one currently on production hiatus).",
+    relatedSlugs: [
+      "best-sprinter-awd-camper-vans",
+      "best-transit-based-class-b-vans",
+      "best-class-b-vans-for-winter",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+    ],
+    blocks: [
+      {
+        type: "callout",
+        text: "**Editorial scope & author disclosure:** StarryVan deliberately excludes 2WD campground Class Cs with slide-out rooms. We track only **zero-slide AWD composite crossovers and 4x4 bed-delete expedition trucks** that Class B buyers cross-shop when they outgrow cargo-van water, payload, or winter insulation. I own a 24' 2\" **2013 Mercedes-Benz Sprinter 3500 170\" EXT Sportsmobile** stored inside a 12-foot residential RV bay in Post Falls, Idaho; I do not own any of the eight factory crossovers below. Every dimension, tank volume, kWh figure, price conflict, and omitted spec is audited directly from each builder's published datasheets, brochures, and window stickers.",
+      },
+      {
+        type: "h2",
+        heading: "The Core Engineering Split: AWD Van Cutaways vs. 2-Speed 4x4 Truck Frames",
+        text: "Marketing departments blur the words *AWD*, *4x4*, *B+*, and *Expedition RV* together, so separate the drivetrain physics first. **Group 1 (AWD Cutaway Crossovers)**—the [Winnebago EKKO 22A](/models/winnebago-ekko-22a), [AEONrv](/models/aeonrv), [Winnebago EKKO 23B](/models/winnebago-ekko-23b), and [Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao)—start as commercial Ford Transit or Mercedes-Benz Sprinter cab-chassis cutaways. They drive like refined modern vans on 80-mph interstates and walk confidently up snowy ski-area passes and washboard BLM gravel, **but none of the four has a two-speed low-range transfer case (`4-Low`)**. **Group 2 (4x4 Bed-Delete Expedition Trucks)**—the [Supertramp Paragon](/models/supertramp-paragon), [Rossmönster Baja Trail](/models/rossmonster-baja), [Supertramp Megatron](/models/supertramp-megatron), and [Storyteller GXV HILT](/models/storyteller-gxv-hilt)—sit on heavy-duty Ford F-350, Ford F-550, or Class 5 Ram 5500 frames with true mechanical low-range gearing, solid front axles, and frame-flex isolation.",
+      },
+      {
+        type: "table",
+        caption:
+          "All 8 Verified Zero-Slide 4x4 & AWD Composite Crossovers and Expedition Trucks (Normalized Specs)",
+        headers: [
+          "Model & Drivetrain Class",
+          "Verified Footprint (L × W × H) & GVWR",
+          "Fresh / Gray Water & Full Water Weight",
+          "Bathroom & Usable House Lithium",
+          "Verified Starting Price",
+        ],
+        rows: [
+          [
+            "[Winnebago EKKO 22A](/models/winnebago-ekko-22a) · Transit 350HD DRW AWD",
+            "23' 0\" × 86.5\" × 10' 6\" · 11,000 lbs GVWR",
+            "50 gal fresh (417 lbs) / 51 gal gray",
+            "Pivoting dry/wet bath (5 gal cassette) · 320Ah (~4.1 kWh; 640Ah opt)",
+            "$215,551+ (Winnebago MSRP)",
+          ],
+          [
+            "[AEONrv](/models/aeonrv) · Transit 350 SRW AWD (EXT DRW opt)",
+            "22' 0\" × 84\" × ~10' 0\" · 9,950 lbs GVWR (1,450–1,650 lb pub. OCCC)",
+            "59 gal fresh (492 lbs) / 25 gal gray",
+            "Wet bath (4.75 gal cassette or Separett) · 5.12 kWh 24V (up to 15.36 kWh)",
+            "$229,500+ (Factory direct)",
+          ],
+          [
+            "[Winnebago EKKO 23B](/models/winnebago-ekko-23b) · Sprinter 3500 DRW AWD",
+            "24' 6\" × 86.5\" × 10' 11\" · 11,030 lbs GVWR",
+            "50 gal fresh (417 lbs) / 51 gal gray",
+            "Pivoting dry/wet bath (5 gal cassette) · 320Ah (~4.1 kWh; 630Ah opt)",
+            "$250,014+ (Winnebago MSRP)",
+          ],
+          [
+            "[Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao) · Sprinter 3500XD DRW AWD",
+            "25' 6\" × 84\" × 11' 2\" · 11,030 lbs GVWR",
+            "48 gal fresh (400 lbs) / 48 gal gray",
+            "Wet bath (4.5 gal cassette) · 310Ah (~4.0 kWh) + 4kW Gen + Victron 3kW",
+            "~$260,379+ (Dealer MSRP; no web MSRP)",
+          ],
+          [
+            "[Supertramp Paragon](/models/supertramp-paragon) · Ford F-350 7.3L V8 4x4 (4-Low)",
+            "Ext. dims & GVWR not published · 7' 0\" int. height",
+            "40 gal fresh (334 lbs) / up to 20 gal gray",
+            "Wet bath + garage shower (portable cassette) · 300Ah (~3.84 kWh; 900Ah opt)",
+            "$199,000+ (Turnkey truck + habitat)",
+          ],
+          [
+            "[Rossmönster Baja Trail](/models/rossmonster-baja) · Ford F-350 Lariat 4x4 (4-Low)",
+            "23' 6\" × 85\" × 9' 11\" lowered pop-top · GVWR not pub.",
+            "40 gal fresh (334 lbs) / 11 gal gray",
+            "Interior shower w/ cassette (Infinity opt) · 1,000Ah (~12.8 kWh) + 5kW inv.",
+            "$384,979+ (Adventure Ready)",
+          ],
+          [
+            "[Supertramp Megatron](/models/supertramp-megatron) · EOG Ford F-550 4x4 [Hiatus]",
+            "Ext. dims & GVWR not published (5,000 lb pub. payload · 41\" tires)",
+            "Up to 60 gal fresh (500 lbs) / 25 gal gray",
+            "Full wet bath · 12V/24V lithium (Ah not published on page)",
+            "$495,975+ (Orders paused)",
+          ],
+          [
+            "[Storyteller GXV HILT](/models/storyteller-gxv-hilt) · Ram 5500 Cummins 4x4 (4-Low)",
+            "29' 0\" × 96\" × 12' 7\" · 19,500 lbs GVWR (14-ft door req.)",
+            "120 gal fresh (1,001 lbs!) / 40 gal gray",
+            "28\"×42\" wet/dry bath (4.75 gal cassette) · 16.8 kWh 48V M-Power + 1,325W solar",
+            "$505,222 See-Through ($707,311 MSRP)",
+          ],
+        ],
+      },
+      {
+        type: "h2",
+        heading: "Group 1: The 4 AWD Cutaway Crossovers ($215,551 to ~$260,379)",
+        text: "If 85% of your miles are highway passes, ski-resort parking lots, and graded national-forest gravel—and you are stepping out of a Class B because you want **48 to 59 gallons of internal water**, a heated gear garage for mountain bikes or skis, and foam-core walls that don't sweat in 10°F weather—this is the sweet spot.",
+      },
+      {
+        type: "h3",
+        heading: "Winnebago EKKO 22A ($215,551+): The category benchmark with a pivoting dry bath",
+        text: "Built on the 11,000-lb GVWR Ford Transit 350HD AWD dual-rear-wheel cutaway (3.5L EcoBoost V6 gas), the [Winnebago EKKO 22A](/models/winnebago-ekko-22a) actually starts **$7,944 below** Winnebago's own Sprinter Class B [Revel](/models/winnebago-revel) ($223,495+) while carrying more than double the fresh water (`50 gal` vs. `21 gal`), a heated pass-through rear bike garage, twin-to-king beds, and a **pivoting-wall dry/wet bath** that swings the sink wall over the 5-gallon cassette toilet so your toilet and vanity stay completely dry while showering ([see EKKO 22A vs. Revel](/compare/winnebago-ekko-22a-vs-winnebago-revel)). **Skip the EKKO 22A if:** you drive narrow, brush-lined single-lane trails where an `86.5-inch` dual-rear-wheel box and rear garage overhang drag or catch branches, or if you want generator-free 48V overnight A/C out of the box (base lithium is `320Ah` / `~4.1 kWh` 12V).",
+      },
+      {
+        type: "h3",
+        heading: "AEONrv ($229,500+): Single-rear-wheel lifted Transit AWD, R-15 walls & 59 gal water",
+        text: "[AEONrv](/models/aeonrv) attacks the two biggest complaints overland buyers level against the EKKO 22A: dual rear wheels and propane dependence ([compare EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv)). Built on a lifted **single-rear-wheel (SRW)** Ford Transit 350 AWD cutaway (`22' 0\"` long × `84\"` wide, `9,950-lb` GVWR), AEONrv vacuum-bonds a 100% wood-free, thermal-bridge-free **R-15 closed-cell foam** cabin, eliminates propane entirely with a `24V` Victron electrical bus (`5.12 kWh` standard, expandable to `15.36 kWh` at `+$3,000` per `5.12 kWh` module), carries **`59` gallons of internal fresh water**, and is one of only two models in our entire 27-rig pool to publish transparent payload right on its spec page (`1,450–1,650 lbs` on SRW; up to `2,350 lbs` on the `$239,500` DRW EXT). **Skip AEONrv if:** you rely on a local walk-in RV dealership in every state rather than factory-direct + marine/Victron service centers, or if you want a separate dry toilet wall rather than a single-room wet bath.",
+      },
+      {
+        type: "h3",
+        heading: "Winnebago EKKO 23B ($250,014+): Sprinter 3500 AWD diesel torque + optional 5-berth pop-top",
+        text: "The [Winnebago EKKO 23B](/models/winnebago-ekko-23b) transplants the EKKO's `50-gallon` fresh tank, heated double-floor basement, heated gear garage, and pivoting dry bath onto the `11,030-lb` GVWR **Mercedes-Benz Sprinter 3500 AWD** 2.0L high-output twin-turbo diesel cutaway, stretching `18` inches longer (`24' 6\"` long × `10' 11\"` tall). With the optional pop-top and generator-delete `630Ah` (`~8.1 kWh`) Lithionics upgrade, it sleeps up to five ([compare EKKO 22A vs. EKKO 23B](/compare/winnebago-ekko-22a-vs-winnebago-ekko-23b)). **Skip the EKKO 23B if:** you don't want diesel DEF/DPF emissions complexity or would rather pocket `$34,463` on the shorter, gas-powered EKKO 22A.",
+      },
+      {
+        type: "h3",
+        heading: "Tiffin Open Trail 25 AO (~$260,379+ Dealer MSRP): 84-inch body, 93 cu. ft. storage & Agile RIP option",
+        text: "Riding the same `11,030-lb` Sprinter 3500XD AWD diesel cutaway, the MY2027 [Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao) stretches to `25' 6\"` long × `11' 2\"` tall while keeping exterior body width down to `7' 0\"` (`84\"`—2.5 inches trimmer than EKKO). Per Tiffin's MY2027 official PDF spec brochure, the `25 AO` carries `48 gal` fresh / `48 gal` gray in-house tanks, a `4.5-gal` Thetford C220 indexable cassette toilet, `93 cu. ft.` of basement storage, `310Ah` (`~4.0 kWh`) Lithionics lithium with a Victron MultiPlus-II `3,000W` inverter, Nations secondary alternator, `4.0 kW` LP generator (or optional `3.2 kW` diesel generator), Starlink Mini prep, and a factory-orderable **Agile Offroad Premium RIP suspension kit** ([compare EKKO 23B vs. Open Trail 25 AO](/compare/winnebago-ekko-23b-vs-tiffin-open-trail-25ao)). **Skip the Open Trail 25 AO if:** `25' 6\"` length and `11' 2\"` height are too large for your driveway or trailheads, or if you dislike opaque RV dealer pricing (Tiffin publishes no MSRP online; window stickers run `~$260k–$270k+`, though lot units frequently discount heavily).",
+      },
+      {
+        type: "h2",
+        heading: "Group 2: The 4 True 4x4 Bed-Delete Expedition Trucks ($199,000 to $505,222)",
+        text: "When graded gravel turns into deeply rutted two-track ledges, diagonal washouts, and 12,000-foot Colorado shelf roads, unibody van front subframes and cutaway rear overhangs run out of articulation and departure angle. True bed-delete composite trucks solve both—at radically different price tiers.",
+      },
+      {
+        type: "h3",
+        heading: "Supertramp Paragon ($199,000+): Turnkey F-350 7.3L V8 4x4 below the price of a Revel",
+        text: "The [Supertramp Campers Paragon](/models/supertramp-paragon) is one of the most disruptive value plays in North American overland manufacturing: a **$199,000 turnkey starting price** that *includes* a brand-new Regular Cab Ford F-350 4x4 7.3L Godzilla V8 truck (Extended Cab `+$3,200`, Crew Cab `+$5,100`) mated to a vacuum-infused monocoque composite habitat with a fixed **`7' 0\"` interior standing height**, `40 gal` fresh water, `32\"×26\"` enclosed wet bath, and `300Ah` (`~3.84 kWh`) base lithium expandable to `900Ah` (`+$10,000`). That undercuts a Sprinter Class B [Winnebago Revel](/models/winnebago-revel) by `$24,495` while giving you a solid front axle and two-speed `4-Low` transfer case. **Skip the Paragon if:** you require full published exterior dimensions and GVWR figures before ordering—Supertramp currently omits exterior length, width, roof height, and GVWR from its public web spec sheet.",
+      },
+      {
+        type: "h3",
+        heading: "Rossmönster Baja Trail ($384,979+): 9' 11\" hard-sided actuating pop-top & 12.8 kWh radiant luxury",
+        text: "Built in Longmont, Colorado on a Ford F-350 Lariat 4x4, the [Rossmönster Baja Trail](/models/rossmonster-baja) solves the top-heavy sway of tall expedition boxes with an **actuating hard-sided composite pop-top** that lowers driving height to **`9' 11\"`** (`23' 6\"` long × `85\"` wide)—keeping center of gravity low off-road while opening to `6' 6\"` interior headroom at camp ([compare Paragon vs. Baja Trail](/compare/supertramp-paragon-vs-rossmonster-baja)). Standard spec packs **`1,000Ah` (`~12.8 kWh`)** of lithium, a `5,000W` inverter, `40 gal` fresh water, and **hydronic radiant-floor heating**. **Skip the Baja Trail if:** you refuse to raise/lower a roof in severe sleet or 50-mph desert gusts, or if `$384,979+` overshoots your budget when fixed-roof AWD crossovers cost `$155k` less.",
+      },
+      {
+        type: "h3",
+        heading: "Storyteller GXV HILT ($505,222 See-Through) & Supertramp Megatron ($495,975+, Paused): Class 5 Titans",
+        text: "Stepping up to `19,500-lb` GVWR **Class 5** commercial chassis (Ram 5500 6.7L Cummins on the [Storyteller GXV HILT](/models/storyteller-gxv-hilt); Elevation Off Grid Ford F-550 on `41-inch` tires on the [Supertramp Megatron](/models/supertramp-megatron)) moves you out of camper-van scale into true expedition trucks ([compare Baja Trail vs. GXV HILT](/compare/rossmonster-baja-vs-storyteller-gxv-hilt)). The GXV HILT pairs LiquidSpring active hydraulic suspension and a carbon/Kevlar vacuum-infused capsule with **`120` gallons of fresh water** (`1,001 lbs` of water alone!), **`16.8 kWh` M-Power 48V lithium**, and `1,325W` of solar. Note that Supertramp's Megatron is currently on **production hiatus (not accepting new orders)** while Supertramp scales Paragon production. **Skip Class 5 trucks if:** you want to park in standard downtown lots (`96\"` wide × `29' 0\"` long on HILT) or store inside a `12-foot` residential RV shop—at **`12' 7\"` tall**, the GXV HILT strictly requires a **14-foot commercial or agricultural bay door**.",
+      },
+      {
+        type: "h2",
+        heading: "4 Expensive Brochure Traps to Audit Before You Buy a 4x4 Class C",
+        text: "Before signing a buyer's order on any crossover or expedition truck, run these four primary-source checks:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Trap 1 — Assuming 'All-Wheel Drive' includes a 4-Low transfer case:** Neither Ford Transit Intelligent AWD (EKKO 22A, AEONrv) nor Mercedes-Benz Sprinter 2.0L AWD (EKKO 23B, Open Trail 25 AO) has low-range gearing. For steep, technical rock ledges requiring 4-Low crawl control, you need a truck-frame build (Paragon, Baja, or custom [Field Van Classic 4x4](/blog/field-van-vs-sportsmobile) E-350 cutaway w/ Atlas II transfer case).",
+          "**Trap 2 — The 10-ft, 12-ft & 14-ft Shop Door Trap:** None of these 8 rigs fits a 7–8 ft residential garage. Fixed-roof crossovers (`10' 0\"` to `11' 2\"`) require a **12-ft RV shop door** (even Rossmönster's `9' 11\"` lowered pop-top leaves only `1 inch` under a 10-ft header before driveway apron slope!), and the `12' 7\"` Storyteller GXV HILT crashes into a 12-ft door and demands a **14-ft commercial bay** ([full tape-measure guide](/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth)).",
+          "**Trap 3 — Full Water Tanks Eat 334 to 1,001 Pounds of Payload:** `50` to `120` gallons sounds effortless until you multiply by `8.34 lbs/gal` (`417 lbs` on EKKO, `492 lbs` on AEONrv, `1,001 lbs` on GXV HILT). Test your exact passenger + water + e-bike weight in our [Real Payload (OCCC) Calculator](/systems/payload-calculator).",
+          "**Trap 4 — Window-Sticker MSRP vs. See-Through / Lot Pricing & Warranty Conflicts:** Storyteller's GXV HILT carries a `$707,311.15` window-sticker MSRP alongside a `$505,222` See-Through direct price; Tiffin omits MSRP entirely online while dealers discount heavily off `~$260k+` stickers; and AEONrv's public website shows a documented discrepancy between 3-year and 10-year Victron battery warranty mentions across subpages (confirm exact written battery term on your purchase contract).",
+        ],
+      },
+      {
+        type: "faq-group",
+        faqs: [
+          {
+            question: "What is the difference between an AWD Class C crossover and a true 4x4 expedition truck?",
+            answer: "AWD Class C crossovers like the Winnebago EKKO 22A, EKKO 23B, AEONrv, and Tiffin Open Trail 25 AO build composite cabins onto Ford Transit or Mercedes-Benz Sprinter commercial van cutaways—giving car-like highway manners and automatic all-wheel-drive snow/gravel traction, but zero low-range transfer case (no 4-Low). Expedition trucks like the Supertramp Paragon, Rossmönster Baja Trail, and Storyteller GXV HILT build onto heavy-duty Ford F-350, F-550, or Class 5 Ram 5500 truck frames with solid front axles, two-speed 4WD low-range transfer cases, and torsion-free subframes.",
+          },
+          {
+            question: "Which compact 4x4 or AWD Class C RV has no slide-outs and a dry bath?",
+            answer: "The Winnebago EKKO 22A ($215,551+, Ford Transit AWD) and Winnebago EKKO 23B ($250,014+, Sprinter 3500 AWD) both eliminate slide-outs completely and feature a pivoting-wall dry/wet bath that swings the sink wall over the 5-gallon cassette toilet to form an isolated 24-by-30-inch shower stall—keeping the toilet and vanity dry.",
+          },
+          {
+            question: "Which compact AWD Class C RV has the best winter insulation and largest water tank?",
+            answer: "Among van-cutaway AWD crossovers, the AEONrv ($229,500+) leads fresh-water capacity at 59 gallons inside a heated, thermal-bridge-free R-15 vacuum-bonded closed-cell foam cabin, followed closely by the Winnebago EKKO 22A and 23B at 50 gallons in a heated double-floor basement and Tiffin Open Trail 25 AO at 48 gallons in-house. Stepping up to Class 5 expedition trucks, the Storyteller GXV HILT carries 120 gallons of internal fresh water.",
+          },
+          {
+            question: "What is the lowest-priced 4x4 composite truck or AWD Class C crossover in 2026?",
+            answer: "In our verified ledger, the lowest turnkey starting price is the Supertramp Campers Paragon at $199,000+ (which includes a Regular Cab Ford F-350 7.3L V8 4x4 truck and 7-foot-interior composite habitat with 40 gallons of fresh water). Among van-cutaway AWD crossovers, the Winnebago EKKO 22A starts lowest at $215,551+ manufacturer base MSRP.",
+          },
+          {
+            question: "Will a Winnebago EKKO, AEONrv, or Storyteller GXV HILT fit in a 12-foot RV garage?",
+            answer: "The AEONrv (~10 feet tall), Winnebago EKKO 22A (10 feet 6 inches), Winnebago EKKO 23B (10 feet 11 inches), Tiffin Open Trail 25 AO (11 feet 2 inches), and lowered Rossmönster Baja Trail (9 feet 11 inches) clear a 12-foot RV shop door with high-lift tracks, though none clears a standard 7-to-8-foot home garage. At 12 feet 7 inches tall, the Storyteller Overland GXV HILT will NOT clear a 12-foot RV door and requires a 14-foot commercial or agricultural bay door.",
+          },
+          {
+            question: "Is the Supertramp Campers Megatron still available to order?",
+            answer: "No. As verified on supertrampcampers.com/megatron/, the Ford F-550-based Supertramp Megatron ($495,975+) is currently on production hiatus and not accepting new customer orders while Supertramp focuses production on the F-350-based Paragon and slide-in truck campers.",
+          },
+        ],
+      },
+    ],
+  },
+
+  "best-sprinter-awd-camper-vans": {
+    slug: "best-sprinter-awd-camper-vans",
+    intro:
+      "Every new factory Mercedes-Benz Sprinter camper van sold in North America today runs the same 2.0L high-output twin-turbo four-cylinder diesel and 9G-TRONIC automatic—yet the nine verified Sprinter Class B models in our ledger split across two completely different weight and travel classes. Six sit on the nimble 144-inch-wheelbase single-rear-wheel Sprinter 2500 AWD ($174,900 to $247,900, capped at a tight 9,050-lb GVWR), while three stretch onto the 170-inch and 170-inch-extended dual-rear-wheel Sprinter 3500/3500XD (~$236,822 to ~$312,600, 11,030-lb GVWR). Pick the wrong wheelbase or misunderstand that 1,980-lb GVWR gap, and no interior floorplan will fix it.",
+    relatedSlugs: [
+      "promaster-vs-sprinter-vs-transit-class-b",
+      "best-transit-based-class-b-vans",
+      "storyteller-overland-mode-suspension",
+      "field-van-vs-sportsmobile",
+    ],
+    blocks: [
+      {
+        type: "callout",
+        text: "**Firsthand Sprinter owner perspective & verification standard:** I own and maintain a **2013 Mercedes-Benz Sprinter 3500 170\" EXT Sportsmobile** (`24' 2\"` bumper-to-bumper, dual rear wheels, upgraded with [Agile Bilstein B6 front coilovers, tuned Fox 2.5 rear shocks, and Method 901 dually wheels](/systems/van-suspension)). Thirteen model years with an extended Sprinter dually teaches you two truths fast: dual rear wheels track noticeably steadier in 40-mph Wyoming crosswinds than single-rear-wheel 2500s, and a 24-foot body overhangs standard parking spaces by four feet. Every specification on the nine factory 2026–2027 models below is audited directly from manufacturer datasheets and window stickers.",
+      },
+      {
+        type: "table",
+        caption:
+          "All 9 Verified Mercedes-Benz Sprinter Class B Camper Vans Compared (Sorted by Verified Starting Price)",
+        headers: [
+          "Model & Wheelbase Class",
+          "Length × Roof Height & GVWR",
+          "Fresh / Gray Water & Bath Setup",
+          "Normalized House Power (Usable kWh)",
+          "Verified Starting Price",
+        ],
+        rows: [
+          [
+            "[Remote Vans T-45 Series](/models/remote-vans-t45) · 144\" 2500 AWD",
+            "20' 0\" L · Roof ht not pub. · 9,050 lbs",
+            "30 gal fresh / 24 gal heated gray · Stowable Cyber Shower + portable cassette",
+            "8.4 kWh 51V Lithionics + 48V DC A/C",
+            "$174,900 (Mfr. direct price)",
+          ],
+          [
+            "[Storyteller Classic MODE OG](/models/storyteller-overland-mode) · 144\" 2500 AWD",
+            "20' 0\" L × 10' 0\" H · 9,050 lbs",
+            "37 gal in-cabin fresh / 24 gal gray · Fold-away Halo shower + 2.6 gal cassette",
+            "8.4 kWh M-Power (Lithionics) + aux alt.",
+            "$192,206 (See-Through MSRP)",
+          ],
+          [
+            "[Remote Vans Friday Series](/models/remote-vans-friday) · 144\" 2500 AWD",
+            "20.8 ft L · Roof ht not pub. · 9,050 lbs",
+            "30 gal fresh / 24 gal heated gray · Recirculating Cyber Shower + cartridge",
+            "16.8 kWh 51V Lithionics (100% usable)",
+            "$194,900 Direct ($272,900 sticker)",
+          ],
+          [
+            "[Winnebago Revel 44E](/models/winnebago-revel) · 144\" 2500 AWD",
+            "19' 7\" L × 10' 0\" H · 9,050 lbs",
+            "21 gal fresh / 21 gal gray · Permanent 31\"×26\" enclosed wet bath (5 gal cassette)",
+            "8.4 kWh 51.2V Power MAX (16.8 kWh opt)",
+            "$223,495+ (Winnebago MSRP)",
+          ],
+          [
+            "[Remote Vans Oasis Series](/models/remote-vans-oasis) · 144\" 2500 AWD",
+            "20' 0\" L · Roof ht not pub. · 9,050 lbs",
+            "30 gal fresh / 24 gal heated gray · Cyber Shower + VC 4.3 suspension + Starlink",
+            "16.8 kWh 51V Lithionics + Swingarm desk",
+            "$224,900 (Mfr. direct price)",
+          ],
+          [
+            "[Coachmen Galleria](/models/coachmen-galleria) · 170\" EXT 3500 DRW",
+            "24' 3\" L × 9' 6\" H · 11,030 lbs",
+            "26 gal fresh / 24–26 gal gray · Enclosed wet bath (12–26 gal black tank)",
+            "330Ah AGM (~2.1 kWh; 640Ah Li opt) · RWD std / AWD opt!",
+            "~$236,822+ (Dealer sticker)",
+          ],
+          [
+            "[Remote Vans Aegis Series](/models/remote-vans-aegis) · 144\" 2500 AWD",
+            "21.5 ft L · Roof ht not pub. · 9,050 lbs",
+            "30 gal fresh / 24 gal heated gray · Cyber Shower + VC 4.3 + full exterior armor",
+            "16.8 kWh 51V Lithionics + Starlink",
+            "$247,900 Direct ($346,900 sticker)",
+          ],
+          [
+            "[Grech RV Terreno-ion AWD](/models/grech-terreno) · 170\" 3500XD DRW AWD",
+            "22' 0\" L × 10' 1\" H · 11,030 lbs",
+            "26 gal fresh / 27 gal gray · Porcelain macerator wet bath (13 gal; all 3 tanks heated)",
+            "16.8 kWh 51V Lithionics + VB Air Ride",
+            "$290,400+ (Grech base MSRP)",
+          ],
+          [
+            "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx) · 170\" EXT 3500 DRW AWD",
+            "24' 9\" L × 9' 9\" H · 11,030 lbs",
+            "23 gal fresh / 24 gal gray · Wet bath w/ macerator (11 gal black; fresh/gray heated)",
+            "10.3 kWh heated Li (17.2 kWh opt) + Air Ride",
+            "~$312,600 (Optioned dealer sticker)",
+          ],
+        ],
+      },
+      {
+        type: "h2",
+        heading: "Class 1: The Six 144-Inch Sprinter 2500 AWD Overland Vans ($174,900 to $247,900)",
+        text: "At `19' 7\"` to `21.5 ft` bumper-to-bumper, a 144-inch Sprinter fits a regular grocery-store stall, makes U-turns on narrow Forest Service spurs without three-point drama, and climbs rutted trailhead approaches that would drag a 24-foot extended tail. Within our six verified 144\" dossiers, every buyer decision comes down to **hard-walled wet bath vs. open cabin + water + 51V lithium**:",
+      },
+      {
+        type: "h3",
+        heading: "Winnebago Revel ($223,495+) vs. Storyteller Classic MODE OG ($192,206)",
+        text: "This is the single most cross-shopped rivalry in the Sprinter world ([read our full Revel vs. Storyteller MODE dossier](/compare/winnebago-revel-vs-storyteller-mode)). Both carry `8.4 kWh` of Lithionics-powered lithium on the identical `9,050-lb` Sprinter 2500 AWD chassis. **Winnebago's Revel** is the *only* 144-inch Sprinter in our verified pool with a **permanent hard-walled `31\"×26\"` enclosed wet bath** and 5-gallon swiveling cassette toilet. **Storyteller's Classic MODE OG** starts **$31,289 lower**, replaces the permanent bathroom closet with a fold-away **Halo interior shower** to keep cabin sightlines wide open, adds GrooveLounge 3–4 traveler seating, and carries **`37` gallons of in-cabin fresh water**—the largest fresh tank of any steel-body Class B van we track (`+16 gal` / `+76%` more than Revel's `21 gal`). **Skip Revel if** 21 gallons of water forces you back to town every two days; **skip MODE if** showering behind a drop-down curtain in the main aisle is a dealbreaker.",
+      },
+      {
+        type: "h3",
+        heading: "The 4 Remote Vans Tiers ($174,900 to $247,900 Direct): Double the 51V Lithium + Bundled Upfits",
+        text: "Cincinnati-based Remote Vans (represented in the Inland Northwest by [Yozzy Overland in Post Falls, ID](/builders/yozzy-overland)) publishes transparent direct prices alongside higher RVIA window-sticker MSRPs across four 144\" AWD builds, all carrying `30 gal` internal fresh water, `24 gal` heated gray tanks, Rixen hydronic diesel/electric heat, Vanhalla 2-to-4-person swing seating, and a stowable recirculating **Cyber Shower**:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**[Remote Vans T-45 Series](/models/remote-vans-t45) ($174,900 Direct):** The ONLY brand-new factory Sprinter 144 AWD in our verified ledger under `$175,000`—packing `8.4 kWh` of `51V` Lithionics lithium and a `48V` Nomadic Cooling A/C for `$17,306` less than a Storyteller MODE ([compare T-45 vs. MODE](/compare/remote-vans-t45-vs-storyteller-mode)). *Skip if:* you want Van Compass suspension or front exterior armor included.",
+          "**[Remote Vans Friday Series](/models/remote-vans-friday) ($194,900 Direct / $272,900 Window Sticker):** Steps straight up to a massive **`16.8 kWh` 51V Lithionics** bank (`2×` Revel and MODE) under `$195,000` for multi-night off-grid A/C without idling. *Skip if:* you need upgraded rally dampers included off the lot.",
+          "**[Remote Vans Oasis Series](/models/remote-vans-oasis) ($224,900 Direct):** Costs just `$1,405` more than a base Winnebago Revel (`$223,495+`) while including **`16.8 kWh` 51V lithium**, **Van Compass Stage 4.3 suspension**, **Starlink**, and a Swingarm work desk standard—saving `$15,000+` in immediate aftermarket shop bills ([compare Revel vs. Oasis](/compare/winnebago-revel-vs-remote-vans-oasis)). *Skip if:* you require a hard-walled bathroom door.",
+          "**[Remote Vans Aegis Series](/models/remote-vans-aegis) ($247,900 Direct / $346,900 Window Sticker):** Adds full overland front bumper/winch/aux-lighting armor, roof rack, ladder, rear carriers, upgraded dual-blower Rixen hydronic heat, and Van Compass Stage 4.3 onto the `16.8 kWh` platform. *Skip if:* heavy exterior armor eats payload margin you need for four adult passengers.",
+        ],
+      },
+      {
+        type: "h2",
+        heading: "Class 2: The Three 170-Inch Sprinter 3500 DRW Luxury Touring Coaches (~$236,822 to ~$312,600)",
+        text: "Moving from a `9,050-lb` Sprinter 2500 to an **`11,030-lb` GVWR Sprinter 3500 / 3500XD dual-rear-wheel (DRW)** chassis buys `1,980 lbs` of extra gross weight capacity, rock-solid crosswind stability, plumbed porcelain/macerator bathrooms, and full rear lounges—in exchange for four rear tires and `22' 0\"` to `24' 9\"` parking lengths:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**[Grech RV Terreno-ion AWD](/models/grech-terreno) ($290,400+ Base MSRP):** Smartly built on the **non-extended 170\" wheelbase (`22' 0\"` long)**—eliminating the tail-dragging rear overhang of `24+ ft` EXT vans while packing **`16.8 kWh` 51V Lithionics**, VB Air Ride rear suspension, Timberline 2.0 diesel hydronic heat, and **12V heating pads on all three tanks** (`26` fresh / `27` gray / `13` black) ([compare Grech Terreno vs. Airstream Interstate](/compare/grech-terreno-vs-airstream-interstate-24glx)). *Skip if:* you want 7–9 day-trip passenger seats.",
+          "**[Airstream Interstate 24GLX](/models/airstream-interstate-24glx) (~$312,600 Dealer Sticker):** Full `24' 9\"` `170\" EXT` highway flagship seating up to 9 belted day passengers, with `10.3 kWh` self-heating lithium (`17.2 kWh` optional), heated fresh/gray tanks, Timberline diesel hydronic heat, Air Ride suspension, and a `9' 9\"` roof height. *Skip if:* you camp off pavement or park in urban garages where `24' 9\"` length and low ground clearance scrape.",
+          "**[Coachmen Galleria](/models/coachmen-galleria) (~$236,822+ Dealer Sticker):** Four `24' 3\"` `170\" EXT` floorplans (`24A`, `24FL`, `24Q`, `24RB`) offering the lowest entry price into a 170\" Sprinter coach. **Critical trap:** RWD and `330Ah` AGM (`~2.1 kWh`) are standard—**AWD, Polar Package Plus tank heat, and 640Ah Lithionics are paid options**. Verify the build sheet line by line before comparing its price to an AWD-standard Grech or Airstream.",
+        ],
+      },
+      {
+        type: "h2",
+        heading: "3 Sprinter Engineering Traps Dealers Rarely Mention (Including 2023+ AWD vs. Legacy V6 4x4)",
+        text: "Whether you are ordering a new 2026–2027 Sprinter or cross-shopping a used 2020–2022 build on [our Spec Checker](/for-sale#spec-checker), keep three chassis realities straight:",
+      },
+      {
+        type: "ol",
+        items: [
+          "**2023–Present 2.0L AWD Is NOT the 2015–2022 3.0L V6 Selectable 4x4:** Classified ads constantly label 2024–2026 Sprinters '4x4.' In 2023, Mercedes retired the 3.0L V6 turbo-diesel (`188 hp` / 7-speed / push-button low-range 4x4) and replaced it with the smoother, stronger **2.0L high-output twin-turbo 4-cylinder diesel (`208–211 hp` / `332 lb-ft` / 9-speed automatic)** paired with seamless **torque-on-demand AWD** (up to 50:50 split, zero low-range transfer case). For snow, ice, and steep gravel, the new 2.0L AWD + 9-speed shifts and pulls far better; for slow boulder crawling, neither replaces a 2-speed truck transfer case.",
+          "**The 9,050-lb Sprinter 2500 Payload Wall:** Four 185-lb adults (`740 lbs`) + `30–37` gallons of fresh water (`250–309 lbs`) + two e-bikes on a hitch rack (`160 lbs`) + `220 lbs` of food/gear = **`1,370+ lbs`**, which pushes almost every fully armored 144\" Sprinter 2500 over its `9,050-lb` federal GVWR. Run your crew's real math in our [Payload & Wet-Weight Calculator](/systems/payload-calculator) before buying a 4-sleeper 2500.",
+          "**Stock Mercedes Struts Wallow Near Max Weight—and Lift Kits Risk 10-Ft Doors:** Heavy high-roof Sprinters rock violently across angled driveway aprons on stock dampers. Models that bundle Van Compass Stage 4.3 (`Oasis`, `Aegis`) or VB Air (`Grech`, `Airstream`) solve this from day one; on stock-damped rigs, budget `$2,800–$5,800` for tuned shocks ([see our Sprinter Suspension Ledger](/systems/van-suspension))—and remember that a 2-inch suspension lift + KO2 tires pushes a `10' 0\"` Revel or MODE right past a 10-foot residential RV door into **12-foot bay territory**.",
+        ],
+      },
+      {
+        type: "callout",
+        text: "**Outgrowing Cargo-Van Width or Want Custom Layout Authorship?** If you love the Sprinter 3500 AWD diesel powertrain but want `48–50` gallons of fresh water and an `84\"–86.5\"` insulated composite box, compare the [Winnebago EKKO 23B vs. Tiffin Open Trail 25 AO](/compare/winnebago-ekko-23b-vs-tiffin-open-trail-25ao). Prefer a custom 144\" or 170\" Sprinter tailored to your exact bike/ski garage? Read our [Field Van vs. Sportsmobile comparison](/blog/field-van-vs-sportsmobile) and [Pacific Northwest Custom Builders Directory](/builders).",
+      },
+      {
+        type: "faq-group",
+        faqs: [
+          {
+            question: "What is the best sub-$200,000 Mercedes-Benz Sprinter AWD camper van in 2026?",
+            answer: "Three verified Sprinter 144 AWD models start under $200,000: the Remote Vans T-45 Series at $174,900 direct (8.4 kWh 51V Lithionics, 30 gal fresh water, stowable Cyber Shower), the Storyteller Overland Classic MODE OG at $192,206 See-Through MSRP (8.4 kWh M-Power, class-leading 37 gal in-cabin fresh water, interior Halo shower), and the Remote Vans Friday Series at $194,900 direct (doubling lithium capacity to 16.8 kWh 51V).",
+          },
+          {
+            question: "Do 2026 Mercedes-Benz Sprinter AWD camper vans have 4x4 low-range gearing?",
+            answer: "No. Since model year 2023, factory Mercedes-Benz Sprinter AWD vans use a 2.0L high-output twin-turbo diesel (208 to 211 hp), 9-speed automatic transmission, and automatic torque-on-demand all-wheel drive without a two-speed low-range transfer case. Only older 2015 to 2022 V6 4x4 Sprinters carried a selectable low-range button.",
+          },
+          {
+            question: "Should I buy a 144-inch Sprinter 2500 or a 170-inch Sprinter 3500 camper van?",
+            answer: "Choose the 144-inch Sprinter 2500 AWD (19 feet 7 inches to 21.5 feet long, 9,050-pound GVWR) if you camp on unpaved Forest Service roads, park in standard 20-foot urban spaces, and travel as a couple or light-packing trio. Choose the 170-inch or 170-inch-extended Sprinter 3500/3500XD dual-rear-wheel platform (22 feet to 24 feet 9 inches long, 11,030-pound GVWR) if you prioritize highway crosswind stability, a plumbed porcelain flush bathroom, nearly 2,000 pounds of higher gross weight rating, or multi-passenger lounge seating.",
+          },
+          {
+            question: "Is AWD standard on every factory Sprinter Class B motorhome?",
+            answer: "Eight of the nine verified Sprinter Class B models in our ledger include AWD standard (Winnebago Revel, Storyteller MODE, all four Remote Vans tiers, Grech Terreno-ion AWD, and Airstream Interstate 24GLX AWD). The one exception is the Coachmen Galleria, which ships rear-wheel drive standard with AWD as an optional upgrade across all four floor plans.",
+          },
+          {
+            question: "Which Sprinter AWD camper van has a permanent enclosed wet bath?",
+            answer: "In the short 144-inch Sprinter 2500 AWD class, the Winnebago Revel ($223,495+) is the only verified model with a permanent hard-walled enclosed wet bath (31 by 26 inches with a 5-gallon cassette toilet), whereas Storyteller MODE and Remote Vans use stowable showers to preserve open cabin space. In the 170-inch Sprinter 3500 class, all three verified models—Grech Terreno, Airstream Interstate 24GLX, and Coachmen Galleria—include permanent enclosed wet baths with plumbed black tanks.",
+          },
+          {
+            question: "Which Sprinter camper vans have 16.8 kWh 51V lithium for overnight off-grid air conditioning?",
+            answer: "Four verified Sprinter models include a 16.8 kWh 51V Lithionics battery bank as standard equipment: the Remote Vans Friday ($194,900 direct), Remote Vans Oasis ($224,900 direct), Remote Vans Aegis ($247,900 direct), and the 170-inch Grech RV Terreno-ion AWD ($290,400+ MSRP). The Winnebago Revel (8.4 kWh base) also offers an optional second Power MAX battery to reach 16.8 kWh.",
+          },
+        ],
+      },
+    ],
+  },
+
+  "best-ram-promaster-class-b-vans": {
+    slug: "best-ram-promaster-class-b-vans",
+    intro:
+      "Every factory Ram ProMaster Class B camper van in North America makes the exact same foundational trade: you give up all-wheel drive altogether—every ProMaster runs a 3.6L Pentastar V6 gasoline engine driving the front wheels on a 159-inch wheelbase—in exchange for the widest cargo box in the Class B segment (~60 inches between wheel wells, wide enough for medium-height adults to sleep crosswise without fiberglass body flares) and starting MSRPs $35,000 to $70,000 below diesel AWD Sprinters. Across our five verified factory ProMaster dossiers ($140,560 to ~$183,783), the brochure traps sit in badge-engineered twins, floorplan-split toilets, and 1990s Dual AGM battery banks hiding behind $150k+ price tags.",
+    relatedSlugs: [
+      "promaster-vs-sprinter-vs-transit-class-b",
+      "best-class-b-vans-under-175k",
+      "solis-vs-sequence",
+      "revel-vs-travato",
+    ],
+    blocks: [
+      {
+        type: "callout",
+        text: "**Verification standard:** Every dimension, GVWR, tank split, and electrical baseline across the five Ram ProMaster models below is checked directly against Thor Motor Coach, Winnebago, Coachmen, and Ram Commercial published specifications. Where Coachmen (`Nova`) and Winnebago (`Travato`) omit base MSRPs from their public consumer pages, we label dealer baseline figures openly rather than presenting them as manufacturer MSRPs.",
+      },
+      {
+        type: "table",
+        caption:
+          "All 5 Verified Ram ProMaster 159\" FWD Class B Camper Vans Side by Side",
+        headers: [
+          "Model",
+          "Length × Height & GVWR",
+          "Fresh / Gray Water (Full Water Lbs)",
+          "Enclosed Wet Bath & Toilet System",
+          "Standard House Battery (Usable kWh) & Price",
+        ],
+        rows: [
+          [
+            "[Thor Motor Coach Tellaro](/models/thor-tellaro)",
+            "20' 11\" × 9' 6\" · 9,350 lbs",
+            "22 gal (20L), 27 gal (20U), 35 gal / 292 lbs (20Y) · 13–28 gal gray",
+            "Wet bath · 4.75 gal cassette (20U) or gravity black tank (20L/20Y)",
+            "Dual Group 31 AGM (~1.5 kWh usable) · **$140,560+ Mfr. MSRP**",
+          ],
+          [
+            "[Thor Motor Coach Sequence](/models/thor-sequence)",
+            "20' 11\" × 9' 6\" · 9,350 lbs",
+            "22 gal (20L), 27 gal (20U), 35 gal / 292 lbs (20Y) · 13–28 gal gray",
+            "Wet bath · 4.75 gal cassette (20U) or gravity black tank (20L/20Y)",
+            "Dual 100Ah AGM (~1.5 kWh; 400Ah Li opt) · **$151,060+ Mfr. MSRP**",
+          ],
+          [
+            "[Winnebago Solis 59P / 59PX](/models/winnebago-solis)",
+            "19' 9\" (59P) / 21' 0\" (59PX) × 9' 0\"–9' 5\" · 8,900 / 9,350 lbs",
+            "20 gal fresh (167 lbs) / 20 gal gray",
+            "Wet bath · Fixed 5 gal swiveling cassette (both 59P & 59PX)",
+            "Dual Group 31 AGM (~1.5 kWh; 5 kWh EcoFlow opt) · **$156,254+ Mfr. MSRP**",
+          ],
+          [
+            "[Coachmen Nova](/models/coachmen-nova)",
+            "20' 11\" × 9' 4\" · 9,350 lbs",
+            "27 gal fresh (225 lbs) / 20–23 gal gray",
+            "Fiberglass wet bath · Plumbed flush black tank (19 gal 20C/20D; 10 gal 20RB)",
+            "Triple AGM 345Ah (~2.2 kWh usable) + Rockwool R-15 · **~$178,801+ Dealer**",
+          ],
+          [
+            "[Winnebago Travato 59K / 59KL / 59G](/models/winnebago-travato)",
+            "21' 0\" × 9' 4\" · 9,350 lbs",
+            "18 gal fresh (150 lbs) / 13–14 gal gray",
+            "Wet bath · Foot-pedal flush black tank (11 gal 59G; 12 gal 59K/59KL)",
+            "**8.4 kWh Lithionics Power Max** (2nd pack opt) · **~$183,783+ Dealer**",
+          ],
+        ],
+      },
+      {
+        type: "h2",
+        heading: "Why the ProMaster Shell Works So Well on Paved Loops (and Where FWD Physics Hit a Wall)",
+        text: "Underneath the RV cabinetry, Stellantis's commercial Ram ProMaster gives converters three packaging wins that neither Sprinter nor Transit can match at `$140k–$160k`. First, because the engine, transmission, and driven transaxle all sit up front—with **zero rear driveshaft or rear differential pumpkin** underneath the cargo floor—the load floor sits low to the curb (`6' 3\"` finished standing height inside a compact `9' 0\"–9' 6\"` overall roof height) and leaves clean under-floor space alongside alighter curb weight (~`1,350–1,750 lbs` typical yellow-sticker payload on a `9,350-lb` GVWR 3500; verify in our [Payload Calculator](/systems/payload-calculator)). Second, its nearly vertical walls create **`~60 inches` of width between the wheel wells** (`~12 inches` wider than a Sprinter), letting designers tuck a crosswise bed across the tail so a `20' 11\"` van feels like a 22-foot coach.",
+      },
+      {
+        type: "p",
+        text: "Where front-wheel drive hits a hard physics wall is **rearward weight transfer on steep, loose climbs**. On plowed winter interstates with 3PMSF snow-rated tires, FWD tracks predictably because engine mass sits over the front tires. Point that same heavily loaded camper van up a steep, loose washboard gravel Forest Service spur or wet grass campsite, however, and gravity shifts `60%+` of the van's water, batteries, and cabinetry weight onto the *unpowered* rear beam axle—unloading the front tires into wheelspin where an AWD Transit or Sprinter walks up effortlessly ([read our 4x4 vs. FWD traction guide](/blog/4x4-van-is-it-worth-it)).",
+      },
+      {
+        type: "h2",
+        heading: "Model-by-Model Verdict & Explicit Dealbreakers Across All 5 ProMasters",
+        text: "All five verified ProMaster models include an **enclosed wet bath**—a sharp contrast to adventure Sprinters that omit permanent bathroom walls—yet they target four distinct buyer profiles:",
+      },
+      {
+        type: "h3",
+        heading: "1. Thor Tellaro ($140,560+) & Thor Sequence ($151,060+): Corporate twins—buy the discount, not the decal",
+        text: "Here is the single biggest money-saving secret in the sub-`$165k` Class B market ([read our Thor Sequence vs. Thor Tellaro dossier](/compare/thor-sequence-vs-thor-tellaro)): Thor Motor Coach builds the [Tellaro](/models/thor-tellaro) and [Sequence](/models/thor-sequence) down the same corporate Ram ProMaster 3500 XT `20' 11\"` platform with identical `9' 6\"` exterior height, `9,350-lb` GVWR, Truma Combi Eco heat, tank heat pads, and identical floorplan geometry (`20L` twin beds, `20A`/`20K` rear sofa/bath, `20U` multi-sleeper, `20Y`). The `$10,500` published base MSRP difference reflects trim packaging and dealer network territories—meaning a Sequence sitting at `22%` off MSRP at Dealer A can beat a Tellaro at `12%` off across town. **Critical floorplan check:** fresh water jumps from `22 gal` (`20L`) to `27 gal` (`20U`) to `35 gal` (`20Y`), and **only the `20U` uses a `4.75-gal` cassette toilet** (`20L` and `20Y` use gravity-flush black tanks). **Skip base AGM units if:** you want to run the roof A/C off-grid—standard Dual Group 31 AGMs deliver only `~1.5 kWh` usable before 50% voltage sag (either option Thor's `400Ah` Re(Li)able lithium or budget `$3,000–$4,500` for an [Epoch 12V 460Ah drop-in lithium retrofit](/systems/off-grid-power-kits)).",
+      },
+      {
+        type: "h3",
+        heading: "2. Winnebago Solis 59P ($156,254+): The undisputed 4-sleeper family value king",
+        text: "The [Winnebago Solis 59P](/models/winnebago-solis) (`19' 9\"` long × **`9' 0\"` tall**—the lowest exterior roof height in our entire 27-model verified pool because the base `59P` omits a tall rooftop A/C shroud in favor of its standard fiberglass **pop-top sleeping loft**; the `21' 0\"` `59PX` measures `9' 5\"` with A/C and gear space) is purpose-built for families ([compare Solis vs. Sequence](/blog/solis-vs-sequence)). It sleeps **four standard** (two below, two upstairs on FROLI springs), seats up to **six on travel days**, keeps water lines inside the heated envelope, and uses a zero-dump-station **5-gallon swiveling cassette toilet** on every build. **Skip the Solis 59P if:** you camp primarily in humid 95°F Southern summers without opting for air conditioning + Winnebago's optional `5 kWh` EcoFlow lithium kit, or if you want plush luxury cabinetry rather than rugged, hose-out family vinyl.",
+      },
+      {
+        type: "h3",
+        heading: "3. Coachmen Nova (~$178,801+ Dealer MSRP): Rockwool R-15 insulation & solid highway touring",
+        text: "Where Thor publishes no insulation R-value at all on Sequence or Tellaro, the [Coachmen Nova](/models/coachmen-nova) (`20' 11\"` × `9' 4\"`) publishes **Rockwool R-15 insulation standard**, keeps fresh (`27 gal`) and black tanks (`19 gal` on `20C`/`20D`, `10 gal` on `20RB`) above the floor, and pairs molded fiberglass wet-bath construction with Hardwood cabinetry. **Skip the Coachmen Nova if:** you want modern lithium power included at `~$178.8k`—the standard `345Ah` triple-AGM bank still yields only `~2.2 kWh` usable, and at `$189,560+` you are within `$11,000` of stepping into a **Ford Transit AWD** [Thor Palladium](/models/thor-palladium) with `400Ah` (`~5.1 kWh`) lithium.",
+      },
+      {
+        type: "h3",
+        heading: "4. Winnebago Travato (~$183,783+ Dealer Base): The 8.4 kWh lithium pavement tourer",
+        text: "The [Winnebago Travato](/models/winnebago-travato) (`21' 0\"` × `9' 4\"`, `59G` corner bed/bath or `59K`/`59KL` twin-bed rear bath) is America's best-selling pavement Class B for good reason—especially in **lithium-equipped Power Max trim (`8.4 kWh` Lithionics**, second pack optional), which gives you genuine generator-free off-grid A/C and alternation charging on a ProMaster platform ([read Revel vs. Travato](/blog/revel-vs-travato)). **Skip the Travato if:** long-boondocking water autonomy is a priority (`18 gallons` of fresh water is the smallest tank in our entire 27-model pool), or if your out-the-door sticker climbs past `$190,000`—because at `$174,900` to `$192,206`, you can buy a brand-new **Mercedes-Benz Sprinter 144 AWD** ([Remote Vans T-45](/models/remote-vans-t45) or [Storyteller MODE](/models/storyteller-overland-mode)) with `30–37` gallons of water and equal `8.4 kWh` lithium!",
+      },
+      {
+        type: "h2",
+        heading: "3 ProMaster Buyer Traps to Check Before Signing a Dealer Worksheet",
+        text: "Protect your resale value and payload margin with three quick pre-purchase checks:",
+      },
+      {
+        type: "ul",
+        items: [
+          "**Trap 1 — Paying $185,000+ for FWD When AWD Starts at $174,900–$189,560:** A Ram ProMaster makes tremendous financial sense when negotiated well under `$155,000–$165,000` out the door. Once a heavily optioned ProMaster sticker crosses `$185,000`, cross-shop the AWD [Thor Palladium](/models/thor-palladium) (`$189,560+` Ford Transit AWD w/ wet bath) and [Remote Vans T-45](/models/remote-vans-t45) (`$174,900` Sprinter AWD) before signing.",
+          "**Trap 2 — Assuming Dual AGM Batteries Run Off-Grid Air Conditioning:** Two Group 31 AGM batteries (`~200Ah` @ `12V` = `2.4 kWh` gross, **`~1.2–1.5 kWh` usable**) will run a refrigerator, LED lights, and Truma furnace fan overnight, **never** a rooftop air conditioner. Use our [48V & 12V Power Sizer](/systems/off-grid-power-kits) to budget a heated LiFePO4 upgrade if buying an AGM base rig.",
+          "**Trap 3 — Rear Axle Sag & Crosswind Push:** While lighter than a Sprinter, a loaded `21-foot` ProMaster 3500 still rides close to its rear leaf bump stops with full tanks and hitch bikes; progressive [SumoSprings + heavy-duty Koni/Bilstein dampers](/systems/van-suspension) (`~$1,200–$2,400`) dramatically tighten highway lane changes.",
+        ],
+      },
+      {
+        type: "faq-group",
+        faqs: [
+          {
+            question: "Does Ram make an AWD or 4x4 ProMaster camper van in 2026 or 2027?",
+            answer: "No. Every Ram ProMaster sold in North America—including all five verified factory Class B models (Thor Tellaro, Thor Sequence, Winnebago Solis, Coachmen Nova, and Winnebago Travato)—is front-wheel drive only, powered by Ram's 3.6L Pentastar V6 gasoline engine. Buyers requiring factory all-wheel drive must step into a Ford Transit AWD or Mercedes-Benz Sprinter AWD.",
+          },
+          {
+            question: "What is the real difference between the Thor Sequence and Thor Tellaro?",
+            answer: "Structurally and mechanically, they are corporate twins built by Thor Motor Coach on the same 20-foot-11-inch Ram ProMaster 3500 High Roof chassis (9,350-pound GVWR, 9-foot-6-inch height, Dual AGM base batteries, Truma Combi Eco heat, and matching 20A/20L/20U/20Y floorplan geometry). Tellaro carries a $140,560+ published base MSRP versus $151,060+ on Sequence; differences are primarily interior cabinetry colorways, trim bundles, and dealer territories—so shop out-the-door lot discounts across both.",
+          },
+          {
+            question: "Which Ram ProMaster Class B camper van sleeps four people?",
+            answer: "The Winnebago Solis 59P ($156,254+ MSRP) and 59PX include a standard fiberglass pop-top roof loft that sleeps four (two upstairs, two below) and seats up to six on travel days. The Thor Tellaro, Thor Sequence, and Coachmen Nova sleep two in standard high-roof trim and sleep four when ordered with their optional factory pop-top Sky Bunk.",
+          },
+          {
+            question: "Which Ram ProMaster Class B van has the best factory lithium battery system?",
+            answer: "The Winnebago Travato in Power Max lithium configuration (~$183,783+ dealer baseline) leads factory ProMaster electrical capacity with an 8.4 kWh Lithionics lithium system (expandable with an optional second pack) capable of generator-free off-grid air conditioning. Winnebago Solis offers an optional 5 kWh Winnebago x EcoFlow lithium upgrade, and Thor Sequence/Tellaro offer an optional 400Ah (~5.1 kWh) Re(Li)able lithium package over their standard Dual AGM batteries.",
+          },
+          {
+            question: "Why do tall or broad-shouldered sleepers like the Ram ProMaster cargo box?",
+            answer: "Because the Ram ProMaster has the squarest sidewalls in the Class B market—roughly 60 inches between the wheel wells and over 75 inches at mattress height, compared to ~48 inches between wheel wells in a Mercedes-Benz Sprinter—converters can orient beds crosswise across the back of the van without needing aftermarket fiberglass body flares.",
+          },
+          {
+            question: "Which Ram ProMaster camper vans use a cassette toilet instead of a black tank?",
+            answer: "The Winnebago Solis uses a 5-gallon swiveling cassette toilet on every floor plan (both 59P and 59PX) with zero black-water tank. On the Thor Tellaro and Thor Sequence, toilet architecture splits by floor plan: only the 20U floor plan uses a 4.75-gallon cassette toilet, while the 20L and 20Y use gravity-flush black tanks. Both the Winnebago Travato and Coachmen Nova use plumbed flush black tanks on all floor plans.",
+          },
+        ],
+      },
+    ],
+  },
+
   "field-van-vs-sportsmobile": {
     slug: "field-van-vs-sportsmobile",
     intro:
@@ -1342,10 +1844,10 @@ export const postContent: Record<string, PostContent> = {
     intro:
       "Pick a chassis first and the Class B market sorts itself into three distinct short lists. Across the nineteen factory models in our verified ledger, nine sit on the Mercedes-Benz Sprinter, five sit on the Ford Transit AWD, and five sit on the Ram ProMaster. Every verified Sprinter is diesel. Every verified Transit is an all-wheel-drive 3.5L EcoBoost V6 gasoline van. Every verified ProMaster is a front-wheel-drive 3.6L Pentastar V6 gasoline van on a 159-inch wheelbase. This guide is our canonical chassis breakdown and model finder: it pairs cargo-shell interior dimensions, drivetrain physics, and service-network realities with exact model-by-model placement across all nineteen verified dossiers.",
     relatedSlugs: [
+      "best-sprinter-awd-camper-vans",
       "best-transit-based-class-b-vans",
-      "best-class-b-vans-under-175k",
-      "4x4-van-is-it-worth-it",
-      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "best-ram-promaster-class-b-vans",
+      "best-compact-4x4-class-c-rvs",
     ],
     blocks: [
       {
@@ -1354,7 +1856,7 @@ export const postContent: Record<string, PostContent> = {
       },
       {
         type: "callout",
-        text: "**How Sprinter vs. Transit Also Divides Compact 4x4 Class C Crossovers:** If you outgrow ~79–81 inch steel cargo-van walls and want 48–59 gallons of fresh water plus an insulated composite box without slide-outs, the exact same **Sprinter vs. Transit** split governs zero-slide AWD crossovers. The [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551+) and [AEONrv](/models/aeonrv) ($229,500+) build onto the **Ford Transit 3.5L EcoBoost V6 AWD** cutaway, while the [Winnebago EKKO 23B](/models/winnebago-ekko-23b) ($250,014+) and [Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao) (~$260,379+) build onto the **Mercedes-Benz Sprinter 3500 AWD** 2.0L turbo-diesel cutaway. Ram offers no AWD ProMaster cutaway. Compare them directly in [EKKO 22A vs. EKKO 23B](/compare/winnebago-ekko-22a-vs-winnebago-ekko-23b) and [EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv), or check real passenger and water weight in our [Payload & Wet-Weight Calculator](/systems/payload-calculator).",
+        text: "**How Sprinter vs. Transit Also Divides Compact 4x4 Class C Crossovers:** If you outgrow ~79–81 inch steel cargo-van walls and want 48–59 gallons of fresh water plus an insulated composite box without slide-outs, the exact same **Sprinter vs. Transit** split governs zero-slide AWD crossovers—covered across all eight models in our [Best Compact 4x4 & AWD Class C RVs guide](/blog/best-compact-4x4-class-c-rvs). The [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551+) and [AEONrv](/models/aeonrv) ($229,500+) build onto the **Ford Transit 3.5L EcoBoost V6 AWD** cutaway, while the [Winnebago EKKO 23B](/models/winnebago-ekko-23b) ($250,014+) and [Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao) (~$260,379+) build onto the **Mercedes-Benz Sprinter 3500 AWD** 2.0L turbo-diesel cutaway. Ram offers no AWD ProMaster cutaway. Compare them directly in [EKKO 22A vs. EKKO 23B](/compare/winnebago-ekko-22a-vs-winnebago-ekko-23b) and [EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv), or check real passenger and water weight in our [Payload & Wet-Weight Calculator](/systems/payload-calculator).",
       },
       {
         type: "table",
@@ -1399,9 +1901,9 @@ export const postContent: Record<string, PostContent> = {
           ],
           [
             "Verified & Listed Coverage",
-            "9 verified models ([Compare Sprinters](/compare?vans=winnebago-revel,storyteller-overland-mode,grech-terreno))",
-            "5 verified AWD models ([Compare Transits](/compare?vans=grand-design-lineage-vt,pleasure-way-ontour-22,coachmen-beyond)) + custom builders ([Sportsmobile](/blog/sportsmobile-review), VanDOit, ModVans)",
-            "5 verified models ([Compare ProMasters](/compare?vans=thor-tellaro,winnebago-solis,winnebago-travato))",
+            "9 verified models ([Best Sprinter AWD Vans](/blog/best-sprinter-awd-camper-vans) · [Compare Sprinters](/compare?vans=winnebago-revel,storyteller-overland-mode,grech-terreno))",
+            "5 verified AWD models ([Best Ford Transit AWD Vans](/blog/best-transit-based-class-b-vans) · [Compare Transits](/compare?vans=grand-design-lineage-vt,pleasure-way-ontour-22,coachmen-beyond)) + custom builders ([Sportsmobile](/blog/sportsmobile-review), [Field Van](/blog/field-van-vs-sportsmobile))",
+            "5 verified models ([Best Ram ProMaster Vans](/blog/best-ram-promaster-class-b-vans) · [Compare ProMasters](/compare?vans=thor-tellaro,winnebago-solis,winnebago-travato))",
           ],
         ],
       },

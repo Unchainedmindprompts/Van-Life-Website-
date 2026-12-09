@@ -138,16 +138,16 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
     shortLabel: "Winnebago EKKO 23B vs. Tiffin Open Trail 25 AO",
     eyebrow: "Sprinter 3500 AWD Class C Crossover Rivalry",
     verdictSummary:
-      "Built on the exact same 11,030-lb GVWR Mercedes-Benz Sprinter 3500 AWD dual-rear-wheel cutaway, these two diesel adventure crossovers compete within ~$10,365 of each other ($250,014+ EKKO 23B vs. ~$260,379+ Open Trail 25 AO). EKKO 23B is 1 foot shorter (24' 6\" vs. 25' 6\") with 50 gal fresh water and a cassette toilet, whereas Tiffin's Open Trail 25 AO is 2.5 inches narrower (84\" vs. 86.5\") and adds a plumbed 29-gal black tank plus a standard 4,000W diesel generator.",
+      "Built on the exact same 11,030-lb GVWR Mercedes-Benz Sprinter 3500 AWD dual-rear-wheel cutaway, these two zero-slide diesel crossovers compete within ~$10,365 on MSRP ($250,014+ EKKO 23B vs. ~$260,379+ dealer MSRP on Open Trail 25 AO). EKKO 23B is 1 foot shorter (24' 6\" vs. 25' 6\") with a pivoting-wall dry/wet bath, 50 gal fresh water, and an optional 630Ah lithium package, whereas Tiffin's Open Trail 25 AO trims exterior width by 2.5 inches (84\" vs. 86.5\"), packs 93 cu. ft. of basement storage, pairs 310Ah Lithionics with a Victron MultiPlus-II 3,000W inverter + Nations secondary alternator + 4.0 kW generator, and offers a factory Agile Offroad RIP suspension option.",
     chooseLeftWhen: [
-      "You prefer a 5-gallon cassette toilet you can dump in any restroom without hunting down seasonal RV dump stations in winter.",
-      "You want a 1-foot shorter overall length (24' 6\" vs. 25' 6\") and 3 inches less roof height (10' 11\" vs. 11' 2\").",
-      "You want a $10,365 lower verified starting price and optional 630Ah factory lithium.",
+      "You want Winnebago's pivoting-wall dry/wet bath (keeping the vanity and 5-gal cassette dry while showering) rather than a single-compartment wet bath.",
+      "You want a 1-foot shorter overall length (24' 6\" vs. 25' 6\"), 3 inches lower roof height (10' 11\" vs. 11' 2\"), and an optional pop-top sleeping up to 5.",
+      "You want factory-published MSRP transparency ($250,014+) and optional 630Ah (~8.1 kWh) generator-free lithium.",
     ],
     chooseRightWhen: [
-      "You want a traditional plumbed flush toilet with a 29-gallon heated black tank and 43.9-gallon gray capacity.",
-      "You want a slightly trimmer 84-inch exterior body width and a built-in 4,000W diesel generator paired with 310Ah Battle Born lithium + Victron 3,000W inverter.",
-      "You value Tiffin's Red Bay composite cabinetry and extra foot of twin-bed cabin stretch.",
+      "You want a trimmer 7' 0\" (84-inch) composite body width (-2.5\" narrower on forest roads) with an extra foot of cabin stretch and 93 cu. ft. of basement storage.",
+      "You want Victron MultiPlus-II 3,000W electronics, a Nations secondary alternator, Starlink Mini prep, and a 4.0 kW LP generator (or optional 3.2 kW diesel generator) alongside 310Ah Lithionics.",
+      "You want to order an Agile Offroad Premium RIP suspension kit (Bilstein struts + 7,500-lb leaf springs) right off Tiffin's factory option sheet—and shop aggressive dealer lot discounts below window-sticker MSRP.",
     ],
   },
   {

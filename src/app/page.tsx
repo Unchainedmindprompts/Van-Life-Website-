@@ -74,9 +74,9 @@ const classCCount = vans.filter(
 
 const FLAGSHIP_GUIDE_SLUGS = [
   "promaster-vs-sprinter-vs-transit-class-b",
+  "best-compact-4x4-class-c-rvs",
+  "best-sprinter-awd-camper-vans",
   "best-transit-based-class-b-vans",
-  "class-b-van-bathrooms-wet-bath-dry-bath",
-  "field-van-vs-sportsmobile",
 ];
 
 const flagshipGuides = FLAGSHIP_GUIDE_SLUGS.map((slug) =>
@@ -338,7 +338,7 @@ export default function HomePage() {
               </span>
             </Link>
 
-            {/* Tool 4 — 24 Owner Guides */}
+            {/* Tool 4 — 27 Owner Guides */}
             <Link
               href="/blog"
               className="group bg-white border border-sand-300 rounded-2xl p-6 flex flex-col shadow-sm hover:shadow-md hover:border-earth-600 transition-all"
@@ -360,7 +360,7 @@ export default function HomePage() {
                   </svg>
                 </div>
                 <span className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-800 bg-earth-100 border border-earth-200 px-2.5 py-1 rounded-full">
-                  24 Owner Guides
+                  {posts.length} Owner Guides
                 </span>
               </div>
               <h3 className="font-display font-black text-lg text-charcoal-950 mb-2 group-hover:text-earth-800 transition-colors">
