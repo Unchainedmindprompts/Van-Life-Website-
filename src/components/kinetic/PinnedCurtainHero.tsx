@@ -92,8 +92,8 @@ export default function PinnedCurtainHero({
           alt={alt}
           fill
           priority
-          sizes="100vw"
-          quality={90}
+          sizes="(min-width: 1024px) 130vw, 100vw"
+          quality={95}
           className="object-cover object-[center_42%]"
         />
       </div>

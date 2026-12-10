@@ -251,7 +251,7 @@ export default function HomePage() {
 
       {/* ─── Band 1: Pinned Full-Viewport Curtain Hero (Desert Chalk Sheet Scrolls Over It) ─── */}
       <PinnedCurtainHero
-        src="/DSC_0795.jpeg"
+        src="/DSC_0795.jpeg?v=4k"
         alt="Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked at a coastal campsite with mountain bikes"
         eyebrow="Manufacturer-Verified Class B & 4x4 Overland Ledger"
         headlineTop="Engineered For The"
