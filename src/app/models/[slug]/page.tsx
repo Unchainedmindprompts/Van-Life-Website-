@@ -1079,7 +1079,7 @@ export default async function ModelPage({
                   href="/find-my-van"
                   className="inline-block px-5 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase border border-white/25 hover:border-champagne text-chalk hover:text-champagne rounded-sm transition-colors"
                 >
-                  Take 9-Question Match Quiz
+                  Take 10-Question Match Quiz
                 </Link>
                 <Link
                   href="/sell"

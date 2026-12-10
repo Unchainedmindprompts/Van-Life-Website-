@@ -112,7 +112,7 @@ const TERRAIN_PILLARS: TerrainPillarItem[] = [
       { label: "Winnebago Travato", href: "/models/winnebago-travato" },
       { label: "Thor Tellaro", href: "/models/thor-tellaro" },
     ],
-    ctaLabel: "Take 9-Question Family & Pet Match Quiz",
+    ctaLabel: "Take 10-Question Family & Pet Match Quiz",
     ctaHref: "/find-my-van",
   },
   {
@@ -171,10 +171,10 @@ const TACTICAL_COCKPITS = [
   {
     index: "01",
     badge: "60-Second Match",
-    title: "9-Question Rig Matcher",
+    title: "10-Question Rig Matcher",
     metric: "27 Rigs Ranked",
     summary:
-      "Filter by budget, sleeping berths, traveling with pets & unplugged A/C safety, wet vs. dry bath, ski-lot winter rating, and AWD vs. 4x4 terrain—ungated and ranked instantaneously.",
+      "Filter by Sprinter vs. Ford/Ram chassis, budget, sleeping berths, traveling with pets & unplugged A/C safety, wet vs. dry bath, and ski-lot winter rating—ungated and ranked instantaneously.",
     href: "/find-my-van",
     cta: "Launch Match Quiz",
   },

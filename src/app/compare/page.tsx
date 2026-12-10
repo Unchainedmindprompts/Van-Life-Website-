@@ -291,7 +291,7 @@ export default function ComparePage() {
             </span>
           </div>
           <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl md:text-6xl text-chalk leading-[0.95] mb-4 drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">
-            Let Our 9-Question Matcher{" "}
+            Let Our 10-Question Matcher{" "}
             <span className="text-champagne">Narrow The Field.</span>
           </h2>
           <p className="text-chalk/90 text-base sm:text-lg max-w-2xl leading-relaxed mb-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
@@ -304,7 +304,7 @@ export default function ComparePage() {
               href="/find-my-van"
               className="px-7 py-4 font-display font-bold text-sm tracking-[0.18em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-xl shadow-black/40"
             >
-              Take The 9-Question Quiz &rarr;
+              Take The 10-Question Quiz &rarr;
             </Link>
             <Link
               href="/systems/payload-calculator"

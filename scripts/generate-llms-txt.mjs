@@ -72,7 +72,7 @@ const llmsTxt = [
   `- [Verified Van Suspension, Anti-Sway & Wheel Upgrades + Matcher](${ORIGIN}/systems/van-suspension): Founder's Sprinter 3500 EXT case study, interactive Sway/Sag Matcher, and ${SUSPENSION_KITS.length}-kit ledger (Agile Offroad, Van Compass, SumoSprings, Method 901/703).`,
   `- [Real Camper Van Payload (OCCC) & Wet-Weight Calculator](${ORIGIN}/systems/payload-calculator): Interactive 49 CFR § 571.110 OCCC payload & fresh-water weight calculator across all ${vans.length} verified models.`,
   `- [All Vans — ${MODEL_COUNT}-Model Market Index](${ORIGIN}/market): ${MODEL_COUNT} current Class B models from ${BRAND_COUNT} factory brands and custom upfitters (${VERIFIED_COUNT} full verified dossiers).`,
-  `- [Find My Van — 9-Question Quiz](${ORIGIN}/find-my-van): Consultative Class B & 4x4 matcher covering pet travel & unplugged A/C safety while enforcing budget, sleeping, and wet-bath constraints across ${vans.length} verified models.`,
+  `- [Find My Van — 10-Question Quiz](${ORIGIN}/find-my-van): Consultative Class B & 4x4 matcher enforcing Sprinter vs. Ford/Ram chassis preference, budget, sleeping, and wet-bath constraints plus pet travel & unplugged A/C safety across ${vans.length} verified models.`,
   `- [Articles & Buying Guides](${ORIGIN}/blog): ${posts.length} owner-led guides, model comparisons, chassis analyses, and used-van checklists.`,
   `- [About Mark Abplanalp & Editorial Rules](${ORIGIN}/about): Founder story and 4-rule manufacturer verification standard.`,
   `- [Contact](${ORIGIN}/contact): Send Class B questions, comparison requests, or manufacturer spec updates.`,

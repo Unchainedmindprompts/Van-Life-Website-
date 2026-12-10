@@ -126,8 +126,8 @@ export default function PrivacyPage() {
                 >
                   /find-my-van
                 </Link>
-                ): Your email address, your nine quiz answers (such as budget
-                band, sleeping requirement, pet travel, terrain, and winter preference),
+                ): Your email address, your ten quiz answers (such as chassis
+                preference, budget band, sleeping requirement, pet travel, terrain, and winter preference),
                 matched Class B models, and whether you opted in to Used Class B
                 Van Alerts.
               </li>

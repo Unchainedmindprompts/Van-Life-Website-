@@ -3,11 +3,18 @@ import { vans, type VanModel, type VehicleType } from "./vans";
 
 /* ─── Questionnaire data and matching engine ─────────────────
    Extracted from the quiz UI so the matching logic can be tested
-   independently. Budget, group sleeping capacity, required wet
-   bath, and production-hiatus status are hard constraints in
-   rankVans, not preferences. */
+   independently. Chassis preference, budget ceiling, group sleeping
+   capacity, required wet bath, and production-hiatus status are
+   enforced as hard constraints in rankVans, not soft preferences. */
 
 export type VehicleScope = "all" | VehicleType;
+
+export type ChassisFamily =
+  | "sprinter"
+  | "transit"
+  | "ford-truck"
+  | "promaster"
+  | "ram-truck";
 
 type ModelId =
   | "winnebago-revel"
@@ -49,8 +56,36 @@ export interface Step {
   id: string;
   question: string;
   hint: string;
-  segment?: boolean; // segmentation-only question (timeline): no scoring
+  segment?: boolean; // segmentation / hard-filter question with neutral base scores
   options: Option[];
+}
+
+export function getChassisFamily(van: VanModel): ChassisFamily {
+  if (van.chassis.includes("Mercedes-Benz Sprinter")) return "sprinter";
+  if (van.chassis.includes("Ford Transit")) return "transit";
+  if (van.chassis.includes("Ford F-")) return "ford-truck";
+  if (van.chassis.includes("Ram 5500")) return "ram-truck";
+  return "promaster";
+}
+
+export function matchesChassisConstraint(
+  van: VanModel,
+  chassisPref?: string
+): boolean {
+  if (!chassisPref || chassisPref === "any") return true;
+  const family = getChassisFamily(van);
+  switch (chassisPref) {
+    case "sprinter-only":
+      return family === "sprinter";
+    case "no-sprinter":
+      return family !== "sprinter";
+    case "ford-only":
+      return family === "transit" || family === "ford-truck";
+    case "promaster-only":
+      return family === "promaster";
+    default:
+      return true;
+  }
 }
 
 export const steps: Step[] = [
@@ -101,6 +136,44 @@ export const steps: Step[] = [
         label: "Technical off-road",
         sub: "4WD-required routes, steep two-tracks, serious overlanding",
         scores: { "winnebago-revel": 5, "storyteller-overland-mode": 4, "remote-vans-oasis": 4, "remote-vans-aegis": 4, "supertramp-paragon": 5, "rossmonster-baja": 5, "storyteller-gxv-hilt": 5, "supertramp-megatron": 5, "aeonrv": 4, "winnebago-ekko-23b": 3, "winnebago-ekko-22a": 2, "tiffin-open-trail-25ao": 2, "remote-vans-t45": 2, "remote-vans-friday": 2, "airstream-interstate-24glx": 2, "thor-palladium": 2, "grand-design-lineage-vt": 2, "grech-terreno": 1, "coachmen-galleria": 1, "pleasure-way-ontour-22": 1, "entegra-expanse": 1, "coachmen-beyond": 1 },
+      },
+    ],
+  },
+  {
+    id: "chassis",
+    question: "Do you have a chassis or service-network preference?",
+    hint: "We enforce this as a hard filter—whether you only want a Mercedes Sprinter or strictly want small-town Ford/Ram domestic gas service without DEF waits.",
+    segment: true,
+    options: [
+      {
+        id: "any",
+        label: "Open to any chassis (Match by specs & budget)",
+        sub: "Compare Sprinter, Ford Transit AWD, Ram ProMaster, and 4x4 trucks purely on fit",
+        scores: {},
+      },
+      {
+        id: "sprinter-only",
+        label: "Mercedes-Benz Sprinter only",
+        sub: "High-clearance AWD twin-turbo diesel & dominant overland aftermarket (11 verified rigs)",
+        scores: {},
+      },
+      {
+        id: "no-sprinter",
+        label: "No Sprinter — Ford or Ram domestic service only",
+        sub: "3,000+ small-town U.S. dealers & gas options without Mercedes diesel service waits",
+        scores: {},
+      },
+      {
+        id: "ford-only",
+        label: "Ford Transit AWD (or Ford F-350 4x4) only",
+        sub: "Factory AWD gas EcoBoost/PFDI or Super Duty 4WD Low + nationwide Ford service bays",
+        scores: {},
+      },
+      {
+        id: "promaster-only",
+        label: "Ram ProMaster only",
+        sub: "Widest steel cargo cabin for east-west sleeping, lowest floor step-in, and sharpest value",
+        scores: {},
       },
     ],
   },
@@ -370,6 +443,13 @@ export interface PetSafetyAssessment {
   spaceAndSafetyNote: string;
 }
 
+export interface ChassisAssessment {
+  status: "strong" | "caution";
+  badge: string;
+  serviceAndPlatformNote: string;
+  conflictNote?: string;
+}
+
 const BUDGET_CEILINGS: Record<string, number> = {
   under150: 150000,
   "150to200": 200000,
@@ -396,10 +476,13 @@ const HIGH_STEP_EXPEDITION_IDS = new Set<string>([
 
 /**
  * Ranking with hard constraints.
- * Budget, sleeping capacity for groups, a required wet bath, and
- * production-hiatus status are treated as constraints, not preferences:
- * a van outside the buyer's budget can only win when nothing inside it
- * fits the other answers, and it is flagged.
+ * Chassis preference, budget ceiling, sleeping capacity for groups,
+ * required enclosed wet baths, and production-hiatus status are treated
+ * as constraints rather than soft preferences. When a user combines
+ * mutually incompatible filters (e.g. Sprinter Class B + 3+ berths +
+ * rigid enclosed wet bath), chassis lock takes precedence over secondary
+ * cabin constraints so a "Sprinter-only" or "No-Sprinter" buyer never
+ * receives a prohibited platform.
  */
 export function rankVans(
   answers: Record<string, string>,
@@ -420,38 +503,174 @@ export function rankVans(
     });
   });
 
-  const scopedVans =
+  const scopedVans = (
     vehicleScope === "all"
       ? vans
-      : vans.filter((v) => v.vehicleType === vehicleScope);
+      : vans.filter((v) => v.vehicleType === vehicleScope)
+  ).filter((v) => v.orderStatus !== "production-hiatus");
 
   const ceiling = BUDGET_CEILINGS[answers["budget"]] ?? Number.POSITIVE_INFINITY;
   const stretch = Number.isFinite(ceiling) ? Math.round(ceiling * 1.1) : Number.POSITIVE_INFINITY;
 
-  const ranked: (RankedVan & { hardExcluded: boolean })[] = scopedVans.map((van) => {
+  const evaluated = scopedVans.map((van) => {
     const tier = van.priceFrom <= ceiling ? 0 : van.priceFrom <= stretch ? 1 : 2;
-    const hardExcluded =
-      van.orderStatus === "production-hiatus" ||
-      (answers["bathroom"] === "full" && van.bathroom !== "Wet bath") ||
-      (answers["party"] === "group" && van.sleepsMax < 3);
+    const chassisOk = matchesChassisConstraint(van, answers["chassis"]);
+    const bathOk =
+      answers["bathroom"] !== "full" || van.bathroom === "Wet bath";
+    const partyOk =
+      answers["party"] !== "group" || van.sleepsMax >= 3;
+
     return {
       van,
       total: totals[van.id].total,
       byStep: totals[van.id].byStep,
       tier,
       overBy: Number.isFinite(ceiling) ? Math.max(0, van.priceFrom - ceiling) : 0,
-      hardExcluded,
+      chassisOk,
+      bathOk,
+      partyOk,
     };
   });
 
-  const eligible = ranked.filter((r) => !r.hardExcluded);
-  const pool = eligible.length > 0 ? eligible : ranked;
+  const strictPool = evaluated.filter(
+    (r) => r.chassisOk && r.bathOk && r.partyOk
+  );
+  const chassisAndOnePool = evaluated.filter(
+    (r) => r.chassisOk && (r.bathOk || r.partyOk)
+  );
+  const chassisOnlyPool = evaluated.filter((r) => r.chassisOk);
+  const cabinOnlyPool = evaluated.filter((r) => r.bathOk && r.partyOk);
+
+  const pool =
+    strictPool.length > 0
+      ? strictPool
+      : chassisAndOnePool.length > 0
+        ? chassisAndOnePool
+        : chassisOnlyPool.length > 0
+          ? chassisOnlyPool
+          : cabinOnlyPool.length > 0
+            ? cabinOnlyPool
+            : evaluated;
+
   return pool
     .sort((a, b) => a.tier - b.tier || b.total - a.total)
-    .map(({ hardExcluded: _hardExcluded, ...rest }) => {
-      void _hardExcluded;
+    .map(({ chassisOk: _c, bathOk: _b, partyOk: _p, ...rest }) => {
+      void _c;
+      void _b;
+      void _p;
       return rest;
     });
+}
+
+export function buildChassisAssessment(
+  van: VanModel,
+  answers: Record<string, string>,
+  vehicleScope: VehicleScope = "all"
+): ChassisAssessment | null {
+  const chassisPref = answers["chassis"];
+  if (!chassisPref || chassisPref === "any") return null;
+
+  const family = getChassisFamily(van);
+  const matchedConstraint = matchesChassisConstraint(van, chassisPref);
+
+  // Edge case: Ram ProMaster Only selected while Platform Scope is locked to 4x4 Crossovers & Trucks
+  if (!matchedConstraint && chassisPref === "promaster-only" && vehicleScope === "crossover-truck") {
+    return {
+      status: "caution",
+      badge: "Scope Conflict: ProMaster Is Class B Only",
+      serviceAndPlatformNote:
+        "Ram ProMaster is built strictly as a front-wheel-drive Class B unibody cargo van—no 4x4 cutaway crossover exists on ProMaster.",
+      conflictNote:
+        "Click 'Class B Vans Only' or 'All Verified Rigs' above to rank all 5 verified Ram ProMaster camper vans (Travato, Solis 59P, Nova, Sequence, and Tellaro).",
+    };
+  }
+
+  let status: ChassisAssessment["status"] = "strong";
+  let badge: string;
+  let serviceAndPlatformNote: string;
+  const conflicts: string[] = [];
+
+  switch (family) {
+    case "sprinter":
+      badge = "Mercedes-Benz Sprinter Platform Verified";
+      serviceAndPlatformNote =
+        "High-clearance Mercedes-Benz twin-turbo diesel torque, factory Torque-on-Demand AWD availability, and the deepest suspension/armor aftermarket in North America—plan routine A/B maintenance around certified Mercedes commercial Sprinter bays.";
+      if (answers["budget"] === "under150" && van.priceFrom > 150000) {
+        status = "caution";
+        conflicts.push(
+          "New factory Sprinter builds in our verified ledger start at $174,900 (Remote Vans T-45). To stay under $150,000 on a Sprinter chassis, target a vetted late-model pre-owned unit via Priority Used Rig Alerts below."
+        );
+      }
+      if (
+        vehicleScope === "class-b-van" &&
+        answers["party"] === "group" &&
+        answers["bathroom"] === "full" &&
+        (van.bathroom !== "Wet bath" || van.sleepsMax < 3)
+      ) {
+        status = "caution";
+        conflicts.push(
+          "No steel-body Sprinter Class B van in our verified pool combines 3+ sleeping berths with a rigid enclosed wet bath. Toggle 'All Verified Rigs' above to unlock the Sprinter 3500 AWD composite Winnebago EKKO 23B (sleeps 4 + enclosed pivoting wet bath)."
+        );
+      }
+      break;
+
+    case "transit":
+      badge =
+        chassisPref === "no-sprinter"
+          ? "Zero-Sprinter Domestic Gas AWD (Ford Transit)"
+          : "Ford Transit AWD Platform Verified";
+      serviceAndPlatformNote =
+        "Runs on regular unleaded gasoline (3.5L EcoBoost or PFDI V6—zero diesel DEF freeze or sensor lockouts) with factory Intelligent AWD and 3,000+ Ford service bays across small-town North America.";
+      if (answers["budget"] === "under150" && van.priceFrom > 150000) {
+        status = "caution";
+        conflicts.push(
+          "New factory Ford Transit AWD camper vans start at $189,560 (Thor Palladium). For an under-$150,000 Ford Transit AWD, track pre-owned inventory or consider a new Ram ProMaster ($140,560+)."
+        );
+      }
+      break;
+
+    case "ford-truck":
+      badge =
+        chassisPref === "no-sprinter"
+          ? "Zero-Sprinter Heavy-Duty 4x4 (Ford Super Duty)"
+          : "Ford F-350 Super Duty 4x4 Verified";
+      serviceAndPlatformNote =
+        "True 2-speed 4WD Low transfer case, heavy-duty solid axles, and domestic Ford truck parts/service availability in nearly every rural county across the U.S. and Canada.";
+      break;
+
+    case "ram-truck":
+      badge = "Zero-Sprinter Class 5 4x4 (Ram 5500)";
+      serviceAndPlatformNote =
+        "Commercial Class 5 Ram 5500 4x4 chassis with 19,500 lb GVWR headroom, true 4WD Low range, and nationwide Ram heavy-duty commercial truck service.";
+      break;
+
+    case "promaster":
+    default:
+      badge =
+        chassisPref === "no-sprinter"
+          ? "Zero-Sprinter Domestic Gas V6 (Ram ProMaster)"
+          : "Ram ProMaster Gas V6 Verified";
+      serviceAndPlatformNote =
+        "3.6L Pentastar gasoline V6 serviceable at Chrysler/Dodge/Jeep/Ram dealers nationwide, paired with the widest steel cargo cabin in the segment (east-west sleeping without flare pods) and the lowest step-in floor height.";
+      if (
+        answers["terrain"] === "gravel" ||
+        answers["terrain"] === "offroad" ||
+        answers["priority"] === "offroad"
+      ) {
+        status = "caution";
+        conflicts.push(
+          "Traction & clearance check: Every Ram ProMaster is Front-Wheel Drive (FWD) with a low rear beam axle and zero factory AWD/4x4 option. All-terrain tires + SumoSprings handle graded gravel and snowy highways well, but switch to Ford Transit AWD if you want domestic gas service with 4-wheel traction."
+        );
+      }
+      break;
+  }
+
+  return {
+    status,
+    badge,
+    serviceAndPlatformNote,
+    ...(conflicts.length > 0 ? { conflictNote: conflicts.join(" ") } : {}),
+  };
 }
 
 export function buildPetAssessment(
@@ -490,7 +709,7 @@ export function buildPetAssessment(
   if (HIGH_STEP_EXPEDITION_IDS.has(van.id)) {
     spaceAndSafetyNote = `Wide composite cabin with ${tel.freshShort} fresh water for muddy-paw washdowns, though lifted 4x4 truck entry steps sit steeper for senior or large dogs—plan a folding ramp or assist harness and anchor crash-tested travel tie-downs.`;
   } else if (van.vehicleType === "crossover-truck") {
-    spaceAndSafetyNote = `Wider composite body (${van.bodyWidth ?? "84\"+"}) gives noticeably more center-aisle turning and dog-bed room than a narrow cargo van, backed by ${tel.freshShort} of fresh water for exterior paw washdowns.`;
+    spaceAndSafetyNote = `Wider composite body (${van.bodyWidth ?? '84"+'}) gives noticeably more center-aisle turning and dog-bed room than a narrow cargo van, backed by ${tel.freshShort} of fresh water for exterior paw washdowns.`;
   } else if (POWER_LIFT_GARAGE_IDS.has(van.id)) {
     spaceAndSafetyNote = `Open rear gear-garage / power-lift bed architecture makes it easy to anchor a crash-tested RuffLand or Gunner kennel on L-track tie-downs, with ${tel.freshShort} of fresh water onboard for trailhead paw rinses.`;
   } else if (van.id === "winnebago-solis") {
@@ -519,6 +738,23 @@ export function buildReasons(
 
   const tel = getVerifiedTelemetry(van.id);
   const petAnswer = answers["pets"];
+  const chassisPref = answers["chassis"];
+  const family = getChassisFamily(van);
+
+  if (chassisPref && chassisPref !== "any" && matchesChassisConstraint(van, chassisPref)) {
+    if (chassisPref === "sprinter-only") {
+      push(true, `Matches your Mercedes-Benz Sprinter chassis requirement (${van.chassis}).`);
+    } else if (chassisPref === "no-sprinter") {
+      push(
+        true,
+        `Zero-Sprinter domestic serviceability: built on ${van.chassis} for nationwide ${family === "transit" || family === "ford-truck" ? "Ford" : "Ram"} service access.`
+      );
+    } else if (chassisPref === "ford-only") {
+      push(true, `Matches your Ford platform requirement (${van.chassis}) with 3,000+ U.S. dealer service bays.`);
+    } else if (chassisPref === "promaster-only") {
+      push(true, `Matches your Ram ProMaster requirement (${van.chassis})—widest steel cabin & gas V6 serviceability.`);
+    }
+  }
 
   if (
     petAnswer &&

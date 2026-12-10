@@ -10,6 +10,8 @@ import {
   steps,
   rankVans,
   buildPetAssessment,
+  buildChassisAssessment,
+  getChassisFamily,
   buildReasons,
 } from "../src/lib/quiz.ts";
 import { BUILDERS, getBuilderBySlug } from "../src/lib/builders.ts";
@@ -315,8 +317,8 @@ test("all 12 static /compare/[matchup] dossiers and 27 model SERP titles / 5-lin
   }
 });
 
-test("9-question Find My Van quiz evaluates pet travel, unplugged 48V A/C safety, and AGM pet-safety cautions accurately", () => {
-  assert.equal(steps.length, 9, "expected 9 quiz steps including pets");
+test("10-question Find My Van quiz evaluates pet travel, unplugged 48V A/C safety, and AGM pet-safety cautions accurately", () => {
+  assert.equal(steps.length, 10, "expected 10 quiz steps including chassis and pets");
   const petStep = steps.find((s) => s.id === "pets");
   assert.ok(petStep, "missing pets step in quiz");
   assert.deepEqual(
@@ -397,4 +399,130 @@ test("9-question Find My Van quiz evaluates pet travel, unplugged 48V A/C safety
     buildPetAssessment(under150Pet[0].van, { pets: "no-pets" }),
     null
   );
+});
+
+test("5-option chassis preference enforces Sprinter-only, No-Sprinter, Ford-only, and ProMaster-only hard filters and conflict notes", () => {
+  const chassisStep = steps.find((s) => s.id === "chassis");
+  assert.ok(chassisStep, "missing chassis step");
+  assert.deepEqual(
+    chassisStep.options.map((o) => o.id),
+    ["any", "sprinter-only", "no-sprinter", "ford-only", "promaster-only"]
+  );
+
+  // 1. No-Sprinter must never include a Mercedes-Benz Sprinter model
+  const noSprinterAll = rankVans(
+    {
+      usage: "multiweek",
+      terrain: "gravel",
+      chassis: "no-sprinter",
+      party: "couple",
+      winter: "serious",
+      bathroom: "full",
+      budget: "200to275",
+      priority: "reliability",
+    },
+    "all"
+  );
+  assert.ok(noSprinterAll.length > 0);
+  assert.ok(
+    noSprinterAll.every((r) => getChassisFamily(r.van) !== "sprinter"),
+    "no-sprinter must exclude all Mercedes-Benz Sprinter rigs"
+  );
+
+  // 2. Sprinter-only + under $150k must keep the buyer on a Sprinter (Remote Vans T-45 at $174,900) rather than handing them a ProMaster
+  const sprinterUnder150 = rankVans(
+    {
+      usage: "weekend",
+      terrain: "gravel",
+      chassis: "sprinter-only",
+      party: "couple",
+      winter: "occasional",
+      bathroom: "flexible",
+      budget: "under150",
+      priority: "value",
+    },
+    "class-b-van"
+  );
+  assert.ok(
+    sprinterUnder150.every((r) => getChassisFamily(r.van) === "sprinter"),
+    "sprinter-only must return strictly Sprinter vans even when budget is under $150k"
+  );
+  assert.equal(sprinterUnder150[0].van.id, "remote-vans-t45");
+  assert.equal(sprinterUnder150[0].overBy, 24900);
+  const sprinterAudit = buildChassisAssessment(
+    sprinterUnder150[0].van,
+    { chassis: "sprinter-only", budget: "under150" },
+    "class-b-van"
+  );
+  assert.ok(sprinterAudit);
+  assert.equal(sprinterAudit.status, "caution");
+  assert.ok(/\$174,900/.test(sprinterAudit.conflictNote ?? ""));
+
+  // 3. Sprinter-only + Class B Vans Only + group (3+) + full wet bath must preserve Sprinter lock rather than falling back to Transit/ProMaster
+  const sprinterGroupBath = rankVans(
+    {
+      usage: "multiweek",
+      terrain: "gravel",
+      chassis: "sprinter-only",
+      party: "group",
+      winter: "occasional",
+      bathroom: "full",
+      budget: "200to275",
+      priority: "offroad",
+    },
+    "class-b-van"
+  );
+  assert.ok(
+    sprinterGroupBath.every((r) => getChassisFamily(r.van) === "sprinter"),
+    "sprinter-only precedence must hold even when group + rigid wet bath conflict in Class B scope"
+  );
+
+  // 4. Ford-only returns strictly Transit AWD and Ford F-350 4x4 models
+  const fordOnly = rankVans(
+    {
+      usage: "multiweek",
+      terrain: "gravel",
+      chassis: "ford-only",
+      party: "couple",
+      winter: "serious",
+      bathroom: "full",
+      budget: "200to275",
+      priority: "reliability",
+    },
+    "all"
+  );
+  assert.equal(fordOnly.length, 9, "expected 5 Transit Class B + 2 Transit crossovers + 2 active F-350 trucks");
+  assert.ok(
+    fordOnly.every((r) => {
+      const f = getChassisFamily(r.van);
+      return f === "transit" || f === "ford-truck";
+    })
+  );
+
+  // 5. ProMaster-only + gravel emits FWD traction advisory
+  const promasterGravel = rankVans(
+    {
+      usage: "weekend",
+      terrain: "gravel",
+      chassis: "promaster-only",
+      party: "couple",
+      winter: "occasional",
+      bathroom: "full",
+      budget: "150to200",
+      priority: "reliability",
+    },
+    "class-b-van"
+  );
+  assert.equal(promasterGravel.length, 5);
+  assert.ok(
+    promasterGravel.every((r) => getChassisFamily(r.van) === "promaster")
+  );
+  const pmAudit = buildChassisAssessment(
+    promasterGravel[0].van,
+    { chassis: "promaster-only", terrain: "gravel" },
+    "class-b-van"
+  );
+  assert.ok(pmAudit);
+  assert.equal(pmAudit.status, "caution");
+  assert.ok(/Front-Wheel Drive/i.test(pmAudit.conflictNote ?? ""));
 });

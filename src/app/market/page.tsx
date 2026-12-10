@@ -127,7 +127,7 @@ export default function MarketPage() {
                 href="/find-my-van"
                 className="text-signal-ink font-semibold underline hover:text-ink"
               >
-                9-question match quiz
+                10-question match quiz
               </Link>
               .
             </p>

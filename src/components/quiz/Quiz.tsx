@@ -7,6 +7,7 @@ import {
   rankVans,
   buildReasons,
   buildPetAssessment,
+  buildChassisAssessment,
   type VehicleScope,
 } from "@/lib/quiz";
 import { formatVanName, vans, VEHICLE_TYPE_LABELS } from "@/lib/vans";
@@ -43,7 +44,7 @@ const SCOPE_OPTIONS: { id: VehicleScope; label: string; sub: string }[] = [
 ];
 
 export default function Quiz() {
-  const [step, setStep] = useState(0); // 0 = intro, 1..9 = questions, 10 = result
+  const [step, setStep] = useState(0); // 0 = intro, 1..10 = questions, 11 = result
   const [vehicleScope, setVehicleScope] = useState<VehicleScope>("all");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<string | null>(null);
@@ -215,15 +216,15 @@ export default function Quiz() {
 
           <div className="p-6 sm:p-10">
             <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-ink leading-[0.95] mb-4">
-              Dial In Your Terrain, Crew, Pets &amp;{" "}
+              Dial In Your Chassis, Terrain, Crew, Pets &amp;{" "}
               <span className="text-signal-ink">Real Budget Ceiling.</span>
             </h2>
             <p className="text-ink-muted text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
-              Answer nine quick engineering questions—covering your roads,
-              sleeping berths, furry travel companions &amp; unplugged A/C
-              safety, four-season ski-lot plans, bathroom non-negotiables, and
-              budget ceiling—to rank all {vans.length} manufacturer-verified
-              rigs.
+              Answer ten quick engineering questions—covering your roads,
+              Sprinter vs. domestic Ford/Ram chassis preference, sleeping
+              berths, furry travel companions &amp; unplugged A/C safety,
+              four-season ski-lot plans, bathroom non-negotiables, and budget
+              ceiling—to rank all {vans.length} manufacturer-verified rigs.
             </p>
 
             {/* Tactile Vehicle Scope Selector */}
@@ -298,6 +299,11 @@ export default function Quiz() {
     const runnerUpOver =
       ranked[1] && ranked[1].tier > 0 ? ranked[1].overBy : 0;
     const reasons = buildReasons(winner, ranked[0].byStep, answers);
+    const chassisAssessment = buildChassisAssessment(
+      winner,
+      answers,
+      vehicleScope
+    );
     const petAssessment = buildPetAssessment(winner, answers);
     const budgetLabel = steps
       .find((s) => s.id === "budget")
@@ -313,7 +319,7 @@ export default function Quiz() {
             <div className="inline-flex items-center gap-3 mb-2">
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
               <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-                10 / Verified Build Recommendation
+                11 / Verified Build Recommendation
               </span>
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
             </div>
@@ -468,6 +474,50 @@ export default function Quiz() {
                 ))}
               </ul>
             </div>
+
+            {/* Chassis & Service-Network Audit Block */}
+            {chassisAssessment && (
+              <div className="p-6 sm:p-7 border-b border-ink/12 bg-chalk/75 text-ink relative overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className={`absolute top-0 left-0 h-[3px] w-24 ${
+                    chassisAssessment.status === "caution"
+                      ? "bg-signal"
+                      : "bg-alpine"
+                  }`}
+                />
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-signal-ink">
+                    Chassis &amp; Service-Network Fit
+                  </p>
+                  <span
+                    className={`font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border ${
+                      chassisAssessment.status === "caution"
+                        ? "bg-signal/15 border-signal text-signal-ink"
+                        : "bg-alpine/15 border-alpine/40 text-alpine"
+                    }`}
+                  >
+                    {chassisAssessment.badge}
+                  </span>
+                </div>
+                <p className="text-sm text-ink leading-relaxed">
+                  {chassisAssessment.serviceAndPlatformNote}
+                </p>
+                {chassisAssessment.conflictNote && (
+                  <p className="mt-2.5 rounded-lg bg-stone-card border-l-[3px] border-signal px-3.5 py-2.5 text-xs text-ink font-medium leading-relaxed">
+                    {chassisAssessment.conflictNote}
+                  </p>
+                )}
+                <div className="mt-3 pt-2.5 border-t border-ink/10 font-mono text-xs">
+                  <Link
+                    href="/blog/promaster-vs-sprinter-vs-transit-class-b"
+                    className="text-signal-ink underline decoration-signal underline-offset-3 hover:text-signal"
+                  >
+                    Compare Sprinter vs. Ford Transit AWD vs. Ram ProMaster Service &amp; Specs &rarr;
+                  </Link>
+                </div>
+              </div>
+            )}
 
             {/* Pet Safety & Furry-Friend Comfort Cockpit Block */}
             {petAssessment && (

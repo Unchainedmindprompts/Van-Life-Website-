@@ -1036,7 +1036,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "Pre-purchase & shop-planning tape-measure checklist",
-        text: "Whether you are matching a Class B van to a garage you already own or reviewing blueprints for a detached RV shop, run these six physical checks before signing anything—then compare exact model lengths in our [side-by-side spec engine](/compare), narrow candidates with the [9-question Find My Van quiz](/find-my-van), or scan all 81 models in our [Class B market index](/market):",
+        text: "Whether you are matching a Class B van to a garage you already own or reviewing blueprints for a detached RV shop, run these six physical checks before signing anything—then compare exact model lengths in our [side-by-side spec engine](/compare), narrow candidates with the [10-question Find My Van quiz](/find-my-van), or scan all 81 models in our [Class B market index](/market):",
       },
       {
         type: "ol",
@@ -3702,7 +3702,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "Compare all 5 verified Ford Transit AWD models side by side",
-        text: "Now that all five flagship Ford Transit AWD vans live inside our 19-model verified ledger, you can pit them directly against one another or cross-shop them against Sprinter and ProMaster rivals. Launch our preloaded [Ford Transit AWD showdown](/compare?vans=grand-design-lineage-vt,pleasure-way-ontour-22,coachmen-beyond), run the [Sprinter vs. Transit vs. ProMaster cross-chassis comparison](/compare?vans=winnebago-revel,grand-design-lineage-vt,winnebago-travato), take the [9-question van match quiz](/find-my-van) to score all 19 verified models against your priorities, or read our full [ProMaster vs. Sprinter vs. Transit chassis breakdown](/blog/promaster-vs-sprinter-vs-transit-class-b).",
+        text: "Now that all five flagship Ford Transit AWD vans live inside our 19-model verified ledger, you can pit them directly against one another or cross-shop them against Sprinter and ProMaster rivals. Launch our preloaded [Ford Transit AWD showdown](/compare?vans=grand-design-lineage-vt,pleasure-way-ontour-22,coachmen-beyond), run the [Sprinter vs. Transit vs. ProMaster cross-chassis comparison](/compare?vans=winnebago-revel,grand-design-lineage-vt,winnebago-travato), take the [10-question van match quiz](/find-my-van) to score all 19 verified models against your priorities, or read our full [ProMaster vs. Sprinter vs. Transit chassis breakdown](/blog/promaster-vs-sprinter-vs-transit-class-b).",
       },
       {
         type: "faq-group",
@@ -4725,7 +4725,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "Decision framework: which Class B drivetrain belongs on your driveway?",
-        text: "Use these three clear profiles before you put down a deposit, then test your shortlist in the [9-question Find My Van quiz](/find-my-van), compare exact specs in the [comparison engine](/compare), or scan all 81 models in the [market index](/market):",
+        text: "Use these three clear profiles before you put down a deposit, then test your shortlist in the [10-question Find My Van quiz](/find-my-van), compare exact specs in the [comparison engine](/compare), or scan all 81 models in the [market index](/market):",
       },
       {
         type: "ul",
@@ -4895,7 +4895,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "Verdict: when a used Boldt is a smart buy—and when to walk",
-        text: "Buy a used Winnebago Boldt when you find a garage-kept `70KL` or `70BL` with documented Mercedes-Benz maintenance, zero water-intrusion staining around the acrylic windows, and a Pure3 lithium system that passes a 20-minute unplugged air-conditioning load test and 58V alternator charge check—priced meaningfully below an optioned lithium [Coachmen Galleria](/models/coachmen-galleria) or [Winnebago Revel](/models/winnebago-revel). Walk away immediately if the Pure3 pack won't wake, throws BMS imbalance faults, or has sat dead through northern winters without a hefty five-figure price Escrowed for battery remediation. Not sure whether a 24-foot 170 EXT or a 20-foot 144 fits your driveway, RV garage, and travel style? Run our [9-question Find My Van matcher](/find-my-van) and check our [81-model Class B market index](/market) before you fly out to inspect a rig.",
+        text: "Buy a used Winnebago Boldt when you find a garage-kept `70KL` or `70BL` with documented Mercedes-Benz maintenance, zero water-intrusion staining around the acrylic windows, and a Pure3 lithium system that passes a 20-minute unplugged air-conditioning load test and 58V alternator charge check—priced meaningfully below an optioned lithium [Coachmen Galleria](/models/coachmen-galleria) or [Winnebago Revel](/models/winnebago-revel). Walk away immediately if the Pure3 pack won't wake, throws BMS imbalance faults, or has sat dead through northern winters without a hefty five-figure price Escrowed for battery remediation. Not sure whether a 24-foot 170 EXT or a 20-foot 144 fits your driveway, RV garage, and travel style? Run our [10-question Find My Van matcher](/find-my-van) and check our [81-model Class B market index](/market) before you fly out to inspect a rig.",
       },
       {
         type: "faq-group",
@@ -5056,7 +5056,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "Which factory suspension setup should you buy?",
-        text: "Compare your finalists side by side in the [interactive comparison engine](/compare?vans=storyteller-overland-mode,winnebago-revel,remote-vans-aegis), benchmark aftermarket upgrades in our [Verified Van Suspension, Anti-Sway & Wheel Ledger](/systems/van-suspension), test your travel priorities in the [9-question match quiz](/find-my-van), or scan builders in our [82-model market index](/market). If your gravel driving is occasional trailhead access, a stock [Storyteller Classic MODE OG](/models/storyteller-overland-mode) (`$192,206`) or [Winnebago Revel](/models/winnebago-revel) (`$223,495`) with properly scaled tire pressures may be all you ever need—knowing you can bolt on an Agile RIP or Van Compass Stage 4.3 kit later once you feel how your packed rig rides. If you know on day one that washboard backcountry roads and remote work are the mission, buying the [Remote Vans Aegis](/models/remote-vans-aegis) (`$247,900` direct) puts the full Van Compass 4.3 rally suspension, skid plates, and `275/70 R17` rubber under warranty from mile zero.",
+        text: "Compare your finalists side by side in the [interactive comparison engine](/compare?vans=storyteller-overland-mode,winnebago-revel,remote-vans-aegis), benchmark aftermarket upgrades in our [Verified Van Suspension, Anti-Sway & Wheel Ledger](/systems/van-suspension), test your travel priorities in the [10-question match quiz](/find-my-van), or scan builders in our [82-model market index](/market). If your gravel driving is occasional trailhead access, a stock [Storyteller Classic MODE OG](/models/storyteller-overland-mode) (`$192,206`) or [Winnebago Revel](/models/winnebago-revel) (`$223,495`) with properly scaled tire pressures may be all you ever need—knowing you can bolt on an Agile RIP or Van Compass Stage 4.3 kit later once you feel how your packed rig rides. If you know on day one that washboard backcountry roads and remote work are the mission, buying the [Remote Vans Aegis](/models/remote-vans-aegis) (`$247,900` direct) puts the full Van Compass 4.3 rally suspension, skid plates, and `275/70 R17` rubber under warranty from mile zero.",
       },
       {
         type: "faq-group",
@@ -5236,7 +5236,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "How much battery do you actually need? Three real-world buyer tiers",
-        text: "Match your daily watt-hour appetite to the verified pool before shopping stickers in our [side-by-side comparison tool](/compare) or [9-question match quiz](/find-my-van):",
+        text: "Match your daily watt-hour appetite to the verified pool before shopping stickers in our [side-by-side comparison tool](/compare) or [10-question match quiz](/find-my-van):",
       },
       {
         type: "ul",
