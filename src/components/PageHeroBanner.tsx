@@ -104,13 +104,13 @@ export default function PageHeroBanner({
         }}
       >
         <Image
-          src={unoptimized ? `${imageSrc}?v=2` : imageSrc}
+          src={unoptimized ? `${imageSrc}?v=4k` : imageSrc}
           alt={imageAlt}
           fill
           priority
-          quality={90}
+          quality={95}
           unoptimized={unoptimized}
-          sizes="100vw"
+          sizes="(min-width: 1024px) 165vw, 100vw"
           className="object-cover"
           style={{ objectPosition }}
         />
