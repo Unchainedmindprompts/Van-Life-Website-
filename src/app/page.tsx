@@ -253,10 +253,6 @@ export default function HomePage() {
       <PinnedCurtainHero
         src="/DSC_0795.jpeg"
         alt="Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked at a coastal campsite with mountain bikes"
-        secondarySrc="/hero-storyteller-mode.jpg"
-        secondaryAlt="Storyteller Overland Classic MODE AWD Sprinter camper van staged off-grid in the backcountry"
-        secondaryCaption="Storyteller MODE & 4x4 Wing"
-        secondaryHref="/models/storyteller-overland-mode"
         eyebrow="Manufacturer-Verified Class B & 4x4 Overland Ledger"
         headlineTop="Engineered For The"
         headlineAccent="Wild Beyond."

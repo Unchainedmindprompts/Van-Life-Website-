@@ -12,10 +12,6 @@ export interface HeroMetricItem {
 export interface PinnedCurtainHeroProps {
   src: string;
   alt: string;
-  secondarySrc?: string;
-  secondaryAlt?: string;
-  secondaryCaption?: string;
-  secondaryHref?: string;
   eyebrow: string;
   headlineTop: string;
   headlineAccent: string;
@@ -29,10 +25,6 @@ export interface PinnedCurtainHeroProps {
 export default function PinnedCurtainHero({
   src,
   alt,
-  secondarySrc,
-  secondaryAlt,
-  secondaryCaption,
-  secondaryHref = "/models/storyteller-overland-mode",
   eyebrow,
   headlineTop,
   headlineAccent,
@@ -132,78 +124,38 @@ export default function PinnedCurtainHero({
             "translate3d(0, calc(var(--curtain-p, 0) * -28px), 0)",
         }}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-          {/* Left Editorial Monument */}
-          <div className="lg:col-span-8">
-            <div className="inline-flex items-center gap-3 mb-5">
-              <span className="w-8 h-[3px] bg-signal shrink-0" aria-hidden="true" />
-              <span className="font-mono text-[11px] sm:text-xs font-semibold tracking-[0.24em] uppercase text-champagne drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-                {eyebrow}
-              </span>
-            </div>
-
-            <h1 className="font-display font-extrabold uppercase text-5xl sm:text-6xl md:text-7xl lg:text-[5.4rem] text-chalk leading-[0.94] tracking-[-0.01em] mb-6 drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)]">
-              {headlineTop}
-              <span className="block text-champagne">{headlineAccent}</span>
-            </h1>
-
-            <p className="text-chalk/95 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl mb-8 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
-              {description}
-            </p>
-
-            <div className="flex flex-col sm:flex-row flex-wrap gap-3.5">
-              <Link
-                href={primaryCta.href}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 font-display font-bold text-sm sm:text-base tracking-[0.18em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-xl shadow-black/40"
-              >
-                <span>{primaryCta.label}</span>
-                <span aria-hidden="true">&rarr;</span>
-              </Link>
-              <Link
-                href={secondaryCta.href}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 font-display font-bold text-sm sm:text-base tracking-[0.18em] uppercase bg-basalt-deep/75 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm backdrop-blur-xs transition-colors"
-              >
-                <span>{secondaryCta.label}</span>
-              </Link>
-            </div>
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-3 mb-5">
+            <span className="w-8 h-[3px] bg-signal shrink-0" aria-hidden="true" />
+            <span className="font-mono text-[11px] sm:text-xs font-semibold tracking-[0.24em] uppercase text-champagne drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+              {eyebrow}
+            </span>
           </div>
 
-          {/* Right Inset 4x4 Overland Spotlight Card */}
-          {secondarySrc && secondaryAlt && (
-            <div className="hidden lg:block lg:col-span-4">
-              <Link
-                href={secondaryHref}
-                className="group block bg-basalt/90 backdrop-blur-md border border-white/16 hover:border-signal rounded-sm overflow-hidden shadow-2xl transition-colors"
-              >
-                <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
-                <div className="relative aspect-[16/9] w-full overflow-hidden">
-                  <Image
-                    src={secondarySrc}
-                    alt={secondaryAlt}
-                    fill
-                    sizes="360px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-basalt-deep/85 border border-white/15 font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne">
-                    AWD &amp; 4x4 Wing
-                  </div>
-                </div>
-                <div className="p-4 flex items-center justify-between gap-3">
-                  <div>
-                    <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-chalk/65">
-                      Verified Off-Grid Dossier
-                    </p>
-                    <p className="font-display font-bold text-lg tracking-wide uppercase text-chalk group-hover:text-champagne transition-colors">
-                      {secondaryCaption ?? "Storyteller MODE & 4x4 Rigs"}
-                    </p>
-                  </div>
-                  <span className="font-mono text-xs text-signal group-hover:translate-x-1 transition-transform">
-                    &rarr;
-                  </span>
-                </div>
-              </Link>
-            </div>
-          )}
+          <h1 className="font-display font-extrabold uppercase text-5xl sm:text-6xl md:text-7xl lg:text-[5.4rem] text-chalk leading-[0.94] tracking-[-0.01em] mb-6 drop-shadow-[0_4px_20px_rgba(0,0,0,0.75)]">
+            {headlineTop}
+            <span className="block text-champagne">{headlineAccent}</span>
+          </h1>
+
+          <p className="text-chalk/95 text-base sm:text-lg md:text-xl leading-relaxed max-w-2xl mb-8 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]">
+            {description}
+          </p>
+
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3.5">
+            <Link
+              href={primaryCta.href}
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 font-display font-bold text-sm sm:text-base tracking-[0.18em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-xl shadow-black/40"
+            >
+              <span>{primaryCta.label}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+            <Link
+              href={secondaryCta.href}
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-4 font-display font-bold text-sm sm:text-base tracking-[0.18em] uppercase bg-basalt-deep/75 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm backdrop-blur-xs transition-colors"
+            >
+              <span>{secondaryCta.label}</span>
+            </Link>
+          </div>
         </div>
 
         {/* Bottom Architectural Telemetry Strip */}
