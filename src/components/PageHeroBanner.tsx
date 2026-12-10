@@ -104,7 +104,7 @@ export default function PageHeroBanner({
         }}
       >
         <Image
-          src={unoptimized ? `${imageSrc}?v=4k` : imageSrc}
+          src={unoptimized ? `${imageSrc}?v=4k2` : imageSrc}
           alt={imageAlt}
           fill
           priority
