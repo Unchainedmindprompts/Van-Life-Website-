@@ -126,6 +126,14 @@ h6 {
   background-color: var(--signal);
 }
 
+/* Curtain stacking: content sheets following a pinned sticky hero glide cleanly over it */
+.sv-curtain-hero + * ,
+.sv-curtain-hero ~ section,
+.sv-curtain-hero ~ div {
+  position: relative;
+  z-index: 10;
+}
+
 /* Native <details> Engineering Cockpit disclosure reset */
 details.cockpit-drawer > summary {
   list-style: none;

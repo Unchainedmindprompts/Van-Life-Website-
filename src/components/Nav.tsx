@@ -37,9 +37,8 @@ export default function Nav() {
     getServerScrolledSnapshot
   );
 
-  // Full-bleed pinned curtain routes start with a transparent OGroup architectural header
-  const hasFullBleedCurtain = pathname === "/";
-  const isTransparent = hasFullBleedCurtain && !isScrolled && !menuOpen;
+  // All primary and secondary routes start with a full-bleed photo curtain or Basalt crown behind the header
+  const isTransparent = Boolean(pathname) && !isScrolled && !menuOpen;
 
   const headerSurfaceCls = isTransparent
     ? "bg-gradient-to-b from-basalt-deep/82 via-basalt-deep/38 to-transparent border-b border-white/12"

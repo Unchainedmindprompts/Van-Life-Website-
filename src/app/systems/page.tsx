@@ -11,6 +11,8 @@ import {
   websiteRef,
 } from "@/lib/schema";
 import PageHeroBanner from "@/components/PageHeroBanner";
+import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
+import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
 
 const PAGE_TITLE =
   "Van Systems & Hardware Ledgers: 48V Lithium, Winter Heat, Suspension & Water | Starry Van";
@@ -140,7 +142,7 @@ export default function SystemsHubPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <div className="pt-20 bg-charcoal-900 min-h-screen">
+      <div className="bg-basalt-deep min-h-screen">
         <PageHeroBanner
           breadcrumbLabel="Van Systems & Hardware"
           eyebrow="Verified Electrical · Thermal · Chassis · Water Ledgers"
@@ -150,9 +152,9 @@ export default function SystemsHubPage() {
               Whether you are speccing a custom Sprinter build, upgrading an
               older 12V AGM Class B, or cross-checking a factory window sticker,
               our hardware ledgers normalize{" "}
-              <strong className="text-sand-100">
-                real kilowatt-hours, inverter draw, winter heat, and roof
-                heights
+              <strong className="text-chalk">
+                real kilowatt-hours, inverter draw, winter heat, and OCCC
+                payload ceilings
               </strong>{" "}
               against primary datasheets.
             </p>
@@ -166,250 +168,310 @@ export default function SystemsHubPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/systems/off-grid-power-kits"
-              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors shadow-lg shadow-black/35"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-signal hover:bg-signal-hover text-white rounded-lg transition-colors shadow-lg shadow-black/35"
             >
               48V Power Kits &amp; A/C Sizer &rarr;
             </Link>
             <Link
               href="/systems/van-suspension"
-              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-700 hover:bg-earth-600 text-sand-100 rounded-lg transition-colors shadow-lg shadow-black/35"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-basalt/90 hover:bg-basalt-mid border border-white/25 text-chalk rounded-lg transition-colors backdrop-blur-xs"
             >
               Suspension, Anti-Sway &amp; Wheels &rarr;
             </Link>
             <Link
               href="/systems/payload-calculator"
-              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950/80 hover:bg-charcoal-800 border border-sand-200/45 text-sand-100 rounded-lg transition-colors backdrop-blur-xs"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-basalt/90 hover:bg-basalt-mid border border-white/25 text-chalk rounded-lg transition-colors backdrop-blur-xs"
             >
               Payload &amp; Water Weight Calc &rarr;
             </Link>
             <Link
               href="/compare"
-              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950/80 hover:bg-charcoal-800 border border-sand-200/45 text-sand-100 rounded-lg transition-colors backdrop-blur-xs"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-basalt/90 hover:bg-basalt-mid border border-white/25 text-chalk rounded-lg transition-colors backdrop-blur-xs"
             >
               Compare {PAYLOAD_PROFILES.length} Verified Models &rarr;
             </Link>
           </div>
         </PageHeroBanner>
 
-        {/* Warm Sunlit Sand Flagship Pillars Band: Power Kits + Suspension & Wheels */}
-        <section className="py-16 px-6 bg-[#f6f1e7] text-charcoal-900 border-b border-sand-300">
-          <div className="max-w-7xl mx-auto space-y-8">
-            <div className="rounded-2xl bg-white border border-sand-300 p-6 sm:p-10 shadow-sm">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7">
-                  <span className="inline-block rounded bg-charcoal-900 text-earth-300 font-display text-[10px] font-bold tracking-[0.22em] uppercase px-2.5 py-1 mb-3">
-                    Live Interactive Ledger · {POWER_KITS.length} Verified Kits
-                  </span>
-                  <h2 className="font-display font-black text-2xl sm:text-4xl text-charcoal-950 leading-tight mb-3">
-                    Off-Grid 48V &amp; 12V Van Power Kits + Interactive Rooftop
-                    A/C Sizer
-                  </h2>
-                  <p className="text-sm sm:text-base text-charcoal-700 leading-relaxed mb-5">
-                    Compare plug-and-play 48V hubs (
-                    <strong>EcoFlow Power Kit Gen 2</strong>,{" "}
-                    <strong>BLUETTI RV5</strong>), worldwide-serviceable modular
-                    builds (<strong>Victron MultiPlus-II 48V + Epoch</strong>),
-                    and drop-in 12V lithium upgrades (
-                    <strong>Epoch 12V 460Ah</strong>,{" "}
-                    <strong>Battle Born GC3 270Ah</strong>) across real usable
-                    kWh, alternator refill wattage, cold-weather self-heating,
-                    and honest tradeoffs.
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <Link
-                      href="/systems/off-grid-power-kits"
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-earth-600 hover:bg-earth-500 text-sand-100 font-display text-xs font-bold tracking-wider uppercase transition-colors"
-                    >
-                      Open 6-Kit Ledger &amp; Power Sizer &rarr;
-                    </Link>
-                    <Link
-                      href="/blog/off-grid-power-systems-class-b"
-                      className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-charcoal-300 hover:border-earth-600 text-charcoal-900 font-display text-xs font-bold tracking-wider uppercase transition-colors"
-                    >
-                      Read Class B Power Deep Dive
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {POWER_KITS.slice(0, 4).map((kit) => (
-                    <Link
-                      key={kit.slug}
-                      href="/systems/off-grid-power-kits#kit-matrix"
-                      className="rounded-xl bg-[#f6f1e7] border border-sand-300 hover:border-earth-500 p-4 transition-colors group"
-                    >
-                      <span className="block font-display text-[10px] font-bold tracking-wider uppercase text-earth-700">
-                        {kit.voltageLabel} · {kit.usableKwh} kWh
-                      </span>
-                      <span className="block font-display font-bold text-sm text-charcoal-950 group-hover:text-earth-700 mt-1 leading-snug">
-                        {kit.shortName}
-                      </span>
-                      <span className="block text-xs font-semibold text-charcoal-700 mt-1.5">
-                        {kit.priceDisplay}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
+        {/* Daylight Desert Chalk Sheet: 3 Interactive Engineering Cockpits */}
+        <section className="py-20 px-6 bg-chalk text-ink border-b border-ink/12">
+          <div className="max-w-7xl mx-auto space-y-10">
+            <div className="max-w-3xl">
+              <div className="w-13 h-[3px] bg-signal mb-4" />
+              <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink mb-2">
+                01 / Interactive Expedition Instrument Cockpits
+              </p>
+              <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-ink leading-none">
+                Run Real Kilowatt, Suspension &amp; Payload Physics
+              </h2>
             </div>
 
-            {/* Second Flagship Pillar Card: Suspension, Anti-Sway & Wheels */}
-            <div className="rounded-2xl bg-white border border-sand-300 p-6 sm:p-10 shadow-sm">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7">
-                  <span className="inline-block rounded bg-charcoal-900 text-earth-300 font-display text-[10px] font-bold tracking-[0.22em] uppercase px-2.5 py-1 mb-3">
-                    Live Interactive Matcher · {SUSPENSION_KITS.length} Verified
-                    Paths + Founder Rig Case Study
-                  </span>
-                  <h2 className="font-display font-black text-2xl sm:text-4xl text-charcoal-950 leading-tight mb-3">
-                    Verified Van Suspension, Anti-Sway &amp; Wheel Upgrades +
-                    Sway/Sag Matcher
-                  </h2>
-                  <p className="text-sm sm:text-base text-charcoal-700 leading-relaxed mb-5">
-                    Eliminate semi-truck crosswind push, driveway &ldquo;boat
-                    rocking,&rdquo; and rear bump-stop sag across Sprinter,
-                    Transit AWD, and ProMaster—featuring Mark&apos;s own
-                    2013 Sprinter 3500 EXT Sportsmobile upgrade (
-                    <strong>Agile Bilstein B6 + Fox 2.5 + Method 901</strong>)
-                    alongside <strong>Van Compass Stage 4.3 / Topo 2.0</strong>,{" "}
-                    <strong>Agile RIP</strong>, and{" "}
-                    <strong>SumoSprings</strong>.
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <Link
-                      href="/systems/van-suspension"
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-earth-600 hover:bg-earth-500 text-sand-100 font-display text-xs font-bold tracking-wider uppercase transition-colors"
-                    >
-                      Open 6-Kit Suspension Ledger &amp; Matcher &rarr;
-                    </Link>
-                    <Link
-                      href="/blog/storyteller-overland-mode-suspension"
-                      className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-charcoal-300 hover:border-earth-600 text-charcoal-900 font-display text-xs font-bold tracking-wider uppercase transition-colors"
-                    >
-                      Read Sprinter Suspension Deep Dive
-                    </Link>
+            {/* Cockpit Card 1: 48V & 12V Power Kits */}
+            <SideGlideShowcase direction="left">
+              <div className="relative overflow-hidden rounded-2xl bg-stone-card border border-ink/12 p-6 sm:p-10 shadow-md">
+                <div className="absolute top-0 left-0 h-[3px] w-20 bg-signal" />
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  <div className="lg:col-span-7">
+                    <span className="inline-block rounded bg-basalt text-champagne font-mono text-[10px] font-semibold tracking-[0.2em] uppercase px-3 py-1 mb-3">
+                      Interactive Electrical Cockpit · {POWER_KITS.length}{" "}
+                      Verified Kits
+                    </span>
+                    <h3 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-ink leading-none mb-3">
+                      Off-Grid 48V &amp; 12V Van Power Kits + Rooftop A/C Sizer
+                    </h3>
+                    <p className="text-sm sm:text-base text-ink-muted leading-relaxed mb-6">
+                      Compare plug-and-play 48V hubs (
+                      <strong className="text-ink">
+                        EcoFlow Power Kit Gen 2
+                      </strong>
+                      , <strong className="text-ink">BLUETTI RV5</strong>),
+                      worldwide-serviceable modular builds (
+                      <strong className="text-ink">
+                        Victron MultiPlus-II 48V + Epoch
+                      </strong>
+                      ), and drop-in 12V lithium upgrades (
+                      <strong className="text-ink">Epoch 12V 460Ah</strong>,{" "}
+                      <strong className="text-ink">
+                        Battle Born GC3 270Ah
+                      </strong>
+                      ) across real usable kWh, alternator refill wattage,
+                      cold-weather self-heating, and honest tradeoffs.
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                      <Link
+                        href="/systems/off-grid-power-kits"
+                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-signal hover:bg-signal-hover text-white font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                      >
+                        Open 6-Kit Ledger &amp; Power Sizer &rarr;
+                      </Link>
+                      <Link
+                        href="/blog/off-grid-power-systems-class-b"
+                        className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-ink/20 hover:border-signal text-ink font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                      >
+                        Read Class B Power Deep Dive
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {POWER_KITS.slice(0, 4).map((kit) => (
+                      <Link
+                        key={kit.slug}
+                        href="/systems/off-grid-power-kits#kit-matrix"
+                        className="rounded-xl bg-basalt text-chalk border border-white/12 hover:border-signal p-4 transition-colors group"
+                      >
+                        <span className="block font-mono text-[10px] font-semibold tracking-wider uppercase text-champagne">
+                          {kit.voltageLabel} · {kit.usableKwh} kWh
+                        </span>
+                        <span className="block font-display font-bold text-base uppercase tracking-wide text-chalk group-hover:text-signal mt-1 leading-snug transition-colors">
+                          {kit.shortName}
+                        </span>
+                        <span className="block font-mono text-xs text-chalk/70 mt-1.5">
+                          {kit.priceDisplay}
+                        </span>
+                      </Link>
+                    ))}
                   </div>
                 </div>
-
-                <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {SUSPENSION_KITS.slice(0, 4).map((kit) => (
-                    <Link
-                      key={kit.slug}
-                      href={`/systems/van-suspension#${kit.slug}`}
-                      className="rounded-xl bg-[#f6f1e7] border border-sand-300 hover:border-earth-500 p-4 transition-colors group"
-                    >
-                      <span className="block font-display text-[10px] font-bold tracking-wider uppercase text-earth-700">
-                        {kit.brand}
-                        {kit.founderTested ? " · Founder-Tested" : ""}
-                      </span>
-                      <span className="block font-display font-bold text-sm text-charcoal-950 group-hover:text-earth-700 mt-1 leading-snug">
-                        {kit.shortName}
-                      </span>
-                      <span className="block text-xs font-semibold text-charcoal-700 mt-1.5">
-                        {kit.partsDisplay}
-                      </span>
-                    </Link>
-                  ))}
-                </div>
               </div>
-            </div>
+            </SideGlideShowcase>
 
-            {/* Third Flagship Pillar Card: Real Payload (OCCC) & Wet-Weight Calculator */}
-            <div className="rounded-2xl bg-white border border-sand-300 p-6 sm:p-10 shadow-sm">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-7">
-                  <span className="inline-block rounded bg-charcoal-900 text-earth-300 font-display text-[10px] font-bold tracking-[0.22em] uppercase px-2.5 py-1 mb-3">
-                    Live OCCC Weight Audit · {PAYLOAD_PROFILES.length} Verified
-                    Models
-                  </span>
-                  <h2 className="font-display font-black text-2xl sm:text-4xl text-charcoal-950 leading-tight mb-3">
-                    Real Camper Van Payload (OCCC), GVWR &amp; 4-Sleeper
-                    Wet-Weight Calculator
-                  </h2>
-                  <p className="text-sm sm:text-base text-charcoal-700 leading-relaxed mb-5">
-                    Test real passenger weight, 100% fresh water at{" "}
-                    <strong>8.34 lbs/gal</strong> (from 18-gal Class Bs up to
-                    59-gal AEONrv and 120-gal GXV HILT), hitch e-bikes, and
-                    aftermarket winch bumpers against{" "}
-                    <strong>9,050–19,500 lb GVWR ceilings</strong> and federal
-                    49 CFR § 571.110 yellow door-jamb OCCC rules.
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <Link
-                      href="/systems/payload-calculator"
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-earth-600 hover:bg-earth-500 text-sand-100 font-display text-xs font-bold tracking-wider uppercase transition-colors"
-                    >
-                      Open Payload &amp; Water Weight Calculator &rarr;
-                    </Link>
-                    <Link
-                      href="/blog/class-b-vans-that-sleep-four"
-                      className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-charcoal-300 hover:border-earth-600 text-charcoal-900 font-display text-xs font-bold tracking-wider uppercase transition-colors"
-                    >
-                      Read 4-Sleeper Class B Guide
-                    </Link>
+            {/* Cockpit Card 2: Suspension, Anti-Sway & Wheels */}
+            <SideGlideShowcase direction="right">
+              <div className="relative overflow-hidden rounded-2xl bg-stone-card border border-ink/12 p-6 sm:p-10 shadow-md">
+                <div className="absolute top-0 left-0 h-[3px] w-20 bg-signal" />
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  <div className="lg:col-span-7">
+                    <span className="inline-block rounded bg-basalt text-champagne font-mono text-[10px] font-semibold tracking-[0.2em] uppercase px-3 py-1 mb-3">
+                      Interactive Chassis Cockpit · {SUSPENSION_KITS.length}{" "}
+                      Verified Paths + Founder Rig Case Study
+                    </span>
+                    <h3 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-ink leading-none mb-3">
+                      Verified Van Suspension, Anti-Sway &amp; Wheel Upgrades +
+                      Matcher
+                    </h3>
+                    <p className="text-sm sm:text-base text-ink-muted leading-relaxed mb-6">
+                      Eliminate semi-truck crosswind push, driveway &ldquo;boat
+                      rocking,&rdquo; and rear bump-stop sag across Sprinter,
+                      Transit AWD, and ProMaster—featuring Mark&apos;s own 2013
+                      Sprinter 3500 EXT Sportsmobile upgrade (
+                      <strong className="text-ink">
+                        Agile Bilstein B6 + Fox 2.5 + Method 901
+                      </strong>
+                      ) alongside{" "}
+                      <strong className="text-ink">
+                        Van Compass Stage 4.3 / Topo 2.0
+                      </strong>
+                      , <strong className="text-ink">Agile RIP</strong>, and{" "}
+                      <strong className="text-ink">SumoSprings</strong>.
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                      <Link
+                        href="/systems/van-suspension"
+                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-signal hover:bg-signal-hover text-white font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                      >
+                        Open 6-Kit Suspension Ledger &amp; Matcher &rarr;
+                      </Link>
+                      <Link
+                        href="/blog/storyteller-overland-mode-suspension"
+                        className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-ink/20 hover:border-signal text-ink font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                      >
+                        Read Sprinter Suspension Deep Dive
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {SUSPENSION_KITS.slice(0, 4).map((kit) => (
+                      <Link
+                        key={kit.slug}
+                        href={`/systems/van-suspension#${kit.slug}`}
+                        className="rounded-xl bg-basalt text-chalk border border-white/12 hover:border-signal p-4 transition-colors group"
+                      >
+                        <span className="block font-mono text-[10px] font-semibold tracking-wider uppercase text-champagne">
+                          {kit.brand}
+                          {kit.founderTested ? " · Founder-Tested" : ""}
+                        </span>
+                        <span className="block font-display font-bold text-base uppercase tracking-wide text-chalk group-hover:text-signal mt-1 leading-snug transition-colors">
+                          {kit.shortName}
+                        </span>
+                        <span className="block font-mono text-xs text-chalk/70 mt-1.5">
+                          {kit.partsDisplay}
+                        </span>
+                      </Link>
+                    ))}
                   </div>
                 </div>
+              </div>
+            </SideGlideShowcase>
 
-                <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {[
-                    {
-                      modelId: "winnebago-revel",
-                      badge: "9,050 lb GVWR · 21 Gal",
-                      title: "Sprinter 2500 AWD",
-                      sub: "175 lbs full fresh water",
-                    },
-                    {
-                      modelId: "winnebago-ekko-22a",
-                      badge: "11,000 lb GVWR · 50 Gal",
-                      title: "Transit 350HD Cutaway",
-                      sub: "417 lbs full fresh water",
-                    },
-                    {
-                      modelId: "aeonrv",
-                      badge: "1,450–1,650 lb Pub. OCCC",
-                      title: "AEONrv Composite AWD",
-                      sub: "492 lbs full water (59 gal)",
-                    },
-                    {
-                      modelId: "storyteller-gxv-hilt",
-                      badge: "19,500 lb GVWR · 120 Gal",
-                      title: "Class 5 Ram 5500 4x4",
-                      sub: "1,001 lbs full fresh water",
-                    },
-                  ].map((card) => (
-                    <Link
-                      key={card.modelId}
-                      href={`/systems/payload-calculator?model=${card.modelId}`}
-                      className="rounded-xl bg-[#f6f1e7] border border-sand-300 hover:border-earth-500 p-4 transition-colors group"
-                    >
-                      <span className="block font-display text-[10px] font-bold tracking-wider uppercase text-earth-700">
-                        {card.badge}
-                      </span>
-                      <span className="block font-display font-bold text-sm text-charcoal-950 group-hover:text-earth-700 mt-1 leading-snug">
-                        {card.title}
-                      </span>
-                      <span className="block text-xs font-semibold text-charcoal-700 mt-1.5">
-                        {card.sub}
-                      </span>
-                    </Link>
-                  ))}
+            {/* Cockpit Card 3: Real Payload (OCCC) & Wet-Weight Calculator */}
+            <SideGlideShowcase direction="left">
+              <div className="relative overflow-hidden rounded-2xl bg-stone-card border border-ink/12 p-6 sm:p-10 shadow-md">
+                <div className="absolute top-0 left-0 h-[3px] w-20 bg-signal" />
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                  <div className="lg:col-span-7">
+                    <span className="inline-block rounded bg-basalt text-champagne font-mono text-[10px] font-semibold tracking-[0.2em] uppercase px-3 py-1 mb-3">
+                      Interactive OCCC Weight Cockpit ·{" "}
+                      {PAYLOAD_PROFILES.length} Verified Models
+                    </span>
+                    <h3 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-ink leading-none mb-3">
+                      Real Camper Van Payload (OCCC), GVWR &amp; 4-Sleeper
+                      Wet-Weight Calculator
+                    </h3>
+                    <p className="text-sm sm:text-base text-ink-muted leading-relaxed mb-6">
+                      Test real passenger weight, 100% fresh water at{" "}
+                      <strong className="text-ink">8.34 lbs/gal</strong> (from
+                      18-gal Class Bs up to 59-gal AEONrv and 120-gal GXV HILT),
+                      hitch e-bikes, and aftermarket winch bumpers against{" "}
+                      <strong className="text-ink">
+                        9,050–19,500 lb GVWR ceilings
+                      </strong>{" "}
+                      and federal 49 CFR § 571.110 yellow door-jamb OCCC rules.
+                    </p>
+                    <div className="flex flex-wrap gap-3">
+                      <Link
+                        href="/systems/payload-calculator"
+                        className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-signal hover:bg-signal-hover text-white font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                      >
+                        Open Payload &amp; Water Weight Calculator &rarr;
+                      </Link>
+                      <Link
+                        href="/blog/class-b-vans-that-sleep-four"
+                        className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg border border-ink/20 hover:border-signal text-ink font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                      >
+                        Read 4-Sleeper Class B Guide
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {[
+                      {
+                        modelId: "winnebago-revel",
+                        badge: "9,050 lb GVWR · 21 Gal",
+                        title: "Sprinter 2500 AWD",
+                        sub: "175 lbs full fresh water",
+                      },
+                      {
+                        modelId: "winnebago-ekko-22a",
+                        badge: "11,000 lb GVWR · 50 Gal",
+                        title: "Transit 350HD Cutaway",
+                        sub: "417 lbs full fresh water",
+                      },
+                      {
+                        modelId: "aeonrv",
+                        badge: "1,450–1,650 lb Pub. OCCC",
+                        title: "AEONrv Composite AWD",
+                        sub: "492 lbs full water (59 gal)",
+                      },
+                      {
+                        modelId: "storyteller-gxv-hilt",
+                        badge: "19,500 lb GVWR · 120 Gal",
+                        title: "Class 5 Ram 5500 4x4",
+                        sub: "1,001 lbs full fresh water",
+                      },
+                    ].map((card) => (
+                      <Link
+                        key={card.modelId}
+                        href={`/systems/payload-calculator?model=${card.modelId}`}
+                        className="rounded-xl bg-basalt text-chalk border border-white/12 hover:border-signal p-4 transition-colors group"
+                      >
+                        <span className="block font-mono text-[10px] font-semibold tracking-wider uppercase text-champagne">
+                          {card.badge}
+                        </span>
+                        <span className="block font-display font-bold text-base uppercase tracking-wide text-chalk group-hover:text-signal mt-1 leading-snug transition-colors">
+                          {card.title}
+                        </span>
+                        <span className="block font-mono text-xs text-chalk/70 mt-1.5">
+                          {card.sub}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
+            </SideGlideShowcase>
           </div>
         </section>
 
-        {/* Dark Technical Band: Core Subsystem Engineering Guides */}
-        <section className="py-16 px-6 bg-charcoal-950 border-b border-charcoal-700">
+        {/* Mid-Page Clipped Panoramic Scroll Window */}
+        <ClippedScrollWindow
+          imageSrc="/images/suspension/sprinter-3500-after-agile-coilover-method-901-golden-hour.webp"
+          imageAlt="Mark Abplanalp's 2013 Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile upgraded with Agile Bilstein front coilovers, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels"
+          objectPosition="center 60%"
+          minHeightClassName="min-h-[420px] md:min-h-[500px]"
+        >
+          <div className="max-w-2xl">
+            <div className="w-13 h-[3px] bg-signal mb-4" />
+            <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne mb-2">
+              Firsthand Owner Hardware Telemetry · North Idaho
+            </p>
+            <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-chalk leading-none mb-4">
+              Every Calculation Cross-Checked Against Real 24&apos; 2&quot;
+              Sprinter Ownership.
+            </h2>
+            <p className="text-sm sm:text-base text-chalk/85 leading-relaxed">
+              Brochures advertise lithium amp-hours without voltage and fresh
+              water gallons without curb weight. Our calculators put honest
+              watts, pounds, and tape-measured roof heights in your hands before
+              you sign a build order.
+            </p>
+          </div>
+        </ClippedScrollWindow>
+
+        {/* Basalt Monolith Grid: Core Subsystem Engineering Guides */}
+        <section className="py-20 px-6 bg-basalt-deep text-chalk border-b border-white/12">
           <div className="max-w-7xl mx-auto">
-            <div className="max-w-3xl mb-10">
-              <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400 mb-2">
-                Core Camper Van Engineering Pillars
+            <div className="max-w-3xl mb-12">
+              <div className="w-13 h-[3px] bg-signal mb-4" />
+              <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne mb-2">
+                02 / Core Camper Van Engineering Pillars
               </p>
-              <h2 className="font-display font-black text-2xl md:text-4xl text-sand-100 leading-tight mb-3">
+              <h2 className="font-display font-black text-3xl md:text-5xl uppercase tracking-tight text-chalk leading-none mb-3">
                 Explore Every Critical Class B Subsystem
               </h2>
-              <p className="text-sand-300 text-sm md:text-base leading-relaxed">
+              <p className="text-chalk/75 text-sm md:text-base leading-relaxed">
                 Every subsystem guide below pairs manufacturer specifications
                 with firsthand ownership math from a 2013 Sprinter 170 EXT
                 Sportsmobile in North Idaho.
@@ -421,20 +483,21 @@ export default function SystemsHubPage() {
                 <Link
                   key={guide.href}
                   href={guide.href}
-                  className="group bg-charcoal-900 border border-charcoal-700 hover:border-earth-600 rounded-xl p-6 flex flex-col justify-between transition-colors"
+                  className="group relative overflow-hidden bg-basalt border border-white/14 hover:border-signal rounded-2xl p-7 flex flex-col justify-between transition-colors"
                 >
+                  <div className="absolute top-0 left-0 h-[3px] w-14 bg-signal group-hover:w-full transition-all duration-300" />
                   <div>
-                    <p className="font-display text-[11px] font-bold tracking-widest uppercase text-earth-400 mb-2">
+                    <p className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-champagne mb-2.5">
                       {guide.eyebrow}
                     </p>
-                    <h3 className="font-display font-bold text-xl text-sand-100 group-hover:text-earth-300 transition-colors mb-2">
+                    <h3 className="font-display font-black text-2xl uppercase tracking-tight text-chalk group-hover:text-signal transition-colors mb-3">
                       {guide.title}
                     </h3>
-                    <p className="text-sm text-sand-300 leading-relaxed mb-5">
+                    <p className="text-sm text-chalk/75 leading-relaxed mb-6">
                       {guide.summary}
                     </p>
                   </div>
-                  <span className="font-display text-xs font-bold tracking-wider uppercase text-earth-400 group-hover:text-earth-300">
+                  <span className="font-display text-xs font-bold tracking-wider uppercase text-champagne group-hover:text-signal transition-colors">
                     {guide.cta} &rarr;
                   </span>
                 </Link>
@@ -443,18 +506,19 @@ export default function SystemsHubPage() {
           </div>
         </section>
 
-        {/* Cross-Link Band to Factory & Custom Builders */}
-        <section className="py-14 px-6 bg-charcoal-900">
-          <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 rounded-2xl bg-charcoal-800 border border-charcoal-700 p-7">
+        {/* Daylight Cross-Link Finale to Factory & Custom Builders */}
+        <section className="py-16 px-6 bg-chalk text-ink">
+          <div className="max-w-5xl mx-auto relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 rounded-2xl bg-basalt text-chalk border border-white/15 p-8 sm:p-10 shadow-xl">
+            <div className="absolute top-0 inset-x-0 h-[3px] bg-signal" />
             <div>
-              <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400 mb-2">
+              <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne mb-2">
                 DIY Kit vs. Turnkey Factory or Custom Shop?
               </p>
-              <h2 className="font-display font-black text-xl md:text-2xl text-sand-100 mb-2">
+              <h2 className="font-display font-black text-2xl md:text-3xl uppercase tracking-tight text-chalk leading-none mb-2">
                 Benchmark your electrical budget against factory 16.8 kWh vans
                 and PNW builders.
               </h2>
-              <p className="text-sm text-sand-300 max-w-2xl">
+              <p className="text-sm text-chalk/75 max-w-2xl">
                 Compare factory 51V lithium Class B models side by side or audit
                 8 verified Idaho, Washington, and Oregon custom builders.
               </p>
@@ -462,13 +526,13 @@ export default function SystemsHubPage() {
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
                 href="/compare"
-                className="px-5 py-3 rounded-lg bg-earth-600 hover:bg-earth-500 text-sand-100 font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                className="px-5 py-3 rounded-lg bg-signal hover:bg-signal-hover text-white font-display text-xs font-bold tracking-wider uppercase transition-colors"
               >
-                Compare 19 Vans &rarr;
+                Compare {PAYLOAD_PROFILES.length} Rigs &rarr;
               </Link>
               <Link
                 href="/builders"
-                className="px-5 py-3 rounded-lg border border-charcoal-600 hover:border-earth-500 text-sand-200 hover:text-earth-300 font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                className="px-5 py-3 rounded-lg border border-white/25 hover:border-signal text-chalk hover:text-champagne font-display text-xs font-bold tracking-wider uppercase transition-colors"
               >
                 PNW Builders &rarr;
               </Link>

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { MARKET, findModel } from "@/lib/market";
+import { MARKET, findModel, VERIFIED_COUNT } from "@/lib/market";
 import { BUSINESS } from "@/lib/business";
 import {
   getWeb3FormsKey,
@@ -45,13 +45,12 @@ export default function CompareRequest() {
   );
 
   const selectCls =
-    "w-full bg-charcoal-900 border border-charcoal-600 rounded px-4 py-3 text-sand-100 text-sm focus:border-earth-500 focus:outline-none";
+    "w-full bg-basalt-deep border border-white/20 rounded-sm px-4 py-3 text-chalk text-sm font-medium focus:border-signal focus:outline-none";
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!a || !b || same) return;
 
-    // When both vans are verified in our ledger, navigate straight to the live side-by-side matrix!
     if (bothVerified) {
       router.push(`/compare?vans=${a.id},${b.id}`);
       return;
@@ -65,7 +64,9 @@ export default function CompareRequest() {
     }
     if (botcheck.trim() !== "") {
       setState("error");
-      setErrorMsg(`Unable to submit. Please email ${BUSINESS.email} directly.`);
+      setErrorMsg(
+        `Unable to submit. Please email ${BUSINESS.email} directly.`
+      );
       return;
     }
 
@@ -100,7 +101,6 @@ export default function CompareRequest() {
         return;
       }
 
-      // Fallback when NEXT_PUBLIC_WEB3FORMS_KEY is unset
       const res = await fetch("/api/compare-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -127,15 +127,18 @@ export default function CompareRequest() {
 
   if (state === "done") {
     return (
-      <div className="border border-earth-700 bg-charcoal-800 rounded-lg p-6 text-center">
-        <p className="text-sand-100 font-display font-bold text-lg mb-2">
-          Comparison request received.
-        </p>
-        <p className="text-sand-300 text-sm leading-relaxed">
-          {a && b
-            ? `${a.brand} ${a.name} vs. ${b.brand} ${b.name} has been added to our fact-verification queue. We will email you when the manufacturer-sourced breakdown is live.`
-            : "We will email you when the manufacturer-sourced comparison is live."}
-        </p>
+      <div className="border border-alpine-bright/45 bg-basalt text-chalk rounded-sm overflow-hidden shadow-xl">
+        <div className="h-[3px] w-full bg-alpine-bright" aria-hidden="true" />
+        <div className="p-6 text-center">
+          <p className="text-chalk font-display font-extrabold uppercase text-2xl mb-2">
+            Comparison Request Logged.
+          </p>
+          <p className="text-chalk/80 text-sm leading-relaxed">
+            {a && b
+              ? `${a.brand} ${a.name} vs. ${b.brand} ${b.name} has been added to our fact-verification queue. We will email you when the manufacturer-sourced breakdown is live.`
+              : "We will email you when the manufacturer-sourced comparison is live."}
+          </p>
+        </div>
       </div>
     );
   }
@@ -143,178 +146,180 @@ export default function CompareRequest() {
   return (
     <form
       onSubmit={submit}
-      className="border border-charcoal-600 bg-charcoal-800 rounded-xl p-6"
+      className="bg-basalt text-chalk border border-white/15 rounded-sm overflow-hidden shadow-xl"
     >
-      <div aria-hidden="true" className="hidden">
-        <label>
-          Botcheck
-          <input
-            type="text"
-            name="botcheck"
-            tabIndex={-1}
-            autoComplete="off"
-            value={botcheck}
-            onChange={(e) => setBotcheck(e.target.value)}
-          />
-        </label>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <label className="block">
-          <span className="block text-xs font-display font-bold tracking-widest uppercase text-sand-400 mb-2">
-            First van
-          </span>
-          <select
-            value={vanA}
-            onChange={(e) => {
-              setVanA(e.target.value);
-              setState("idle");
-            }}
-            className={selectCls}
-            required
-          >
-            <option value="">Choose first van…</option>
-            {options}
-          </select>
-        </label>
-        <label className="block">
-          <span className="block text-xs font-display font-bold tracking-widest uppercase text-sand-400 mb-2">
-            Second van
-          </span>
-          <select
-            value={vanB}
-            onChange={(e) => {
-              setVanB(e.target.value);
-              setState("idle");
-            }}
-            className={selectCls}
-            required
-          >
-            <option value="">Choose second van…</option>
-            {options}
-          </select>
-        </label>
-      </div>
-
-      {same && (
-        <p className="text-sm text-yellow-400 mb-4">
-          Pick two different Class B models to compare side by side.
-        </p>
-      )}
-
-      {bothVerified && !same && a && b && (
-        <div className="border border-earth-700 bg-earth-900/25 rounded-lg p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <p className="text-sand-200 text-sm">
-            Both{" "}
-            <strong className="text-sand-100">
-              {a.brand} {a.name}
-            </strong>{" "}
-            and{" "}
-            <strong className="text-sand-100">
-              {b.brand} {b.name}
-            </strong>{" "}
-            carry full manufacturer-verified spec ledgers.
-          </p>
-          <Link
-            href={`/compare?vans=${a.id},${b.id}`}
-            className="inline-block text-center shrink-0 px-6 py-3 font-display font-bold text-xs tracking-widest uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
-          >
-            Compare Side-by-Side &rarr;
-          </Link>
-        </div>
-      )}
-
-      {needsQueueRequest && a && b && (
-        <div className="space-y-4">
-          <p className="text-xs text-sand-400 leading-relaxed">
-            {a.verified || b.verified ? (
-              <>
-                One of your selections isn&apos;t in the 12-van verified spec
-                pool yet (
-                {a.verified ? (
-                  <Link
-                    href={`/models/${a.id}`}
-                    className="text-earth-400 underline"
-                  >
-                    read the {a.brand} {a.name} guide here
-                  </Link>
-                ) : b.verified ? (
-                  <Link
-                    href={`/models/${b.id}`}
-                    className="text-earth-400 underline"
-                  >
-                    read the {b.brand} {b.name} guide here
-                  </Link>
-                ) : null}
-                ). Enter your email to put{" "}
-                <strong className="text-sand-200">
-                  {a.brand} {a.name} vs. {b.brand} {b.name}
-                </strong>{" "}
-                in the verification queue.
-              </>
-            ) : (
-              <>
-                Neither model has a completed fact ledger yet. Enter your email
-                to request{" "}
-                <strong className="text-sand-200">
-                  {a.brand} {a.name} vs. {b.brand} {b.name}
-                </strong>{" "}
-                next.
-              </>
-            )}
-          </p>
-
-          <label className="block">
-            <span className="block text-xs font-display font-bold tracking-widest uppercase text-sand-400 mb-2">
-              Email me when this comparison is live
-            </span>
+      <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+      <div className="p-6 sm:p-7">
+        <div aria-hidden="true" className="hidden">
+          <label>
+            Botcheck
             <input
-              type="email"
-              required
-              maxLength={254}
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className="w-full bg-charcoal-900 border border-charcoal-600 rounded px-4 py-3 text-sand-100 text-sm focus:border-earth-500 focus:outline-none"
+              type="text"
+              name="botcheck"
+              tabIndex={-1}
+              autoComplete="off"
+              value={botcheck}
+              onChange={(e) => setBotcheck(e.target.value)}
             />
           </label>
+        </div>
 
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+          <label className="block">
+            <span className="block font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne mb-2">
+              01 // First Rig
+            </span>
+            <select
+              value={vanA}
+              onChange={(e) => {
+                setVanA(e.target.value);
+                setState("idle");
+              }}
+              className={selectCls}
+              required
+            >
+              <option value="">Choose first rig…</option>
+              {options}
+            </select>
+          </label>
+          <label className="block">
+            <span className="block font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne mb-2">
+              02 // Second Rig
+            </span>
+            <select
+              value={vanB}
+              onChange={(e) => {
+                setVanB(e.target.value);
+                setState("idle");
+              }}
+              className={selectCls}
+              required
+            >
+              <option value="">Choose second rig…</option>
+              {options}
+            </select>
+          </label>
+        </div>
+
+        {same && (
+          <p className="font-mono text-xs text-champagne mb-4">
+            Pick two different models to compare side by side.
+          </p>
+        )}
+
+        {bothVerified && !same && a && b && (
+          <div className="border border-alpine-bright/45 bg-basalt-deep rounded-sm p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-chalk/90 text-sm">
+              Both{" "}
+              <strong className="text-chalk">
+                {a.brand} {a.name}
+              </strong>{" "}
+              and{" "}
+              <strong className="text-chalk">
+                {b.brand} {b.name}
+              </strong>{" "}
+              carry full manufacturer-verified spec ledgers.
+            </p>
+            <Link
+              href={`/compare?vans=${a.id},${b.id}`}
+              className="inline-block text-center shrink-0 px-6 py-3 font-display font-bold text-xs tracking-[0.18em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
+            >
+              Compare Side-by-Side &rarr;
+            </Link>
+          </div>
+        )}
+
+        {needsQueueRequest && a && b && (
+          <div className="space-y-4">
+            <p className="text-xs text-chalk/75 leading-relaxed">
+              {a.verified || b.verified ? (
+                <>
+                  One of your selections isn&apos;t in the {VERIFIED_COUNT}-rig
+                  verified spec pool yet (
+                  {a.verified ? (
+                    <Link
+                      href={`/models/${a.id}`}
+                      className="text-champagne underline"
+                    >
+                      read the {a.brand} {a.name} dossier here
+                    </Link>
+                  ) : b.verified ? (
+                    <Link
+                      href={`/models/${b.id}`}
+                      className="text-champagne underline"
+                    >
+                      read the {b.brand} {b.name} dossier here
+                    </Link>
+                  ) : null}
+                  ). Enter your email to put{" "}
+                  <strong className="text-chalk">
+                    {a.brand} {a.name} vs. {b.brand} {b.name}
+                  </strong>{" "}
+                  in the verification queue.
+                </>
+              ) : (
+                <>
+                  Neither model has a completed fact ledger yet. Enter your
+                  email to request{" "}
+                  <strong className="text-chalk">
+                    {a.brand} {a.name} vs. {b.brand} {b.name}
+                  </strong>{" "}
+                  next.
+                </>
+              )}
+            </p>
+
+            <label className="block">
+              <span className="block font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne mb-2">
+                Email me when this comparison is live
+              </span>
+              <input
+                type="email"
+                required
+                maxLength={254}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                className="w-full bg-basalt-deep border border-white/20 rounded-sm px-4 py-3 text-chalk text-sm focus:border-signal focus:outline-none"
+              />
+            </label>
+
+            <button
+              type="submit"
+              disabled={state === "sending"}
+              className="w-full px-6 py-3.5 font-display font-bold text-sm tracking-[0.18em] uppercase bg-signal hover:bg-signal-hover disabled:opacity-50 text-chalk rounded-sm transition-colors cursor-pointer"
+            >
+              {state === "sending"
+                ? "Sending Request…"
+                : "Request Fact-Checked Comparison"}
+            </button>
+
+            {state === "error" && (
+              <p className="text-sm text-champagne bg-basalt-deep border border-signal/60 rounded-sm p-3 text-center">
+                {errorMsg}{" "}
+                <a
+                  href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent(
+                    `Comparison Request: ${a.brand} ${a.name} vs ${b.brand} ${b.name}`
+                  )}`}
+                  className="underline text-chalk hover:text-champagne"
+                >
+                  Email {BUSINESS.email}
+                </a>
+              </p>
+            )}
+          </div>
+        )}
+
+        {(!bothSelected || same) && (
           <button
             type="submit"
-            disabled={state === "sending"}
-            className="w-full px-6 py-3.5 font-display font-bold text-sm tracking-widest uppercase bg-earth-600 hover:bg-earth-500 disabled:opacity-50 text-sand-100 rounded transition-colors"
+            disabled={!bothSelected || same}
+            className="w-full px-6 py-3.5 font-display font-bold text-sm tracking-[0.18em] uppercase bg-signal text-chalk rounded-sm transition-colors disabled:bg-basalt-mid disabled:text-chalk/40 disabled:cursor-not-allowed"
           >
-            {state === "sending"
-              ? "Sending Request…"
-              : "Request Fact-Checked Comparison"}
+            Compare Side-by-Side
           </button>
-
-          {state === "error" && (
-            <p className="text-sm text-earth-300 bg-charcoal-900 border border-earth-700/60 rounded p-3 text-center">
-              {errorMsg}{" "}
-              <a
-                href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent(
-                  `Comparison Request: ${a.brand} ${a.name} vs ${b.brand} ${b.name}`
-                )}`}
-                className="underline text-earth-400 hover:text-earth-300"
-              >
-                Email {BUSINESS.email}
-              </a>
-            </p>
-          )}
-        </div>
-      )}
-
-      {/* Always render a visible submit control when fewer than two distinct vans are picked */}
-      {(!bothSelected || same) && (
-        <button
-          type="submit"
-          disabled={!bothSelected || same}
-          className="w-full px-6 py-3.5 font-display font-bold text-sm tracking-widest uppercase bg-earth-600 text-sand-100 rounded transition-colors disabled:bg-charcoal-700 disabled:text-sand-500 disabled:cursor-not-allowed"
-        >
-          Compare Side-by-Side
-        </button>
-      )}
+        )}
+      </div>
     </form>
   );
 }

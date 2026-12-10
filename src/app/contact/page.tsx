@@ -62,7 +62,7 @@ export default function ContactPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <div className="pt-20 bg-charcoal-900 min-h-screen">
+      <div className="bg-basalt-deep min-h-screen">
         <PageHeroBanner
           breadcrumbLabel="Contact"
           eyebrow="Get in Touch"
@@ -74,90 +74,99 @@ export default function ContactPage() {
           textSide="left"
         />
 
-        <div className="max-w-5xl mx-auto px-6 py-14">
-          <p className="text-sand-300 text-base md:text-lg leading-relaxed max-w-3xl mb-10">
-            Starry Van is an independent Class B camper van buyer&apos;s guide
-            published by {BUSINESS.founder.name} in {BUSINESS.address.display}.
-            Whether you are weighing two vans for an upcoming trip, spotted a
-            manufacturer brochure update we should log in our fact ledger, or
-            represent a Class B builder or dealership publishing verified
-            specifications, send a note below.
-          </p>
+        {/* Daylight Desert Chalk Architectural Contact Studio */}
+        <section className="py-16 sm:py-20 px-6 bg-chalk text-ink">
+          <div className="max-w-5xl mx-auto">
+            <div className="max-w-3xl mb-12">
+              <div className="w-12 h-[3px] bg-signal mb-4" />
+              <p className="text-ink/90 text-base md:text-lg leading-relaxed">
+                Starry Van is an independent Class B camper van and 4x4 overland
+                buyer&apos;s guide published by {BUSINESS.founder.name} in{" "}
+                {BUSINESS.address.display}. Whether you are weighing two rigs
+                for an upcoming trip, spotted a manufacturer brochure update we
+                should log in our fact ledger, or represent a builder or
+                dealership publishing verified specifications, send a note
+                below.
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_290px] gap-10 items-start">
-            <ContactForm />
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_310px] gap-10 items-start">
+              <ContactForm />
 
-            <aside className="bg-charcoal-800 border border-charcoal-700 rounded-xl p-6 space-y-6">
-              <div>
-                <h2 className="font-display text-xs font-bold tracking-widest uppercase text-earth-400 mb-2">
-                  Direct Email
-                </h2>
-                <a
-                  href={`mailto:${BUSINESS.email}`}
-                  className="text-sand-100 font-medium underline decoration-earth-600 underline-offset-4 hover:text-earth-300 break-all"
-                >
-                  {BUSINESS.email}
-                </a>
-                <p className="text-xs text-sand-400 mt-1.5 leading-relaxed">
-                  Typical response within 1–2 business days.
-                </p>
-              </div>
+              <aside className="relative overflow-hidden bg-stone-card border border-ink/14 rounded-2xl p-6 sm:p-7 space-y-6 shadow-md">
+                <div className="absolute top-0 left-0 h-[3px] w-16 bg-signal" />
+                <div>
+                  <h2 className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-signal-ink mb-2">
+                    Direct Email
+                  </h2>
+                  <a
+                    href={`mailto:${BUSINESS.email}`}
+                    className="font-mono text-sm text-ink font-semibold underline decoration-signal decoration-2 underline-offset-4 hover:text-signal-ink break-all"
+                  >
+                    {BUSINESS.email}
+                  </a>
+                  <p className="text-xs text-ink-muted mt-1.5 leading-relaxed">
+                    Typical response within 1–2 business days.
+                  </p>
+                </div>
 
-              <div className="border-t border-charcoal-700 pt-5">
-                <h2 className="font-display text-xs font-bold tracking-widest uppercase text-earth-400 mb-2">
-                  Home Base
-                </h2>
-                <p className="text-sm text-sand-200 font-medium">
-                  {BUSINESS.address.display}
-                </p>
-                <p className="text-xs text-sand-400 mt-1.5 leading-relaxed">
-                  Independent editorial publication—we are not an RV dealership
-                  and never sell your contact details to dealer lead networks.
-                </p>
-              </div>
+                <div className="border-t border-ink/12 pt-5">
+                  <h2 className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-signal-ink mb-2">
+                    Home Base
+                  </h2>
+                  <p className="font-display font-bold text-xl uppercase tracking-wide text-ink">
+                    {BUSINESS.address.display}
+                  </p>
+                  <p className="text-xs text-ink-muted mt-1.5 leading-relaxed">
+                    Independent editorial publication—we are not an RV
+                    dealership and never sell your contact details to dealer
+                    lead networks.
+                  </p>
+                </div>
 
-              <div className="border-t border-charcoal-700 pt-5">
-                <h2 className="font-display text-xs font-bold tracking-widest uppercase text-earth-400 mb-2">
-                  Fast Buyer Tools
-                </h2>
-                <ul className="space-y-2 text-sm">
-                  <li>
-                    <Link
-                      href="/compare"
-                      className="text-earth-400 underline hover:text-earth-300"
-                    >
-                      Side-by-Side Spec Engine
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/find-my-van"
-                      className="text-earth-400 underline hover:text-earth-300"
-                    >
-                      8-Question Van Match Quiz
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/for-sale#spec-checker"
-                      className="text-earth-400 underline hover:text-earth-300"
-                    >
-                      FB Marketplace Spec Checker
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/market"
-                      className="text-earth-400 underline hover:text-earth-300"
-                    >
-                      82-Model Market Index
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-            </aside>
+                <div className="border-t border-ink/12 pt-5">
+                  <h2 className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-signal-ink mb-3">
+                    Fast Buyer Cockpits
+                  </h2>
+                  <ul className="space-y-2.5 text-sm">
+                    <li>
+                      <Link
+                        href="/compare"
+                        className="text-ink font-medium underline decoration-signal/60 underline-offset-3 hover:text-signal-ink"
+                      >
+                        Side-by-Side Spec Engine &rarr;
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/find-my-van"
+                        className="text-ink font-medium underline decoration-signal/60 underline-offset-3 hover:text-signal-ink"
+                      >
+                        8-Question Rig Match Quiz &rarr;
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/for-sale#spec-checker"
+                        className="text-ink font-medium underline decoration-signal/60 underline-offset-3 hover:text-signal-ink"
+                      >
+                        FB Marketplace Spec Checker &rarr;
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/systems/payload-calculator"
+                        className="text-ink font-medium underline decoration-signal/60 underline-offset-3 hover:text-signal-ink"
+                      >
+                        OCCC Payload Calculator &rarr;
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </aside>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
     </>
   );

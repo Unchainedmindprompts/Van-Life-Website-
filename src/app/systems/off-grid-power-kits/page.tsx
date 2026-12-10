@@ -135,7 +135,7 @@ export default function OffGridPowerKitsPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <div className="pt-20 bg-charcoal-900 min-h-screen">
+      <div className="bg-basalt-deep min-h-screen">
         <PageHeroBanner
           breadcrumbLabel="Off-Grid 48V & 12V Power Kits"
           parentCrumb={{ label: "Van Systems", href: "/systems" }}
@@ -145,7 +145,7 @@ export default function OffGridPowerKitsPage() {
             <p>
               Six real-world aftermarket and custom-upfit lithium architectures
               audited across{" "}
-              <strong className="text-sand-100">
+              <strong className="text-chalk">
                 usable kWh, continuous inverter wattage, alternator &amp; solar
                 refill caps, sub-32°F self-heating, and honest serviceability
                 tradeoffs
@@ -162,48 +162,52 @@ export default function OffGridPowerKitsPage() {
           <div className="flex flex-wrap gap-3">
             <a
               href="#power-sizer"
-              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors shadow-lg shadow-black/35"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-signal hover:bg-signal-hover text-white rounded-lg transition-colors shadow-lg shadow-black/35"
             >
               Size Your Battery Bank &darr;
             </a>
             <a
               href="#kit-matrix"
-              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950/80 hover:bg-charcoal-800 border border-sand-200/45 text-sand-100 rounded-lg transition-colors backdrop-blur-xs"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-basalt/90 hover:bg-basalt-mid border border-white/25 text-chalk rounded-lg transition-colors backdrop-blur-xs"
             >
               Jump to 6-Kit Spec Table &darr;
             </a>
           </div>
         </PageHeroBanner>
 
-        {/* Interactive Sizer Band */}
-        <section className="py-12 px-4 sm:px-6 bg-charcoal-950 border-b border-charcoal-700">
+        {/* Band 1: Daylight Chalk Sheet Hosting the Basalt Electrical Cockpit */}
+        <section className="py-16 px-4 sm:px-6 bg-chalk border-b border-ink/12">
           <div className="max-w-7xl mx-auto">
             <PowerSystemSizer />
           </div>
         </section>
 
-        {/* Semantic 6-Kit Side-by-Side Comparison Table (Warm Editorial Band) */}
+        {/* Band 2: Alpine Stone 6-Kit Side-by-Side Comparison Table */}
         <section
           id="kit-matrix"
-          className="py-16 px-4 sm:px-6 bg-[#f6f1e7] text-charcoal-900 border-b border-sand-300"
+          className="py-20 px-4 sm:px-6 bg-stone-card text-ink border-b border-ink/12"
         >
           <div className="max-w-7xl mx-auto">
-            <div className="max-w-3xl mb-8">
-              <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-700 mb-2">
+            <div className="max-w-3xl mb-10">
+              <div className="w-13 h-[3px] bg-signal mb-4" />
+              <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink mb-2">
                 Apples-to-Apples Electrical Specification Ledger
               </p>
-              <h2 className="font-display font-black text-2xl sm:text-4xl text-charcoal-950 leading-tight mb-3">
+              <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-ink leading-none mb-3">
                 6 Verified Van Power Kits Compared Side by Side
               </h2>
-              <p className="text-sm sm:text-base text-charcoal-700 leading-relaxed">
+              <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
                 Every bank below is normalized to real usable kilowatt-hours (
-                <code>Volts × Amp-hours ÷ 1,000</code>) and verified for
-                cold-weather LiFePO4 self-heating. Street price ranges reflect
-                typical North American retail bands before custom shop labor.
+                <code className="font-mono text-xs bg-chalk px-1.5 py-0.5 rounded border border-ink/12">
+                  Volts × Amp-hours ÷ 1,000
+                </code>
+                ) and verified for cold-weather LiFePO4 self-heating. Street
+                price ranges reflect typical North American retail bands before
+                custom shop labor.
               </p>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-sand-300 bg-white shadow-xs">
+            <div className="overflow-x-auto rounded-2xl border border-ink/14 bg-chalk shadow-md">
               <table className="w-full min-w-[820px] text-left border-collapse">
                 <caption className="sr-only">
                   Comparison of 6 verified 48V and 12V camper van off-grid
@@ -212,7 +216,7 @@ export default function OffGridPowerKitsPage() {
                   and street price bands.
                 </caption>
                 <thead>
-                  <tr className="bg-charcoal-900 text-sand-100 font-display text-[11px] uppercase tracking-wider">
+                  <tr className="bg-basalt text-champagne font-mono text-[11px] uppercase tracking-wider border-b border-white/12">
                     <th scope="col" className="px-4 py-3.5">
                       Power Kit &amp; Architecture
                     </th>
@@ -239,78 +243,80 @@ export default function OffGridPowerKitsPage() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-sand-200 text-xs sm:text-sm">
-                  {POWER_KITS.map((kit) => {
+                <tbody className="divide-y divide-ink/10 text-xs sm:text-sm">
+                  {POWER_KITS.map((kit, idx) => {
                     const linkProps = getPartnerLinkProps(kit.partnerKey);
                     return (
                       <tr
                         key={kit.slug}
-                        className="hover:bg-[#faf6ee] transition-colors align-top"
+                        className={`align-top transition-colors ${
+                          idx % 2 === 0 ? "bg-stone-card" : "bg-chalk"
+                        } hover:bg-sand-warm/50`}
                       >
                         <th
                           scope="row"
-                          className="px-4 py-4 font-display font-bold text-charcoal-950"
+                          className="px-4 py-4 font-display font-bold text-base uppercase tracking-wide text-ink"
                         >
                           <a
                             href={`#${kit.slug}`}
-                            className="hover:text-earth-700 underline decoration-sand-400 underline-offset-4"
+                            className="hover:text-signal-ink underline decoration-signal/50 underline-offset-4"
                           >
                             {kit.shortName}
                           </a>
-                          <span className="block font-sans font-normal text-[11px] text-charcoal-600 mt-1">
+                          <span className="block font-mono font-normal text-[11px] text-ink-muted mt-1">
                             {kit.architecture}
                           </span>
                         </th>
-                        <td className="px-3.5 py-4 text-charcoal-800 whitespace-nowrap font-medium">
+                        <td className="px-3.5 py-4 font-mono text-ink whitespace-nowrap font-semibold">
                           {kit.voltageLabel}
                         </td>
-                        <td className="px-3.5 py-4 text-charcoal-950 font-display font-bold whitespace-nowrap">
+                        <td className="px-3.5 py-4 font-mono font-bold text-ink whitespace-nowrap">
                           {kit.usableKwh} kWh
-                          <span className="block font-sans font-normal text-[11px] text-charcoal-600 whitespace-normal mt-0.5">
+                          <span className="block font-sans font-normal text-[11px] text-ink-muted whitespace-normal mt-0.5">
                             Max {kit.expandableMaxKwh} kWh
                           </span>
                         </td>
-                        <td className="px-3.5 py-4 text-charcoal-800">
-                          <span className="font-semibold text-charcoal-950">
+                        <td className="px-3.5 py-4 text-ink">
+                          <span className="font-mono font-bold text-ink">
                             {kit.inverterContinuousW.toLocaleString("en-US")}W
                           </span>
-                          <span className="block text-[11px] text-charcoal-600 mt-0.5">
+                          <span className="block font-mono text-[11px] text-ink-muted mt-0.5">
                             Surge {kit.inverterSurgeW.toLocaleString("en-US")}W
                           </span>
                         </td>
-                        <td className="px-3.5 py-4 text-charcoal-700 text-xs leading-snug">
+                        <td className="px-3.5 py-4 text-ink-muted text-xs leading-snug">
                           Alt: up to{" "}
-                          <strong>
+                          <strong className="font-mono text-ink">
                             {kit.maxAlternatorInputW.toLocaleString("en-US")}W
                           </strong>
                           <br />
                           Solar: up to{" "}
-                          <strong>
+                          <strong className="font-mono text-ink">
                             {kit.maxSolarInputW.toLocaleString("en-US")}W
                           </strong>
                         </td>
                         <td className="px-3.5 py-4">
-                          <span className="inline-block rounded-full bg-forest-900/10 text-forest-900 border border-forest-700/30 px-2.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider">
+                          <span className="inline-block rounded bg-alpine/15 text-alpine border border-alpine/35 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider">
                             {kit.coldWeatherSelfHeating ? "Yes · Heated" : "No"}
                           </span>
                         </td>
                         <td className="px-3.5 py-4">
-                          <span className="font-display font-bold text-charcoal-950 whitespace-nowrap">
+                          <span className="font-mono font-bold text-ink whitespace-nowrap">
                             {kit.priceDisplay}
                           </span>
-                          <span className="block text-[11px] text-charcoal-600 mt-0.5 leading-snug">
+                          <span className="block text-[11px] text-ink-muted mt-0.5 leading-snug">
                             {kit.dollarsPerKwhNote}
                           </span>
                           <a
                             href={linkProps.href}
                             target={linkProps.target}
                             rel={linkProps.rel}
-                            className="inline-block mt-1.5 text-[11px] font-display font-bold uppercase tracking-wider text-earth-700 hover:text-earth-900 underline underline-offset-2"
+                            className="inline-block mt-1.5 text-[11px] font-display font-bold uppercase tracking-wider text-signal-ink hover:text-signal underline underline-offset-3"
                           >
                             Official Specs &#8599;
                           </a>
                         </td>
-                        <td className="px-3.5 py-4 text-xs text-charcoal-700 leading-snug">
+                        <td className="px-3.5 py-4 text-xs text-ink-muted leading-snug">
                           {kit.bestFor[0]}
                         </td>
                       </tr>
@@ -322,17 +328,18 @@ export default function OffGridPowerKitsPage() {
           </div>
         </section>
 
-        {/* Detailed Kit-by-Kit Engineering Cards (Dark Band) */}
-        <section className="py-16 px-4 sm:px-6 bg-charcoal-950 border-b border-charcoal-700">
+        {/* Band 3: Detailed Kit-by-Kit Basalt Monolith Dossiers */}
+        <section className="py-20 px-4 sm:px-6 bg-basalt-deep text-chalk border-b border-white/12">
           <div className="max-w-7xl mx-auto">
-            <div className="max-w-3xl mb-10">
-              <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400 mb-2">
+            <div className="max-w-3xl mb-12">
+              <div className="w-13 h-[3px] bg-signal mb-4" />
+              <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne mb-2">
                 Kit-by-Kit Engineering Dossiers
               </p>
-              <h2 className="font-display font-black text-2xl md:text-4xl text-sand-100 leading-tight mb-3">
+              <h2 className="font-display font-black text-3xl md:text-5xl uppercase tracking-tight text-chalk leading-none mb-3">
                 Strengths, Limits &amp; Honest Tradeoffs for Every Architecture
               </h2>
-              <p className="text-sand-300 text-sm md:text-base leading-relaxed">
+              <p className="text-chalk/75 text-sm md:text-base leading-relaxed">
                 No camper van electrical system is perfect: integrated hubs save
                 cabinet space but concentrate warranty risk; modular Victron
                 systems repair anywhere on earth but demand skilled crimping;
@@ -348,77 +355,80 @@ export default function OffGridPowerKitsPage() {
                   <article
                     key={kit.slug}
                     id={kit.slug}
-                    className="rounded-xl bg-charcoal-900 border border-charcoal-700 p-6 flex flex-col justify-between"
+                    className="relative overflow-hidden rounded-2xl bg-basalt border border-white/14 p-6 sm:p-7 flex flex-col justify-between"
                   >
+                    <div className="absolute top-0 left-0 h-[3px] w-16 bg-signal" />
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <span className="inline-block rounded bg-earth-900/50 border border-earth-700/60 text-earth-300 font-display text-[10px] font-bold tracking-widest uppercase px-2.5 py-1">
+                        <span className="inline-block rounded bg-basalt-deep border border-white/15 text-champagne font-mono text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1">
                           {kit.architecture} · {kit.voltageLabel}
                         </span>
-                        <span className="font-display font-black text-base text-sand-100">
+                        <span className="font-mono font-bold text-base text-champagne">
                           {kit.priceDisplay}
                         </span>
                       </div>
 
-                      <h3 className="font-display font-black text-xl text-sand-100 leading-snug mb-2">
+                      <h3 className="font-display font-black text-2xl uppercase tracking-tight text-chalk leading-snug mb-1.5">
                         {kit.name}
                       </h3>
-                      <p className="text-xs text-sand-400 mb-4">
+                      <p className="font-mono text-xs text-chalk/65 mb-4">
                         {kit.dollarsPerKwhNote} · Est. weight: {kit.weightLbs}
                       </p>
 
-                      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-charcoal-950/70 border border-charcoal-800 rounded-lg p-4 mb-4">
+                      <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-basalt-deep border border-white/10 rounded-xl p-4 mb-5">
                         <div>
-                          <dt className="text-sand-400 font-medium">
+                          <dt className="font-mono text-[10px] uppercase tracking-wider text-chalk/60">
                             Usable Capacity &amp; Expansion
                           </dt>
-                          <dd className="text-sand-100 font-semibold mt-0.5">
+                          <dd className="text-chalk font-semibold mt-1">
                             {kit.usableKwh} kWh ({kit.expandableLabel})
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-sand-400 font-medium">
+                          <dt className="font-mono text-[10px] uppercase tracking-wider text-chalk/60">
                             Inverter Output
                           </dt>
-                          <dd className="text-sand-100 font-semibold mt-0.5">
+                          <dd className="text-chalk font-semibold mt-1">
                             {kit.inverterLabel}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-sand-400 font-medium">
+                          <dt className="font-mono text-[10px] uppercase tracking-wider text-chalk/60">
                             Alternator &amp; Solar Charging
                           </dt>
-                          <dd className="text-sand-200 mt-0.5">
+                          <dd className="text-chalk/80 mt-1">
                             {kit.alternatorNote}. {kit.solarNote}.
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-sand-400 font-medium">
+                          <dt className="font-mono text-[10px] uppercase tracking-wider text-chalk/60">
                             Sub-Freezing LiFePO4 Protection
                           </dt>
-                          <dd className="text-sand-200 mt-0.5">
+                          <dd className="text-alpine-bright font-medium mt-1">
                             {kit.coldHeatingNote}
                           </dd>
                         </div>
                       </dl>
 
                       <div className="mb-4">
-                        <p className="font-display text-[11px] font-bold tracking-wider uppercase text-forest-400 mb-1.5">
+                        <p className="font-mono text-[11px] font-semibold tracking-wider uppercase text-alpine-bright mb-2">
                           Best Suited For
                         </p>
-                        <ul className="space-y-1.5 text-xs text-sand-200">
+                        <ul className="space-y-1.5 text-xs text-chalk/85">
                           {kit.bestFor.map((item) => (
                             <li key={item} className="flex gap-2">
-                              <span className="text-earth-400 shrink-0">+</span>
+                              <span className="text-alpine-bright font-bold shrink-0">
+                                +
+                              </span>
                               <span>{item}</span>
                             </li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="rounded-lg border-l-4 border-earth-600 bg-earth-900/20 px-4 py-3 mb-5">
-                        <p className="text-xs text-sand-200 leading-relaxed">
-                          <strong className="text-earth-300 uppercase font-display tracking-wider text-[10px] mr-1.5">
+                      <div className="rounded-xl border-l-4 border-signal bg-signal/12 px-4 py-3 mb-5">
+                        <p className="text-xs text-chalk/90 leading-relaxed">
+                          <strong className="text-champagne uppercase font-mono tracking-wider text-[10px] mr-1.5">
                             Honest Tradeoff:
                           </strong>
                           {kit.honestTradeoff}
@@ -426,15 +436,15 @@ export default function OffGridPowerKitsPage() {
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-charcoal-800">
-                      <span className="text-[11px] text-sand-400">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/12">
+                      <span className="font-mono text-[11px] text-chalk/60">
                         Verified {kit.verifiedDate} · Brand: {kit.brand}
                       </span>
                       <a
                         href={linkProps.href}
                         target={linkProps.target}
                         rel={linkProps.rel}
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-earth-600 hover:bg-earth-500 text-sand-100 font-display text-[11px] font-bold tracking-wider uppercase transition-colors"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-signal hover:bg-signal-hover text-white font-display text-xs font-bold tracking-wider uppercase transition-colors"
                       >
                         View Official Specs &amp; Pricing &#8599;
                       </a>
@@ -446,17 +456,18 @@ export default function OffGridPowerKitsPage() {
           </div>
         </section>
 
-        {/* Factory Class B Comparison Callout */}
-        <section className="py-14 px-4 sm:px-6 bg-charcoal-900 border-b border-charcoal-700">
-          <div className="max-w-5xl mx-auto rounded-2xl bg-charcoal-800 border border-charcoal-600 p-6 sm:p-8">
-            <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400 mb-2">
+        {/* Band 4: Daylight Chalk Sheet — Factory 51V Turnkey Comparison */}
+        <section className="py-16 px-4 sm:px-6 bg-chalk text-ink border-b border-ink/12">
+          <div className="max-w-5xl mx-auto relative overflow-hidden rounded-2xl bg-stone-card border border-ink/14 p-6 sm:p-10 shadow-md">
+            <div className="absolute top-0 left-0 h-[3px] w-20 bg-signal" />
+            <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink mb-2">
               Aftermarket Upfit vs. Factory 51V Turnkey Class B
             </p>
-            <h2 className="font-display font-black text-2xl sm:text-3xl text-sand-100 mb-3">
+            <h2 className="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight text-ink leading-none mb-3">
               How Do These Kits Compare Against Factory 8.4–16.8 kWh Class B
               Vans?
             </h2>
-            <p className="text-sm text-sand-300 leading-relaxed mb-5">
+            <p className="text-sm text-ink-muted leading-relaxed mb-6">
               Installing a 15 kWh 48V kit, 48V secondary alternator, and 48V
               rooftop A/C into a custom van easily totals $18,000–$26,000+ once
               shop labor, brackets, and cabling are billed—and aftermarket shop
@@ -491,12 +502,12 @@ export default function OffGridPowerKitsPage() {
                 <Link
                   key={m.href}
                   href={m.href}
-                  className="rounded-lg bg-charcoal-900 border border-charcoal-700 hover:border-earth-500 p-3.5 transition-colors"
+                  className="rounded-xl bg-basalt text-chalk border border-white/12 hover:border-signal p-4 transition-colors group"
                 >
-                  <span className="block font-display font-bold text-sm text-sand-100">
+                  <span className="block font-display font-bold text-base uppercase tracking-wide text-chalk group-hover:text-signal transition-colors">
                     {m.name}
                   </span>
-                  <span className="block text-xs text-earth-300 mt-1">
+                  <span className="block font-mono text-xs text-champagne mt-1">
                     {m.meta}
                   </span>
                 </Link>
@@ -505,13 +516,13 @@ export default function OffGridPowerKitsPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/compare"
-                className="px-5 py-3 rounded-lg bg-earth-600 hover:bg-earth-500 text-sand-100 font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                className="px-5 py-3 rounded-lg bg-signal hover:bg-signal-hover text-white font-display text-xs font-bold tracking-wider uppercase transition-colors"
               >
                 Compare Vans + 20-Yr Payment Math &rarr;
               </Link>
               <Link
                 href="/builders"
-                className="px-5 py-3 rounded-lg border border-charcoal-500 hover:border-earth-400 text-sand-200 font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                className="px-5 py-3 rounded-lg border border-ink/25 hover:border-signal text-ink font-display text-xs font-bold tracking-wider uppercase transition-colors"
               >
                 Find PNW Custom Electrical Upfitters &rarr;
               </Link>
@@ -519,22 +530,24 @@ export default function OffGridPowerKitsPage() {
           </div>
         </section>
 
-        {/* Visible FAQs + Primary Manufacturer Citations */}
-        <section className="py-16 px-4 sm:px-6 bg-charcoal-950">
+        {/* Band 5: Visible FAQs + Primary Manufacturer Citations */}
+        <section className="py-20 px-4 sm:px-6 bg-basalt-deep text-chalk">
           <div className="max-w-4xl mx-auto">
-            <h2 className="font-display font-black text-2xl sm:text-3xl text-sand-100 mb-6">
+            <div className="w-13 h-[3px] bg-signal mb-4" />
+            <h2 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-chalk mb-8">
               Frequently Asked Questions: 48V &amp; 12V Van Power Kits
             </h2>
             <div className="space-y-4 mb-12">
               {POWER_KIT_FAQS.map((faq) => (
                 <div
                   key={faq.question}
-                  className="bg-charcoal-900 border border-charcoal-700 rounded-xl p-5"
+                  className="relative overflow-hidden bg-basalt border border-white/14 rounded-xl p-6"
                 >
-                  <h3 className="font-display font-bold text-base text-sand-100 mb-2">
+                  <div className="absolute top-0 left-0 h-[3px] w-12 bg-signal" />
+                  <h3 className="font-display font-bold text-xl uppercase tracking-wide text-chalk mb-2">
                     {faq.question}
                   </h3>
-                  <p className="text-sm text-sand-300 leading-relaxed">
+                  <p className="text-sm text-chalk/80 leading-relaxed">
                     {faq.answer}
                   </p>
                 </div>
@@ -544,29 +557,29 @@ export default function OffGridPowerKitsPage() {
             {/* Primary Manufacturer Spec Sheets & Citations */}
             <section
               aria-labelledby="power-kits-sources-heading"
-              className="bg-charcoal-900 border border-charcoal-700 rounded-xl p-6"
+              className="bg-basalt border border-white/15 rounded-2xl p-6 sm:p-8"
             >
               <h2
                 id="power-kits-sources-heading"
-                className="font-display font-bold text-xs tracking-[0.25em] uppercase text-earth-400 mb-3"
+                className="font-mono font-semibold text-xs tracking-[0.22em] uppercase text-champagne mb-3"
               >
                 Primary Manufacturer Spec Sheets &amp; Citations
               </h2>
-              <p className="text-xs text-sand-400 mb-4 leading-relaxed">
+              <p className="text-xs text-chalk/65 mb-4 leading-relaxed">
                 {PARTNER_DISCLOSURE_TEXT}
               </p>
-              <ul className="space-y-2">
+              <ul className="space-y-2.5">
                 {POWER_KIT_CITATIONS.map((c) => (
                   <li
                     key={c.url}
-                    className="text-sm text-sand-300 flex gap-2.5"
+                    className="text-sm text-chalk/80 flex gap-2.5"
                   >
-                    <span className="text-earth-500 shrink-0">&rarr;</span>
+                    <span className="text-signal shrink-0">&rarr;</span>
                     <a
                       href={c.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sand-200 underline decoration-charcoal-600 underline-offset-4 hover:text-earth-300 hover:decoration-earth-500 transition-colors"
+                      className="text-chalk underline decoration-white/30 underline-offset-4 hover:text-signal hover:decoration-signal transition-colors"
                     >
                       {c.name}
                     </a>

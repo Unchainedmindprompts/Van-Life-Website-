@@ -18,11 +18,10 @@ import {
 import MarketDirectory from "@/components/MarketDirectory";
 import CompareRequest from "@/components/CompareRequest";
 import PageHeroBanner from "@/components/PageHeroBanner";
+import { ClippedScrollWindow } from "@/components/kinetic";
 
-const PAGE_TITLE =
-  `Class B Vans & 4x4 Expedition Crossovers (${MODEL_COUNT}-Model Market Index) | Starry Van`;
-const PAGE_DESCRIPTION =
-  `Complete market index of ${MODEL_COUNT} current Class B vans and zero-slide 4x4 adventure crossovers & expedition trucks across Sprinter, Transit, ProMaster, Ford Super Duty, and Ram 5500 platforms, with ${VERIFIED_COUNT} manufacturer-verified spec guides.`;
+const PAGE_TITLE = `Class B Vans & 4x4 Expedition Crossovers (${MODEL_COUNT}-Model Market Index) | Starry Van`;
+const PAGE_DESCRIPTION = `Complete market index of ${MODEL_COUNT} current Class B vans and zero-slide 4x4 adventure crossovers & expedition trucks across Sprinter, Transit, ProMaster, Ford Super Duty, and Ram 5500 platforms, with ${VERIFIED_COUNT} manufacturer-verified spec guides.`;
 const HERO_ALT =
   "Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked beside golden-hour ponderosa pines at sunset";
 
@@ -94,95 +93,165 @@ export default function MarketPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <div className="pt-20 bg-charcoal-900 min-h-screen">
-        <PageHeroBanner
-          breadcrumbLabel="Market Index"
-          eyebrow="The Market Index"
-          title="Every Class B van & 4x4 crossover you can buy"
-          subtitle={`${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and builders, in one ledger. ${VERIFIED_COUNT} carry our full manufacturer-verified spec dossier and side-by-side comparison (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks). Filter by vehicle type or chassis in one click.`}
-          imageSrc="/images/heroes/sprinter-sunset-pines-camp-hero.webp"
-          imageAlt={HERO_ALT}
-          objectPosition="center 52%"
-          textSide="left"
-          unoptimized
-        />
 
-        {/* Band 2: Warm Sunlit Sand 82-Model Directory */}
-        <section className="bg-sand-100 text-charcoal-950 border-b border-sand-300 py-12 px-6">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-charcoal-800 border border-sand-300 rounded-2xl p-5 mb-8 bg-white shadow-xs">
-              <p className="leading-relaxed">
-                <span className="font-display text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded text-forest-900 bg-forest-900/10 border border-forest-700/35 mr-2">
-                  Full Dossier
-                </span>
-                Fact-checked against manufacturer sources. Available in our{" "}
-                <Link
-                  href="/compare"
-                  className="text-earth-800 font-semibold underline"
-                >
-                  side-by-side spec engine
-                </Link>{" "}
-                and{" "}
-                <Link
-                  href="/find-my-van"
-                  className="text-earth-800 font-semibold underline"
-                >
-                  8-question match quiz
-                </Link>
-                .
-              </p>
-              <p className="leading-relaxed">
-                <span className="font-display text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded text-charcoal-700 bg-sand-200 border border-sand-300 mr-2">
-                  Listed
-                </span>
-                On sale now, awaiting full fact-ledger verification. We never
-                publish unverified specifications—only confirmed basics and the
-                builder&apos;s official site.
-              </p>
-            </div>
+      <PageHeroBanner
+        breadcrumbLabel="Market Index"
+        eyebrow="01 // North American Overland Census"
+        title="Every Class B Van & 4x4 Crossover On Sale Today."
+        subtitle={`${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and production upfitters in one master index. ${VERIFIED_COUNT} carry our full manufacturer-verified spec dossier and side-by-side comparison (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks).`}
+        imageSrc="/images/heroes/sprinter-sunset-pines-camp-hero.webp"
+        imageAlt={HERO_ALT}
+        objectPosition="center 52%"
+        textSide="left"
+        unoptimized
+      />
 
-            <MarketDirectory
-              brands={MARKET}
-              verifiedIds={MODEL_PAGE_SLUGS}
-              awdVerifiedIds={awdVerifiedIds}
-            />
-          </div>
-        </section>
-
-        {/* Band 3: Dark Charcoal Verification Queue & Compare Request */}
-        <section className="bg-charcoal-900 py-16 px-6">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-4">
-              Compare two vans or request the next verification
-            </h2>
-            <p className="text-sand-300 leading-relaxed mb-6 max-w-3xl">
-              Pick any two vans from the {MODEL_COUNT}-model index. If both already carry
-              verified fact ledgers, click{" "}
-              <strong className="text-sand-100">Compare Side-by-Side</strong> to
-              open their head-to-head spec matrix immediately. Otherwise, add
-              the matchup to our verification queue.
-            </p>
-            <CompareRequest />
-
-            <p className="text-sm text-sand-400 leading-relaxed mt-12">
-              Deliberately excluded from the new-rig index: discontinued models
-              such as the Winnebago Boldt and Pleasure-Way Tofino (covered for
-              used-market buyers in our{" "}
-              <Link href="/blog" className="text-earth-400 underline">
-                articles
-              </Link>
-              ), 2WD slide-out Class C campground motorhomes, Class A motorhomes,
-              towables, and slide-in pickup campers. Curated zero-slide 4x4/AWD
-              composite crossovers and bed-delete expedition trucks are clearly
-              badged and filterable. How we verify every number:{" "}
-              <Link href="/about" className="text-earth-400 underline">
-                read our editorial verification rule
+      {/* ─── Band 2: Daylight Desert Chalk Showroom Canvas + Basalt Command Bar ─── */}
+      <section className="relative z-10 bg-chalk text-ink border-b border-ink/14 py-14 md:py-20 px-6 overflow-x-clip">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-ink-muted border border-ink/14 rounded-sm p-5 mb-8 bg-stone-card shadow-2xs">
+            <p className="leading-relaxed">
+              <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase px-2.5 py-1 bg-alpine text-chalk mr-2.5">
+                Full Dossier
+              </span>
+              Fact-checked against primary manufacturer sources. Ready inside
+              our{" "}
+              <Link
+                href="/compare"
+                className="text-signal-ink font-semibold underline hover:text-ink"
+              >
+                side-by-side spec engine
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/find-my-van"
+                className="text-signal-ink font-semibold underline hover:text-ink"
+              >
+                8-question match quiz
               </Link>
               .
             </p>
+            <p className="leading-relaxed">
+              <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase px-2.5 py-1 bg-basalt text-champagne mr-2.5">
+                Listed
+              </span>
+              Active production rig awaiting full fact-ledger audit. We never
+              publish guessed specifications—only confirmed platform basics and
+              the builder&apos;s official link.
+            </p>
           </div>
-        </section>
-      </div>
+
+          <MarketDirectory
+            brands={MARKET}
+            verifiedIds={MODEL_PAGE_SLUGS}
+            awdVerifiedIds={awdVerifiedIds}
+          />
+        </div>
+      </section>
+
+      {/* ─── Band 3: Mid-Page Clipped Panoramic Scroll Window (3 Monumental Market Figures) ─── */}
+      <ClippedScrollWindow
+        imageSrc="/images/heroes/sprinter-twilight-horizon-hero.webp"
+        imageAlt="Adventure camper van parked along an open western mountain horizon at twilight"
+        objectPosition="center 55%"
+        minHeightClassName="min-h-[420px] md:min-h-[480px]"
+      >
+        <div className="max-w-6xl mx-auto">
+          <div className="inline-flex items-center gap-3 mb-4">
+            <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+            <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
+              02 // Independent Ledger Scope
+            </span>
+          </div>
+          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-chalk leading-[0.95] max-w-2xl mb-10 drop-shadow-[0_3px_16px_rgba(0,0,0,0.8)]">
+            Every Active Platform Tracked.{" "}
+            <span className="text-champagne">Zero Paid Placements.</span>
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/20">
+            <div>
+              <span className="block font-display font-extrabold text-5xl sm:text-7xl text-chalk leading-none">
+                {MODEL_COUNT}
+              </span>
+              <span className="block font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne mt-2">
+                Active Production Models
+              </span>
+              <span className="block text-xs text-chalk/75 mt-1">
+                Class B vans + zero-slide 4x4 crossovers &amp; trucks
+              </span>
+            </div>
+            <div>
+              <span className="block font-display font-extrabold text-5xl sm:text-7xl text-chalk leading-none">
+                {BRAND_COUNT}
+              </span>
+              <span className="block font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne mt-2">
+                Factory &amp; Custom Brands
+              </span>
+              <span className="block text-xs text-chalk/75 mt-1">
+                Sprinter, Transit, ProMaster, F-350/F-550 &amp; Ram 5500
+              </span>
+            </div>
+            <div>
+              <span className="block font-display font-extrabold text-5xl sm:text-7xl text-chalk leading-none">
+                {VERIFIED_COUNT}
+              </span>
+              <span className="block font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne mt-2">
+                Full Fact-Ledger Dossiers
+              </span>
+              <span className="block text-xs text-chalk/75 mt-1">
+                Primary-source audited with water, OCCC &amp; lithium math
+              </span>
+            </div>
+          </div>
+        </div>
+      </ClippedScrollWindow>
+
+      {/* ─── Band 4: Daylight Chalk Verification Queue & Inclusion Standard ─── */}
+      <section className="relative z-10 bg-chalk text-ink py-16 md:py-22 px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-3 mb-3">
+            <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+            <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
+              03 // Head-to-Head Launcher &amp; Audit Queue
+            </span>
+          </div>
+          <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-ink leading-[0.96] mb-4">
+            Compare Two Rigs Or Request The Next Verification.
+          </h2>
+          <p className="text-ink-muted text-base md:text-lg leading-relaxed mb-8 max-w-3xl">
+            Pick any two models from the {MODEL_COUNT}-model index. If both
+            already carry verified fact ledgers, click{" "}
+            <strong className="text-ink">Compare Side-by-Side</strong> to open
+            their head-to-head spec matrix immediately. Otherwise, drop the
+            pairing straight into our verification queue.
+          </p>
+
+          <CompareRequest />
+
+          <p className="text-sm text-ink-muted leading-relaxed mt-10 pt-8 border-t border-ink/14">
+            Deliberately excluded from the new-rig index: discontinued models
+            such as the Winnebago Boldt and Pleasure-Way Tofino (covered for
+            used-market buyers in our{" "}
+            <Link
+              href="/blog"
+              className="text-signal-ink font-semibold underline hover:text-ink"
+            >
+              field guides
+            </Link>
+            ), 2WD slide-out Class C campground motorhomes, Class A motorhomes,
+            towables, and slide-in pickup campers. Curated zero-slide 4x4/AWD
+            composite crossovers and bed-delete expedition trucks are clearly
+            badged and filterable. How we verify every number:{" "}
+            <Link
+              href="/about"
+              className="text-signal-ink font-semibold underline hover:text-ink"
+            >
+              read our editorial verification rule
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
     </>
   );
 }

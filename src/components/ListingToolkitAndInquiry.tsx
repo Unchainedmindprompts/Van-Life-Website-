@@ -28,7 +28,7 @@ export function CopyMarketplaceTextButton({
     <button
       type="button"
       onClick={handleCopy}
-      className="w-full sm:w-auto px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950 hover:bg-charcoal-800 border border-charcoal-600 text-sand-100 rounded-lg transition-colors"
+      className="w-full sm:w-auto px-5 py-3 text-xs font-display font-bold tracking-[0.16em] uppercase bg-basalt hover:bg-basalt-mid border border-white/20 text-chalk rounded-sm transition-colors cursor-pointer"
     >
       {copied ? "Facebook Post Text Copied ✓" : label}
     </button>
@@ -144,126 +144,132 @@ export function ListingInquiryForm({
 
   if (status === "done") {
     return (
-      <div className="bg-charcoal-800 border border-earth-600 rounded-xl p-6 text-center">
-        <p className="font-display font-black text-xl text-sand-100 mb-2">
-          Inquiry Received
-        </p>
-        <p className="text-sand-300 text-sm leading-relaxed">
-          Thanks, {name.trim()}. We have routed your inquiry on{" "}
-          <strong className="text-sand-100">{listingTitle}</strong> and will
-          follow up at <strong className="text-sand-100">{email.trim()}</strong>
-          .
-        </p>
+      <div className="bg-basalt text-chalk border border-alpine-bright/45 rounded-sm overflow-hidden shadow-xl">
+        <div className="h-[3px] w-full bg-alpine-bright" aria-hidden="true" />
+        <div className="p-6 text-center">
+          <p className="font-display font-extrabold uppercase text-2xl text-chalk mb-2">
+            Inquiry Received ✓
+          </p>
+          <p className="text-chalk/80 text-sm leading-relaxed">
+            Thanks, {name.trim()}. We have routed your inquiry on{" "}
+            <strong className="text-chalk">{listingTitle}</strong> and will
+            follow up at{" "}
+            <strong className="text-champagne">{email.trim()}</strong>.
+          </p>
+        </div>
       </div>
     );
   }
 
   const inputCls =
-    "w-full bg-charcoal-950 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sand-100 text-sm placeholder:text-sand-500 focus:border-earth-500 focus:outline-none";
+    "w-full bg-basalt-deep border border-white/20 rounded-sm px-3.5 py-2.5 text-chalk text-sm placeholder:text-chalk/40 focus:border-signal focus:outline-none";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-charcoal-800 border border-charcoal-600 rounded-xl p-6 space-y-4"
+      className="bg-basalt text-chalk border border-white/15 rounded-sm overflow-hidden shadow-2xl"
     >
-      <div aria-hidden="true" className="hidden">
-        <label>
-          Botcheck
-          <input
-            type="text"
-            name="botcheck"
-            tabIndex={-1}
-            autoComplete="off"
-            value={botcheck}
-            onChange={(e) => setBotcheck(e.target.value)}
-          />
-        </label>
-      </div>
+      <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+      <div className="p-6 space-y-4">
+        <div aria-hidden="true" className="hidden">
+          <label>
+            Botcheck
+            <input
+              type="text"
+              name="botcheck"
+              tabIndex={-1}
+              autoComplete="off"
+              value={botcheck}
+              onChange={(e) => setBotcheck(e.target.value)}
+            />
+          </label>
+        </div>
 
-      <h3 className="font-display font-black text-xl text-sand-100">
-        Inquire or Request Walkaround Video
-      </h3>
-      <p className="text-xs text-sand-400 leading-relaxed">
-        Direct human follow-up—never routed into automated call-center spam.
-      </p>
-
-      <label className="block">
-        <span className="block font-display text-[11px] font-bold tracking-widest uppercase text-sand-300 mb-1.5">
-          What Would You Like?
-        </span>
-        <select
-          value={requestType}
-          onChange={(e) => setRequestType(e.target.value)}
-          className={inputCls}
-        >
-          <option>Request Live Walkaround Video &amp; Build Sheet</option>
-          <option>Schedule In-Person / Pre-Purchase Inspection</option>
-          <option>Ask About Build-Slot Lead Time &amp; Options</option>
-          <option>Submit Purchase Offer / Availability Check</option>
-        </select>
-      </label>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <label className="block">
-          <span className="block font-display text-[11px] font-bold tracking-widest uppercase text-sand-300 mb-1.5">
-            Your Name *
-          </span>
-          <input
-            type="text"
-            required
-            maxLength={120}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Jordan Taylor"
-            className={inputCls}
-          />
-        </label>
-
-        <label className="block">
-          <span className="block font-display text-[11px] font-bold tracking-widest uppercase text-sand-300 mb-1.5">
-            Reply Email *
-          </span>
-          <input
-            type="email"
-            required
-            maxLength={254}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            className={inputCls}
-          />
-        </label>
-      </div>
-
-      <label className="block">
-        <span className="block font-display text-[11px] font-bold tracking-widest uppercase text-sand-300 mb-1.5">
-          Questions for Seller *
-        </span>
-        <textarea
-          required
-          minLength={10}
-          maxLength={3000}
-          rows={4}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          placeholder="Ask about cold-weather storage history, battery BMS runtime, roof clearance, or delivery timing…"
-          className={inputCls}
-        />
-      </label>
-
-      {status === "error" && errorText && (
-        <p className="text-xs text-red-300 bg-red-950/40 border border-red-800/60 rounded px-3.5 py-2.5">
-          {errorText}
+        <h3 className="font-display font-extrabold uppercase text-2xl text-chalk">
+          Inquire Or Request Walkaround Video
+        </h3>
+        <p className="text-xs text-chalk/65 leading-relaxed">
+          Direct human follow-up—never routed into automated call-center spam.
         </p>
-      )}
 
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="w-full px-5 py-3 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 disabled:opacity-60 text-sand-100 rounded-lg transition-colors"
-      >
-        {status === "sending" ? "Sending Inquiry…" : "Send Direct Inquiry →"}
-      </button>
+        <label className="block">
+          <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne mb-1.5">
+            What Would You Like?
+          </span>
+          <select
+            value={requestType}
+            onChange={(e) => setRequestType(e.target.value)}
+            className={inputCls}
+          >
+            <option>Request Live Walkaround Video &amp; Build Sheet</option>
+            <option>Schedule In-Person / Pre-Purchase Inspection</option>
+            <option>Ask About Build-Slot Lead Time &amp; Options</option>
+            <option>Submit Purchase Offer / Availability Check</option>
+          </select>
+        </label>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label className="block">
+            <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne mb-1.5">
+              Your Name *
+            </span>
+            <input
+              type="text"
+              required
+              maxLength={120}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Jordan Taylor"
+              className={inputCls}
+            />
+          </label>
+
+          <label className="block">
+            <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne mb-1.5">
+              Reply Email *
+            </span>
+            <input
+              type="email"
+              required
+              maxLength={254}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className={inputCls}
+            />
+          </label>
+        </div>
+
+        <label className="block">
+          <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne mb-1.5">
+            Questions for Seller *
+          </span>
+          <textarea
+            required
+            minLength={10}
+            maxLength={3000}
+            rows={4}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="Ask about cold-weather storage history, battery BMS runtime, roof clearance, or delivery timing…"
+            className={inputCls}
+          />
+        </label>
+
+        {status === "error" && errorText && (
+          <p className="text-xs text-red-200 bg-red-950/50 border border-red-700 rounded-sm px-3.5 py-2.5">
+            {errorText}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={status === "sending"}
+          className="w-full px-5 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover disabled:opacity-60 text-chalk rounded-sm transition-colors cursor-pointer"
+        >
+          {status === "sending" ? "Sending Inquiry…" : "Send Direct Inquiry →"}
+        </button>
+      </div>
     </form>
   );
 }

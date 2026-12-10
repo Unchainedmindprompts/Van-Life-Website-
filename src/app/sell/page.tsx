@@ -14,6 +14,7 @@ import {
 import { CopyMarketplaceTextButton } from "@/components/ListingToolkitAndInquiry";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import SellVanForm from "@/components/SellVanForm";
+import { SideGlideShowcase } from "@/components/kinetic";
 
 const HERO_ALT =
   "4K Nikon Z8 photograph of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile parked inside an LED-lit 35-foot heated RV bay";
@@ -40,7 +41,8 @@ export const metadata: Metadata = buildPageMetadata({
 
 const PARTNER_TRACKS = [
   {
-    eyebrow: "Track A · RV Dealers & Floor Salespeople",
+    index: "01",
+    eyebrow: "Track A · RV Dealers & Salespeople",
     title: "Turn Facebook Marketplace Swipes Into Qualified Buyer Calls",
     points: [
       "Meta strips clickable links and forces $200k Class B coaches into passenger-car dropdowns—hiding lithium kWh, roof height, and winter plumbing.",
@@ -49,16 +51,18 @@ const PARTNER_TRACKS = [
     ],
   },
   {
-    eyebrow: "Track B · Custom Van Builders & Upfitters",
-    title: "List Turnkey Spec Vans & Open 2026/2027 Production Slots",
+    index: "02",
+    eyebrow: "Track B · Custom Van & 4x4 Builders",
+    title: "List Turnkey Spec Rigs & Open 2026/2027 Production Slots",
     points: [
-      "Publish open Sprinter, Transit, and ProMaster build slots alongside completed shop demo vans—with clear conversion-only vs. turnkey pricing.",
+      "Publish open Sprinter, Transit, ProMaster, and 4x4 truck build slots alongside completed shop demo vans—with clear conversion-only vs. turnkey pricing.",
       "Translate raw electrical engineering (Ah × Voltage) into normalized kWh and off-grid A/C runtime hours buyers understand immediately.",
       "Reach buyers actively filtering by 4-season plumbing, 12-ft RV shop door clearance, and custom layouts.",
     ],
   },
   {
-    eyebrow: "Track C · Private Class B & Sportsmobile Owners",
+    index: "03",
+    eyebrow: "Track C · Private Class B & Overland Owners",
     title: "Document Real Upgrades & Winter Storage History Properly",
     points: [
       "Show prospective buyers what generic classifieds bury: Agile/Van Compass suspension stages, LiFePO4 BMS health, and indoor heated winter storage.",
@@ -117,193 +121,209 @@ export default function SellPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <div className="pt-20 bg-charcoal-900 min-h-screen">
-        <PageHeroBanner
-          parentCrumb={{ label: "Vans For Sale", href: "/for-sale" }}
-          breadcrumbLabel="List a Van or Build Slot"
-          eyebrow={`Free Stage 1 Founding Partner Onboarding · ${BUSINESS.address.display}`}
-          title="Give Every Camper Van Listing the Spec Sheet Serious Buyers Actually Need."
-          subtitle={
-            <p>
-              We are onboarding founding Pacific Northwest &amp; Western RV
-              dealers, custom van builders, and private owners—pairing a
-              verified{" "}
-              <Link
-                href="/for-sale"
-                className="text-earth-300 underline hover:text-earth-200 font-semibold"
-              >
-                /for-sale
-              </Link>{" "}
-              dossier with an instant{" "}
-              <strong className="text-sand-100">
-                1200×1200 Facebook Marketplace Photo #2 Spec Card
-              </strong>
-              .
-            </p>
-          }
-          imageSrc="/images/garage-fit-test/sprinter-170-ext-inside-35ft-heated-shop.webp"
-          imageAlt={HERO_ALT}
-          objectPosition="center 52%"
-          textSide="left"
-          unoptimized
-        >
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="#submit-listing"
-              className="px-6 py-3.5 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors shadow-lg shadow-black/35"
+      <PageHeroBanner
+        parentCrumb={{ label: "Vans For Sale", href: "/for-sale" }}
+        breadcrumbLabel="List a Van or Build Slot"
+        eyebrow={`01 // Founding Partner Onboarding · ${BUSINESS.address.display}`}
+        title="Give Every Rig Listing The Spec Sheet Serious Buyers Demand."
+        subtitle={
+          <p>
+            We are onboarding founding Pacific Northwest &amp; Western RV
+            dealers, custom van builders, and private owners—pairing a verified{" "}
+            <Link
+              href="/for-sale"
+              className="text-champagne underline hover:text-chalk font-semibold"
             >
-              Submit a Van or Build Slot &darr;
-            </a>
-            <a
-              href="#live-listing-preview"
-              className="px-6 py-3.5 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950/80 hover:bg-charcoal-800 border border-sand-200/45 text-sand-100 rounded-lg transition-colors backdrop-blur-xs"
-            >
-              Inspect Live Photo #2 Spec-Card Preview
-            </a>
-          </div>
-        </PageHeroBanner>
+              /for-sale
+            </Link>{" "}
+            dossier with an instant{" "}
+            <strong className="text-chalk">
+              1200×1200 Facebook Marketplace Photo #2 Spec Card
+            </strong>
+            .
+          </p>
+        }
+        imageSrc="/images/garage-fit-test/sprinter-170-ext-inside-35ft-heated-shop.webp"
+        imageAlt={HERO_ALT}
+        objectPosition="center 52%"
+        textSide="left"
+        unoptimized
+      >
+        <div className="flex flex-wrap gap-3">
+          <a
+            href="#submit-listing"
+            className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg shadow-black/40"
+          >
+            Submit A Van Or Build Slot &darr;
+          </a>
+          <a
+            href="#live-listing-preview"
+            className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep/80 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm transition-colors backdrop-blur-xs"
+          >
+            Inspect Live Photo #2 Spec-Card Preview
+          </a>
+        </div>
+      </PageHeroBanner>
 
-        {/* Three Partner Tracks */}
-        <section className="py-14 px-6 bg-charcoal-900 border-b border-charcoal-700">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {PARTNER_TRACKS.map((track) => (
-              <div
-                key={track.eyebrow}
-                className="bg-charcoal-800 border border-charcoal-700 rounded-2xl p-6"
-              >
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-2">
-                  {track.eyebrow}
-                </p>
-                <h2 className="font-display font-bold text-xl text-sand-100 leading-snug mb-4">
-                  {track.title}
-                </h2>
-                <ul className="space-y-3 text-sm text-sand-300 leading-relaxed">
-                  {track.points.map((pt) => (
-                    <li key={pt} className="flex gap-2.5">
-                      <span className="text-earth-400 font-bold shrink-0">
-                        +
-                      </span>
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
+      {/* ─── Band 2: Daylight Chalk — Three Partner Tracks ─── */}
+      <section className="relative z-10 py-16 md:py-22 px-6 bg-chalk text-ink border-b border-ink/14 overflow-x-clip">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {PARTNER_TRACKS.map((track, idx) => (
+            <SideGlideShowcase
+              key={track.eyebrow}
+              direction={idx % 2 === 0 ? "left" : "right"}
+              distancePx={40}
+              className="h-full"
+            >
+              <div className="group bg-stone-card border border-ink/15 hover:border-ink/40 rounded-sm overflow-hidden h-full shadow-xs hover:shadow-xl transition-all">
+                <div className="w-full bg-sand-warm h-[3px]">
+                  <div
+                    aria-hidden="true"
+                    className="h-[3px] w-[56px] group-hover:w-full bg-signal transition-all duration-500"
+                  />
+                </div>
+                <div className="p-6 sm:p-7">
+                  <p className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-signal-ink mb-2">
+                    {track.index} / {track.eyebrow}
+                  </p>
+                  <h2 className="font-display font-extrabold uppercase text-2xl text-ink leading-tight mb-4">
+                    {track.title}
+                  </h2>
+                  <ul className="space-y-3 text-sm text-ink-muted leading-relaxed">
+                    {track.points.map((pt) => (
+                      <li key={pt} className="flex gap-2.5">
+                        <span className="font-mono text-alpine font-bold shrink-0">
+                          +
+                        </span>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            ))}
-          </div>
-        </section>
+            </SideGlideShowcase>
+          ))}
+        </div>
+      </section>
 
-        {/* Live Reference Showcase (#live-listing-preview) */}
-        <section
-          id="live-listing-preview"
-          className="py-16 px-6 bg-charcoal-950 border-b border-charcoal-700 scroll-mt-20"
-        >
-          <div className="max-w-6xl mx-auto">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-earth-900/50 border border-earth-600 text-earth-300 font-display text-xs font-bold tracking-widest uppercase">
-                Founder&apos;s Reference Build — Live Format &amp; Spec-Card
-                Preview (Not For Sale)
-              </span>
-              <span className="text-xs text-sand-400">
-                Short Link Demo:{" "}
-                <strong className="text-sand-200">
-                  StarryVan.com/v/{demo.shortCode}
-                </strong>
+      {/* ─── Band 3: Starry-Night Basalt — Live Reference Showcase (#live-listing-preview) ─── */}
+      <section
+        id="live-listing-preview"
+        className="relative z-10 py-18 md:py-22 px-6 bg-basalt-deep text-chalk border-b border-white/14 scroll-mt-20"
+      >
+        <div className="max-w-6xl mx-auto">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div className="inline-flex items-center gap-3">
+              <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+              <span className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne">
+                Founder&apos;s Reference Build — Live Format Preview (Not For
+                Sale)
               </span>
             </div>
+            <span className="font-mono text-xs text-chalk/65">
+              Short Link Demo:{" "}
+              <strong className="text-champagne">
+                StarryVan.com/v/{demo.shortCode}
+              </strong>
+            </span>
+          </div>
 
-            <h2 className="font-display font-black text-2xl md:text-4xl text-sand-100 leading-tight mb-3">
-              See What Your Listing &amp; Facebook Photo #2 Spec Card Look Like
-            </h2>
-            <p className="text-sand-300 text-sm md:text-base max-w-3xl leading-relaxed mb-8">
-              Shown below using founder {BUSINESS.founder.name}&apos;s real{" "}
-              <strong className="text-sand-100">{demo.title}</strong> (
-              <Link
-                href="/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth"
-                className="text-earth-400 underline hover:text-earth-300"
-              >
-                tape-measured Dec 1, 2026 inside 12-ft RV shop bays
-              </Link>
-              ). Every real turnkey van or builder slot receives this exact dual
-              package.
-            </p>
+          <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-chalk leading-[0.95] mb-3">
+            See What Your Listing &amp; Facebook Photo #2 Spec Card Look Like.
+          </h2>
+          <p className="text-chalk/80 text-sm md:text-base max-w-3xl leading-relaxed mb-10">
+            Shown below using founder {BUSINESS.founder.name}&apos;s real{" "}
+            <strong className="text-chalk">{demo.title}</strong> (
+            <Link
+              href="/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth"
+              className="text-champagne underline hover:text-chalk"
+            >
+              tape-measured Dec 1, 2026 inside 12-ft RV shop bays
+            </Link>
+            ). Every real turnkey van or builder slot receives this exact dual
+            package.
+          </p>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Left: Real 4K Photo + Standardized 6-Spec Summary */}
-              <div className="lg:col-span-7 bg-charcoal-900 border border-charcoal-700 rounded-2xl overflow-hidden">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={demo.heroImage.src}
-                  alt={demo.heroImage.alt}
-                  width={demo.heroImage.width}
-                  height={demo.heroImage.height}
-                  loading="eager"
-                  decoding="async"
-                  className="w-full h-auto border-b border-charcoal-700"
-                />
-                <div className="p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="text-xs font-display font-bold uppercase tracking-wider text-earth-400">
-                      {demo.year} · {demo.maker} · {demo.location.city},{" "}
-                      {demo.location.state}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left: Real 4K Photo + Standardized 6-Spec Summary */}
+            <div className="lg:col-span-7 bg-basalt border border-white/15 rounded-sm overflow-hidden shadow-2xl">
+              <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={demo.heroImage.src}
+                alt={demo.heroImage.alt}
+                width={demo.heroImage.width}
+                height={demo.heroImage.height}
+                loading="eager"
+                decoding="async"
+                className="w-full h-auto border-b border-white/12"
+              />
+              <div className="p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
+                    {demo.year} · {demo.maker} · {demo.location.city},{" "}
+                    {demo.location.state}
+                  </span>
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 bg-basalt-deep border border-white/16 text-chalk">
+                    {demo.priceLabel}
+                  </span>
+                </div>
+                <h3 className="font-display font-extrabold uppercase text-3xl text-chalk mb-2">
+                  {demo.title}
+                </h3>
+                <p className="text-sm text-chalk/80 leading-relaxed mb-5">
+                  {demo.summary}
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div className="bg-basalt-deep border border-white/12 rounded-xs p-3.5">
+                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne mb-1">
+                      Length &amp; Verified Shop Fit
                     </span>
-                    <span className="text-xs font-display font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-charcoal-800 border border-charcoal-600 text-sand-200">
-                      {demo.priceLabel}
+                    <span className="text-chalk font-semibold">
+                      {demo.exteriorLengthDisplay} · {demo.garageDoorFit}
                     </span>
                   </div>
-                  <h3 className="font-display font-black text-2xl text-sand-100 mb-2">
-                    {demo.title}
-                  </h3>
-                  <p className="text-sm text-sand-300 leading-relaxed mb-5">
-                    {demo.summary}
-                  </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div className="bg-charcoal-950 border border-charcoal-800 rounded-lg p-3.5">
-                      <span className="block font-display text-[10px] font-bold uppercase tracking-widest text-earth-400 mb-1">
-                        Length &amp; Verified Shop Fit
-                      </span>
-                      <span className="text-sand-100 font-semibold">
-                        {demo.exteriorLengthDisplay} · {demo.garageDoorFit}
-                      </span>
-                    </div>
-                    <div className="bg-charcoal-950 border border-charcoal-800 rounded-lg p-3.5">
-                      <span className="block font-display text-[10px] font-bold uppercase tracking-widest text-earth-400 mb-1">
-                        Chassis &amp; Drivetrain
-                      </span>
-                      <span className="text-sand-100 font-semibold">
-                        {demo.chassisPlatform} {demo.wheelbaseInches}&quot; EXT ·{" "}
-                        {demo.drivetrain}
-                      </span>
-                    </div>
-                    <div className="bg-charcoal-950 border border-charcoal-800 rounded-lg p-3.5">
-                      <span className="block font-display text-[10px] font-bold uppercase tracking-widest text-earth-400 mb-1">
-                        Interior &amp; Sleeping
-                      </span>
-                      <span className="text-sand-100 font-semibold">
-                        {demo.interiorStandingHeightDisplay} · Sleeps{" "}
-                        {demo.sleeps}
-                      </span>
-                    </div>
-                    <div className="bg-charcoal-950 border border-charcoal-800 rounded-lg p-3.5">
-                      <span className="block font-display text-[10px] font-bold uppercase tracking-widest text-earth-400 mb-1">
-                        Cold-Weather Envelope
-                      </span>
-                      <span className="text-sand-100 font-semibold">
-                        {demo.heatingSystem}
-                      </span>
-                    </div>
+                  <div className="bg-basalt-deep border border-white/12 rounded-xs p-3.5">
+                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne mb-1">
+                      Chassis &amp; Drivetrain
+                    </span>
+                    <span className="text-chalk font-semibold">
+                      {demo.chassisPlatform} {demo.wheelbaseInches}&quot; EXT ·{" "}
+                      {demo.drivetrain}
+                    </span>
+                  </div>
+                  <div className="bg-basalt-deep border border-white/12 rounded-xs p-3.5">
+                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne mb-1">
+                      Interior &amp; Sleeping
+                    </span>
+                    <span className="text-chalk font-semibold">
+                      {demo.interiorStandingHeightDisplay} · Sleeps{" "}
+                      {demo.sleeps}
+                    </span>
+                  </div>
+                  <div className="bg-basalt-deep border border-white/12 rounded-xs p-3.5">
+                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne mb-1">
+                      Cold-Weather Envelope
+                    </span>
+                    <span className="text-chalk font-semibold">
+                      {demo.heatingSystem}
+                    </span>
                   </div>
                 </div>
               </div>
+            </div>
 
-              {/* Right: Live Generated /api/spec-card/demo 1200x1200 PNG */}
-              <div className="lg:col-span-5 bg-charcoal-900 border border-earth-700/70 rounded-2xl p-5">
+            {/* Right: Live Generated /api/spec-card/demo 1200x1200 PNG */}
+            <div className="lg:col-span-5 bg-basalt border border-white/16 rounded-sm overflow-hidden shadow-2xl">
+              <div className="h-[3px] w-full bg-champagne" aria-hidden="true" />
+              <div className="p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <p className="font-display text-xs font-bold tracking-widest uppercase text-earth-400">
-                    Auto-Generated 1200×1200 PNG (Photo #2)
+                  <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-champagne">
+                    Auto-Generated 1200×1200 PNG
                   </p>
-                  <span className="text-[11px] text-sand-400">
-                    Live PNG Preview
+                  <span className="font-mono text-[11px] text-chalk/65">
+                    Photo #2 Card
                   </span>
                 </div>
 
@@ -315,14 +335,14 @@ export default function SellPage() {
                   height={1200}
                   loading="eager"
                   decoding="async"
-                  className="w-full aspect-square rounded-xl border border-charcoal-700 mb-4"
+                  className="w-full aspect-square rounded-xs border border-white/14 mb-4"
                 />
 
                 <div className="space-y-3">
                   <a
                     href="/api/spec-card/demo?download=1"
                     download="starryvan-spec-card-demo.png"
-                    className="block w-full text-center px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors"
+                    className="block w-full text-center px-5 py-3.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
                   >
                     Download 1200×1200 Facebook Spec Card (PNG) &darr;
                   </a>
@@ -333,30 +353,36 @@ export default function SellPage() {
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Submission Form (#submit-listing) */}
-        <section id="submit-listing" className="py-16 px-6 bg-charcoal-900 scroll-mt-20">
-          <div className="max-w-4xl mx-auto">
-            <div className="mb-8">
-              <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400 mb-2">
-                Founding Listing Intake
-              </p>
-              <h2 className="font-display font-black text-2xl md:text-4xl text-sand-100 leading-tight mb-3">
-                Submit a Turnkey Class B Van or Custom Builder Slot
-              </h2>
-              <p className="text-sand-300 text-sm md:text-base leading-relaxed">
-                Complete what you have on hand—Mark verifies factory baselines
-                from our primary ledger, builds your{" "}
-                <strong className="text-sand-100">1200×1200 Spec Card</strong>,
-                and emails a proof link before publishing.
+      {/* ─── Band 4: Daylight Chalk + Sculpted Seller Intake Studio (#submit-listing) ─── */}
+      <section
+        id="submit-listing"
+        className="relative z-10 py-18 md:py-22 px-6 bg-chalk text-ink scroll-mt-20"
+      >
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-8">
+            <div className="inline-flex items-center gap-3 mb-2">
+              <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+              <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
+                Founding Listing Intake Studio
               </p>
             </div>
-
-            <SellVanForm />
+            <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-ink leading-[0.96] mb-3">
+              Submit A Turnkey Rig Or Custom Builder Slot.
+            </h2>
+            <p className="text-ink-muted text-sm md:text-base leading-relaxed">
+              Complete what you have on hand—Mark verifies factory baselines
+              from our primary ledger, builds your{" "}
+              <strong className="text-ink">1200×1200 Spec Card</strong>, and
+              emails a proof link before publishing.
+            </p>
           </div>
-        </section>
-      </div>
+
+          <SellVanForm />
+        </div>
+      </section>
     </>
   );
 }

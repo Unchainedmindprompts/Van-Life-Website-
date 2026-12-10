@@ -15,6 +15,8 @@ import {
   isValidEmail,
   submitWeb3Forms,
 } from "@/lib/web3forms";
+import VanVisualHeader from "@/components/VanVisualHeader";
+import { getVerifiedTelemetry } from "@/components/SpecTelemetry";
 
 const CLASS_B_COUNT = vans.filter((v) => v.vehicleType === "class-b-van").length;
 const CROSSOVER_COUNT = vans.filter(
@@ -34,7 +36,7 @@ const SCOPE_OPTIONS: { id: VehicleScope; label: string; sub: string }[] = [
   },
   {
     id: "crossover-truck",
-    label: `4x4 Crossovers & Trucks Only (${CROSSOVER_COUNT})`,
+    label: `4x4 Crossovers & Trucks (${CROSSOVER_COUNT})`,
     sub: "Wider composite AWD cutaways & 4x4 expedition trucks",
   },
 ];
@@ -95,7 +97,9 @@ export default function Quiz() {
     }
     if (botcheck.trim() !== "") {
       setSubState("error");
-      setSubError(`Unable to submit. Please email ${BUSINESS.email} directly.`);
+      setSubError(
+        `Unable to submit. Please email ${BUSINESS.email} directly.`
+      );
       return;
     }
 
@@ -155,7 +159,6 @@ export default function Quiz() {
         return;
       }
 
-      // Fallback when NEXT_PUBLIC_WEB3FORMS_KEY is unset
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -186,88 +189,112 @@ export default function Quiz() {
     }
   }
 
-  /* ── Intro ── */
+  /* ── Intro Stage (Daylight Chalk + Basalt Configurator Monolith) ── */
   if (isIntro) {
     return (
-      <section className="bg-charcoal-900 px-6 py-12 md:py-16">
-        <div className="max-w-2xl mx-auto bg-charcoal-800 border border-charcoal-600 rounded-2xl p-8 md:p-10 text-center shadow-lg">
-          <div className="flex flex-wrap justify-center gap-2 mb-5">
-            <span className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-earth-300 bg-earth-900/45 border border-earth-700/60 px-3 py-1 rounded-full">
-              {vans.length} Verified Models ({CLASS_B_COUNT} Class B +{" "}
-              {CROSSOVER_COUNT} 4x4 Crossovers)
-            </span>
-            <span className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-forest-400 bg-forest-900/40 border border-forest-800 px-3 py-1 rounded-full">
-              Hard Constraints Enforced
-            </span>
-            <span className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-sand-300 bg-charcoal-900 border border-charcoal-600 px-3 py-1 rounded-full">
-              60 Seconds · No Sign-Up Required
-            </span>
-          </div>
-          <h2 className="font-display font-black text-2xl md:text-4xl text-sand-100 leading-tight mb-4">
-            Ready to Match Your{" "}
-            <span className="text-earth-400">Travel Style?</span>
-          </h2>
-          <p className="text-sand-300 text-base leading-relaxed mb-6 max-w-xl mx-auto">
-            Answer eight quick questions about your roads, sleeping berths,
-            cold-weather camping, bathroom non-negotiables, and budget ceiling
-            to rank the rigs built for your trips.
-          </p>
-
-          {/* Vehicle Scope Selector */}
-          <div className="text-left mb-7">
-            <p className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-earth-400 mb-2.5 text-center">
-              Choose Vehicle Scope
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              {SCOPE_OPTIONS.map((opt) => {
-                const active = vehicleScope === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setVehicleScope(opt.id)}
-                    className={`text-left p-3.5 rounded-xl border transition-colors ${
-                      active
-                        ? "bg-earth-900/45 border-earth-500 text-sand-100"
-                        : "bg-charcoal-900 border-charcoal-600 hover:border-earth-600 text-sand-300"
-                    }`}
-                  >
-                    <span className="block font-display font-bold text-xs tracking-wide text-sand-100 mb-1">
-                      {opt.label}
-                    </span>
-                    <span className="block text-[11px] text-sand-400 leading-snug">
-                      {opt.sub}
-                    </span>
-                  </button>
-                );
-              })}
+      <section className="relative z-10 bg-chalk text-ink px-6 py-16 md:py-22">
+        <div className="max-w-3xl mx-auto bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-xl">
+          {/* Basalt Crown */}
+          <div className="bg-basalt text-chalk">
+            <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+            <div className="px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3">
+              <span className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne">
+                00 // Expedition Rig Configurator
+              </span>
+              <div className="flex flex-wrap gap-2">
+                <span className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-alpine-bright bg-alpine/30 border border-alpine-bright/40 px-2.5 py-0.5">
+                  Hard Constraints Enforced
+                </span>
+                <span className="font-mono text-[10px] font-semibold tracking-[0.16em] uppercase text-chalk/80 bg-basalt-deep border border-white/15 px-2.5 py-0.5">
+                  60 Sec · Ungated
+                </span>
+              </div>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setStep(1)}
-            className="px-8 py-4 font-display font-bold text-sm tracking-widest uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors shadow-md"
-          >
-            Start the Questionnaire &rarr;
-          </button>
-          <p className="text-sand-500 text-xs mt-4">
-            Results appear immediately with trade-offs and manufacturer vs.
-            dealer price notes stated plainly.
-          </p>
+          <div className="p-6 sm:p-10">
+            <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-ink leading-[0.95] mb-4">
+              Dial In Your Terrain, Berths &amp;{" "}
+              <span className="text-signal-ink">Real Budget Ceiling.</span>
+            </h2>
+            <p className="text-ink-muted text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
+              Answer eight quick engineering questions about your roads,
+              sleeping berths, four-season ski-lot plans, bathroom
+              non-negotiables, and budget ceiling to rank all {vans.length}{" "}
+              manufacturer-verified rigs.
+            </p>
+
+            {/* Tactile Vehicle Scope Selector */}
+            <div className="mb-8">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-signal-ink mb-3">
+                Select Platform Scope
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {SCOPE_OPTIONS.map((opt) => {
+                  const active = vehicleScope === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setVehicleScope(opt.id)}
+                      className={`text-left rounded-sm overflow-hidden border transition-all cursor-pointer ${
+                        active
+                          ? "bg-basalt text-chalk border-basalt shadow-lg"
+                          : "bg-chalk/70 text-ink border-ink/16 hover:border-ink/40"
+                      }`}
+                    >
+                      <div
+                        aria-hidden="true"
+                        className={`h-[3px] w-full ${
+                          active ? "bg-signal" : "bg-transparent"
+                        }`}
+                      />
+                      <div className="p-4">
+                        <span className="block font-display font-bold uppercase text-base tracking-wide mb-1">
+                          {opt.label}
+                        </span>
+                        <span
+                          className={`block text-xs leading-snug ${
+                            active ? "text-chalk/70" : "text-ink-muted"
+                          }`}
+                        >
+                          {opt.sub}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-ink/12">
+              <button
+                type="button"
+                onClick={() => setStep(1)}
+                className="px-8 py-4 font-display font-bold text-sm sm:text-base tracking-[0.18em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg cursor-pointer"
+              >
+                Launch 8-Step Matcher &rarr;
+              </button>
+              <p className="font-mono text-xs text-ink-muted">
+                Instant ranking · Zero email gate
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     );
   }
 
-  /* ── Result ── */
+  /* ── Result Stage (Showroom Winner Monolith + Referral & Compare Handoff) ── */
   if (isDone) {
     const ranked = rankVans(answers, vehicleScope);
     const winner = ranked[0].van;
     const runnerUp = ranked[1]?.van ?? ranked[0].van;
+    const winnerTel = getVerifiedTelemetry(winner.id);
     const winnerOver = ranked[0].tier > 0 ? ranked[0].overBy : 0;
-    const runnerUpOver = ranked[1] && ranked[1].tier > 0 ? ranked[1].overBy : 0;
+    const runnerUpOver =
+      ranked[1] && ranked[1].tier > 0 ? ranked[1].overBy : 0;
     const reasons = buildReasons(winner, ranked[0].byStep, answers);
     const budgetLabel = steps
       .find((s) => s.id === "budget")
@@ -277,24 +304,30 @@ export default function Quiz() {
       ?.options.find((o) => o.id === answers["timeline"])?.label;
 
     return (
-      <section className="bg-charcoal-900 px-6 py-12 md:py-16">
-        <div className="max-w-2xl mx-auto">
-          <p className="font-display text-earth-400 text-xs font-bold tracking-[0.3em] uppercase mb-3 text-center">
-            Your Recommendation
-          </p>
-          <h2 className="font-display font-black text-3xl md:text-4xl text-sand-100 text-center leading-tight mb-2">
-            We matched you with:
-          </h2>
-          {(budgetLabel || timelineLabel) && (
-            <p className="text-sand-400 text-sm text-center mb-4">
-              Based on your answers
-              {budgetLabel ? `: ${budgetLabel}` : ""}
-              {timelineLabel ? ` · ${timelineLabel}` : ""}
-            </p>
-          )}
+      <section className="relative z-10 bg-chalk text-ink px-6 py-16 md:py-22">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-3 mb-2">
+              <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+              <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
+                09 // Verified Build Recommendation
+              </span>
+              <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+            </div>
+            <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl text-ink leading-[0.95] mb-2">
+              Your #1 Engineered Match.
+            </h2>
+            {(budgetLabel || timelineLabel) && (
+              <p className="font-mono text-xs text-ink-muted uppercase tracking-wider">
+                Configured for
+                {budgetLabel ? ` ${budgetLabel}` : ""}
+                {timelineLabel ? ` · ${timelineLabel}` : ""}
+              </p>
+            )}
+          </div>
 
           {/* Toggleable Vehicle Scope Switcher on Results */}
-          <div className="flex flex-wrap justify-center gap-2 mb-4">
+          <div className="flex flex-wrap justify-center gap-2 mb-6">
             {SCOPE_OPTIONS.map((opt) => {
               const active = vehicleScope === opt.id;
               return (
@@ -303,10 +336,10 @@ export default function Quiz() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setVehicleScope(opt.id)}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-display font-bold tracking-wider uppercase transition-colors ${
+                  className={`px-3.5 py-2 rounded-sm text-xs font-display font-bold tracking-[0.14em] uppercase border transition-colors cursor-pointer ${
                     active
-                      ? "bg-earth-600 text-sand-100 border border-earth-500"
-                      : "bg-charcoal-800 text-sand-300 border border-charcoal-600 hover:border-earth-600"
+                      ? "bg-basalt text-chalk border-basalt"
+                      : "bg-stone-card text-ink border-ink/16 hover:border-signal"
                   }`}
                 >
                   {opt.label}
@@ -316,131 +349,145 @@ export default function Quiz() {
           </div>
 
           {winnerOver > 0 && (
-            <div className="mt-6 bg-charcoal-800 border border-yellow-600/60 rounded-xl px-6 py-4">
-              <p className="text-yellow-400 font-semibold text-sm">
-                Honest note: this match starts ${winnerOver.toLocaleString()} over
-                the new-van budget you set.
+            <div className="mb-6 bg-basalt text-chalk border-l-[3px] border-signal rounded-sm px-6 py-4 shadow-md">
+              <p className="font-mono text-xs font-bold uppercase tracking-wider text-champagne">
+                Honest Budget Note: Starts ${winnerOver.toLocaleString()} Above
+                Your Target Ceiling
               </p>
-              <p className="text-sand-300 text-sm mt-1">
-                Nothing inside your budget met every hard requirement you chose,
-                so this is the closest factory stretch—and a prime candidate to
-                watch on the late-model used market.
+              <p className="text-chalk/80 text-sm mt-1">
+                Nothing inside your ceiling met every hard requirement you
+                chose—making this the closest new factory match and a prime
+                candidate to track on the pre-owned market.
               </p>
             </div>
           )}
 
-          <div className="mt-8 bg-charcoal-800 border-2 border-earth-600 rounded-xl overflow-hidden">
-            <div className="bg-earth-900/30 px-6 py-5 border-b border-earth-800">
-              <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400">
-                  Top Match · {winner.maker}
-                </p>
-                <span
-                  className={`font-display text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border ${
-                    winner.vehicleType === "crossover-truck"
-                      ? "bg-earth-900/60 border-earth-500 text-earth-300"
-                      : "bg-charcoal-900 border-charcoal-600 text-sand-300"
-                  }`}
-                >
-                  {VEHICLE_TYPE_LABELS[winner.vehicleType]}
+          {/* Sculpted Winner Showroom Monolith */}
+          <div className="bg-stone-card border border-ink/18 rounded-sm overflow-hidden shadow-2xl">
+            <div className="bg-basalt text-chalk">
+              <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+              <div className="p-6 sm:p-7 flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <span className="font-mono text-[10px] font-bold tracking-[0.2em] uppercase px-2.5 py-0.5 bg-signal text-chalk">
+                      #1 Match
+                    </span>
+                    <span className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase px-2.5 py-0.5 bg-basalt-deep border border-white/16 text-champagne">
+                      {VEHICLE_TYPE_LABELS[winner.vehicleType]}
+                    </span>
+                  </div>
+                  <h3 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-chalk leading-none">
+                    <Link
+                      href={`/models/${winner.id}`}
+                      className="hover:text-champagne transition-colors"
+                    >
+                      {formatVanName(winner.maker, winner.name)}
+                    </Link>
+                  </h3>
+                  <p className="font-mono text-xs text-chalk/70 mt-1.5">
+                    {winner.chassis}
+                  </p>
+                </div>
+
+                <div className="bg-basalt-deep border border-white/15 px-4 py-2.5 rounded-sm text-right">
+                  <span className="block font-mono text-[10px] tracking-[0.18em] uppercase text-chalk/60">
+                    Verified Base
+                  </span>
+                  <span className="block font-mono font-bold text-xl text-champagne">
+                    {winner.priceRange}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <VanVisualHeader
+              modelId={winner.id}
+              fallbackChassis={winner.chassis}
+              aspect="16/9"
+              showCaption
+              className="border-b border-ink/14"
+            />
+
+            {/* 4-Cell Monumental Cockpit Numerals */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-ink/14 bg-chalk/65">
+              <div className="p-4 border-b sm:border-b-0 border-r border-ink/12">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                  Drivetrain
+                </span>
+                <span className="block font-display font-extrabold text-2xl text-ink uppercase mt-0.5">
+                  {winner.drive}
                 </span>
               </div>
-              <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100">
-                <Link
-                  href={`/models/${winner.id}`}
-                  className="hover:text-earth-300 underline decoration-earth-700 underline-offset-4 transition-colors"
-                >
-                  {formatVanName(winner.maker, winner.name)}
-                </Link>
-              </h2>
-              <p className="text-sand-300 text-sm mt-1">{winner.chassis}</p>
-            </div>
-
-            <div className="p-6 grid grid-cols-2 gap-4 border-b border-charcoal-700">
-              <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
-                  Starting Price
-                </p>
-                <p className="text-earth-300 font-semibold text-sm">
-                  {winner.priceRange}
-                </p>
+              <div className="p-4 border-b sm:border-b-0 sm:border-r border-ink/12">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                  House Power
+                </span>
+                <span className="block font-display font-extrabold text-2xl text-ink uppercase mt-0.5 truncate">
+                  {winnerTel.batteryShort}
+                </span>
               </div>
-              <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
-                  Drive
-                </p>
-                <p className="text-sand-200 font-semibold text-sm">
-                  {winner.drive}
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
-                  Sleeps
-                </p>
-                <p className="text-sand-200 font-semibold text-sm">
-                  {winner.sleepsDisplay}
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
-                  Bathroom
-                </p>
-                <p className="text-sand-200 font-semibold text-sm">
-                  {winner.bathroom}
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
-                  Cold-Weather Rating
-                </p>
-                <p className="text-sand-200 font-semibold text-sm">
+              <div className="p-4 border-r border-ink/12">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                  Thermal Grade
+                </span>
+                <span className="block font-display font-extrabold text-2xl text-alpine uppercase mt-0.5">
                   {winner.winterRating}
-                </p>
+                </span>
               </div>
-              <div>
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-500 mb-1">
-                  Build Quality
-                </p>
-                <p className="text-earth-400 font-semibold text-sm">
-                  {winner.buildQuality}
-                </p>
+              <div className="p-4">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                  Berths &amp; Bath
+                </span>
+                <span className="block font-display font-extrabold text-xl text-ink uppercase mt-0.5 truncate">
+                  Sleeps {winner.sleepingCapacity}
+                  {winner.sleepsMax > winner.sleepingCapacity
+                    ? `–${winner.sleepsMax}`
+                    : ""}
+                </span>
               </div>
             </div>
 
-            <div className="p-6 border-b border-charcoal-700">
-              <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-3">
-                Why this van fits your answers
+            <div className="p-6 sm:p-7 border-b border-ink/12">
+              <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-signal-ink mb-3">
+                Why This Rig Fits Your Configuration
               </p>
-              <ul className="space-y-2">
+              <ul className="space-y-2.5">
                 {reasons.map((r) => (
-                  <li key={r} className="flex gap-2 text-sm text-sand-200">
-                    <span className="text-earth-400 mt-0.5 shrink-0">+</span>
-                    {r}
+                  <li
+                    key={r}
+                    className="flex gap-2.5 text-sm sm:text-base text-ink"
+                  >
+                    <span className="font-mono text-alpine font-bold mt-0.5 shrink-0">
+                      +
+                    </span>
+                    <span>{r}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="p-6 border-b border-charcoal-700">
-              <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-400 mb-3">
-                Trade-offs to know before touring one
+            <div className="p-6 sm:p-7 border-b border-ink/12 bg-chalk/45">
+              <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-ink-muted mb-3">
+                Trade-Offs To Weigh Before Touring One
               </p>
               <ul className="space-y-2">
                 {winner.considerations.map((c) => (
-                  <li key={c} className="flex gap-2 text-sm text-sand-400">
-                    <span className="text-sand-500 mt-0.5 shrink-0">&ndash;</span>
-                    {c}
+                  <li key={c} className="flex gap-2.5 text-sm text-ink-muted">
+                    <span className="font-mono text-signal-ink font-bold mt-0.5 shrink-0">
+                      &ndash;
+                    </span>
+                    <span>{c}</span>
                   </li>
                 ))}
               </ul>
-              <p className="text-sand-500 text-xs mt-4">
-                Price basis: {winner.priceNote} Specs verified{" "}
-                {winner.verifiedDate} against{" "}
+              <p className="font-mono text-[11px] text-ink-muted mt-4">
+                Price basis: {winner.priceNote} Verified {winner.verifiedDate}{" "}
+                against{" "}
                 <a
                   href={winner.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline hover:text-earth-300"
+                  className="text-signal-ink underline hover:text-ink"
                 >
                   {winner.maker}
                 </a>
@@ -448,174 +495,179 @@ export default function Quiz() {
               </p>
             </div>
 
-            {/* Primary & Comparison CTAs */}
-            <div className="p-6 flex flex-col sm:flex-row gap-3">
+            {/* Primary & Referral CTAs */}
+            <div className="p-6 sm:p-7 flex flex-col sm:flex-row flex-wrap gap-3">
               <Link
                 href={`/models/${winner.id}`}
-                className="flex-1 text-center px-5 py-3.5 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
+                className="flex-1 text-center px-5 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
               >
-                Read Full {winner.name} Guide &rarr;
+                Read Full {winner.name} Dossier &rarr;
               </Link>
               <Link
                 href={`/compare?vans=${winner.id},${runnerUp.id}`}
-                className="flex-1 text-center px-5 py-3.5 font-display font-bold text-xs tracking-wider uppercase border border-earth-600 bg-earth-900/30 hover:bg-earth-900/50 text-earth-300 rounded transition-colors"
+                className="flex-1 text-center px-5 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors"
               >
                 Compare Winner vs. Runner-Up
               </Link>
-            </div>
-          </div>
-
-          {/* Runner-up */}
-          <div className="mt-6 bg-charcoal-800 border border-charcoal-600 rounded-xl p-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <p className="font-display text-[10px] font-bold tracking-widest uppercase text-sand-400">
-                  Runner-Up Alternative
-                </p>
-                <span
-                  className={`font-display text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border ${
-                    runnerUp.vehicleType === "crossover-truck"
-                      ? "bg-earth-900/50 border-earth-600 text-earth-300"
-                      : "bg-charcoal-900 border-charcoal-600 text-sand-300"
-                  }`}
-                >
-                  {VEHICLE_TYPE_LABELS[runnerUp.vehicleType]}
-                </span>
-              </div>
               <Link
-                href={`/models/${runnerUp.id}`}
-                className="text-xs font-display font-bold tracking-wider uppercase text-earth-400 hover:text-earth-300"
+                href="/builders"
+                className="w-full sm:w-auto text-center px-5 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase border border-ink/25 hover:border-signal-ink text-ink hover:text-signal-ink rounded-sm transition-colors"
               >
-                View {runnerUp.name} Specs &rarr;
+                Custom Builders
               </Link>
             </div>
-            <p className="font-display font-black text-xl text-sand-100">
-              <Link
-                href={`/models/${runnerUp.id}`}
-                className="hover:text-earth-300 underline decoration-charcoal-600 underline-offset-4"
-              >
-                {formatVanName(runnerUp.maker, runnerUp.name)}
-              </Link>{" "}
-              <span className="text-earth-300 text-base font-semibold">
-                {runnerUp.priceRange}
-              </span>
-              {runnerUpOver > 0 && (
-                <span className="text-yellow-400 text-sm font-semibold">
-                  {" "}
-                  (over your budget by ${runnerUpOver.toLocaleString()})
-                </span>
-              )}
-            </p>
-            <p className="text-sand-400 text-sm mt-2">
-              Worth cross-shopping if {runnerUp.bestFor[0].toLowerCase()} sounds
-              like your trips. Its main trade-off:{" "}
-              {runnerUp.considerations[0].toLowerCase()}.
-            </p>
           </div>
 
-          {/* Stage-1 Buyer Value & Used Class B Van Alert Capture */}
-          <div className="mt-6 bg-earth-900/25 border border-earth-800 rounded-xl p-6">
-            <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-1">
-              Optional · Save Breakdown &amp; Used Rig Alerts
-            </p>
-            <h3 className="font-display font-black text-xl text-sand-100 mb-2">
-              Save your match breakdown + Used Class B Van Alert
-            </h3>
-            <p className="text-sand-300 text-sm leading-relaxed mb-4">
-              Have us email your{" "}
-              <strong className="text-sand-100">
-                {winner.name} vs. {runnerUp.name}
-              </strong>{" "}
-              spec comparison and in-person inspection notes—plus opt in to our{" "}
-              <strong className="text-sand-100">Used Class B Van Alert</strong>{" "}
-              when vetted factory or pro-upfitted rigs matching your specs come
-              up for sale.
-            </p>
-            {subState === "done" ? (
-              <p className="text-forest-400 font-semibold text-sm">
-                Saved. We have logged your {winner.maker} {winner.name} match
-                preferences for {email.trim()}.
-              </p>
-            ) : (
-              <form onSubmit={handleSubscribe} className="space-y-3">
-                <div aria-hidden="true" className="hidden">
-                  <label>
-                    Botcheck
-                    <input
-                      type="text"
-                      name="botcheck"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={botcheck}
-                      onChange={(e) => setBotcheck(e.target.value)}
-                    />
-                  </label>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <input
-                    type="email"
-                    required
-                    maxLength={254}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    className="flex-1 px-4 py-3 rounded bg-charcoal-900 border border-charcoal-600 text-sand-100 placeholder:text-sand-500 text-sm focus:outline-none focus:border-earth-500"
-                  />
-                  <button
-                    type="submit"
-                    disabled={subState === "sending"}
-                    className="px-6 py-3 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors disabled:opacity-50 shrink-0"
-                  >
-                    {subState === "sending"
-                      ? "Saving…"
-                      : "Save Match & Alert"}
-                  </button>
-                </div>
-                <label className="flex items-start gap-2.5 text-sand-300 text-xs cursor-pointer leading-relaxed">
-                  <input
-                    type="checkbox"
-                    checked={alerts}
-                    onChange={(e) => setAlerts(e.target.checked)}
-                    className="accent-earth-500 mt-0.5"
-                  />
-                  <span>
-                    Include{" "}
-                    <strong className="text-sand-100">
-                      Used Class B Van Alerts
-                    </strong>{" "}
-                    when vetted used {winner.maker} {winner.name} or{" "}
-                    {formatVanName(runnerUp.maker, runnerUp.name)} builds matching my budget
-                    and drivetrain become available.
-                  </span>
-                </label>
-                {subState === "error" && (
-                  <p className="text-earth-300 bg-charcoal-900 border border-earth-700/60 rounded p-3 text-xs leading-relaxed">
-                    {subError}{" "}
-                    <a
-                      href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent(
-                        `Starry Van Match Alert: ${winner.maker} ${winner.name}`
-                      )}`}
-                      className="underline text-earth-400 hover:text-earth-300"
-                    >
-                      Email {BUSINESS.email}
-                    </a>
+          {/* Runner-up Card */}
+          <div className="mt-6 bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-xs">
+            <div className="h-[3px] w-14 bg-basalt" aria-hidden="true" />
+            <div className="p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-ink-muted">
+                    #2 Runner-Up Alternative
                   </p>
+                  <span className="font-mono text-[9px] font-semibold tracking-[0.16em] uppercase px-2 py-0.5 bg-chalk border border-ink/14 text-ink">
+                    {VEHICLE_TYPE_LABELS[runnerUp.vehicleType]}
+                  </span>
+                </div>
+                <Link
+                  href={`/models/${runnerUp.id}`}
+                  className="font-display font-bold text-xs tracking-[0.16em] uppercase text-signal-ink hover:text-ink"
+                >
+                  View {runnerUp.name} Specs &rarr;
+                </Link>
+              </div>
+              <p className="font-display font-extrabold uppercase text-2xl text-ink">
+                <Link
+                  href={`/models/${runnerUp.id}`}
+                  className="hover:text-signal-ink underline decoration-ink/25 underline-offset-4"
+                >
+                  {formatVanName(runnerUp.maker, runnerUp.name)}
+                </Link>{" "}
+                <span className="font-mono text-base font-bold text-signal-ink">
+                  {runnerUp.priceRange}
+                </span>
+                {runnerUpOver > 0 && (
+                  <span className="font-mono text-xs text-ink-muted">
+                    {" "}
+                    (+${runnerUpOver.toLocaleString()} over target)
+                  </span>
                 )}
-              </form>
-            )}
+              </p>
+              <p className="text-ink-muted text-sm mt-2">
+                Worth cross-shopping if{" "}
+                {runnerUp.bestFor[0].toLowerCase()} matches your trips. Main
+                compromise: {runnerUp.considerations[0].toLowerCase()}.
+              </p>
+            </div>
           </div>
 
-          <div className="flex items-center justify-center gap-6 mt-8">
+          {/* Basalt + Signal Orange Buyer Alert Capture */}
+          <div className="mt-6 bg-basalt text-chalk border border-white/15 rounded-sm overflow-hidden shadow-xl">
+            <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+            <div className="p-6 sm:p-7">
+              <p className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1">
+                Optional · Save Configuration &amp; Pre-Owned Alerts
+              </p>
+              <h3 className="font-display font-extrabold uppercase text-2xl text-chalk mb-2">
+                Email Your Match Breakdown + Used Rig Alert
+              </h3>
+              <p className="text-chalk/80 text-sm leading-relaxed mb-5">
+                Receive your{" "}
+                <strong className="text-chalk">
+                  {winner.name} vs. {runnerUp.name}
+                </strong>{" "}
+                spec comparison and inspection checklist—plus optional notice
+                when vetted used units or open build slots matching your specs
+                are listed.
+              </p>
+              {subState === "done" ? (
+                <p className="font-mono text-alpine-bright font-semibold text-sm">
+                  Saved ✓ Logged your {formatVanName(winner.maker, winner.name)}{" "}
+                  configuration for {email.trim()}.
+                </p>
+              ) : (
+                <form onSubmit={handleSubscribe} className="space-y-3">
+                  <div aria-hidden="true" className="hidden">
+                    <label>
+                      Botcheck
+                      <input
+                        type="text"
+                        name="botcheck"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={botcheck}
+                        onChange={(e) => setBotcheck(e.target.value)}
+                      />
+                    </label>
+                  </div>
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <input
+                      type="email"
+                      required
+                      maxLength={254}
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="flex-1 px-4 py-3 rounded-sm bg-basalt-deep border border-white/20 text-chalk placeholder:text-chalk/40 text-sm focus:outline-none focus:border-signal"
+                    />
+                    <button
+                      type="submit"
+                      disabled={subState === "sending"}
+                      className="px-6 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors disabled:opacity-50 shrink-0 cursor-pointer"
+                    >
+                      {subState === "sending"
+                        ? "Saving…"
+                        : "Save Match & Alert"}
+                    </button>
+                  </div>
+                  <label className="flex items-start gap-2.5 text-chalk/75 text-xs cursor-pointer leading-relaxed">
+                    <input
+                      type="checkbox"
+                      checked={alerts}
+                      onChange={(e) => setAlerts(e.target.checked)}
+                      className="accent-signal mt-0.5"
+                    />
+                    <span>
+                      Include{" "}
+                      <strong className="text-chalk">
+                        Priority Used Rig Alerts
+                      </strong>{" "}
+                      when vetted {formatVanName(winner.maker, winner.name)} or{" "}
+                      {formatVanName(runnerUp.maker, runnerUp.name)} units match
+                      my budget.
+                    </span>
+                  </label>
+                  {subState === "error" && (
+                    <p className="text-champagne bg-basalt-deep border border-signal/60 rounded-sm p-3 text-xs leading-relaxed">
+                      {subError}{" "}
+                      <a
+                        href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent(
+                          `Starry Van Match Alert: ${winner.maker} ${winner.name}`
+                        )}`}
+                        className="underline text-chalk hover:text-champagne"
+                      >
+                        Email {BUSINESS.email}
+                      </a>
+                    </p>
+                  )}
+                </form>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-6 mt-8">
             <button
               type="button"
               onClick={handleRestart}
-              className="text-xs font-display font-bold tracking-widest uppercase text-sand-400 hover:text-earth-300 underline underline-offset-4"
+              className="font-display font-bold text-xs tracking-[0.18em] uppercase text-ink-muted hover:text-signal-ink underline underline-offset-4 cursor-pointer"
             >
-              Retake Questionnaire
+              Retake Configurator
             </button>
             <Link
               href="/compare"
-              className="text-xs font-display font-bold tracking-widest uppercase text-earth-400 hover:text-earth-300 underline underline-offset-4"
+              className="font-display font-bold text-xs tracking-[0.18em] uppercase text-signal-ink hover:text-ink underline underline-offset-4"
             >
               Browse All {vans.length} Verified Models &rarr;
             </Link>
@@ -625,90 +677,103 @@ export default function Quiz() {
     );
   }
 
-  /* ── Question ── */
+  /* ── Question Stepper (Daylight Chalk + Signal Orange Progress Bar) ── */
   if (!currentStep) return null;
   const progress = (step / steps.length) * 100;
 
   return (
-    <section className="bg-charcoal-900 px-6 py-12 md:py-16">
-      <div className="max-w-2xl mx-auto">
-        <div className="mb-8">
-          <div className="flex justify-between items-center mb-2">
-            <span className="font-display text-[10px] font-bold tracking-[0.2em] uppercase text-sand-500">
-              Question {step} of {steps.length}
+    <section className="relative z-10 bg-chalk text-ink px-6 py-16 md:py-22">
+      <div className="max-w-2xl mx-auto bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-xl">
+        {/* Crisp Multi-Step Progress Track in Campfire Signal Orange */}
+        <div className="bg-basalt text-chalk px-6 pt-5 pb-4">
+          <div className="flex justify-between items-center mb-3">
+            <span className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne">
+              Step 0{step} / 0{steps.length}
             </span>
-            <span className="font-display text-[10px] font-bold tracking-[0.2em] uppercase text-earth-500">
-              {Math.round(progress)}% done
+            <span className="font-mono text-xs font-bold tracking-[0.2em] uppercase text-signal">
+              {Math.round(progress)}% Configured
             </span>
           </div>
-          <div className="w-full bg-charcoal-700 rounded-full h-1.5">
+          <div className="w-full bg-basalt-deep h-[3px] overflow-hidden">
             <div
-              className="bg-earth-500 h-1.5 rounded-full transition-all duration-500"
+              className="bg-signal h-[3px] transition-all duration-500 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
 
-        <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-2 leading-tight">
-          {currentStep.question}
-        </h2>
-        <p className="text-sand-400 text-sm mb-8">{currentStep.hint}</p>
+        <div className="p-6 sm:p-9">
+          <h2 className="font-display font-extrabold uppercase text-3xl md:text-4xl text-ink mb-2 leading-[0.98]">
+            {currentStep.question}
+          </h2>
+          <p className="text-ink-muted text-sm mb-7">{currentStep.hint}</p>
 
-        <div className="space-y-3 mb-8">
-          {currentStep.options.map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              onClick={() => setSelected(option.id)}
-              className={`w-full text-left p-5 rounded-lg border transition-all ${
-                selected === option.id
-                  ? "border-earth-500 bg-earth-900/30"
-                  : "border-charcoal-600 bg-charcoal-800 hover:border-charcoal-500"
-              }`}
-            >
-              <div className="flex items-start gap-4">
-                <div
-                  className={`mt-0.5 w-4 h-4 rounded-full border-2 shrink-0 flex items-center justify-center transition-all ${
-                    selected === option.id
-                      ? "border-earth-500 bg-earth-500"
-                      : "border-charcoal-600"
+          <div className="space-y-3 mb-8">
+            {currentStep.options.map((option, idx) => {
+              const isSelected = selected === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => setSelected(option.id)}
+                  className={`w-full text-left rounded-sm overflow-hidden border transition-all cursor-pointer ${
+                    isSelected
+                      ? "border-basalt bg-basalt text-chalk shadow-lg"
+                      : "border-ink/15 bg-chalk/70 hover:bg-chalk hover:border-ink/40 text-ink"
                   }`}
                 >
-                  {selected === option.id && (
-                    <div className="w-1.5 h-1.5 rounded-full bg-charcoal-900" />
+                  {isSelected && (
+                    <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
                   )}
-                </div>
-                <div>
-                  <p className="font-display font-bold text-base text-sand-100 mb-0.5">
-                    {option.label}
-                  </p>
-                  <p className="text-sand-400 text-sm">{option.sub}</p>
-                </div>
-              </div>
-            </button>
-          ))}
-        </div>
+                  <div className="p-4 sm:p-5 flex items-start gap-4">
+                    <span
+                      className={`font-mono text-xs font-bold px-2 py-0.5 mt-0.5 shrink-0 ${
+                        isSelected
+                          ? "bg-signal text-chalk"
+                          : "bg-stone-card border border-ink/15 text-ink-muted"
+                      }`}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <div>
+                      <p className="font-display font-bold uppercase text-xl leading-snug mb-0.5">
+                        {option.label}
+                      </p>
+                      <p
+                        className={`text-sm ${
+                          isSelected ? "text-chalk/75" : "text-ink-muted"
+                        }`}
+                      >
+                        {option.sub}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
 
-        <div className="flex gap-3">
-          <button
-            type="button"
-            onClick={handleBack}
-            className="px-6 py-3 font-display font-bold text-sm tracking-wider uppercase border border-charcoal-600 hover:border-charcoal-500 text-sand-400 hover:text-sand-300 rounded transition-colors"
-          >
-            Back
-          </button>
-          <button
-            type="button"
-            onClick={handleNext}
-            disabled={!selected}
-            className={`flex-1 px-6 py-3 font-display font-bold text-sm tracking-wider uppercase rounded transition-colors ${
-              selected
-                ? "bg-earth-600 hover:bg-earth-500 text-sand-100"
-                : "bg-charcoal-700 text-charcoal-600 cursor-not-allowed"
-            }`}
-          >
-            {step === steps.length ? "Get My Recommendation" : "Next"}
-          </button>
+          <div className="flex gap-3 pt-4 border-t border-ink/12">
+            <button
+              type="button"
+              onClick={handleBack}
+              className="px-6 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase border border-ink/25 hover:border-ink text-ink-muted hover:text-ink rounded-sm transition-colors cursor-pointer"
+            >
+              &larr; Back
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              disabled={!selected}
+              className={`flex-1 px-6 py-3.5 font-display font-bold text-sm tracking-[0.18em] uppercase rounded-sm transition-colors ${
+                selected
+                  ? "bg-signal hover:bg-signal-hover text-chalk cursor-pointer shadow-md"
+                  : "bg-sand-warm text-ink-muted/60 cursor-not-allowed"
+              }`}
+            >
+              {step === steps.length ? "Reveal My Match →" : "Continue →"}
+            </button>
+          </div>
         </div>
       </div>
     </section>

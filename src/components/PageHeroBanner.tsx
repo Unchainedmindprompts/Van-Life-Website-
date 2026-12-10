@@ -1,6 +1,9 @@
+"use client";
+
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 
 export interface PageHeroBannerProps {
   breadcrumbLabel: string;
@@ -34,83 +37,151 @@ export default function PageHeroBanner({
   unoptimized = false,
   children,
 }: PageHeroBannerProps) {
+  const headerRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion) {
+      el.style.setProperty("--hero-p", "0");
+      return;
+    }
+
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const h = Math.max(el.offsetHeight, 360);
+      const progress = Math.min(1, Math.max(0, window.scrollY / h));
+      el.style.setProperty("--hero-p", progress.toFixed(4));
+    };
+
+    const onScroll = () => {
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   const sizeCls =
     size === "compact"
-      ? "py-14 md:py-20 min-h-[260px] md:min-h-[320px]"
-      : "py-20 md:py-26 min-h-[320px] md:min-h-[390px]";
+      ? "pt-28 pb-12 md:pt-32 md:pb-16 min-h-[360px] md:min-h-[430px]"
+      : "pt-28 pb-14 md:pt-36 md:pb-20 min-h-[430px] md:min-h-[540px]";
 
+  // Feather-light directional gradient behind text only — leaves 60%+ of photography vivid in natural daylight
   const directionalScrimCls =
     textSide === "right"
-      ? "bg-gradient-to-r from-charcoal-950/88 via-charcoal-950/58 to-charcoal-950/25 md:bg-gradient-to-l md:from-charcoal-950/90 md:via-charcoal-950/56 md:to-charcoal-950/10"
-      : "bg-gradient-to-r from-charcoal-950/90 via-charcoal-950/55 to-charcoal-950/10";
+      ? "bg-[linear-gradient(95deg,rgba(15,20,23,0.82)_0%,rgba(15,20,23,0.52)_48%,rgba(15,20,23,0.14)_100%)] md:bg-[linear-gradient(265deg,rgba(15,20,23,0.86)_0%,rgba(15,20,23,0.54)_44%,rgba(15,20,23,0.08)_78%,transparent_100%)]"
+      : "bg-[linear-gradient(95deg,rgba(15,20,23,0.86)_0%,rgba(15,20,23,0.54)_44%,rgba(15,20,23,0.08)_78%,transparent_100%)]";
 
   const contentAlignCls =
-    textSide === "right" ? "max-w-2xl md:ml-auto" : "max-w-2xl";
+    textSide === "right" ? "max-w-2xl md:ml-auto" : "max-w-3xl";
 
   return (
     <header
-      className={`relative flex items-center px-6 border-b border-charcoal-700 overflow-hidden bg-charcoal-950 ${sizeCls}`}
+      ref={headerRef}
+      style={{ ["--hero-p" as string]: "0" }}
+      className={`sv-curtain-hero relative md:sticky md:top-0 z-0 flex items-end px-6 border-b border-white/14 overflow-hidden bg-basalt-deep ${sizeCls}`}
     >
-      <Image
-        src={unoptimized ? `${imageSrc}?v=2` : imageSrc}
-        alt={imageAlt}
-        fill
-        priority
-        quality={90}
-        unoptimized={unoptimized}
-        sizes="100vw"
-        className="object-cover"
-        style={{ objectPosition }}
-      />
+      <div
+        className="absolute inset-0 will-change-transform"
+        style={{
+          transform:
+            "scale3d(calc(1 + (var(--hero-p, 0) * 0.055)), calc(1 + (var(--hero-p, 0) * 0.055)), 1)",
+        }}
+      >
+        <Image
+          src={unoptimized ? `${imageSrc}?v=2` : imageSrc}
+          alt={imageAlt}
+          fill
+          priority
+          quality={90}
+          unoptimized={unoptimized}
+          sizes="100vw"
+          className="object-cover"
+          style={{ objectPosition }}
+        />
+      </div>
 
-      {/* Directional scrim keeps text effortless to read while leaving the opposite side of the photograph vivid */}
+      {/* Localized directional scrim keeps headline effortless to read while leaving terrain & sky bright */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 ${directionalScrimCls}`}
       />
-      {/* Subtle top & bottom edge vignette */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-charcoal-950/40 via-transparent to-charcoal-950/65"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-basalt-deep/75 via-basalt-deep/25 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-basalt-deep"
+        style={{ opacity: "calc(var(--hero-p, 0) * 0.38)" }}
       />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto">
+      <div
+        className="relative z-10 w-full max-w-7xl mx-auto will-change-transform"
+        style={{
+          transform: "translate3d(0, calc(var(--hero-p, 0) * -20px), 0)",
+        }}
+      >
         <div className={contentAlignCls}>
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 text-xs text-sand-300/90 mb-5 drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]"
+            className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-chalk/80 mb-5 drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]"
           >
-            <Link href="/" className="hover:text-earth-300 transition-colors">
+            <Link href="/" className="hover:text-champagne transition-colors">
               Home
             </Link>
-            <span>/</span>
+            <span className="text-white/35">/</span>
             {parentCrumb && (
               <>
                 <Link
                   href={parentCrumb.href}
-                  className="hover:text-earth-300 transition-colors"
+                  className="hover:text-champagne transition-colors"
                 >
                   {parentCrumb.label}
                 </Link>
-                <span>/</span>
+                <span className="text-white/35">/</span>
               </>
             )}
-            <span className="text-sand-100 font-medium">{breadcrumbLabel}</span>
+            <span className="text-champagne font-semibold">
+              {breadcrumbLabel}
+            </span>
           </nav>
 
-          <p className="font-display text-earth-300 text-xs font-bold tracking-[0.28em] uppercase mb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
-            {eyebrow}
-          </p>
+          {/* 52px × 3px Campfire Signal Orange bar + JetBrains Mono kicker */}
+          <div className="inline-flex items-center gap-3.5 mb-3.5">
+            <span
+              aria-hidden="true"
+              className="w-[52px] h-[3px] bg-signal shrink-0"
+            />
+            <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+              {eyebrow}
+            </p>
+          </div>
 
-          <h1 className="font-display font-black text-3xl md:text-5xl text-sand-100 leading-tight mb-4 drop-shadow-[0_2px_14px_rgba(0,0,0,0.88)]">
+          <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl md:text-6xl text-chalk leading-[0.95] tracking-tight mb-4 drop-shadow-[0_3px_16px_rgba(0,0,0,0.85)]">
             {title}
           </h1>
 
-          <div className="text-sand-100/95 text-base md:text-lg leading-relaxed drop-shadow-[0_2px_10px_rgba(0,0,0,0.88)]">
+          <div className="text-chalk/95 text-base md:text-lg leading-relaxed max-w-2xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
             {subtitle}
           </div>
 
-          {children && <div className="mt-6">{children}</div>}
+          {children && <div className="mt-7">{children}</div>}
         </div>
       </div>
     </header>

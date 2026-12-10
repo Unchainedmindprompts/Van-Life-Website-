@@ -6,7 +6,7 @@ import { validateInquiry, type InquiryTopic } from "@/lib/inquiry-validation";
 import { getWeb3FormsKey, submitWeb3Forms } from "@/lib/web3forms";
 
 const TOPICS: { value: InquiryTopic; label: string }[] = [
-  { value: "general", label: "Class B Buying Question" },
+  { value: "general", label: "Class B / 4x4 Buying Question" },
   { value: "comparison-request", label: "Request a New Model Comparison" },
   {
     value: "spec-correction",
@@ -39,7 +39,8 @@ export default function ContactForm() {
     }
 
     setStatus("sending");
-    const web3Key = (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "").trim() || getWeb3FormsKey();
+    const web3Key =
+      (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "").trim() || getWeb3FormsKey();
     const topicLabel =
       TOPICS.find((t) => t.value === checked.data.topic)?.label ??
       checked.data.topic;
@@ -69,7 +70,6 @@ export default function ContactForm() {
         return;
       }
 
-      // Fallback when NEXT_PUBLIC_WEB3FORMS_KEY is unset
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -96,27 +96,42 @@ export default function ContactForm() {
 
   if (status === "done") {
     return (
-      <div className="bg-charcoal-800 border border-earth-600 rounded-xl p-8 text-center">
-        <p className="font-display font-black text-2xl text-sand-100 mb-2">
-          Message sent.
+      <div className="relative overflow-hidden bg-basalt text-chalk border border-alpine-bright/50 rounded-2xl p-8 text-center shadow-xl">
+        <div className="absolute top-0 inset-x-0 h-[3px] bg-alpine-bright" />
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-alpine-bright mb-2">
+          Direct Dispatch Confirmed
         </p>
-        <p className="text-sand-300 text-sm leading-relaxed max-w-md mx-auto">
+        <p className="font-display font-black text-3xl uppercase tracking-tight text-chalk mb-2">
+          Message Sent.
+        </p>
+        <p className="text-chalk/80 text-sm leading-relaxed max-w-md mx-auto">
           Thanks, {name.trim()}. Mark reads every message personally from{" "}
           {BUSINESS.address.display} and will follow up at{" "}
-          <strong className="text-sand-100">{email.trim()}</strong>.
+          <strong className="text-champagne">{email.trim()}</strong>.
         </p>
       </div>
     );
   }
 
   const inputCls =
-    "w-full bg-charcoal-950 border border-charcoal-600 rounded-lg px-4 py-3 text-sand-100 text-sm placeholder:text-sand-500 focus:border-earth-500 focus:outline-none";
+    "w-full bg-basalt-deep border border-white/18 rounded-xl px-4 py-3 text-chalk text-sm placeholder:text-chalk/40 focus:border-signal focus:outline-none transition-colors";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-charcoal-800 border border-charcoal-600 rounded-xl p-6 md:p-8 space-y-5"
+      className="relative overflow-hidden bg-basalt text-chalk border border-white/15 rounded-2xl p-6 md:p-9 space-y-5 shadow-2xl"
     >
+      <div className="absolute top-0 inset-x-0 h-[3px] bg-signal" />
+
+      <div>
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-champagne mb-1">
+          Direct Studio Dispatch
+        </p>
+        <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-chalk">
+          Send Mark a Note
+        </h2>
+      </div>
+
       {/* Hidden honeypot for automated bots */}
       <div aria-hidden="true" className="hidden">
         <label>
@@ -134,7 +149,7 @@ export default function ContactForm() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
+          <span className="block font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-chalk/80 mb-2">
             Your Name *
           </span>
           <input
@@ -150,7 +165,7 @@ export default function ContactForm() {
         </label>
 
         <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
+          <span className="block font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-chalk/80 mb-2">
             Reply Email *
           </span>
           <input
@@ -167,7 +182,7 @@ export default function ContactForm() {
       </div>
 
       <label className="block">
-        <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
+        <span className="block font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-chalk/80 mb-2">
           Topic
         </span>
         <select
@@ -185,7 +200,7 @@ export default function ContactForm() {
       </label>
 
       <label className="block">
-        <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
+        <span className="block font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-chalk/80 mb-2">
           How Can We Help? *
         </span>
         <textarea
@@ -196,7 +211,7 @@ export default function ContactForm() {
           rows={5}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell Mark which Class B vans you are cross-shopping, share a manufacturer spec link we should verify, or ask a question…"
+          placeholder="Tell Mark which Class B vans or 4x4 rigs you are cross-shopping, share a manufacturer spec link we should verify, or ask a question…"
           className={inputCls}
         />
       </label>
@@ -204,29 +219,29 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full sm:w-auto px-8 py-3.5 font-display font-bold text-xs tracking-widest uppercase bg-earth-600 hover:bg-earth-500 disabled:opacity-50 text-sand-100 rounded transition-colors"
+        className="w-full sm:w-auto px-8 py-3.5 font-display font-bold text-xs tracking-widest uppercase bg-signal hover:bg-signal-hover disabled:opacity-50 text-white rounded-lg transition-colors cursor-pointer"
       >
-        {status === "sending" ? "Sending Message…" : "Send Message"}
+        {status === "sending" ? "Sending Message…" : "Send Message →"}
       </button>
 
       {status === "error" && (
-        <div className="bg-charcoal-900 border border-earth-700/70 rounded-lg p-4 text-sm text-earth-300 leading-relaxed">
+        <div className="bg-basalt-deep border border-signal/70 rounded-xl p-4 text-sm text-champagne leading-relaxed">
           {errorText}{" "}
           <a
             href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent(
               `Starry Van Contact (${topic})`
             )}`}
-            className="underline text-earth-400 hover:text-earth-300 font-medium"
+            className="underline text-chalk hover:text-signal font-medium"
           >
             Email {BUSINESS.email}
           </a>
         </div>
       )}
 
-      <p className="text-xs text-sand-500 leading-relaxed">
+      <p className="text-xs text-chalk/60 leading-relaxed">
         Submitting this form initiates personal email follow-up—never a dealer
         spam list. Read our{" "}
-        <a href="/privacy" className="underline hover:text-sand-300">
+        <a href="/privacy" className="underline hover:text-champagne">
           Privacy Policy
         </a>
         .

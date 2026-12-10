@@ -13,11 +13,10 @@ import {
   websiteRef,
 } from "@/lib/schema";
 import VanVisualHeader from "@/components/VanVisualHeader";
-import {
-  SpecMeterBar,
-  getVerifiedTelemetry,
-} from "@/components/SpecTelemetry";
+import { SpecMeterBar, getVerifiedTelemetry } from "@/components/SpecTelemetry";
 import BuilderInquiryForm from "@/components/BuilderInquiryForm";
+import ShowroomRigCard from "@/components/ShowroomRigCard";
+import { ClippedScrollWindow, SideGlideShowcase } from "@/components/kinetic";
 
 export function generateStaticParams() {
   return BUILDERS.map((b) => ({ slug: b.slug }));
@@ -139,50 +138,56 @@ export default async function BuilderDossierPage({
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <div className="pt-20 bg-charcoal-900 min-h-screen">
-        {/* ─── Band 1: Dark Technical Header + Scale Blueprint ─── */}
-        <header className="border-b border-charcoal-700 py-12 md:py-16 px-6 bg-gradient-to-br from-charcoal-950 via-charcoal-900 to-earth-900/20">
-          <div className="max-w-6xl mx-auto">
-            <nav
-              aria-label="Breadcrumb"
-              className="flex flex-wrap items-center gap-2 text-xs text-sand-400 mb-6"
+      {/* ─── Band 1: Sculpted Basalt-Obsidian Atelier Crown ─── */}
+      <header className="relative z-10 bg-basalt-deep text-chalk border-b border-white/14 pt-28 pb-14 md:pt-34 md:pb-16 px-6">
+        <div className="max-w-7xl mx-auto">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-chalk/70 mb-6"
+          >
+            <Link href="/" className="hover:text-champagne transition-colors">
+              Home
+            </Link>
+            <span className="text-white/30">/</span>
+            <Link
+              href="/builders"
+              className="hover:text-champagne transition-colors"
             >
-              <Link href="/" className="hover:text-earth-300 transition-colors">
-                Home
-              </Link>
-              <span>/</span>
-              <Link
-                href="/builders"
-                className="hover:text-earth-300 transition-colors"
-              >
-                PNW Builders &amp; Outfitters
-              </Link>
-              <span>/</span>
-              <span className="text-sand-100 font-medium">{builder.name}</span>
-            </nav>
+              PNW Builders &amp; Outfitters
+            </Link>
+            <span className="text-white/30">/</span>
+            <span className="text-champagne font-semibold">{builder.name}</span>
+          </nav>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-              <div className="lg:col-span-7">
-                <p className="font-display text-xs font-bold tracking-[0.26em] uppercase text-earth-400 mb-2">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-3 mb-3">
+                <span className="w-[52px] h-[3px] bg-signal" aria-hidden="true" />
+                <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
                   {builder.cityDisplay} · {builder.role}
                 </p>
-                <h1 className="font-display font-black text-3xl md:text-5xl text-sand-100 leading-tight mb-4">
-                  {builder.name}
-                </h1>
-                <p className="text-sand-200 text-base md:text-lg leading-relaxed mb-6">
-                  {builder.overview}
-                </p>
+              </div>
 
-                <div className="bg-charcoal-800/90 border border-charcoal-700 rounded-xl p-5 mb-6 space-y-4">
+              <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl md:text-6xl text-chalk leading-[0.94] tracking-tight mb-4">
+                {builder.name}
+              </h1>
+
+              <p className="text-chalk/90 text-base md:text-lg leading-relaxed mb-6 border-l-[3px] border-signal pl-5">
+                {builder.overview}
+              </p>
+
+              <div className="bg-basalt border border-white/15 rounded-sm overflow-hidden mb-7">
+                <div className="h-[3px] w-14 bg-champagne" aria-hidden="true" />
+                <div className="p-5 space-y-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="font-display text-[11px] font-bold tracking-widest uppercase text-earth-400">
+                    <span className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-chalk/65">
                       Published Pricing Scope
                     </span>
-                    <span className="font-display font-black text-lg md:text-xl text-sand-100">
+                    <span className="font-display font-extrabold text-2xl text-champagne">
                       {builder.startingPriceHeadline}
                     </span>
                   </div>
-                  <p className="text-xs text-sand-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-chalk/80 leading-relaxed">
                     {builder.pricingContext}
                   </p>
                   <SpecMeterBar
@@ -196,167 +201,183 @@ export default async function BuilderDossierPage({
                     sublabel={builder.specs.powerNormalizationNote}
                   />
                 </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href="#builder-inquiry"
-                    className="px-5 py-3 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors"
-                  >
-                    Request Build Slot / Local Intro &darr;
-                  </a>
-                  <a
-                    href={builder.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-5 py-3 font-display font-bold text-xs tracking-wider uppercase bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-sand-100 rounded-lg transition-colors"
-                  >
-                    Official {builder.name} Website ↗
-                  </a>
-                  {builder.telephone && (
-                    <a
-                      href={`tel:${builder.telephone.replace(/[^0-9+]/g, "")}`}
-                      className="text-xs font-semibold text-sand-300 hover:text-earth-300 px-2"
-                    >
-                      {builder.telephone}
-                    </a>
-                  )}
-                </div>
               </div>
 
-              <div className="lg:col-span-5">
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="#builder-inquiry"
+                  className="px-6 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg shadow-black/40"
+                >
+                  Request Build Slot / Local Intro &darr;
+                </a>
+                <a
+                  href={builder.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-basalt hover:bg-basalt-mid border border-white/20 hover:border-champagne text-chalk rounded-sm transition-colors"
+                >
+                  Official {builder.name} Site ↗
+                </a>
+                {builder.telephone && (
+                  <a
+                    href={`tel:${builder.telephone.replace(/[^0-9+]/g, "")}`}
+                    className="font-mono text-xs font-semibold text-champagne hover:text-chalk px-2"
+                  >
+                    {builder.telephone}
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 bg-basalt border border-white/15 rounded-sm overflow-hidden shadow-2xl">
+              <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+              <div className="p-4 sm:p-5">
                 <VanVisualHeader
                   modelId={builder.visualModelId}
                   fallbackChassis={builder.fallbackChassis}
                   aspect="16/10"
                   showCaption
-                  className="rounded-2xl overflow-hidden border border-charcoal-700 shadow-lg"
+                  className="rounded-xs overflow-hidden border border-white/12"
                 />
 
-                <div className="mt-4 bg-charcoal-950/90 border border-charcoal-700 rounded-xl p-4 text-xs text-sand-300 space-y-2">
-                  <p className="font-display font-bold uppercase tracking-widest text-earth-400 text-[10px]">
-                    Shop Location &amp; Service Footprint
+                <div className="mt-4 pt-4 border-t border-white/12 text-xs space-y-2">
+                  <p className="font-mono font-semibold uppercase tracking-[0.18em] text-champagne text-[10px]">
+                    Atelier Footprint &amp; Service Corridor
                   </p>
-                  <p className="text-sand-100 font-semibold">
+                  <p className="text-chalk font-semibold text-sm">
                     {builder.address.streetAddress
                       ? `${builder.address.streetAddress}, ${builder.cityDisplay} ${builder.address.postalCode ?? ""}`
                       : builder.cityDisplay}
                   </p>
-                  <p className="text-sand-400">
-                    States Served: {builder.statesServed.join(", ")} ·{" "}
+                  <p className="font-mono text-chalk/70 text-[11px]">
+                    STATES SERVED: {builder.statesServed.join(", ")} ·{" "}
                     {builder.serviceModels.join(" · ")}
                   </p>
                 </div>
               </div>
             </div>
           </div>
-        </header>
+        </div>
+      </header>
 
-        {/* ─── Band 2: Warm Sunlit Sand Verified Build Tiers & Spec Audit Table ─── */}
-        <section className="py-14 px-6 bg-sand-100 text-charcoal-950 border-b border-sand-300">
-          <div className="max-w-6xl mx-auto space-y-12">
-            {/* Build Tiers & Chassis Platforms */}
-            <div>
-              <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-800 mb-2">
-                Verified Build Tiers &amp; Platforms (Checked {builder.verifiedDate})
-              </p>
-              <h2 className="font-display font-black text-2xl md:text-3xl text-charcoal-950 mb-6">
-                What {builder.name} Builds &amp; What Is Included
-              </h2>
+      {/* ─── Band 2: Daylight Desert Chalk Build Tiers & Specification Transparency Ledger ─── */}
+      <section className="relative z-10 py-16 md:py-22 px-6 bg-chalk text-ink border-b border-ink/14">
+        <div className="max-w-6xl mx-auto space-y-14">
+          <div>
+            <div className="inline-flex items-center gap-3 mb-3">
+              <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+              <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
+                01 // Verified Build Tiers &amp; Platforms (Checked{" "}
+                {builder.verifiedDate})
+              </span>
+            </div>
+            <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-ink leading-[0.96] mb-5">
+              What {builder.name} Builds &amp; What Is Included.
+            </h2>
 
-              <div className="flex flex-wrap gap-2 mb-6">
-                {builder.chassisPlatforms.map((plat) => (
-                  <span
-                    key={plat}
-                    className="px-3 py-1.5 rounded-lg bg-white border border-sand-300 text-xs font-semibold text-charcoal-900 shadow-2xs"
-                  >
-                    {plat}
-                  </span>
-                ))}
-              </div>
+            <div className="flex flex-wrap gap-2 mb-7">
+              {builder.chassisPlatforms.map((plat) => (
+                <span
+                  key={plat}
+                  className="px-3.5 py-2 rounded-sm bg-stone-card border border-ink/16 font-mono text-xs font-semibold text-ink shadow-2xs"
+                >
+                  {plat}
+                </span>
+              ))}
+            </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                {builder.tiers.map((tier) => (
-                  <div
-                    key={tier.name}
-                    className="bg-white border border-sand-300 rounded-2xl p-6 shadow-xs flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span className="font-display text-[10px] font-bold tracking-widest uppercase px-2.5 py-0.5 rounded bg-earth-100 border border-earth-200 text-earth-900">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {builder.tiers.map((tier) => (
+                <div
+                  key={tier.name}
+                  className="group bg-stone-card border border-ink/15 hover:border-ink/40 rounded-sm overflow-hidden shadow-xs flex flex-col justify-between transition-all"
+                >
+                  <div>
+                    <div className="w-full bg-sand-warm h-[3px]">
+                      <div
+                        aria-hidden="true"
+                        className="h-[3px] w-[56px] group-hover:w-full bg-signal transition-all duration-500"
+                      />
+                    </div>
+                    <div className="p-6">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span className="font-mono text-[10px] font-semibold tracking-[0.16em] uppercase px-2.5 py-0.5 bg-basalt text-champagne">
                           {tier.includesChassis}
                         </span>
-                        <span className="font-display font-black text-base text-earth-800">
+                        <span className="font-mono font-bold text-base text-signal-ink">
                           {tier.pricing}
                         </span>
                       </div>
-                      <h3 className="font-display font-black text-lg text-charcoal-950 mb-2">
+                      <h3 className="font-display font-extrabold uppercase text-2xl text-ink mb-2">
                         {tier.name}
                       </h3>
-                      <p className="text-sm text-charcoal-700 leading-relaxed">
+                      <p className="text-sm text-ink-muted leading-relaxed">
                         {tier.summary}
                       </p>
                     </div>
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
+          </div>
 
-            {/* Standardized 6-Row Specification Transparency Table */}
-            <div>
-              <h2 className="font-display font-black text-2xl md:text-3xl text-charcoal-950 mb-3">
-                Normalized Electrical, Water, Winter &amp; Clearance Ledger
+          {/* Standardized Specification Transparency Table + Shortlist Reasons */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-8">
+              <h2 className="font-display font-extrabold uppercase text-3xl text-ink mb-3">
+                Normalized Electrical, Water &amp; Winter Ledger
               </h2>
-              <p className="text-sm text-charcoal-700 mb-5 max-w-3xl">
+              <p className="text-sm text-ink-muted mb-5">
                 Every figure below comes strictly from {builder.name}&apos;s
-                publicly published disclosures. Where a custom shop publishes
-                amp-hours (Ah) without pack voltage or omits exterior roof
-                height, we note that explicitly so you know exactly what to ask
-                before ordering.
+                published disclosures—flagging amp-hour voltage conversions and
+                omitted exterior roof heights openly.
               </p>
 
-              <div className="overflow-x-auto bg-white border border-sand-300 rounded-2xl shadow-xs">
+              <div className="overflow-x-auto bg-stone-card border border-ink/16 rounded-sm shadow-xs">
                 <table className="w-full text-left border-collapse">
-                  <tbody>
-                    <tr className="border-b border-sand-200">
-                      <th className="p-4 w-56 font-display text-xs font-bold uppercase tracking-wider text-charcoal-700 bg-sand-100/70 align-top">
+                  <tbody className="divide-y divide-ink/12">
+                    <tr>
+                      <th className="p-4 w-52 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink bg-chalk/70 align-top">
                         House Lithium &amp; Power
                       </th>
-                      <td className="p-4 text-sm text-charcoal-900 leading-relaxed">
-                        <p className="font-semibold">{builder.specs.housePower}</p>
-                        <p className="text-xs text-charcoal-600 mt-1">
+                      <td className="p-4 text-sm text-ink leading-relaxed">
+                        <p className="font-semibold">
+                          {builder.specs.housePower}
+                        </p>
+                        <p className="text-xs text-ink-muted mt-1">
                           {builder.specs.powerNormalizationNote}
                         </p>
                       </td>
                     </tr>
-                    <tr className="border-b border-sand-200">
-                      <th className="p-4 font-display text-xs font-bold uppercase tracking-wider text-charcoal-700 bg-sand-100/70 align-top">
+                    <tr>
+                      <th className="p-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink bg-chalk/70 align-top">
                         Fresh / Gray Water &amp; Bath
                       </th>
-                      <td className="p-4 text-sm text-charcoal-900 leading-relaxed">
+                      <td className="p-4 text-sm text-ink leading-relaxed">
                         {builder.specs.waterAndBath}
                       </td>
                     </tr>
-                    <tr className="border-b border-sand-200">
-                      <th className="p-4 font-display text-xs font-bold uppercase tracking-wider text-charcoal-700 bg-sand-100/70 align-top">
+                    <tr>
+                      <th className="p-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink bg-chalk/70 align-top">
                         4-Season Heating &amp; Insulation
                       </th>
-                      <td className="p-4 text-sm text-charcoal-900 leading-relaxed">
+                      <td className="p-4 text-sm text-ink leading-relaxed">
                         {builder.specs.heatingAndInsulation}
                       </td>
                     </tr>
-                    <tr className="border-b border-sand-200">
-                      <th className="p-4 font-display text-xs font-bold uppercase tracking-wider text-charcoal-700 bg-sand-100/70 align-top">
+                    <tr>
+                      <th className="p-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink bg-chalk/70 align-top">
                         Exterior Roof Height
                       </th>
-                      <td className="p-4 text-sm text-charcoal-800 italic leading-relaxed">
+                      <td className="p-4 text-sm text-ink-muted italic leading-relaxed">
                         {builder.specs.exteriorRoofHeight}
                       </td>
                     </tr>
                     <tr>
-                      <th className="p-4 font-display text-xs font-bold uppercase tracking-wider text-charcoal-700 bg-sand-100/70 align-top">
-                        Certification &amp; Financing Note
+                      <th className="p-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink bg-chalk/70 align-top">
+                        Certification &amp; Financing
                       </th>
-                      <td className="p-4 text-sm text-charcoal-900 leading-relaxed">
+                      <td className="p-4 text-sm text-ink leading-relaxed">
                         {builder.rviaNote}
                       </td>
                     </tr>
@@ -365,170 +386,172 @@ export default async function BuilderDossierPage({
               </div>
             </div>
 
-            {/* Why Buyers Cross-Shop */}
-            <div className="bg-white border border-sand-300 rounded-2xl p-6 shadow-xs">
-              <h3 className="font-display font-black text-xl text-charcoal-950 mb-3">
-                Why Pacific Northwest Buyers Shortlist {builder.name}
-              </h3>
-              <ul className="space-y-2.5">
-                {builder.whyBuyersCrossShop.map((pt) => (
-                  <li
-                    key={pt}
-                    className="flex gap-2.5 text-sm text-charcoal-800 leading-relaxed"
-                  >
-                    <span className="text-earth-700 font-bold shrink-0">+</span>
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="lg:col-span-4 bg-basalt text-chalk border border-white/15 rounded-sm overflow-hidden shadow-xl">
+              <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+              <div className="p-6">
+                <p className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne mb-2">
+                  Regional Reputation
+                </p>
+                <h3 className="font-display font-extrabold uppercase text-2xl text-chalk mb-4">
+                  Why Buyers Shortlist {builder.name}
+                </h3>
+                <ul className="space-y-3">
+                  {builder.whyBuyersCrossShop.map((pt) => (
+                    <li
+                      key={pt}
+                      className="flex gap-2.5 text-sm text-chalk/85 leading-relaxed"
+                    >
+                      <span className="font-mono text-alpine-bright font-bold shrink-0">
+                        +
+                      </span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ─── Band 3: Compare Against Verified Factory Class B Vans + Inquiry Form ─── */}
-        <section className="py-16 px-6 bg-charcoal-900">
-          <div className="max-w-6xl mx-auto space-y-14">
-            {/* Active Marketplace Units (Zero Fake Inventory) */}
-            {matchingListings.length > 0 && (
-              <div>
-                <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400 mb-2">
-                  Live Verified Inventory
-                </p>
-                <h2 className="font-display font-black text-2xl text-sand-100 mb-4">
-                  Active Units &amp; Build Slots Linked to {builder.name}
-                </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {matchingListings.map((item) => (
-                    <Link
-                      key={item.slug}
-                      href={`/for-sale/${item.slug}`}
-                      className="bg-charcoal-800 border border-charcoal-700 hover:border-earth-500 rounded-xl p-5 transition-colors flex items-center justify-between gap-4"
-                    >
-                      <div>
-                        <p className="font-display font-bold text-base text-sand-100">
-                          {item.title}
-                        </p>
-                        <p className="text-xs text-sand-400 mt-0.5">
-                          {item.location.regionLabel} · {item.batterySystemLabel}
-                        </p>
-                      </div>
-                      <span className="font-display font-bold text-sm text-earth-300 shrink-0">
-                        {item.priceLabel} &rarr;
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Compare Against Verified Factory Class B Vans */}
-            <div>
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-                <div>
-                  <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400 mb-2">
-                    Apples-to-Apples Benchmark
-                  </p>
-                  <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100">
-                    {builder.slug === "yozzy-overland"
-                      ? "Explore All 4 Verified Remote Vans Dossiers & Rival Matchups"
-                      : "Compare Against Verified Factory Class B Vans"}
-                  </h2>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {builder.compareMatchups.map((m) => (
-                    <Link
-                      key={m.href}
-                      href={m.href}
-                      className="px-4 py-2.5 rounded-lg bg-earth-600 hover:bg-earth-500 text-sand-100 font-display font-bold text-xs tracking-wider uppercase transition-colors"
-                    >
-                      {m.title} &rarr;
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              <div
-                className={`grid grid-cols-1 gap-5 ${
-                  linkedVans.length === 4
-                    ? "md:grid-cols-2 xl:grid-cols-4"
-                    : "md:grid-cols-3"
-                }`}
+      {/* ─── Band 3: Mid-Page Clipped Scroll Window ─── */}
+      <ClippedScrollWindow
+        imageSrc="/images/heroes/pnw-builders-workshop-hero.webp"
+        imageAlt="Custom camper van workshop opening onto Pacific Northwest mountains"
+        objectPosition="center center"
+        minHeightClassName="min-h-[380px] md:min-h-[440px]"
+      >
+        <div className="max-w-4xl">
+          <div className="inline-flex items-center gap-3 mb-3">
+            <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+            <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
+              02 // Apples-to-Apples Factory Benchmark
+            </span>
+          </div>
+          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-chalk leading-[0.95] mb-4 drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">
+            Stack {builder.name} Against{" "}
+            <span className="text-champagne">Turnkey Factory Baselines.</span>
+          </h2>
+          <div className="flex flex-wrap gap-3 mt-6">
+            {builder.compareMatchups.map((m) => (
+              <Link
+                key={m.href}
+                href={m.href}
+                className="px-5 py-3 rounded-sm bg-signal hover:bg-signal-hover text-chalk font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase transition-colors shadow-lg shadow-black/40"
               >
-                {linkedVans.map(({ van, mp, tel }) => (
+                {m.title} &rarr;
+              </Link>
+            ))}
+          </div>
+        </div>
+      </ClippedScrollWindow>
+
+      {/* ─── Band 4: Daylight Chalk Factory Benchmarks + Basalt Referral Consultation Studio ─── */}
+      <section className="relative z-10 py-16 md:py-22 px-6 bg-chalk text-ink overflow-x-clip">
+        <div className="max-w-7xl mx-auto space-y-16">
+          {matchingListings.length > 0 && (
+            <div>
+              <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink mb-2">
+                Live Verified Inventory
+              </p>
+              <h2 className="font-display font-extrabold uppercase text-3xl text-ink mb-4">
+                Active Units &amp; Build Slots Linked to {builder.name}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {matchingListings.map((item) => (
                   <Link
-                    key={van.id}
-                    href={`/models/${van.id}`}
-                    className="group bg-charcoal-800 border border-charcoal-700 hover:border-earth-500 rounded-xl p-5 flex flex-col justify-between transition-colors"
+                    key={item.slug}
+                    href={`/for-sale/${item.slug}`}
+                    className="bg-stone-card border border-ink/16 hover:border-signal rounded-sm p-5 transition-colors flex items-center justify-between gap-4"
                   >
                     <div>
-                      <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-1">
-                        {van.maker} · {mp.ledger.modelYear}
+                      <p className="font-display font-bold uppercase text-xl text-ink">
+                        {item.title}
                       </p>
-                      <h3 className="font-display font-black text-xl text-sand-100 group-hover:text-earth-300 mb-1">
-                        {van.name}
-                      </h3>
-                      <p className="text-xs text-sand-400 mb-4">{van.msrp}</p>
-
-                      <div className="space-y-2.5 mb-4">
-                        <SpecMeterBar
-                          label="Lithium"
-                          valueText={tel.batteryShort}
-                          numericValue={tel.batteryKwh}
-                          maxValue={17}
-                          tone="forest"
-                          surface="dark"
-                        />
-                        <SpecMeterBar
-                          label="Fresh Water"
-                          valueText={tel.freshShort}
-                          numericValue={tel.freshGal}
-                          maxValue={40}
-                          tone="forest"
-                          surface="dark"
-                        />
-                      </div>
+                      <p className="font-mono text-xs text-ink-muted mt-0.5">
+                        {item.location.regionLabel} · {item.batterySystemLabel}
+                      </p>
                     </div>
-
-                    <span className="font-display font-bold text-xs tracking-wider uppercase text-earth-400 group-hover:text-earth-300 pt-3 border-t border-charcoal-700">
-                      Read Verified Dossier &rarr;
+                    <span className="font-mono font-bold text-sm text-signal-ink shrink-0">
+                      {item.priceLabel} &rarr;
                     </span>
                   </Link>
                 ))}
               </div>
             </div>
+          )}
 
-            {/* Request Build Slot / Local Inventory Intro Form + Founding Partner Claim */}
+          {/* Linked Showroom Rig Cards */}
+          <div>
+            <div className="mb-8">
+              <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink mb-2">
+                03 // Factory Showroom Comparison
+              </p>
+              <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-ink">
+                {builder.slug === "yozzy-overland"
+                  ? "Explore All 4 Verified Remote Vans Dossiers"
+                  : `Factory Rigs Cross-Shopped Against ${builder.name}`}
+              </h2>
+            </div>
+
             <div
-              id="builder-inquiry"
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start scroll-mt-24 pt-6 border-t border-charcoal-700"
+              className={`grid grid-cols-1 gap-6 ${
+                linkedVans.length === 4
+                  ? "md:grid-cols-2"
+                  : "md:grid-cols-2 xl:grid-cols-3"
+              }`}
             >
-              <div className="lg:col-span-5 space-y-4">
-                <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400">
-                  Personal Buyer Assistance
+              {linkedVans.map(({ van, mp, tel }, idx) => (
+                <SideGlideShowcase
+                  key={van.id}
+                  direction={idx % 2 === 0 ? "left" : "right"}
+                  distancePx={44}
+                  className="h-full"
+                >
+                  <ShowroomRigCard
+                    van={van}
+                    content={mp}
+                    telemetry={tel}
+                    surface="light"
+                  />
+                </SideGlideShowcase>
+              ))}
+            </div>
+          </div>
+
+          {/* High-Converting Basalt + Signal Orange Referral Consultation Card */}
+          <div
+            id="builder-inquiry"
+            className="bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-2xl scroll-mt-24"
+          >
+            <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+            <div className="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              <div className="lg:col-span-5 space-y-5">
+                <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
+                  04 // Personal Buyer Assistance
                 </p>
-                <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 leading-tight">
-                  Request a {builder.name} Build-Slot Check or Spec Audit
+                <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-chalk leading-[0.96]">
+                  Request A {builder.name} Build-Slot Check Or Spec Audit.
                 </h2>
-                <p className="text-sm text-sand-300 leading-relaxed">
+                <p className="text-sm sm:text-base text-chalk/80 leading-relaxed">
                   Comparing {builder.name} against a factory AWD Sprinter or
                   wondering how build-only quotes, 20-year RV financing, or
                   12-foot garage clearance shake out? Send a quick note—Mark
                   replies personally from Post Falls, Idaho and can connect you
-                  with the right person or benchmark your build sheet.
+                  with the right shop lead or benchmark your build sheet.
                 </p>
 
-                <div className="bg-charcoal-950 border border-charcoal-700 rounded-xl p-4">
-                  <p className="text-xs text-sand-300 leading-relaxed mb-2">
+                <div className="bg-basalt-deep border border-white/14 rounded-sm p-4">
+                  <p className="text-xs text-chalk/75 leading-relaxed mb-2">
                     Manage inventory or build slots at{" "}
-                    <strong className="text-sand-100">{builder.name}</strong>?
+                    <strong className="text-chalk">{builder.name}</strong>?
                   </p>
                   <Link
                     href="/sell"
-                    className="inline-block font-display font-bold text-xs tracking-wider uppercase text-earth-400 hover:text-earth-300 underline"
+                    className="inline-block font-mono font-semibold text-xs tracking-wider uppercase text-champagne hover:text-chalk underline"
                   >
-                    Work Here? Claim Free Founding Partner Lead Routing &amp; Add
-                    Live Units &rarr;
+                    Claim Free Founding Partner Lead Routing &amp; Add Live
+                    Units &rarr;
                   </Link>
                 </div>
               </div>
@@ -542,8 +565,8 @@ export default async function BuilderDossierPage({
               </div>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </>
   );
 }

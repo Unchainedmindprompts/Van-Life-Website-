@@ -27,6 +27,7 @@ import VanVisualHeader from "@/components/VanVisualHeader";
 import CrossoverTradeoffBanner from "@/components/CrossoverTradeoffBanner";
 import CopySpecReceiptButton from "@/components/CopySpecReceiptButton";
 import { SpecMeterBar } from "@/components/SpecTelemetry";
+import { ClippedScrollWindow, SideGlideShowcase } from "@/components/kinetic";
 
 function makerToOrgKey(maker: string): string {
   return `org:${maker
@@ -127,6 +128,9 @@ export default async function CompareMatchupPage({
     0,
     6
   );
+
+  const primaryGroups = COMPARE_SPEC_GROUPS.slice(0, 2);
+  const secondaryGroups = COMPARE_SPEC_GROUPS.slice(2);
 
   const jsonLd = buildPageGraph([
     {
@@ -242,227 +246,258 @@ export default async function CompareMatchupPage({
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <div className="pt-20 bg-charcoal-900 min-h-screen">
-        {/* ─── Band 1: Hero Verdict & Side-by-Side Scale Visual Cards ─── */}
-        <header className="border-b border-charcoal-700 py-12 md:py-16 px-6 bg-gradient-to-br from-charcoal-950 via-charcoal-900 to-earth-900/20">
-          <div className="max-w-6xl mx-auto">
-            <nav className="flex flex-wrap items-center gap-2 text-xs text-sand-500 mb-6">
-              <Link href="/" className="hover:text-earth-400 transition-colors">
-                Home
-              </Link>
-              <span>/</span>
-              <Link
-                href="/compare"
-                className="hover:text-earth-400 transition-colors"
-              >
-                Compare Vans
-              </Link>
-              <span>/</span>
-              <span className="text-sand-300">
-                {leftName} vs. {rightName}
-              </span>
-            </nav>
+      {/* ─── Band 1: Sculpted Basalt Head-to-Head Crown & Scale Visual Showdown ─── */}
+      <header className="relative z-10 bg-basalt-deep text-chalk border-b border-white/14 pt-28 pb-14 md:pt-34 md:pb-16 px-6 overflow-x-clip">
+        <div className="max-w-7xl mx-auto">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-chalk/70 mb-6"
+          >
+            <Link href="/" className="hover:text-champagne transition-colors">
+              Home
+            </Link>
+            <span className="text-white/30">/</span>
+            <Link
+              href="/compare"
+              className="hover:text-champagne transition-colors"
+            >
+              Compare Vans
+            </Link>
+            <span className="text-white/30">/</span>
+            <span className="text-champagne font-semibold">
+              {leftName} vs. {rightName}
+            </span>
+          </nav>
 
-            <p className="font-display text-earth-400 text-xs font-bold tracking-[0.25em] uppercase mb-3">
+          <div className="inline-flex items-center gap-3 mb-3">
+            <span className="w-[52px] h-[3px] bg-signal" aria-hidden="true" />
+            <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
               {def.eyebrow} · Primary-Source Verified
             </p>
-            <h1 className="font-display font-black text-3xl md:text-5xl text-sand-100 leading-tight mb-4">
-              {leftName} vs. {rightName}
-            </h1>
-            <p className="text-sand-200 text-base md:text-lg leading-relaxed border-l-4 border-earth-600 pl-5 max-w-4xl mb-7">
-              {def.verdictSummary}
-            </p>
+          </div>
 
-            <div className="flex flex-wrap gap-3 mb-10">
-              <Link
-                href={`/compare?vans=${leftVan.id},${rightVan.id}`}
-                className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors"
-              >
-                Open Interactive 3-Rig Matrix &amp; Payment Calc &rarr;
-              </Link>
-              <CopySpecReceiptButton
-                receiptText={receiptText}
-                label="Copy Matchup Spec Receipt"
-              />
-              <Link
-                href={`/systems/payload-calculator?model=${leftVan.id}`}
-                className="px-4 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 hover:border-earth-500 text-sand-200 rounded-lg transition-colors"
-              >
-                Payload &amp; Water Weight Calc
-              </Link>
-            </div>
+          <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl md:text-6xl text-chalk leading-[0.94] tracking-tight mb-5">
+            {leftName} <span className="text-champagne">vs.</span> {rightName}
+          </h1>
 
-            {/* Side-by-Side Visual Elevation & Telemetry Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {[
-                {
-                  profile: leftProfile,
-                  telemetry: leftTelemetry,
-                  displayName: leftName,
-                },
-                {
-                  profile: rightProfile,
-                  telemetry: rightTelemetry,
-                  displayName: rightName,
-                },
-              ].map(({ profile, telemetry, displayName }) => (
-                <div
-                  key={profile.van.id}
-                  className="bg-charcoal-950/90 border border-charcoal-700 rounded-2xl p-5 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span
-                        className={`font-display text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded border ${
-                          profile.van.vehicleType === "crossover-truck"
-                            ? "bg-earth-900/50 border-earth-500 text-earth-300"
-                            : "bg-charcoal-800 border-charcoal-600 text-sand-300"
-                        }`}
-                      >
-                        {VEHICLE_TYPE_SHORT_LABELS[profile.van.vehicleType]}
-                      </span>
-                      <span className="font-display font-bold text-sm text-earth-300">
-                        {profile.van.priceRange}
-                      </span>
+          <p className="text-chalk/90 text-base md:text-lg leading-relaxed border-l-[3px] border-signal pl-5 max-w-4xl mb-8">
+            {def.verdictSummary}
+          </p>
+
+          <div className="flex flex-wrap gap-3 mb-10">
+            <Link
+              href={`/compare?vans=${leftVan.id},${rightVan.id}`}
+              className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg shadow-black/40"
+            >
+              Open Interactive 3-Rig Matrix &amp; Payment Calc &rarr;
+            </Link>
+            <CopySpecReceiptButton
+              receiptText={receiptText}
+              label="Copy Matchup Spec Receipt"
+            />
+            <Link
+              href={`/systems/payload-calculator?model=${leftVan.id}`}
+              className="px-4 py-3 text-xs font-display font-bold tracking-[0.15em] uppercase bg-basalt hover:bg-basalt-mid border border-white/20 hover:border-champagne text-chalk rounded-sm transition-colors"
+            >
+              Payload &amp; Water Weight Calc
+            </Link>
+          </div>
+
+          {/* Side-by-Side Monolith Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              {
+                profile: leftProfile,
+                telemetry: leftTelemetry,
+                displayName: leftName,
+                dir: "left" as const,
+              },
+              {
+                profile: rightProfile,
+                telemetry: rightTelemetry,
+                displayName: rightName,
+                dir: "right" as const,
+              },
+            ].map(({ profile, telemetry, displayName, dir }) => (
+              <SideGlideShowcase
+                key={profile.van.id}
+                direction={dir}
+                distancePx={48}
+                className="h-full"
+              >
+                <div className="bg-basalt border border-white/15 rounded-sm overflow-hidden flex flex-col justify-between h-full shadow-2xl">
+                  <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+                  <div className="p-5 sm:p-6 flex flex-col justify-between flex-1">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span
+                          className={`font-mono text-[10px] font-semibold tracking-[0.18em] uppercase px-2.5 py-0.5 border ${
+                            profile.van.vehicleType === "crossover-truck"
+                              ? "bg-signal/15 border-signal text-champagne"
+                              : "bg-basalt-deep border-white/16 text-chalk/85"
+                          }`}
+                        >
+                          {VEHICLE_TYPE_SHORT_LABELS[profile.van.vehicleType]}
+                        </span>
+                        <span className="font-mono font-bold text-base text-champagne">
+                          {profile.van.priceRange}
+                        </span>
+                      </div>
+                      <h2 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-chalk mb-1">
+                        <Link
+                          href={`/models/${profile.van.id}`}
+                          className="hover:text-champagne transition-colors"
+                        >
+                          {displayName}
+                        </Link>
+                      </h2>
+                      <p className="font-mono text-xs text-chalk/65 mb-4">
+                        {profile.van.chassis} · {profile.van.drive}
+                      </p>
+
+                      <VanVisualHeader
+                        modelId={profile.van.id}
+                        fallbackChassis={profile.van.chassis}
+                        aspect="16/10"
+                        showCaption
+                        className="rounded-xs overflow-hidden border border-white/12 mb-4"
+                      />
                     </div>
-                    <h2 className="font-display font-black text-xl text-sand-100 mb-1">
-                      <Link
-                        href={`/models/${profile.van.id}`}
-                        className="hover:text-earth-300 transition-colors"
-                      >
-                        {displayName}
-                      </Link>
-                    </h2>
-                    <p className="text-xs text-sand-400 mb-4">
-                      {profile.van.chassis} · {profile.van.drive}
-                    </p>
 
-                    <VanVisualHeader
-                      modelId={profile.van.id}
-                      fallbackChassis={profile.van.chassis}
-                      aspect="16/10"
-                      showCaption
-                      className="rounded-xl overflow-hidden mb-4"
-                    />
-                  </div>
-
-                  <div className="pt-3 border-t border-charcoal-800 space-y-2.5">
-                    <SpecMeterBar
-                      label="Base Price"
-                      icon="price"
-                      valueText={profile.van.priceRange}
-                      numericValue={telemetry.priceUsd}
-                      maxValue={maxPriceAxis}
-                      tone="earth"
-                      surface="dark"
-                    />
-                    <SpecMeterBar
-                      label="House Power"
-                      icon="power"
-                      valueText={telemetry.batteryShort}
-                      numericValue={telemetry.batteryKwh}
-                      maxValue={17}
-                      tone="forest"
-                      surface="dark"
-                    />
-                    <SpecMeterBar
-                      label="Fresh Water"
-                      icon="water"
-                      valueText={telemetry.freshShort}
-                      numericValue={telemetry.freshGal}
-                      maxValue={maxWaterAxis}
-                      tone="forest"
-                      surface="dark"
-                    />
-                    <div className="pt-2 flex items-center justify-between text-xs">
-                      <Link
-                        href={`/models/${profile.van.id}`}
-                        className="font-display font-bold uppercase tracking-wider text-earth-400 hover:text-earth-300"
-                      >
-                        Full {profile.van.name} Dossier &rarr;
-                      </Link>
-                      <Link
-                        href={`/systems/payload-calculator?model=${profile.van.id}`}
-                        className="text-sand-400 hover:text-sand-200 underline"
-                      >
-                        Check Payload
-                      </Link>
+                    <div className="pt-4 border-t border-white/12 space-y-2.5">
+                      <SpecMeterBar
+                        label="Base Price"
+                        icon="price"
+                        valueText={profile.van.priceRange}
+                        numericValue={telemetry.priceUsd}
+                        maxValue={maxPriceAxis}
+                        tone="earth"
+                        surface="dark"
+                      />
+                      <SpecMeterBar
+                        label="House Power"
+                        icon="power"
+                        valueText={telemetry.batteryShort}
+                        numericValue={telemetry.batteryKwh}
+                        maxValue={17}
+                        tone="forest"
+                        surface="dark"
+                      />
+                      <SpecMeterBar
+                        label="Fresh Water"
+                        icon="water"
+                        valueText={telemetry.freshShort}
+                        numericValue={telemetry.freshGal}
+                        maxValue={maxWaterAxis}
+                        tone="forest"
+                        surface="dark"
+                      />
+                      <div className="pt-2 flex items-center justify-between text-xs">
+                        <Link
+                          href={`/models/${profile.van.id}`}
+                          className="font-display font-bold uppercase tracking-[0.15em] text-champagne hover:text-chalk"
+                        >
+                          Full {profile.van.name} Dossier &rarr;
+                        </Link>
+                        <Link
+                          href={`/systems/payload-calculator?model=${profile.van.id}`}
+                          className="font-mono text-chalk/65 hover:text-champagne underline"
+                        >
+                          Check Payload
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
+              </SideGlideShowcase>
+            ))}
           </div>
-        </header>
+        </div>
+      </header>
 
-        {hasCrossover && (
-          <CrossoverTradeoffBanner
-            context="compare"
-            requires14FtDoor={
-              leftVan.id === "storyteller-gxv-hilt" ||
-              rightVan.id === "storyteller-gxv-hilt"
-            }
-          />
-        )}
+      {hasCrossover && (
+        <CrossoverTradeoffBanner
+          context="compare"
+          requires14FtDoor={
+            leftVan.id === "storyteller-gxv-hilt" ||
+            rightVan.id === "storyteller-gxv-hilt"
+          }
+        />
+      )}
 
-        {/* ─── Band 2: 4 Computed Delta Verdict Cards & Buyer Decision Split ─── */}
-        <section className="bg-sand-100 text-charcoal-950 border-b border-sand-300 py-14 px-6">
-          <div className="max-w-6xl mx-auto">
-            <p className="font-display font-bold text-xs tracking-[0.25em] uppercase text-earth-800 mb-2">
-              Verified Spec Deltas
+      {/* ─── Band 2: Daylight Chalk — 4 Computed Delta Verdict Cards & Decision Split ─── */}
+      <section className="relative z-10 bg-chalk text-ink border-b border-ink/14 py-16 md:py-22 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="inline-flex items-center gap-3 mb-3">
+            <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+            <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
+              01 // Verified Spec Deltas
             </p>
-            <h2 className="font-display font-black text-2xl md:text-3xl text-charcoal-950 mb-6">
-              Four Numbers That Decide {leftName} vs. {rightName}
-            </h2>
+          </div>
+          <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-ink leading-[0.96] mb-7">
+            Four Numbers That Decide {leftName} vs. {rightName}.
+          </h2>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-              {deltas.map((d) => (
-                <div
-                  key={d.label}
-                  className="bg-white border border-sand-300 rounded-xl p-5 shadow-2xs"
-                >
-                  <p className="font-display font-bold text-[10px] tracking-[0.2em] uppercase text-earth-800 mb-1.5">
-                    {d.label}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+            {deltas.map((d, idx) => (
+              <div
+                key={d.label}
+                className="bg-stone-card border border-ink/15 rounded-sm overflow-hidden shadow-2xs"
+              >
+                <div className="h-[3px] w-12 bg-signal" aria-hidden="true" />
+                <div className="p-5">
+                  <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-1.5">
+                    0{idx + 1} / {d.label}
                   </p>
-                  <p className="font-display font-black text-base text-charcoal-950 leading-snug mb-2">
+                  <p className="font-display font-extrabold uppercase text-xl text-ink leading-tight mb-2">
                     {d.headline}
                   </p>
-                  <p className="text-xs text-charcoal-700 leading-relaxed">
+                  <p className="text-xs text-ink-muted leading-relaxed">
                     {d.detail}
                   </p>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-white border border-sand-300 rounded-2xl p-6 shadow-2xs">
-                <p className="font-display font-bold text-xs tracking-wider uppercase text-earth-800 mb-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+            <div className="bg-stone-card border border-ink/15 rounded-sm overflow-hidden shadow-xs">
+              <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+              <div className="p-6">
+                <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-signal-ink mb-3">
                   Choose {leftName} ({leftVan.priceRange}) When
                 </p>
-                <ul className="space-y-2.5">
+                <ul className="space-y-3">
                   {def.chooseLeftWhen.map((item, i) => (
                     <li
                       key={i}
-                      className="flex gap-2.5 text-sm text-charcoal-800 leading-relaxed"
+                      className="flex gap-2.5 text-sm text-ink leading-relaxed"
                     >
-                      <span className="font-bold text-earth-700 shrink-0">+</span>
+                      <span className="font-mono font-bold text-alpine shrink-0">
+                        +
+                      </span>
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
+            </div>
 
-              <div className="bg-white border border-sand-300 rounded-2xl p-6 shadow-2xs">
-                <p className="font-display font-bold text-xs tracking-wider uppercase text-earth-800 mb-2">
+            <div className="bg-stone-card border border-ink/15 rounded-sm overflow-hidden shadow-xs">
+              <div className="h-[3px] w-full bg-basalt" aria-hidden="true" />
+              <div className="p-6">
+                <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-ink mb-3">
                   Choose {rightName} ({rightVan.priceRange}) When
                 </p>
-                <ul className="space-y-2.5">
+                <ul className="space-y-3">
                   {def.chooseRightWhen.map((item, i) => (
                     <li
                       key={i}
-                      className="flex gap-2.5 text-sm text-charcoal-800 leading-relaxed"
+                      className="flex gap-2.5 text-sm text-ink leading-relaxed"
                     >
-                      <span className="font-bold text-earth-700 shrink-0">+</span>
+                      <span className="font-mono font-bold text-alpine shrink-0">
+                        +
+                      </span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -470,225 +505,307 @@ export default async function CompareMatchupPage({
               </div>
             </div>
           </div>
-        </section>
 
-        {/* ─── Band 3: Complete Line-by-Line Manufacturer Specification Matrix ─── */}
-        <section className="py-14 px-6 border-b border-charcoal-700">
-          <div className="max-w-6xl mx-auto">
-            <p className="font-display font-bold text-xs tracking-[0.25em] uppercase text-earth-400 mb-2">
-              Line-by-Line Fact Ledger
-            </p>
-            <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-3">
-              {leftName} vs. {rightName} Full Specification Table
+          {/* ─── Alpine Stone Head-to-Head Specification Matrix + Progressive <details> Drawers ─── */}
+          <div>
+            <div className="inline-flex items-center gap-3 mb-3">
+              <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+              <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
+                02 // Line-by-Line Fact Ledger
+              </p>
+            </div>
+            <h2 className="font-display font-extrabold uppercase text-3xl md:text-4xl text-ink mb-3">
+              {leftName} vs. {rightName} Specification Table
             </h2>
-            <p className="text-sm text-sand-400 mb-8 max-w-3xl">
+            <p className="text-sm text-ink-muted mb-8 max-w-3xl">
               Every specification below comes directly from our primary-source
-              fact ledgers. Where a manufacturer omits a measurement from
-              published spec sheets, we state that explicitly rather than
-              guessing.
+              fact ledgers. Differences are highlighted automatically; secondary
+              dimension groups open on demand below.
             </p>
 
-            <div className="space-y-8">
-              {COMPARE_SPEC_GROUPS.map((group) => (
-                <div
+            <div className="space-y-6">
+              {primaryGroups.map((group) => (
+                <MatchupGroupTable
                   key={group.id}
-                  className="rounded-2xl border border-charcoal-700 overflow-hidden bg-charcoal-950/60"
+                  group={group}
+                  leftName={leftName}
+                  rightName={rightName}
+                  leftProfile={leftProfile}
+                  rightProfile={rightProfile}
+                />
+              ))}
+
+              {secondaryGroups.map((group) => (
+                <details
+                  key={group.id}
+                  className="cockpit-drawer rounded-sm border border-ink/16 overflow-hidden bg-stone-card shadow-2xs"
                 >
-                  <div className="bg-charcoal-800 px-5 py-3.5 border-b border-charcoal-700">
-                    <h3 className="font-display font-bold text-xs tracking-[0.2em] uppercase text-earth-300">
-                      {group.title}
-                    </h3>
-                  </div>
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[640px] text-sm">
-                      <thead>
-                        <tr className="border-b border-charcoal-800 bg-charcoal-900/70">
-                          <th className="text-left py-3 px-5 w-1/4 font-display text-[10px] font-bold tracking-widest uppercase text-sand-400">
-                            Specification
-                          </th>
-                          <th className="text-left py-3 px-5 w-[37.5%] font-display text-xs font-bold text-sand-100">
-                            {leftName}
-                          </th>
-                          <th className="text-left py-3 px-5 w-[37.5%] font-display text-xs font-bold text-sand-100">
-                            {rightName}
-                          </th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-charcoal-800">
-                        {group.rows.map((row) => {
-                          const lSpec = leftProfile.specs[row.key];
-                          const rSpec = rightProfile.specs[row.key];
-                          const isDiff = lSpec.text !== rSpec.text;
-                          return (
-                            <tr
-                              key={row.key}
-                              className={
-                                isDiff
-                                  ? "bg-charcoal-900/40"
-                                  : "bg-charcoal-950/40"
-                              }
-                            >
-                              <td className="py-3.5 px-5 text-sand-400 font-medium align-top">
-                                {row.label}
-                              </td>
-                              <td className="py-3.5 px-5 align-top">
-                                <span
-                                  className={
-                                    lSpec.unpublished
-                                      ? "text-sand-500 italic"
-                                      : "text-sand-100 font-medium"
-                                  }
-                                >
-                                  {lSpec.text}
-                                </span>
-                                {lSpec.subtext && (
-                                  <span className="block text-xs text-sand-400 mt-1 leading-relaxed">
-                                    {lSpec.subtext}
-                                  </span>
-                                )}
-                              </td>
-                              <td className="py-3.5 px-5 align-top">
-                                <span
-                                  className={
-                                    rSpec.unpublished
-                                      ? "text-sand-500 italic"
-                                      : "text-sand-100 font-medium"
-                                  }
-                                >
-                                  {rSpec.text}
-                                </span>
-                                {rSpec.subtext && (
-                                  <span className="block text-xs text-sand-400 mt-1 leading-relaxed">
-                                    {rSpec.subtext}
-                                  </span>
-                                )}
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
+                  <summary className="cursor-pointer select-none bg-basalt text-chalk px-5 py-4 flex items-center justify-between gap-3">
+                    <span className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne">
+                      Open {group.title} ({group.rows.length} Verified Rows)
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="cockpit-plus inline-block font-mono text-xl leading-none text-signal transition-transform duration-200"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <MatchupGroupTable
+                    group={group}
+                    leftName={leftName}
+                    rightName={rightName}
+                    leftProfile={leftProfile}
+                    rightProfile={rightProfile}
+                    hideHeaderBar
+                  />
+                </details>
               ))}
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ─── Band 4: Strengths, Trade-Offs, FAQs & Related Matchups ─── */}
-        <section className="py-14 px-6">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-6">
-              Honest Trade-Offs to Weigh Before Ordering
+      {/* ─── Band 3: Mid-Page Clipped Scroll Window ─── */}
+      <ClippedScrollWindow
+        imageSrc="/images/heroes/sprinter-sonoran-saguaro-hero.webp"
+        imageAlt="Overland camper van camped in the Sonoran Desert beside giant Saguaro cacti"
+        objectPosition="center 56%"
+        minHeightClassName="min-h-[380px] md:min-h-[450px]"
+      >
+        <div className="max-w-4xl">
+          <div className="inline-flex items-center gap-3 mb-3">
+            <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+            <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
+              03 // Add A Third Contender &amp; Run Loan Math
+            </span>
+          </div>
+          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-chalk leading-[0.95] mb-4 drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">
+            Want A Third Rig Next To {leftVan.name} &amp;{" "}
+            <span className="text-champagne">{rightVan.name}?</span>
+          </h2>
+          <p className="text-chalk/90 text-base sm:text-lg leading-relaxed max-w-2xl mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+            Load this exact pair inside our interactive 3-rig workbench to add
+            any of our 27 verified Class B vans or 4x4 crossovers and calculate
+            monthly payments.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={`/compare?vans=${leftVan.id},${rightVan.id}`}
+              className="px-6 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-xl shadow-black/40"
+            >
+              Open In 3-Rig Workbench &rarr;
+            </Link>
+            <Link
+              href="/find-my-van"
+              className="px-6 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-basalt-deep/85 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm backdrop-blur-xs transition-colors"
+            >
+              Take 8-Question Match Quiz
+            </Link>
+          </div>
+        </div>
+      </ClippedScrollWindow>
+
+      {/* ─── Band 4: Daylight Chalk Trade-Offs, FAQs & Related Matchups ─── */}
+      <section className="relative z-10 py-16 md:py-22 px-6 bg-chalk text-ink">
+        <div className="max-w-5xl mx-auto space-y-14">
+          <div>
+            <h2 className="font-display font-extrabold uppercase text-3xl md:text-4xl text-ink mb-6">
+              Honest Trade-Offs To Weigh Before Ordering
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
                 { van: leftVan, displayName: leftName },
                 { van: rightVan, displayName: rightName },
               ].map(({ van, displayName }) => (
                 <div
                   key={van.id}
-                  className="bg-charcoal-800 border border-charcoal-700 rounded-xl p-6"
+                  className="bg-basalt text-chalk border border-white/15 rounded-sm overflow-hidden shadow-xl"
                 >
-                  <h3 className="font-display font-bold text-base text-sand-100 mb-3">
-                    {displayName} Compromises
-                  </h3>
-                  <ul className="space-y-2.5 mb-4">
-                    {van.considerations.map((c, idx) => (
-                      <li
-                        key={idx}
-                        className="flex gap-2.5 text-sm text-sand-300 leading-relaxed"
-                      >
-                        <span className="text-sand-500 shrink-0">&ndash;</span>
-                        <span>{c}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href={van.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-display font-bold uppercase tracking-wider text-earth-400 hover:text-earth-300 underline"
-                  >
-                    Official {van.maker} Spec Page ↗
-                  </a>
+                  <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+                  <div className="p-6">
+                    <h3 className="font-display font-extrabold uppercase text-2xl text-chalk mb-3">
+                      {displayName} Compromises
+                    </h3>
+                    <ul className="space-y-2.5 mb-5">
+                      {van.considerations.map((c, idx) => (
+                        <li
+                          key={idx}
+                          className="flex gap-2.5 text-sm text-chalk/85 leading-relaxed"
+                        >
+                          <span className="font-mono text-signal font-bold shrink-0">
+                            &ndash;
+                          </span>
+                          <span>{c}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <a
+                      href={van.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-xs font-semibold uppercase tracking-wider text-champagne hover:text-chalk underline"
+                    >
+                      Official {van.maker} Spec Page ↗
+                    </a>
+                  </div>
                 </div>
               ))}
             </div>
+          </div>
 
-            <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-6">
+          <div>
+            <h2 className="font-display font-extrabold uppercase text-3xl md:text-4xl text-ink mb-6">
               Frequently Asked Questions
             </h2>
-            <div className="space-y-4 mb-14">
+            <div className="space-y-4">
               {faqs.map((faq, i) => (
                 <div
                   key={i}
-                  className="bg-charcoal-800 border border-charcoal-700 rounded-xl p-5"
+                  className="bg-stone-card border border-ink/15 rounded-sm p-6 shadow-2xs"
                 >
-                  <h3 className="font-display font-bold text-base text-sand-100 mb-2">
+                  <h3 className="font-display font-bold text-xl text-ink mb-2">
                     {faq.question}
                   </h3>
-                  <p className="text-sand-300 text-sm leading-relaxed">
+                  <p className="text-ink-muted text-sm sm:text-base leading-relaxed">
                     {faq.answer}
                   </p>
                 </div>
               ))}
             </div>
+          </div>
 
-            {/* Add a 3rd Rig CTA + More Head-to-Head Dossiers */}
-            <div className="bg-charcoal-950 border border-earth-700/60 rounded-2xl p-6 mb-12">
-              <p className="font-display font-bold text-xs tracking-[0.2em] uppercase text-earth-400 mb-2">
-                Add a Third Contender or Run 20-Year RV Payment Math
-              </p>
-              <h3 className="font-display font-black text-xl text-sand-100 mb-2">
-                Want to put a 3rd model next to {leftVan.name} and{" "}
-                {rightVan.name}?
-              </h3>
-              <p className="text-sand-300 text-sm mb-4">
-                Open this pair inside our interactive 3-rig workbench to add any
-                of our 27 verified Class B vans or 4x4 crossovers and calculate
-                true monthly cost after suspension and lithium upfits.
-              </p>
-              <div className="flex flex-wrap gap-3">
+          <div>
+            <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink mb-4">
+              More Verified Head-to-Head Dossiers
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              {siblingMatchups.map((m) => (
                 <Link
-                  href={`/compare?vans=${leftVan.id},${rightVan.id}`}
-                  className="inline-block px-6 py-3 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors"
+                  key={m.slug}
+                  href={`/compare/${m.slug}`}
+                  className="group bg-stone-card border border-ink/14 hover:border-signal rounded-sm overflow-hidden transition-all flex flex-col justify-between shadow-2xs"
                 >
-                  Open in 3-Rig Workbench &rarr;
-                </Link>
-                <Link
-                  href="/find-my-van"
-                  className="inline-block px-6 py-3 font-display font-bold text-xs tracking-wider uppercase border border-charcoal-600 hover:border-earth-500 text-sand-200 hover:text-earth-300 rounded-lg transition-colors"
-                >
-                  Take the 8-Question Match Quiz
-                </Link>
-              </div>
-            </div>
-
-            <div>
-              <h2 className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-400 mb-4">
-                More Verified Head-to-Head Dossiers
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                {siblingMatchups.map((m) => (
-                  <Link
-                    key={m.slug}
-                    href={`/compare/${m.slug}`}
-                    className="bg-charcoal-800 border border-charcoal-700 hover:border-earth-500 rounded-xl p-4 transition-colors flex flex-col justify-between"
-                  >
-                    <span className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-1.5">
+                  <div
+                    aria-hidden="true"
+                    className="h-[3px] w-10 group-hover:w-full bg-signal transition-all duration-500"
+                  />
+                  <div className="p-4">
+                    <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-1.5">
                       {m.eyebrow}
                     </span>
-                    <span className="font-display font-bold text-sm text-sand-100 leading-snug">
+                    <span className="font-display font-bold uppercase text-lg text-ink group-hover:text-signal-ink leading-snug">
                       {m.shortLabel} &rarr;
                     </span>
-                  </Link>
-                ))}
-              </div>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </>
+  );
+}
+
+function MatchupGroupTable({
+  group,
+  leftName,
+  rightName,
+  leftProfile,
+  rightProfile,
+  hideHeaderBar = false,
+}: {
+  group: (typeof COMPARE_SPEC_GROUPS)[number];
+  leftName: string;
+  rightName: string;
+  leftProfile: NonNullable<ReturnType<typeof buildMatchupAnalysis>>["leftProfile"];
+  rightProfile: NonNullable<
+    ReturnType<typeof buildMatchupAnalysis>
+  >["rightProfile"];
+  hideHeaderBar?: boolean;
+}) {
+  return (
+    <div
+      className={
+        hideHeaderBar
+          ? ""
+          : "rounded-sm border border-ink/16 overflow-hidden bg-stone-card shadow-xs"
+      }
+    >
+      {!hideHeaderBar && (
+        <div className="bg-basalt text-chalk px-5 py-3.5">
+          <h3 className="font-mono font-semibold text-xs tracking-[0.2em] uppercase text-champagne">
+            {group.title}
+          </h3>
+        </div>
+      )}
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[640px] text-sm">
+          <thead>
+            <tr className="border-b border-ink/14 bg-chalk">
+              <th className="text-left py-3 px-5 w-1/4 font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink-muted">
+                Specification
+              </th>
+              <th className="text-left py-3 px-5 w-[37.5%] font-display font-extrabold uppercase text-base text-ink">
+                {leftName}
+              </th>
+              <th className="text-left py-3 px-5 w-[37.5%] font-display font-extrabold uppercase text-base text-ink">
+                {rightName}
+              </th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-ink/10">
+            {group.rows.map((row) => {
+              const lSpec = leftProfile.specs[row.key];
+              const rSpec = rightProfile.specs[row.key];
+              const isDiff = lSpec.text !== rSpec.text;
+              return (
+                <tr
+                  key={row.key}
+                  className={isDiff ? "bg-stone-card" : "bg-chalk/55"}
+                >
+                  <td className="py-3.5 px-5 font-mono text-xs text-ink-muted font-medium align-top">
+                    {row.label}
+                  </td>
+                  <td className="py-3.5 px-5 align-top">
+                    <span
+                      className={
+                        lSpec.unpublished
+                          ? "text-ink-muted italic"
+                          : "text-ink font-semibold"
+                      }
+                    >
+                      {lSpec.text}
+                    </span>
+                    {lSpec.subtext && (
+                      <span className="block text-xs text-ink-muted mt-1 leading-relaxed">
+                        {lSpec.subtext}
+                      </span>
+                    )}
+                  </td>
+                  <td className="py-3.5 px-5 align-top">
+                    <span
+                      className={
+                        rSpec.unpublished
+                          ? "text-ink-muted italic"
+                          : "text-ink font-semibold"
+                      }
+                    >
+                      {rSpec.text}
+                    </span>
+                    {rSpec.subtext && (
+                      <span className="block text-xs text-ink-muted mt-1 leading-relaxed">
+                        {rSpec.subtext}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }

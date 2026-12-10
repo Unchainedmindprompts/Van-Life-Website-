@@ -78,7 +78,7 @@ export default function BlogPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <div className="pt-20 bg-charcoal-900 min-h-screen">
+      <div className="bg-basalt-deep min-h-screen">
         <PageHeroBanner
           breadcrumbLabel="Articles"
           eyebrow="Starry Van Field Guides"
@@ -88,39 +88,63 @@ export default function BlogPage() {
           imageAlt="Two modern high-roof Class B camper vans with warm cabin lighting parked at a Pacific Northwest mountain overlook at dusk"
           objectPosition="center center"
           textSide="left"
-        />
+        >
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/find-my-van"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-signal hover:bg-signal-hover text-white rounded-lg transition-colors shadow-lg shadow-black/35"
+            >
+              Find Your Rig in 60 Seconds &rarr;
+            </Link>
+            <Link
+              href="/compare"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-basalt/90 hover:bg-basalt-mid border border-white/25 text-chalk rounded-lg transition-colors backdrop-blur-xs"
+            >
+              Open Side-by-Side Spec Matrix &rarr;
+            </Link>
+          </div>
+        </PageHeroBanner>
 
-        {/* Interactive Category Filter + 27-Post Grid */}
+        {/* Interactive Category Filter + 27-Post Daylight Magazine Grid */}
         <Suspense
           fallback={
-            <div className="py-12 px-6 max-w-7xl mx-auto text-sand-300 text-sm">
-              Loading articles…
+            <div className="py-12 px-6 bg-chalk text-ink max-w-7xl mx-auto font-mono text-sm">
+              Loading field guides…
             </div>
           }
         >
           <BlogBrowser posts={posts} categories={categories} />
         </Suspense>
 
-        {/* Compare CTA Strip */}
-        <section className="py-16 px-6 bg-charcoal-950 border-t border-charcoal-700">
-          <div className="max-w-3xl mx-auto text-center">
-            <p className="font-display text-earth-400 text-xs font-bold tracking-[0.3em] uppercase mb-4">
+        {/* Basalt Showroom Finale Strip */}
+        <section className="py-20 px-6 bg-basalt-deep text-chalk border-t border-white/12">
+          <div className="max-w-4xl mx-auto relative overflow-hidden rounded-2xl bg-basalt border border-white/15 p-8 sm:p-12 text-center shadow-2xl">
+            <div className="absolute top-0 inset-x-0 h-[3px] bg-signal" />
+            <p className="font-mono text-champagne text-xs font-semibold tracking-[0.26em] uppercase mb-3">
               Ready to Compare Numbers?
             </p>
-            <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-4">
-              Put your top Class B contenders side by side.
+            <h2 className="font-display font-black text-3xl md:text-5xl uppercase tracking-tight text-chalk leading-none mb-4">
+              Put Your Top Class B &amp; 4x4 Contenders Side by Side.
             </h2>
-            <p className="text-sand-300 mb-8">
-              Compare 2 or 3 vans across verified starting prices, fresh and
+            <p className="text-chalk/75 max-w-2xl mx-auto mb-8 text-sm sm:text-base leading-relaxed">
+              Compare 2 or 3 rigs across verified starting prices, fresh and
               gray water tanks, toilet setups, lithium battery kWh, and winter
               equipment.
             </p>
-            <Link
-              href="/compare"
-              className="inline-block px-8 py-4 font-display font-bold text-sm tracking-widest uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
-            >
-              Open Side-by-Side Spec Engine
-            </Link>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link
+                href="/compare"
+                className="inline-block px-7 py-4 font-display font-bold text-xs tracking-widest uppercase bg-signal hover:bg-signal-hover text-white rounded-lg transition-colors"
+              >
+                Open Side-by-Side Spec Engine &rarr;
+              </Link>
+              <Link
+                href="/builders"
+                className="inline-block px-7 py-4 font-display font-bold text-xs tracking-widest uppercase border border-white/25 hover:border-signal text-chalk rounded-lg transition-colors"
+              >
+                Explore Custom Builders
+              </Link>
+            </div>
           </div>
         </section>
       </div>

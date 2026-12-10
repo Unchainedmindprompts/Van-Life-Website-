@@ -11,6 +11,7 @@ import {
 } from "@/lib/schema";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import BuildersDirectory from "@/components/BuildersDirectory";
+import { ClippedScrollWindow } from "@/components/kinetic";
 
 const PAGE_TITLE =
   "Pacific Northwest Custom Camper Van Builders & Outfitters (ID, WA, OR) | Starry Van";
@@ -85,153 +86,233 @@ export default function BuildersHubPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <div className="pt-20 bg-charcoal-900 min-h-screen">
-        <PageHeroBanner
-          breadcrumbLabel="PNW Builders & Outfitters"
-          eyebrow="Idaho · Washington · Oregon Custom Directory"
-          title="Pacific Northwest Custom Van Builders & Outfitters—Audited Side by Side."
-          subtitle={
-            <p>
-              Custom shops quote conversions without the van, mix{" "}
-              <strong className="text-sand-100">amp-hours with kilowatt-hours</strong>,
-              and rarely publish roof clearance. We audited{" "}
-              <strong className="text-sand-100">
-                {BUILDERS.length} verified builders and specialty outfitters
-              </strong>{" "}
-              across North Idaho, Boise, Seattle, Bellingham, Portland, and Bend
-              so you can compare regional craftsmanship directly against our{" "}
-              {vans.length} factory Class B baselines.
-            </p>
-          }
-          imageSrc="/images/heroes/pnw-builders-workshop-hero.webp"
-          imageAlt={HERO_ALT}
-          objectPosition="center center"
-          textSide="left"
-          unoptimized
-        >
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/compare"
-              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950/80 hover:bg-charcoal-800 border border-sand-200/45 text-sand-100 rounded-lg transition-colors backdrop-blur-xs"
-            >
-              Compare {vans.length} Factory Vans &rarr;
-            </Link>
-            <Link
-              href="/sell"
-              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors shadow-lg shadow-black/35"
-            >
-              Builder? List Open Slots Free &rarr;
-            </Link>
-          </div>
-        </PageHeroBanner>
+      <PageHeroBanner
+        breadcrumbLabel="PNW Builders & Outfitters"
+        eyebrow="01 // Idaho · Washington · Oregon Atelier Directory"
+        title="Custom Van & Overland Builders—Audited Side By Side."
+        subtitle={
+          <p>
+            Custom shops quote conversions without the van, mix{" "}
+            <strong className="text-chalk">
+              amp-hours with kilowatt-hours
+            </strong>
+            , and rarely publish roof clearance. We audited{" "}
+            <strong className="text-chalk">
+              {BUILDERS.length} verified builders and specialty outfitters
+            </strong>{" "}
+            across North Idaho, Boise, Seattle, Bellingham, Portland, and Bend
+            against our {vans.length} factory Class B and 4x4 baselines.
+          </p>
+        }
+        imageSrc="/images/heroes/pnw-builders-workshop-hero.webp"
+        imageAlt={HERO_ALT}
+        objectPosition="center center"
+        textSide="left"
+        unoptimized
+      >
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/compare"
+            className="px-5 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep/80 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm transition-colors backdrop-blur-xs"
+          >
+            Compare {vans.length} Factory Rigs &rarr;
+          </Link>
+          <Link
+            href="/sell"
+            className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg shadow-black/40"
+          >
+            Builder? List Open Slots Free &rarr;
+          </Link>
+        </div>
+      </PageHeroBanner>
 
-        {/* Warm Sunlit Sand Filterable Directory */}
-        <BuildersDirectory builders={BUILDERS} />
+      {/* ─── Band 2: Daylight Desert Chalk Atelier Showroom + Basalt Command Bar ─── */}
+      <BuildersDirectory builders={BUILDERS} />
 
-        {/* Dark Technical Band: 4 Questions Every Custom-Van Buyer Must Ask */}
-        <section className="py-16 px-6 bg-charcoal-950 border-b border-charcoal-700">
-          <div className="max-w-7xl mx-auto">
-            <div className="max-w-3xl mb-10">
-              <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400 mb-2">
-                Owner&apos;s Custom-Shop Audit Framework
-              </p>
-              <h2 className="font-display font-black text-2xl md:text-4xl text-sand-100 leading-tight mb-3">
-                How to Compare a Custom Shop Quote Against a Factory Class B
-              </h2>
-              <p className="text-sand-300 text-sm md:text-base leading-relaxed">
-                As an owner of a custom-built Sprinter 170 EXT Sportsmobile in
-                Post Falls, Idaho, here are the four apples-to-apples checks to
-                run before wiring a build-slot deposit.
-              </p>
+      {/* ─── Band 3: Mid-Page Clipped Panoramic Scroll Window ─── */}
+      <ClippedScrollWindow
+        imageSrc="/images/heroes/sportsmobile-canyon-hero-4k.webp"
+        imageAlt="Custom 4x4 overland Sprinter camper van parked below towering desert canyon cliffs"
+        objectPosition="center 52%"
+        minHeightClassName="min-h-[420px] md:min-h-[500px]"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-3 mb-3">
+              <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+              <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
+                02 // Custom Build Slot &amp; Spec Audit Consultation
+              </span>
             </div>
+            <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-chalk leading-[0.95] mb-4 drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">
+              Weighing A Custom Build Against A{" "}
+              <span className="text-champagne">Turnkey AWD Rig?</span>
+            </h2>
+            <p className="text-chalk/90 text-base sm:text-lg leading-relaxed max-w-2xl mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+              As a 13-year Sprinter 170 EXT Sportsmobile owner in Post Falls,
+              Idaho, Mark helps buyers benchmark conversion-only shop quotes,
+              48V lithium math, and 20-year RVIA financing before wiring a
+              build-slot deposit.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="px-6 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-xl shadow-black/40"
+              >
+                Request Custom Build Consultation &rarr;
+              </Link>
+              <Link
+                href="/blog/field-van-vs-sportsmobile"
+                className="px-6 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-basalt-deep/85 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm backdrop-blur-xs transition-colors"
+              >
+                Field Van vs. Sportsmobile Dossier
+              </Link>
+            </div>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-charcoal-900 border border-charcoal-700 rounded-xl p-6">
-                <p className="font-display text-[11px] font-bold tracking-widest uppercase text-earth-400 mb-2">
-                  1. Build-Only vs. Turnkey Chassis Math
+          <div className="lg:col-span-5 bg-basalt/92 backdrop-blur-md border border-white/18 rounded-sm overflow-hidden shadow-2xl">
+            <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+            <div className="p-6 sm:p-7">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne mb-2">
+                Pacific Northwest Shop Onboarding
+              </p>
+              <h3 className="font-display font-extrabold uppercase text-2xl text-chalk mb-2">
+                Run a PNW van shop or have an open 2026–2027 build slot?
+              </h3>
+              <p className="text-chalk/80 text-sm leading-relaxed mb-5">
+                Stage 1 Founding Partner onboarding is free—publish verified
+                spec sheets, open build slots, or turnkey demo units and
+                generate instant 1200×1200 Facebook Marketplace Spec Cards.
+              </p>
+              <Link
+                href="/sell"
+                className="inline-block px-5 py-3 font-display font-bold text-xs tracking-[0.18em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
+              >
+                Claim Founding Partner Listing Slot &rarr;
+              </Link>
+            </div>
+          </div>
+        </div>
+      </ClippedScrollWindow>
+
+      {/* ─── Band 4: Daylight Chalk — 4 Apples-to-Apples Checks Before Wiring A Deposit ─── */}
+      <section className="relative z-10 py-16 md:py-22 px-6 bg-chalk text-ink">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-3xl mb-12">
+            <div className="inline-flex items-center gap-3 mb-3">
+              <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+              <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
+                03 // Owner&apos;s Custom-Shop Audit Framework
+              </span>
+            </div>
+            <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-ink leading-[0.96] mb-3">
+              How To Compare A Custom Quote Against A Factory Class B.
+            </h2>
+            <p className="text-ink-muted text-base md:text-lg leading-relaxed">
+              Run these four apples-to-apples physics and financing checks
+              before committing to a custom build slot.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-stone-card border border-ink/15 rounded-sm overflow-hidden shadow-xs">
+              <div className="h-[3px] w-14 bg-signal" aria-hidden="true" />
+              <div className="p-6 sm:p-7">
+                <p className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-2">
+                  01 // Build-Only vs. Turnkey Chassis Math
                 </p>
-                <h3 className="font-display font-bold text-lg text-sand-100 mb-2">
+                <h3 className="font-display font-extrabold uppercase text-2xl text-ink mb-2.5">
                   Always add $60,000–$85,000+ when a quote excludes the van.
                 </h3>
-                <p className="text-sm text-sand-300 leading-relaxed">
+                <p className="text-sm text-ink-muted leading-relaxed">
                   A $90,000 conversion quote on a client-supplied AWD Sprinter
                   lands around $165,000–$180,000+ once you add a new high-roof
                   AWD diesel cargo van—putting it directly head-to-head with the{" "}
                   <Link
                     href="/models/remote-vans-t45"
-                    className="text-earth-400 underline hover:text-earth-300"
+                    className="text-signal-ink font-semibold underline hover:text-ink"
                   >
                     $174,900 Remote Vans T-45
                   </Link>{" "}
                   and{" "}
                   <Link
                     href="/models/storyteller-overland-mode"
-                    className="text-earth-400 underline hover:text-earth-300"
+                    className="text-signal-ink font-semibold underline hover:text-ink"
                   >
                     $192,206 Storyteller MODE
                   </Link>
                   .
                 </p>
               </div>
+            </div>
 
-              <div className="bg-charcoal-900 border border-charcoal-700 rounded-xl p-6">
-                <p className="font-display text-[11px] font-bold tracking-widest uppercase text-earth-400 mb-2">
-                  2. Amp-Hours (Ah) Must Be Multiplied by Voltage
+            <div className="bg-stone-card border border-ink/15 rounded-sm overflow-hidden shadow-xs">
+              <div className="h-[3px] w-14 bg-signal" aria-hidden="true" />
+              <div className="p-6 sm:p-7">
+                <p className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-2">
+                  02 // Amp-Hours (Ah) Must Be Multiplied by Voltage
                 </p>
-                <h3 className="font-display font-bold text-lg text-sand-100 mb-2">
-                  400Ah at 12.8V is 5.1 kWh—not the same as 330Ah at 51.2V (16.8 kWh).
+                <h3 className="font-display font-extrabold uppercase text-2xl text-ink mb-2.5">
+                  400Ah at 12.8V is 5.1 kWh—not 330Ah at 51.2V (16.8 kWh).
                 </h3>
-                <p className="text-sm text-sand-300 leading-relaxed">
+                <p className="text-sm text-ink-muted leading-relaxed">
                   Several shops still publish house battery banks in amp-hours
                   alone. Always ask for nominal pack voltage so you know how
                   many hours of unplugged summer air conditioning you are
                   actually buying. See our{" "}
                   <Link
                     href="/systems/off-grid-power-kits"
-                    className="text-earth-400 underline hover:text-earth-300"
+                    className="text-signal-ink font-semibold underline hover:text-ink"
                   >
                     48V &amp; 12V Power Kits Ledger &amp; A/C Sizer
                   </Link>{" "}
                   and{" "}
                   <Link
                     href="/blog/off-grid-power-systems-class-b"
-                    className="text-earth-400 underline hover:text-earth-300"
+                    className="text-signal-ink font-semibold underline hover:text-ink"
                   >
                     Class B lithium power guide
                   </Link>
                   .
                 </p>
               </div>
+            </div>
 
-              <div className="bg-charcoal-900 border border-charcoal-700 rounded-xl p-6">
-                <p className="font-display text-[11px] font-bold tracking-widest uppercase text-earth-400 mb-2">
-                  3. RVIA Certification, 20-Year Loans &amp; Insurance
+            <div className="bg-stone-card border border-ink/15 rounded-sm overflow-hidden shadow-xs">
+              <div className="h-[3px] w-14 bg-signal" aria-hidden="true" />
+              <div className="p-6 sm:p-7">
+                <p className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-2">
+                  03 // RVIA Certification, 20-Year Loans &amp; Insurance
                 </p>
-                <h3 className="font-display font-bold text-lg text-sand-100 mb-2">
+                <h3 className="font-display font-extrabold uppercase text-2xl text-ink mb-2.5">
                   Non-RVIA custom vans often require cash or shorter auto loans.
                 </h3>
-                <p className="text-sm text-sand-300 leading-relaxed">
+                <p className="text-sm text-ink-muted leading-relaxed">
                   RVIA-certified builders (like Cascade Van or factory builders
-                  like Remote Vans and Storyteller) typically qualify for 15-to-20-year
-                  RV financing and agreed-value RV policies. Verify lender and
-                  insurer underwriting before committing to a non-RVIA build.
+                  like Remote Vans and Storyteller) typically qualify for
+                  15-to-20-year RV financing and agreed-value RV policies.
+                  Verify lender and insurer underwriting before committing to a
+                  non-RVIA build.
                 </p>
               </div>
+            </div>
 
-              <div className="bg-charcoal-900 border border-charcoal-700 rounded-xl p-6">
-                <p className="font-display text-[11px] font-bold tracking-widest uppercase text-earth-400 mb-2">
-                  4. Unlisted Roof Heights &amp; 12-Foot Shop Doors
+            <div className="bg-stone-card border border-ink/15 rounded-sm overflow-hidden shadow-xs">
+              <div className="h-[3px] w-14 bg-signal" aria-hidden="true" />
+              <div className="p-6 sm:p-7">
+                <p className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-2">
+                  04 // Unlisted Roof Heights &amp; 12-Foot Shop Doors
                 </p>
-                <h3 className="font-display font-bold text-lg text-sand-100 mb-2">
-                  Zero custom builders in this group publish exact peak roof height online.
+                <h3 className="font-display font-extrabold uppercase text-2xl text-ink mb-2.5">
+                  Zero custom builders here publish exact peak roof height online.
                 </h3>
-                <p className="text-sm text-sand-300 leading-relaxed">
+                <p className="text-sm text-ink-muted leading-relaxed">
                   Once lifted tires, roof racks, Starlink dishes, and 48V A/C
                   shrouds are bolted on, high-roof AWD Sprinters and Transits
                   frequently exceed 10-foot doors. Read our{" "}
                   <Link
                     href="/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth"
-                    className="text-earth-400 underline hover:text-earth-300"
+                    className="text-signal-ink font-semibold underline hover:text-ink"
                   >
                     12-ft RV garage &amp; shop fit-test guide
                   </Link>
@@ -240,31 +321,8 @@ export default function BuildersHubPage() {
               </div>
             </div>
           </div>
-        </section>
-
-        {/* Founding Partner Callout */}
-        <section className="py-14 px-6 bg-charcoal-900 text-center">
-          <div className="max-w-3xl mx-auto">
-            <p className="font-display text-xs font-bold tracking-[0.28em] uppercase text-earth-400 mb-3">
-              Pacific Northwest Builder &amp; Outfitter Onboarding
-            </p>
-            <h2 className="font-display font-black text-2xl md:text-3xl text-sand-100 mb-3">
-              Run a PNW van shop or have an open 2026–2027 build slot?
-            </h2>
-            <p className="text-sand-300 text-sm md:text-base leading-relaxed mb-6">
-              Stage 1 Founding Partner onboarding is free—publish verified spec
-              sheets, open build slots, or turnkey demo units and generate
-              instant 1200×1200 Facebook Marketplace Spec Cards.
-            </p>
-            <Link
-              href="/sell"
-              className="inline-block px-6 py-3.5 font-display font-bold text-xs tracking-widest uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors"
-            >
-              Claim Founding Partner Listing Slot &rarr;
-            </Link>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </>
   );
 }

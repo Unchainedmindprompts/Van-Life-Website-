@@ -152,7 +152,7 @@ export default function VanSuspensionPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <div className="pt-20 bg-charcoal-900 min-h-screen">
+      <div className="bg-basalt-deep min-h-screen">
         <PageHeroBanner
           breadcrumbLabel="Van Suspension, Anti-Sway & Wheels"
           parentCrumb={{ label: "Van Systems", href: "/systems" }}
@@ -161,7 +161,7 @@ export default function VanSuspensionPage() {
           subtitle={
             <p>
               Six real-world upgrade paths for{" "}
-              <strong className="text-sand-100">
+              <strong className="text-chalk">
                 Mercedes-Benz Sprinter (2WD, AWD &amp; 3500 Dually), Ford
                 Transit AWD, and Ram ProMaster FWD
               </strong>{" "}
@@ -178,84 +178,85 @@ export default function VanSuspensionPage() {
           <div className="flex flex-wrap gap-3">
             <a
               href="#suspension-matcher"
-              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors shadow-lg shadow-black/35"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-signal hover:bg-signal-hover text-white rounded-lg transition-colors shadow-lg shadow-black/35"
             >
               Match Your Chassis &amp; Ride Fix &darr;
             </a>
             <a
               href="#founder-case-study"
-              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950/80 hover:bg-charcoal-800 border border-sand-200/45 text-sand-100 rounded-lg transition-colors backdrop-blur-xs"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-basalt/90 hover:bg-basalt-mid border border-white/25 text-chalk rounded-lg transition-colors backdrop-blur-xs"
             >
               Read Mark&apos;s Sprinter 3500 Case Study &darr;
             </a>
           </div>
         </PageHeroBanner>
 
-        {/* Answer-First Physics Summary Band */}
-        <section className="py-12 px-4 sm:px-6 bg-charcoal-950 border-b border-charcoal-700">
-          <div className="max-w-7xl mx-auto">
+        {/* Answer-First Physics Monolith Strip + Founder's 4-Photo First-Party Daylight Case Study */}
+        <section
+          id="founder-case-study"
+          className="py-16 px-4 sm:px-6 bg-chalk text-ink border-b border-ink/12"
+        >
+          <div className="max-w-7xl mx-auto space-y-12">
+            {/* 3-Card Basalt Physics Strip */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="rounded-xl bg-charcoal-900 border border-charcoal-700 p-5">
-                <p className="font-display text-[11px] font-bold tracking-widest uppercase text-earth-400 mb-2">
-                  1. Spring Rate Fixes Sag
+              <div className="relative overflow-hidden rounded-xl bg-basalt text-chalk border border-white/14 p-6 shadow-md">
+                <div className="absolute top-0 left-0 h-[3px] w-12 bg-signal" />
+                <p className="font-mono text-[11px] font-semibold tracking-widest uppercase text-champagne mb-2">
+                  01 / Spring Rate Fixes Sag
                 </p>
-                <p className="text-sm text-sand-300 leading-relaxed">
+                <p className="text-sm text-chalk/80 leading-relaxed">
                   Shocks cannot hold up a sagging tail. When permanent water
                   tanks, lithium banks, and cabinetry flatten commercial leaves
                   onto the bump stops, restore arch first with{" "}
-                  <strong className="text-sand-100">
+                  <strong className="text-chalk">
                     weight-matched leaf packs, Opti-Leaf, or SumoSprings
                   </strong>
                   .
                 </p>
               </div>
-              <div className="rounded-xl bg-charcoal-900 border border-charcoal-700 p-5">
-                <p className="font-display text-[11px] font-bold tracking-widest uppercase text-earth-400 mb-2">
-                  2. Valved Damping Kills Sway
+              <div className="relative overflow-hidden rounded-xl bg-basalt text-chalk border border-white/14 p-6 shadow-md">
+                <div className="absolute top-0 left-0 h-[3px] w-12 bg-signal" />
+                <p className="font-mono text-[11px] font-semibold tracking-widest uppercase text-champagne mb-2">
+                  02 / Valved Damping Kills Sway
                 </p>
-                <p className="text-sm text-sand-300 leading-relaxed">
+                <p className="text-sm text-chalk/80 leading-relaxed">
                   Passing-semi crosswind push and diagonal driveway &ldquo;boat
                   rocking&rdquo; happen because stock commercial dampers are too
                   soft for a 10-ft center of gravity.{" "}
-                  <strong className="text-sand-100">
+                  <strong className="text-chalk">
                     Front coilovers + Fox 2.5 or Falcon 3.3 shocks
                   </strong>{" "}
                   stop cabin roll in one clean stroke.
                 </p>
               </div>
-              <div className="rounded-xl bg-charcoal-900 border border-charcoal-700 p-5">
-                <p className="font-display text-[11px] font-bold tracking-widest uppercase text-earth-400 mb-2">
-                  3. Wheels &amp; Legal GVWR Reality
+              <div className="relative overflow-hidden rounded-xl bg-basalt text-chalk border border-white/14 p-6 shadow-md">
+                <div className="absolute top-0 left-0 h-[3px] w-12 bg-signal" />
+                <p className="font-mono text-[11px] font-semibold tracking-widest uppercase text-champagne mb-2">
+                  03 / Wheels &amp; Legal GVWR Reality
                 </p>
-                <p className="text-sm text-sand-300 leading-relaxed">
+                <p className="text-sm text-chalk/80 leading-relaxed">
                   Load-rated alloy wheels (Method 901/703) + CAT-scale LT tire
                   pressures sharpen steering feel—but remember:{" "}
-                  <strong className="text-sand-100">
+                  <strong className="text-chalk">
                     no suspension upgrade ever increases legal GVWR
                   </strong>{" "}
                   above the OEM door-jamb certification plate.
                 </p>
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* Founder's Real-World Rig Case Study — 4-Photo First-Party Gallery (Warm Sunlit Editorial Band) */}
-        <section
-          id="founder-case-study"
-          className="py-16 px-4 sm:px-6 bg-[#f6f1e7] text-charcoal-900 border-b border-sand-300"
-        >
-          <div className="max-w-7xl mx-auto">
-            <div className="rounded-2xl bg-white border border-sand-300 overflow-hidden shadow-sm p-6 sm:p-8 lg:p-10 space-y-8">
+            {/* Founder Case Study Daylight Showcase Card */}
+            <div className="relative overflow-hidden rounded-2xl bg-stone-card border border-ink/14 shadow-lg p-6 sm:p-8 lg:p-10 space-y-8">
+              <div className="absolute top-0 left-0 h-[3px] w-24 bg-signal" />
               {/* Header */}
               <div className="max-w-4xl">
-                <span className="inline-block rounded bg-forest-900/15 text-forest-900 border border-forest-700/35 font-display text-[10px] font-bold tracking-[0.2em] uppercase px-2.5 py-1 mb-2.5">
+                <span className="inline-block rounded bg-alpine/15 text-alpine border border-alpine/35 font-mono text-[10px] font-semibold tracking-[0.2em] uppercase px-2.5 py-1 mb-2.5">
                   Founder-Tested First-Party Before &amp; After Case Study
                 </span>
-                <h2 className="font-display font-black text-2xl sm:text-4xl text-charcoal-950 leading-tight">
+                <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-ink leading-none">
                   {FOUNDER_SUSPENSION_CASE_STUDY.vehicleTitle}
                 </h2>
-                <p className="text-xs sm:text-sm font-semibold text-earth-800 mt-1.5">
+                <p className="font-mono text-xs sm:text-sm font-semibold text-signal-ink mt-2">
                   {FOUNDER_SUSPENSION_CASE_STUDY.lengthAndWeight} ·{" "}
                   ~1.5&quot;–2.0&quot; Front Ride-Height Gain · Better Ground
                   Clearance · Zero Sway
@@ -269,9 +270,9 @@ export default function VanSuspensionPage() {
                   .map((photo) => (
                     <figure
                       key={photo.id}
-                      className="rounded-xl overflow-hidden border border-sand-300 bg-[#faf6ee] flex flex-col"
+                      className="rounded-xl overflow-hidden border border-ink/12 bg-chalk flex flex-col shadow-sm"
                     >
-                      <div className="relative aspect-video bg-charcoal-900">
+                      <div className="relative aspect-video bg-basalt-deep">
                         <Image
                           src={photo.src}
                           alt={photo.alt}
@@ -280,20 +281,20 @@ export default function VanSuspensionPage() {
                           sizes="(max-width: 768px) 100vw, 50vw"
                         />
                         <span
-                          className={`absolute top-3 left-3 rounded px-2.5 py-1 font-display text-[10px] font-bold tracking-[0.16em] uppercase shadow-md ${
+                          className={`absolute top-3 left-3 rounded px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.16em] uppercase shadow-md ${
                             photo.id === "after"
-                              ? "bg-forest-900 text-sand-100 border border-forest-600/60"
-                              : "bg-charcoal-950/90 text-sand-200 border border-sand-200/20"
+                              ? "bg-alpine text-white border border-alpine-bright/60"
+                              : "bg-basalt-deep/90 text-chalk border border-white/20"
                           }`}
                         >
                           {photo.badge}
                         </span>
                       </div>
                       <figcaption className="p-4 flex-1">
-                        <p className="font-display font-bold text-sm text-charcoal-950 leading-snug">
+                        <p className="font-display font-bold text-base uppercase tracking-wide text-ink leading-snug">
                           {photo.title}
                         </p>
-                        <p className="text-xs text-charcoal-700 leading-relaxed mt-1.5">
+                        <p className="text-xs text-ink-muted leading-relaxed mt-1.5">
                           {photo.caption}
                         </p>
                       </figcaption>
@@ -308,9 +309,9 @@ export default function VanSuspensionPage() {
                   .map((photo) => (
                     <figure
                       key={photo.id}
-                      className="rounded-xl overflow-hidden border border-sand-300 bg-[#faf6ee] flex flex-col sm:flex-row"
+                      className="rounded-xl overflow-hidden border border-ink/12 bg-chalk flex flex-col sm:flex-row shadow-sm"
                     >
-                      <div className="relative aspect-[4/3] sm:w-52 sm:aspect-auto shrink-0 bg-charcoal-900">
+                      <div className="relative aspect-[4/3] sm:w-52 sm:aspect-auto shrink-0 bg-basalt-deep">
                         <Image
                           src={photo.src}
                           alt={photo.alt}
@@ -320,13 +321,13 @@ export default function VanSuspensionPage() {
                         />
                       </div>
                       <figcaption className="p-4 flex flex-col justify-center">
-                        <span className="font-display text-[10px] font-bold tracking-[0.18em] uppercase text-earth-800">
+                        <span className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-signal-ink">
                           {photo.badge}
                         </span>
-                        <p className="font-display font-bold text-sm text-charcoal-950 leading-snug mt-1">
+                        <p className="font-display font-bold text-base uppercase tracking-wide text-ink leading-snug mt-1">
                           {photo.title}
                         </p>
-                        <p className="text-xs text-charcoal-700 leading-relaxed mt-1.5">
+                        <p className="text-xs text-ink-muted leading-relaxed mt-1.5">
                           {photo.caption}
                         </p>
                       </figcaption>
@@ -335,32 +336,33 @@ export default function VanSuspensionPage() {
               </div>
 
               {/* Symptoms + Installed Hardware + Verdict */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2 border-t border-sand-200">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-ink/12">
                 <div className="lg:col-span-5 space-y-4">
                   <div>
-                    <p className="font-display text-xs font-bold uppercase tracking-wider text-charcoal-800 mb-2">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-wider text-ink mb-2">
                       Before Upgrade: Classic Extended-Dually Symptoms
                     </p>
-                    <ul className="space-y-1.5 text-sm text-charcoal-700 list-disc pl-5">
+                    <ul className="space-y-1.5 text-sm text-ink-muted list-disc pl-5">
                       {FOUNDER_SUSPENSION_CASE_STUDY.beforeSymptoms.map((s) => (
                         <li key={s}>{s}</li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="rounded-xl bg-charcoal-900 text-sand-100 p-4 border border-charcoal-700">
-                    <p className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-earth-400">
+                  <div className="relative overflow-hidden rounded-xl bg-basalt text-chalk p-5 border border-white/15">
+                    <div className="absolute top-0 left-0 h-[3px] w-14 bg-signal" />
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne">
                       Real-World Owner Verdict ·{" "}
                       {FOUNDER_SUSPENSION_CASE_STUDY.totalHardwareBand}
                     </p>
-                    <p className="text-sm text-sand-200 leading-relaxed mt-1.5">
+                    <p className="text-sm text-chalk/85 leading-relaxed mt-2">
                       {FOUNDER_SUSPENSION_CASE_STUDY.verdict}
                     </p>
                   </div>
                 </div>
 
                 <div className="lg:col-span-7">
-                  <p className="font-display text-xs font-bold uppercase tracking-wider text-charcoal-800 mb-2.5">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-ink mb-3">
                     Exact Installed Hardware Stack
                   </p>
                   <div className="space-y-2.5">
@@ -370,27 +372,27 @@ export default function VanSuspensionPage() {
                         return (
                           <div
                             key={item.product}
-                            className="rounded-lg bg-[#faf6ee] border border-sand-300 p-3.5"
+                            className="rounded-xl bg-chalk border border-ink/12 p-4"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="font-display text-[10px] font-bold uppercase tracking-wider text-earth-800">
+                              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-signal-ink">
                                 {item.position}
                               </span>
-                              <span className="font-display text-xs font-bold text-charcoal-950">
+                              <span className="font-mono text-xs font-bold text-ink">
                                 {item.priceNote}
                               </span>
                             </div>
-                            <p className="font-display font-bold text-sm text-charcoal-950 mt-0.5">
+                            <p className="font-display font-bold text-base uppercase tracking-wide text-ink mt-0.5">
                               <a
                                 href={lp.href}
                                 target={lp.target}
                                 rel={lp.rel}
-                                className="underline decoration-earth-600/60 underline-offset-2 hover:text-earth-800"
+                                className="underline decoration-signal/60 underline-offset-3 hover:text-signal-ink"
                               >
                                 {item.product}
                               </a>
                             </p>
-                            <p className="text-xs text-charcoal-700 leading-relaxed mt-1">
+                            <p className="text-xs text-ink-muted leading-relaxed mt-1">
                               {item.engineeringRole}
                             </p>
                           </div>
@@ -404,35 +406,36 @@ export default function VanSuspensionPage() {
           </div>
         </section>
 
-        {/* Interactive Suspension Matcher Band */}
-        <section className="py-12 px-4 sm:px-6 bg-charcoal-950 border-b border-charcoal-700">
+        {/* Interactive Suspension Matcher Cockpit Band */}
+        <section className="py-16 px-4 sm:px-6 bg-basalt-deep border-b border-white/12">
           <div className="max-w-7xl mx-auto">
             <SuspensionMatcher />
           </div>
         </section>
 
-        {/* 6-Kit Side-by-Side Comparison Matrix + Detailed Cards (Warm Editorial Band) */}
+        {/* 6-Kit Side-by-Side Comparison Matrix + Detailed Cards (Daylight Alpine Stone / Chalk Band) */}
         <section
           id="suspension-matrix"
-          className="py-16 px-4 sm:px-6 bg-[#f6f1e7] text-charcoal-900 border-b border-sand-300"
+          className="py-20 px-4 sm:px-6 bg-chalk text-ink border-b border-ink/12"
         >
           <div className="max-w-7xl mx-auto">
-            <div className="max-w-3xl mb-8">
-              <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-700 mb-2">
+            <div className="max-w-3xl mb-10">
+              <div className="w-13 h-[3px] bg-signal mb-4" />
+              <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink mb-2">
                 Verified Hardware Ledger · 6 Upgrade Paths
               </p>
-              <h2 className="font-display font-black text-2xl sm:text-4xl text-charcoal-950 leading-tight mb-3">
+              <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-ink leading-none mb-3">
                 Sprinter, Ford Transit &amp; Ram ProMaster Suspension Kits
                 Compared
               </h2>
-              <p className="text-sm sm:text-base text-charcoal-700 leading-relaxed">
+              <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
                 Every kit below separates parts cost from turnkey installed shop
                 pricing, flags exact lift height for garage clearance, and
                 states the honest tradeoff before you buy.
               </p>
             </div>
 
-            <div className="overflow-x-auto rounded-xl border border-sand-300 bg-white shadow-xs mb-10">
+            <div className="overflow-x-auto rounded-2xl border border-ink/14 bg-stone-card shadow-md mb-12">
               <table className="w-full min-w-[860px] text-left border-collapse">
                 <caption className="sr-only">
                   Comparison of 6 verified camper van suspension, anti-sway, and
@@ -441,7 +444,7 @@ export default function VanSuspensionPage() {
                   tradeoffs.
                 </caption>
                 <thead>
-                  <tr className="bg-charcoal-900 text-sand-100 font-display text-[11px] uppercase tracking-wider">
+                  <tr className="bg-basalt text-champagne font-mono text-[11px] uppercase tracking-wider border-b border-white/12">
                     <th scope="col" className="px-4 py-3.5">
                       Upgrade Path &amp; Brand
                     </th>
@@ -462,49 +465,51 @@ export default function VanSuspensionPage() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-sand-200 text-xs sm:text-sm">
-                  {SUSPENSION_KITS.map((kit) => {
+                <tbody className="divide-y divide-ink/10 text-xs sm:text-sm">
+                  {SUSPENSION_KITS.map((kit, idx) => {
                     const lp = getPartnerLinkProps(kit.partnerKey);
                     return (
                       <tr
                         key={kit.slug}
-                        className="hover:bg-[#faf6ee] transition-colors align-top"
+                        className={`align-top transition-colors ${
+                          idx % 2 === 0 ? "bg-stone-card" : "bg-chalk"
+                        } hover:bg-sand-warm/50`}
                       >
                         <th
                           scope="row"
-                          className="px-4 py-4 font-display font-bold text-charcoal-950"
+                          className="px-4 py-4 font-display font-bold text-base uppercase tracking-wide text-ink"
                         >
                           <a
                             href={lp.href}
                             target={lp.target}
                             rel={lp.rel}
-                            className="underline decoration-earth-600/60 underline-offset-2 hover:text-earth-800"
+                            className="underline decoration-signal/60 underline-offset-3 hover:text-signal-ink"
                           >
                             {kit.shortName}
                           </a>
-                          <span className="block text-[11px] font-normal text-charcoal-600 mt-0.5">
+                          <span className="block font-mono text-[11px] font-normal text-ink-muted mt-0.5">
                             {kit.brand}
                             {kit.founderTested ? " · Founder-Tested" : ""}
                           </span>
                         </th>
-                        <td className="px-3.5 py-4 text-charcoal-800">
+                        <td className="px-3.5 py-4 text-ink">
                           {kit.platformFit}
                         </td>
-                        <td className="px-3.5 py-4 text-charcoal-800 font-medium">
+                        <td className="px-3.5 py-4 font-mono text-ink font-semibold">
                           {kit.liftLabel}
                         </td>
-                        <td className="px-3.5 py-4 text-charcoal-700">
+                        <td className="px-3.5 py-4 text-ink-muted">
                           {kit.dampingLabel}
                         </td>
-                        <td className="px-3.5 py-4 text-charcoal-900">
-                          <span className="block font-semibold">
+                        <td className="px-3.5 py-4 text-ink">
+                          <span className="block font-mono font-bold">
                             {kit.partsDisplay}
                           </span>
-                          <span className="block text-[11px] text-charcoal-600 mt-0.5">
+                          <span className="block font-mono text-[11px] text-ink-muted mt-0.5">
                             {kit.installedDisplay}
                           </span>
                         </td>
-                        <td className="px-3.5 py-4 text-charcoal-700">
+                        <td className="px-3.5 py-4 text-ink-muted">
                           {kit.honestTradeoff}
                         </td>
                       </tr>
@@ -522,55 +527,56 @@ export default function VanSuspensionPage() {
                   <article
                     key={kit.slug}
                     id={kit.slug}
-                    className="rounded-2xl bg-white border border-sand-300 p-6 flex flex-col justify-between shadow-xs"
+                    className="relative overflow-hidden rounded-2xl bg-stone-card border border-ink/14 p-6 sm:p-7 flex flex-col justify-between shadow-md"
                   >
+                    <div className="absolute top-0 left-0 h-[3px] w-16 bg-signal" />
                     <div>
-                      <div className="flex flex-wrap items-center gap-2 mb-2.5">
-                        <span className="inline-block rounded bg-charcoal-900 text-earth-300 font-display text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5">
+                      <div className="flex flex-wrap items-center gap-2 mb-3">
+                        <span className="inline-block rounded bg-basalt text-champagne font-mono text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5">
                           {kit.categoryLabel}
                         </span>
                         {kit.founderTested && (
-                          <span className="inline-block rounded bg-forest-900/15 text-forest-900 border border-forest-700/35 font-display text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5">
+                          <span className="inline-block rounded bg-alpine/15 text-alpine border border-alpine/35 font-mono text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5">
                             Founder-Tested
                           </span>
                         )}
                       </div>
 
-                      <h3 className="font-display font-black text-xl text-charcoal-950 leading-snug">
+                      <h3 className="font-display font-black text-2xl uppercase tracking-tight text-ink leading-snug">
                         {kit.name}
                       </h3>
-                      <p className="text-xs font-semibold text-earth-800 mt-1">
+                      <p className="font-mono text-xs font-semibold text-signal-ink mt-1">
                         {kit.platformFit} · {kit.partsDisplay} (
                         {kit.installedDisplay})
                       </p>
 
-                      <p className="text-sm text-charcoal-700 leading-relaxed mt-3">
+                      <p className="text-sm text-ink-muted leading-relaxed mt-3">
                         {kit.summary}
                       </p>
 
-                      <ul className="mt-4 space-y-1.5 text-xs text-charcoal-800 list-disc pl-5">
+                      <ul className="mt-4 space-y-1.5 text-xs text-ink list-disc pl-5">
                         {kit.keySpecs.map((spec) => (
                           <li key={spec}>{spec}</li>
                         ))}
                       </ul>
 
-                      <div className="mt-4 rounded-lg bg-[#faf6ee] border border-sand-200 p-3 text-xs text-charcoal-700 leading-relaxed">
-                        <strong className="text-charcoal-950">
+                      <div className="mt-4 rounded-xl bg-chalk border-l-4 border-signal p-3.5 text-xs text-ink-muted leading-relaxed">
+                        <strong className="text-ink font-mono uppercase tracking-wider text-[10px] mr-1">
                           Honest Tradeoff:
                         </strong>{" "}
                         {kit.honestTradeoff}
                       </div>
                     </div>
 
-                    <div className="mt-5 pt-4 border-t border-sand-200 flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-[11px] text-charcoal-600 max-w-xs">
+                    <div className="mt-5 pt-4 border-t border-ink/12 flex flex-wrap items-center justify-between gap-3">
+                      <span className="text-[11px] text-ink-muted max-w-xs">
                         {kit.factoryCrossRef}
                       </span>
                       <a
                         href={lp.href}
                         target={lp.target}
                         rel={lp.rel}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-earth-700 hover:bg-earth-600 text-sand-100 font-display text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-basalt hover:bg-signal text-chalk font-display text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
                       >
                         Check {kit.brand} Specs &rarr;
                       </a>
@@ -580,27 +586,28 @@ export default function VanSuspensionPage() {
               })}
             </div>
 
-            <p className="text-xs text-charcoal-600 leading-relaxed mt-6">
+            <p className="text-xs text-ink-muted leading-relaxed mt-6">
               {PARTNER_DISCLOSURE_TEXT}
             </p>
           </div>
         </section>
 
         {/* Factory Class B Suspension Cross-Reference Band */}
-        <section className="py-16 px-4 sm:px-6 bg-charcoal-950 border-b border-charcoal-700">
+        <section className="py-20 px-4 sm:px-6 bg-basalt text-chalk border-b border-white/12">
           <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <div className="max-w-3xl">
-                <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400 mb-2">
+                <div className="w-13 h-[3px] bg-signal mb-4" />
+                <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne mb-2">
                   Factory Class B Cross-Reference
                 </p>
-                <h2 className="font-display font-black text-2xl sm:text-3xl text-sand-100 leading-tight">
+                <h2 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-chalk leading-none">
                   How Leading Factory Class B Vans Come Equipped Off the Lot
                 </h2>
               </div>
               <Link
                 href="/compare?vans=remote-vans-aegis,storyteller-overland-mode,winnebago-revel"
-                className="px-4 py-2.5 rounded-lg bg-earth-600 hover:bg-earth-500 text-sand-100 font-display text-xs font-bold tracking-wider uppercase transition-colors w-fit shrink-0"
+                className="px-5 py-3 rounded-lg bg-signal hover:bg-signal-hover text-white font-display text-xs font-bold tracking-wider uppercase transition-colors w-fit shrink-0"
               >
                 Compare Factory Rigs Side by Side &rarr;
               </Link>
@@ -611,23 +618,24 @@ export default function VanSuspensionPage() {
                 <Link
                   key={row.modelId}
                   href={`/models/${row.modelId}`}
-                  className="group rounded-xl bg-charcoal-900 border border-charcoal-700 hover:border-earth-600 p-5 flex flex-col justify-between transition-colors"
+                  className="group relative overflow-hidden rounded-xl bg-basalt-deep border border-white/14 hover:border-signal p-5 flex flex-col justify-between transition-colors"
                 >
+                  <div className="absolute top-0 left-0 h-[3px] w-12 bg-signal group-hover:w-full transition-all duration-300" />
                   <div>
-                    <span className="font-display text-[10px] font-bold uppercase tracking-wider text-earth-400">
+                    <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-champagne">
                       {row.chassis}
                     </span>
-                    <h3 className="font-display font-bold text-lg text-sand-100 group-hover:text-earth-300 transition-colors mt-1">
+                    <h3 className="font-display font-bold text-xl uppercase tracking-wide text-chalk group-hover:text-signal transition-colors mt-1">
                       {row.modelName}
                     </h3>
-                    <p className="text-xs text-sand-200 leading-relaxed mt-2">
+                    <p className="text-xs text-chalk/85 leading-relaxed mt-2">
                       <strong>Factory Spec:</strong> {row.factorySetup}
                     </p>
-                    <p className="text-xs text-sand-400 leading-relaxed mt-2">
+                    <p className="text-xs text-chalk/65 leading-relaxed mt-2">
                       {row.upgradeNote}
                     </p>
                   </div>
-                  <span className="font-display text-[11px] font-bold uppercase tracking-wider text-earth-400 group-hover:text-earth-300 mt-4">
+                  <span className="font-display text-xs font-bold uppercase tracking-wider text-champagne group-hover:text-signal mt-4">
                     Read Verified Dossier &rarr;
                   </span>
                 </Link>
@@ -637,25 +645,27 @@ export default function VanSuspensionPage() {
         </section>
 
         {/* FAQs + Primary Citations + Related Internal Hubs */}
-        <section className="py-16 px-4 sm:px-6 bg-charcoal-900">
+        <section className="py-20 px-4 sm:px-6 bg-basalt-deep text-chalk">
           <div className="max-w-5xl mx-auto space-y-12">
             <div>
-              <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400 mb-2">
+              <div className="w-13 h-[3px] bg-signal mb-4" />
+              <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne mb-2">
                 Common Owner Questions
               </p>
-              <h2 className="font-display font-black text-2xl sm:text-3xl text-sand-100 mb-6">
+              <h2 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-chalk mb-8">
                 Van Suspension, Anti-Sway &amp; Wheel Upgrade FAQs
               </h2>
               <div className="space-y-4">
                 {SUSPENSION_FAQS.map((faq) => (
                   <div
                     key={faq.question}
-                    className="rounded-xl bg-charcoal-800/80 border border-charcoal-700 p-5"
+                    className="relative overflow-hidden rounded-xl bg-basalt border border-white/14 p-6"
                   >
-                    <h3 className="font-display font-bold text-base text-sand-100 mb-2">
+                    <div className="absolute top-0 left-0 h-[3px] w-12 bg-signal" />
+                    <h3 className="font-display font-bold text-xl uppercase tracking-wide text-chalk mb-2">
                       {faq.question}
                     </h3>
-                    <p className="text-sm text-sand-300 leading-relaxed">
+                    <p className="text-sm text-chalk/80 leading-relaxed">
                       {faq.answer}
                     </p>
                   </div>
@@ -663,18 +673,18 @@ export default function VanSuspensionPage() {
               </div>
             </div>
 
-            <div className="rounded-xl bg-charcoal-950 border border-charcoal-700 p-6">
-              <h2 className="font-display font-bold text-sm uppercase tracking-wider text-earth-400 mb-3">
+            <div className="rounded-2xl bg-basalt border border-white/15 p-6 sm:p-8">
+              <h2 className="font-mono font-semibold text-xs uppercase tracking-[0.22em] text-champagne mb-4">
                 Primary Manufacturer Sources &amp; Related Starry Van Guides
               </h2>
-              <ul className="space-y-2 text-sm text-sand-300">
+              <ul className="space-y-2.5 text-sm text-chalk/85">
                 {SUSPENSION_CITATIONS.map((c) => (
                   <li key={c.url}>
                     <a
                       href={c.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-earth-400 underline hover:text-earth-300"
+                      className="text-chalk underline decoration-white/30 underline-offset-4 hover:text-signal hover:decoration-signal transition-colors"
                     >
                       {c.name}
                     </a>
@@ -682,28 +692,28 @@ export default function VanSuspensionPage() {
                 ))}
               </ul>
 
-              <div className="mt-5 pt-4 border-t border-charcoal-800 flex flex-wrap gap-3 text-xs">
+              <div className="mt-6 pt-5 border-t border-white/12 flex flex-wrap gap-4 text-xs font-mono">
                 <Link
                   href="/systems/off-grid-power-kits"
-                  className="text-earth-400 underline hover:text-earth-300"
+                  className="text-champagne underline hover:text-signal"
                 >
                   48V &amp; 12V Off-Grid Power Kits Ledger &rarr;
                 </Link>
                 <Link
                   href="/builders"
-                  className="text-earth-400 underline hover:text-earth-300"
+                  className="text-champagne underline hover:text-signal"
                 >
                   PNW Custom Builders &amp; Suspension Installers &rarr;
                 </Link>
                 <Link
                   href="/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth"
-                  className="text-earth-400 underline hover:text-earth-300"
+                  className="text-champagne underline hover:text-signal"
                 >
                   RV Garage Door Height &amp; Roof Clearance Guide &rarr;
                 </Link>
                 <Link
                   href="/blog/storyteller-overland-mode-suspension"
-                  className="text-earth-400 underline hover:text-earth-300"
+                  className="text-champagne underline hover:text-signal"
                 >
                   Storyteller MODE &amp; Sprinter Suspension Deep Dive &rarr;
                 </Link>

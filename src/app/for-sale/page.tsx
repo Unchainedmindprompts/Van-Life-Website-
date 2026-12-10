@@ -14,6 +14,7 @@ import MarketplaceSpecChecker from "@/components/MarketplaceSpecChecker";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import { SpecMeterBar, getVerifiedTelemetry } from "@/components/SpecTelemetry";
+import { ClippedScrollWindow, SideGlideShowcase } from "@/components/kinetic";
 
 const HERO_ALT =
   "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van with two Specialized mountain bikes mounted on the rear hitch under a clear desert sky";
@@ -69,7 +70,8 @@ const CHALLENGER_HIGHLIGHTS: ChallengerHighlight[] = [
   },
   {
     badge: "Sub-$175k AWD Sprinter vs. ProMaster Value",
-    title: "Remote Vans T-45 ($174,900 AWD) vs. Solis 59P ($156,254) & Tellaro ($140,560)",
+    title:
+      "Remote Vans T-45 ($174,900 AWD) vs. Solis 59P ($156,254) & Tellaro ($140,560)",
     modelId: "remote-vans-t45",
     priceLabel: "$174,900 Direct",
     compareHref: "/compare?vans=remote-vans-t45,winnebago-solis,thor-tellaro",
@@ -150,103 +152,148 @@ export default function ForSalePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <div className="pt-20 bg-charcoal-900 min-h-screen">
-        <PageHeroBanner
-          breadcrumbLabel="For Sale & Builder Slots"
-          eyebrow="Stage 1 Specification-Verified Marketplace"
-          title="Class B Vans & Custom Builder Slots—Audited by Real Specs."
-          subtitle={
-            <p>
-              Every turnkey camper van and open custom-builder slot on StarryVan
-              is standardized across the six numbers generic RV classifieds and
-              Facebook Marketplace omit:{" "}
-              <strong className="text-sand-100">
-                normalized lithium kWh, garage-door height &amp; bumper length,
-                interior standing room, fresh/gray/toilet split, 4-season
-                plumbing, and drivetrain
-              </strong>
-              .
-            </p>
-          }
-          imageSrc="/images/heroes/sprinter-desert-mtb-hero.webp"
-          imageAlt={HERO_ALT}
-          objectPosition="center 52%"
-          textSide="left"
-          unoptimized
-        >
-          <div className="flex flex-wrap gap-3">
-            <a
-              href="#spec-checker"
-              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-950/80 hover:bg-charcoal-800 border border-sand-200/45 text-sand-100 rounded-lg transition-colors backdrop-blur-xs"
-            >
-              Check a FB Marketplace Van &darr;
-            </a>
-            <Link
-              href="/sell"
-              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded-lg transition-colors shadow-lg shadow-black/35"
-            >
-              List a Van or Build Slot &rarr;
-            </Link>
+      <PageHeroBanner
+        breadcrumbLabel="For Sale & Builder Slots"
+        eyebrow="01 // Specification-Verified Marketplace"
+        title="Class B Vans & Custom Builder Slots—Audited By Real Specs."
+        subtitle={
+          <p>
+            Every turnkey camper van and open custom-builder slot on StarryVan
+            is standardized across the six numbers generic RV classifieds and
+            Facebook Marketplace omit:{" "}
+            <strong className="text-chalk">
+              normalized lithium kWh, garage-door height &amp; bumper length,
+              interior standing room, fresh/gray/toilet split, 4-season
+              plumbing, and drivetrain
+            </strong>
+            .
+          </p>
+        }
+        imageSrc="/images/heroes/sprinter-desert-mtb-hero.webp"
+        imageAlt={HERO_ALT}
+        objectPosition="center 52%"
+        textSide="left"
+        unoptimized
+      >
+        <div className="flex flex-wrap gap-3">
+          <a
+            href="#spec-checker"
+            className="px-5 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep/80 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm transition-colors backdrop-blur-xs"
+          >
+            Check A FB Marketplace Van &darr;
+          </a>
+          <Link
+            href="/sell"
+            className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg shadow-black/40"
+          >
+            List A Van Or Build Slot &rarr;
+          </Link>
+        </div>
+      </PageHeroBanner>
+
+      {/* Directory + Basalt Command Bar + Buyer Alert on Daylight Chalk */}
+      <ForSaleDirectory listings={publicListings} />
+
+      {/* Tactical Basalt + Chalk Facebook Marketplace & Used Van Spec Checker */}
+      <MarketplaceSpecChecker />
+
+      {/* Mid-Page Clipped Panoramic Scroll Window */}
+      <ClippedScrollWindow
+        imageSrc="/images/garage-fit-test/sprinter-170-ext-inside-35ft-heated-shop.webp"
+        imageAlt="Sprinter 170 EXT Sportsmobile parked inside an LED-lit 35-foot heated RV shop bay"
+        objectPosition="center 50%"
+        minHeightClassName="min-h-[380px] md:min-h-[440px]"
+      >
+        <div className="max-w-4xl">
+          <div className="inline-flex items-center gap-3 mb-3">
+            <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+            <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
+              Dealers · Custom Builders · Private Sellers
+            </span>
           </div>
-        </PageHeroBanner>
+          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-chalk leading-[0.95] mb-4 drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">
+            Generate A Free 1200×1200{" "}
+            <span className="text-champagne">Photo #2 Spec Card.</span>
+          </h2>
+          <p className="text-chalk/90 text-base sm:text-lg leading-relaxed max-w-2xl mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+            Turn Facebook Marketplace swipers into serious buyers with an
+            auto-generated 6-pillar spec card stamped with your verified
+            StarryVan short link.
+          </p>
+          <Link
+            href="/sell"
+            className="inline-block px-6 py-3.5 font-display font-bold text-sm tracking-[0.18em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-xl shadow-black/40"
+          >
+            Claim Founding Partner Listing &rarr;
+          </Link>
+        </div>
+      </ClippedScrollWindow>
 
-        {/* Directory + Honest Onboarding Launch State + Buyer Alert */}
-        <ForSaleDirectory listings={publicListings} />
-
-        {/* Interactive Facebook Marketplace & Used Van Spec Checker (Warm Sand Clipboard Band) */}
-        <MarketplaceSpecChecker />
-
-        {/* Challenger Brand & Factory Baseline Cards (Visual Header + Lithium kWh & Price Bars) */}
-        <section className="py-16 px-6 bg-charcoal-900">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div className="max-w-2xl">
-                <p className="font-display text-xs font-bold tracking-[0.25em] uppercase text-earth-400 mb-2">
+      {/* Challenger Brand & Factory Baseline Cards on Daylight Chalk */}
+      <section className="relative z-10 py-18 md:py-22 px-6 bg-chalk text-ink overflow-x-clip">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-3 mb-2">
+                <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+                <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
                   Manufacturer-Verified Baselines ({vans.length} Full Dossiers)
                 </p>
-                <h2 className="font-display font-black text-2xl md:text-4xl text-sand-100 leading-tight">
-                  Compare Verified Factory Baselines While You Shop
-                </h2>
-                <p className="text-sand-400 text-sm mt-2 leading-relaxed">
-                  Before wiring a deposit on a dealer unit or pre-owned listing,
-                  benchmark asking prices and lithium capacity against our
-                  primary manufacturer fact ledgers.
-                </p>
               </div>
-              <Link
-                href="/compare"
-                className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600 text-sand-200 rounded-lg transition-colors w-fit"
-              >
-                Open Full {vans.length}-Model Spec Engine &rarr;
-              </Link>
+              <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-ink leading-[0.96]">
+                Benchmark Asking Prices Against Factory Ledgers.
+              </h2>
             </div>
+            <Link
+              href="/compare"
+              className="px-5 py-3 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-basalt hover:bg-signal text-chalk rounded-sm transition-colors w-fit"
+            >
+              Open Full {vans.length}-Rig Spec Engine &rarr;
+            </Link>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {CHALLENGER_HIGHLIGHTS.map((card) => {
-                const tel = getVerifiedTelemetry(card.modelId);
-                return (
-                  <article
-                    key={card.modelId}
-                    className="group bg-charcoal-800 border border-charcoal-700 hover:border-earth-600 rounded-2xl overflow-hidden flex flex-col justify-between transition-colors"
-                  >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {CHALLENGER_HIGHLIGHTS.map((card, idx) => {
+              const tel = getVerifiedTelemetry(card.modelId);
+              return (
+                <SideGlideShowcase
+                  key={card.modelId}
+                  direction={idx % 2 === 0 ? "left" : "right"}
+                  distancePx={44}
+                  className="h-full"
+                >
+                  <article className="group bg-stone-card border border-ink/15 hover:border-ink/40 rounded-sm overflow-hidden flex flex-col justify-between h-full shadow-xs hover:shadow-xl transition-all">
                     <div>
+                      <div className="bg-basalt text-chalk">
+                        <div
+                          aria-hidden="true"
+                          className="h-[3px] w-14 group-hover:w-full bg-signal transition-all duration-500"
+                        />
+                        <div className="px-5 py-3 flex items-center justify-between gap-2">
+                          <span className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne">
+                            {card.badge}
+                          </span>
+                          <span className="font-mono text-xs font-bold text-champagne shrink-0">
+                            {card.priceLabel}
+                          </span>
+                        </div>
+                      </div>
+
                       <VanVisualHeader
                         modelId={card.modelId}
                         aspect="16/9"
-                        className="border-b border-charcoal-700"
+                        className="border-b border-ink/12"
                       />
+
                       <div className="p-6">
-                        <p className="font-display text-[10px] font-bold tracking-widest uppercase text-earth-400 mb-2">
-                          {card.badge}
-                        </p>
-                        <h3 className="font-display font-bold text-lg md:text-xl text-sand-100 leading-snug mb-2.5">
+                        <h3 className="font-display font-extrabold uppercase text-2xl text-ink leading-tight mb-2.5">
                           {card.title}
                         </h3>
-                        <p className="text-sm text-sand-300 leading-relaxed mb-5">
+                        <p className="text-sm text-ink-muted leading-relaxed mb-5">
                           {card.body}
                         </p>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-charcoal-700">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-ink/12">
                           <SpecMeterBar
                             label="House Lithium"
                             icon="power"
@@ -254,7 +301,7 @@ export default function ForSalePage() {
                             numericValue={tel.batteryKwh}
                             maxValue={17}
                             tone="forest"
-                            surface="dark"
+                            surface="light"
                           />
                           <SpecMeterBar
                             label="Base Price"
@@ -263,33 +310,33 @@ export default function ForSalePage() {
                             numericValue={tel.priceUsd}
                             maxValue={315000}
                             tone="earth"
-                            surface="dark"
+                            surface="light"
                           />
                         </div>
                       </div>
                     </div>
 
-                    <div className="px-6 py-4 bg-charcoal-900/60 border-t border-charcoal-700 flex flex-wrap items-center justify-between gap-3">
+                    <div className="px-6 py-4 bg-chalk/70 border-t border-ink/12 flex flex-wrap items-center justify-between gap-3">
                       <Link
                         href={card.compareHref}
-                        className="px-4 py-2 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
+                        className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
                       >
                         {card.compareLabel} &rarr;
                       </Link>
                       <Link
                         href={`/models/${card.modelId}`}
-                        className="text-xs font-display font-bold tracking-wider uppercase text-sand-300 hover:text-earth-300 underline"
+                        className="font-display font-bold text-xs tracking-[0.16em] uppercase text-signal-ink hover:text-ink underline underline-offset-4"
                       >
                         Read Verified Dossier
                       </Link>
                     </div>
                   </article>
-                );
-              })}
-            </div>
+                </SideGlideShowcase>
+              );
+            })}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </>
   );
 }

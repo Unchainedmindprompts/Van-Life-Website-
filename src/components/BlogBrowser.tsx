@@ -7,12 +7,12 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { BlogPost } from "@/lib/posts";
 
 const lightCategoryColors: Record<string, string> = {
-  "Buying Guide": "text-earth-900 bg-earth-100 border-earth-300",
-  "Van Comparison": "text-forest-900 bg-forest-900/10 border-forest-700/30",
-  "Off-Road": "text-earth-900 bg-sand-200 border-sand-400",
-  "Van Review": "text-charcoal-900 bg-sand-200 border-sand-300",
-  "Tech Deep Dive": "text-charcoal-900 bg-earth-100/80 border-earth-300",
-  "Systems & Gear": "text-forest-900 bg-forest-900/10 border-forest-700/30",
+  "Buying Guide": "text-signal-ink bg-signal/12 border-signal/30",
+  "Van Comparison": "text-alpine bg-alpine/12 border-alpine/30",
+  "Off-Road": "text-ink bg-sand-warm border-ink/20",
+  "Van Review": "text-champagne bg-basalt border-basalt",
+  "Tech Deep Dive": "text-signal-ink bg-sand-warm/80 border-signal/25",
+  "Systems & Gear": "text-alpine bg-alpine/12 border-alpine/30",
 };
 
 const DATA_CHART_IMAGES = new Set([
@@ -87,8 +87,9 @@ export default function BlogBrowser({
 
   return (
     <>
-      {/* Category Filter Bar (Dark Editorial Strip) */}
-      <div className="bg-charcoal-950 border-b border-charcoal-700 py-5 px-6">
+      {/* Basalt Category Command Bar */}
+      <div className="relative bg-basalt border-b border-white/14 py-5 px-6">
+        <div className="absolute top-0 inset-x-0 h-[3px] bg-signal" />
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div
             className="flex flex-wrap gap-2"
@@ -99,10 +100,10 @@ export default function BlogBrowser({
               type="button"
               aria-pressed={activeCategory === "All"}
               onClick={() => selectCategory("All")}
-              className={`px-3.5 py-1.5 text-xs font-display font-bold tracking-wider uppercase rounded transition-colors ${
+              className={`px-3.5 py-2 text-xs font-mono font-semibold tracking-wider uppercase rounded-lg transition-colors cursor-pointer ${
                 activeCategory === "All"
-                  ? "text-sand-100 bg-earth-600"
-                  : "text-sand-300 bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600"
+                  ? "text-white bg-signal shadow-sm"
+                  : "text-chalk/80 bg-basalt-deep hover:bg-basalt-mid border border-white/15 hover:border-signal/70"
               }`}
             >
               All ({posts.length})
@@ -116,10 +117,10 @@ export default function BlogBrowser({
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => selectCategory(cat)}
-                  className={`px-3.5 py-1.5 text-xs font-display font-bold tracking-wider uppercase rounded transition-colors ${
+                  className={`px-3.5 py-2 text-xs font-mono font-semibold tracking-wider uppercase rounded-lg transition-colors cursor-pointer ${
                     isActive
-                      ? "text-sand-100 bg-earth-600"
-                      : "text-sand-300 bg-charcoal-800 hover:bg-charcoal-700 border border-charcoal-600"
+                      ? "text-white bg-signal shadow-sm"
+                      : "text-chalk/80 bg-basalt-deep hover:bg-basalt-mid border border-white/15 hover:border-signal/70"
                   }`}
                 >
                   {cat} ({count})
@@ -127,30 +128,34 @@ export default function BlogBrowser({
               );
             })}
           </div>
-          <p className="text-xs text-sand-400 shrink-0">
-            Showing{" "}
-            <strong className="text-sand-200">{filteredPosts.length}</strong>{" "}
-            {filteredPosts.length === 1 ? "article" : "articles"}
-            {activeCategory !== "All" ? ` in ${activeCategory}` : ""}
+          <p className="font-mono text-xs text-chalk/70 shrink-0">
+            SHOWING{" "}
+            <strong className="text-champagne">{filteredPosts.length}</strong>{" "}
+            {filteredPosts.length === 1 ? "GUIDE" : "GUIDES"}
+            {activeCategory !== "All" ? ` · ${activeCategory.toUpperCase()}` : ""}
           </p>
         </div>
       </div>
 
-      {/* Warm Sunlit Sand Magazine Grid */}
-      <section className="py-16 px-6 bg-sand-100 text-charcoal-950">
+      {/* Daylight Desert Chalk Editorial Grid */}
+      <section className="py-16 sm:py-20 px-6 bg-chalk text-ink">
         <div className="max-w-7xl mx-auto">
-          {/* 2-Column Magazine Hero Card */}
+          {/* 2-Column Magazine Cover Story Card */}
           {heroPost && (
-            <div className="mb-12">
-              <p className="font-display font-bold text-xs tracking-[0.28em] uppercase text-earth-800 mb-4">
-                {activeCategory === "All"
-                  ? "Featured Cover Story"
-                  : `${activeCategory} — Lead Guide`}
-              </p>
-              <article className="group bg-white border border-sand-300 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-earth-600 transition-all grid grid-cols-1 lg:grid-cols-12">
+            <div className="mb-14">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="inline-block h-[3px] w-10 bg-signal" />
+                <p className="font-mono font-semibold text-xs tracking-[0.24em] uppercase text-signal-ink">
+                  {activeCategory === "All"
+                    ? "Featured Cover Dossier"
+                    : `${activeCategory} — Lead Dossier`}
+                </p>
+              </div>
+              <article className="group relative bg-stone-card border border-ink/14 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:border-signal transition-all grid grid-cols-1 lg:grid-cols-12">
+                <div className="absolute top-0 left-0 z-20 h-[3px] w-20 bg-signal group-hover:w-full transition-all duration-300" />
                 <Link
                   href={`/blog/${heroPost.slug}`}
-                  className="lg:col-span-7 relative aspect-[16/10] bg-charcoal-900 overflow-hidden block"
+                  className="lg:col-span-7 relative aspect-[16/10] bg-basalt-deep overflow-hidden block"
                 >
                   <Image
                     src={heroPost.image.src}
@@ -160,65 +165,65 @@ export default function BlogBrowser({
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className={
                       DATA_CHART_IMAGES.has(heroPost.image.src)
-                        ? "object-contain p-3 bg-[#211d18] transition-transform duration-500 group-hover:scale-[1.02]"
+                        ? "object-contain p-3 bg-basalt transition-transform duration-500 group-hover:scale-[1.02]"
                         : "object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                     }
                   />
                 </Link>
 
-                <div className="lg:col-span-5 p-6 md:p-8 flex flex-col justify-between">
+                <div className="lg:col-span-5 p-6 md:p-9 flex flex-col justify-between">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2.5 mb-3">
+                    <div className="flex flex-wrap items-center gap-2.5 mb-3.5">
                       <span
-                        className={`font-display text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded border ${
+                        className={`font-mono text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded border ${
                           lightCategoryColors[heroPost.category] ??
-                          "text-charcoal-800 bg-sand-200 border-sand-300"
+                          "text-ink bg-sand-warm border-ink/15"
                         }`}
                       >
                         {heroPost.category}
                       </span>
-                      <span className="text-xs text-charcoal-600 font-medium">
+                      <span className="font-mono text-xs text-ink-muted">
                         {heroPost.readTime} read
                       </span>
                     </div>
 
-                    <h2 className="font-display font-black text-2xl md:text-3xl text-charcoal-950 leading-tight mb-3 group-hover:text-earth-800 transition-colors">
+                    <h2 className="font-display font-black text-3xl md:text-4xl uppercase tracking-tight text-ink leading-none mb-3.5 group-hover:text-signal-ink transition-colors">
                       <Link href={`/blog/${heroPost.slug}`}>
                         {heroPost.title}
                       </Link>
                     </h2>
 
-                    <p className="text-charcoal-700 text-sm md:text-base leading-relaxed line-clamp-3 mb-5">
+                    <p className="text-ink-muted text-sm md:text-base leading-relaxed line-clamp-3 mb-5">
                       {heroPost.excerpt}
                     </p>
 
                     {isGarageHero && (
                       <div className="flex flex-wrap gap-2 mb-6">
-                        <span className="px-2.5 py-1 rounded-md bg-sand-100 border border-sand-300 text-xs font-semibold text-charcoal-900">
+                        <span className="px-2.5 py-1 rounded bg-chalk border border-ink/15 font-mono text-xs font-semibold text-ink">
                           12-Ft Door Verified
                         </span>
-                        <span className="px-2.5 py-1 rounded-md bg-sand-100 border border-sand-300 text-xs font-semibold text-charcoal-900">
+                        <span className="px-2.5 py-1 rounded bg-chalk border border-ink/15 font-mono text-xs font-semibold text-ink">
                           35&apos;0&quot; vs. 26&apos;5&quot; Bays
                         </span>
-                        <span className="px-2.5 py-1 rounded-md bg-sand-100 border border-sand-300 text-xs font-semibold text-charcoal-900">
+                        <span className="px-2.5 py-1 rounded bg-chalk border border-ink/15 font-mono text-xs font-semibold text-ink">
                           24&apos; 2&quot; Sprinter 170 EXT
                         </span>
                       </div>
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-sand-200">
+                  <div className="flex items-center justify-between pt-4 border-t border-ink/12">
                     <time
                       dateTime={heroPost.date}
-                      className="text-xs text-charcoal-600 font-medium"
+                      className="font-mono text-xs text-ink-muted"
                     >
                       {formatDate(heroPost.date)}
                     </time>
                     <Link
                       href={`/blog/${heroPost.slug}`}
-                      className="text-xs font-display font-bold tracking-wider uppercase text-earth-800 hover:text-charcoal-950 transition-colors"
+                      className="text-xs font-display font-bold tracking-wider uppercase text-signal-ink group-hover:text-signal transition-colors"
                     >
-                      Read Full Guide &rarr;
+                      Read Full Dossier &rarr;
                     </Link>
                   </div>
                 </div>
@@ -226,25 +231,29 @@ export default function BlogBrowser({
             </div>
           )}
 
-          {/* 3-Column Elevated 16:9 Magazine Cards (2-Line Clamped Preview) */}
+          {/* 3-Column Alpine Stone Editorial Cards */}
           {gridPosts.length > 0 && (
             <>
-              <h2 className="font-display font-bold text-xs tracking-[0.28em] uppercase text-earth-800 mb-6">
-                {activeCategory === "All"
-                  ? `All Field Guides & Comparisons (${gridPosts.length})`
-                  : `More in ${activeCategory}`}
-              </h2>
+              <div className="flex items-center gap-3 mb-6">
+                <span className="inline-block h-[3px] w-10 bg-signal" />
+                <h2 className="font-mono font-semibold text-xs tracking-[0.24em] uppercase text-signal-ink">
+                  {activeCategory === "All"
+                    ? `All Field Guides & Comparisons (${gridPosts.length})`
+                    : `More in ${activeCategory}`}
+                </h2>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                 {gridPosts.map((post) => {
                   const isChart = DATA_CHART_IMAGES.has(post.image.src);
                   return (
                     <article
                       key={post.slug}
-                      className="group bg-white border border-sand-300/90 rounded-xl overflow-hidden shadow-sm hover:shadow-md hover:border-earth-600 transition-all flex flex-col"
+                      className="group relative bg-stone-card border border-ink/14 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:border-signal transition-all flex flex-col"
                     >
+                      <div className="absolute top-0 left-0 z-20 h-[3px] w-14 bg-signal group-hover:w-full transition-all duration-300" />
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="relative aspect-[16/9] bg-[#16171a] overflow-hidden block border-b border-sand-200"
+                        className="relative aspect-[16/9] bg-basalt-deep overflow-hidden block border-b border-ink/10"
                       >
                         <Image
                           src={post.image.src}
@@ -254,47 +263,46 @@ export default function BlogBrowser({
                           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 410px"
                           className={
                             isChart
-                              ? "object-contain p-2 bg-[#211d18] transition-transform duration-500 group-hover:scale-[1.02]"
+                              ? "object-contain p-2 bg-basalt transition-transform duration-500 group-hover:scale-[1.02]"
                               : "object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                           }
                         />
                       </Link>
 
-                      <div className="p-5 flex flex-col flex-1">
-                        <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <div className="p-5 sm:p-6 flex flex-col flex-1">
+                        <div className="flex items-center justify-between gap-2 mb-3">
                           <span
-                            className={`font-display text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded border ${
+                            className={`font-mono text-[10px] font-semibold tracking-widest uppercase px-2 py-0.5 rounded border ${
                               lightCategoryColors[post.category] ??
-                              "text-charcoal-900 bg-sand-200 border-sand-300"
+                              "text-ink bg-sand-warm border-ink/15"
                             }`}
                           >
                             {post.category}
                           </span>
-                          <span className="text-[11px] text-charcoal-600 font-medium">
+                          <span className="font-mono text-[11px] text-ink-muted">
                             {post.readTime} read
                           </span>
                         </div>
 
-                        <h3 className="font-display font-bold text-lg text-charcoal-950 leading-snug mb-2 group-hover:text-earth-800 transition-colors">
+                        <h3 className="font-display font-black text-2xl uppercase tracking-tight text-ink leading-tight mb-2.5 group-hover:text-signal-ink transition-colors">
                           <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                         </h3>
 
-                        <p className="text-charcoal-700 text-sm leading-relaxed line-clamp-2 mb-4">
+                        <p className="text-ink-muted text-sm leading-relaxed line-clamp-2 mb-5">
                           {post.excerpt}
                         </p>
 
-                        <div className="mt-auto pt-3 border-t border-sand-200 flex items-center justify-between text-xs">
-                          <span className="text-charcoal-600 font-medium">
+                        <div className="mt-auto pt-3.5 border-t border-ink/10 flex items-center justify-between text-xs">
+                          <span className="font-mono text-ink-muted">
                             <time dateTime={post.date}>
                               {formatDate(post.date)}
-                            </time>{" "}
-                            · {post.readTime}
+                            </time>
                           </span>
                           <Link
                             href={`/blog/${post.slug}`}
-                            className="font-display font-bold tracking-wider uppercase text-earth-800 hover:text-charcoal-950 transition-colors"
+                            className="font-display font-bold tracking-wider uppercase text-signal-ink group-hover:text-signal transition-colors"
                           >
-                            Read &rarr;
+                            Read Guide &rarr;
                           </Link>
                         </div>
                       </div>

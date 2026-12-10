@@ -18,11 +18,15 @@ export default function BuilderInquiryForm({
 }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [interestType, setInterestType] = useState("Turnkey / In-Stock Availability");
+  const [interestType, setInterestType] = useState(
+    "Turnkey / In-Stock Availability"
+  );
   const [chassisPref, setChassisPref] = useState("Sprinter 144 AWD");
   const [notes, setNotes] = useState("");
   const [botcheck, setBotcheck] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle"
+  );
   const [errorMsg, setErrorMsg] = useState("");
 
   async function handleSubmit(e: FormEvent) {
@@ -81,7 +85,9 @@ export default function BuilderInquiryForm({
       if (res.ok) {
         setStatus("sent");
       } else {
-        setErrorMsg("Unable to send request right now. Please try again or email mark@kodecite.ai.");
+        setErrorMsg(
+          "Unable to send request right now. Please try again or email mark@kodecite.ai."
+        );
         setStatus("error");
       }
     } catch {
@@ -92,26 +98,29 @@ export default function BuilderInquiryForm({
 
   if (status === "sent") {
     return (
-      <div className="bg-forest-900/35 border border-forest-700 rounded-xl p-6 text-sand-100">
-        <p className="font-display font-bold text-xs tracking-widest uppercase text-forest-400 mb-2">
+      <div className="bg-basalt-deep border border-alpine-bright/45 rounded-sm p-6 text-chalk">
+        <p className="font-mono font-bold text-xs tracking-[0.2em] uppercase text-alpine-bright mb-2">
           Request Logged ✓
         </p>
-        <h4 className="font-display font-black text-xl mb-2">
+        <h4 className="font-display font-extrabold uppercase text-2xl mb-2">
           We&apos;ve received your {builderName} inquiry.
         </h4>
-        <p className="text-sm text-sand-300 leading-relaxed">
-          Mark reviews every regional builder and inventory request personally in
-          Post Falls, Idaho—expect a direct human reply with spec guidance or a
-          warm shop introduction within 1–2 business days.
+        <p className="text-sm text-chalk/80 leading-relaxed">
+          Mark reviews every regional builder and inventory request personally
+          in Post Falls, Idaho—expect a direct human reply with spec guidance or
+          a warm shop introduction within 1–2 business days.
         </p>
       </div>
     );
   }
 
+  const fieldCls =
+    "w-full bg-basalt border border-white/20 rounded-sm px-3.5 py-3 text-sm text-chalk placeholder:text-chalk/40 focus:border-signal focus:outline-none";
+
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-charcoal-800 border border-charcoal-700 rounded-xl p-6 space-y-4"
+      className="bg-basalt-deep border border-white/15 rounded-sm p-6 space-y-4"
     >
       <input
         type="text"
@@ -126,7 +135,7 @@ export default function BuilderInquiryForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <label className="block">
-          <span className="block font-display text-[11px] font-bold tracking-widest uppercase text-sand-300 mb-1.5">
+          <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1.5">
             Your Name *
           </span>
           <input
@@ -136,12 +145,12 @@ export default function BuilderInquiryForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Alex Morgan"
-            className="w-full bg-charcoal-950 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-sand-100 placeholder:text-sand-500 focus:border-earth-500 focus:outline-none"
+            className={fieldCls}
           />
         </label>
 
         <label className="block">
-          <span className="block font-display text-[11px] font-bold tracking-widest uppercase text-sand-300 mb-1.5">
+          <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1.5">
             Reply Email *
           </span>
           <input
@@ -151,20 +160,20 @@ export default function BuilderInquiryForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full bg-charcoal-950 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-sand-100 placeholder:text-sand-500 focus:border-earth-500 focus:outline-none"
+            className={fieldCls}
           />
         </label>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <label className="block">
-          <span className="block font-display text-[11px] font-bold tracking-widest uppercase text-sand-300 mb-1.5">
+          <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1.5">
             What Are You Exploring?
           </span>
           <select
             value={interestType}
             onChange={(e) => setInterestType(e.target.value)}
-            className="w-full bg-charcoal-950 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-sand-100 focus:border-earth-500 focus:outline-none"
+            className={fieldCls}
           >
             <option value="Turnkey / In-Stock Availability">
               Turnkey Van / Local Inventory Intro
@@ -182,28 +191,32 @@ export default function BuilderInquiryForm({
         </label>
 
         <label className="block">
-          <span className="block font-display text-[11px] font-bold tracking-widest uppercase text-sand-300 mb-1.5">
+          <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1.5">
             Preferred Platform
           </span>
           <select
             value={chassisPref}
             onChange={(e) => setChassisPref(e.target.value)}
-            className="w-full bg-charcoal-950 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-sand-100 focus:border-earth-500 focus:outline-none"
+            className={fieldCls}
           >
-            <option value="Sprinter 144 AWD">Mercedes Sprinter 144&quot; AWD</option>
+            <option value="Sprinter 144 AWD">
+              Mercedes Sprinter 144&quot; AWD
+            </option>
             <option value="Sprinter 170 / 170 EXT AWD">
               Mercedes Sprinter 170&quot; / 170&quot; EXT AWD
             </option>
-            <option value="Ford Transit 148 AWD">Ford Transit 148&quot; AWD</option>
-            <option value="Ram ProMaster / Metris / Undecided">
-              ProMaster / Metris / Still Comparing
+            <option value="Ford Transit 148 AWD">
+              Ford Transit 148&quot; AWD
+            </option>
+            <option value="4x4 Truck / Cutaway / Undecided">
+              4x4 Truck / ProMaster / Still Comparing
             </option>
           </select>
         </label>
       </div>
 
       <label className="block">
-        <span className="block font-display text-[11px] font-bold tracking-widest uppercase text-sand-300 mb-1.5">
+        <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1.5">
           Timeline, Garage Door Height, or Build Goals (Optional)
         </span>
         <textarea
@@ -212,24 +225,24 @@ export default function BuilderInquiryForm({
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder={`e.g. Comparing ${builderName} against a factory AWD Sprinter—need 10+ kWh for summer A/C and have a 12-ft shop door...`}
-          className="w-full bg-charcoal-950 border border-charcoal-600 rounded-lg px-3.5 py-2.5 text-sm text-sand-100 placeholder:text-sand-500 focus:border-earth-500 focus:outline-none"
+          className={fieldCls}
         />
       </label>
 
       {status === "error" && errorMsg && (
-        <p className="text-xs text-red-300 bg-red-950/50 border border-red-800 rounded px-3 py-2">
+        <p className="text-xs text-red-200 bg-red-950/60 border border-red-700 rounded-sm px-3 py-2">
           {errorMsg}
         </p>
       )}
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-        <p className="text-[11px] text-sand-400">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+        <p className="font-mono text-[11px] text-chalk/55">
           Zero automated dealer spam. Reviewed personally by Mark Abplanalp.
         </p>
         <button
           type="submit"
           disabled={status === "sending"}
-          className="px-5 py-2.5 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 disabled:opacity-60 text-sand-100 rounded-lg transition-colors shrink-0"
+          className="px-6 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover disabled:opacity-60 text-chalk rounded-sm transition-colors shrink-0 cursor-pointer"
         >
           {status === "sending"
             ? "Sending Request…"

@@ -10,9 +10,9 @@ import {
   websiteRef,
 } from "@/lib/schema";
 
-const PAGE_TITLE = "Find My Van | 8-Question Class B & 4x4 Crossover Match Quiz | Starry Van";
-const PAGE_DESCRIPTION =
-  `Answer eight questions about how you travel, sleep, camp in winter, and set your budget to get matched across ${vans.length} manufacturer-verified Class B camper vans and 4x4 adventure crossovers & expedition trucks.`;
+const PAGE_TITLE =
+  "Find My Van | 8-Question Class B & 4x4 Crossover Match Quiz | Starry Van";
+const PAGE_DESCRIPTION = `Answer eight questions about how you travel, sleep, camp in winter, and set your budget to get matched across ${vans.length} manufacturer-verified Class B camper vans and 4x4 adventure crossovers & expedition trucks.`;
 const HERO_ALT =
   "Front fender and all-terrain tire of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile reflecting a golden pine-ridge twilight horizon";
 
@@ -43,8 +43,7 @@ const jsonLd = buildPageGraph([
     "@type": "Quiz",
     "@id": `${ORIGIN}/find-my-van#quiz`,
     name: "Find Your Perfect Class B Camper Van",
-    description:
-      `Eight-question consultative matcher covering usage, terrain, sleeping capacity, winter camping, bathroom requirements, budget ceiling, timeline, and priorities across ${vans.length} manufacturer-verified Class B models.`,
+    description: `Eight-question consultative matcher covering usage, terrain, sleeping capacity, winter camping, bathroom requirements, budget ceiling, timeline, and priorities across ${vans.length} manufacturer-verified Class B models.`,
     about: {
       "@type": "Thing",
       name: "Class B camper vans",
@@ -73,21 +72,19 @@ export default function FindMyVanPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <div className="pt-20 bg-charcoal-900 min-h-screen">
-        <PageHeroBanner
-          breadcrumbLabel="Find My Van"
-          eyebrow="8 Questions · Zero Email Gate"
-          title="Find Your Class B or 4x4 Crossover Match"
-          subtitle={`Filter ${vans.length} manufacturer-verified rigs (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks) by vehicle scope, terrain, sleeping count, winter plumbing, bathroom setup, and real budget ceilings—with instant ungated results.`}
-          imageSrc="/images/heroes/sprinter-twilight-horizon-hero.webp"
-          imageAlt={HERO_ALT}
-          objectPosition="left 55%"
-          textSide="right"
-          size="compact"
-          unoptimized
-        />
-        <Quiz />
-      </div>
+      <PageHeroBanner
+        breadcrumbLabel="Find My Van"
+        eyebrow="01 // 8 Questions · Zero Email Gate"
+        title="Configure Your Class B Or 4x4 Expedition Match."
+        subtitle={`Filter ${vans.length} manufacturer-verified rigs (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks) by vehicle scope, terrain, sleeping berths, winter plumbing, bathroom setup, and real budget ceilings—with instant ungated results.`}
+        imageSrc="/images/heroes/sprinter-twilight-horizon-hero.webp"
+        imageAlt={HERO_ALT}
+        objectPosition="left 55%"
+        textSide="right"
+        size="compact"
+        unoptimized
+      />
+      <Quiz />
     </>
   );
 }

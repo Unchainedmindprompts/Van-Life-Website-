@@ -33,18 +33,15 @@ export default function SellVanForm() {
   const [askingPrice, setAskingPrice] = useState("");
   const [location, setLocation] = useState("");
 
-  // Live Ah x Volts -> kWh mini-calculator
   const [calcAh, setCalcAh] = useState("320");
   const [calcVolts, setCalcVolts] = useState<NominalBatteryVolts>(12.8);
   const [batteryLabel, setBatteryLabel] = useState("");
 
-  // Dimensions, water & winter
   const [roofHeightInches, setRoofHeightInches] = useState("");
   const [interiorHeight, setInteriorHeight] = useState("");
   const [waterAndToilet, setWaterAndToilet] = useState("");
   const [winterHeating, setWinterHeating] = useState("");
 
-  // Contact & links
   const [photoOrListingUrl, setPhotoOrListingUrl] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -208,430 +205,423 @@ export default function SellVanForm() {
 
   if (status === "done") {
     return (
-      <div className="bg-charcoal-800 border border-earth-600 rounded-2xl p-8 text-center">
-        <p className="font-display font-black text-2xl text-sand-100 mb-2">
-          Founding Listing Received
-        </p>
-        <p className="text-sand-300 text-sm leading-relaxed max-w-lg mx-auto">
-          Thanks, {name.trim()}. Mark reviews every founding partner listing
-          personally in {BUSINESS.address.display}, verifies the 6-spec sheet,
-          and will send your live{" "}
-          <strong className="text-sand-100">/for-sale</strong> link +{" "}
-          <strong className="text-sand-100">
-            1200×1200 Facebook Spec Card PNG
-          </strong>{" "}
-          to <strong className="text-sand-100">{email.trim()}</strong>.
-        </p>
+      <div className="bg-basalt text-chalk border border-alpine-bright/45 rounded-sm overflow-hidden shadow-xl">
+        <div className="h-[3px] w-full bg-alpine-bright" aria-hidden="true" />
+        <div className="p-8 text-center">
+          <p className="font-display font-extrabold uppercase text-3xl text-chalk mb-2">
+            Founding Listing Received ✓
+          </p>
+          <p className="text-chalk/80 text-sm leading-relaxed max-w-lg mx-auto">
+            Thanks, {name.trim()}. Mark reviews every founding partner listing
+            personally in {BUSINESS.address.display}, verifies the 6-spec sheet,
+            and will send your live{" "}
+            <strong className="text-chalk">/for-sale</strong> link +{" "}
+            <strong className="text-chalk">
+              1200×1200 Facebook Spec Card PNG
+            </strong>{" "}
+            to <strong className="text-champagne">{email.trim()}</strong>.
+          </p>
+        </div>
       </div>
     );
   }
 
   const inputCls =
-    "w-full bg-charcoal-950 border border-charcoal-600 rounded-lg px-4 py-3 text-sand-100 text-sm placeholder:text-sand-500 focus:border-earth-500 focus:outline-none";
+    "w-full bg-chalk border border-ink/20 rounded-sm px-4 py-3 text-ink text-sm placeholder:text-ink-muted/60 focus:border-signal focus:outline-none";
+
+  const darkInputCls =
+    "w-full bg-basalt-deep border border-white/20 rounded-sm px-3.5 py-2.5 text-chalk font-mono text-sm placeholder:text-chalk/40 focus:border-signal focus:outline-none";
+
+  const labelCls =
+    "block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-2";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-charcoal-800 border border-charcoal-600 rounded-2xl p-6 md:p-8 space-y-6"
+      className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-xl"
     >
-      <div aria-hidden="true" className="hidden">
-        <label>
-          Botcheck
-          <input
-            type="text"
-            name="botcheck"
-            tabIndex={-1}
-            autoComplete="off"
-            value={botcheck}
-            onChange={(e) => setBotcheck(e.target.value)}
-          />
-        </label>
-      </div>
-
-      {/* Row 1: Seller Type & Listing Mode */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Seller / Partner Track *
-          </span>
-          <select
-            value={sellerType}
-            onChange={(e) => setSellerType(e.target.value)}
-            className={inputCls}
-          >
-            <option>Authorized Dealer / Floor Salesperson</option>
-            <option>Custom Van Builder / Upfitter</option>
-            <option>Private Owner / Consignment</option>
-          </select>
-        </label>
-
-        <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Listing Mode *
-          </span>
-          <select
-            value={listingMode}
-            onChange={(e) => setListingMode(e.target.value)}
-            className={inputCls}
-          >
-            <option>Turnkey Van Ready Now</option>
-            <option>Open 2026 / 2027 Custom Build Slot</option>
-            <option>Private Owner Sale</option>
-          </select>
-        </label>
-      </div>
-
-      {/* Row 2: Year, Make/Model, Price, Location */}
-      <div className="grid grid-cols-1 sm:grid-cols-6 gap-5">
-        <label className="sm:col-span-1 block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Year *
-          </span>
-          <input
-            type="text"
-            required
-            maxLength={10}
-            value={year}
-            onChange={(e) => setYear(e.target.value)}
-            placeholder="2026"
-            className={inputCls}
-          />
-        </label>
-
-        <label className="sm:col-span-3 block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Make, Model &amp; Floor Plan / Slot Name *
-          </span>
-          <input
-            type="text"
-            required
-            maxLength={140}
-            value={makeModel}
-            onChange={(e) => setMakeModel(e.target.value)}
-            placeholder="e.g. Remote Vans Friday Series · Sprinter 144 AWD"
-            className={inputCls}
-          />
-        </label>
-
-        <label className="sm:col-span-2 block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Asking / Base Build Price *
-          </span>
-          <input
-            type="text"
-            required
-            maxLength={80}
-            value={askingPrice}
-            onChange={(e) => setAskingPrice(e.target.value)}
-            placeholder="e.g. $189,500"
-            className={inputCls}
-          />
-        </label>
-      </div>
-
-      {/* Row 3: Chassis, Drivetrain, Location */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Chassis Platform *
-          </span>
-          <select
-            value={chassis}
-            onChange={(e) => setChassis(e.target.value)}
-            className={inputCls}
-          >
-            <option>Mercedes-Benz Sprinter</option>
-            <option>Ford Transit</option>
-            <option>Ram ProMaster</option>
-            <option>Other / Multi-Platform Slot</option>
-          </select>
-        </label>
-
-        <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Drivetrain *
-          </span>
-          <select
-            value={drivetrain}
-            onChange={(e) => setDrivetrain(e.target.value)}
-            className={inputCls}
-          >
-            <option>AWD</option>
-            <option>4x4 Low-Range</option>
-            <option>RWD</option>
-            <option>FWD</option>
-          </select>
-        </label>
-
-        <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Location (City, State) *
-          </span>
-          <input
-            type="text"
-            required
-            maxLength={100}
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-            placeholder="e.g. Post Falls, ID or Spokane, WA"
-            className={inputCls}
-          />
-        </label>
-      </div>
-
-      {/* Live Ah x Volts -> kWh Mini-Calculator */}
-      <div className="bg-charcoal-950 border border-earth-700/60 rounded-xl p-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-          <div>
-            <p className="font-display text-[11px] font-bold tracking-widest uppercase text-earth-400">
-              Built-In Battery Normalizer (Ah &times; Volts &rarr; kWh)
-            </p>
-            <p className="text-xs text-sand-400">
-              Spec sheet lists amp-hours instead of kWh? Convert it in one click
-              so buyers see usable off-grid A/C hours.
-            </p>
-          </div>
-          {computedKwh !== null && (
-            <button
-              type="button"
-              onClick={applyCalculatorToBatteryField}
-              className="px-3.5 py-2 text-xs font-display font-bold tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors shrink-0"
-            >
-              Use {computedKwh} kWh Below &darr;
-            </button>
-          )}
+      <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+      <div className="p-6 md:p-8 space-y-6">
+        <div aria-hidden="true" className="hidden">
+          <label>
+            Botcheck
+            <input
+              type="text"
+              name="botcheck"
+              tabIndex={-1}
+              autoComplete="off"
+              value={botcheck}
+              onChange={(e) => setBotcheck(e.target.value)}
+            />
+          </label>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center mb-4">
-          <label className="sm:col-span-4 block">
-            <span className="block text-[11px] text-sand-400 mb-1">
-              Amp-Hours (Ah)
-            </span>
+        {/* Row 1: Seller Type & Listing Mode */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <label className="block">
+            <span className={labelCls}>Seller / Partner Track *</span>
+            <select
+              value={sellerType}
+              onChange={(e) => setSellerType(e.target.value)}
+              className={inputCls}
+            >
+              <option>Authorized Dealer / Floor Salesperson</option>
+              <option>Custom Van Builder / Upfitter</option>
+              <option>Private Owner / Consignment</option>
+            </select>
+          </label>
+
+          <label className="block">
+            <span className={labelCls}>Listing Mode *</span>
+            <select
+              value={listingMode}
+              onChange={(e) => setListingMode(e.target.value)}
+              className={inputCls}
+            >
+              <option>Turnkey Van Ready Now</option>
+              <option>Open 2026 / 2027 Custom Build Slot</option>
+              <option>Private Owner Sale</option>
+            </select>
+          </label>
+        </div>
+
+        {/* Row 2: Year, Make/Model, Price */}
+        <div className="grid grid-cols-1 sm:grid-cols-6 gap-5">
+          <label className="sm:col-span-1 block">
+            <span className={labelCls}>Year *</span>
             <input
-              type="number"
-              min="0"
-              step="10"
-              value={calcAh}
-              onChange={(e) => setCalcAh(e.target.value)}
+              type="text"
+              required
+              maxLength={10}
+              value={year}
+              onChange={(e) => setYear(e.target.value)}
+              placeholder="2026"
               className={inputCls}
             />
           </label>
 
-          <label className="sm:col-span-5 block">
-            <span className="block text-[11px] text-sand-400 mb-1">
-              System Voltage
+          <label className="sm:col-span-3 block">
+            <span className={labelCls}>
+              Make, Model &amp; Floor Plan / Slot *
             </span>
+            <input
+              type="text"
+              required
+              maxLength={140}
+              value={makeModel}
+              onChange={(e) => setMakeModel(e.target.value)}
+              placeholder="e.g. Remote Vans Friday Series · Sprinter 144 AWD"
+              className={inputCls}
+            />
+          </label>
+
+          <label className="sm:col-span-2 block">
+            <span className={labelCls}>Asking / Base Build Price *</span>
+            <input
+              type="text"
+              required
+              maxLength={80}
+              value={askingPrice}
+              onChange={(e) => setAskingPrice(e.target.value)}
+              placeholder="e.g. $189,500"
+              className={inputCls}
+            />
+          </label>
+        </div>
+
+        {/* Row 3: Chassis, Drivetrain, Location */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <label className="block">
+            <span className={labelCls}>Chassis Platform *</span>
             <select
-              value={calcVolts}
-              onChange={(e) =>
-                setCalcVolts(Number(e.target.value) as NominalBatteryVolts)
-              }
+              value={chassis}
+              onChange={(e) => setChassis(e.target.value)}
               className={inputCls}
             >
-              {VOLT_CHOICES.map((v) => (
-                <option key={v.value} value={v.value}>
-                  {v.label}
-                </option>
-              ))}
+              <option>Mercedes-Benz Sprinter</option>
+              <option>Ford Transit</option>
+              <option>Ram ProMaster</option>
+              <option>Ford F-350 / Ram 5500 / Other</option>
             </select>
           </label>
 
-          <div className="sm:col-span-3 bg-charcoal-900 border border-charcoal-700 rounded-lg px-3.5 py-2.5">
-            <span className="block text-[10px] font-display font-bold tracking-wider uppercase text-sand-400">
-              Normalized Energy
-            </span>
-            <span className="block font-display font-black text-lg text-earth-300">
-              {computedKwh !== null ? `${computedKwh} kWh` : "—"}
-            </span>
-            <span className="block text-[11px] text-sand-400">
-              {estimateOffGridAcHours(computedKwh)}
-            </span>
+          <label className="block">
+            <span className={labelCls}>Drivetrain *</span>
+            <select
+              value={drivetrain}
+              onChange={(e) => setDrivetrain(e.target.value)}
+              className={inputCls}
+            >
+              <option>AWD</option>
+              <option>4x4 Low-Range</option>
+              <option>RWD</option>
+              <option>FWD</option>
+            </select>
+          </label>
+
+          <label className="block">
+            <span className={labelCls}>Location (City, State) *</span>
+            <input
+              type="text"
+              required
+              maxLength={100}
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              placeholder="e.g. Post Falls, ID or Spokane, WA"
+              className={inputCls}
+            />
+          </label>
+        </div>
+
+        {/* Tactical Basalt Live Ah x Volts -> kWh Cockpit */}
+        <div className="bg-basalt text-chalk border border-white/15 rounded-sm overflow-hidden">
+          <div className="h-[3px] w-16 bg-signal" aria-hidden="true" />
+          <div className="p-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <p className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-champagne">
+                  Built-In Battery Normalizer (Ah &times; Volts &rarr; kWh)
+                </p>
+                <p className="text-xs text-chalk/70">
+                  Spec sheet lists amp-hours instead of kWh? Convert it in one
+                  click so buyers see usable off-grid A/C hours.
+                </p>
+              </div>
+              {computedKwh !== null && (
+                <button
+                  type="button"
+                  onClick={applyCalculatorToBatteryField}
+                  className="px-3.5 py-2 text-xs font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shrink-0 cursor-pointer"
+                >
+                  Apply {computedKwh} kWh &darr;
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center mb-4">
+              <label className="sm:col-span-4 block">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-chalk/70 mb-1">
+                  Amp-Hours (Ah)
+                </span>
+                <input
+                  type="number"
+                  min="0"
+                  step="10"
+                  value={calcAh}
+                  onChange={(e) => setCalcAh(e.target.value)}
+                  className={darkInputCls}
+                />
+              </label>
+
+              <label className="sm:col-span-5 block">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-chalk/70 mb-1">
+                  System Voltage
+                </span>
+                <select
+                  value={calcVolts}
+                  onChange={(e) =>
+                    setCalcVolts(Number(e.target.value) as NominalBatteryVolts)
+                  }
+                  className={darkInputCls}
+                >
+                  {VOLT_CHOICES.map((v) => (
+                    <option key={v.value} value={v.value}>
+                      {v.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <div className="sm:col-span-3 bg-basalt-deep border border-white/14 rounded-xs px-3.5 py-2.5">
+                <span className="block font-mono text-[9px] font-semibold tracking-[0.18em] uppercase text-chalk/60">
+                  Normalized Energy
+                </span>
+                <span className="block font-display font-extrabold text-2xl text-champagne leading-none mt-0.5">
+                  {computedKwh !== null ? `${computedKwh} kWh` : "—"}
+                </span>
+                <span className="block font-mono text-[10px] text-alpine-bright mt-0.5 truncate">
+                  {estimateOffGridAcHours(computedKwh)}
+                </span>
+              </div>
+            </div>
+
+            <label className="block">
+              <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne mb-1.5">
+                House Battery, Inverter &amp; Alternator Spec
+              </span>
+              <input
+                type="text"
+                maxLength={200}
+                value={batteryLabel}
+                onChange={(e) => setBatteryLabel(e.target.value)}
+                placeholder={
+                  computedKwh !== null
+                    ? `e.g. ${computedKwh} kWh (${calcAh}Ah @ ${calcVolts}V) + 3,000W Victron + 2nd alternator`
+                    : "e.g. 16.8 kWh 51.2V Lithionics + 3,000W inverter"
+                }
+                className={darkInputCls}
+              />
+            </label>
           </div>
         </div>
 
-        <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-1.5">
-            House Battery, Inverter &amp; Alternator Spec
-          </span>
-          <input
-            type="text"
-            maxLength={200}
-            value={batteryLabel}
-            onChange={(e) => setBatteryLabel(e.target.value)}
-            placeholder={
-              computedKwh !== null
-                ? `e.g. ${computedKwh} kWh (${calcAh}Ah @ ${calcVolts}V) + 3,000W Victron + 2nd alternator`
-                : "e.g. 16.8 kWh 51.2V Lithionics + 3,000W inverter"
-            }
-            className={inputCls}
-          />
-        </label>
-      </div>
-
-      {/* Dimensions, Water, Winter */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Measured Exterior Roof Height (Inches, Optional)
-          </span>
-          <input
-            type="number"
-            min="70"
-            max="165"
-            step="0.5"
-            value={roofHeightInches}
-            onChange={(e) => setRoofHeightInches(e.target.value)}
-            placeholder="e.g. 114 or 126 (to top of A/C)"
-            className={inputCls}
-          />
-          {computedGarageFit && (
-            <span className="block text-xs text-earth-300 mt-1.5">
-              Auto-classified garage fit: <strong>{computedGarageFit}</strong>
+        {/* Dimensions, Water, Winter */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <label className="block">
+            <span className={labelCls}>
+              Measured Exterior Roof Height (Inches, Optional)
             </span>
-          )}
-        </label>
+            <input
+              type="number"
+              min="70"
+              max="165"
+              step="0.5"
+              value={roofHeightInches}
+              onChange={(e) => setRoofHeightInches(e.target.value)}
+              placeholder="e.g. 114 or 126 (to top of A/C)"
+              className={inputCls}
+            />
+            {computedGarageFit && (
+              <span className="block font-mono text-xs text-alpine mt-1.5">
+                Auto-classified garage fit: <strong>{computedGarageFit}</strong>
+              </span>
+            )}
+          </label>
+
+          <label className="block">
+            <span className={labelCls}>
+              Interior Standing Height (Optional)
+            </span>
+            <input
+              type="text"
+              maxLength={80}
+              value={interiorHeight}
+              onChange={(e) => setInteriorHeight(e.target.value)}
+              placeholder="e.g. 6 ft 3 in (75 in)"
+              className={inputCls}
+            />
+          </label>
+
+          <label className="block">
+            <span className={labelCls}>
+              Fresh / Gray Water &amp; Toilet Type
+            </span>
+            <input
+              type="text"
+              maxLength={140}
+              value={waterAndToilet}
+              onChange={(e) => setWaterAndToilet(e.target.value)}
+              placeholder="e.g. 30 gal fresh / 24 gal gray · Cassette or Dry-Flush"
+              className={inputCls}
+            />
+          </label>
+
+          <label className="block">
+            <span className={labelCls}>
+              Winter Heating &amp; Tank Protection
+            </span>
+            <input
+              type="text"
+              maxLength={140}
+              value={winterHeating}
+              onChange={(e) => setWinterHeating(e.target.value)}
+              placeholder="e.g. Rixen / Timberline diesel hydronic + inside fresh tank"
+              className={inputCls}
+            />
+          </label>
+        </div>
 
         <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Interior Standing Height (Optional)
+          <span className={labelCls}>
+            Photo Folder or Existing Dealer / Builder Listing URL
           </span>
           <input
-            type="text"
-            maxLength={80}
-            value={interiorHeight}
-            onChange={(e) => setInteriorHeight(e.target.value)}
-            placeholder="e.g. 6 ft 3 in (75 in)"
+            type="url"
+            maxLength={400}
+            value={photoOrListingUrl}
+            onChange={(e) => setPhotoOrListingUrl(e.target.value)}
+            placeholder="https://... (Dealer VDP, Google Drive, Dropbox, or iCloud shared album)"
             className={inputCls}
           />
         </label>
 
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <label className="block">
+            <span className={labelCls}>Your Name *</span>
+            <input
+              type="text"
+              required
+              maxLength={120}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Chris Anderson"
+              className={inputCls}
+            />
+          </label>
+
+          <label className="block">
+            <span className={labelCls}>Work or Direct Email *</span>
+            <input
+              type="email"
+              required
+              maxLength={254}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@dealership.com"
+              className={inputCls}
+            />
+          </label>
+
+          <label className="block">
+            <span className={labelCls}>Phone (Optional)</span>
+            <input
+              type="tel"
+              maxLength={40}
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="(208) 555-0199"
+              className={inputCls}
+            />
+          </label>
+        </div>
+
         <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Fresh / Gray Water &amp; Toilet Type
+          <span className={labelCls}>
+            Upgrades, VIN, or Build-Slot Delivery Window Notes
           </span>
-          <input
-            type="text"
-            maxLength={140}
-            value={waterAndToilet}
-            onChange={(e) => setWaterAndToilet(e.target.value)}
-            placeholder="e.g. 30 gal fresh / 24 gal gray · Cassette or Dry-Flush"
+          <textarea
+            rows={3}
+            maxLength={2000}
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Share VIN, aftermarket suspension/tire upgrades, winter storage history, or target Q1/Q2 build-slot delivery dates…"
             className={inputCls}
           />
         </label>
 
-        <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Winter Heating &amp; Tank Protection
-          </span>
-          <input
-            type="text"
-            maxLength={140}
-            value={winterHeating}
-            onChange={(e) => setWinterHeating(e.target.value)}
-            placeholder="e.g. Rixen / Timberline diesel hydronic + inside fresh tank"
-            className={inputCls}
-          />
-        </label>
-      </div>
+        {status === "error" && errorText && (
+          <p className="text-xs text-red-800 bg-red-100 border border-red-400 rounded-sm px-4 py-3">
+            {errorText}
+          </p>
+        )}
 
-      {/* Photo Folder / Existing Dealer URL */}
-      <label className="block">
-        <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-          Photo Folder or Existing Dealer / Builder Listing URL
-        </span>
-        <input
-          type="url"
-          maxLength={400}
-          value={photoOrListingUrl}
-          onChange={(e) => setPhotoOrListingUrl(e.target.value)}
-          placeholder="https://... (Dealer VDP, Google Drive, Dropbox, or iCloud shared album)"
-          className={inputCls}
-        />
-      </label>
-
-      {/* Contact Info */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Your Name *
-          </span>
-          <input
-            type="text"
-            required
-            maxLength={120}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Chris Anderson"
-            className={inputCls}
-          />
-        </label>
-
-        <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Work or Direct Email *
-          </span>
-          <input
-            type="email"
-            required
-            maxLength={254}
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@dealership.com"
-            className={inputCls}
-          />
-        </label>
-
-        <label className="block">
-          <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-            Phone (Optional)
-          </span>
-          <input
-            type="tel"
-            maxLength={40}
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="(208) 555-0199"
-            className={inputCls}
-          />
-        </label>
-      </div>
-
-      <label className="block">
-        <span className="block font-display text-xs font-bold tracking-widest uppercase text-sand-300 mb-2">
-          Upgrades, VIN, or Build-Slot Delivery Window Notes
-        </span>
-        <textarea
-          rows={3}
-          maxLength={2000}
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-          placeholder="Share VIN, aftermarket suspension/tire upgrades, winter storage history, or target Q1/Q2 build-slot delivery dates…"
-          className={inputCls}
-        />
-      </label>
-
-      {status === "error" && errorText && (
-        <p className="text-xs text-red-300 bg-red-950/40 border border-red-800/60 rounded px-4 py-3">
-          {errorText}
-        </p>
-      )}
-
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="px-7 py-3.5 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 disabled:opacity-60 text-sand-100 rounded-lg transition-colors"
-        >
-          {status === "sending"
-            ? "Submitting Listing…"
-            : "Submit Founding Partner Listing →"}
-        </button>
-        <p className="text-xs text-sand-400">
-          Free during Stage 1 founding partner onboarding ·{" "}
-          <Link href="/privacy" className="underline hover:text-sand-200">
-            Privacy Policy
-          </Link>
-        </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="px-7 py-4 font-display font-bold text-xs sm:text-sm tracking-[0.18em] uppercase bg-signal hover:bg-signal-hover disabled:opacity-60 text-chalk rounded-sm transition-colors cursor-pointer"
+          >
+            {status === "sending"
+              ? "Submitting Listing…"
+              : "Submit Founding Partner Listing →"}
+          </button>
+          <p className="font-mono text-xs text-ink-muted">
+            Free during Stage 1 founding partner onboarding ·{" "}
+            <Link href="/privacy" className="underline hover:text-ink">
+              Privacy Policy
+            </Link>
+          </p>
+        </div>
       </div>
     </form>
   );

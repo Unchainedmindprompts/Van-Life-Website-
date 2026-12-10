@@ -101,452 +101,467 @@ export default function PowerSystemSizer({
       aria-labelledby="power-sizer-heading"
       className={
         compact
-          ? "my-10 rounded-xl border border-sand-300 bg-[#f6f1e7] text-charcoal-900 p-5 sm:p-7 shadow-sm"
-          : "rounded-2xl border border-sand-300 bg-[#f6f1e7] text-charcoal-900 p-5 sm:p-8 shadow-sm"
+          ? "my-10 relative overflow-hidden rounded-2xl border border-white/15 bg-basalt text-chalk shadow-xl"
+          : "relative overflow-hidden rounded-2xl border border-white/15 bg-basalt text-chalk shadow-2xl"
       }
     >
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-sand-300/90">
-        <div>
-          <p className="font-display text-[11px] font-bold tracking-[0.24em] uppercase text-earth-700 mb-1.5">
-            Interactive Electrical Engineering Tool
-          </p>
-          <h2
-            id="power-sizer-heading"
-            className="font-display font-black text-2xl sm:text-3xl text-charcoal-950 leading-tight"
-          >
-            Off-Grid Van Power &amp; Rooftop A/C Sizer
-          </h2>
-          <p className="text-sm text-charcoal-700 mt-1.5 max-w-2xl leading-relaxed">
-            Dial in your real A/C hours, induction cooking, Starlink workday,
-            winter temps, and driving cadence to size your exact usable lithium
-            bank (kWh)—including a 15% BMS and inverter buffer.
-          </p>
-        </div>
-        {compact && (
-          <Link
-            href="/systems/off-grid-power-kits"
-            className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-charcoal-900 hover:bg-charcoal-800 text-sand-100 font-display text-[11px] font-bold tracking-wider uppercase transition-colors"
-          >
-            Full 6-Kit Power Ledger &rarr;
-          </Link>
-        )}
-      </div>
+      <div className="h-[3px] w-full bg-signal" />
 
-      {/* Controls Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
-        {/* Left Inputs */}
-        <div className="lg:col-span-7 space-y-5">
-          {/* 1. Cooling Load */}
-          <fieldset>
-            <legend className="font-display text-xs font-bold tracking-wider uppercase text-charcoal-800 mb-2.5">
-              1. Cooling Load (Air Conditioning)
-            </legend>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {COOLING_OPTIONS.map((opt) => {
-                const active = cooling === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setCooling(opt.id)}
-                    aria-pressed={active}
-                    className={`text-left rounded-lg border px-3.5 py-2.5 transition-colors ${
-                      active
-                        ? "bg-charcoal-900 border-charcoal-900 text-sand-100 shadow-xs"
-                        : "bg-white border-sand-300 text-charcoal-800 hover:border-earth-500"
-                    }`}
-                  >
-                    <span className="block font-display text-xs font-bold leading-snug">
-                      {opt.label}
-                    </span>
-                    <span
-                      className={`block text-[11px] mt-0.5 ${
-                        active ? "text-earth-300" : "text-charcoal-600"
-                      }`}
-                    >
-                      {opt.detail}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
-
-          {/* 2. Galley & Work Loads */}
-          <fieldset>
-            <legend className="font-display text-xs font-bold tracking-wider uppercase text-charcoal-800 mb-2.5">
-              2. Galley &amp; Remote-Work Loads (Select All That Apply)
-            </legend>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setIncludeFridgeLights((v) => !v)}
-                aria-pressed={includeFridgeLights}
-                className={`rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
-                  includeFridgeLights
-                    ? "bg-earth-700 border-earth-700 text-sand-100"
-                    : "bg-white border-sand-300 text-charcoal-700 hover:border-earth-500"
-                }`}
-              >
-                {includeFridgeLights ? "✓ " : "+ "}12V Fridge + Lights/Pump
-                (0.65 kWh/day)
-              </button>
-              <button
-                type="button"
-                onClick={() => setIncludeInduction((v) => !v)}
-                aria-pressed={includeInduction}
-                className={`rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
-                  includeInduction
-                    ? "bg-earth-700 border-earth-700 text-sand-100"
-                    : "bg-white border-sand-300 text-charcoal-700 hover:border-earth-500"
-                }`}
-              >
-                {includeInduction ? "✓ " : "+ "}Induction Cooktop + Espresso/Air
-                Fryer (+1.15 kWh/day)
-              </button>
-              <button
-                type="button"
-                onClick={() => setIncludeStarlinkWork((v) => !v)}
-                aria-pressed={includeStarlinkWork}
-                className={`rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
-                  includeStarlinkWork
-                    ? "bg-earth-700 border-earth-700 text-sand-100"
-                    : "bg-white border-sand-300 text-charcoal-700 hover:border-earth-500"
-                }`}
-              >
-                {includeStarlinkWork ? "✓ " : "+ "}Starlink + Dual Laptops 8 hrs
-                (+0.65 kWh/day)
-              </button>
-            </div>
-          </fieldset>
-
-          {/* 3 & 4. Stay + Daily Driving */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <fieldset>
-              <legend className="font-display text-xs font-bold tracking-wider uppercase text-charcoal-800 mb-2">
-                3. Off-Grid Stay Between Hookups
-              </legend>
-              <div className="flex flex-col gap-1.5">
-                {STAY_OPTIONS.map((opt) => {
-                  const active = stay === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setStay(opt.id)}
-                      aria-pressed={active}
-                      className={`text-left rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
-                        active
-                          ? "bg-charcoal-900 border-charcoal-900 text-sand-100"
-                          : "bg-white border-sand-300 text-charcoal-800 hover:border-earth-500"
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend className="font-display text-xs font-bold tracking-wider uppercase text-charcoal-800 mb-2">
-                4. Typical Daily Driving
-              </legend>
-              <div className="flex flex-col gap-1.5">
-                {DRIVING_OPTIONS.map((opt) => {
-                  const active = driving === opt.id;
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setDriving(opt.id)}
-                      aria-pressed={active}
-                      className={`text-left rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
-                        active
-                          ? "bg-charcoal-900 border-charcoal-900 text-sand-100"
-                          : "bg-white border-sand-300 text-charcoal-800 hover:border-earth-500"
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </fieldset>
-          </div>
-
-          {/* 5 & 6. Winter + Existing Van vs New Build */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <fieldset>
-              <legend className="font-display text-xs font-bold tracking-wider uppercase text-charcoal-800 mb-2">
-                5. Winter Below 32°F (0°C)?
-              </legend>
-              <div className="flex flex-col gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setSubFreezingWinter(true)}
-                  aria-pressed={subFreezingWinter}
-                  className={`text-left rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
-                    subFreezingWinter
-                      ? "bg-charcoal-900 border-charcoal-900 text-sand-100"
-                      : "bg-white border-sand-300 text-charcoal-800 hover:border-earth-500"
-                  }`}
-                >
-                  Yes — Sub-Freezing Ski / 4-Season (Heated LiFePO4)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSubFreezingWinter(false)}
-                  aria-pressed={!subFreezingWinter}
-                  className={`text-left rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
-                    !subFreezingWinter
-                      ? "bg-charcoal-900 border-charcoal-900 text-sand-100"
-                      : "bg-white border-sand-300 text-charcoal-800 hover:border-earth-500"
-                  }`}
-                >
-                  Above Freezing Only
-                </button>
-              </div>
-            </fieldset>
-
-            <fieldset>
-              <legend className="font-display text-xs font-bold tracking-wider uppercase text-charcoal-800 mb-2">
-                6. Build / Van Context
-              </legend>
-              <div className="flex flex-col gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setBuildContext("new-48v")}
-                  aria-pressed={buildContext === "new-48v"}
-                  className={`text-left rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
-                    buildContext === "new-48v"
-                      ? "bg-charcoal-900 border-charcoal-900 text-sand-100"
-                      : "bg-white border-sand-300 text-charcoal-800 hover:border-earth-500"
-                  }`}
-                >
-                  New Custom Build / Full Gut (48V Ready)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setBuildContext("upgrade-12v")}
-                  aria-pressed={buildContext === "upgrade-12v"}
-                  className={`text-left rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
-                    buildContext === "upgrade-12v"
-                      ? "bg-charcoal-900 border-charcoal-900 text-sand-100"
-                      : "bg-white border-sand-300 text-charcoal-800 hover:border-earth-500"
-                  }`}
-                >
-                  Upgrading Existing 12V AGM Class B Van
-                </button>
-              </div>
-            </fieldset>
-          </div>
-        </div>
-
-        {/* Right Live Readout Panel */}
-        <div className="lg:col-span-5 flex flex-col gap-4">
-          <div className="rounded-xl bg-charcoal-950 text-sand-100 p-5 border border-charcoal-700">
-            <p className="font-display text-[10px] font-bold tracking-[0.25em] uppercase text-earth-400 mb-3">
-              Live Engineering Sizing Readout
-            </p>
-
-            <div className="grid grid-cols-2 gap-3 mb-4">
-              <div className="rounded-lg bg-charcoal-900 border border-charcoal-700 p-3">
-                <span className="block text-[10px] font-display font-bold tracking-wider uppercase text-sand-400">
-                  Est. Daily Draw
-                </span>
-                <span className="block font-display font-black text-2xl text-sand-100 mt-0.5">
-                  {result.dailyDrawKwh.toFixed(2)}{" "}
-                  <span className="text-xs font-bold text-earth-300">
-                    kWh/day
-                  </span>
-                </span>
-              </div>
-
-              <div className="rounded-lg bg-charcoal-900 border border-earth-600/70 p-3">
-                <span className="block text-[10px] font-display font-bold tracking-wider uppercase text-earth-300">
-                  Target Usable Bank
-                </span>
-                <span className="block font-display font-black text-2xl text-earth-300 mt-0.5">
-                  {result.recommendedUsableKwh.toFixed(1)}{" "}
-                  <span className="text-xs font-bold text-sand-200">kWh</span>
-                </span>
-                <span className="block text-[10px] text-sand-400 mt-0.5">
-                  Incl. 15% BMS + inverter buffer
-                </span>
-              </div>
-            </div>
-
-            {/* Recommended Voltage */}
-            <div className="rounded-lg bg-charcoal-900/90 border border-charcoal-700 p-3.5 mb-3">
-              <p className="text-[10px] font-display font-bold tracking-wider uppercase text-earth-400 mb-1">
-                Recommended Bus Architecture
-              </p>
-              <p className="font-display font-bold text-sm text-sand-100">
-                {result.recommendedVoltage}
-              </p>
-              <p className="text-xs text-sand-300 mt-1 leading-relaxed">
-                {result.voltageReason}
-              </p>
-            </div>
-
-            {/* Roof Solar & Alternator Reality Check */}
-            <div className="rounded-lg bg-earth-900/25 border border-earth-700/50 p-3.5">
-              <p className="text-[10px] font-display font-bold tracking-wider uppercase text-earth-300 mb-1">
-                Roof Solar &amp; Alternator Reality Check
-              </p>
-              <p className="text-xs text-sand-200 leading-relaxed">
-                Typical <strong>300W roof solar</strong> harvests only{" "}
-                <strong>~1.0–1.3 kWh/day</strong> in clear summer sun and{" "}
-                <strong>~0.3–0.5 kWh/day</strong> in December snow or clouds.
-                Refilling{" "}
-                <strong>{result.recommendedUsableKwh.toFixed(1)} kWh</strong>{" "}
-                away from hookups depends on{" "}
-                <strong>600W–1,200W DC-DC</strong> charging or a{" "}
-                <strong>4,800W secondary 48V alternator</strong>.
-                {subFreezingWinter
-                  ? " Because you camp below 32°F, self-heating LiFePO4 packs are mandatory to prevent BMS cold-charge lockouts."
-                  : ""}
-              </p>
-            </div>
-          </div>
-
-          {/* Comparable Factory Class B Vans */}
-          <div className="rounded-xl bg-white border border-sand-300 p-4">
-            <p className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-earth-700 mb-2">
-              Prefer Factory-Installed? Comparable Class B Vans
-            </p>
-            <div className="space-y-2">
-              {result.comparableFactoryVans.map((van) => (
-                <Link
-                  key={van.slug}
-                  href={`/models/${van.slug}`}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-sand-200 hover:border-earth-500 px-3 py-2 transition-colors group"
-                >
-                  <div className="min-w-0">
-                    <span className="block font-display font-bold text-xs text-charcoal-900 group-hover:text-earth-700 truncate">
-                      {van.label}
-                    </span>
-                    <span className="block text-[11px] text-charcoal-600 truncate">
-                      {van.kwhNote}
-                    </span>
-                  </div>
-                  <span className="text-xs font-display font-bold text-earth-700 shrink-0">
-                    Specs &rarr;
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Matched Verified Power Kits */}
-      <div className="mt-7 pt-6 border-t border-sand-300">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div className={compact ? "p-5 sm:p-7" : "p-5 sm:p-8 lg:p-10"}>
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/12">
           <div>
-            <p className="font-display text-[11px] font-bold tracking-[0.22em] uppercase text-earth-700">
-              Top {visibleKits.length} Verified Matches From Our 6-Kit Ledger
+            <div className="flex items-center gap-2.5 mb-2">
+              <span className="inline-block h-2 w-2 rounded-full bg-signal" />
+              <p className="font-mono text-[11px] font-semibold tracking-[0.22em] uppercase text-champagne">
+                Expedition Electrical Cockpit · 48V &amp; 12V Lithium Sizer
+              </p>
+            </div>
+            <h2
+              id="power-sizer-heading"
+              className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-chalk leading-none"
+            >
+              Off-Grid Van Power &amp; Rooftop A/C Sizer
+            </h2>
+            <p className="text-sm text-chalk/75 mt-2 max-w-2xl leading-relaxed">
+              Dial in your real A/C hours, induction cooking, Starlink workday,
+              winter temps, and driving cadence to size your exact usable
+              lithium bank (kWh)—including a 15% BMS and inverter buffer.
             </p>
-            <h3 className="font-display font-black text-lg sm:text-xl text-charcoal-950">
-              Matched Aftermarket &amp; Upfit Power Kits
-            </h3>
           </div>
           {compact && (
             <Link
               href="/systems/off-grid-power-kits"
-              className="text-xs font-display font-bold uppercase tracking-wider text-earth-700 hover:text-earth-900 underline underline-offset-4"
+              className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-signal hover:bg-signal-hover text-white font-display text-xs font-bold tracking-wider uppercase transition-colors"
             >
-              Compare All 6 Kits Side by Side &rarr;
+              Full 6-Kit Power Ledger &rarr;
             </Link>
           )}
         </div>
 
-        <div
-          className={`grid grid-cols-1 ${
-            visibleKits.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
-          } gap-4`}
-        >
-          {visibleKits.map((kit, idx) => {
-            const linkProps = getPartnerLinkProps(kit.partnerKey);
-            return (
-              <div
-                key={kit.slug}
-                className="rounded-xl bg-white border border-sand-300 p-4 flex flex-col justify-between shadow-xs"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="inline-block rounded bg-charcoal-900 text-earth-300 font-display text-[10px] font-bold tracking-wider uppercase px-2 py-0.5">
-                      Match #{idx + 1} · {kit.voltageLabel}
-                    </span>
-                    <span className="font-display text-xs font-black text-charcoal-900">
-                      {kit.priceDisplay}
-                    </span>
-                  </div>
-                  <h4 className="font-display font-bold text-sm text-charcoal-950 leading-snug mb-2">
-                    {kit.shortName}
-                  </h4>
+        {/* Controls Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 mt-7">
+          {/* Left Inputs */}
+          <div className="lg:col-span-7 space-y-5">
+            {/* 1. Cooling Load */}
+            <fieldset className="bg-basalt-deep border border-white/12 rounded-xl p-4 sm:p-5">
+              <legend className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-champagne px-1">
+                01 / Cooling Load (Air Conditioning)
+              </legend>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">
+                {COOLING_OPTIONS.map((opt) => {
+                  const active = cooling === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setCooling(opt.id)}
+                      aria-pressed={active}
+                      className={`text-left rounded-lg border px-3.5 py-3 transition-colors cursor-pointer ${
+                        active
+                          ? "bg-signal/18 border-signal text-chalk shadow-md"
+                          : "bg-basalt border-white/14 text-chalk/80 hover:border-signal/70"
+                      }`}
+                    >
+                      <span className="block font-display text-sm font-bold uppercase tracking-wide leading-snug">
+                        {opt.label}
+                      </span>
+                      <span
+                        className={`block font-mono text-[11px] mt-0.5 ${
+                          active ? "text-champagne" : "text-chalk/60"
+                        }`}
+                      >
+                        {opt.detail}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
 
-                  <dl className="grid grid-cols-2 gap-2 text-[11px] bg-[#f6f1e7] rounded-lg p-2.5 mb-3">
-                    <div>
-                      <dt className="text-charcoal-600 font-medium">
-                        Usable Storage
-                      </dt>
-                      <dd className="font-display font-bold text-charcoal-950">
-                        {kit.usableKwh} kWh
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-charcoal-600 font-medium">
-                        Cont. Inverter
-                      </dt>
-                      <dd className="font-display font-bold text-charcoal-950">
-                        {kit.inverterContinuousW.toLocaleString("en-US")}W
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-charcoal-600 font-medium">
-                        Alt. Input Max
-                      </dt>
-                      <dd className="font-display font-bold text-charcoal-950">
-                        {kit.maxAlternatorInputW.toLocaleString("en-US")}W
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-charcoal-600 font-medium">
-                        Cold Heating
-                      </dt>
-                      <dd className="font-display font-bold text-forest-800">
-                        {kit.coldWeatherSelfHeating ? "Self-Heating" : "No"}
-                      </dd>
-                    </div>
-                  </dl>
+            {/* 2. Galley & Work Loads */}
+            <fieldset className="bg-basalt-deep border border-white/12 rounded-xl p-4 sm:p-5">
+              <legend className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-champagne px-1">
+                02 / Galley &amp; Remote-Work Loads
+              </legend>
+              <div className="flex flex-wrap gap-2 mt-2">
+                <button
+                  type="button"
+                  onClick={() => setIncludeFridgeLights((v) => !v)}
+                  aria-pressed={includeFridgeLights}
+                  className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                    includeFridgeLights
+                      ? "bg-alpine/35 border-alpine-bright/70 text-chalk"
+                      : "bg-basalt border-white/14 text-chalk/70 hover:border-signal/60"
+                  }`}
+                >
+                  <span className="font-mono text-alpine-bright mr-1">
+                    {includeFridgeLights ? "✓" : "+"}
+                  </span>
+                  12V Fridge + Lights/Pump (0.65 kWh/day)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIncludeInduction((v) => !v)}
+                  aria-pressed={includeInduction}
+                  className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                    includeInduction
+                      ? "bg-alpine/35 border-alpine-bright/70 text-chalk"
+                      : "bg-basalt border-white/14 text-chalk/70 hover:border-signal/60"
+                  }`}
+                >
+                  <span className="font-mono text-alpine-bright mr-1">
+                    {includeInduction ? "✓" : "+"}
+                  </span>
+                  Induction + Espresso (+1.15 kWh/day)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIncludeStarlinkWork((v) => !v)}
+                  aria-pressed={includeStarlinkWork}
+                  className={`rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                    includeStarlinkWork
+                      ? "bg-alpine/35 border-alpine-bright/70 text-chalk"
+                      : "bg-basalt border-white/14 text-chalk/70 hover:border-signal/60"
+                  }`}
+                >
+                  <span className="font-mono text-alpine-bright mr-1">
+                    {includeStarlinkWork ? "✓" : "+"}
+                  </span>
+                  Starlink + Laptops 8 hrs (+0.65 kWh/day)
+                </button>
+              </div>
+            </fieldset>
 
-                  <p className="text-xs text-charcoal-700 leading-relaxed mb-3">
-                    <strong className="text-charcoal-950">
-                      Honest tradeoff:{" "}
-                    </strong>
-                    {kit.honestTradeoff}
-                  </p>
+            {/* 3 & 4. Stay + Daily Driving */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <fieldset className="bg-basalt-deep border border-white/12 rounded-xl p-4">
+                <legend className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-champagne px-1">
+                  03 / Off-Grid Stay
+                </legend>
+                <div className="flex flex-col gap-1.5 mt-2">
+                  {STAY_OPTIONS.map((opt) => {
+                    const active = stay === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setStay(opt.id)}
+                        aria-pressed={active}
+                        className={`text-left rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                          active
+                            ? "bg-signal text-white border-signal"
+                            : "bg-basalt border-white/14 text-chalk/80 hover:border-signal/70"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+
+              <fieldset className="bg-basalt-deep border border-white/12 rounded-xl p-4">
+                <legend className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-champagne px-1">
+                  04 / Daily Driving
+                </legend>
+                <div className="flex flex-col gap-1.5 mt-2">
+                  {DRIVING_OPTIONS.map((opt) => {
+                    const active = driving === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setDriving(opt.id)}
+                        aria-pressed={active}
+                        className={`text-left rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                          active
+                            ? "bg-signal text-white border-signal"
+                            : "bg-basalt border-white/14 text-chalk/80 hover:border-signal/70"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </fieldset>
+            </div>
+
+            {/* 5 & 6. Winter + Existing Van vs New Build */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <fieldset className="bg-basalt-deep border border-white/12 rounded-xl p-4">
+                <legend className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-champagne px-1">
+                  05 / Winter Below 32°F?
+                </legend>
+                <div className="flex flex-col gap-1.5 mt-2">
+                  <button
+                    type="button"
+                    onClick={() => setSubFreezingWinter(true)}
+                    aria-pressed={subFreezingWinter}
+                    className={`text-left rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      subFreezingWinter
+                        ? "bg-signal text-white border-signal"
+                        : "bg-basalt border-white/14 text-chalk/80 hover:border-signal/70"
+                    }`}
+                  >
+                    Yes — Sub-Freezing 4-Season (Heated LiFePO4)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSubFreezingWinter(false)}
+                    aria-pressed={!subFreezingWinter}
+                    className={`text-left rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      !subFreezingWinter
+                        ? "bg-signal text-white border-signal"
+                        : "bg-basalt border-white/14 text-chalk/80 hover:border-signal/70"
+                    }`}
+                  >
+                    Above Freezing Only
+                  </button>
+                </div>
+              </fieldset>
+
+              <fieldset className="bg-basalt-deep border border-white/12 rounded-xl p-4">
+                <legend className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-champagne px-1">
+                  06 / Build Context
+                </legend>
+                <div className="flex flex-col gap-1.5 mt-2">
+                  <button
+                    type="button"
+                    onClick={() => setBuildContext("new-48v")}
+                    aria-pressed={buildContext === "new-48v"}
+                    className={`text-left rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      buildContext === "new-48v"
+                        ? "bg-signal text-white border-signal"
+                        : "bg-basalt border-white/14 text-chalk/80 hover:border-signal/70"
+                    }`}
+                  >
+                    New Custom Build / Full Gut (48V Ready)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setBuildContext("upgrade-12v")}
+                    aria-pressed={buildContext === "upgrade-12v"}
+                    className={`text-left rounded-lg border px-3 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      buildContext === "upgrade-12v"
+                        ? "bg-signal text-white border-signal"
+                        : "bg-basalt border-white/14 text-chalk/80 hover:border-signal/70"
+                    }`}
+                  >
+                    Upgrading Existing 12V AGM Class B Van
+                  </button>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+
+          {/* Right Live Readout Panel */}
+          <div className="lg:col-span-5 flex flex-col gap-4">
+            <div className="relative overflow-hidden rounded-2xl bg-basalt-deep text-chalk p-5 sm:p-6 border border-white/15">
+              <div className="absolute top-0 inset-x-0 h-[3px] bg-alpine-bright" />
+              <p className="font-mono text-[10px] font-semibold tracking-[0.24em] uppercase text-alpine-bright mb-3.5">
+                Live Engineering Telemetry Readout
+              </p>
+
+              <div className="grid grid-cols-2 gap-3 mb-4">
+                <div className="rounded-xl bg-basalt border border-white/12 p-3.5">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-chalk/60">
+                    Est. Daily Draw
+                  </span>
+                  <span className="block font-display font-black text-3xl text-chalk leading-none mt-1">
+                    {result.dailyDrawKwh.toFixed(2)}{" "}
+                    <span className="text-xs font-mono font-semibold text-champagne">
+                      kWh/day
+                    </span>
+                  </span>
                 </div>
 
-                <a
-                  href={linkProps.href}
-                  target={linkProps.target}
-                  rel={linkProps.rel}
-                  className="mt-2 inline-flex items-center justify-center gap-1.5 w-full rounded-lg bg-earth-600 hover:bg-earth-500 text-sand-100 font-display text-[11px] font-bold tracking-wider uppercase px-4 py-2.5 transition-colors"
-                >
-                  View Official Specs &amp; Pricing &#8599;
-                </a>
+                <div className="rounded-xl bg-basalt border border-signal/70 p-3.5">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-champagne">
+                    Target Usable Bank
+                  </span>
+                  <span className="block font-display font-black text-3xl text-signal leading-none mt-1">
+                    {result.recommendedUsableKwh.toFixed(1)}{" "}
+                    <span className="text-xs font-mono font-semibold text-chalk">
+                      kWh
+                    </span>
+                  </span>
+                  <span className="block font-mono text-[10px] text-chalk/55 mt-1">
+                    +15% BMS &amp; inverter reserve
+                  </span>
+                </div>
               </div>
-            );
-          })}
+
+              {/* Recommended Voltage */}
+              <div className="rounded-xl bg-basalt border border-white/12 p-4 mb-3">
+                <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne mb-1">
+                  Recommended Bus Architecture
+                </p>
+                <p className="font-display font-bold text-lg uppercase tracking-wide text-chalk">
+                  {result.recommendedVoltage}
+                </p>
+                <p className="text-xs text-chalk/75 mt-1 leading-relaxed">
+                  {result.voltageReason}
+                </p>
+              </div>
+
+              {/* Roof Solar & Alternator Reality Check */}
+              <div className="rounded-xl bg-signal/12 border border-signal/40 p-4">
+                <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne mb-1">
+                  Roof Solar &amp; Alternator Reality Check
+                </p>
+                <p className="text-xs text-chalk/85 leading-relaxed">
+                  Typical <strong>300W roof solar</strong> harvests only{" "}
+                  <strong>~1.0–1.3 kWh/day</strong> in clear summer sun and{" "}
+                  <strong>~0.3–0.5 kWh/day</strong> in December snow or clouds.
+                  Refilling{" "}
+                  <strong>{result.recommendedUsableKwh.toFixed(1)} kWh</strong>{" "}
+                  away from hookups depends on{" "}
+                  <strong>600W–1,200W DC-DC</strong> charging or a{" "}
+                  <strong>4,800W secondary 48V alternator</strong>.
+                  {subFreezingWinter
+                    ? " Because you camp below 32°F, self-heating LiFePO4 packs are mandatory to prevent BMS cold-charge lockouts."
+                    : ""}
+                </p>
+              </div>
+            </div>
+
+            {/* Comparable Factory Class B Vans */}
+            <div className="rounded-2xl bg-stone-card text-ink border border-ink/12 p-4 sm:p-5">
+              <p className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-signal-ink mb-2.5">
+                Prefer Factory-Installed? Comparable Verified Vans
+              </p>
+              <div className="space-y-2">
+                {result.comparableFactoryVans.map((van) => (
+                  <Link
+                    key={van.slug}
+                    href={`/models/${van.slug}`}
+                    className="flex items-center justify-between gap-2 rounded-lg bg-chalk border border-ink/12 hover:border-signal px-3.5 py-2.5 transition-colors group"
+                  >
+                    <div className="min-w-0">
+                      <span className="block font-display font-bold text-sm uppercase tracking-wide text-ink group-hover:text-signal-ink truncate">
+                        {van.label}
+                      </span>
+                      <span className="block font-mono text-[11px] text-ink-muted truncate">
+                        {van.kwhNote}
+                      </span>
+                    </div>
+                    <span className="text-xs font-display font-bold uppercase tracking-wider text-signal-ink shrink-0">
+                      Dossier &rarr;
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
 
-        <p className="text-[11px] text-charcoal-600 mt-4 leading-relaxed">
-          {PARTNER_DISCLOSURE_TEXT}
-        </p>
+        {/* Matched Verified Power Kits */}
+        <div className="mt-8 pt-7 border-t border-white/12">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div>
+              <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne">
+                Top {visibleKits.length} Verified Matches From Our 6-Kit Ledger
+              </p>
+              <h3 className="font-display font-black text-2xl uppercase tracking-tight text-chalk mt-0.5">
+                Matched Aftermarket &amp; Upfit Power Kits
+              </h3>
+            </div>
+            {compact && (
+              <Link
+                href="/systems/off-grid-power-kits"
+                className="text-xs font-mono font-semibold uppercase tracking-wider text-champagne hover:text-signal underline underline-offset-4"
+              >
+                Compare All 6 Kits Side by Side &rarr;
+              </Link>
+            )}
+          </div>
+
+          <div
+            className={`grid grid-cols-1 ${
+              visibleKits.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
+            } gap-4`}
+          >
+            {visibleKits.map((kit, idx) => {
+              const linkProps = getPartnerLinkProps(kit.partnerKey);
+              return (
+                <div
+                  key={kit.slug}
+                  className="relative overflow-hidden rounded-xl bg-stone-card text-ink border border-ink/12 p-5 flex flex-col justify-between shadow-md"
+                >
+                  <div className="absolute top-0 left-0 h-[3px] w-14 bg-signal" />
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2.5 pt-1">
+                      <span className="inline-block rounded bg-basalt text-champagne font-mono text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5">
+                        Match #{idx + 1} · {kit.voltageLabel}
+                      </span>
+                      <span className="font-mono text-xs font-bold text-ink">
+                        {kit.priceDisplay}
+                      </span>
+                    </div>
+                    <h4 className="font-display font-black text-lg uppercase tracking-tight text-ink leading-snug mb-3">
+                      {kit.shortName}
+                    </h4>
+
+                    <dl className="grid grid-cols-2 gap-2 text-[11px] bg-chalk border border-ink/10 rounded-lg p-3 mb-3">
+                      <div>
+                        <dt className="text-ink-muted font-medium">
+                          Usable Storage
+                        </dt>
+                        <dd className="font-mono font-bold text-ink">
+                          {kit.usableKwh} kWh
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-ink-muted font-medium">
+                          Cont. Inverter
+                        </dt>
+                        <dd className="font-mono font-bold text-ink">
+                          {kit.inverterContinuousW.toLocaleString("en-US")}W
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-ink-muted font-medium">
+                          Alt. Input Max
+                        </dt>
+                        <dd className="font-mono font-bold text-ink">
+                          {kit.maxAlternatorInputW.toLocaleString("en-US")}W
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="text-ink-muted font-medium">
+                          Cold Heating
+                        </dt>
+                        <dd className="font-mono font-bold text-alpine">
+                          {kit.coldWeatherSelfHeating ? "Self-Heating" : "No"}
+                        </dd>
+                      </div>
+                    </dl>
+
+                    <p className="text-xs text-ink-muted leading-relaxed mb-4">
+                      <strong className="text-ink">Honest tradeoff: </strong>
+                      {kit.honestTradeoff}
+                    </p>
+                  </div>
+
+                  <a
+                    href={linkProps.href}
+                    target={linkProps.target}
+                    rel={linkProps.rel}
+                    className="inline-flex items-center justify-center gap-1.5 w-full rounded-lg bg-basalt hover:bg-signal text-chalk font-display text-xs font-bold tracking-wider uppercase px-4 py-2.5 transition-colors"
+                  >
+                    View Official Specs &amp; Pricing &#8599;
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="text-[11px] text-chalk/60 mt-5 leading-relaxed">
+            {PARTNER_DISCLOSURE_TEXT}
+          </p>
+        </div>
       </div>
     </section>
   );

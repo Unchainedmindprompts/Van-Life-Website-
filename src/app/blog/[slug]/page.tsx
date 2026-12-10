@@ -60,13 +60,14 @@ function RenderBlock({ block }: { block: ContentBlock }) {
   switch (block.type) {
     case "h2":
       return (
-        <div className="mt-10 mb-4">
-          <h2 className="font-display font-black text-2xl text-sand-100">
-            <RichText text={block.heading} />
+        <div className="mt-12 mb-4">
+          <div className="w-10 h-[3px] bg-signal mb-3" />
+          <h2 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-ink leading-none">
+            <RichText text={block.heading} surface="light" />
           </h2>
           {block.text && (
-            <p className="text-sand-300 leading-relaxed mt-3">
-              <RichText text={block.text} />
+            <p className="text-ink/90 text-base sm:text-[17px] leading-[1.78] mt-3.5">
+              <RichText text={block.text} surface="light" />
             </p>
           )}
         </div>
@@ -74,13 +75,13 @@ function RenderBlock({ block }: { block: ContentBlock }) {
 
     case "h3":
       return (
-        <div className="mt-7 mb-3">
-          <h3 className="font-display font-bold text-lg text-sand-200">
-            <RichText text={block.heading} />
+        <div className="mt-8 mb-3">
+          <h3 className="font-display font-bold text-2xl uppercase tracking-tight text-ink leading-snug">
+            <RichText text={block.heading} surface="light" />
           </h3>
           {block.text && (
-            <p className="text-sand-300 leading-relaxed mt-2">
-              <RichText text={block.text} />
+            <p className="text-ink/90 text-base sm:text-[17px] leading-[1.78] mt-2.5">
+              <RichText text={block.text} surface="light" />
             </p>
           )}
         </div>
@@ -88,28 +89,30 @@ function RenderBlock({ block }: { block: ContentBlock }) {
 
     case "p":
       return (
-        <p className="text-sand-300 leading-relaxed my-4">
-          <RichText text={block.text} />
+        <p className="text-ink/90 text-base sm:text-[17px] leading-[1.78] my-4">
+          <RichText text={block.text} surface="light" />
         </p>
       );
 
     case "ul":
       return (
-        <div className="my-4">
+        <div className="my-5 rounded-xl bg-chalk/70 border border-ink/10 p-5">
           {block.heading && (
-            <p className="font-display font-bold text-sm tracking-wider text-earth-400 uppercase mb-2">
-              <RichText text={block.heading} />
+            <p className="font-mono font-semibold text-xs tracking-[0.18em] text-signal-ink uppercase mb-3">
+              <RichText text={block.heading} surface="light" />
             </p>
           )}
-          <ul className="space-y-2">
+          <ul className="space-y-2.5">
             {block.items?.map((item, i) => (
               <li
                 key={i}
-                className="flex gap-3 text-sand-300 text-sm leading-relaxed"
+                className="flex gap-3 text-ink/90 text-[15px] leading-relaxed"
               >
-                <span className="text-earth-500 mt-1 shrink-0">+</span>
+                <span className="font-mono font-bold text-signal mt-0.5 shrink-0">
+                  +
+                </span>
                 <span>
-                  <RichText text={item} />
+                  <RichText text={item} surface="light" />
                 </span>
               </li>
             ))}
@@ -119,23 +122,23 @@ function RenderBlock({ block }: { block: ContentBlock }) {
 
     case "ol":
       return (
-        <div className="my-4">
+        <div className="my-5 rounded-xl bg-chalk/70 border border-ink/10 p-5">
           {block.heading && (
-            <p className="font-display font-bold text-sm tracking-wider text-earth-400 uppercase mb-2">
-              <RichText text={block.heading} />
+            <p className="font-mono font-semibold text-xs tracking-[0.18em] text-signal-ink uppercase mb-3">
+              <RichText text={block.heading} surface="light" />
             </p>
           )}
-          <ol className="space-y-2 list-none">
+          <ol className="space-y-2.5 list-none">
             {block.items?.map((item, i) => (
               <li
                 key={i}
-                className="flex gap-3 text-sand-300 text-sm leading-relaxed"
+                className="flex gap-3 text-ink/90 text-[15px] leading-relaxed"
               >
-                <span className="font-display font-bold text-earth-500 shrink-0 w-5">
+                <span className="font-mono font-bold text-signal-ink shrink-0 w-5">
                   {i + 1}.
                 </span>
                 <span>
-                  <RichText text={item} />
+                  <RichText text={item} surface="light" />
                 </span>
               </li>
             ))}
@@ -145,30 +148,36 @@ function RenderBlock({ block }: { block: ContentBlock }) {
 
     case "callout":
       return (
-        <div className="my-6 border-l-4 border-earth-600 bg-earth-900/20 rounded-r-lg px-5 py-4">
-          <p className="text-sand-200 text-sm leading-relaxed italic">
-            <RichText text={block.text} />
+        <aside className="my-8 relative overflow-hidden rounded-2xl bg-basalt text-chalk border border-white/14 px-6 py-5 shadow-lg">
+          <div className="absolute top-0 left-0 h-[3px] w-16 bg-signal" />
+          <p className="font-mono text-[10px] font-semibold tracking-[0.22em] uppercase text-champagne mb-2">
+            Owner &amp; Ledger Note
           </p>
-        </div>
+          <p className="text-chalk/90 text-sm sm:text-[15px] leading-relaxed">
+            <RichText text={block.text} surface="dark" />
+          </p>
+        </aside>
       );
 
     case "faq-group":
       return (
-        <div className="mt-10">
-          <h2 className="font-display font-black text-xl text-sand-100 mb-5">
+        <div className="mt-14 pt-8 border-t border-ink/12">
+          <div className="w-10 h-[3px] bg-signal mb-3" />
+          <h2 className="font-display font-black text-3xl uppercase tracking-tight text-ink mb-6">
             Frequently Asked Questions
           </h2>
           <div className="space-y-4">
             {block.faqs?.map((faq, i) => (
               <div
                 key={i}
-                className="bg-charcoal-800 border border-charcoal-700 rounded-lg p-5"
+                className="relative overflow-hidden bg-chalk border border-ink/14 rounded-xl p-5 sm:p-6 shadow-xs"
               >
-                <h3 className="font-display font-bold text-base text-sand-100 mb-2">
-                  <RichText text={faq.question} />
+                <div className="absolute top-0 left-0 h-[3px] w-12 bg-signal" />
+                <h3 className="font-display font-bold text-xl uppercase tracking-tight text-ink mb-2">
+                  <RichText text={faq.question} surface="light" />
                 </h3>
-                <p className="text-sand-300 text-sm leading-relaxed">
-                  <RichText text={faq.answer} />
+                <p className="text-ink/85 text-sm sm:text-[15px] leading-relaxed">
+                  <RichText text={faq.answer} surface="light" />
                 </p>
               </div>
             ))}
@@ -178,40 +187,42 @@ function RenderBlock({ block }: { block: ContentBlock }) {
 
     case "table":
       return (
-        <div className="my-7 overflow-x-auto rounded-xl border border-charcoal-700 bg-charcoal-900/70">
+        <div className="my-8 overflow-x-auto rounded-2xl border border-ink/15 bg-chalk shadow-md">
           <table className="w-full min-w-[580px] text-left text-sm border-collapse">
             {block.caption && (
-              <caption className="px-4 py-3 text-left text-xs uppercase tracking-wider font-display font-bold text-earth-400 border-b border-charcoal-700">
-                <RichText text={block.caption} />
+              <caption className="px-4 py-3 text-left text-xs uppercase tracking-wider font-mono font-semibold text-champagne bg-basalt-deep border-b border-white/12">
+                <RichText text={block.caption} surface="dark" />
               </caption>
             )}
-            <thead className="bg-charcoal-800 text-sand-100">
+            <thead className="bg-basalt text-chalk">
               <tr>
                 {block.headers?.map((header, i) => (
                   <th
                     key={i}
                     scope="col"
-                    className="px-4 py-3 font-display font-bold text-xs uppercase tracking-wider border-b border-charcoal-700"
+                    className="px-4 py-3.5 font-mono font-semibold text-[11px] uppercase tracking-wider text-champagne border-b border-white/12"
                   >
-                    <RichText text={header} />
+                    <RichText text={header} surface="dark" />
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-charcoal-800 text-sand-300">
+            <tbody className="divide-y divide-ink/10 text-ink/90">
               {block.rows?.map((row, rIdx) => (
                 <tr
                   key={rIdx}
-                  className="hover:bg-charcoal-800/40 transition-colors align-top"
+                  className={`align-top transition-colors ${
+                    rIdx % 2 === 0 ? "bg-stone-card" : "bg-chalk"
+                  } hover:bg-sand-warm/50`}
                 >
                   {row.map((cell, cIdx) => (
                     <td
                       key={cIdx}
-                      className={`px-4 py-3 leading-relaxed ${
-                        cIdx === 0 ? "font-medium text-sand-100" : ""
+                      className={`px-4 py-3.5 leading-relaxed ${
+                        cIdx === 0 ? "font-semibold text-ink" : ""
                       }`}
                     >
-                      <RichText text={cell} />
+                      <RichText text={cell} surface="light" />
                     </td>
                   ))}
                 </tr>
@@ -223,7 +234,7 @@ function RenderBlock({ block }: { block: ContentBlock }) {
 
     case "image":
       return (
-        <figure className="my-8">
+        <figure className="my-9 rounded-2xl overflow-hidden border border-ink/14 bg-chalk shadow-md">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={block.src}
@@ -232,11 +243,11 @@ function RenderBlock({ block }: { block: ContentBlock }) {
             height={block.height}
             decoding="async"
             loading="lazy"
-            className="w-full h-auto rounded-lg border border-charcoal-700"
+            className="w-full h-auto block"
           />
           {block.caption && (
-            <figcaption className="text-sand-400 text-xs mt-2.5 leading-relaxed text-center">
-              <RichText text={block.caption} />
+            <figcaption className="text-ink-muted text-xs px-5 py-3 border-t border-ink/10 leading-relaxed">
+              <RichText text={block.caption} surface="light" />
             </figcaption>
           )}
         </figure>
@@ -248,12 +259,12 @@ function RenderBlock({ block }: { block: ContentBlock }) {
 }
 
 const categoryColors: Record<string, string> = {
-  "Buying Guide": "text-earth-400 bg-earth-900/50",
-  "Van Comparison": "text-forest-400 bg-forest-900/40",
-  "Off-Road": "text-yellow-400 bg-yellow-950/40",
-  "Van Review": "text-sand-300 bg-charcoal-700",
-  "Tech Deep Dive": "text-blue-400 bg-blue-950/40",
-  "Systems & Gear": "text-sand-400 bg-charcoal-700",
+  "Buying Guide": "text-champagne bg-signal/25 border-signal/50",
+  "Van Comparison": "text-alpine-bright bg-alpine/30 border-alpine-bright/50",
+  "Off-Road": "text-champagne bg-basalt-mid border-champagne/40",
+  "Van Review": "text-chalk bg-basalt-mid border-white/20",
+  "Tech Deep Dive": "text-champagne bg-signal/20 border-signal/40",
+  "Systems & Gear": "text-alpine-bright bg-alpine/25 border-alpine-bright/40",
 };
 
 export default async function BlogPostPage({
@@ -364,54 +375,57 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <div className="pt-20 bg-charcoal-900 min-h-screen">
-        <header className="relative border-b border-charcoal-700 py-16 px-6 bg-gradient-to-b from-charcoal-950 to-charcoal-900">
-          <div className="relative z-10 max-w-3xl mx-auto">
+      <div className="bg-stone-card text-ink min-h-screen">
+        {/* Full-Bleed Basalt Editorial Crown */}
+        <header className="relative bg-basalt-deep text-chalk border-b border-white/14 pt-28 md:pt-36 pb-12 px-6">
+          <div className="relative z-10 max-w-4xl mx-auto">
             {/* Breadcrumb */}
-            <nav className="flex items-center gap-2 text-xs text-sand-500 mb-6">
-              <Link href="/" className="hover:text-earth-400 transition-colors">
+            <nav className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-chalk/60 mb-6">
+              <Link href="/" className="hover:text-champagne transition-colors">
                 Home
               </Link>
               <span>/</span>
               <Link
                 href="/blog"
-                className="hover:text-earth-400 transition-colors"
+                className="hover:text-champagne transition-colors"
               >
                 Articles
               </Link>
               <span>/</span>
-              <span className="text-sand-400 truncate max-w-[220px]">
+              <span className="text-chalk/85 truncate max-w-[240px]">
                 {post.title}
               </span>
             </nav>
 
-            <div className="flex items-center gap-3 mb-4">
+            <div className="w-13 h-[3px] bg-signal mb-5" />
+
+            <div className="flex flex-wrap items-center gap-3 mb-4">
               <Link
                 href={`/blog?category=${encodeURIComponent(post.category)}`}
-                className={`font-display text-[10px] font-bold tracking-widest uppercase px-2 py-1 rounded ${
+                className={`font-mono text-[10px] font-semibold tracking-widest uppercase px-2.5 py-1 rounded border ${
                   categoryColors[post.category] ??
-                  "text-sand-400 bg-charcoal-700"
+                  "text-chalk bg-basalt border-white/20"
                 }`}
               >
                 {post.category}
               </Link>
-              <span className="text-xs text-sand-500">
+              <span className="font-mono text-xs text-champagne">
                 {post.readTime} read
               </span>
             </div>
 
-            <h1 className="font-display font-black text-3xl md:text-4xl text-sand-100 leading-tight mb-4">
+            <h1 className="font-display font-black text-3xl sm:text-5xl md:text-[54px] uppercase tracking-tight text-chalk leading-[0.98] mb-6">
               {post.title}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-sand-400">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-chalk/70">
               <span>
-                By{" "}
+                BY{" "}
                 <Link
                   href="/about"
-                  className="text-sand-200 underline decoration-charcoal-600 underline-offset-4 hover:text-earth-300"
+                  className="text-champagne underline decoration-signal underline-offset-4 hover:text-signal"
                 >
-                  {BUSINESS.founder.name}
+                  {BUSINESS.founder.name.toUpperCase()}
                 </Link>
               </span>
               <span>·</span>
@@ -431,9 +445,9 @@ export default async function BlogPostPage({
           </div>
         </header>
 
-        {/* Hero figure */}
+        {/* Hero Figure Stage */}
         {post.fullWidthHero ? (
-          <figure className="w-full bg-charcoal-950 border-b border-charcoal-700">
+          <figure className="w-full bg-basalt-deep border-b border-ink/14">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={post.image.src}
@@ -446,35 +460,37 @@ export default async function BlogPostPage({
               className="w-full max-h-[78vh] object-cover object-center block"
             />
             {post.image.caption && (
-              <figcaption className="max-w-5xl mx-auto px-6 py-3 text-xs text-sand-400 leading-relaxed">
-                <RichText text={post.image.caption} />
+              <figcaption className="max-w-5xl mx-auto px-6 py-3.5 text-xs text-chalk/80 leading-relaxed">
+                <RichText text={post.image.caption} surface="dark" />
               </figcaption>
             )}
           </figure>
         ) : (
-          <figure className="max-w-5xl mx-auto px-6 pt-10">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={post.image.src}
-              alt={post.image.alt}
-              width={post.image.width}
-              height={post.image.height}
-              loading="eager"
-              decoding="async"
-              className="w-full h-auto rounded-lg border border-charcoal-700"
-            />
-            {post.image.caption && (
-              <figcaption className="text-xs text-sand-400 mt-2.5 leading-relaxed">
-                <RichText text={post.image.caption} />
-              </figcaption>
-            )}
-          </figure>
+          <div className="bg-chalk border-b border-ink/12 py-8 px-6">
+            <figure className="max-w-5xl mx-auto rounded-2xl overflow-hidden border border-ink/15 bg-stone-card shadow-lg">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={post.image.src}
+                alt={post.image.alt}
+                width={post.image.width}
+                height={post.image.height}
+                loading="eager"
+                decoding="async"
+                className="w-full h-auto block"
+              />
+              {post.image.caption && (
+                <figcaption className="text-xs text-ink-muted px-5 py-3.5 border-t border-ink/10 leading-relaxed">
+                  <RichText text={post.image.caption} surface="light" />
+                </figcaption>
+              )}
+            </figure>
+          </div>
         )}
 
-        {/* Article body */}
-        <div className="max-w-3xl mx-auto px-6 py-12">
-          <p className="article-intro text-sand-200 text-lg leading-relaxed border-l-4 border-earth-700 pl-5 mb-8">
-            <RichText text={content.intro} />
+        {/* Magazine-Grade Daylight Reading Body */}
+        <div className="max-w-3xl mx-auto px-6 py-14 sm:py-16">
+          <p className="article-intro text-ink text-lg sm:text-xl leading-[1.72] border-l-4 border-signal pl-5 mb-10 font-medium">
+            <RichText text={content.intro} surface="light" />
           </p>
 
           <article className="prose-custom">
@@ -489,21 +505,22 @@ export default async function BlogPostPage({
                     <div className="my-10 space-y-6">
                       <section
                         aria-label="Founder Sprinter 3500 Before and After Suspension Comparison"
-                        className="rounded-xl border border-charcoal-700 bg-charcoal-800/80 p-5"
+                        className="relative overflow-hidden rounded-2xl border border-ink/15 bg-chalk p-6 shadow-md"
                       >
-                        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+                        <div className="absolute top-0 left-0 h-[3px] w-20 bg-signal" />
+                        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
                           <div>
-                            <p className="font-display text-[10px] font-bold tracking-[0.22em] uppercase text-earth-400">
+                            <p className="font-mono text-[10px] font-semibold tracking-[0.22em] uppercase text-signal-ink">
                               First-Party Owner Proof · 2013 Sprinter 3500 EXT
                             </p>
-                            <h2 className="font-display font-black text-lg sm:text-xl text-sand-100 mt-0.5">
+                            <h2 className="font-display font-black text-2xl uppercase tracking-tight text-ink mt-1 leading-tight">
                               Before vs. After: Agile Bilstein Front Coilovers,
                               Fox 2.5 Rear Shocks &amp; Method 901 Wheels
                             </h2>
                           </div>
                           <Link
                             href="/systems/van-suspension#founder-case-study"
-                            className="text-xs font-display font-bold uppercase tracking-wider text-earth-400 underline hover:text-earth-300 shrink-0"
+                            className="text-xs font-display font-bold uppercase tracking-wider text-signal-ink underline decoration-signal underline-offset-3 hover:text-signal shrink-0"
                           >
                             4-Photo Install Case Study &rarr;
                           </Link>
@@ -515,9 +532,9 @@ export default async function BlogPostPage({
                             .map((photo) => (
                               <figure
                                 key={photo.id}
-                                className="rounded-lg overflow-hidden border border-charcoal-700 bg-charcoal-900"
+                                className="rounded-xl overflow-hidden border border-ink/14 bg-stone-card"
                               >
-                                <div className="relative aspect-video">
+                                <div className="relative aspect-video bg-basalt-deep">
                                   <Image
                                     src={photo.src}
                                     alt={photo.alt}
@@ -526,19 +543,19 @@ export default async function BlogPostPage({
                                     sizes="(max-width: 640px) 100vw, 50vw"
                                   />
                                   <span
-                                    className={`absolute top-2.5 left-2.5 rounded px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider ${
+                                    className={`absolute top-2.5 left-2.5 rounded px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
                                       photo.id === "after"
-                                        ? "bg-forest-900 text-sand-100"
-                                        : "bg-charcoal-950/90 text-sand-200"
+                                        ? "bg-alpine text-white"
+                                        : "bg-basalt-deep/90 text-chalk"
                                     }`}
                                   >
                                     {photo.id === "before"
                                       ? "Before · Stock"
-                                      : "After · +1.5\"–2\" Front"}
+                                      : 'After · +1.5"–2" Front'}
                                   </span>
                                 </div>
-                                <figcaption className="p-3 text-xs text-sand-300 leading-relaxed">
-                                  <strong className="text-sand-100 block mb-0.5">
+                                <figcaption className="p-3.5 text-xs text-ink-muted leading-relaxed">
+                                  <strong className="font-display uppercase tracking-wide text-sm text-ink block mb-0.5">
                                     {photo.title}
                                   </strong>
                                   {photo.caption}
@@ -555,32 +572,35 @@ export default async function BlogPostPage({
             ))}
           </article>
 
-          {/* Primary Sources & Spec Sheets */}
+          {/* Primary Sources & Spec Sheets (Daylight Archival Box — Zero nofollow) */}
           {post.citations.length > 0 && (
             <section
               aria-labelledby="primary-sources-heading"
-              className="mt-10 bg-charcoal-800/70 border border-charcoal-700 rounded-lg p-6"
+              className="mt-14 relative overflow-hidden bg-chalk border border-ink/15 rounded-2xl p-6 sm:p-8"
             >
+              <div className="absolute top-0 left-0 h-[3px] w-16 bg-signal" />
               <h2
                 id="primary-sources-heading"
-                className="font-display font-bold text-xs tracking-[0.25em] uppercase text-earth-400 mb-3"
+                className="font-mono font-semibold text-xs tracking-[0.22em] uppercase text-signal-ink mb-3"
               >
                 Primary Sources &amp; Spec Sheets
               </h2>
-              <p className="text-xs text-sand-400 mb-4 leading-relaxed">
+              <p className="text-xs text-ink-muted mb-4 leading-relaxed">
                 Every manufacturer specification, recall reference, and platform
                 figure in this guide is cross-checked against primary OEM and
                 regulatory documentation:
               </p>
-              <ul className="space-y-2">
+              <ul className="space-y-2.5">
                 {post.citations.map((c) => (
-                  <li key={c.url} className="text-sm text-sand-300 flex gap-2.5">
-                    <span className="text-earth-500 shrink-0">&rarr;</span>
+                  <li key={c.url} className="text-sm text-ink flex gap-2.5">
+                    <span className="text-signal font-bold shrink-0">
+                      &rarr;
+                    </span>
                     <a
                       href={c.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sand-200 underline decoration-charcoal-600 underline-offset-4 hover:text-earth-300 hover:decoration-earth-500 transition-colors"
+                      className="text-ink font-medium underline decoration-signal/60 underline-offset-4 hover:text-signal-ink hover:decoration-signal transition-colors"
                     >
                       {c.name}
                     </a>
@@ -590,59 +610,64 @@ export default async function BlogPostPage({
             </section>
           )}
 
-          <hr className="border-charcoal-700 my-12" />
-
-          {/* Compare CTA */}
-          <div className="bg-charcoal-800 border border-charcoal-600 rounded-lg p-6 mb-12">
-            <p className="font-display font-bold text-xs tracking-[0.2em] uppercase text-earth-400 mb-2">
-              Side-by-Side Spec Engine
+          {/* Sculpted Basalt Referral & Spec Engine Monolith CTA */}
+          <div className="my-14 relative overflow-hidden bg-basalt text-chalk border border-white/15 rounded-2xl p-7 sm:p-9 shadow-xl">
+            <div className="absolute top-0 inset-x-0 h-[3px] bg-signal" />
+            <p className="font-mono font-semibold text-xs tracking-[0.22em] uppercase text-champagne mb-2">
+              Side-by-Side Spec Engine &amp; Custom Builders
             </p>
-            <h3 className="font-display font-black text-xl text-sand-100 mb-2">
-              Compare verified Class B models head to head.
+            <h3 className="font-display font-black text-3xl uppercase tracking-tight text-chalk leading-none mb-3">
+              Compare Verified Class B &amp; 4x4 Models Head to Head.
             </h3>
-            <p className="text-sand-300 text-sm mb-4">
+            <p className="text-chalk/80 text-sm leading-relaxed mb-6">
               Starting prices, AWD/4x4 drivetrains, water tanks, toilet setups,
-              lithium batteries, and four-season hardware—side by side.
+              lithium batteries, and four-season hardware—or connect directly
+              with verified custom builders.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/compare"
-                className="inline-block px-6 py-3 font-display font-bold text-xs tracking-wider uppercase bg-earth-600 hover:bg-earth-500 text-sand-100 rounded transition-colors"
+                className="inline-block px-6 py-3 font-display font-bold text-xs tracking-wider uppercase bg-signal hover:bg-signal-hover text-white rounded-lg transition-colors"
               >
-                Compare Vans &rarr;
+                Compare Rigs &rarr;
               </Link>
               <Link
                 href="/find-my-van"
-                className="inline-block px-6 py-3 font-display font-bold text-xs tracking-wider uppercase border border-charcoal-600 hover:border-earth-500 text-sand-200 hover:text-earth-300 rounded transition-colors"
+                className="inline-block px-6 py-3 font-display font-bold text-xs tracking-wider uppercase border border-white/25 hover:border-signal text-chalk rounded-lg transition-colors"
               >
                 Take the 8-Question Match Quiz
+              </Link>
+              <Link
+                href="/builders"
+                className="inline-block px-6 py-3 font-display font-bold text-xs tracking-wider uppercase border border-white/25 hover:border-signal text-champagne rounded-lg transition-colors"
+              >
+                Verified Builders
               </Link>
             </div>
           </div>
 
-          {/* Related posts */}
+          {/* Related Field Guides */}
           {related.length > 0 && (
-            <div>
-              <h2 className="font-display font-bold text-xs tracking-[0.3em] uppercase text-earth-400 mb-6">
-                Related Articles
-              </h2>
+            <div className="pt-4 border-t border-ink/12">
+              <div className="flex items-center gap-3 mb-6">
+                <span className="inline-block h-[3px] w-10 bg-signal" />
+                <h2 className="font-mono font-semibold text-xs tracking-[0.24em] uppercase text-signal-ink">
+                  Related Field Guides
+                </h2>
+              </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {related.map((rel) =>
                   rel ? (
                     <Link
                       key={rel.slug}
                       href={`/blog/${rel.slug}`}
-                      className="group bg-charcoal-800 border border-charcoal-600 hover:border-earth-700 rounded-lg p-5 flex flex-col transition-colors"
+                      className="group relative overflow-hidden bg-chalk border border-ink/14 hover:border-signal rounded-xl p-5 flex flex-col transition-all shadow-xs hover:shadow-md"
                     >
-                      <span
-                        className={`font-display text-[10px] font-bold tracking-widest uppercase px-2 py-0.5 rounded w-fit mb-3 ${
-                          categoryColors[rel.category] ??
-                          "text-sand-400 bg-charcoal-700"
-                        }`}
-                      >
-                        {rel.category}
+                      <div className="absolute top-0 left-0 h-[3px] w-12 bg-signal group-hover:w-full transition-all duration-300" />
+                      <span className="font-mono text-[10px] font-semibold tracking-widest uppercase text-signal-ink mb-2">
+                        {rel.category} · {rel.readTime}
                       </span>
-                      <span className="font-display font-bold text-sm text-sand-100 group-hover:text-earth-300 transition-colors leading-snug">
+                      <span className="font-display font-bold text-xl uppercase tracking-tight text-ink group-hover:text-signal-ink transition-colors leading-snug">
                         {rel.title}
                       </span>
                     </Link>
