@@ -221,12 +221,11 @@ export default function Quiz() {
               <span className="text-signal-ink">Real Budget Ceiling.</span>
             </h2>
             <p className="text-ink-muted text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
-              Answer eleven quick engineering questions—covering your roads,
-              Sprinter vs. domestic Ford/Ram chassis, turbo-diesel DPF/highway
-              vs. gas short-trip duty cycle, sleeping berths, furry travel
-              companions, four-season ski-lot plans, bathroom non-negotiables,
-              and budget ceiling—to rank all {vans.length} manufacturer-verified
-              rigs.
+              Answer eleven quick questions—covering your roads, Mercedes vs.
+              Ford/Ram dealership preference, Gas vs. Diesel driving habits,
+              sleeping berths, furry travel companions, winter plans, bathroom
+              needs, and budget ceiling—to rank all {vans.length}{" "}
+              manufacturer-verified rigs.
             </p>
 
             {/* Tactile Vehicle Scope Selector */}
@@ -522,7 +521,7 @@ export default function Quiz() {
               </div>
             )}
 
-            {/* Powertrain, DPF/DEF & Mountain-Pass Fit Block */}
+            {/* Gas vs. Diesel, Mountain Passes & Everyday Driving Fit Block */}
             {powertrainAssessment && (
               <div className="p-6 sm:p-7 border-b border-ink/12 bg-stone-card text-ink relative overflow-hidden">
                 <div
@@ -535,7 +534,7 @@ export default function Quiz() {
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                   <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-signal-ink">
-                    Powertrain, DPF/DEF &amp; Mountain-Pass Fit
+                    Gas vs. Diesel &amp; Mountain-Pass Fit
                   </p>
                   <span
                     className={`font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border ${
@@ -572,14 +571,14 @@ export default function Quiz() {
                       href="/blog/diesel-vs-gas-camper-van-dpf-def-mountain-passes#dpf-regen-routine"
                       className="text-signal-ink font-semibold underline decoration-signal decoration-2 underline-offset-3 hover:text-signal"
                     >
-                      Short-Trip Diesel Protocol: How to Mix In Highway Regen Drives &rarr;
+                      Driving Short Errands in a Diesel? How to Mix In Highway Clean-Out Drives &rarr;
                     </Link>
                   )}
                   <Link
                     href="/blog/diesel-vs-gas-camper-van-dpf-def-mountain-passes"
                     className="text-ink-muted underline decoration-ink/30 underline-offset-3 hover:text-signal-ink"
                   >
-                    Full Diesel vs. Gas DPF, DEF &amp; Mountain-Pass Guide &rarr;
+                    Plain-English Diesel vs. Gas Buyer&apos;s Guide &rarr;
                   </Link>
                 </div>
               </div>

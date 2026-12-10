@@ -174,7 +174,7 @@ const TACTICAL_COCKPITS = [
     title: "11-Question Rig Matcher",
     metric: "27 Rigs Ranked",
     summary:
-      "Filter by Sprinter vs. Ford/Ram chassis, turbo-diesel DPF vs. gas duty cycle, budget, sleeping berths, pets & unplugged A/C safety, wet vs. dry bath, and ski-lot winter rating.",
+      "Filter by Sprinter vs. Ford/Ram dealerships, Gas vs. Diesel driving habits, budget, sleeping berths, pets & unplugged A/C safety, wet vs. dry bath, and winter rating.",
     href: "/find-my-van",
     cta: "Launch Match Quiz",
   },

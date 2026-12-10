@@ -12,7 +12,7 @@ import {
 
 const PAGE_TITLE =
   "Find My Van | 11-Question Class B & 4x4 Crossover Match Quiz | Starry Van";
-const PAGE_DESCRIPTION = `Answer eleven questions about your roads, Sprinter vs. Ford/Ram chassis, turbo-diesel DPF vs. gas duty cycle, sleeping berths, pets & furry friends, winter camping, and budget ceiling to get matched across ${vans.length} manufacturer-verified Class B camper vans and 4x4 crossovers & expedition trucks.`;
+const PAGE_DESCRIPTION = `Answer eleven plain-English questions about your roads, Sprinter vs. Ford/Ram dealership preference, Gas vs. Diesel driving habits, sleeping berths, pets & furry friends, winter camping, and budget ceiling to get matched across ${vans.length} manufacturer-verified Class B camper vans and 4x4 crossovers & expedition trucks.`;
 const HERO_ALT =
   "Front fender and all-terrain tire of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile reflecting a golden pine-ridge twilight horizon";
 
@@ -43,7 +43,7 @@ const jsonLd = buildPageGraph([
     "@type": "Quiz",
     "@id": `${ORIGIN}/find-my-van#quiz`,
     name: "Find Your Perfect Class B Camper Van or 4x4 Rig",
-    description: `Eleven-question consultative matcher covering usage, terrain, Sprinter vs. domestic Ford/Ram chassis preference, turbo-diesel DPF/highway vs. gasoline short-trip duty cycle, sleeping capacity, pet travel & unplugged A/C safety, winter camping, bathroom requirements, budget ceiling, timeline, and priorities across ${vans.length} manufacturer-verified Class B and 4x4 models.`,
+    description: `Eleven-question consultative matcher covering usage, terrain, Sprinter vs. domestic Ford/Ram dealership preference, Gas vs. Diesel driving habits, sleeping capacity, pet travel & unplugged A/C safety, winter camping, bathroom requirements, budget ceiling, timeline, and priorities across ${vans.length} manufacturer-verified Class B and 4x4 models.`,
     about: {
       "@type": "Thing",
       name: "Class B camper vans and 4x4 overland RVs",
@@ -76,7 +76,7 @@ export default function FindMyVanPage() {
         breadcrumbLabel="Find My Van"
         eyebrow="01 / 11 Questions · Chassis, Diesel/Gas & Pet-Safe"
         title="Configure Your Class B Or 4x4 Expedition Match."
-        subtitle={`Filter ${vans.length} manufacturer-verified rigs (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks) by chassis, turbo-diesel vs. gas duty cycle, terrain, sleeping berths, furry companions, winter plumbing, and real budget ceilings.`}
+        subtitle={`Filter ${vans.length} manufacturer-verified rigs (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks) by chassis, Gas vs. Diesel driving habits, terrain, sleeping berths, furry companions, winter plumbing, and real budget ceilings.`}
         imageSrc="/images/heroes/sprinter-twilight-horizon-hero.webp"
         imageAlt={HERO_ALT}
         objectPosition="left 55%"

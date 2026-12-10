@@ -166,38 +166,38 @@ export const steps: Step[] = [
   },
   {
     id: "chassis",
-    question: "Do you have a chassis or service-network preference?",
-    hint: "We enforce this as a hard filter—whether you only want a Mercedes Sprinter or strictly want small-town Ford/Ram domestic gas service without DEF waits.",
+    question: "Do you have a chassis or dealership service preference?",
+    hint: "We enforce this as a strict filter—whether you specifically want a Mercedes-Benz Sprinter, or prefer a Ford or Ram that can be serviced at thousands of small-town American dealerships.",
     segment: true,
     options: [
       {
         id: "any",
-        label: "Open to any chassis (Match by specs & budget)",
-        sub: "Compare Sprinter, Ford Transit AWD, Ram ProMaster, and 4x4 trucks purely on fit",
+        label: "Open to any chassis (Match by my needs & budget)",
+        sub: "Compare Mercedes Sprinter, Ford, and Ram rigs purely on capability, layout, and price",
         scores: {},
       },
       {
         id: "sprinter-only",
         label: "Mercedes-Benz Sprinter only",
-        sub: "High-clearance AWD twin-turbo diesel & dominant overland aftermarket (11 verified rigs)",
+        sub: "High ground clearance, all-wheel drive, strong resale, and the biggest adventure-van following",
         scores: {},
       },
       {
         id: "no-sprinter",
-        label: "No Sprinter — Ford or Ram domestic service only",
-        sub: "3,000+ small-town U.S. dealers & gas options without Mercedes diesel service waits",
+        label: "No Mercedes Sprinter — Ford or Ram dealerships only",
+        sub: "Easier small-town repair access at 3,000+ Ford and Ram service bays across North America",
         scores: {},
       },
       {
         id: "ford-only",
-        label: "Ford Transit AWD (or Ford F-350 4x4) only",
-        sub: "Factory AWD gas EcoBoost/PFDI or Super Duty 4WD Low + nationwide Ford service bays",
+        label: "Ford only (Transit AWD van or Ford F-350 4x4)",
+        sub: "Factory all-wheel drive or 4x4 truck capability with Ford dealerships in almost every town",
         scores: {},
       },
       {
         id: "promaster-only",
         label: "Ram ProMaster only",
-        sub: "Widest steel cargo cabin for east-west sleeping, lowest floor step-in, and sharpest value",
+        sub: "Widest steel cargo cabin for sleeping sideways, lowest step-in floor, and sharpest starting price",
         scores: {},
       },
     ],
@@ -205,19 +205,19 @@ export const steps: Step[] = [
   {
     id: "fuel",
     question:
-      "How do you feel about Turbo-Diesel vs. Gas (and short errands vs. highway passes)?",
-    hint: "Modern diesels hate constant 10-minute cold town errands (which clog DPF emissions filters without highway regen drives), but win big on long highway hauls, 10,000-ft mountain passes, towing, MPG, and resale.",
+      "How will you drive it week-to-week—and do you prefer Gas or Diesel?",
+    hint: "Modern diesel engines dislike constant 10-minute local errands, whereas they shine on long highway road trips, steep mountain passes, towing, fuel mileage, and resale value.",
     options: [
       {
         id: "auto-duty",
-        label: "Guide me from my driving style (New to DPF / DEF)",
-        sub: "Leans Gas for short-trip weekenders, or Turbo-Diesel for long highway & mountain haulers",
+        label: "Not sure — match Gas or Diesel to how I travel",
+        sub: "Leans Gas for short local drives & weekenders, or Diesel for long highway & mountain travel",
         scores: {},
       },
       {
         id: "short-trips-lean-gas",
-        label: "Short town errands / second car + weekends (Lean Gas)",
-        sub: "Frequent cold starts & local drives where gas avoids DPF soot-regen headaches",
+        label: "Short local errands / second car + weekend trips (Lean Gas)",
+        sub: "Frequent grocery runs, commuting, and quick starts where gasoline is simpler and worry-free",
         scores: {
           "thor-palladium": 3,
           "pleasure-way-ontour-22": 3,
@@ -237,8 +237,8 @@ export const steps: Step[] = [
       },
       {
         id: "highway-passes-lean-diesel",
-        label: "Long highway legs, mountain passes & towing (Lean Turbo-Diesel)",
-        sub: "Sustained highway heat keeps DPF regen clean; rewards low-end pass torque, MPG & resale",
+        label: "Long highway road trips, mountain passes & towing (Lean Diesel)",
+        sub: "Costs more upfront, but delivers better highway MPG, effortless high-altitude climbing, and stronger resale",
         scores: {
           "winnebago-revel": 4,
           "storyteller-overland-mode": 4,
@@ -265,8 +265,8 @@ export const steps: Step[] = [
       },
       {
         id: "gas-only",
-        label: "Gasoline strictly required (Zero DEF, DPF, or diesel pumps)",
-        sub: "Hard-locks to gas platforms: Ford Transit AWD, Ram ProMaster, or 7.3L V8 Ford F-350",
+        label: "Gasoline only",
+        sub: "Simple fill-ups at any regular gas pump and easy everyday driving anywhere",
         scores: {
           "grand-design-lineage-vt": 3,
           "pleasure-way-ontour-22": 3,
@@ -286,8 +286,8 @@ export const steps: Step[] = [
       },
       {
         id: "diesel-only",
-        label: "Turbo-Diesel strictly required",
-        sub: "Hard-locks to Mercedes Sprinter Twin-Turbo Diesel or 6.7L Cummins / Power Stroke 4x4",
+        label: "Turbo-Diesel only",
+        sub: "Maximum low-end mountain torque, long-distance highway range, towing power, and resale value",
         scores: {
           "winnebago-revel": 3,
           "storyteller-overland-mode": 3,
@@ -335,7 +335,7 @@ export const steps: Step[] = [
   {
     id: "pets",
     question: "Are pets or furry friends traveling with you?",
-    hint: "Pets change the safety and comfort math—from unplugged 48V A/C reserve at trailheads and grocery stops to crate floor space, step-in height, and paw-wash water.",
+    hint: "Pets change the safety and comfort math—from running air conditioning on battery power (unplugged) at trailheads and grocery stops to crate floor space, step-in height, and water for muddy paws.",
     options: [
       {
         id: "no-pets",
@@ -760,12 +760,12 @@ export function buildPowertrainAssessment(
 
     const badge =
       family === "ram-truck"
-        ? "6.7L Cummins Turbo-Diesel (DPF + DEF)"
-        : "2.0L Twin-Turbo Diesel (DPF + DEF)";
+        ? "6.7L Cummins Turbo-Diesel"
+        : "2.0L Twin-Turbo Diesel";
 
     const dutyCycleNote = isShortTripDriver
-      ? "Short-trip DPF heads-up: Modern diesel Particulate Filters (DPF) need ~1,000–1,150°F exhaust heat to burn soot clean. If you use this rig for 10-minute town errands, schedule a 30–45 minute steady 55–70 MPH highway regeneration drive every 150–250 local miles (with fuel above 1/4 tank)."
-      : "Long-haul highway sweet spot: Sustained 2+ hour highway legs naturally heat the DPF for clean passive regeneration—avoiding short-trip soot buildup while stretching tank range.";
+      ? "Short-trip heads-up: Modern diesel engines use an exhaust soot filter that needs steady highway heat to burn clean. If you use this rig for 10-minute local errands, schedule a 30–45 minute steady 55–70 MPH highway drive every 150–250 town miles (with fuel above 1/4 tank)."
+      : "Long-haul highway sweet spot: Sustained 2+ hour highway drives naturally keep a modern diesel's exhaust soot filter clean—avoiding short-trip buildup while stretching fuel range.";
 
     const altitudeAndResaleNote =
       family === "ram-truck"
@@ -773,7 +773,7 @@ export function buildPowertrainAssessment(
         : "332 lb-ft of twin-turbo torque @ 1,400 RPM holds power over 10,000-ft Western passes without high-RPM screaming, delivers 16–19+ MPG highway, and commands top 5-to-10-year Class B resale.";
 
     const conflictNote = hadGasConflict
-      ? "Market reality: Mercedes-Benz discontinued the U.S. gasoline Sprinter after MY2022—every new Sprinter is turbo-diesel. For a brand-new gasoline AWD van with zero DEF/DPF, cross-shop Ford Transit 3.5L EcoBoost AWD (Lineage VT, Ontour 2.2, Beyond), or track a pre-owned 2019–2022 gas Sprinter."
+      ? "Market reality: Mercedes-Benz discontinued the U.S. gasoline Sprinter after MY2022—every new Sprinter is turbo-diesel. For a brand-new gasoline AWD van, cross-shop Ford Transit 3.5L EcoBoost AWD (Lineage VT, Ontour 2.2, Beyond), or track a pre-owned 2019–2022 gas Sprinter."
       : undefined;
 
     return {
@@ -795,8 +795,8 @@ export function buildPowertrainAssessment(
         ? "Ford Super Duty: Order 6.7L Power Stroke Diesel"
         : "Ford Super Duty: 7.3L V8 Gas or 6.7L Diesel",
       dutyCycleNote: leanDiesel
-        ? "Order the 6.7L Power Stroke Turbo-Diesel for maximum mountain-pass torque, heavy towing, fuel range, and resale—and mix in 30–45 minute highway regen drives whenever you run local town errands."
-        : "The standard 7.3L V8 gasoline engine handles short cold-start town errands with zero DPF or DEF hardware, while the optional 6.7L Power Stroke Turbo-Diesel maximizes pass torque, towing, and resale.",
+        ? "Order the 6.7L Power Stroke Turbo-Diesel for maximum mountain-pass torque, heavy towing, fuel range, and resale—and mix in 30–45 minute highway clean-out drives whenever you run short town errands."
+        : "The standard 7.3L V8 gasoline engine handles short cold-start town errands with zero diesel emissions maintenance, while the optional 6.7L Power Stroke Turbo-Diesel maximizes pass torque, towing, and resale.",
       altitudeAndResaleNote:
         "Ford F-350 Super Duty is one of the only platforms left in North America offering buyers a direct factory choice between heavy-duty gas V8 simplicity and 1,000+ lb-ft turbo-diesel torque.",
       showRegenProtocolLink: true,
@@ -808,9 +808,9 @@ export function buildPowertrainAssessment(
   if (family === "transit") {
     return {
       status: hadDieselConflict ? "caution" : "strong",
-      badge: "Gasoline Powertrain (Zero DPF or DEF)",
+      badge: "Gasoline Powertrain (Short-Trip Friendly)",
       dutyCycleNote:
-        "Short-trip & cold-errand immune: Zero Diesel Particulate Filter (DPF), zero DEF tank to freeze at 12°F, and zero active regen cycles—drive 3 miles to the grocery store or 3,000 miles cross-country without emissions faults.",
+        "Short-trip & cold-errand friendly: Runs on regular gasoline with no diesel soot filter or diesel exhaust fluid—drive 3 miles to the grocery store or 3,000 miles cross-country without short-trip emissions worries.",
       altitudeAndResaleNote:
         "High-altitude tip: On Ford Transit AWD, look for or option the 3.5L EcoBoost Twin-Turbo V6 (310 hp / 400 lb-ft)—its twin turbos compensate for thin 10,000-ft mountain-pass air almost like a diesel, trading ~2–4 MPG against a Sprinter for gas simplicity.",
       showRegenProtocolLink: false,
@@ -828,9 +828,9 @@ export function buildPowertrainAssessment(
       hadDieselConflict || fuelPref === "highway-passes-lean-diesel"
         ? "caution"
         : "strong",
-    badge: "3.6L Pentastar Gas V6 (Zero DPF or DEF)",
+    badge: "3.6L Gas V6 (Short-Trip Friendly)",
     dutyCycleNote:
-      "Short-trip & daily-driver friendly: Zero DPF soot loading, zero DEF fluid, fast winter warm-ups, and inexpensive oil service at any Chrysler/Dodge/Jeep/Ram shop.",
+      "Short-trip & daily-driver friendly: Runs on regular gasoline with no diesel soot-filter maintenance, fast winter warm-ups, and inexpensive oil service at any Chrysler/Dodge/Jeep/Ram shop.",
     altitudeAndResaleNote:
       "Mountain-pass reality: Naturally aspirated gas V6 engines lose ~3% power per 1,000 ft of elevation (~30% down at 10,000-ft passes) and carry lower tow ratings and resale than twin-turbo Sprinter diesels—expect higher RPMs on long Western climbs.",
     showRegenProtocolLink: false,
@@ -900,7 +900,7 @@ export function buildChassisAssessment(
           ? "Zero-Sprinter Domestic Gas AWD (Ford Transit)"
           : "Ford Transit AWD Platform Verified";
       serviceAndPlatformNote =
-        "Runs on regular unleaded gasoline (3.5L EcoBoost or PFDI V6—zero diesel DEF freeze or sensor lockouts) with factory Intelligent AWD and 3,000+ Ford service bays across small-town North America.";
+        "Runs on regular unleaded gasoline with factory All-Wheel Drive and 3,000+ Ford service bays across small-town North America.";
       if (answers["budget"] === "under150" && van.priceFrom > 150000) {
         status = "caution";
         conflicts.push(
@@ -1044,7 +1044,7 @@ export function buildReasons(
   ) {
     push(
       true,
-      "Gasoline powertrain avoids diesel DPF soot-regen faults and DEF freeze headaches on short town drives."
+      "Gasoline engine handles short local errands and cold starts without diesel emissions-filter maintenance."
     );
   } else if (
     (fuelPref === "highway-passes-lean-diesel" || fuelPref === "diesel-only") &&

@@ -634,4 +634,18 @@ test("5-option Diesel vs. Gas duty-cycle step enforces gas/diesel locks, short-t
   assert.ok(conflictAudit);
   assert.equal(conflictAudit.status, "caution");
   assert.ok(/MY2022/.test(conflictAudit.conflictNote ?? ""));
+
+  // 5. Beginner-friendly plain-English rule: zero unexplained insider acronyms (DEF, DPF, PFDI, OCCC) in any quiz question, hint, or option
+  for (const s of steps) {
+    const promptText = [
+      s.question,
+      s.hint,
+      ...s.options.flatMap((o) => [o.label, o.sub]),
+    ].join(" ");
+    assert.equal(
+      /\b(?:DEF|DPF|PFDI|OCCC)\b/.test(promptText),
+      false,
+      `Quiz step "${s.id}" leaked insider acronym into beginner prompt: ${promptText}`
+    );
+  }
 });
