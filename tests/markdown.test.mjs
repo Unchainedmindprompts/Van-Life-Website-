@@ -36,11 +36,11 @@ const ALL_INDEXABLE_ROUTES = [
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 89 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 90 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    89,
-    "expected 89 indexable routes (15 core/marketplace/systems/builders/trust + 12 compare matchups + 27 models + 8 builders + 27 blog posts)"
+    90,
+    "expected 90 indexable routes (15 core/marketplace/systems/builders/trust + 12 compare matchups + 27 models + 8 builders + 28 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -91,6 +91,7 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/models/storyteller-gxv-hilt.md",
     "/blog/revel-vs-travato.md",
     "/blog/field-van-vs-sportsmobile.md",
+    "/blog/diesel-vs-gas-camper-van-dpf-def-mountain-passes.md",
     "/blog/best-compact-4x4-class-c-rvs.md",
     "/blog/best-sprinter-awd-camper-vans.md",
     "/blog/best-ram-promaster-class-b-vans.md",
@@ -157,6 +158,7 @@ test("Markdown serializer emits valid GFM pipe tables across upgraded articles",
     "4x4-van-is-it-worth-it",
     "off-grid-power-systems-class-b",
     "field-van-vs-sportsmobile",
+    "diesel-vs-gas-camper-van-dpf-def-mountain-passes",
     "best-compact-4x4-class-c-rvs",
     "best-sprinter-awd-camper-vans",
     "best-ram-promaster-class-b-vans",

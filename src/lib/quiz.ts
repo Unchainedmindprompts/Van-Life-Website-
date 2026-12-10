@@ -3,9 +3,10 @@ import { vans, type VanModel, type VehicleType } from "./vans";
 
 /* ─── Questionnaire data and matching engine ─────────────────
    Extracted from the quiz UI so the matching logic can be tested
-   independently. Chassis preference, budget ceiling, group sleeping
-   capacity, required wet bath, and production-hiatus status are
-   enforced as hard constraints in rankVans, not soft preferences. */
+   independently. Chassis preference, strict fuel lock, budget
+   ceiling, group sleeping capacity, required wet bath, and
+   production-hiatus status are enforced as hard constraints in
+   rankVans rather than soft preferences. */
 
 export type VehicleScope = "all" | VehicleType;
 
@@ -15,6 +16,8 @@ export type ChassisFamily =
   | "ford-truck"
   | "promaster"
   | "ram-truck";
+
+export type FuelProfile = "diesel-only" | "gas-only" | "gas-or-diesel";
 
 type ModelId =
   | "winnebago-revel"
@@ -56,7 +59,7 @@ export interface Step {
   id: string;
   question: string;
   hint: string;
-  segment?: boolean; // segmentation / hard-filter question with neutral base scores
+  segment?: boolean;
   options: Option[];
 }
 
@@ -66,6 +69,13 @@ export function getChassisFamily(van: VanModel): ChassisFamily {
   if (van.chassis.includes("Ford F-")) return "ford-truck";
   if (van.chassis.includes("Ram 5500")) return "ram-truck";
   return "promaster";
+}
+
+export function getFuelProfile(van: VanModel): FuelProfile {
+  const family = getChassisFamily(van);
+  if (family === "sprinter" || family === "ram-truck") return "diesel-only";
+  if (family === "ford-truck") return "gas-or-diesel";
+  return "gas-only";
 }
 
 export function matchesChassisConstraint(
@@ -86,6 +96,21 @@ export function matchesChassisConstraint(
     default:
       return true;
   }
+}
+
+export function matchesFuelConstraint(
+  van: VanModel,
+  fuelPref?: string
+): boolean {
+  if (!fuelPref) return true;
+  const profile = getFuelProfile(van);
+  if (fuelPref === "gas-only") {
+    return profile === "gas-only" || profile === "gas-or-diesel";
+  }
+  if (fuelPref === "diesel-only") {
+    return profile === "diesel-only" || profile === "gas-or-diesel";
+  }
+  return true;
 }
 
 export const steps: Step[] = [
@@ -174,6 +199,111 @@ export const steps: Step[] = [
         label: "Ram ProMaster only",
         sub: "Widest steel cargo cabin for east-west sleeping, lowest floor step-in, and sharpest value",
         scores: {},
+      },
+    ],
+  },
+  {
+    id: "fuel",
+    question:
+      "How do you feel about Turbo-Diesel vs. Gas (and short errands vs. highway passes)?",
+    hint: "Modern diesels hate constant 10-minute cold town errands (which clog DPF emissions filters without highway regen drives), but win big on long highway hauls, 10,000-ft mountain passes, towing, MPG, and resale.",
+    options: [
+      {
+        id: "auto-duty",
+        label: "Guide me from my driving style (New to DPF / DEF)",
+        sub: "Leans Gas for short-trip weekenders, or Turbo-Diesel for long highway & mountain haulers",
+        scores: {},
+      },
+      {
+        id: "short-trips-lean-gas",
+        label: "Short town errands / second car + weekends (Lean Gas)",
+        sub: "Frequent cold starts & local drives where gas avoids DPF soot-regen headaches",
+        scores: {
+          "thor-palladium": 3,
+          "pleasure-way-ontour-22": 3,
+          "grand-design-lineage-vt": 3,
+          "entegra-expanse": 3,
+          "coachmen-beyond": 3,
+          "winnebago-ekko-22a": 3,
+          "aeonrv": 3,
+          "winnebago-travato": 3,
+          "winnebago-solis": 3,
+          "coachmen-nova": 3,
+          "thor-sequence": 3,
+          "thor-tellaro": 3,
+          "supertramp-paragon": 2,
+          "rossmonster-baja": 2,
+        },
+      },
+      {
+        id: "highway-passes-lean-diesel",
+        label: "Long highway legs, mountain passes & towing (Lean Turbo-Diesel)",
+        sub: "Sustained highway heat keeps DPF regen clean; rewards low-end pass torque, MPG & resale",
+        scores: {
+          "winnebago-revel": 4,
+          "storyteller-overland-mode": 4,
+          "remote-vans-t45": 4,
+          "remote-vans-friday": 4,
+          "remote-vans-oasis": 4,
+          "remote-vans-aegis": 4,
+          "grech-terreno": 4,
+          "airstream-interstate-24glx": 4,
+          "coachmen-galleria": 3,
+          "winnebago-ekko-23b": 4,
+          "tiffin-open-trail-25ao": 4,
+          "storyteller-gxv-hilt": 4,
+          "rossmonster-baja": 4,
+          "supertramp-paragon": 3,
+          "grand-design-lineage-vt": 2,
+          "pleasure-way-ontour-22": 2,
+          "coachmen-beyond": 2,
+          "entegra-expanse": 2,
+          "thor-palladium": 2,
+          "winnebago-ekko-22a": 2,
+          "aeonrv": 2,
+        },
+      },
+      {
+        id: "gas-only",
+        label: "Gasoline strictly required (Zero DEF, DPF, or diesel pumps)",
+        sub: "Hard-locks to gas platforms: Ford Transit AWD, Ram ProMaster, or 7.3L V8 Ford F-350",
+        scores: {
+          "grand-design-lineage-vt": 3,
+          "pleasure-way-ontour-22": 3,
+          "thor-palladium": 3,
+          "coachmen-beyond": 3,
+          "entegra-expanse": 3,
+          "winnebago-ekko-22a": 3,
+          "aeonrv": 3,
+          "winnebago-travato": 3,
+          "winnebago-solis": 3,
+          "coachmen-nova": 3,
+          "thor-sequence": 3,
+          "thor-tellaro": 3,
+          "supertramp-paragon": 3,
+          "rossmonster-baja": 2,
+        },
+      },
+      {
+        id: "diesel-only",
+        label: "Turbo-Diesel strictly required",
+        sub: "Hard-locks to Mercedes Sprinter Twin-Turbo Diesel or 6.7L Cummins / Power Stroke 4x4",
+        scores: {
+          "winnebago-revel": 3,
+          "storyteller-overland-mode": 3,
+          "remote-vans-t45": 3,
+          "remote-vans-friday": 3,
+          "remote-vans-oasis": 3,
+          "remote-vans-aegis": 3,
+          "grech-terreno": 3,
+          "airstream-interstate-24glx": 3,
+          "coachmen-galleria": 3,
+          "winnebago-ekko-23b": 3,
+          "tiffin-open-trail-25ao": 3,
+          "storyteller-gxv-hilt": 3,
+          "rossmonster-baja": 3,
+          "supertramp-paragon": 2,
+        },
       },
     ],
   },
@@ -450,6 +580,15 @@ export interface ChassisAssessment {
   conflictNote?: string;
 }
 
+export interface PowertrainAssessment {
+  status: "strong" | "caution";
+  badge: string;
+  dutyCycleNote: string;
+  altitudeAndResaleNote: string;
+  showRegenProtocolLink: boolean;
+  conflictNote?: string;
+}
+
 const BUDGET_CEILINGS: Record<string, number> = {
   under150: 150000,
   "150to200": 200000,
@@ -474,16 +613,6 @@ const HIGH_STEP_EXPEDITION_IDS = new Set<string>([
   "supertramp-megatron",
 ]);
 
-/**
- * Ranking with hard constraints.
- * Chassis preference, budget ceiling, sleeping capacity for groups,
- * required enclosed wet baths, and production-hiatus status are treated
- * as constraints rather than soft preferences. When a user combines
- * mutually incompatible filters (e.g. Sprinter Class B + 3+ berths +
- * rigid enclosed wet bath), chassis lock takes precedence over secondary
- * cabin constraints so a "Sprinter-only" or "No-Sprinter" buyer never
- * receives a prohibited platform.
- */
 export function rankVans(
   answers: Record<string, string>,
   vehicleScope: VehicleScope = "all"
@@ -503,6 +632,34 @@ export function rankVans(
     });
   });
 
+  // Auto duty-cycle inference when a first-time buyer selects "auto-duty"
+  if (answers["fuel"] === "auto-duty") {
+    const isShortTripProfile =
+      answers["usage"] === "weekend" && answers["terrain"] === "pavement";
+    const isLongHaulMountainProfile =
+      (answers["usage"] === "multiweek" || answers["usage"] === "fulltime") &&
+      (answers["terrain"] === "gravel" ||
+        answers["terrain"] === "offroad" ||
+        answers["winter"] === "serious");
+
+    vans.forEach((v) => {
+      const fp = getFuelProfile(v);
+      const fam = getChassisFamily(v);
+      if (isShortTripProfile && (fp === "gas-only" || fp === "gas-or-diesel")) {
+        totals[v.id].total += 2;
+        totals[v.id].byStep["fuel"] = 2;
+      } else if (isLongHaulMountainProfile) {
+        if (fp === "diesel-only" || fp === "gas-or-diesel") {
+          totals[v.id].total += 2;
+          totals[v.id].byStep["fuel"] = 2;
+        } else if (fam === "transit") {
+          totals[v.id].total += 1;
+          totals[v.id].byStep["fuel"] = 1;
+        }
+      }
+    });
+  }
+
   const scopedVans = (
     vehicleScope === "all"
       ? vans
@@ -515,6 +672,7 @@ export function rankVans(
   const evaluated = scopedVans.map((van) => {
     const tier = van.priceFrom <= ceiling ? 0 : van.priceFrom <= stretch ? 1 : 2;
     const chassisOk = matchesChassisConstraint(van, answers["chassis"]);
+    const fuelOk = matchesFuelConstraint(van, answers["fuel"]);
     const bathOk =
       answers["bathroom"] !== "full" || van.bathroom === "Wet bath";
     const partyOk =
@@ -527,39 +685,162 @@ export function rankVans(
       tier,
       overBy: Number.isFinite(ceiling) ? Math.max(0, van.priceFrom - ceiling) : 0,
       chassisOk,
+      fuelOk,
       bathOk,
       partyOk,
     };
   });
 
   const strictPool = evaluated.filter(
+    (r) => r.chassisOk && r.fuelOk && r.bathOk && r.partyOk
+  );
+  const chassisAndFuelPool = evaluated.filter(
+    (r) => r.chassisOk && r.fuelOk && (r.bathOk || r.partyOk)
+  );
+  const chassisAndFuelOnlyPool = evaluated.filter(
+    (r) => r.chassisOk && r.fuelOk
+  );
+  const chassisAndCabinPool = evaluated.filter(
     (r) => r.chassisOk && r.bathOk && r.partyOk
   );
-  const chassisAndOnePool = evaluated.filter(
-    (r) => r.chassisOk && (r.bathOk || r.partyOk)
-  );
   const chassisOnlyPool = evaluated.filter((r) => r.chassisOk);
+  const fuelAndCabinPool = evaluated.filter(
+    (r) => r.fuelOk && r.bathOk && r.partyOk
+  );
+  const fuelOnlyPool = evaluated.filter((r) => r.fuelOk);
   const cabinOnlyPool = evaluated.filter((r) => r.bathOk && r.partyOk);
 
   const pool =
     strictPool.length > 0
       ? strictPool
-      : chassisAndOnePool.length > 0
-        ? chassisAndOnePool
-        : chassisOnlyPool.length > 0
-          ? chassisOnlyPool
-          : cabinOnlyPool.length > 0
-            ? cabinOnlyPool
-            : evaluated;
+      : chassisAndFuelPool.length > 0
+        ? chassisAndFuelPool
+        : chassisAndFuelOnlyPool.length > 0
+          ? chassisAndFuelOnlyPool
+          : chassisAndCabinPool.length > 0
+            ? chassisAndCabinPool
+            : chassisOnlyPool.length > 0
+              ? chassisOnlyPool
+              : fuelAndCabinPool.length > 0
+                ? fuelAndCabinPool
+                : fuelOnlyPool.length > 0
+                  ? fuelOnlyPool
+                  : cabinOnlyPool.length > 0
+                    ? cabinOnlyPool
+                    : evaluated;
 
   return pool
     .sort((a, b) => a.tier - b.tier || b.total - a.total)
-    .map(({ chassisOk: _c, bathOk: _b, partyOk: _p, ...rest }) => {
+    .map(({ chassisOk: _c, fuelOk: _f, bathOk: _b, partyOk: _p, ...rest }) => {
       void _c;
+      void _f;
       void _b;
       void _p;
       return rest;
     });
+}
+
+export function buildPowertrainAssessment(
+  van: VanModel,
+  answers: Record<string, string>
+): PowertrainAssessment | null {
+  const fuelPref = answers["fuel"];
+  if (!fuelPref) return null;
+
+  const family = getChassisFamily(van);
+  const fuelProfile = getFuelProfile(van);
+  const isShortTripDriver =
+    fuelPref === "short-trips-lean-gas" ||
+    (fuelPref === "auto-duty" && answers["usage"] === "weekend");
+
+  if (fuelProfile === "diesel-only") {
+    const hadGasConflict = fuelPref === "gas-only";
+    const status: PowertrainAssessment["status"] =
+      hadGasConflict || isShortTripDriver ? "caution" : "strong";
+
+    const badge =
+      family === "ram-truck"
+        ? "6.7L Cummins Turbo-Diesel (DPF + DEF)"
+        : "2.0L Twin-Turbo Diesel (DPF + DEF)";
+
+    const dutyCycleNote = isShortTripDriver
+      ? "Short-trip DPF heads-up: Modern diesel Particulate Filters (DPF) need ~1,000–1,150°F exhaust heat to burn soot clean. If you use this rig for 10-minute town errands, schedule a 30–45 minute steady 55–70 MPH highway regeneration drive every 150–250 local miles (with fuel above 1/4 tank)."
+      : "Long-haul highway sweet spot: Sustained 2+ hour highway legs naturally heat the DPF for clean passive regeneration—avoiding short-trip soot buildup while stretching tank range.";
+
+    const altitudeAndResaleNote =
+      family === "ram-truck"
+        ? "Massive low-RPM Cummins diesel torque pulls 10,000-ft mountain passes and heavy trailers effortlessly with exhaust-brake downhill control and benchmark expedition resale."
+        : "332 lb-ft of twin-turbo torque @ 1,400 RPM holds power over 10,000-ft Western passes without high-RPM screaming, delivers 16–19+ MPG highway, and commands top 5-to-10-year Class B resale.";
+
+    const conflictNote = hadGasConflict
+      ? "Market reality: Mercedes-Benz discontinued the U.S. gasoline Sprinter after MY2022—every new Sprinter is turbo-diesel. For a brand-new gasoline AWD van with zero DEF/DPF, cross-shop Ford Transit 3.5L EcoBoost AWD (Lineage VT, Ontour 2.2, Beyond), or track a pre-owned 2019–2022 gas Sprinter."
+      : undefined;
+
+    return {
+      status,
+      badge,
+      dutyCycleNote,
+      altitudeAndResaleNote,
+      showRegenProtocolLink: true,
+      ...(conflictNote ? { conflictNote } : {}),
+    };
+  }
+
+  if (fuelProfile === "gas-or-diesel") {
+    const leanDiesel =
+      fuelPref === "diesel-only" || fuelPref === "highway-passes-lean-diesel";
+    return {
+      status: "strong",
+      badge: leanDiesel
+        ? "Ford Super Duty: Order 6.7L Power Stroke Diesel"
+        : "Ford Super Duty: 7.3L V8 Gas or 6.7L Diesel",
+      dutyCycleNote: leanDiesel
+        ? "Order the 6.7L Power Stroke Turbo-Diesel for maximum mountain-pass torque, heavy towing, fuel range, and resale—and mix in 30–45 minute highway regen drives whenever you run local town errands."
+        : "The standard 7.3L V8 gasoline engine handles short cold-start town errands with zero DPF or DEF hardware, while the optional 6.7L Power Stroke Turbo-Diesel maximizes pass torque, towing, and resale.",
+      altitudeAndResaleNote:
+        "Ford F-350 Super Duty is one of the only platforms left in North America offering buyers a direct factory choice between heavy-duty gas V8 simplicity and 1,000+ lb-ft turbo-diesel torque.",
+      showRegenProtocolLink: true,
+    };
+  }
+
+  // Gas-only platforms (Ford Transit & Ram ProMaster)
+  const hadDieselConflict = fuelPref === "diesel-only";
+  if (family === "transit") {
+    return {
+      status: hadDieselConflict ? "caution" : "strong",
+      badge: "Gasoline Powertrain (Zero DPF or DEF)",
+      dutyCycleNote:
+        "Short-trip & cold-errand immune: Zero Diesel Particulate Filter (DPF), zero DEF tank to freeze at 12°F, and zero active regen cycles—drive 3 miles to the grocery store or 3,000 miles cross-country without emissions faults.",
+      altitudeAndResaleNote:
+        "High-altitude tip: On Ford Transit AWD, look for or option the 3.5L EcoBoost Twin-Turbo V6 (310 hp / 400 lb-ft)—its twin turbos compensate for thin 10,000-ft mountain-pass air almost like a diesel, trading ~2–4 MPG against a Sprinter for gas simplicity.",
+      showRegenProtocolLink: false,
+      ...(hadDieselConflict
+        ? {
+            conflictNote:
+              "Market reality: Ford discontinued the North American diesel Transit after MY2019—every new Ford Transit AWD runs on gasoline. Switch chassis filter to Mercedes-Benz Sprinter or 4x4 trucks if turbo-diesel is non-negotiable.",
+          }
+        : {}),
+    };
+  }
+
+  return {
+    status:
+      hadDieselConflict || fuelPref === "highway-passes-lean-diesel"
+        ? "caution"
+        : "strong",
+    badge: "3.6L Pentastar Gas V6 (Zero DPF or DEF)",
+    dutyCycleNote:
+      "Short-trip & daily-driver friendly: Zero DPF soot loading, zero DEF fluid, fast winter warm-ups, and inexpensive oil service at any Chrysler/Dodge/Jeep/Ram shop.",
+    altitudeAndResaleNote:
+      "Mountain-pass reality: Naturally aspirated gas V6 engines lose ~3% power per 1,000 ft of elevation (~30% down at 10,000-ft passes) and carry lower tow ratings and resale than twin-turbo Sprinter diesels—expect higher RPMs on long Western climbs.",
+    showRegenProtocolLink: false,
+    ...(hadDieselConflict
+      ? {
+          conflictNote:
+            "Market reality: Every North American Ram ProMaster runs the 3.6L Pentastar gasoline V6—no diesel ProMaster is sold in the U.S. Switch chassis filter to Sprinter or 4x4 trucks if turbo-diesel is required.",
+        }
+      : {}),
+  };
 }
 
 export function buildChassisAssessment(
@@ -573,7 +854,6 @@ export function buildChassisAssessment(
   const family = getChassisFamily(van);
   const matchedConstraint = matchesChassisConstraint(van, chassisPref);
 
-  // Edge case: Ram ProMaster Only selected while Platform Scope is locked to 4x4 Crossovers & Trucks
   if (!matchedConstraint && chassisPref === "promaster-only" && vehicleScope === "crossover-truck") {
     return {
       status: "caution",
@@ -739,7 +1019,9 @@ export function buildReasons(
   const tel = getVerifiedTelemetry(van.id);
   const petAnswer = answers["pets"];
   const chassisPref = answers["chassis"];
+  const fuelPref = answers["fuel"];
   const family = getChassisFamily(van);
+  const fuelProfile = getFuelProfile(van);
 
   if (chassisPref && chassisPref !== "any" && matchesChassisConstraint(van, chassisPref)) {
     if (chassisPref === "sprinter-only") {
@@ -754,6 +1036,24 @@ export function buildReasons(
     } else if (chassisPref === "promaster-only") {
       push(true, `Matches your Ram ProMaster requirement (${van.chassis})—widest steel cabin & gas V6 serviceability.`);
     }
+  }
+
+  if (
+    (fuelPref === "short-trips-lean-gas" || fuelPref === "gas-only") &&
+    fuelProfile === "gas-only"
+  ) {
+    push(
+      true,
+      "Gasoline powertrain avoids diesel DPF soot-regen faults and DEF freeze headaches on short town drives."
+    );
+  } else if (
+    (fuelPref === "highway-passes-lean-diesel" || fuelPref === "diesel-only") &&
+    fuelProfile === "diesel-only"
+  ) {
+    push(
+      true,
+      "Turbo-diesel low-end torque excels on long highway legs, high-altitude mountain passes, towing, MPG, and resale."
+    );
   }
 
   if (

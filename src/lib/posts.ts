@@ -29,6 +29,81 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "diesel-vs-gas-camper-van-dpf-def-mountain-passes",
+    title:
+      "Diesel vs. Gas Camper Vans: DPF Regen, DEF, Short-Trip Traps, Mountain Passes & How to Keep a Diesel Healthy",
+    excerpt:
+      "First-time Class B buyers rarely hear what constant 10-minute town errands do to a modern turbo-diesel's DPF emissions filter—or why long highway hauls, 10,000-foot mountain passes, towing, fuel range, and 5-year resale tilt heavily back toward diesel. Here is the plain-English powertrain breakdown across Sprinter, Ford Transit, Ram ProMaster, and 4x4 trucks—plus the exact highway regeneration routine if you mix short trips with a diesel van.",
+    category: "Buying Guide",
+    readTime: "12 min",
+    date: "2026-12-09",
+    updated: "2026-12-09",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/diesel-vs-gas-dpf-altitude-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Engineering comparison chart of Turbo-Diesel vs. Gasoline camper van and 4x4 powertrains comparing Mercedes Sprinter 2.0L Twin-Turbo Diesel, 6.7L Cummins and Power Stroke 4x4 diesels, Ford Transit 3.5L EcoBoost Twin-Turbo Gas, Ford Transit 3.5L PFDI Gas, and Ram ProMaster 3.6L Pentastar Gas across 10,000-ft mountain pass torque retention, MPG, resale, and DPF short-trip sensitivity",
+      caption:
+        "Modern Tier-4 turbo-diesels dominate 10,000-ft mountain pass torque, loaded MPG, towing, and resale—provided you avoid constant cold short-trip errands or mix in sustained 30–45 minute highway DPF regeneration drives.",
+    },
+    about: [
+      "class-b",
+      "chassis:sprinter",
+      "chassis:transit",
+      "chassis:promaster",
+      "chassis:ford-super-duty",
+      "chassis:ram-5500",
+    ],
+    mentions: [
+      "model:winnebago-revel",
+      "model:storyteller-overland-mode",
+      "model:remote-vans-t45",
+      "model:grand-design-lineage-vt",
+      "model:pleasure-way-ontour-22",
+      "model:winnebago-travato",
+      "model:winnebago-ekko-22a",
+      "model:aeonrv",
+      "model:supertramp-paragon",
+      "model:rossmonster-baja",
+      "model:storyteller-gxv-hilt",
+    ],
+    citations: [
+      {
+        name: "Mercedes-Benz Vans USA — Sprinter Cargo & Crew Van 2.0L 4-Cylinder Twin-Turbo Diesel Specifications & Maintenance",
+        url: "https://www.mbvans.com/en/sprinter",
+      },
+      {
+        name: "Ford Commercial Vehicles — Transit 3.5L PFDI V6 & 3.5L EcoBoost Twin-Turbo V6 Powertrain Specifications",
+        url: "https://www.ford.com/commercial-trucks/transit-cargo-van/",
+      },
+      {
+        name: "Ram Commercial — ProMaster 3.6L Pentastar V6 Gasoline Engine & Front-Wheel-Drive Specifications",
+        url: "https://www.ramtrucks.com/ram-promaster.html",
+      },
+      {
+        name: "U.S. Department of Energy Alternative Fuels Data Center — Diesel Vehicles, Ultra-Low-Sulfur Diesel & Emissions Controls",
+        url: "https://afdc.energy.gov/vehicles/diesels",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Diesel vs. Gas Camper Vans: DPF Regen, DEF, Short-Trip Traps, Mountain Passes & How to Keep a Diesel Healthy",
+      description:
+        "Plain-English engineering guide comparing turbo-diesel vs. gasoline Class B camper vans and 4x4 overland trucks: DPF soot loading on short trips, DEF freeze/shelf life, 10,000-ft mountain pass torque, MPG, towing, resale value, and how to mix in 30–45 minute highway regeneration drives.",
+      keywords: [
+        "diesel vs gas camper van",
+        "Sprinter DPF regeneration short trips",
+        "camper van DEF and DPF explained",
+        "Sprinter diesel vs Ford Transit EcoBoost gas",
+        "driving diesel Sprinter short distances",
+        "Class B van mountain pass altitude power loss",
+        "diesel vs gas RV resale value",
+      ],
+    },
+  },
+  {
     slug: "best-compact-4x4-class-c-rvs",
     title:
       "Best Compact 4x4 & AWD Class C Motorhomes & Expedition Trucks (No Slide-Outs, 2026–2027)",

@@ -1122,11 +1122,16 @@ export default function CompareWorkbench({
               href="/blog"
               className="font-display font-bold text-sm tracking-[0.14em] uppercase text-signal-ink hover:text-ink underline underline-offset-4 w-fit"
             >
-              Browse All 27 Guides &rarr;
+              Browse All 28 Guides &rarr;
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
+              {
+                href: "/blog/diesel-vs-gas-camper-van-dpf-def-mountain-passes",
+                tag: "Diesel vs. Gas & DPF Regen",
+                title: "Diesel vs. Gas Vans: DPF Regen, Short Trips & Passes",
+              },
               {
                 href: "/blog/best-compact-4x4-class-c-rvs",
                 tag: "4x4 Class C & Trucks",

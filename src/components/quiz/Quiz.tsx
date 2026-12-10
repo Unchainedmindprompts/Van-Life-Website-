@@ -8,6 +8,7 @@ import {
   buildReasons,
   buildPetAssessment,
   buildChassisAssessment,
+  buildPowertrainAssessment,
   type VehicleScope,
 } from "@/lib/quiz";
 import { formatVanName, vans, VEHICLE_TYPE_LABELS } from "@/lib/vans";
@@ -44,7 +45,7 @@ const SCOPE_OPTIONS: { id: VehicleScope; label: string; sub: string }[] = [
 ];
 
 export default function Quiz() {
-  const [step, setStep] = useState(0); // 0 = intro, 1..10 = questions, 11 = result
+  const [step, setStep] = useState(0); // 0 = intro, 1..11 = questions, 12 = result
   const [vehicleScope, setVehicleScope] = useState<VehicleScope>("all");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<string | null>(null);
@@ -220,11 +221,12 @@ export default function Quiz() {
               <span className="text-signal-ink">Real Budget Ceiling.</span>
             </h2>
             <p className="text-ink-muted text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
-              Answer ten quick engineering questions—covering your roads,
-              Sprinter vs. domestic Ford/Ram chassis preference, sleeping
-              berths, furry travel companions &amp; unplugged A/C safety,
-              four-season ski-lot plans, bathroom non-negotiables, and budget
-              ceiling—to rank all {vans.length} manufacturer-verified rigs.
+              Answer eleven quick engineering questions—covering your roads,
+              Sprinter vs. domestic Ford/Ram chassis, turbo-diesel DPF/highway
+              vs. gas short-trip duty cycle, sleeping berths, furry travel
+              companions, four-season ski-lot plans, bathroom non-negotiables,
+              and budget ceiling—to rank all {vans.length} manufacturer-verified
+              rigs.
             </p>
 
             {/* Tactile Vehicle Scope Selector */}
@@ -304,6 +306,7 @@ export default function Quiz() {
       answers,
       vehicleScope
     );
+    const powertrainAssessment = buildPowertrainAssessment(winner, answers);
     const petAssessment = buildPetAssessment(winner, answers);
     const budgetLabel = steps
       .find((s) => s.id === "budget")
@@ -319,7 +322,7 @@ export default function Quiz() {
             <div className="inline-flex items-center gap-3 mb-2">
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
               <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-                11 / Verified Build Recommendation
+                12 / Verified Build Recommendation
               </span>
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
             </div>
@@ -514,6 +517,69 @@ export default function Quiz() {
                     className="text-signal-ink underline decoration-signal underline-offset-3 hover:text-signal"
                   >
                     Compare Sprinter vs. Ford Transit AWD vs. Ram ProMaster Service &amp; Specs &rarr;
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            {/* Powertrain, DPF/DEF & Mountain-Pass Fit Block */}
+            {powertrainAssessment && (
+              <div className="p-6 sm:p-7 border-b border-ink/12 bg-stone-card text-ink relative overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className={`absolute top-0 left-0 h-[3px] w-24 ${
+                    powertrainAssessment.status === "caution"
+                      ? "bg-signal"
+                      : "bg-alpine"
+                  }`}
+                />
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-signal-ink">
+                    Powertrain, DPF/DEF &amp; Mountain-Pass Fit
+                  </p>
+                  <span
+                    className={`font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border ${
+                      powertrainAssessment.status === "caution"
+                        ? "bg-signal/15 border-signal text-signal-ink"
+                        : "bg-alpine/15 border-alpine/40 text-alpine"
+                    }`}
+                  >
+                    {powertrainAssessment.badge}
+                  </span>
+                </div>
+                <div className="space-y-2 text-sm text-ink leading-relaxed">
+                  <p>
+                    <strong className="font-semibold">
+                      Short-Trip vs. Highway Duty Cycle:{" "}
+                    </strong>
+                    {powertrainAssessment.dutyCycleNote}
+                  </p>
+                  <p>
+                    <strong className="font-semibold">
+                      Altitude, MPG &amp; Resale:{" "}
+                    </strong>
+                    {powertrainAssessment.altitudeAndResaleNote}
+                  </p>
+                </div>
+                {powertrainAssessment.conflictNote && (
+                  <p className="mt-3 rounded-lg bg-chalk border-l-[3px] border-signal px-3.5 py-2.5 text-xs text-ink font-medium leading-relaxed">
+                    {powertrainAssessment.conflictNote}
+                  </p>
+                )}
+                <div className="flex flex-wrap gap-4 mt-3.5 pt-3 border-t border-ink/10 font-mono text-xs">
+                  {powertrainAssessment.showRegenProtocolLink && (
+                    <Link
+                      href="/blog/diesel-vs-gas-camper-van-dpf-def-mountain-passes#dpf-regen-routine"
+                      className="text-signal-ink font-semibold underline decoration-signal decoration-2 underline-offset-3 hover:text-signal"
+                    >
+                      Short-Trip Diesel Protocol: How to Mix In Highway Regen Drives &rarr;
+                    </Link>
+                  )}
+                  <Link
+                    href="/blog/diesel-vs-gas-camper-van-dpf-def-mountain-passes"
+                    className="text-ink-muted underline decoration-ink/30 underline-offset-3 hover:text-signal-ink"
+                  >
+                    Full Diesel vs. Gas DPF, DEF &amp; Mountain-Pass Guide &rarr;
                   </Link>
                 </div>
               </div>

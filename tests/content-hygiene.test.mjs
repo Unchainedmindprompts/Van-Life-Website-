@@ -80,11 +80,11 @@ test("trust anchor pages /about, /contact, and /privacy each carry >= 500 chars 
   }
 });
 
-test("stripInlineMarkdown cleans all FAQ answers across 27 blog posts and 27 model guides", () => {
+test("stripInlineMarkdown cleans all FAQ answers across 28 blog posts and 27 model guides", () => {
   const rawMdLinkRe = /\[[^\]]+\]\([^)]+\)/;
   const rawBoldRe = /\*\*[^*\n]+\*\*/;
 
-  assert.equal(posts.length, 27);
+  assert.equal(posts.length, 28);
   for (const post of posts) {
     const content = postContent[post.slug];
     assert.ok(content, `missing postContent for ${post.slug}`);
@@ -189,10 +189,11 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    89,
-    `expected 89 prerendered HTML pages, found ${htmlFiles.length}`
+    90,
+    `expected 90 prerendered HTML pages, found ${htmlFiles.length}`
   );
   for (const newGuideSlug of [
+    "diesel-vs-gas-camper-van-dpf-def-mountain-passes",
     "best-compact-4x4-class-c-rvs",
     "best-sprinter-awd-camper-vans",
     "best-ram-promaster-class-b-vans",

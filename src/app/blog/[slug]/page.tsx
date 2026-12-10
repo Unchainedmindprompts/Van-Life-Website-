@@ -60,7 +60,7 @@ function RenderBlock({ block }: { block: ContentBlock }) {
   switch (block.type) {
     case "h2":
       return (
-        <div className="mt-12 mb-4">
+        <div id={block.id} className="mt-12 mb-4 scroll-mt-28">
           <div className="w-10 h-[3px] bg-signal mb-3" />
           <h2 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-ink leading-none">
             <RichText text={block.heading} surface="light" />
@@ -75,7 +75,7 @@ function RenderBlock({ block }: { block: ContentBlock }) {
 
     case "h3":
       return (
-        <div className="mt-8 mb-3">
+        <div id={block.id} className="mt-8 mb-3 scroll-mt-28">
           <h3 className="font-display font-bold text-2xl uppercase tracking-tight text-ink leading-snug">
             <RichText text={block.heading} surface="light" />
           </h3>
@@ -635,7 +635,7 @@ export default async function BlogPostPage({
                 href="/find-my-van"
                 className="inline-block px-6 py-3 font-display font-bold text-xs tracking-wider uppercase border border-white/25 hover:border-signal text-chalk rounded-lg transition-colors"
               >
-                Take the 10-Question Match Quiz
+                Take the 11-Question Match Quiz
               </Link>
               <Link
                 href="/builders"

@@ -20,6 +20,12 @@ const DATA_CHART_IMAGES = new Set([
   "/images/power-comparison.png",
   "/images/remote-vans-lineup.png",
   "/images/covid-era-shipments.png",
+  "/images/blog-covers/diesel-vs-gas-dpf-altitude-chart.png",
+  "/images/blog-covers/best-compact-4x4-class-c-chart.png",
+  "/images/blog-covers/best-ram-promaster-vans-chart.png",
+  "/images/blog-covers/best-sprinter-awd-vans-chart.png",
+  "/images/blog-covers/best-under-175k-chart.png",
+  "/images/blog-covers/class-b-ownership-costs-chart.png",
 ]);
 
 function formatDate(dateStr: string) {

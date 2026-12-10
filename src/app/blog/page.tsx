@@ -105,7 +105,7 @@ export default function BlogPage() {
           </div>
         </PageHeroBanner>
 
-        {/* Interactive Category Filter + 27-Post Daylight Magazine Grid */}
+        {/* Interactive Category Filter + 28-Post Daylight Magazine Grid */}
         <Suspense
           fallback={
             <div className="py-12 px-6 bg-chalk text-ink max-w-7xl mx-auto font-mono text-sm">

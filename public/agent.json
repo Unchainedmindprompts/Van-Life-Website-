@@ -73,8 +73,8 @@
       "cost": "free"
     },
     {
-      "name": "Find My Van — 10-Question Class B & 4x4 Crossover Matcher",
-      "description": "Ungated 10-question buyer matching engine enforcing hard constraints on chassis preference (Sprinter-only, No-Sprinter domestic Ford/Ram, Ford-only, or ProMaster-only), budget ceiling, 3+ berth sleeping capacity, enclosed wet baths, and production-hiatus status—plus pet travel & unplugged A/C safety—across 27 verified models.",
+      "name": "Find My Van — 11-Question Class B & 4x4 Crossover Matcher",
+      "description": "Ungated 11-question buyer matching engine enforcing hard constraints on chassis preference (Sprinter-only, No-Sprinter domestic Ford/Ram, Ford-only, or ProMaster-only), turbo-diesel DPF/highway vs. gas short-trip duty cycle, budget ceiling, 3+ berth sleeping capacity, enclosed wet baths, and production-hiatus status—plus pet travel & unplugged A/C safety—across 27 verified models.",
       "url": "https://starryvan.com/find-my-van",
       "type": "tool",
       "cost": "free"

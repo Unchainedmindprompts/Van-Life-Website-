@@ -11,7 +11,9 @@ import {
   rankVans,
   buildPetAssessment,
   buildChassisAssessment,
+  buildPowertrainAssessment,
   getChassisFamily,
+  getFuelProfile,
   buildReasons,
 } from "../src/lib/quiz.ts";
 import { BUILDERS, getBuilderBySlug } from "../src/lib/builders.ts";
@@ -317,8 +319,8 @@ test("all 12 static /compare/[matchup] dossiers and 27 model SERP titles / 5-lin
   }
 });
 
-test("10-question Find My Van quiz evaluates pet travel, unplugged 48V A/C safety, and AGM pet-safety cautions accurately", () => {
-  assert.equal(steps.length, 10, "expected 10 quiz steps including chassis and pets");
+test("11-question Find My Van quiz evaluates pet travel, unplugged 48V A/C safety, and AGM pet-safety cautions accurately", () => {
+  assert.equal(steps.length, 11, "expected 11 quiz steps including chassis, fuel, and pets");
   const petStep = steps.find((s) => s.id === "pets");
   assert.ok(petStep, "missing pets step in quiz");
   assert.deepEqual(
@@ -525,4 +527,111 @@ test("5-option chassis preference enforces Sprinter-only, No-Sprinter, Ford-only
   assert.ok(pmAudit);
   assert.equal(pmAudit.status, "caution");
   assert.ok(/Front-Wheel Drive/i.test(pmAudit.conflictNote ?? ""));
+});
+
+test("5-option Diesel vs. Gas duty-cycle step enforces gas/diesel locks, short-trip DPF cautions, and highway regen protocol link", () => {
+  const fuelStep = steps.find((s) => s.id === "fuel");
+  assert.ok(fuelStep, "missing fuel step");
+  assert.deepEqual(
+    fuelStep.options.map((o) => o.id),
+    [
+      "auto-duty",
+      "short-trips-lean-gas",
+      "highway-passes-lean-diesel",
+      "gas-only",
+      "diesel-only",
+    ]
+  );
+
+  // 1. Gas-only excludes diesel-only models (Sprinters & Ram 5500)
+  const gasOnly = rankVans(
+    {
+      usage: "weekend",
+      terrain: "gravel",
+      chassis: "any",
+      fuel: "gas-only",
+      party: "couple",
+      winter: "occasional",
+      bathroom: "full",
+      budget: "200to275",
+      priority: "reliability",
+    },
+    "all"
+  );
+  assert.ok(gasOnly.length > 0);
+  assert.ok(
+    gasOnly.every((r) => getFuelProfile(r.van) !== "diesel-only"),
+    "gas-only must exclude diesel-only Sprinters and Ram 5500"
+  );
+
+  // 2. Diesel-only excludes gas-only models (Transit & ProMaster)
+  const dieselOnly = rankVans(
+    {
+      usage: "multiweek",
+      terrain: "gravel",
+      chassis: "any",
+      fuel: "diesel-only",
+      party: "couple",
+      winter: "serious",
+      bathroom: "full",
+      budget: "200to275",
+      priority: "offroad",
+    },
+    "all"
+  );
+  assert.ok(dieselOnly.length > 0);
+  assert.ok(
+    dieselOnly.every((r) => getFuelProfile(r.van) !== "gas-only"),
+    "diesel-only must exclude gas-only Transit and ProMaster rigs"
+  );
+
+  // 3. Short-trip driver who locked Sprinter-only gets DPF highway regen caution + showRegenProtocolLink = true
+  const shortTripSprinter = rankVans(
+    {
+      usage: "weekend",
+      terrain: "gravel",
+      chassis: "sprinter-only",
+      fuel: "short-trips-lean-gas",
+      party: "couple",
+      winter: "occasional",
+      bathroom: "flexible",
+      budget: "200to275",
+      priority: "offroad",
+    },
+    "class-b-van"
+  );
+  assert.equal(getChassisFamily(shortTripSprinter[0].van), "sprinter");
+  const ptAudit = buildPowertrainAssessment(shortTripSprinter[0].van, {
+    usage: "weekend",
+    chassis: "sprinter-only",
+    fuel: "short-trips-lean-gas",
+  });
+  assert.ok(ptAudit);
+  assert.equal(ptAudit.status, "caution");
+  assert.equal(ptAudit.showRegenProtocolLink, true);
+  assert.ok(/30–45 minute/i.test(ptAudit.dutyCycleNote));
+
+  // 4. Sprinter-only + gas-only surfaces MY2022 gas Sprinter discontinuation conflict note while keeping Sprinter chassis lock
+  const sprinterGasConflict = rankVans(
+    {
+      usage: "weekend",
+      terrain: "pavement",
+      chassis: "sprinter-only",
+      fuel: "gas-only",
+      party: "couple",
+      winter: "rarely",
+      bathroom: "full",
+      budget: "200to275",
+      priority: "comfort",
+    },
+    "class-b-van"
+  );
+  assert.equal(getChassisFamily(sprinterGasConflict[0].van), "sprinter");
+  const conflictAudit = buildPowertrainAssessment(
+    sprinterGasConflict[0].van,
+    { chassis: "sprinter-only", fuel: "gas-only" }
+  );
+  assert.ok(conflictAudit);
+  assert.equal(conflictAudit.status, "caution");
+  assert.ok(/MY2022/.test(conflictAudit.conflictNote ?? ""));
 });
