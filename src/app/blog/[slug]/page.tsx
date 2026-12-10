@@ -635,7 +635,7 @@ export default async function BlogPostPage({
                 href="/find-my-van"
                 className="inline-block px-6 py-3 font-display font-bold text-xs tracking-wider uppercase border border-white/25 hover:border-signal text-chalk rounded-lg transition-colors"
               >
-                Take the 8-Question Match Quiz
+                Take the 9-Question Match Quiz
               </Link>
               <Link
                 href="/builders"

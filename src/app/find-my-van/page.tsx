@@ -11,8 +11,8 @@ import {
 } from "@/lib/schema";
 
 const PAGE_TITLE =
-  "Find My Van | 8-Question Class B & 4x4 Crossover Match Quiz | Starry Van";
-const PAGE_DESCRIPTION = `Answer eight questions about how you travel, sleep, camp in winter, and set your budget to get matched across ${vans.length} manufacturer-verified Class B camper vans and 4x4 adventure crossovers & expedition trucks.`;
+  "Find My Van | 9-Question Class B & 4x4 Crossover Match Quiz | Starry Van";
+const PAGE_DESCRIPTION = `Answer nine questions about how you travel, sleep, bring pets & furry friends, camp in winter, and set your budget to get matched across ${vans.length} manufacturer-verified Class B camper vans and 4x4 adventure crossovers & expedition trucks.`;
 const HERO_ALT =
   "Front fender and all-terrain tire of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile reflecting a golden pine-ridge twilight horizon";
 
@@ -42,11 +42,11 @@ const jsonLd = buildPageGraph([
   {
     "@type": "Quiz",
     "@id": `${ORIGIN}/find-my-van#quiz`,
-    name: "Find Your Perfect Class B Camper Van",
-    description: `Eight-question consultative matcher covering usage, terrain, sleeping capacity, winter camping, bathroom requirements, budget ceiling, timeline, and priorities across ${vans.length} manufacturer-verified Class B models.`,
+    name: "Find Your Perfect Class B Camper Van or 4x4 Rig",
+    description: `Nine-question consultative matcher covering usage, terrain, sleeping capacity, pet travel & unplugged A/C safety, winter camping, bathroom requirements, budget ceiling, timeline, and priorities across ${vans.length} manufacturer-verified Class B and 4x4 models.`,
     about: {
       "@type": "Thing",
-      name: "Class B camper vans",
+      name: "Class B camper vans and 4x4 overland RVs",
     },
     mainEntityOfPage: { "@id": `${ORIGIN}/find-my-van#webpage` },
   },
@@ -74,9 +74,9 @@ export default function FindMyVanPage() {
       />
       <PageHeroBanner
         breadcrumbLabel="Find My Van"
-        eyebrow="01 // 8 Questions · Zero Email Gate"
+        eyebrow="01 / 9 Questions · Pet-Safe & Ungated"
         title="Configure Your Class B Or 4x4 Expedition Match."
-        subtitle={`Filter ${vans.length} manufacturer-verified rigs (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks) by vehicle scope, terrain, sleeping berths, winter plumbing, bathroom setup, and real budget ceilings—with instant ungated results.`}
+        subtitle={`Filter ${vans.length} manufacturer-verified rigs (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks) by vehicle scope, terrain, sleeping berths, furry travel companions, winter plumbing, bathroom setup, and real budget ceilings—with instant ungated results.`}
         imageSrc="/images/heroes/sprinter-twilight-horizon-hero.webp"
         imageAlt={HERO_ALT}
         objectPosition="left 55%"

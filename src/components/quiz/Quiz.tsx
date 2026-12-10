@@ -6,6 +6,7 @@ import {
   steps,
   rankVans,
   buildReasons,
+  buildPetAssessment,
   type VehicleScope,
 } from "@/lib/quiz";
 import { formatVanName, vans, VEHICLE_TYPE_LABELS } from "@/lib/vans";
@@ -42,7 +43,7 @@ const SCOPE_OPTIONS: { id: VehicleScope; label: string; sub: string }[] = [
 ];
 
 export default function Quiz() {
-  const [step, setStep] = useState(0); // 0 = intro, 1..8 = questions, 9 = result
+  const [step, setStep] = useState(0); // 0 = intro, 1..9 = questions, 10 = result
   const [vehicleScope, setVehicleScope] = useState<VehicleScope>("all");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [selected, setSelected] = useState<string | null>(null);
@@ -129,7 +130,7 @@ export default function Quiz() {
           email: cleanEmail,
           botcheck,
           fields: {
-            form_source: "Find My Van 8-Question Quiz",
+            form_source: `Find My Van ${steps.length}-Question Quiz`,
             top_match: `${winner.maker} ${winner.name} (${winner.priceRange})`,
             runner_up: `${runnerUp.maker} ${runnerUp.name} (${runnerUp.priceRange})`,
             used_class_b_van_alert: alerts
@@ -199,11 +200,11 @@ export default function Quiz() {
             <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
             <div className="px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3">
               <span className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne">
-                00 // Expedition Rig Configurator
+                00 / Expedition Rig Configurator
               </span>
               <div className="flex flex-wrap gap-2">
                 <span className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-alpine-bright bg-alpine/30 border border-alpine-bright/40 px-2.5 py-0.5">
-                  Hard Constraints Enforced
+                  Pet &amp; Budget Constraints
                 </span>
                 <span className="font-mono text-[10px] font-semibold tracking-[0.16em] uppercase text-chalk/80 bg-basalt-deep border border-white/15 px-2.5 py-0.5">
                   60 Sec · Ungated
@@ -214,14 +215,15 @@ export default function Quiz() {
 
           <div className="p-6 sm:p-10">
             <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-ink leading-[0.95] mb-4">
-              Dial In Your Terrain, Berths &amp;{" "}
+              Dial In Your Terrain, Crew, Pets &amp;{" "}
               <span className="text-signal-ink">Real Budget Ceiling.</span>
             </h2>
             <p className="text-ink-muted text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
-              Answer eight quick engineering questions about your roads,
-              sleeping berths, four-season ski-lot plans, bathroom
-              non-negotiables, and budget ceiling to rank all {vans.length}{" "}
-              manufacturer-verified rigs.
+              Answer nine quick engineering questions—covering your roads,
+              sleeping berths, furry travel companions &amp; unplugged A/C
+              safety, four-season ski-lot plans, bathroom non-negotiables, and
+              budget ceiling—to rank all {vans.length} manufacturer-verified
+              rigs.
             </p>
 
             {/* Tactile Vehicle Scope Selector */}
@@ -274,7 +276,7 @@ export default function Quiz() {
                 onClick={() => setStep(1)}
                 className="px-8 py-4 font-display font-bold text-sm sm:text-base tracking-[0.18em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg cursor-pointer"
               >
-                Launch 8-Step Matcher &rarr;
+                Launch {steps.length}-Step Matcher &rarr;
               </button>
               <p className="font-mono text-xs text-ink-muted">
                 Instant ranking · Zero email gate
@@ -286,7 +288,7 @@ export default function Quiz() {
     );
   }
 
-  /* ── Result Stage (Showroom Winner Monolith + Referral & Compare Handoff) ── */
+  /* ── Result Stage (Showroom Winner Monolith + Pet Safety + Referral & Compare Handoff) ── */
   if (isDone) {
     const ranked = rankVans(answers, vehicleScope);
     const winner = ranked[0].van;
@@ -296,6 +298,7 @@ export default function Quiz() {
     const runnerUpOver =
       ranked[1] && ranked[1].tier > 0 ? ranked[1].overBy : 0;
     const reasons = buildReasons(winner, ranked[0].byStep, answers);
+    const petAssessment = buildPetAssessment(winner, answers);
     const budgetLabel = steps
       .find((s) => s.id === "budget")
       ?.options.find((o) => o.id === answers["budget"])?.label;
@@ -310,7 +313,7 @@ export default function Quiz() {
             <div className="inline-flex items-center gap-3 mb-2">
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
               <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-                09 // Verified Build Recommendation
+                10 / Verified Build Recommendation
               </span>
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
             </div>
@@ -465,6 +468,66 @@ export default function Quiz() {
                 ))}
               </ul>
             </div>
+
+            {/* Pet Safety & Furry-Friend Comfort Cockpit Block */}
+            {petAssessment && (
+              <div className="p-6 sm:p-7 border-b border-ink/12 bg-basalt text-chalk relative overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className={`absolute top-0 left-0 h-[3px] w-24 ${
+                    petAssessment.status === "caution"
+                      ? "bg-signal"
+                      : "bg-alpine-bright"
+                  }`}
+                />
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne">
+                    Pet Safety &amp; Furry-Friend Comfort Audit
+                  </p>
+                  <span
+                    className={`font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border ${
+                      petAssessment.status === "caution"
+                        ? "bg-signal/20 border-signal text-champagne"
+                        : petAssessment.status === "moderate"
+                          ? "bg-basalt-deep border-champagne/50 text-champagne"
+                          : "bg-alpine/35 border-alpine-bright/60 text-alpine-bright"
+                    }`}
+                  >
+                    {petAssessment.badge}
+                  </span>
+                </div>
+
+                <div className="space-y-2.5 text-sm text-chalk/90 leading-relaxed">
+                  <p>
+                    <strong className="text-chalk font-semibold">
+                      Unplugged A/C &amp; Thermal Safety:{" "}
+                    </strong>
+                    {petAssessment.climateNote}
+                  </p>
+                  <p>
+                    <strong className="text-chalk font-semibold">
+                      Cabin Space, Tie-Downs &amp; Paw Washdown:{" "}
+                    </strong>
+                    {petAssessment.spaceAndSafetyNote}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-4 mt-4 pt-3 border-t border-white/12 font-mono text-xs">
+                  <Link
+                    href="/systems/off-grid-power-kits"
+                    className="text-champagne underline decoration-signal underline-offset-3 hover:text-signal"
+                  >
+                    Size 48V Pet A/C Battery Runtime &rarr;
+                  </Link>
+                  <Link
+                    href={`/systems/payload-calculator?model=${winner.id}`}
+                    className="text-champagne underline decoration-signal underline-offset-3 hover:text-signal"
+                  >
+                    Check Dog + Water OCCC Payload &rarr;
+                  </Link>
+                </div>
+              </div>
+            )}
 
             <div className="p-6 sm:p-7 border-b border-ink/12 bg-chalk/45">
               <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-ink-muted mb-3">
@@ -688,7 +751,8 @@ export default function Quiz() {
         <div className="bg-basalt text-chalk px-6 pt-5 pb-4">
           <div className="flex justify-between items-center mb-3">
             <span className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne">
-              Step 0{step} / 0{steps.length}
+              Step {String(step).padStart(2, "0")} /{" "}
+              {String(steps.length).padStart(2, "0")}
             </span>
             <span className="font-mono text-xs font-bold tracking-[0.2em] uppercase text-signal">
               {Math.round(progress)}% Configured

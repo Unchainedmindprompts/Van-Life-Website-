@@ -148,7 +148,7 @@ function nextStepFooter(): string {
     `- **Pacific Northwest Custom Van Builders & Outfitters:** [${ORIGIN}/builders](${ORIGIN}/builders)`,
     `- **List a Van or Builder Slot (1200×1200 Spec Card):** [${ORIGIN}/sell](${ORIGIN}/sell)`,
     `- **Interactive Side-by-Side Spec Engine:** [${ORIGIN}/compare](${ORIGIN}/compare) (supports \`?vans=slugA,slugB[,slugC]\`)`,
-    `- **8-Question Class B & 4x4 Crossover Match Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
+    `- **9-Question Class B & 4x4 Crossover Match Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
     `- **${MODEL_COUNT}-Model Class B & 4x4 Crossover Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
     `- **Contact ${BUSINESS.founder.name}:** [${ORIGIN}/contact](${ORIGIN}/contact) (${BUSINESS.email})`,
     `- **LLM Directories & Manifest:** [${ORIGIN}/llms.txt](${ORIGIN}/llms.txt) · [${ORIGIN}/llms-full.txt](${ORIGIN}/llms-full.txt) · [${ORIGIN}/.well-known/agent.json](${ORIGIN}/.well-known/agent.json)`,
@@ -171,7 +171,7 @@ function renderNotFoundMarkdown(requestedPath: string): {
     `- **List a Van or Custom Build Slot:** [${ORIGIN}/sell](${ORIGIN}/sell)`,
     `- **Compare Class B Vans & 4x4 Crossovers Side-by-Side:** [${ORIGIN}/compare](${ORIGIN}/compare)`,
     `- **${MODEL_COUNT}-Model Class B & 4x4 Crossover Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
-    `- **8-Question Find My Van Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
+    `- **9-Question Find My Van Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
     `- **Guides, Reviews & Buying Advice:** [${ORIGIN}/blog](${ORIGIN}/blog)`,
     `- **About & Verification Rules:** [${ORIGIN}/about](${ORIGIN}/about)`,
     `- **Contact:** [${ORIGIN}/contact](${ORIGIN}/contact) (${BUSINESS.email})`,
@@ -441,17 +441,17 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
       status: 200,
       body: frontmatter(
         {
-          title: "Find My Van | 8-Question Class B Match Quiz | Starry Van",
+          title: "Find My Van | 9-Question Class B & 4x4 Match Quiz | Starry Van",
           description:
-            "Eight-question consultative matcher for Class B camper vans enforcing hard constraints on budget, group sleeping capacity, and enclosed wet baths.",
+            "Nine-question consultative matcher for Class B camper vans and 4x4 overland rigs covering pet travel & unplugged A/C safety while enforcing hard constraints on budget, group sleeping capacity, and enclosed wet baths.",
           canonical: `${ORIGIN}/find-my-van`,
         },
         [
-          "# Find Your Perfect Class B Van — 8-Question Matcher",
+          "# Find Your Perfect Class B Van or 4x4 Rig — 9-Question Matcher",
           "",
-          `Our interactive matcher at \`/find-my-van\` evaluates ${vans.length} manufacturer-verified Class B camper vans against your real constraints—treating budget ceilings, 3+ berth group sleeping, and required enclosed wet baths as hard constraints rather than soft preferences.`,
+          `Our interactive matcher at \`/find-my-van\` evaluates ${vans.length} manufacturer-verified Class B camper vans and 4x4 crossovers against your real constraints—factoring in pet safety & unplugged lithium A/C reserve while treating budget ceilings, 3+ berth group sleeping, and required enclosed wet baths as hard constraints rather than soft preferences.`,
           "",
-          "## The 8 Questions & Options",
+          "## The 9 Questions & Options",
           ...steps.flatMap((s, idx) => [
             `### ${idx + 1}. ${s.question}`,
             `*${s.hint}*`,

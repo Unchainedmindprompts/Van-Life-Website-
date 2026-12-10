@@ -600,7 +600,7 @@ export default async function CompareMatchupPage({
               href="/find-my-van"
               className="px-6 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-basalt-deep/85 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm backdrop-blur-xs transition-colors"
             >
-              Take 8-Question Match Quiz
+              Take 9-Question Match Quiz
             </Link>
           </div>
         </div>

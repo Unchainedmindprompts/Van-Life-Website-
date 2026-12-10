@@ -1,3 +1,4 @@
+import { getVerifiedTelemetry } from "./spec-telemetry";
 import { vans, type VanModel, type VehicleType } from "./vans";
 
 /* ─── Questionnaire data and matching engine ─────────────────
@@ -125,6 +126,103 @@ export const steps: Step[] = [
         label: "3 or more",
         sub: "Family or group. Real sleeping capacity matters",
         scores: { "winnebago-solis": 5, "grand-design-lineage-vt": 4, "winnebago-ekko-23b": 5, "winnebago-ekko-22a": 4, "supertramp-paragon": 4, "rossmonster-baja": 4, "aeonrv": 3, "tiffin-open-trail-25ao": 3, "storyteller-gxv-hilt": 3, "thor-tellaro": 3, "storyteller-overland-mode": 2, "remote-vans-t45": 2, "remote-vans-friday": 2, "remote-vans-oasis": 2, "remote-vans-aegis": 2 },
+      },
+    ],
+  },
+  {
+    id: "pets",
+    question: "Are pets or furry friends traveling with you?",
+    hint: "Pets change the safety and comfort math—from unplugged 48V A/C reserve at trailheads and grocery stops to crate floor space, step-in height, and paw-wash water.",
+    options: [
+      {
+        id: "no-pets",
+        label: "No pets on board",
+        sub: "Human crew only—no unplugged pet-cooling or crate-floor constraints",
+        scores: {},
+      },
+      {
+        id: "small-pet-with-us",
+        label: "Small dog or cat (mostly stays with us)",
+        sub: "Under ~35 lbs · Quiet cabin insulation, climate stability, and easy step-in comfort matter",
+        scores: {
+          "remote-vans-t45": 3,
+          "remote-vans-friday": 3,
+          "remote-vans-oasis": 3,
+          "remote-vans-aegis": 3,
+          "storyteller-overland-mode": 3,
+          "winnebago-travato": 3,
+          "pleasure-way-ontour-22": 3,
+          "grand-design-lineage-vt": 3,
+          "grech-terreno": 3,
+          "airstream-interstate-24glx": 3,
+          "aeonrv": 3,
+          "winnebago-ekko-22a": 3,
+          "coachmen-nova": 2,
+          "thor-palladium": 2,
+          "winnebago-revel": 2,
+          "tiffin-open-trail-25ao": 2,
+          "winnebago-ekko-23b": 2,
+          "rossmonster-baja": 2,
+          "storyteller-gxv-hilt": 2,
+          "coachmen-beyond": 1,
+          "entegra-expanse": 1,
+          "coachmen-galleria": 1,
+          "supertramp-paragon": 1,
+        },
+      },
+      {
+        id: "unplugged-ac-safety",
+        label: "Pets ever rest inside solo (Unplugged A/C critical)",
+        sub: "Trailheads, grocery stops, or National Parks—demands high-capacity lithium A/C & thermal safety",
+        scores: {
+          "grech-terreno": 5,
+          "remote-vans-friday": 5,
+          "remote-vans-oasis": 5,
+          "remote-vans-aegis": 5,
+          "storyteller-gxv-hilt": 5,
+          "rossmonster-baja": 5,
+          "airstream-interstate-24glx": 4,
+          "storyteller-overland-mode": 4,
+          "winnebago-revel": 4,
+          "winnebago-travato": 4,
+          "remote-vans-t45": 4,
+          "grand-design-lineage-vt": 4,
+          "aeonrv": 4,
+          "pleasure-way-ontour-22": 3,
+          "thor-palladium": 3,
+          "tiffin-open-trail-25ao": 3,
+          "winnebago-ekko-22a": 2,
+          "winnebago-ekko-23b": 2,
+          "supertramp-paragon": 2,
+        },
+      },
+      {
+        id: "large-or-multi-dogs",
+        label: "Large dog (60+ lbs) or multiple pets",
+        sub: "Needs open floor or gear-garage crate room, strong off-grid A/C reserve, and exterior paw washdown",
+        scores: {
+          "remote-vans-friday": 5,
+          "remote-vans-aegis": 5,
+          "aeonrv": 5,
+          "winnebago-ekko-23b": 5,
+          "remote-vans-oasis": 4,
+          "storyteller-overland-mode": 4,
+          "grand-design-lineage-vt": 4,
+          "winnebago-revel": 4,
+          "winnebago-ekko-22a": 4,
+          "tiffin-open-trail-25ao": 4,
+          "rossmonster-baja": 4,
+          "storyteller-gxv-hilt": 4,
+          "grech-terreno": 4,
+          "airstream-interstate-24glx": 3,
+          "remote-vans-t45": 3,
+          "supertramp-paragon": 3,
+          "pleasure-way-ontour-22": 2,
+          "thor-palladium": 2,
+          "winnebago-travato": 2,
+          "coachmen-galleria": 1,
+          "coachmen-nova": 1,
+        },
       },
     ],
   },
@@ -265,12 +363,36 @@ export interface RankedVan {
   overBy: number;
 }
 
+export interface PetSafetyAssessment {
+  status: "strong" | "moderate" | "caution";
+  badge: string;
+  climateNote: string;
+  spaceAndSafetyNote: string;
+}
+
 const BUDGET_CEILINGS: Record<string, number> = {
   under150: 150000,
   "150to200": 200000,
   "200to275": 275000,
   "275plus": Number.POSITIVE_INFINITY,
 };
+
+const POWER_LIFT_GARAGE_IDS = new Set<string>([
+  "winnebago-revel",
+  "storyteller-overland-mode",
+  "remote-vans-t45",
+  "remote-vans-friday",
+  "remote-vans-oasis",
+  "remote-vans-aegis",
+  "grand-design-lineage-vt",
+]);
+
+const HIGH_STEP_EXPEDITION_IDS = new Set<string>([
+  "storyteller-gxv-hilt",
+  "rossmonster-baja",
+  "supertramp-paragon",
+  "supertramp-megatron",
+]);
 
 /**
  * Ranking with hard constraints.
@@ -332,6 +454,59 @@ export function rankVans(
     });
 }
 
+export function buildPetAssessment(
+  van: VanModel,
+  answers: Record<string, string>
+): PetSafetyAssessment | null {
+  const petAnswer = answers["pets"];
+  if (!petAnswer || petAnswer === "no-pets") return null;
+
+  const tel = getVerifiedTelemetry(van.id);
+  const kwh = tel.batteryKwh ?? 0;
+
+  let status: PetSafetyAssessment["status"];
+  let badge: string;
+  let climateNote: string;
+
+  if (kwh >= 10) {
+    status = "strong";
+    badge = `High-Reserve Pet A/C (${tel.batteryShort})`;
+    climateNote = `Verified ${tel.batteryShort} lithium storage supports roughly 8–12+ hours of unplugged A/C cooling for trailheads, grocery runs, or National Park stops—always pair with an independent cellular temperature & power-loss monitor (e.g., Waggle or Victron VRM) and insulated cab shades.`;
+  } else if (kwh >= 5) {
+    status = "strong";
+    badge = `Unplugged Pet A/C Capable (${tel.batteryShort})`;
+    climateNote = `Verified ${tel.batteryShort} lithium bank provides roughly 3.5–6 hours of unplugged A/C margin for non-dog trailheads and restaurant stops—pair with a cellular cabin temperature monitor and insulated window shades whenever pets rest inside.`;
+  } else if (kwh >= 3.5) {
+    status = "moderate";
+    badge = `Moderate Lithium Reserve (${tel.batteryShort})`;
+    climateNote = `Base ${tel.batteryShort} battery handles short ~2–3 hour unplugged A/C stops; if your pet will nap inside regularly during warm trips, option the expanded factory lithium package (or onboard generator backup) and add a cellular temperature alarm.`;
+  } else {
+    status = "caution";
+    badge = `AGM Base Bank (${tel.batteryShort}) — Upgrade Needed for Unplugged Pet A/C`;
+    climateNote = `Pet-safety alert: Stock ${tel.batteryShort} (~1.5–2.2 kWh usable) cannot run rooftop air conditioning off-grid. Never leave pets unattended unplugged in warm weather unless you option a factory lithium A/C package, plug into shore power, or upfit a 48V lithium bank.`;
+  }
+
+  let spaceAndSafetyNote: string;
+  if (HIGH_STEP_EXPEDITION_IDS.has(van.id)) {
+    spaceAndSafetyNote = `Wide composite cabin with ${tel.freshShort} fresh water for muddy-paw washdowns, though lifted 4x4 truck entry steps sit steeper for senior or large dogs—plan a folding ramp or assist harness and anchor crash-tested travel tie-downs.`;
+  } else if (van.vehicleType === "crossover-truck") {
+    spaceAndSafetyNote = `Wider composite body (${van.bodyWidth ?? "84\"+"}) gives noticeably more center-aisle turning and dog-bed room than a narrow cargo van, backed by ${tel.freshShort} of fresh water for exterior paw washdowns.`;
+  } else if (POWER_LIFT_GARAGE_IDS.has(van.id)) {
+    spaceAndSafetyNote = `Open rear gear-garage / power-lift bed architecture makes it easy to anchor a crash-tested RuffLand or Gunner kennel on L-track tie-downs, with ${tel.freshShort} of fresh water onboard for trailhead paw rinses.`;
+  } else if (van.id === "winnebago-solis") {
+    spaceAndSafetyNote = `Main-floor dinette and rear deck fit travel harnesses, though canvas pop-top roofs let in more heat and campground noise than hard-wall cabins—keep large dogs sleeping on the lower insulated deck.`;
+  } else {
+    spaceAndSafetyNote = `Hard-wall high-roof cabin (${tel.garageShort}) with ${tel.freshShort} fresh water; verify D-ring or seat-base anchor points for a crash-tested travel harness so pets ride safely on highway braking.`;
+  }
+
+  return {
+    status,
+    badge,
+    climateNote,
+    spaceAndSafetyNote,
+  };
+}
+
 export function buildReasons(
   van: VanModel,
   byStep: Record<string, number>,
@@ -341,6 +516,29 @@ export function buildReasons(
   const push = (cond: boolean, text: string) => {
     if (cond && text && !reasons.includes(text)) reasons.push(text);
   };
+
+  const tel = getVerifiedTelemetry(van.id);
+  const petAnswer = answers["pets"];
+
+  if (
+    petAnswer &&
+    petAnswer !== "no-pets" &&
+    (byStep["pets"] ?? 0) >= 3 &&
+    (tel.batteryKwh ?? 0) >= 5
+  ) {
+    push(
+      true,
+      `For your furry crew: ${tel.batteryShort} lithium power supports unplugged cabin A/C margin at trailheads, backed by ${tel.freshShort} fresh water.`
+    );
+  } else if (
+    petAnswer === "large-or-multi-dogs" &&
+    (byStep["pets"] ?? 0) >= 3
+  ) {
+    push(
+      true,
+      `Pet space & washdown fit: open cabin/garage floor room for large dogs plus ${tel.freshShort} fresh water.`
+    );
+  }
 
   if ((byStep["terrain"] ?? 0) >= 3) push(true, `For your terrain: ${van.offroadNote}.`);
   if ((byStep["winter"] ?? 0) >= 3) push(true, `For your winters: ${van.winterNote}.`);
@@ -359,4 +557,3 @@ export function buildReasons(
   });
   return reasons.slice(0, 4);
 }
-

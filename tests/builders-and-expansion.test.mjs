@@ -6,7 +6,12 @@ import { vans } from "../src/lib/vans.ts";
 import { modelPages, getModelPage } from "../src/lib/model-pages.ts";
 import { COMPARE_PRESETS, COMPARE_PROFILES } from "../src/lib/compare-data.ts";
 import { VERIFIED_COUNT } from "../src/lib/market.ts";
-import { rankVans } from "../src/lib/quiz.ts";
+import {
+  steps,
+  rankVans,
+  buildPetAssessment,
+  buildReasons,
+} from "../src/lib/quiz.ts";
 import { BUILDERS, getBuilderBySlug } from "../src/lib/builders.ts";
 import { buildPageGraph, ORGANIZATION_ID } from "../src/lib/schema.ts";
 import { ORIGIN } from "../src/lib/business.ts";
@@ -308,4 +313,88 @@ test("all 12 static /compare/[matchup] dossiers and 27 model SERP titles / 5-lin
     assert.equal(receipt.split("\n").length, 5, `${van.id} spec receipt must be 5 lines`);
     assert.ok(receipt.includes(`${ORIGIN}/models/${van.id}`));
   }
+});
+
+test("9-question Find My Van quiz evaluates pet travel, unplugged 48V A/C safety, and AGM pet-safety cautions accurately", () => {
+  assert.equal(steps.length, 9, "expected 9 quiz steps including pets");
+  const petStep = steps.find((s) => s.id === "pets");
+  assert.ok(petStep, "missing pets step in quiz");
+  assert.deepEqual(
+    petStep.options.map((o) => o.id),
+    [
+      "no-pets",
+      "small-pet-with-us",
+      "unplugged-ac-safety",
+      "large-or-multi-dogs",
+    ]
+  );
+
+  // Unplugged pet A/C in $200k–$275k Class B scope should prioritize high-kWh 51V lithium over AGM base vans
+  const petAcRanked = rankVans(
+    {
+      usage: "multiweek",
+      terrain: "gravel",
+      party: "couple",
+      pets: "unplugged-ac-safety",
+      winter: "occasional",
+      bathroom: "flexible",
+      budget: "200to275",
+      priority: "comfort",
+    },
+    "class-b-van"
+  );
+  const oasisIdx = petAcRanked.findIndex(
+    (r) => r.van.id === "remote-vans-oasis"
+  );
+  const galleriaIdx = petAcRanked.findIndex(
+    (r) => r.van.id === "coachmen-galleria"
+  );
+  assert.ok(
+    oasisIdx >= 0 && galleriaIdx >= 0 && oasisIdx < galleriaIdx,
+    "16.8 kWh 51V Oasis must rank ahead of AGM Galleria when unplugged pet A/C safety is selected"
+  );
+
+  const oasisWinner = petAcRanked[oasisIdx];
+  const oasisPetAudit = buildPetAssessment(oasisWinner.van, {
+    pets: "unplugged-ac-safety",
+  });
+  assert.ok(oasisPetAudit);
+  assert.equal(oasisPetAudit.status, "strong");
+  assert.ok(/16\.8 kWh/.test(oasisPetAudit.badge));
+
+  const oasisReasons = buildReasons(oasisWinner.van, oasisWinner.byStep, {
+    pets: "unplugged-ac-safety",
+  });
+  assert.ok(
+    oasisReasons.some((r) => /furry crew/i.test(r)),
+    "expected tailored furry-crew reason for high-lithium pet winner"
+  );
+
+  // Under-$150k budget forces AGM base Tellaro to win, which MUST emit a caution pet-safety alert
+  const under150Pet = rankVans(
+    {
+      usage: "weekend",
+      terrain: "pavement",
+      party: "couple",
+      pets: "unplugged-ac-safety",
+      winter: "rarely",
+      bathroom: "full",
+      budget: "under150",
+      priority: "value",
+    },
+    "class-b-van"
+  );
+  assert.equal(under150Pet[0].van.id, "thor-tellaro");
+  const tellaroPetAudit = buildPetAssessment(under150Pet[0].van, {
+    pets: "unplugged-ac-safety",
+  });
+  assert.ok(tellaroPetAudit);
+  assert.equal(tellaroPetAudit.status, "caution");
+  assert.ok(/cannot run rooftop air conditioning off-grid/i.test(tellaroPetAudit.climateNote));
+
+  // No-pets returns null assessment
+  assert.equal(
+    buildPetAssessment(under150Pet[0].van, { pets: "no-pets" }),
+    null
+  );
 });

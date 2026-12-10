@@ -183,7 +183,7 @@ export default function Nav() {
             className="inline-block w-fit mt-2 px-6 py-3 text-sm font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
             onClick={() => setMenuOpen(false)}
           >
-            Take 8-Question Match Quiz &rarr;
+            Take 9-Question Match Quiz &rarr;
           </Link>
         </div>
       )}

@@ -142,7 +142,7 @@ export default function ContactPage() {
                         href="/find-my-van"
                         className="text-ink font-medium underline decoration-signal/60 underline-offset-3 hover:text-signal-ink"
                       >
-                        8-Question Rig Match Quiz &rarr;
+                        9-Question Rig Match Quiz &rarr;
                       </Link>
                     </li>
                     <li>

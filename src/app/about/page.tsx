@@ -251,7 +251,7 @@ export default function AboutPage() {
                 href="/find-my-van"
                 className="text-signal-ink font-medium underline decoration-signal decoration-2 underline-offset-3 hover:text-signal"
               >
-                8-question match quiz
+                9-question match quiz
               </Link>{" "}
               for a recommendation shaped by your actual budget and travel
               style, put two or three models into the{" "}
