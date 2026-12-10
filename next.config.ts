@@ -12,9 +12,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/webp"],
     minimumCacheTTL: 86400,
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560, 3840, 4608],
     qualities: [75, 80, 85, 90, 95],
-    localPatterns: [{ pathname: "/**" }],
   },
   async redirects() {
     return [

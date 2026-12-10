@@ -552,7 +552,7 @@ test("every blog post has a 100% unique cover image, founder Sprinter <= 3 posts
 
 test("all 12 navigation and core pages carry 100% unique hero images existing on disk", () => {
   const heroRoutes = [
-    { rel: "src/app/page.tsx", pattern: /src="(\/DSC_0795\.jpeg)(?:\?[^"]+)?"/ },
+    { rel: "src/app/page.tsx", pattern: /src="(\/DSC_0795\.jpeg)"/ },
     { rel: "src/app/for-sale/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/compare/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/systems/page.tsx", pattern: /imageSrc="([^"]+)"/ },
