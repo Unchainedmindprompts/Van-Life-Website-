@@ -85,7 +85,8 @@ export default function ExpandingTerrainRail({
                   src={pillar.imageSrc}
                   alt={pillar.imageAlt}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  sizes="(max-width: 1024px) 100vw, 75vw"
+                  quality={95}
                   className={`object-cover transition-[transform,filter] duration-700 ease-out motion-reduce:transition-none ${
                     isActive
                       ? "scale-[1.03] brightness-100"
