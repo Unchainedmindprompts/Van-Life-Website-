@@ -46,17 +46,25 @@ export default function PageHeroBanner({
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (reducedMotion) {
-      el.style.setProperty("--hero-p", "0");
-      return;
-    }
 
     let rafId = 0;
     const update = () => {
       rafId = 0;
+      const isSticky = window.innerWidth >= 768;
+      if (!isSticky) {
+        el.style.setProperty("--hero-p", "0");
+        el.style.setProperty("--hero-text-alpha", "1");
+        el.style.setProperty("--hero-text-pe", "auto");
+        return;
+      }
+      const sy = Math.max(0, window.scrollY);
       const h = Math.max(el.offsetHeight, 360);
-      const progress = Math.min(1, Math.max(0, window.scrollY / h));
+      const progress = reducedMotion ? 0 : Math.min(1, sy / h);
+      // Dissolve hero words quickly over the first ~155px so the rising sheet never slices through text
+      const textAlpha = Math.max(0, 1 - sy / 155);
       el.style.setProperty("--hero-p", progress.toFixed(4));
+      el.style.setProperty("--hero-text-alpha", textAlpha.toFixed(4));
+      el.style.setProperty("--hero-text-pe", textAlpha < 0.1 ? "none" : "auto");
     };
 
     const onScroll = () => {
@@ -93,7 +101,11 @@ export default function PageHeroBanner({
   return (
     <header
       ref={headerRef}
-      style={{ ["--hero-p" as string]: "0" }}
+      style={{
+        ["--hero-p" as string]: "0",
+        ["--hero-text-alpha" as string]: "1",
+        ["--hero-text-pe" as string]: "auto",
+      }}
       className={`sv-curtain-hero relative md:sticky md:top-0 z-0 flex items-end px-6 border-b border-white/14 overflow-hidden bg-basalt-deep ${sizeCls}`}
     >
       <div
@@ -120,6 +132,9 @@ export default function PageHeroBanner({
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 ${directionalScrimCls}`}
+        style={{
+          opacity: "calc(0.28 + (var(--hero-text-alpha, 1) * 0.72))",
+        }}
       />
       <div
         aria-hidden="true"
@@ -132,9 +147,11 @@ export default function PageHeroBanner({
       />
 
       <div
-        className="relative z-10 w-full max-w-7xl mx-auto will-change-transform"
+        className="relative z-10 w-full max-w-7xl mx-auto will-change-[transform,opacity]"
         style={{
-          transform: "translate3d(0, calc(var(--hero-p, 0) * -20px), 0)",
+          opacity: "var(--hero-text-alpha, 1)",
+          pointerEvents: "var(--hero-text-pe, auto)" as "auto" | "none",
+          transform: "translate3d(0, calc(var(--hero-p, 0) * -28px), 0)",
         }}
       >
         <div className={contentAlignCls}>

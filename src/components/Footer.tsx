@@ -22,7 +22,7 @@ const NAVIGATE_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-basalt-deep border-t border-white/14 pt-16 pb-12 text-chalk">
+    <footer className="relative z-10 bg-basalt-deep border-t border-white/14 pt-16 pb-12 text-chalk">
       <div className="max-w-7xl mx-auto px-6">
         <div className="w-14 h-[3px] bg-signal mb-10" aria-hidden="true" />
 

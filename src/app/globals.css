@@ -129,7 +129,8 @@ h6 {
 /* Curtain stacking: content sheets following a pinned sticky hero glide cleanly over it */
 .sv-curtain-hero + * ,
 .sv-curtain-hero ~ section,
-.sv-curtain-hero ~ div {
+.sv-curtain-hero ~ div,
+.sv-curtain-hero ~ footer {
   position: relative;
   z-index: 10;
 }

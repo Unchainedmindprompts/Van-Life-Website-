@@ -21,7 +21,7 @@ function subscribeScroll(callback: () => void) {
 }
 
 function getScrolledSnapshot() {
-  return window.scrollY > 36;
+  return window.scrollY > 10;
 }
 
 function getServerScrolledSnapshot() {
@@ -41,8 +41,8 @@ export default function Nav() {
   const isTransparent = Boolean(pathname) && !isScrolled && !menuOpen;
 
   const headerSurfaceCls = isTransparent
-    ? "bg-gradient-to-b from-basalt-deep/82 via-basalt-deep/38 to-transparent border-b border-white/12"
-    : "bg-basalt-deep/95 backdrop-blur-md border-b border-white/14 shadow-[0_10px_30px_rgba(0,0,0,0.42)]";
+    ? "bg-gradient-to-b from-basalt-deep/85 via-basalt-deep/42 to-transparent border-b border-white/12"
+    : "bg-basalt-deep border-b border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.48)]";
 
   return (
     <header

@@ -43,17 +43,28 @@ export default function PinnedCurtainHero({
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (reducedMotion) {
-      el.style.setProperty("--curtain-p", "0");
-      return;
-    }
 
     let rafId = 0;
     const update = () => {
       rafId = 0;
+      const isSticky = window.innerWidth >= 768;
+      if (!isSticky) {
+        el.style.setProperty("--curtain-p", "0");
+        el.style.setProperty("--curtain-text-alpha", "1");
+        el.style.setProperty("--curtain-text-pe", "auto");
+        return;
+      }
+      const sy = Math.max(0, window.scrollY);
       const vh = Math.max(window.innerHeight, 1);
-      const progress = Math.min(1, Math.max(0, window.scrollY / vh));
+      const progress = reducedMotion ? 0 : Math.min(1, sy / vh);
+      // Dissolve hero words & bottom stats over the first ~190px before the rising sheet reaches them
+      const textAlpha = Math.max(0, 1 - sy / 190);
       el.style.setProperty("--curtain-p", progress.toFixed(4));
+      el.style.setProperty("--curtain-text-alpha", textAlpha.toFixed(4));
+      el.style.setProperty(
+        "--curtain-text-pe",
+        textAlpha < 0.1 ? "none" : "auto"
+      );
     };
 
     const onScroll = () => {
@@ -76,7 +87,11 @@ export default function PinnedCurtainHero({
   return (
     <section
       ref={heroRef}
-      style={{ ["--curtain-p" as string]: "0" }}
+      style={{
+        ["--curtain-p" as string]: "0",
+        ["--curtain-text-alpha" as string]: "1",
+        ["--curtain-text-pe" as string]: "auto",
+      }}
       className="relative md:sticky md:top-0 z-0 min-h-[92vh] md:min-h-screen w-full overflow-hidden bg-basalt-deep flex flex-col justify-end"
     >
       {/* Full-bleed daylight hero photograph with subtle GPU scroll scale */}
@@ -102,6 +117,9 @@ export default function PinnedCurtainHero({
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(95deg,rgba(15,20,23,0.84)_0%,rgba(15,20,23,0.58)_42%,rgba(15,20,23,0.12)_76%,transparent_100%)]"
+        style={{
+          opacity: "calc(0.28 + (var(--curtain-text-alpha, 1) * 0.72))",
+        }}
       />
       <div
         aria-hidden="true"
@@ -118,10 +136,12 @@ export default function PinnedCurtainHero({
 
       {/* Foreground Stage Content */}
       <div
-        className="relative z-10 max-w-7xl mx-auto w-full px-6 pt-28 pb-10 md:pt-36 md:pb-14 will-change-transform"
+        className="relative z-10 max-w-7xl mx-auto w-full px-6 pt-28 pb-10 md:pt-36 md:pb-14 will-change-[transform,opacity]"
         style={{
+          opacity: "var(--curtain-text-alpha, 1)",
+          pointerEvents: "var(--curtain-text-pe, auto)" as "auto" | "none",
           transform:
-            "translate3d(0, calc(var(--curtain-p, 0) * -28px), 0)",
+            "translate3d(0, calc(var(--curtain-p, 0) * -36px), 0)",
         }}
       >
         <div className="max-w-3xl">
