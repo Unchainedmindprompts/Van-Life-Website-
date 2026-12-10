@@ -1,44 +1,98 @@
 @import "tailwindcss";
 
-@theme inline {
-  /* Color palette — dark, earthy, adventure */
-  --color-charcoal-950: #0d0d0d;
-  --color-charcoal-900: #161614;
-  --color-charcoal-800: #1e1e1b;
-  --color-charcoal-700: #2b2b27;
-  --color-charcoal-600: #3a3a35;
+:root {
+  /* Daylight Canvases — Airy, Sunlit, Easy to Read */
+  --chalk: #F4F0E8;
+  --stone-card: #FAF8F4;
+  --sand-warm: #E8E1D3;
 
-  --color-earth-900: #3d2b0e;
-  --color-earth-800: #5a4020;
-  --color-earth-700: #7a5930;
-  --color-earth-600: #9a7040;
-  --color-earth-500: #b88a50;
-  --color-earth-400: #c9a06a;
-  --color-earth-300: #d9b888;
-  --color-earth-200: #e8d0aa;
-  --color-earth-100: #f4e8d0;
+  /* Night-Sky / Off-Grid Stages — Crisp Obsidian-Slate, Zero Muddy Brown */
+  --basalt-deep: #0F1417;
+  --basalt: #161D21;
+  --basalt-mid: #1F282E;
 
-  --color-forest-900: #152515;
-  --color-forest-800: #1e3520;
-  --color-forest-700: #2a4a2c;
-  --color-forest-600: #365e38;
-  --color-forest-500: #4a7a4c;
-  --color-forest-400: #6a9e6c;
+  /* High-Energy Overland Accents */
+  --signal: #D95D24;
+  --signal-hover: #E66B32;
+  --signal-ink: #B84A18; /* >= 4.8:1 WCAG AA on #F4F0E8 Desert Chalk */
+  --champagne: #D4B483;
+  --alpine: #3B6B52;
+  --alpine-bright: #5DA982;
 
-  --color-sand-100: #faf6ef;
-  --color-sand-200: #f0e9d6;
-  --color-sand-300: #e2d0b2;
-  --color-sand-400: #ccb48a;
-  --color-sand-500: #a8906a;
+  /* Ink & Architectural Hairlines */
+  --ink: #161C1F;
+  --ink-muted: #565B5C;
+  --hairline-light: rgba(22, 28, 31, 0.14);
+  --hairline-dark: rgba(244, 240, 232, 0.14);
 
-  /* Font stacks — display for headings, sans for body */
-  --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --background: var(--basalt-deep);
+  --foreground: var(--chalk);
 }
 
-:root {
-  --background: #161614;
-  --foreground: #f0e9d6;
+@theme inline {
+  /* Modern Overland Daylight & Night-Sky Tokens */
+  --color-chalk: #F4F0E8;
+  --color-stone-card: #FAF8F4;
+  --color-sand-warm: #E8E1D3;
+
+  --color-basalt-deep: #0F1417;
+  --color-basalt: #161D21;
+  --color-basalt-mid: #1F282E;
+
+  --color-signal: #D95D24;
+  --color-signal-hover: #E66B32;
+  --color-signal-ink: #B84A18;
+  --color-champagne: #D4B483;
+  --color-alpine: #3B6B52;
+  --color-alpine-bright: #5DA982;
+
+  --color-ink: #161C1F;
+  --color-ink-muted: #565B5C;
+
+  /* Harmonized Legacy Tokens — elevates secondary routes to crisp Basalt/Chalk/Champagne */
+  --color-charcoal-950: #0F1417;
+  --color-charcoal-900: #161D21;
+  --color-charcoal-800: #1F282E;
+  --color-charcoal-700: #2C373F;
+  --color-charcoal-600: #3E4C56;
+
+  --color-earth-900: #3A2512;
+  --color-earth-800: #7A4B1E;
+  --color-earth-700: #9C632D;
+  --color-earth-600: #BA7D43;
+  --color-earth-500: #C8965E;
+  --color-earth-400: #D4B483;
+  --color-earth-300: #DFC59B;
+  --color-earth-200: #EAD7B7;
+  --color-earth-100: #F5ECDC;
+
+  --color-forest-900: #13281E;
+  --color-forest-800: #1E3E2F;
+  --color-forest-700: #2C5641;
+  --color-forest-600: #3B6B52;
+  --color-forest-500: #4B8567;
+  --color-forest-400: #68A887;
+
+  --color-sand-100: #FAF8F4;
+  --color-sand-200: #F4F0E8;
+  --color-sand-300: #E3DDD0;
+  --color-sand-400: #BEB6A6;
+  --color-sand-500: #8D8679;
+
+  /* 3-Font Expedition System */
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", "Helvetica Neue", sans-serif;
+  --font-sans: var(--font-jakarta-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -49,11 +103,38 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-display);
 }
 
-/* Utility: font-display for Tailwind class usage */
 .font-display {
   font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Sharp 3px OGroup-inspired Campfire Signal accent rule */
+.signal-bar {
+  height: 3px;
+  background-color: var(--signal);
+}
+
+/* Native <details> Engineering Cockpit disclosure reset */
+details.cockpit-drawer > summary {
+  list-style: none;
+}
+
+details.cockpit-drawer > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.cockpit-drawer[open] .cockpit-plus {
+  transform: rotate(45deg);
 }

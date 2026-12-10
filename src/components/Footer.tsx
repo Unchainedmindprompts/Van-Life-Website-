@@ -1,16 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BUSINESS } from "@/lib/business";
+import { MODEL_COUNT } from "@/lib/market";
 
 const NAVIGATE_LINKS = [
   { href: "/for-sale", label: "Vans For Sale & Builder Slots" },
   { href: "/sell", label: "List a Van / Builder Slot" },
-  { href: "/compare", label: "Compare Class B Vans" },
+  { href: "/compare", label: "Compare Class B & 4x4 Rigs" },
   { href: "/systems", label: "Van Systems & Hardware" },
+  { href: "/systems/payload-calculator", label: "Real OCCC Payload Calculator" },
   { href: "/systems/off-grid-power-kits", label: "48V Power Kits & A/C Sizer" },
   { href: "/systems/van-suspension", label: "Van Suspension & Anti-Sway" },
   { href: "/builders", label: "PNW Custom Builders (ID/WA/OR)" },
-  { href: "/market", label: "All Vans (82-Model Index)" },
+  { href: "/market", label: `All Vans (${MODEL_COUNT}-Model Index)` },
   { href: "/find-my-van", label: "Find My Van Quiz" },
   { href: "/blog", label: "Guides & Reviews" },
   { href: "/about", label: "About Mark & Verification" },
@@ -20,14 +22,16 @@ const NAVIGATE_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-charcoal-950 border-t border-charcoal-700 py-14 mt-16">
+    <footer className="bg-basalt-deep border-t border-white/14 pt-16 pb-12 text-chalk">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
-          {/* Brand */}
-          <div>
+        <div className="w-14 h-[3px] bg-signal mb-10" aria-hidden="true" />
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-12">
+          {/* Brand Column */}
+          <div className="md:col-span-5">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 mb-4 group"
+              className="inline-flex items-center gap-3 mb-5 group"
             >
               <Image
                 src="/images/logo-sv-header.png"
@@ -36,28 +40,33 @@ export default function Footer() {
                 height={53}
                 className="h-12 w-auto"
               />
-              <span className="font-display font-bold text-lg tracking-widest text-sand-200 uppercase group-hover:text-earth-300 transition-colors">
-                {BUSINESS.name.toUpperCase()}
-              </span>
+              <div>
+                <span className="block font-display font-bold text-2xl tracking-[0.18em] text-chalk uppercase group-hover:text-champagne transition-colors leading-none">
+                  {BUSINESS.name.toUpperCase()}
+                </span>
+                <span className="block font-mono text-[10px] tracking-[0.2em] text-champagne uppercase mt-1">
+                  Class B Vans · 4x4 Expedition Rigs
+                </span>
+              </div>
             </Link>
-            <p className="text-sand-400 text-sm leading-relaxed mb-3">
-              Independent Class B camper and adventure van guidance built on
-              manufacturer-verified specifications—written by{" "}
+            <p className="text-chalk/75 text-sm leading-relaxed mb-4 max-w-md">
+              Independent Class B camper van and compact 4x4 expedition guidance
+              built on manufacturer-verified specifications—written by{" "}
               {BUSINESS.founder.name} in {BUSINESS.address.display} from real
               ownership of a {BUSINESS.founder.vanOwned}.
             </p>
-            <p className="text-xs text-sand-500">
+            <p className="text-xs text-chalk/60">
               Questions or spec updates?{" "}
               <Link
                 href="/contact"
-                className="text-earth-400 underline hover:text-earth-300"
+                className="text-champagne underline underline-offset-2 hover:text-chalk"
               >
                 Send a note
               </Link>{" "}
               or email{" "}
               <a
                 href={`mailto:${BUSINESS.email}`}
-                className="text-earth-400 underline hover:text-earth-300"
+                className="text-champagne underline underline-offset-2 hover:text-chalk"
               >
                 {BUSINESS.email}
               </a>
@@ -66,16 +75,16 @@ export default function Footer() {
           </div>
 
           {/* Navigate */}
-          <div>
-            <h3 className="font-display font-bold text-xs tracking-widest uppercase text-earth-400 mb-4">
-              Navigate
+          <div className="md:col-span-4">
+            <h3 className="font-mono font-semibold text-[11px] tracking-[0.22em] uppercase text-champagne mb-4">
+              01 // Navigate
             </h3>
-            <ul className="space-y-2">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2">
               {NAVIGATE_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sand-300 hover:text-earth-300 text-sm transition-colors"
+                    className="text-chalk/80 hover:text-champagne text-sm transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -85,16 +94,16 @@ export default function Footer() {
           </div>
 
           {/* Topics — real filtered /blog?category=... links */}
-          <div>
-            <h3 className="font-display font-bold text-xs tracking-widest uppercase text-earth-400 mb-4">
-              Topics
+          <div className="md:col-span-3">
+            <h3 className="font-mono font-semibold text-[11px] tracking-[0.22em] uppercase text-champagne mb-4">
+              02 // Field Topics
             </h3>
             <ul className="space-y-2">
               {BUSINESS.footerTopics.map((topic) => (
                 <li key={topic.href}>
                   <Link
                     href={topic.href}
-                    className="text-sand-300 hover:text-earth-300 text-sm transition-colors"
+                    className="text-chalk/80 hover:text-champagne text-sm transition-colors"
                   >
                     {topic.label}
                   </Link>
@@ -104,21 +113,21 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-charcoal-700 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sand-400 text-xs tracking-wide">
+        <div className="border-t border-white/14 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="font-mono text-chalk/60 text-xs tracking-wide">
             &copy; {new Date().getFullYear()} {BUSINESS.name}. All rights
             reserved.
           </p>
-          <p className="text-sand-400 text-xs">
-            Manufacturer-verified specs · Zero sponsored rankings.
+          <p className="font-mono text-chalk/60 text-xs uppercase tracking-wider">
+            Manufacturer-verified specs · Zero sponsored rankings
           </p>
-          <p className="text-sand-400 text-xs">
+          <p className="text-chalk/65 text-xs">
             {BUSINESS.credit.prefix}{" "}
             <a
               href={BUSINESS.credit.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-2 hover:text-sand-200"
+              className="text-champagne underline underline-offset-2 hover:text-chalk"
             >
               {BUSINESS.credit.name}
             </a>

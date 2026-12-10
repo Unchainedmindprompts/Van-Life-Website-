@@ -1,8 +1,34 @@
 import type { Metadata } from "next";
+import {
+  Barlow_Condensed,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import { BUSINESS, ORIGIN } from "@/lib/business";
 import "./globals.css";
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-barlow-condensed",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta-sans",
+  display: "swap",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(ORIGIN),
@@ -18,6 +44,7 @@ export const metadata: Metadata = {
     "compare Class B vans",
     "Mercedes Sprinter AWD camper van",
     "Ram ProMaster camper van",
+    "4x4 Class C RV",
     "Winnebago Revel",
     "Storyteller Overland MODE",
     "Sportsmobile Sprinter",
@@ -37,8 +64,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="antialiased bg-charcoal-900 text-sand-200 min-h-screen flex flex-col">
+    <html
+      lang="en"
+      className={`${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
+    >
+      <body className="antialiased bg-basalt-deep text-chalk min-h-screen flex flex-col">
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />
