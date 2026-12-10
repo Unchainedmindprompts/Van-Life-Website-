@@ -19,10 +19,10 @@ function getStatusBadge(subject: VanListing): {
 } {
   if (subject.status === "reference-preview") {
     return {
-      label: "LIVE FORMAT PREVIEW · NOT FOR SALE",
-      bg: "#2b2117",
-      border: "#c2854c",
-      color: "#f5efe6",
+      label: "SAMPLE DOSSIER PREVIEW · NOT FOR SALE",
+      bg: "#1b2328",
+      border: "#D95D24",
+      color: "#F4F0E8",
     };
   }
   if (subject.listingMode === "build-slot") {
@@ -161,11 +161,11 @@ export async function GET(
           justifyContent: "space-between",
           width: "1200px",
           height: "1200px",
-          backgroundColor: "#141413",
-          color: "#f5efe6",
+          backgroundColor: "#0F1417",
+          color: "#F4F0E8",
           padding: "46px 50px",
           fontFamily: "sans-serif",
-          border: "8px solid #252320",
+          border: "8px solid #1C252B",
         }}
       >
         {/* Top Header Bar */}
@@ -195,8 +195,8 @@ export async function GET(
                 width: "44px",
                 height: "44px",
                 borderRadius: "8px",
-                backgroundColor: "#c2854c",
-                color: "#141413",
+                backgroundColor: "#D95D24",
+                color: "#F4F0E8",
                 fontWeight: 900,
                 fontSize: "20px",
                 letterSpacing: "1px",
@@ -225,10 +225,10 @@ export async function GET(
                   fontSize: "13px",
                   fontWeight: 700,
                   letterSpacing: "2px",
-                  color: "#c2854c",
+                  color: "#E5D4B3",
                 }}
               >
-                VERIFIED CAMPER VAN SPEC SHEET
+                VERIFIED DIGITAL BUILD SHEET
               </span>
             </div>
           </div>
@@ -441,9 +441,9 @@ export async function GET(
                     flexDirection: "column",
                     justifyContent: "space-between",
                     flex: 1,
-                    backgroundColor: "#1c1b18",
-                    border: "2px solid #2f2b26",
-                    borderRadius: "16px",
+                    backgroundColor: "#161D21",
+                    border: "2px solid #26323A",
+                    borderRadius: "12px",
                     padding: "22px 24px",
                   }}
                 >
@@ -459,7 +459,7 @@ export async function GET(
                         fontSize: "13px",
                         fontWeight: 800,
                         letterSpacing: "2px",
-                        color: "#c2854c",
+                        color: "#E5D4B3",
                       }}
                     >
                       {cell.eyebrow}
@@ -491,7 +491,7 @@ export async function GET(
           ))}
         </div>
 
-        {/* High-Impact Bottom Callout Banner for FB Marketplace Swipers */}
+        {/* Authoritative Bottom Dossier Verification Strip */}
         <div
           style={{
             display: "flex",
@@ -500,9 +500,9 @@ export async function GET(
             justifyContent: "space-between",
             marginTop: "22px",
             padding: "22px 28px",
-            borderRadius: "16px",
-            backgroundColor: "#c2854c",
-            color: "#141413",
+            borderRadius: "12px",
+            backgroundColor: "#D95D24",
+            color: "#F4F0E8",
           }}
         >
           <div
@@ -517,19 +517,20 @@ export async function GET(
                 fontSize: "13px",
                 fontWeight: 800,
                 letterSpacing: "2px",
-                color: "#291a0c",
+                color: "#F4F0E8",
+                opacity: 0.9,
               }}
             >
-              SWIPING ON FACEBOOK MARKETPLACE?
+              INDEPENDENT FACTORY-BENCHMARKED DOSSIER
             </span>
             <span
               style={{
                 fontSize: "21px",
                 fontWeight: 900,
-                color: "#141413",
+                color: "#FFFFFF",
               }}
             >
-              FULL 4K GALLERY &amp; SIDE-BY-SIDE RIVAL COMPARISON &rarr;
+              FULL VERIFIED BUILD SHEET &amp; RIVAL COMPARISON &rarr;
             </span>
           </div>
 
@@ -538,9 +539,9 @@ export async function GET(
               display: "flex",
               alignItems: "center",
               padding: "12px 22px",
-              borderRadius: "10px",
-              backgroundColor: "#141413",
-              color: "#f5efe6",
+              borderRadius: "8px",
+              backgroundColor: "#0F1417",
+              color: "#F4F0E8",
               fontSize: "23px",
               fontWeight: 900,
               letterSpacing: "0.5px",

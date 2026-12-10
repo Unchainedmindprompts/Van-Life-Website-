@@ -21,9 +21,9 @@ const HERO_ALT =
 
 export const metadata: Metadata = buildPageMetadata({
   title:
-    "List a Class B Van or Custom Builder Slot (Free 1200×1200 FB Spec Card) | Starry Van",
+    "List a Class B Camper Van, 4x4 Rig or Custom Build Slot | Starry Van",
   description:
-    "Founding partner onboarding for RV dealers, floor salespeople, custom van builders, and private Class B owners. Every verified StarryVan listing includes an auto-generated 1200×1200 Facebook Marketplace Photo #2 Spec Sheet PNG.",
+    "Founding partner onboarding for RV dealers, custom van builders, and private Class B & 4x4 owners. Reach high-intent shoppers with independent factory-benchmarked spec dossiers and direct buyer inquiry routing.",
   path: "/sell",
   image:
     "/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test-og-1200x630.jpg",
@@ -42,12 +42,12 @@ export const metadata: Metadata = buildPageMetadata({
 const PARTNER_TRACKS = [
   {
     index: "01",
-    eyebrow: "Track A · RV Dealers & Salespeople",
-    title: "Turn Facebook Marketplace Swipes Into Qualified Buyer Calls",
+    eyebrow: "Track A · RV Dealers & Sales Teams",
+    title: "Reach Qualified Six-Figure Buyers Already Comparing Your Lineup",
     points: [
-      "Meta strips clickable links and forces $200k Class B coaches into passenger-car dropdowns—hiding lithium kWh, roof height, and winter plumbing.",
-      "Every StarryVan listing generates a 1200×1200 Photo #2 Spec Card PNG stamped with StarryVan.com/v/code so serious buyers pull the full 4K gallery and rival comparison.",
-      "Highlight challenger advantages (like 16.8 kWh 51V lithium or heated tanks) side-by-side against mainstream nameplates.",
+      "Put in-stock Sprinter, Transit, ProMaster, and 4x4 units directly in front of nationwide shoppers using our 27-model spec comparison engine and 11-question rig matcher.",
+      "Highlight real engineering advantages—like 16.8 kWh 51V lithium, 48V second alternators, and heated tanks—side-by-side against rival nameplates.",
+      "Receive structured buyer inquiries (budget, timeline, financing/cash status) directly to your sales desk with zero lead-broker resale.",
     ],
   },
   {
@@ -85,7 +85,7 @@ export default function SellPage() {
       url: pageUrl,
       name: "List a Class B Camper Van or Custom Builder Slot | Starry Van",
       description:
-        "Founding partner onboarding for RV dealers, custom van builders, and private Class B owners, featuring a live 1200×1200 Facebook Marketplace Spec-Card preview.",
+        "Founding partner onboarding for RV dealers, custom van builders, and private Class B & 4x4 owners with factory-benchmarked spec dossiers.",
       isPartOf: websiteRef,
       primaryImageOfPage: {
         "@type": "ImageObject",
@@ -125,22 +125,22 @@ export default function SellPage() {
         parentCrumb={{ label: "Vans For Sale", href: "/for-sale" }}
         breadcrumbLabel="List a Van or Build Slot"
         eyebrow={`01 // Founding Partner Onboarding · ${BUSINESS.address.display}`}
-        title="Give Every Rig Listing The Spec Sheet Serious Buyers Demand."
+        title="Put Your Rigs & Build Slots In Front Of Serious Overland Buyers."
         subtitle={
           <p>
             We are onboarding founding Pacific Northwest &amp; Western RV
-            dealers, custom van builders, and private owners—pairing a verified{" "}
+            dealers, custom van builders, and private owners—pairing qualified{" "}
             <Link
               href="/for-sale"
               className="text-champagne underline hover:text-chalk font-semibold"
             >
               /for-sale
             </Link>{" "}
-            dossier with an instant{" "}
+            placement with{" "}
             <strong className="text-chalk">
-              1200×1200 Facebook Marketplace Photo #2 Spec Card
-            </strong>
-            .
+              independent factory-benchmarked spec verification
+            </strong>{" "}
+            and direct buyer inquiry routing.
           </p>
         }
         imageSrc="/images/garage-fit-test/sprinter-170-ext-inside-35ft-heated-shop.webp"
@@ -160,7 +160,7 @@ export default function SellPage() {
             href="#live-listing-preview"
             className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep/80 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm transition-colors backdrop-blur-xs"
           >
-            Inspect Live Photo #2 Spec-Card Preview
+            Inspect Sample Verified Dossier
           </a>
         </div>
       </PageHeroBanner>
@@ -229,7 +229,7 @@ export default function SellPage() {
           </div>
 
           <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-chalk leading-[0.95] mb-3">
-            See What Your Listing &amp; Facebook Photo #2 Spec Card Look Like.
+            See What A Verified StarryVan Listing Dossier Looks Like.
           </h2>
           <p className="text-chalk/80 text-sm md:text-base max-w-3xl leading-relaxed mb-10">
             Shown below using founder {BUSINESS.founder.name}&apos;s real{" "}
@@ -240,8 +240,8 @@ export default function SellPage() {
             >
               tape-measured Dec 1, 2026 inside 12-ft RV shop bays
             </Link>
-            ). Every real turnkey van or builder slot receives this exact dual
-            package.
+            ). Every approved rig or builder slot gets a dedicated dossier page
+            plus a downloadable digital build sheet you can share anywhere.
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -320,17 +320,17 @@ export default function SellPage() {
               <div className="p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-champagne">
-                    Auto-Generated 1200×1200 PNG
+                    Verified Digital Build Sheet
                   </p>
                   <span className="font-mono text-[11px] text-chalk/65">
-                    Photo #2 Card
+                    Included Toolkit Asset
                   </span>
                 </div>
 
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/api/spec-card/demo"
-                  alt="Auto-generated 1200x1200 StarryVan Facebook Marketplace Spec Sheet Card preview for Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile"
+                  src="/api/spec-card/demo?v=2"
+                  alt="StarryVan Verified Digital Build Sheet preview for Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile"
                   width={1200}
                   height={1200}
                   loading="eager"
@@ -341,10 +341,10 @@ export default function SellPage() {
                 <div className="space-y-3">
                   <a
                     href="/api/spec-card/demo?download=1"
-                    download="starryvan-spec-card-demo.png"
+                    download="starryvan-build-sheet-demo.png"
                     className="block w-full text-center px-5 py-3.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
                   >
-                    Download 1200×1200 Facebook Spec Card (PNG) &darr;
+                    Download Sample Digital Build Sheet (PNG) &darr;
                   </a>
                   <div className="flex justify-center">
                     <CopyMarketplaceTextButton copyText={demoFbCopy} />
@@ -374,9 +374,9 @@ export default function SellPage() {
             </h2>
             <p className="text-ink-muted text-sm md:text-base leading-relaxed">
               Complete what you have on hand—Mark verifies factory baselines
-              from our primary ledger, builds your{" "}
-              <strong className="text-ink">1200×1200 Spec Card</strong>, and
-              emails a proof link before publishing.
+              from our primary ledger, prepares your{" "}
+              <strong className="text-ink">Verified Listing Dossier</strong>,
+              and emails a proof link before anything goes live.
             </p>
           </div>
 

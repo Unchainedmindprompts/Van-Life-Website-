@@ -146,7 +146,7 @@ function nextStepFooter(): string {
     "## Next Steps & Agent Discovery",
     `- **Verified Class B Vans For Sale & Spec Checker:** [${ORIGIN}/for-sale](${ORIGIN}/for-sale)`,
     `- **Pacific Northwest Custom Van Builders & Outfitters:** [${ORIGIN}/builders](${ORIGIN}/builders)`,
-    `- **List a Van or Builder Slot (1200×1200 Spec Card):** [${ORIGIN}/sell](${ORIGIN}/sell)`,
+    `- **List a Van or Custom Build Slot:** [${ORIGIN}/sell](${ORIGIN}/sell)`,
     `- **Interactive Side-by-Side Spec Engine:** [${ORIGIN}/compare](${ORIGIN}/compare) (supports \`?vans=slugA,slugB[,slugC]\`)`,
     `- **11-Question Class B & 4x4 Crossover Match Quiz:** [${ORIGIN}/find-my-van](${ORIGIN}/find-my-van)`,
     `- **${MODEL_COUNT}-Model Class B & 4x4 Crossover Market Index:** [${ORIGIN}/market](${ORIGIN}/market)`,
@@ -810,9 +810,9 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
       body: frontmatter(
         {
           title:
-            "List a Class B Van or Custom Builder Slot (Free 1200×1200 FB Spec Card) | Starry Van",
+            "List a Class B Camper Van, 4x4 Rig or Custom Build Slot | Starry Van",
           description:
-            "Founding partner onboarding for RV dealers, floor salespeople, custom van builders, and private Class B owners with auto-generated 1200×1200 Facebook Marketplace Photo #2 Spec Cards.",
+            "Founding partner onboarding for RV dealers, custom van builders, and private Class B & 4x4 owners with independent factory-benchmarked spec dossiers and direct buyer inquiry routing.",
           canonical: `${ORIGIN}/sell`,
         },
         [
@@ -821,14 +821,14 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           `Founding Stage 1 onboarding is open for Pacific Northwest & Western RV dealers, custom van builders, and private owners, managed personally by ${BUSINESS.founder.name} in ${BUSINESS.address.display}.`,
           "",
           "## Three Founding Partner Tracks",
-          "1. **RV Dealers & Floor Salespeople:** Pair every Facebook Marketplace camper-van post with an auto-generated `1200×1200` Photo #2 Spec Card PNG and a short `StarryVan.com/v/code` redirect to your 4K gallery and rival comparison.",
-          "2. **Custom Van Builders & Upfitters:** List both completed turnkey spec vans and open 2026/2027 Sprinter, Transit, and ProMaster production slots with normalized `kWh` battery specs.",
+          "1. **RV Dealers & Sales Teams:** Put in-stock Sprinter, Transit, ProMaster, and 4x4 units directly in front of high-intent shoppers comparing models on StarryVan, with structured buyer inquiries routed straight to your team.",
+          "2. **Custom Van Builders & Upfitters:** List both completed turnkey spec vans and open 2026/2027 Sprinter, Transit, ProMaster, and 4x4 truck production slots with normalized `kWh` battery specs.",
           "3. **Private Class B & Sportsmobile Owners:** Present verified factory baselines, suspension/battery upgrades, and winter storage records cleanly to serious buyers.",
           "",
           "## Live Reference Showcase (Not For Sale)",
           `- **Reference Vehicle:** ${demo.title} (${demo.priceLabel})`,
           `- **Measured Specs:** ${demo.exteriorLengthDisplay} · ${demo.garageDoorFit} · ${demo.chassisPlatform} ${demo.wheelbaseInches}" EXT · ${demo.drivetrain}`,
-          `- **Live 1200×1200 Spec Card PNG Preview:** [${ORIGIN}/api/spec-card/demo](${ORIGIN}/api/spec-card/demo)`,
+          `- **Verified Digital Build Sheet Preview:** [${ORIGIN}/api/spec-card/demo](${ORIGIN}/api/spec-card/demo)`,
           `- **Short Redirect Demo:** \`${ORIGIN}/v/demo\` -> \`${ORIGIN}/sell#live-listing-preview\``,
           "",
           "## Submit a Listing",

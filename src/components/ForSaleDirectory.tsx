@@ -718,9 +718,9 @@ export default function ForSaleDirectory({
                 Have A Rig, Dealer Unit, Or Open Build Slot?
               </h3>
               <p className="text-chalk/80 text-sm leading-relaxed mb-5">
-                Every founding StarryVan listing pairs a verified spec sheet
-                with tools built for Facebook Marketplace and high-intent
-                overland shoppers:
+                Put turnkey inventory and upcoming production slots directly in
+                front of serious Class B &amp; 4x4 buyers actively comparing
+                rigs on StarryVan—zero RV Trader junk leads:
               </p>
               <ul className="space-y-3.5 text-sm text-chalk/85 mb-6">
                 <li className="flex gap-3">
@@ -729,13 +729,11 @@ export default function ForSaleDirectory({
                   </span>
                   <span>
                     <strong className="text-chalk">
-                      1-Click 1200×1200 Photo #2 Spec Card:
+                      High-Intent Buyer Traffic ($0 Founding Placement):
                     </strong>{" "}
-                    Auto-generated PNG built for Facebook Marketplace with your{" "}
-                    <span className="font-mono text-champagne">
-                      StarryVan.com/v/code
-                    </span>{" "}
-                    short link.
+                    Reach shoppers coming straight from our 27-model comparison
+                    engine, payload calculator, and 11-question rig matcher—with
+                    zero classified listing fees or lead-broker resale.
                   </span>
                 </li>
                 <li className="flex gap-3">
@@ -744,10 +742,11 @@ export default function ForSaleDirectory({
                   </span>
                   <span>
                     <strong className="text-chalk">
-                      Auto-Attached Manufacturer Ledger:
+                      Independent Third-Party Spec &amp; Price Proof:
                     </strong>{" "}
-                    Benchmark your unit&apos;s lithium, suspension, and price
-                    against verified factory baselines.
+                    Benchmark your unit&apos;s lithium kWh, 4-season plumbing,
+                    and Agile/Van Compass upgrades side-by-side against factory
+                    MSRPs so buyers immediately trust the value.
                   </span>
                 </li>
                 <li className="flex gap-3">
@@ -756,10 +755,11 @@ export default function ForSaleDirectory({
                   </span>
                   <span>
                     <strong className="text-chalk">
-                      Open Build-Slot Support:
+                      Built for Lot Inventory &amp; Open Build Slots:
                     </strong>{" "}
-                    List upcoming 2026/2027 Sprinter, Transit, ProMaster, and
-                    4x4 truck slots alongside turnkey rigs.
+                    List sitting dealer/private vans or upcoming 2026/2027
+                    Sprinter, Transit, ProMaster, and 4x4 build slots, with
+                    qualified buyer inquiries routed directly to your team.
                   </span>
                 </li>
               </ul>
@@ -775,7 +775,7 @@ export default function ForSaleDirectory({
                   href="/sell#live-listing-preview"
                   className="block w-full text-center px-5 py-3 font-display font-bold text-xs tracking-[0.16em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-white/20 text-chalk rounded-sm transition-colors"
                 >
-                  See Live 1200×1200 Spec-Card Demo
+                  See Sample Verified Listing Dossier
                 </Link>
               </div>
             </div>
