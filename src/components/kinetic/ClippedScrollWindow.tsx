@@ -40,7 +40,7 @@ export default function ClippedScrollWindow({
           alt={imageAlt}
           fill
           sizes="(min-width: 1024px) 165vw, 100vw"
-          quality={96}
+          quality={97}
           className="object-cover"
           style={{ objectPosition }}
         />

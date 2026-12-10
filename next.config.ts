@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/webp"],
     minimumCacheTTL: 86400,
-    qualities: [75, 80, 85, 90, 95, 96],
+    qualities: [75, 80, 85, 90, 95, 96, 97],
   },
   async redirects() {
     return [
