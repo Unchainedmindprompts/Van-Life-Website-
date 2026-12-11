@@ -22,15 +22,19 @@ import {
 } from "@/lib/buyer-garage";
 import { validateInquiry } from "@/lib/inquiry-validation";
 import { getListingBySlug } from "@/lib/listings";
+import {
+  clearCapturedInstallPrompt,
+  type DeferredPwaPromptEvent,
+  getCapturedInstallPrompt,
+  initGlobalPwaInstallCapture,
+  isPwaRunningStandalone,
+  PWA_STATE_EVENT,
+} from "@/lib/pwa-install";
+import { buildQrSvgPath, generateQrMatrix } from "@/lib/qr-svg";
 import { getVerifiedTelemetry } from "@/lib/spec-telemetry";
 import { useBuyerGarage } from "@/lib/use-buyer-garage";
 import { formatVanName, vans } from "@/lib/vans";
 import { getWeb3FormsKey, submitWeb3Forms } from "@/lib/web3forms";
-
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
-}
 
 type AppMainTab = "board" | "notes" | "alerts";
 type BoardFilterChip = "all" | "rigs" | "kits" | "pins";
@@ -166,10 +170,12 @@ export default function GarageBuildBoard({
 
   // Install / Share / Toast state
   const [deferredInstallPrompt, setDeferredInstallPrompt] =
-    useState<BeforeInstallPromptEvent | null>(null);
+    useState<DeferredPwaPromptEvent | null>(null);
   const [showInstallSheet, setShowInstallSheet] = useState(false);
   const [installPlatform, setInstallPlatform] =
     useState<InstallGuidePlatform>("ios");
+  const [isMacDesktop, setIsMacDesktop] = useState(false);
+  const [macShortcutDownloaded, setMacShortcutDownloaded] = useState(false);
   const [appInstalled, setAppInstalled] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
   const [botCopied, setBotCopied] = useState(false);
@@ -201,23 +207,27 @@ export default function GarageBuildBoard({
 
   const handledSearchRef = useRef<string>("");
 
-  // Register PWA service worker, detect device platform, and switch to Alerts tab if #deal-radar
+  // Register PWA service worker, sync early captured install prompt, detect device platform, and watch #deal-radar
   useEffect(() => {
     if (typeof window === "undefined") return;
-    setInstallPlatform(detectPlatform());
+    initGlobalPwaInstallCapture();
 
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => undefined);
-    }
-    const navWithStandalone = window.navigator as Navigator & {
-      standalone?: boolean;
+    const detected = detectPlatform();
+    setInstallPlatform(detected);
+    setIsMacDesktop(
+      detected === "desktop" &&
+        /Macintosh|Mac OS X/i.test(window.navigator.userAgent || "")
+    );
+
+    const syncPwaState = () => {
+      const prompt = getCapturedInstallPrompt();
+      setDeferredInstallPrompt(prompt);
+      if (isPwaRunningStandalone()) {
+        setAppInstalled(true);
+        setShowInstallSheet(false);
+      }
     };
-    if (
-      window.matchMedia?.("(display-mode: standalone)").matches ||
-      navWithStandalone.standalone === true
-    ) {
-      setAppInstalled(true);
-    }
+    syncPwaState();
 
     const syncHash = () => {
       if (window.location.hash === "#deal-radar") {
@@ -226,23 +236,11 @@ export default function GarageBuildBoard({
     };
     syncHash();
 
-    const onBeforeInstall = (e: Event) => {
-      e.preventDefault();
-      setDeferredInstallPrompt(e as BeforeInstallPromptEvent);
-    };
-    const onInstalled = () => {
-      setAppInstalled(true);
-      setDeferredInstallPrompt(null);
-      setShowInstallSheet(false);
-    };
-
     window.addEventListener("hashchange", syncHash);
-    window.addEventListener("beforeinstallprompt", onBeforeInstall);
-    window.addEventListener("appinstalled", onInstalled);
+    window.addEventListener(PWA_STATE_EVENT, syncPwaState);
     return () => {
       window.removeEventListener("hashchange", syncHash);
-      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
-      window.removeEventListener("appinstalled", onInstalled);
+      window.removeEventListener(PWA_STATE_EVENT, syncPwaState);
     };
   }, []);
 
@@ -306,17 +304,51 @@ export default function GarageBuildBoard({
   }, [addGaragePin, applyIncomingAction]);
 
   async function handleDownloadAppClick() {
-    if (deferredInstallPrompt) {
-      await deferredInstallPrompt.prompt();
-      const choice = await deferredInstallPrompt.userChoice;
-      if (choice.outcome === "accepted") {
-        setAppInstalled(true);
+    const promptEvent = deferredInstallPrompt ?? getCapturedInstallPrompt();
+    if (promptEvent) {
+      try {
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        clearCapturedInstallPrompt();
+        setDeferredInstallPrompt(null);
+        if (choice.outcome === "accepted") {
+          setAppInstalled(true);
+          return;
+        }
+        return;
+      } catch {
+        clearCapturedInstallPrompt();
+        setDeferredInstallPrompt(null);
       }
-      setDeferredInstallPrompt(null);
-      return;
     }
+    setMacShortcutDownloaded(false);
     setInstallPlatform(detectPlatform());
     setShowInstallSheet(true);
+  }
+
+  function handleDownloadDesktopShortcut() {
+    const targetUrl = getBoardShareUrl() || `${ORIGIN}/garage`;
+    const isMac = /Macintosh|Mac OS X/i.test(
+      typeof navigator !== "undefined" ? navigator.userAgent : ""
+    );
+    const content = isMac
+      ? `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0">\n<dict>\n\t<key>URL</key>\n\t<string>${targetUrl.replace(/&/g, "&amp;")}</string>\n</dict>\n</plist>\n`
+      : `[InternetShortcut]\r\nURL=${targetUrl}\r\n`;
+    const filename = isMac
+      ? "StarryVan Garage.webloc"
+      : "StarryVan Garage.url";
+    const mime = isMac ? "application/x-plist" : "application/internet-shortcut";
+
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    setMacShortcutDownloaded(true);
   }
 
   async function handleShareBoard() {
@@ -578,6 +610,13 @@ export default function GarageBuildBoard({
       setRadarStatus("done");
     }
   }
+
+  const phoneQrSvg = useMemo(() => {
+    const candidate = getBoardShareUrl();
+    const qrTarget =
+      candidate && candidate.length <= 96 ? candidate : `${ORIGIN}/garage`;
+    return buildQrSvgPath(generateQrMatrix(qrTarget), 2);
+  }, [getBoardShareUrl]);
 
   const compareHref =
     savedModels.length >= 2
@@ -1249,7 +1288,7 @@ export default function GarageBuildBoard({
                         key={noteKey}
                         className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-sm flex flex-col"
                       >
-                        <div className="relative border-b border-ink/12">
+                        <div className="border-b border-ink/12">
                           <Link
                             href={`/models/${van.id}`}
                             className="block overflow-hidden"
@@ -1260,32 +1299,34 @@ export default function GarageBuildBoard({
                               aspect="16/10"
                             />
                           </Link>
-
-                          {fit && (
-                            <span
-                              className={`absolute top-2.5 left-2.5 font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 border rounded-xs shadow-sm ${fitBadgeClasses(
-                                fit.tier
-                              )}`}
-                            >
-                              {shortFitLabel(fit.tier)}
-                            </span>
-                          )}
-
-                          <button
-                            type="button"
-                            onClick={() => toggleSavedModel(van.id)}
-                            aria-label={`Remove ${formatVanName(van.maker, van.name)}`}
-                            className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-basalt-deep/85 hover:bg-signal text-chalk text-xs font-mono flex items-center justify-center border border-white/20 cursor-pointer print:hidden"
-                          >
-                            &#10005;
-                          </button>
                         </div>
 
                         <div className="p-4 flex flex-col flex-1 justify-between gap-3">
                           <div>
-                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-signal-ink">
-                              Camper Van · {van.drive}
-                            </span>
+                            <div className="flex items-center justify-between gap-2 mb-1">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-signal-ink">
+                                  Camper Van · {van.drive}
+                                </span>
+                                {fit && (
+                                  <span
+                                    className={`font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border rounded-xs ${fitBadgeClasses(
+                                      fit.tier
+                                    )}`}
+                                  >
+                                    {shortFitLabel(fit.tier)}
+                                  </span>
+                                )}
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => toggleSavedModel(van.id)}
+                                aria-label={`Remove ${formatVanName(van.maker, van.name)}`}
+                                className="font-mono text-[11px] text-ink-muted hover:text-signal-ink underline cursor-pointer shrink-0 print:hidden"
+                              >
+                                Remove
+                              </button>
+                            </div>
                             <Link
                               href={`/models/${van.id}`}
                               className="block font-display font-extrabold uppercase text-xl text-ink hover:text-signal-ink leading-tight mt-0.5"
@@ -2011,7 +2052,7 @@ export default function GarageBuildBoard({
       )}
 
       {/* ═══════════════════════════════════════════════════════════════════
-          STEP-BY-STEP VISUAL PHONE DOWNLOAD MODAL (iPhone / Android / Mac)
+          STEP-BY-STEP VISUAL MAC / PHONE DOWNLOAD MODAL
          ═══════════════════════════════════════════════════════════════════ */}
       {showInstallSheet && (
         <div
@@ -2023,17 +2064,21 @@ export default function GarageBuildBoard({
             aria-modal="true"
             aria-label="How to install the free StarryVan Garage App"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-basalt-deep text-chalk border border-white/20 rounded-sm shadow-2xl overflow-hidden"
+            className="w-full max-w-lg bg-basalt-deep text-chalk border border-white/20 rounded-sm shadow-2xl overflow-hidden"
           >
             <div className="h-[3px] w-full bg-signal" />
             <div className="p-5 sm:p-6 space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-champagne">
-                    Free · No App Store Login Needed
+                    Free · No App Store Or Login Needed
                   </span>
                   <h2 className="font-display font-extrabold uppercase text-2xl text-chalk leading-tight mt-0.5">
-                    Put StarryVan On Your Phone
+                    {installPlatform === "desktop"
+                      ? isMacDesktop
+                        ? "Install StarryVan On Your Mac"
+                        : "Install StarryVan On Your Computer"
+                      : "Put StarryVan On Your Phone"}
                   </h2>
                 </div>
                 <button
@@ -2046,13 +2091,16 @@ export default function GarageBuildBoard({
                 </button>
               </div>
 
-              {/* Device Tabs (Auto-selects iPhone on iOS!) */}
+              {/* Device Tabs (Auto-selects Mac / Computer on desktop, iPhone on iOS!) */}
               <div className="grid grid-cols-3 gap-1.5 bg-basalt p-1 rounded-sm border border-white/12">
                 {(
                   [
+                    {
+                      id: "desktop",
+                      label: isMacDesktop ? "MacBook / Mac" : "Computer",
+                    },
                     { id: "ios", label: "iPhone / iPad" },
                     { id: "android", label: "Android" },
-                    { id: "desktop", label: "Computer" },
                   ] as const
                 ).map((p) => (
                   <button
@@ -2070,11 +2118,105 @@ export default function GarageBuildBoard({
                 ))}
               </div>
 
+              {installPlatform === "desktop" && (
+                <div className="space-y-3.5 text-sm">
+                  {/* Option A: Mac Safari / Chrome Built-In Dock App */}
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-3.5 bg-basalt p-3.5 rounded-sm border border-white/12">
+                      <span className="w-10 h-10 rounded-sm bg-signal text-chalk font-display font-extrabold text-base flex items-center justify-center shrink-0">
+                        SV
+                      </span>
+                      <div>
+                        <strong className="text-chalk block">
+                          In Safari on Mac: Click File &rarr; &ldquo;Add to
+                          Dock…&rdquo;
+                        </strong>
+                        <span className="text-xs text-chalk/75">
+                          Or click Safari&rsquo;s Share icon in the top-right
+                          corner and choose{" "}
+                          <strong className="text-chalk">Add to Dock</strong> to
+                          run StarryVan as its own Mac app.
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3.5 bg-basalt p-3.5 rounded-sm border border-white/12">
+                      <span className="w-10 h-10 rounded-sm bg-basalt-deep border border-champagne/50 flex items-center justify-center shrink-0 text-champagne">
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          className="w-5 h-5"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12"
+                          />
+                        </svg>
+                      </span>
+                      <div>
+                        <strong className="text-chalk block">
+                          In Chrome / Edge: Click the Install icon in the
+                          address bar
+                        </strong>
+                        <span className="text-xs text-chalk/75">
+                          Look at the right end of your URL bar and click{" "}
+                          <strong className="text-chalk">Install</strong>.
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Option B: Instant 1-Click Mac Desktop Shortcut File + Phone QR Code */}
+                  <div className="bg-basalt p-4 rounded-sm border border-white/14 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div className="space-y-2 text-center sm:text-left">
+                      <p className="text-xs text-chalk/85 leading-snug">
+                        <strong className="text-champagne block uppercase font-mono text-[10px] tracking-wider mb-0.5">
+                          Or Grab A 1-Click Launcher / Scan To Phone
+                        </strong>
+                        Download a double-clickable shortcut straight to your
+                        Mac, or point your iPhone camera at the QR code.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={handleDownloadDesktopShortcut}
+                        className="px-4 py-2 text-xs font-display font-bold tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm cursor-pointer"
+                      >
+                        {macShortcutDownloaded
+                          ? "Shortcut Downloaded To Mac ✓"
+                          : isMacDesktop
+                            ? "Download Mac Shortcut (.webloc)"
+                            : "Download Desktop Shortcut"}
+                      </button>
+                    </div>
+
+                    <div className="bg-white p-2 rounded-xs shrink-0 border border-white/20">
+                      <svg
+                        viewBox={`0 0 ${phoneQrSvg.viewBoxSize} ${phoneQrSvg.viewBoxSize}`}
+                        width="88"
+                        height="88"
+                        role="img"
+                        aria-label="QR code to open StarryVan Garage on your phone"
+                      >
+                        <rect
+                          width={phoneQrSvg.viewBoxSize}
+                          height={phoneQrSvg.viewBoxSize}
+                          fill="#FFFFFF"
+                        />
+                        <path d={phoneQrSvg.pathD} fill="#0F1417" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {installPlatform === "ios" && (
                 <ol className="space-y-3 text-sm">
                   <li className="flex items-center gap-3.5 bg-basalt p-3.5 rounded-sm border border-white/12">
                     <span className="w-10 h-10 rounded-sm bg-basalt-deep border border-champagne/50 flex items-center justify-center shrink-0 text-champagne">
-                      {/* Exact iOS Share Icon */}
                       <svg
                         aria-hidden="true"
                         viewBox="0 0 24 24"
@@ -2102,7 +2244,6 @@ export default function GarageBuildBoard({
 
                   <li className="flex items-center gap-3.5 bg-basalt p-3.5 rounded-sm border border-white/12">
                     <span className="w-10 h-10 rounded-sm bg-basalt-deep border border-champagne/50 flex items-center justify-center shrink-0 text-champagne">
-                      {/* Exact Add to Home Screen Plus-in-Square Icon */}
                       <svg
                         aria-hidden="true"
                         viewBox="0 0 24 24"
@@ -2168,38 +2309,6 @@ export default function GarageBuildBoard({
                       <span className="text-xs text-chalk/75">
                         Bonus: You can also share links from other apps straight
                         into StarryVan!
-                      </span>
-                    </div>
-                  </li>
-                </ol>
-              )}
-
-              {installPlatform === "desktop" && (
-                <ol className="space-y-3 text-sm">
-                  <li className="flex items-center gap-3.5 bg-basalt p-3.5 rounded-sm border border-white/12">
-                    <span className="w-10 h-10 rounded-sm bg-basalt-deep border border-champagne/50 flex items-center justify-center shrink-0 text-champagne font-mono font-bold">
-                      +
-                    </span>
-                    <div>
-                      <strong className="text-chalk block">
-                        Chrome / Edge: Click the Install icon in your address
-                        bar
-                      </strong>
-                      <span className="text-xs text-chalk/75">
-                        Look on the right side of the URL bar and click Install.
-                      </span>
-                    </div>
-                  </li>
-                  <li className="flex items-center gap-3.5 bg-basalt p-3.5 rounded-sm border border-white/12">
-                    <span className="w-10 h-10 rounded-sm bg-signal text-chalk font-display font-extrabold text-base flex items-center justify-center shrink-0">
-                      SV
-                    </span>
-                    <div>
-                      <strong className="text-chalk block">
-                        Mac Safari: File &rarr; Add to Dock
-                      </strong>
-                      <span className="text-xs text-chalk/75">
-                        Places StarryVan Garage right in your Mac Dock.
                       </span>
                     </div>
                   </li>

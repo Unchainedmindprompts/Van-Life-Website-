@@ -2,18 +2,24 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "StarryVan Garage — Free Camper Van & 4x4 Build App",
+    id: "/garage",
+    name: "StarryVan Garage",
     short_name: "StarryVan",
     description:
-      "Compare 27 manufacturer-verified Class B camper vans & 4x4 expedition rigs, save aftermarket wheels, suspension & lithium power kits, pin build links, and share your Builder Notebook—zero login or spam.",
+      "Save and compare verified Class B camper vans & 4x4 rigs, pin aftermarket wheels, suspension & lithium power kits, paste links from any website, and share notes with your spouse or builder.",
     start_url: "/garage",
     scope: "/",
     display: "standalone",
-    orientation: "portrait-primary",
     background_color: "#0F1417",
     theme_color: "#0F1417",
     categories: ["automotive", "travel", "lifestyle", "utilities"],
     icons: [
+      {
+        src: "/icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
       {
         src: "/logo.png",
         sizes: "512x512",
@@ -29,13 +35,13 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       {
-        name: "My Van Garage & Build Board",
+        name: "My Van Garage",
         short_name: "My Garage",
-        description: "Open your saved vans, parts, pinned links, and Builder Notebook",
+        description: "Open your saved vans, parts, links, and notes",
         url: "/garage",
       },
       {
-        name: "Compare 27 Verified Rigs",
+        name: "Compare 27 Verified Vans",
         short_name: "Compare",
         description: "Side-by-side Class B & 4x4 specification matrix",
         url: "/compare",
@@ -45,12 +51,6 @@ export default function manifest(): MetadataRoute.Manifest {
         short_name: "Find My Rig",
         description: "Match your crew, dog, chassis, and garage door height",
         url: "/find-my-van",
-      },
-      {
-        name: "Suspension, Power & Payload",
-        short_name: "Systems",
-        description: "Aftermarket suspension, 48V lithium, and OCCC payload calculators",
-        url: "/systems",
       },
     ],
     share_target: {

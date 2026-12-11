@@ -1,13 +1,14 @@
-// Minimal network-first Service Worker enabling 1-tap PWA Home Screen installation
-// and offline fallback at RV shows & backcountry trailheads without stale HTML caching.
-const CACHE_NAME = "starryvan-garage-v1";
-const PRECACHE_URLS = ["/garage", "/logo.png"];
+// Clean pass-through PWA Service Worker (v2):
+// Purges legacy v1 HTML caches immediately and never caches HTML or Next.js RSC payloads,
+// preventing stale hydration while enabling 1-click Chrome/Edge/Android/macOS PWA installation.
+const CACHE_NAME = "starryvan-garage-icons-v2";
+const ICON_URLS = ["/icon-192.png", "/logo.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) => cache.addAll(ICON_URLS))
       .catch(() => undefined)
   );
   self.skipWaiting();
@@ -33,22 +34,11 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/_next/")) {
-    return;
-  }
 
-  event.respondWith(
-    fetch(req)
-      .then((res) => {
-        if (res && res.status === 200 && url.pathname === "/garage") {
-          const clone = res.clone();
-          caches
-            .open(CACHE_NAME)
-            .then((cache) => cache.put(req, clone))
-            .catch(() => undefined);
-        }
-        return res;
-      })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match("/garage")))
-  );
+  // Strictly serve cached icons; let all HTML, RSC, and JS/CSS go straight to network/HTTP cache
+  if (ICON_URLS.includes(url.pathname)) {
+    event.respondWith(
+      caches.match(req).then((cached) => cached || fetch(req))
+    );
+  }
 });

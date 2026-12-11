@@ -29,6 +29,7 @@ import {
   readGarageStateForAgent,
   writeGarageStateForAgent,
 } from "@/lib/use-buyer-garage";
+import { initGlobalPwaInstallCapture } from "@/lib/pwa-install";
 import { formatVanName, vans } from "@/lib/vans";
 
 export interface WebMcpToolDefinition {
@@ -621,6 +622,7 @@ export default function WebMcpBridge() {
         },
       },
     ]);
+    initGlobalPwaInstallCapture();
   }, []);
 
   return null;
