@@ -213,11 +213,12 @@ export default function SellVanForm() {
           </p>
           <p className="text-chalk/80 text-sm leading-relaxed max-w-lg mx-auto">
             Thanks, {name.trim()}. Mark reviews every founding partner listing
-            personally in {BUSINESS.address.display}, verifies the 6-spec sheet,
+            personally in {BUSINESS.address.display}, prepares your{" "}
+            <strong className="text-chalk">30-Point Verified Dossier</strong>,
             and will send your live{" "}
             <strong className="text-chalk">/for-sale</strong> link +{" "}
             <strong className="text-chalk">
-              1200×1200 Facebook Spec Card PNG
+              Printable 8.5×11&Prime; Monroney Window Sticker (with QR code)
             </strong>{" "}
             to <strong className="text-champagne">{email.trim()}</strong>.
           </p>

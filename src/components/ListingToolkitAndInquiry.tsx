@@ -7,7 +7,7 @@ import { getWeb3FormsKey, submitWeb3Forms } from "@/lib/web3forms";
 
 export function CopyMarketplaceTextButton({
   copyText,
-  label = "Copy Ready-to-Paste Facebook Marketplace Description",
+  label = "Copy Plain-Text 30-Point Build Summary",
 }: {
   copyText: string;
   label?: string;
@@ -30,7 +30,7 @@ export function CopyMarketplaceTextButton({
       onClick={handleCopy}
       className="w-full sm:w-auto px-5 py-3 text-xs font-display font-bold tracking-[0.16em] uppercase bg-basalt hover:bg-basalt-mid border border-white/20 text-chalk rounded-sm transition-colors cursor-pointer"
     >
-      {copied ? "Facebook Post Text Copied ✓" : label}
+      {copied ? "30-Point Build Summary Copied ✓" : label}
     </button>
   );
 }

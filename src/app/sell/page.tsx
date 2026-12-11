@@ -4,6 +4,7 @@ import { BUSINESS, ORIGIN } from "@/lib/business";
 import {
   FOUNDER_REFERENCE_SHOWCASE,
   buildFacebookMarketplaceCopy,
+  buildListingSpecSections,
 } from "@/lib/listings";
 import {
   buildPageGraph,
@@ -32,8 +33,8 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: [
     "sell Class B camper van",
     "list custom camper van build slot",
-    "Facebook Marketplace camper van spec sheet",
-    "RV dealer Facebook Marketplace spec card",
+    "camper van Monroney window sticker",
+    "Class B camper van 30-point build sheet",
     "sell Sportsmobile Sprinter",
     "list Remote Vans Storyteller Revel",
   ],
@@ -76,6 +77,7 @@ export default function SellPage() {
   const pageUrl = `${ORIGIN}/sell`;
   const demo = FOUNDER_REFERENCE_SHOWCASE;
   const demoFbCopy = buildFacebookMarketplaceCopy(demo);
+  const demoSections = buildListingSpecSections(demo);
 
   // Strict schema rule: WebPage + BreadcrumbList ONLY (zero Offer/Vehicle schema for Not-For-Sale reference van)
   const jsonLd = buildPageGraph([
@@ -229,7 +231,7 @@ export default function SellPage() {
           </div>
 
           <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-chalk leading-[0.95] mb-3">
-            See What A Verified StarryVan Listing Dossier Looks Like.
+            See Our 30-Point Build Dossier &amp; 8.5&times;11&quot; Monroney Window Sticker.
           </h2>
           <p className="text-chalk/80 text-sm md:text-base max-w-3xl leading-relaxed mb-10">
             Shown below using founder {BUSINESS.founder.name}&apos;s real{" "}
@@ -240,12 +242,21 @@ export default function SellPage() {
             >
               measured firsthand Dec 1, 2026 inside 12-ft RV shop bays
             </Link>
-            ). Every approved rig or builder slot gets a dedicated dossier page
-            plus a downloadable digital build sheet you can share anywhere.
+            ). Real custom vans and 4x4 rigs have dozens of critical system
+            details—so every approved listing gets a structured{" "}
+            <strong className="text-chalk">
+              6-category, 30-point online build dossier
+            </strong>{" "}
+            plus a{" "}
+            <strong className="text-chalk">
+              1-page printable 8.5&times;11&quot; Monroney window sticker with QR
+              code
+            </strong>{" "}
+            for dealer lots, Overland Expo booths, and buyer packets.
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left: Real 4K Photo + Standardized 6-Spec Summary */}
+            {/* Left: Real 4K Photo + Complete 6-Category, 30-Point Build Sheet Dossier */}
             <div className="lg:col-span-7 bg-basalt border border-white/15 rounded-sm overflow-hidden shadow-2xl">
               <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -271,82 +282,90 @@ export default function SellPage() {
                 <h3 className="font-display font-extrabold uppercase text-3xl text-chalk mb-2">
                   {demo.title}
                 </h3>
-                <p className="text-sm text-chalk/80 leading-relaxed mb-5">
+                <p className="text-sm text-chalk/80 leading-relaxed mb-6">
                   {demo.summary}
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="bg-basalt-deep border border-white/12 rounded-xs p-3.5">
-                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne mb-1">
-                      Length &amp; Verified Shop Fit
-                    </span>
-                    <span className="text-chalk font-semibold">
-                      {demo.exteriorLengthDisplay} · {demo.garageDoorFit}
-                    </span>
-                  </div>
-                  <div className="bg-basalt-deep border border-white/12 rounded-xs p-3.5">
-                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne mb-1">
-                      Chassis &amp; Drivetrain
-                    </span>
-                    <span className="text-chalk font-semibold">
-                      {demo.chassisPlatform} {demo.wheelbaseInches}&quot; EXT ·{" "}
-                      {demo.drivetrain}
-                    </span>
-                  </div>
-                  <div className="bg-basalt-deep border border-white/12 rounded-xs p-3.5">
-                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne mb-1">
-                      Interior &amp; Sleeping
-                    </span>
-                    <span className="text-chalk font-semibold">
-                      {demo.interiorStandingHeightDisplay} · Sleeps{" "}
-                      {demo.sleeps}
-                    </span>
-                  </div>
-                  <div className="bg-basalt-deep border border-white/12 rounded-xs p-3.5">
-                    <span className="block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-champagne mb-1">
-                      Cold-Weather Envelope
-                    </span>
-                    <span className="text-chalk font-semibold">
-                      {demo.heatingSystem}
-                    </span>
-                  </div>
+                <div className="flex items-center justify-between gap-2 pb-2.5 mb-4 border-b border-white/14">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne">
+                    Structured 6-Category · 30-Point Build Dossier
+                  </span>
+                  <span className="font-mono text-[11px] text-chalk/60">
+                    Answers 90% of repetitive buyer DMs upfront
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {demoSections.map((sec) => (
+                    <div
+                      key={sec.code}
+                      className="bg-basalt-deep border border-white/12 rounded-xs p-3.5"
+                    >
+                      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-champagne pb-2 mb-2.5 border-b border-white/10">
+                        {sec.code} {"//"} {sec.title}
+                      </p>
+                      <dl className="space-y-1.5 text-xs">
+                        {sec.rows.map((row) => (
+                          <div
+                            key={row.label}
+                            className="flex items-baseline justify-between gap-2.5"
+                          >
+                            <dt className="text-chalk/65 shrink-0">
+                              {row.label}
+                            </dt>
+                            <dd className="text-chalk font-semibold text-right">
+                              {row.value}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* Right: Live Generated /api/spec-card/demo 1200x1200 PNG */}
-            <div className="lg:col-span-5 bg-basalt border border-white/16 rounded-sm overflow-hidden shadow-2xl">
+            {/* Right: Live Generated /api/spec-card/demo 8.5x11 Monroney Window Sticker */}
+            <div className="lg:col-span-5 bg-basalt border border-white/16 rounded-sm overflow-hidden shadow-2xl lg:sticky lg:top-24">
               <div className="h-[3px] w-full bg-champagne" aria-hidden="true" />
               <div className="p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-champagne">
-                    Verified Digital Build Sheet
+                    8.5&times;11&quot; Lot &amp; Show Window Sticker
                   </p>
                   <span className="font-mono text-[11px] text-chalk/65">
-                    Included Toolkit Asset
+                    30 Specs + QR Code
                   </span>
                 </div>
 
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/api/spec-card/demo?v=3"
-                  alt="StarryVan Verified Digital Build Sheet preview for Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile"
-                  width={1200}
-                  height={1200}
+                  src="/api/spec-card/demo?v=monroney1"
+                  alt="StarryVan 8.5x11 Monroney Lot & Overland-Show Window Sticker preview for Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile"
+                  width={1360}
+                  height={1760}
                   loading="eager"
                   decoding="async"
-                  className="w-full aspect-square rounded-xs border border-white/14 mb-4"
+                  className="w-full h-auto aspect-[17/22] rounded-xs border border-white/14 mb-4"
                 />
 
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   <a
-                    href="/api/spec-card/demo?download=1"
-                    download="starryvan-build-sheet-demo.png"
+                    href="/api/window-sticker/demo"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="block w-full text-center px-5 py-3.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
                   >
-                    Download Sample Digital Build Sheet (PNG) &darr;
+                    Open Printable 8.5&times;11&quot; Window Sticker (PDF) &rarr;
                   </a>
-                  <div className="flex justify-center">
+                  <a
+                    href="/api/spec-card/demo?download=1"
+                    download="starryvan-window-sticker-demo.png"
+                    className="block w-full text-center px-5 py-3 text-xs font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-white/22 text-chalk rounded-sm transition-colors"
+                  >
+                    Download Window Sticker Image (PNG) &darr;
+                  </a>
+                  <div className="flex justify-center pt-1">
                     <CopyMarketplaceTextButton copyText={demoFbCopy} />
                   </div>
                 </div>

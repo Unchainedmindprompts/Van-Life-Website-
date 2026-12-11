@@ -1,10 +1,13 @@
 import { ImageResponse } from "next/og";
 import { NextResponse, type NextRequest } from "next/server";
+import { ORIGIN } from "@/lib/business";
 import {
-  estimateOffGridAcHours,
+  buildListingSpecSections,
   getSpecCardSubject,
+  resolveListingLedger,
   type VanListing,
 } from "@/lib/listings";
+import { buildQrSvgPath, generateQrMatrix } from "@/lib/qr-svg";
 
 function truncateText(text: string, maxLen: number): string {
   if (text.length <= maxLen) return text;
@@ -19,33 +22,33 @@ function getStatusBadge(subject: VanListing): {
 } {
   if (subject.status === "reference-preview") {
     return {
-      label: "SAMPLE DOSSIER PREVIEW · NOT FOR SALE",
-      bg: "#1b2328",
+      label: "SAMPLE WINDOW STICKER · NOT FOR SALE",
+      bg: "#161D21",
       border: "#D95D24",
       color: "#F4F0E8",
     };
   }
   if (subject.listingMode === "build-slot") {
     return {
-      label: "OPEN BUILD SLOT · VERIFIED SPECS",
-      bg: "#1b2820",
-      border: "#528a65",
-      color: "#e2f2e7",
+      label: "OPEN PRODUCTION SLOT · VERIFIED SPECS",
+      bg: "#16241C",
+      border: "#4B8F63",
+      color: "#E8F5EC",
     };
   }
   if (subject.status === "pending") {
     return {
-      label: "SALE PENDING · VERIFIED LISTING",
-      bg: "#2b2416",
-      border: "#d49b4b",
-      color: "#f5efe6",
+      label: "SALE PENDING · VERIFIED BUILD SHEET",
+      bg: "#262015",
+      border: "#D49B4B",
+      color: "#F4F0E8",
     };
   }
   return {
-    label: "VERIFIED LISTING · STARRY VAN",
-    bg: "#1b2820",
-    border: "#528a65",
-    color: "#e2f2e7",
+    label: "STARRYVAN VERIFIED · 30-POINT BUILD SHEET",
+    bg: "#16241C",
+    border: "#4B8F63",
+    color: "#E8F5EC",
   };
 }
 
@@ -58,88 +61,23 @@ export async function GET(
 
   if (!subject) {
     return NextResponse.json(
-      { ok: false, error: `No spec-card subject found for "${slug}".` },
+      { ok: false, error: `No window-sticker subject found for "${slug}".` },
       { status: 404 }
     );
   }
 
   const badge = getStatusBadge(subject);
-  const powerHeadline =
-    subject.lithiumKwh !== null
-      ? `${subject.lithiumKwh} kWh (${subject.chemistry})`
-      : subject.chemistry;
-  const powerSub =
-    subject.lithiumKwh !== null
-      ? `${truncateText(subject.batterySystemLabel, 48)} · ${estimateOffGridAcHours(subject.lithiumKwh)}`
-      : truncateText(subject.batterySystemLabel, 68);
+  const sections = buildListingSpecSections(subject);
+  const ledger = resolveListingLedger(subject);
+  const shortUrl = `${ORIGIN}/v/${subject.shortCode}`;
+  const qrMatrix = generateQrMatrix(shortUrl);
+  const qrSvg = buildQrSvgPath(qrMatrix, 2);
 
-  const waterHeadline =
-    subject.freshWaterGal !== null
-      ? `${subject.freshWaterGal} gal Fresh${
-          subject.grayWaterGal !== null ? ` · ${subject.grayWaterGal} gal Gray` : ""
-        }`
-      : `Toilet: ${subject.toiletType}`;
-  const waterSub =
-    subject.freshWaterGal !== null
-      ? `Toilet: ${subject.toiletType}${
-          subject.blackOrCassetteGal
-            ? ` (${subject.blackOrCassetteGal} gal)`
-            : ""
-        }`
-      : "Custom / per-build tank capacities — verify build sheet";
-
-  const cards: {
-    eyebrow: string;
-    headline: string;
-    detail: string;
-  }[][] = [
-    [
-      {
-        eyebrow: "01 · HOUSE LITHIUM POWER",
-        headline: truncateText(powerHeadline, 36),
-        detail: powerSub,
-      },
-      {
-        eyebrow: "02 · GARAGE DOOR & LENGTH",
-        headline: subject.garageDoorFit,
-        detail: `Length: ${truncateText(subject.exteriorLengthDisplay, 32)} · Height: ${truncateText(subject.exteriorHeightDisplay, 32)}`,
-      },
-    ],
-    [
-      {
-        eyebrow: "03 · INTERIOR STANDING & SLEEP",
-        headline: truncateText(subject.interiorStandingHeightDisplay, 36),
-        detail: `Sleeps ${subject.sleeps}${
-          subject.gearGarageClearanceInches
-            ? ` · ${subject.gearGarageClearanceInches}" gear garage height`
-            : " · Verified cabin layout"
-        }`,
-      },
-      {
-        eyebrow: "04 · WATER & TOILET SYSTEM",
-        headline: truncateText(waterHeadline, 36),
-        detail: truncateText(waterSub, 68),
-      },
-    ],
-    [
-      {
-        eyebrow: "05 · WINTER / SKI TIER",
-        headline: truncateText(
-          subject.winterTier.replace(/\s*\([^)]*\)/, ""),
-          36
-        ),
-        detail: truncateText(subject.heatingSystem, 68),
-      },
-      {
-        eyebrow: "06 · CHASSIS & DRIVETRAIN",
-        headline: `${subject.chassisPlatform.replace("Mercedes-Benz ", "MB ")} · ${subject.drivetrain}`,
-        detail: `${
-          subject.wheelbaseInches
-            ? `${subject.wheelbaseInches}" Wheelbase · `
-            : ""
-        }${subject.condition} · ${subject.seller.type}`,
-      },
-    ],
+  // Pair 6 sections into 3 rows × 2 columns for an 8.5×11" Monroney layout (1360 × 1760)
+  const sectionPairs = [
+    [sections[0], sections[1]],
+    [sections[2], sections[3]],
+    [sections[4], sections[5]],
   ];
 
   const headers: Record<string, string> = {
@@ -149,7 +87,7 @@ export async function GET(
   if (request.nextUrl.searchParams.get("download") === "1") {
     const safeSlug = slug.replace(/[^a-zA-Z0-9_-]/g, "") || "van";
     headers["Content-Disposition"] =
-      `attachment; filename="starryvan-spec-card-${safeSlug}.png"`;
+      `attachment; filename="starryvan-window-sticker-${safeSlug}.png"`;
   }
 
   return new ImageResponse(
@@ -159,115 +97,105 @@ export async function GET(
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          width: "1200px",
-          height: "1200px",
+          width: "1360px",
+          height: "1760px",
           backgroundColor: "#0F1417",
           color: "#F4F0E8",
-          padding: "46px 50px",
+          padding: "40px 46px",
           fontFamily: "sans-serif",
-          border: "8px solid #1C252B",
+          border: "10px solid #1C252B",
         }}
       >
-        {/* Top Header Bar */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-            paddingBottom: "22px",
-            borderBottom: "2px solid #2c2925",
-          }}
-        >
+        {/* Top Monroney Signal Bar + Authority Crown */}
+        <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
               display: "flex",
               flexDirection: "row",
               alignItems: "center",
-              gap: "14px",
+              justifyContent: "space-between",
+              paddingBottom: "18px",
+              borderBottom: "3px solid #D95D24",
             }}
           >
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                gap: "14px",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: "48px",
+                  height: "48px",
+                  borderRadius: "6px",
+                  backgroundColor: "#D95D24",
+                  color: "#F4F0E8",
+                  fontWeight: 900,
+                  fontSize: "22px",
+                  letterSpacing: "1px",
+                }}
+              >
+                SV
+              </div>
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <span
+                  style={{
+                    fontSize: "22px",
+                    fontWeight: 900,
+                    letterSpacing: "3.5px",
+                    color: "#F4F0E8",
+                  }}
+                >
+                  STARRY VAN
+                </span>
+                <span
+                  style={{
+                    fontSize: "13px",
+                    fontWeight: 800,
+                    letterSpacing: "2.2px",
+                    color: "#E5D4B3",
+                  }}
+                >
+                  MONRONEY WINDOW STICKER · 30-POINT VERIFIED BUILD SHEET
+                </span>
+              </div>
+            </div>
+
             <div
               style={{
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "center",
-                width: "44px",
-                height: "44px",
-                borderRadius: "8px",
-                backgroundColor: "#D95D24",
-                color: "#F4F0E8",
-                fontWeight: 900,
-                fontSize: "20px",
-                letterSpacing: "1px",
+                padding: "9px 18px",
+                borderRadius: "6px",
+                backgroundColor: badge.bg,
+                border: `2px solid ${badge.border}`,
+                color: badge.color,
+                fontSize: "13px",
+                fontWeight: 800,
+                letterSpacing: "1.6px",
               }}
             >
-              SV
-            </div>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-              }}
-            >
-              <span
-                style={{
-                  fontSize: "19px",
-                  fontWeight: 800,
-                  letterSpacing: "3px",
-                  color: "#f5efe6",
-                }}
-              >
-                STARRY VAN
-              </span>
-              <span
-                style={{
-                  fontSize: "13px",
-                  fontWeight: 700,
-                  letterSpacing: "2px",
-                  color: "#E5D4B3",
-                }}
-              >
-                VERIFIED DIGITAL BUILD SHEET
-              </span>
+              {badge.label}
             </div>
           </div>
 
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              padding: "10px 18px",
-              borderRadius: "999px",
-              backgroundColor: badge.bg,
-              border: `2px solid ${badge.border}`,
-              color: badge.color,
-              fontSize: "14px",
-              fontWeight: 800,
-              letterSpacing: "1.6px",
-            }}
-          >
-            {badge.label}
-          </div>
-        </div>
-
-        {/* Title + Pills + Price Block */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "14px",
-            marginTop: "22px",
-            marginBottom: "20px",
-          }}
-        >
+          {/* Vehicle Identity + Price / Status Block */}
           <div
             style={{
               display: "flex",
               flexDirection: "row",
-              alignItems: "flex-start",
+              alignItems: "center",
               justifyContent: "space-between",
               gap: "24px",
+              marginTop: "18px",
+              paddingBottom: "16px",
+              borderBottom: "1px solid #26323A",
             }}
           >
             <div
@@ -275,30 +203,62 @@ export async function GET(
                 display: "flex",
                 flexDirection: "column",
                 flex: 1,
-                gap: "8px",
+                gap: "6px",
               }}
             >
               <span
                 style={{
-                  fontSize: "15px",
-                  fontWeight: 700,
+                  fontSize: "14px",
+                  fontWeight: 800,
                   letterSpacing: "2.2px",
-                  color: "#c2854c",
+                  color: "#E5D4B3",
                   textTransform: "uppercase",
                 }}
               >
-                {`${subject.year} · ${subject.maker.toUpperCase()}`}
+                {`${subject.year} · ${subject.maker.toUpperCase()} · ${subject.location.city.toUpperCase()}, ${subject.location.state.toUpperCase()}`}
               </span>
               <span
                 style={{
-                  fontSize: "40px",
+                  fontSize: "34px",
                   fontWeight: 900,
-                  lineHeight: 1.12,
-                  color: "#f5efe6",
+                  lineHeight: 1.1,
+                  color: "#FFFFFF",
                 }}
               >
-                {truncateText(subject.title, 48)}
+                {truncateText(subject.title, 56)}
               </span>
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "row",
+                  gap: "10px",
+                  marginTop: "6px",
+                }}
+              >
+                {[
+                  `${subject.chassisPlatform}${subject.wheelbaseInches ? ` ${subject.wheelbaseInches}"` : ""}`,
+                  `Drivetrain: ${subject.drivetrain}`,
+                  `Sleeps ${subject.sleeps}`,
+                  subject.garageDoorFit,
+                  subject.seller.type,
+                ].map((pill) => (
+                  <div
+                    key={pill}
+                    style={{
+                      display: "flex",
+                      padding: "5px 12px",
+                      borderRadius: "4px",
+                      backgroundColor: "#161D21",
+                      border: "1px solid #2A3740",
+                      fontSize: "13px",
+                      fontWeight: 700,
+                      color: "#E5D4B3",
+                    }}
+                  >
+                    {pill}
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div
@@ -307,123 +267,77 @@ export async function GET(
                 flexDirection: "column",
                 alignItems: "flex-end",
                 justifyContent: "center",
-                backgroundColor: "#1e1c1a",
-                border: "2px solid #3a352f",
-                borderRadius: "14px",
+                backgroundColor: "#161D21",
+                border: "2px solid #2F3E48",
+                borderTop: "4px solid #D95D24",
+                borderRadius: "8px",
                 padding: "14px 22px",
-                minWidth: "280px",
+                minWidth: "285px",
               }}
             >
               <span
                 style={{
                   fontSize: "12px",
-                  fontWeight: 700,
+                  fontWeight: 800,
                   letterSpacing: "2px",
-                  color: "#a89f91",
+                  color: "#A4B2BC",
                 }}
               >
                 {subject.status === "reference-preview"
-                  ? "SHOWCASE STATUS"
+                  ? "SAMPLE DOSSIER STATUS"
                   : subject.listingMode === "build-slot"
-                    ? "BUILD PRICING"
-                    : "VERIFIED PRICE"}
+                    ? "BASE BUILD PRICING"
+                    : "VERIFIED ASKING PRICE"}
               </span>
               <span
                 style={{
-                  fontSize: subject.priceUsd !== null ? "32px" : "21px",
+                  fontSize: subject.priceUsd !== null ? "34px" : "21px",
                   fontWeight: 900,
-                  color: "#e5a96f",
+                  color: "#E5D4B3",
                   marginTop: "4px",
                 }}
               >
                 {truncateText(subject.priceLabel, 30)}
               </span>
+              {ledger ? (
+                <span
+                  style={{
+                    fontSize: "12px",
+                    fontWeight: 700,
+                    color: "#93C5A3",
+                    marginTop: "4px",
+                  }}
+                >
+                  {`New OEM Baseline: ${ledger.van.msrp}`}
+                </span>
+              ) : (
+                <span
+                  style={{
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    color: "#9AA7B0",
+                    marginTop: "4px",
+                  }}
+                >
+                  {truncateText(subject.seller.name, 34)}
+                </span>
+              )}
             </div>
-          </div>
-
-          {/* Metadata Pills */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              flexWrap: "wrap",
-              gap: "12px",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                padding: "7px 15px",
-                borderRadius: "8px",
-                backgroundColor: "#22201d",
-                border: "1px solid #38332d",
-                fontSize: "15px",
-                fontWeight: 700,
-                color: "#e6dfd3",
-              }}
-            >
-              {`${subject.chassisPlatform}${
-                subject.wheelbaseInches ? ` ${subject.wheelbaseInches}"` : ""
-              }`}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                padding: "7px 15px",
-                borderRadius: "8px",
-                backgroundColor: "#22201d",
-                border: "1px solid #38332d",
-                fontSize: "15px",
-                fontWeight: 700,
-                color: "#e5a96f",
-              }}
-            >
-              {`Drivetrain: ${subject.drivetrain}`}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                padding: "7px 15px",
-                borderRadius: "8px",
-                backgroundColor: "#22201d",
-                border: "1px solid #38332d",
-                fontSize: "15px",
-                fontWeight: 700,
-                color: "#e6dfd3",
-              }}
-            >
-              {`${subject.location.city}, ${subject.location.state}`}
-            </div>
-            {subject.buildSlotWindow ? (
-              <div
-                style={{
-                  display: "flex",
-                  padding: "7px 15px",
-                  borderRadius: "8px",
-                  backgroundColor: "#1b2820",
-                  border: "1px solid #528a65",
-                  fontSize: "15px",
-                  fontWeight: 700,
-                  color: "#d4eddc",
-                }}
-              >
-                {subject.buildSlotWindow}
-              </div>
-            ) : null}
           </div>
         </div>
 
-        {/* 2x3 Standardized Spec Grid */}
+        {/* 6-Category, 30-Line-Item Monroney Specification Grid (3 × 2) */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: "16px",
+            gap: "14px",
             flex: 1,
-            justifyContent: "center",
+            marginTop: "16px",
+            marginBottom: "16px",
           }}
         >
-          {cards.map((row, rIdx) => (
+          {sectionPairs.map((pair, rIdx) => (
             <div
               key={rIdx}
               style={{
@@ -433,83 +347,133 @@ export async function GET(
                 flex: 1,
               }}
             >
-              {row.map((cell, cIdx) => (
+              {pair.map((section) => (
                 <div
-                  key={cIdx}
+                  key={section.code}
                   style={{
                     display: "flex",
                     flexDirection: "column",
-                    justifyContent: "space-between",
                     flex: 1,
-                    backgroundColor: "#161D21",
-                    border: "2px solid #26323A",
-                    borderRadius: "12px",
-                    padding: "22px 24px",
+                    backgroundColor: "#151C20",
+                    border: "1.5px solid #26333B",
+                    borderRadius: "8px",
+                    overflow: "hidden",
                   }}
                 >
+                  {/* Section Title Bar */}
                   <div
                     style={{
                       display: "flex",
-                      flexDirection: "column",
+                      flexDirection: "row",
+                      alignItems: "center",
                       gap: "10px",
+                      backgroundColor: "#1B252B",
+                      padding: "10px 16px",
+                      borderBottom: "1.5px solid #2B3942",
                     }}
                   >
                     <span
                       style={{
                         fontSize: "13px",
-                        fontWeight: 800,
-                        letterSpacing: "2px",
-                        color: "#E5D4B3",
+                        fontWeight: 900,
+                        color: "#D95D24",
+                        letterSpacing: "1.5px",
                       }}
                     >
-                      {cell.eyebrow}
+                      {section.code}
                     </span>
                     <span
                       style={{
-                        fontSize: "26px",
+                        fontSize: "14px",
                         fontWeight: 900,
-                        color: "#f5efe6",
-                        lineHeight: 1.2,
+                        letterSpacing: "1.6px",
+                        color: "#E5D4B3",
+                        textTransform: "uppercase",
                       }}
                     >
-                      {cell.headline}
+                      {section.title}
                     </span>
                   </div>
-                  <span
+
+                  {/* 5 Dense Monroney Spec Rows */}
+                  <div
                     style={{
-                      fontSize: "16px",
-                      fontWeight: 500,
-                      color: "#bdb4a6",
-                      lineHeight: 1.35,
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "space-between",
+                      flex: 1,
+                      padding: "8px 16px",
                     }}
                   >
-                    {cell.detail}
-                  </span>
+                    {section.rows.map((row, idx) => (
+                      <div
+                        key={row.label}
+                        style={{
+                          display: "flex",
+                          flexDirection: "row",
+                          alignItems: "baseline",
+                          justifyContent: "space-between",
+                          gap: "12px",
+                          paddingTop: "6px",
+                          paddingBottom: "6px",
+                          borderBottom:
+                            idx < section.rows.length - 1
+                              ? "1px solid #1F2A31"
+                              : "none",
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontSize: "13px",
+                            fontWeight: 700,
+                            color: "#9AA8B2",
+                            width: "195px",
+                            flexShrink: 0,
+                          }}
+                        >
+                          {row.label}
+                        </span>
+                        <span
+                          style={{
+                            fontSize: "14px",
+                            fontWeight: 700,
+                            color: "#F4F0E8",
+                            textAlign: "right",
+                            flex: 1,
+                            lineHeight: 1.25,
+                          }}
+                        >
+                          {truncateText(row.value, 54)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
           ))}
         </div>
 
-        {/* Authoritative Bottom Dossier Verification Strip */}
+        {/* Bottom Scannable QR Code & Live Dossier Verification Footer */}
         <div
           style={{
             display: "flex",
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
-            marginTop: "22px",
-            padding: "22px 28px",
-            borderRadius: "12px",
-            backgroundColor: "#D95D24",
-            color: "#F4F0E8",
+            gap: "24px",
+            padding: "18px 24px",
+            borderRadius: "10px",
+            backgroundColor: "#161D21",
+            border: "2px solid #D95D24",
           }}
         >
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: "4px",
+              flex: 1,
+              gap: "6px",
             }}
           >
             <span
@@ -517,20 +481,29 @@ export async function GET(
                 fontSize: "13px",
                 fontWeight: 800,
                 letterSpacing: "2px",
-                color: "#F4F0E8",
-                opacity: 0.9,
+                color: "#D95D24",
               }}
             >
-              INDEPENDENT FACTORY-BENCHMARKED DOSSIER
+              SCAN QR OR VISIT SHORT LINK FOR FULL 4K GALLERY &amp; RIVAL MSRP COMPARISON
             </span>
             <span
               style={{
-                fontSize: "21px",
+                fontSize: "28px",
                 fontWeight: 900,
                 color: "#FFFFFF",
+                letterSpacing: "0.4px",
               }}
             >
-              FULL VERIFIED BUILD SHEET &amp; RIVAL COMPARISON &rarr;
+              {`StarryVan.com/v/${subject.shortCode}`}
+            </span>
+            <span
+              style={{
+                fontSize: "13px",
+                fontWeight: 500,
+                color: "#B6C2CA",
+              }}
+            >
+              Independent 27-Model Class B &amp; 4x4 Fact Ledger · Real OCCC Payload &amp; 48V A/C Runtime Math · Post Falls, ID
             </span>
           </div>
 
@@ -538,23 +511,34 @@ export async function GET(
             style={{
               display: "flex",
               alignItems: "center",
-              padding: "12px 22px",
+              justifyContent: "center",
+              backgroundColor: "#FFFFFF",
+              padding: "8px",
               borderRadius: "8px",
-              backgroundColor: "#0F1417",
-              color: "#F4F0E8",
-              fontSize: "23px",
-              fontWeight: 900,
-              letterSpacing: "0.5px",
+              width: "126px",
+              height: "126px",
+              flexShrink: 0,
             }}
           >
-            {`StarryVan.com/v/${subject.shortCode}`}
+            <svg
+              width="110"
+              height="110"
+              viewBox={`0 0 ${qrSvg.viewBoxSize} ${qrSvg.viewBoxSize}`}
+            >
+              <rect
+                width={qrSvg.viewBoxSize}
+                height={qrSvg.viewBoxSize}
+                fill="#FFFFFF"
+              />
+              <path d={qrSvg.pathD} fill="#0F1417" />
+            </svg>
           </div>
         </div>
       </div>
     ),
     {
-      width: 1200,
-      height: 1200,
+      width: 1360,
+      height: 1760,
       headers,
     }
   );

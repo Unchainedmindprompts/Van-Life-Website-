@@ -755,11 +755,11 @@ export default function ForSaleDirectory({
                   </span>
                   <span>
                     <strong className="text-chalk">
-                      Built for Lot Inventory &amp; Open Build Slots:
+                      30-Point Dossier &amp; Printable 8.5&times;11&quot; Lot Window Sticker:
                     </strong>{" "}
-                    List sitting dealer/private vans or upcoming 2026/2027
-                    Sprinter, Transit, ProMaster, and 4x4 build slots, with
-                    qualified buyer inquiries routed directly to your team.
+                    List in-stock vans or upcoming 2026/2027 build slots with a
+                    full 6-category spec dossier plus a QR-coded Monroney window
+                    sticker for showroom glass and overland shows.
                   </span>
                 </li>
               </ul>
@@ -775,7 +775,7 @@ export default function ForSaleDirectory({
                   href="/sell#live-listing-preview"
                   className="block w-full text-center px-5 py-3 font-display font-bold text-xs tracking-[0.16em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-white/20 text-chalk rounded-sm transition-colors"
                 >
-                  See Sample Verified Listing Dossier
+                  See 30-Point Dossier &amp; Window Sticker Sample
                 </Link>
               </div>
             </div>

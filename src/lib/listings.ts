@@ -43,6 +43,50 @@ export type ChassisPlatform =
 export type ListingDrivetrain = "AWD" | "4x4 Low-Range" | "RWD" | "FWD";
 export type NominalBatteryVolts = 12 | 12.8 | 24 | 25.6 | 48 | 51.2;
 
+export interface ListingBuildSheet {
+  // 01. Chassis, Powertrain & Ownership
+  engineAndFuel?: string;
+  transmissionAndAxle?: string;
+  odometerOrSlotStatus?: string;
+  titleAndStorageHistory?: string;
+
+  // 02. Electrical, Charging & Off-Grid A/C
+  inverterAndShorePower?: string;
+  rooftopAirConditioning?: string;
+
+  // 03. Water, Plumbing & 4-Season Heating
+  showerConfiguration?: string;
+  plumbingFreezeProtection?: string;
+
+  // 04. Suspension, Wheels & Exterior Armor
+  suspensionStage?: string;
+  wheelsAndTires?: string;
+  roofRackAndAwning?: string;
+  ladderAndRearCarriers?: string;
+  exteriorLightingAndHitch?: string;
+
+  // 05. Cabin Layout, Sleeping & Galley
+  beltedSeatingFmvss?: string;
+  primaryBedDimensions?: string;
+  galleyAndRefrigeration?: string;
+  connectivityAndVentilation?: string;
+
+  // 06. Dimensions, Payload & Garage Fit
+  gvwrAndPayloadMargin?: string;
+  underBedGearGarage?: string;
+}
+
+export interface BuildSheetRow {
+  label: string;
+  value: string;
+}
+
+export interface BuildSheetSection {
+  code: string;
+  title: string;
+  rows: BuildSheetRow[];
+}
+
 export interface VanListing {
   slug: string;
   shortCode: string;
@@ -122,6 +166,7 @@ export interface VanListing {
   highlights: string[];
   upgradesOverStock?: string[];
   buildSlotWindow?: string;
+  buildSheet?: ListingBuildSheet;
   verifiedByStarryVan: boolean;
   publishedDate: string;
 }
@@ -320,9 +365,291 @@ export const FOUNDER_REFERENCE_SHOWCASE: VanListing = {
     "13-year single-family ownership durability benchmark: zero roof leaks, zero cabinet delamination",
     "Mid-ship stone-pattern galley, opposing rear lounge/berth, and swiveling front cab dinette",
   ],
+  upgradesOverStock: [
+    "Agile Offroad Bilstein B6 front coil-over conversion + Fox 2.5 tuned rear shocks",
+    "Matte-black Method Race Wheels MR901 dually wheels + LT all-terrain tires",
+    "Rooftop Thule cargo box on crossbars + 2-bike rear hitch tray carrier",
+  ],
+  buildSheet: {
+    engineAndFuel: "3.0L OM642 BlueTEC V6 Turbo-Diesel (5-Speed Auto)",
+    transmissionAndAxle: "RWD Dual-Rear-Wheel (3500 6-Wheel Heavy-Duty Axle)",
+    odometerOrSlotStatus: "Reference Owner Build · Not For Sale",
+    titleAndStorageHistory:
+      "13-Yr Verified Durability · Heated Indoor 12-Ft RV Shop Winter Storage",
+    inverterAndShorePower:
+      "Pure Sine Inverter/Charger · 30A Shore Inlet (Tested w/ 50A 14-50R Adapter)",
+    rooftopAirConditioning:
+      "Low-Profile Rooftop A/C Unit (Shore / Generator Powered on 2013 Architecture)",
+    showerConfiguration:
+      "Tall Wardrobe / Utility Core + Exterior Camp Washdown Flexibility",
+    plumbingFreezeProtection:
+      "Four-Season Sportsmobile Wall/Ceiling Insulation + Heated Shop Storage",
+    suspensionStage:
+      "Agile Offroad Bilstein Front Coilovers + Fox 2.5 Rear Shocks",
+    wheelsAndTires:
+      "Matte-Black Method 901 Dually Alloy Wheels + LT All-Terrain Tires",
+    roofRackAndAwning: "Rooftop Crossbars + Black Thule Alpine Cargo Box",
+    ladderAndRearCarriers:
+      "Driver-Side Vertical Access Ladder + 2-Bike Rear Hitch Tray Rack",
+    exteriorLightingAndHitch:
+      "LED Side Porch Camp Light + Factory Sprinter Class IV Tow Hitch",
+    beltedSeatingFmvss:
+      "Swivel Front Cab Captain Chairs + Opposing Rear Lounge Benches",
+    primaryBedDimensions:
+      "Sleeps 2 · Rear Opposing Twin Benches Converting to Full-Width Berth",
+    galleyAndRefrigeration:
+      "Mid-Ship Stone-Pattern Galley, Stainless Sink, Compressor Fridge & Microwave",
+    connectivityAndVentilation:
+      "Dual Pop-Open Tinted Awning Windows + Blackout Insulated Window Shades",
+    gvwrAndPayloadMargin: "11,030 lb Sprinter 3500 DRW Heavy-Duty GVWR Class",
+    underBedGearGarage:
+      "Open Center Pass-Through Aisle for Gear, Coolers & Dog Bed",
+  },
   verifiedByStarryVan: true,
   publishedDate: "2026-12-01",
 };
+
+/**
+ * Builds the exhaustive 6-Category, 30-Line-Item Structured Build Sheet for any `VanListing`
+ * (powering both the `/for-sale/[slug]` Bring-a-Trailer-depth web dossier and the printable
+ * `8.5×11"` Monroney Lot & Overland-Show Window Sticker).
+ */
+export function buildListingSpecSections(
+  listing: VanListing
+): BuildSheetSection[] {
+  const bs = listing.buildSheet ?? {};
+  const ledger = resolveListingLedger(listing);
+  const cp = ledger?.compareProfile;
+
+  const chassisLine = `${listing.chassisPlatform}${
+    listing.wheelbaseInches ? ` ${listing.wheelbaseInches}" WB` : ""
+  }`;
+
+  const odometerLine =
+    bs.odometerOrSlotStatus ??
+    (listing.listingMode === "build-slot"
+      ? listing.buildSlotWindow ?? "Open 2026 / 2027 Production Slot"
+      : typeof listing.mileage === "number"
+        ? `${listing.mileage.toLocaleString("en-US")} miles${
+            listing.vin ? ` · VIN ${listing.vin}` : ""
+          }`
+        : `${listing.condition} · Contact seller for current odometer`);
+
+  const batteryLine =
+    listing.lithiumKwh !== null
+      ? `${listing.lithiumKwh} kWh (${listing.chemistry}) — ${listing.batterySystemLabel}`
+      : listing.batterySystemLabel;
+
+  const acLine =
+    bs.rooftopAirConditioning ??
+    (listing.lithiumKwh !== null
+      ? `High-Efficiency Rooftop A/C (${estimateOffGridAcHours(listing.lithiumKwh)})`
+      : "Verify rooftop A/C voltage & unplugged runtime");
+
+  const waterSplitLine =
+    listing.freshWaterGal !== null
+      ? `${listing.freshWaterGal} gal Fresh${
+          listing.grayWaterGal !== null
+            ? ` / ${listing.grayWaterGal} gal Gray`
+            : ""
+        }`
+      : cp
+        ? `${cp.specs.freshWater.text} Fresh / ${cp.specs.grayWater.text} Gray`
+        : "Custom per-build fresh & gray tank capacities";
+
+  const toiletLine = `${listing.toiletType}${
+    listing.blackOrCassetteGal ? ` (${listing.blackOrCassetteGal} gal)` : ""
+  }`;
+
+  const gearLine =
+    bs.underBedGearGarage ??
+    (listing.gearGarageClearanceInches
+      ? `${listing.gearGarageClearanceInches}" vertical under-bed gear clearance`
+      : "Rear gear storage bay / pass-through cabin layout");
+
+  return [
+    {
+      code: "01",
+      title: "Chassis, Powertrain & Ownership",
+      rows: [
+        { label: "Base Chassis & Wheelbase", value: chassisLine },
+        {
+          label: "Engine & Fuel Capacity",
+          value:
+            bs.engineAndFuel ??
+            (cp?.specs.fuelCapacity?.text
+              ? `${listing.chassisPlatform} Powertrain · ${cp.specs.fuelCapacity.text}`
+              : `${listing.chassisPlatform} OEM Powertrain`),
+        },
+        {
+          label: "Drivetrain & Axle Config",
+          value:
+            bs.transmissionAndAxle ??
+            cp?.specs.drivetrain?.text ??
+            `${listing.drivetrain} Drivetrain`,
+        },
+        { label: "Mileage / Build Window", value: odometerLine },
+        {
+          label: "Title, Warranty & Storage",
+          value:
+            bs.titleAndStorageHistory ??
+            cp?.specs.buildAndWarranty?.text ??
+            `${listing.condition} · Listed by ${listing.seller.name} (${listing.seller.type})`,
+        },
+      ],
+    },
+    {
+      code: "02",
+      title: "Electrical, Charging & Off-Grid A/C",
+      rows: [
+        { label: "House Battery Bank", value: batteryLine },
+        {
+          label: "Inverter & Shore Power",
+          value:
+            bs.inverterAndShorePower ??
+            cp?.specs.inverter?.text ??
+            "Pure Sine Inverter + 30A Shore Power Inlet",
+        },
+        {
+          label: "Alternator / DC-DC Charge",
+          value:
+            listing.alternatorCharging ??
+            cp?.specs.solarAndCharging?.text ??
+            "Dedicated alternator / DC-DC house charging",
+        },
+        {
+          label: "Rooftop Solar Array",
+          value: listing.solarWatts
+            ? `${listing.solarWatts}W Rooftop Solar + MPPT Controller`
+            : cp?.specs.solarAndCharging?.text ??
+              "Rooftop / Portable Solar Input",
+        },
+        { label: "Rooftop Air Conditioning", value: acLine },
+      ],
+    },
+    {
+      code: "03",
+      title: "Water, Plumbing & 4-Season Heating",
+      rows: [
+        { label: "Fresh & Gray Tank Split", value: waterSplitLine },
+        { label: "Toilet & Waste System", value: toiletLine },
+        { label: "Cabin & Water Heating", value: listing.heatingSystem },
+        {
+          label: "Winter Freeze Protection",
+          value:
+            bs.plumbingFreezeProtection ??
+            cp?.specs.winterCapability?.text ??
+            listing.winterTier,
+        },
+        {
+          label: "Bath & Shower Setup",
+          value:
+            bs.showerConfiguration ??
+            cp?.specs.bathroomAndToilet?.text ??
+            "Verify interior wet/dry bath & exterior shower",
+        },
+      ],
+    },
+    {
+      code: "04",
+      title: "Suspension, Wheels & Exterior Armor",
+      rows: [
+        {
+          label: "Suspension Architecture",
+          value:
+            bs.suspensionStage ??
+            cp?.specs.suspensionAndTires?.text ??
+            "OEM / Upfitter-Tuned Suspension (Verify Stage Kit)",
+        },
+        {
+          label: "Wheels & Tires",
+          value:
+            bs.wheelsAndTires ??
+            cp?.specs.suspensionAndTires?.text ??
+            "LT-Rated All-Terrain / Highway Tires",
+        },
+        {
+          label: "Roof Rack, Box & Awning",
+          value:
+            bs.roofRackAndAwning ?? "Rooftop Equipment Rail / Awning Package",
+        },
+        {
+          label: "Ladder & Rear Carriers",
+          value:
+            bs.ladderAndRearCarriers ??
+            "Exterior Access & Rear Hitch Accessory Mount",
+        },
+        {
+          label: "Lighting & Ground Clearance",
+          value:
+            bs.exteriorLightingAndHitch ??
+            (cp?.specs.groundClearance?.text
+              ? `Published Ground Clearance: ${cp.specs.groundClearance.text}`
+              : "Exterior Camp Lighting + Factory Hitch Receiver"),
+        },
+      ],
+    },
+    {
+      code: "05",
+      title: "Cabin Layout, Sleeping & Galley",
+      rows: [
+        {
+          label: "Belted Seating (FMVSS)",
+          value:
+            bs.beltedSeatingFmvss ??
+            "Swivel Front Cab Seats + Cabin Seating",
+        },
+        {
+          label: "Sleeping & Bed Layout",
+          value:
+            bs.primaryBedDimensions ??
+            cp?.specs.sleepingCapacity?.text ??
+            `Sleeps ${listing.sleeps}`,
+        },
+        {
+          label: "Interior Standing Height",
+          value: listing.interiorStandingHeightDisplay,
+        },
+        {
+          label: "Galley, Stove & Fridge",
+          value:
+            bs.galleyAndRefrigeration ??
+            "Galley Counter, Sink, 12V Compressor Fridge & Cooktop",
+        },
+        {
+          label: "Ventilation & Connectivity",
+          value:
+            bs.connectivityAndVentilation ??
+            cp?.specs.connectivity?.text ??
+            "Roof Vent Fan, Tinted Cabin Windows & Starlink Prep",
+        },
+      ],
+    },
+    {
+      code: "06",
+      title: "Dimensions, Payload & Garage Fit",
+      rows: [
+        {
+          label: "Bumper-to-Bumper Length",
+          value: listing.exteriorLengthDisplay,
+        },
+        {
+          label: "Peak Exterior Roof Height",
+          value: listing.exteriorHeightDisplay,
+        },
+        { label: "Verified Garage Door Fit", value: listing.garageDoorFit },
+        {
+          label: "GVWR & Payload Class",
+          value:
+            bs.gvwrAndPayloadMargin ??
+            cp?.specs.gvwr?.text ??
+            `${listing.chassisPlatform} GVWR Class`,
+        },
+        { label: "Gear Garage & Storage", value: gearLine },
+      ],
+    },
+  ];
+}
 
 export function getListingBySlug(slug: string): VanListing | undefined {
   return activeListings.find((item) => item.slug === slug);
@@ -350,42 +677,28 @@ export function getListingsForModel(modelId: string): VanListing[] {
 }
 
 /**
- * Generates clean, copy-paste plain text formatted specifically for Facebook Marketplace
- * descriptions (where clickable links are stripped by Meta, so `StarryVan.com/v/<code>`
- * is placed cleanly for buyers to type or inspect alongside Photo #2).
+ * Generates clean, copy-paste plain text summarizing the verified build sheet
+ * with `StarryVan.com/v/<code>` for dealer emails, show flyers, or social classifieds.
  */
 export function buildFacebookMarketplaceCopy(subject: VanListing): string {
   const isPreview = subject.status === "reference-preview";
-  const waterStr =
-    subject.freshWaterGal !== null
-      ? `${subject.freshWaterGal} gal fresh${
-          subject.grayWaterGal !== null ? ` / ${subject.grayWaterGal} gal gray` : ""
-        } · ${subject.toiletType}`
-      : `Custom / verify tank capacities · ${subject.toiletType}`;
+  const sections = buildListingSpecSections(subject);
 
   const lines = [
     isPreview
-      ? `[EXAMPLE FORMAT PREVIEW — NOT FOR SALE] ${subject.title}`
+      ? `[SAMPLE BUILD DOSSIER PREVIEW — NOT FOR SALE] ${subject.title}`
       : `${subject.title} — ${subject.priceLabel}`,
     `Location: ${subject.location.city}, ${subject.location.state} (${subject.seller.type})`,
     "",
-    "VERIFIED CAMPER VAN SPECS (See Photo #2 Spec Sheet):",
-    `• Chassis & Drive: ${subject.chassisPlatform}${
-      subject.wheelbaseInches ? ` ${subject.wheelbaseInches}" WB` : ""
-    } · ${subject.drivetrain}`,
-    `• House Power: ${subject.batterySystemLabel}${
-      subject.lithiumKwh !== null
-        ? ` (${estimateOffGridAcHours(subject.lithiumKwh)})`
-        : ""
-    }`,
-    `• Length & Garage Fit: ${subject.exteriorLengthDisplay} · ${subject.garageDoorFit} (${subject.exteriorHeightDisplay})`,
-    `• Interior Standing & Berth: ${subject.interiorStandingHeightDisplay} · Sleeps ${subject.sleeps}`,
-    `• Water & Toilet: ${waterStr}`,
-    `• Cold-Weather System: ${subject.winterTier} — ${subject.heatingSystem}`,
-    "",
+    "STARRYVAN 30-POINT VERIFIED BUILD SHEET SUMMARY:",
+    ...sections.flatMap((sec) => [
+      `[${sec.code} · ${sec.title.toUpperCase()}]`,
+      ...sec.rows.map((r) => `• ${r.label}: ${r.value}`),
+      "",
+    ]),
     ...subject.highlights.map((h) => `✓ ${h}`),
     "",
-    `Full 4K gallery, verified fact sheet & side-by-side rival comparison: StarryVan.com/v/${subject.shortCode}`,
+    `Full 4K gallery, printable 8.5×11" window sticker & side-by-side rival comparison: StarryVan.com/v/${subject.shortCode}`,
   ];
 
   return lines.join("\n");

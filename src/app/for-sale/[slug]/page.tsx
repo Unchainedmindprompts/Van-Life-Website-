@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import {
   buildFacebookMarketplaceCopy,
   buildListingSchemaNodes,
-  estimateOffGridAcHours,
+  buildListingSpecSections,
   getListingBySlug,
   resolveListingLedger,
 } from "@/lib/listings";
@@ -49,6 +49,7 @@ export default async function ListingDetailPage({
   }
 
   const ledgerRef = resolveListingLedger(listing);
+  const specSections = buildListingSpecSections(listing);
   const fbCopy = buildFacebookMarketplaceCopy(listing);
   const jsonLd = buildPageGraph(buildListingSchemaNodes(listing));
 
@@ -177,128 +178,62 @@ export default async function ListingDetailPage({
               )}
             </div>
 
-            {/* 6-Pillar Standardized Spec Matrix */}
+            {/* 6-Category, 30-Point Structured Build Sheet Dossier */}
             <section>
               <div className="inline-flex items-center gap-3 mb-2">
                 <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
                 <span className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-signal-ink">
-                  Standardized Telemetry
+                  Complete Component &amp; System Telemetry
                 </span>
               </div>
-              <h2 className="font-display font-extrabold uppercase text-3xl text-ink mb-5">
-                6-Pillar Camper-Van Spec Sheet
+              <h2 className="font-display font-extrabold uppercase text-3xl text-ink mb-2">
+                30-Point Verified Build Sheet Dossier
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-stone-card border border-ink/15 rounded-sm overflow-hidden">
-                  <div className="h-[3px] w-12 bg-signal" aria-hidden="true" />
-                  <div className="p-5">
-                    <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-1">
-                      01 // Normalized House Power
-                    </p>
-                    <p className="font-display font-extrabold uppercase text-2xl text-ink">
-                      {listing.batterySystemLabel}
-                    </p>
-                    <p className="text-xs text-ink-muted mt-1">
-                      {estimateOffGridAcHours(listing.lithiumKwh)}
-                      {listing.solarWatts
-                        ? ` · ${listing.solarWatts}W solar`
-                        : ""}
-                      {listing.alternatorCharging
-                        ? ` · ${listing.alternatorCharging}`
-                        : ""}
-                    </p>
-                  </div>
-                </div>
+              <p className="text-sm text-ink-muted mb-6">
+                Standardized across all six engineering systems buyers ask about
+                before placing a deposit—from second alternators and winter
+                plumbing to suspension stages, FMVSS seatbelts, and 10-ft vs.
+                12-ft garage-door clearance.
+              </p>
 
-                <div className="bg-stone-card border border-ink/15 rounded-sm overflow-hidden">
-                  <div className="h-[3px] w-12 bg-signal" aria-hidden="true" />
-                  <div className="p-5">
-                    <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-1">
-                      02 // Roof &amp; Garage-Door Fit
-                    </p>
-                    <p className="font-display font-extrabold uppercase text-2xl text-ink">
-                      {listing.garageDoorFit}
-                    </p>
-                    <p className="text-xs text-ink-muted mt-1">
-                      Length: {listing.exteriorLengthDisplay} · Roof Height:{" "}
-                      {listing.exteriorHeightDisplay}
-                    </p>
-                  </div>
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {specSections.map((sec) => (
+                  <div
+                    key={sec.code}
+                    className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-2xs flex flex-col"
+                  >
+                    <div className="bg-basalt text-chalk">
+                      <div
+                        className="h-[3px] w-14 bg-signal"
+                        aria-hidden="true"
+                      />
+                      <div className="px-4 py-2.5 flex items-center gap-2.5">
+                        <span className="font-mono text-xs font-bold text-signal">
+                          {sec.code}
+                        </span>
+                        <h3 className="font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-champagne">
+                          {sec.title}
+                        </h3>
+                      </div>
+                    </div>
 
-                <div className="bg-stone-card border border-ink/15 rounded-sm overflow-hidden">
-                  <div className="h-[3px] w-12 bg-signal" aria-hidden="true" />
-                  <div className="p-5">
-                    <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-1">
-                      03 // Interior Standing &amp; Berth
-                    </p>
-                    <p className="font-display font-extrabold uppercase text-2xl text-ink">
-                      {listing.interiorStandingHeightDisplay}
-                    </p>
-                    <p className="text-xs text-ink-muted mt-1">
-                      Sleeps {listing.sleeps}
-                      {listing.gearGarageClearanceInches
-                        ? ` · ${listing.gearGarageClearanceInches}" under-bed gear clearance`
-                        : ""}
-                    </p>
+                    <dl className="divide-y divide-ink/10 px-4 py-1 flex-1">
+                      {sec.rows.map((row) => (
+                        <div
+                          key={row.label}
+                          className="py-2.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4"
+                        >
+                          <dt className="font-mono text-[11px] font-semibold text-ink-muted shrink-0">
+                            {row.label}
+                          </dt>
+                          <dd className="text-xs font-semibold text-ink sm:text-right leading-snug">
+                            {row.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
                   </div>
-                </div>
-
-                <div className="bg-stone-card border border-ink/15 rounded-sm overflow-hidden">
-                  <div className="h-[3px] w-12 bg-signal" aria-hidden="true" />
-                  <div className="p-5">
-                    <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-1">
-                      04 // Water &amp; Toilet Architecture
-                    </p>
-                    <p className="font-display font-extrabold uppercase text-2xl text-ink">
-                      {listing.freshWaterGal !== null
-                        ? `${listing.freshWaterGal} gal Fresh`
-                        : "Custom Water"}
-                      {listing.grayWaterGal !== null
-                        ? ` · ${listing.grayWaterGal} gal Gray`
-                        : ""}
-                    </p>
-                    <p className="text-xs text-ink-muted mt-1">
-                      Toilet: {listing.toiletType}
-                      {listing.blackOrCassetteGal
-                        ? ` (${listing.blackOrCassetteGal} gal)`
-                        : ""}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="bg-stone-card border border-ink/15 rounded-sm overflow-hidden">
-                  <div className="h-[3px] w-12 bg-signal" aria-hidden="true" />
-                  <div className="p-5">
-                    <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-1">
-                      05 // 4-Season Winter Readiness
-                    </p>
-                    <p className="font-display font-extrabold uppercase text-2xl text-ink">
-                      {listing.winterTier}
-                    </p>
-                    <p className="text-xs text-ink-muted mt-1">
-                      {listing.heatingSystem}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="bg-stone-card border border-ink/15 rounded-sm overflow-hidden">
-                  <div className="h-[3px] w-12 bg-signal" aria-hidden="true" />
-                  <div className="p-5">
-                    <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-1">
-                      06 // Chassis &amp; Drivetrain
-                    </p>
-                    <p className="font-display font-extrabold uppercase text-2xl text-ink">
-                      {listing.chassisPlatform} · {listing.drivetrain}
-                    </p>
-                    <p className="text-xs text-ink-muted mt-1">
-                      {listing.wheelbaseInches
-                        ? `${listing.wheelbaseInches}" Wheelbase · `
-                        : ""}
-                      Seller: {listing.seller.name} ({listing.seller.type})
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
             </section>
 
@@ -370,18 +305,18 @@ export default async function ListingDetailPage({
               </section>
             )}
 
-            {/* Salesperson / Seller Toolkit */}
+            {/* Dealer Lot, Overland Show & Seller Monroney Window Sticker Toolkit */}
             <section className="bg-stone-card border border-ink/15 rounded-sm p-6 shadow-2xs">
               <p className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-signal-ink mb-1">
-                Salesperson &amp; Seller Toolkit
+                Showroom Lot, Expo &amp; Seller Toolkit
               </p>
               <h2 className="font-display font-extrabold uppercase text-2xl text-ink mb-2">
-                Download 1200×1200 Facebook Marketplace Photo #2 Spec Card
+                Printable 8.5×11&Prime; Monroney Window Sticker (With QR Code)
               </h2>
               <p className="text-xs text-ink-muted leading-relaxed mb-4">
-                Save the PNG below and upload it as Photo #2 on Facebook
-                Marketplace so mobile swipers see exact lithium kWh, garage-door
-                fit, and short link{" "}
+                Print the 1-page US Letter Monroney Window Sticker to display
+                inside the passenger glass on a dealership lot or at an Overland
+                Expo—complete with all 30 build specs and a scannable QR code to{" "}
                 <strong className="font-mono text-ink">
                   StarryVan.com/v/{listing.shortCode}
                 </strong>
@@ -389,11 +324,19 @@ export default async function ListingDetailPage({
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href={`/api/spec-card/${listing.slug}?download=1`}
-                  download={`starryvan-spec-card-${listing.slug}.png`}
+                  href={`/api/window-sticker/${listing.slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="px-5 py-3 text-xs font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
                 >
-                  Download 1200×1200 Spec Card (PNG) &darr;
+                  Print 8.5×11&Prime; Lot Window Sticker (PDF) &rarr;
+                </a>
+                <a
+                  href={`/api/spec-card/${listing.slug}?download=1`}
+                  download={`starryvan-window-sticker-${listing.slug}.png`}
+                  className="px-5 py-3 text-xs font-display font-bold tracking-[0.16em] uppercase bg-basalt hover:bg-basalt-mid border border-ink/20 text-chalk rounded-sm transition-colors"
+                >
+                  Download Window Sticker (PNG) &darr;
                 </a>
                 <CopyMarketplaceTextButton copyText={fbCopy} />
               </div>

@@ -7,6 +7,7 @@ import {
   ampHoursToKwh,
   buildFacebookMarketplaceCopy,
   buildListingSchemaNodes,
+  buildListingSpecSections,
   classifyGarageDoorFit,
   estimateOffGridAcHours,
   FOUNDER_REFERENCE_SHOWCASE,
@@ -15,6 +16,7 @@ import {
   getSpecCardSubject,
   resolveListingLedger,
 } from "../src/lib/listings.ts";
+import { buildQrSvgPath, generateQrMatrix } from "../src/lib/qr-svg.ts";
 import {
   isNegotiablePath,
   renderMarkdownForPath,
@@ -159,6 +161,7 @@ test("buildListingSchemaNodes emits multi-typed [Vehicle, Product] + deduplicate
 test("Markdown mirrors for /for-sale and /sell return 200 valid Markdown and /v/* is excluded from negotiation", () => {
   assert.equal(isNegotiablePath("/v/demo"), false);
   assert.equal(isNegotiablePath("/api/spec-card/demo"), false);
+  assert.equal(isNegotiablePath("/api/window-sticker/demo"), false);
 
   for (const route of ["/for-sale", "/for-sale.md", "/sell", "/sell.md"]) {
     assert.equal(isNegotiablePath(route), true);
@@ -176,4 +179,61 @@ test("Markdown mirrors for /for-sale and /sell return 200 valid Markdown and /v/
   // Reference preview slug must NOT resolve as a live /for-sale/demo listing
   const demoForSale = renderMarkdownForPath("/for-sale/demo");
   assert.equal(demoForSale.status, 404);
+});
+
+test("buildListingSpecSections generates 6 structured categories and 30 complete rows without placeholder leaks", () => {
+  const sections = buildListingSpecSections(FOUNDER_REFERENCE_SHOWCASE);
+  assert.equal(sections.length, 6);
+  const allRows = sections.flatMap((s) => s.rows);
+  assert.equal(allRows.length, 30);
+
+  for (const sec of sections) {
+    assert.equal(sec.rows.length, 5, `${sec.code} should contain 5 rows`);
+    for (const row of sec.rows) {
+      assert.ok(row.label.trim().length > 0);
+      assert.ok(row.value.trim().length > 0);
+      assert.equal(row.value.includes("undefined"), false);
+      assert.equal(
+        /tape-measure/i.test(`${row.label} ${row.value}`),
+        false,
+        "Zero tape-measure wording allowed"
+      );
+    }
+  }
+
+  // Also test automatic COMPARE_PROFILES fallback when buildSheet is omitted
+  const linkedSections = buildListingSpecSections({
+    ...FOUNDER_REFERENCE_SHOWCASE,
+    linkedModelId: "remote-vans-friday",
+    buildSheet: undefined,
+  });
+  assert.equal(linkedSections.length, 6);
+  assert.equal(linkedSections.flatMap((s) => s.rows).length, 30);
+});
+
+test("generateQrMatrix and buildQrSvgPath produce valid ISO/IEC 18004 QR matrices with intact 7x7 finders", () => {
+  const matrix = generateQrMatrix("https://starryvan.com/v/demo");
+  assert.equal(matrix.length, 29);
+  assert.equal(matrix[0].length, 29);
+
+  const assertFinderAt = (r0, c0) => {
+    for (let r = 0; r < 7; r++) {
+      for (let c = 0; c < 7; c++) {
+        const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+        const isCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+        assert.equal(
+          matrix[r0 + r][c0 + c],
+          isBorder || isCore,
+          `Finder mismatch at (${r0 + r},${c0 + c})`
+        );
+      }
+    }
+  };
+  assertFinderAt(0, 0);
+  assertFinderAt(0, 22);
+  assertFinderAt(22, 0);
+
+  const qrSvg = buildQrSvgPath(matrix, 3);
+  assert.equal(qrSvg.viewBoxSize, 35);
+  assert.ok(qrSvg.pathD.startsWith("M3 3h1v1h-1z"));
 });
