@@ -151,8 +151,22 @@ export interface VerifiedGarageKitItem {
   founderTested: boolean;
   liftInchesMax: number;
   usableKwh: number | null;
+  imageUrl: string;
   href: string;
   sourceUrl: string;
+}
+
+function resolveSuspensionKitImage(slug: string): string {
+  if (slug.includes("method")) {
+    return "/images/suspension/sprinter-3500-after-agile-coilover-method-901-golden-hour.webp";
+  }
+  if (slug.includes("agile-2wd")) {
+    return "/images/suspension/agile-front-coilover-spring-upper-perch.webp";
+  }
+  if (slug.includes("agile")) {
+    return "/images/suspension/agile-bilstein-b6-front-coilover-knuckle-install.webp";
+  }
+  return "/images/heroes/van-suspension-upgrade-hero.webp";
 }
 
 export function getVerifiedGarageKitCatalog(): VerifiedGarageKitItem[] {
@@ -172,6 +186,7 @@ export function getVerifiedGarageKitCatalog(): VerifiedGarageKitItem[] {
     founderTested: Boolean(k.founderTested),
     liftInchesMax: k.liftInchesMax,
     usableKwh: null,
+    imageUrl: resolveSuspensionKitImage(k.slug),
     href: `/systems/van-suspension#${k.slug}`,
     sourceUrl: k.sourceUrl,
   }));
@@ -192,6 +207,7 @@ export function getVerifiedGarageKitCatalog(): VerifiedGarageKitItem[] {
     founderTested: false,
     liftInchesMax: 0,
     usableKwh: p.usableKwh,
+    imageUrl: "/images/heroes/van-48v-power-system-hero.webp",
     href: `/systems/off-grid-power-kits#${p.slug}`,
     sourceUrl: p.sourceUrl,
   }));

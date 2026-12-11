@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import PageHeroBanner from "@/components/PageHeroBanner";
 import GarageBuildBoard from "@/components/garage/GarageBuildBoard";
-import { BUSINESS, ORIGIN } from "@/lib/business";
+import { ORIGIN } from "@/lib/business";
 import {
   buildPageGraph,
   buildPageMetadata,
@@ -12,35 +11,35 @@ import {
 import { vans } from "@/lib/vans";
 
 const PAGE_TITLE =
-  "StarryVan Garage App (Free) | Compare Camper Vans, Pin Parts & Plan Your Build";
-const PAGE_DESCRIPTION = `Get the free StarryVan Garage App ($0, zero login or dealer spam): compare ${vans.length} verified Class B camper vans & 4x4 expedition rigs, pin Method wheels, suspension & 48V lithium kits, save links from any website, share your Builder Notebook with your spouse or custom builder, and set user-controlled regional deal alerts.`;
+  "StarryVan Garage App (Free) | Save Camper Vans, Parts & Links";
+const PAGE_DESCRIPTION = `Get the free StarryVan Garage App ($0, zero login or spam): save and compare ${vans.length} verified Class B camper vans & 4x4 rigs, pin Method wheels, suspension & lithium power kits, paste links from any website, share notes with your spouse or builder, and set local deal alerts.`;
 const HERO_IMG =
   "/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test.webp";
 const HERO_OG =
   "/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test-og-1200x630.jpg";
 const HERO_ALT =
-  "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile backed up to a 12-foot residential RV shop garage door during a physical clearance test";
+  "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile backed up to a 12-foot residential RV shop garage door";
 
 export const GARAGE_APP_FAQS = [
   {
-    question: "Is the StarryVan Garage App really free, and does it require an account?",
+    question: "Is the StarryVan Garage App free, and how do I install it on my phone?",
     answer:
-      "Yes—StarryVan Garage is 100% free ($0) and works immediately in your browser or installed to your iPhone, Android, Mac, or Windows Home Screen without any login wall. Your saved vans, aftermarket parts, pinned web links, and Builder Notebook stay under your control, and you only enter an email if you choose to turn on regional Deal & Build-Slot Radar.",
+      "Yes—StarryVan Garage is 100% free ($0) with zero login required. Tap Download App at the top of the screen: on Android or Chrome it installs in one tap, and on iPhone Safari you tap Share at the bottom of your screen and choose Add to Home Screen to place the StarryVan icon right on your phone.",
   },
   {
-    question: "Can I pin links, aftermarket wheels, suspension kits, and photos from other websites?",
+    question: "Can I save links and photos from Facebook Marketplace, RVTrader, or parts sites?",
     answer:
-      "Yes. Paste any public link—such as Method Race Wheels, Agile Offroad or Van Compass suspension kits, Facebook Marketplace or RVTrader listings, builder floorplans, or image URLs—and StarryVan Garage automatically pulls a visual preview card where you can organize folders and write personal notes for your spouse or builder.",
+      "Yes. Paste any link into the top bar and tap Save. StarryVan Garage automatically pulls a photo preview card where you can keep personal notes alongside your saved vans, wheels, and suspension kits.",
   },
   {
-    question: "How do I tell Siri, Grok, ChatGPT, Claude, Muse, or Dot to add gear to my StarryVan Garage?",
+    question: "Can Siri, ChatGPT, Grok, or Claude add items to my Garage?",
     answer:
-      "Tell your AI assistant to save any van, wheel, suspension kit, or URL using StarryVan's open Action URL format (https://starryvan.com/garage?add_url=URL&title=NAME&note=NOTE&via=agent or https://starryvan.com/garage?q=Method+901+wheels&via=agent). Tapping that link—or letting a browser agent open it—pins the item straight onto your board and runs an automatic fitment and garage-door check.",
+      "Yes. Open the Notes tab and tap Copy AI Setup to give your assistant StarryVan's 1-tap Action link format so it can save vans, Method wheels, suspension kits, or web links directly to your board.",
   },
   {
-    question: "How do Deal & Build-Slot Radar alerts avoid spam?",
+    question: "Will Deal Alerts spam me or share my email with dealers?",
     answer:
-      "You choose the exact triggers (local turnkey vans, open custom builder slots, price drops on your saved models, or seasonal deals on your pinned parts), your home ZIP code and travel radius, and instant strong-fit matches versus a calm weekly digest. StarryVan never sells your email to dealer lead brokers, and you can pause alerts in one tap.",
+      "Never. Deal Alerts are off by default, never sold to dealers, and only notify you for the exact triggers and ZIP radius you pick. You can pause or turn them off in one tap.",
   },
 ] as const;
 
@@ -100,12 +99,11 @@ const jsonLd = buildPageGraph([
     publisher: organizationRef,
     offers: { "@id": OFFER_ID },
     featureList: [
-      `Side-by-side shortlist and calm 2 Wins + 2 Watch-Outs fit advisor across ${vans.length} verified Class B vans and 4x4 expedition rigs`,
-      "1-tap saving for verified aftermarket wheels (Method MR901/MR703), suspension kits (Agile Offroad, Van Compass, SumoSprings), and 48V/12V lithium systems",
-      "Visual link and photo pinning from external websites with personal notes",
-      "AI assistant and bot Action URLs plus browser WebMCP tools",
-      "1-click shareable Spouse & Custom Builder Brief and printable build sheet",
-      "User-controlled, zero-spam regional Deal & Build-Slot Radar",
+      `Visual board for saving and comparing ${vans.length} verified Class B vans and 4x4 rigs`,
+      "1-tap saving for verified wheels (Method MR901/MR703), suspension kits (Agile Offroad, Van Compass), and 48V/12V lithium systems",
+      "1-tap visual link saving from Facebook Marketplace, RVTrader, and parts websites",
+      "1-tap native phone sharing for spouse or custom builder notes",
+      "User-controlled, zero-spam local deal and build-slot alerts",
     ],
   },
   {
@@ -143,50 +141,27 @@ export default function GarageAppPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <PageHeroBanner
-        breadcrumbLabel="My Van Garage App"
-        eyebrow="Free Installable Web App ($0) · Pinterest-Style Build Board · AI Bot Ready"
-        title="Your Personal Van Garage & Builder Notebook."
-        subtitle={`Save your favorite Class B vans & 4x4 rigs, pin Method wheels, suspension & lithium power kits, paste links from any website, and share one clean Build Brief with your spouse or custom builder—100% free from ${BUSINESS.name} with zero login or spam.`}
-        imageSrc={HERO_IMG}
-        imageAlt={HERO_ALT}
-        objectPosition="center 52%"
-        size="compact"
-        unoptimized
-      />
+      <GarageBuildBoard heroImageSrc={HERO_IMG} heroImageAlt={HERO_ALT} />
 
-      <GarageBuildBoard />
-
-      {/* ─── Server-Rendered App FAQ Section (100% Visible Parity) ─── */}
-      <section className="relative z-10 bg-chalk text-ink py-16 md:py-22 px-6 print:hidden">
-        <div className="max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-3 mb-3">
-            <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
-            <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-              06 // How StarryVan Garage Works
-            </span>
-          </div>
-          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-ink leading-[0.96] mb-8">
-            Free App, Privacy &amp; AI Assistant Questions.
+      {/* Quiet, collapsed-by-default FAQ footer for quick answers & schema parity */}
+      <section className="bg-stone text-ink border-t border-ink/12 py-10 px-4 sm:px-6 print:hidden">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="font-display font-bold uppercase text-lg text-ink-muted tracking-wider mb-3">
+            Quick App &amp; Privacy Questions
           </h2>
-
-          <div className="space-y-4">
+          <div className="divide-y divide-ink/12 border-y border-ink/12">
             {GARAGE_APP_FAQS.map((faq) => (
-              <details
-                key={faq.question}
-                open
-                className="group bg-stone-card border border-ink/16 rounded-sm p-5 sm:p-6"
-              >
-                <summary className="font-display font-bold uppercase text-lg sm:text-xl text-ink cursor-pointer list-none flex items-center justify-between gap-4">
+              <details key={faq.question} className="group py-3.5">
+                <summary className="font-sans font-semibold text-sm text-ink cursor-pointer list-none flex items-center justify-between gap-3">
                   <span>{faq.question}</span>
                   <span
                     aria-hidden="true"
-                    className="font-mono text-signal-ink text-sm shrink-0"
+                    className="font-mono text-signal-ink text-base shrink-0"
                   >
                     +
                   </span>
                 </summary>
-                <p className="text-sm text-ink-muted leading-relaxed mt-3">
+                <p className="text-sm text-ink-muted leading-relaxed mt-2 pr-6">
                   {faq.answer}
                 </p>
               </details>

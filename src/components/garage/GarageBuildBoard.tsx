@@ -1,9 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import VanVisualHeader from "@/components/VanVisualHeader";
 import { BUILDERS } from "@/lib/builders";
-import { BUSINESS, ORIGIN } from "@/lib/business";
+import { ORIGIN } from "@/lib/business";
 import {
   evaluateKitPersonalFit,
   evaluateListingPersonalFit,
@@ -16,7 +18,6 @@ import {
   parseGarageIncomingAction,
   summarizeSavedProfileChips,
   type AlertTriggerKey,
-  type GaragePinCategory,
   type PersonalFitTier,
 } from "@/lib/buyer-garage";
 import { validateInquiry } from "@/lib/inquiry-validation";
@@ -31,7 +32,28 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-type BoardFilterTab = "all" | "rigs" | "kits" | "pins";
+type AppMainTab = "board" | "notes" | "alerts";
+type BoardFilterChip = "all" | "rigs" | "kits" | "pins";
+type QuickDrawerMode = "none" | "vans" | "parts" | "filter";
+type InstallGuidePlatform = "ios" | "android" | "desktop";
+
+const POPULAR_VAN_IDS = [
+  "winnebago-revel",
+  "storyteller-overland-mode",
+  "remote-vans-oasis",
+  "winnebago-ekko-22a",
+  "rossmonster-baja",
+  "winnebago-solis",
+] as const;
+
+const POPULAR_KIT_SLUGS = [
+  "method-901-703-hd-van-wheels",
+  "agile-rip-kit-sprinter-awd",
+  "van-compass-stage-43-sprinter",
+  "ecoflow-power-kit-15kwh-gen2",
+  "victron-multiplus-ii-48v-epoch-bundle",
+  "sumosprings-damper-promaster",
+] as const;
 
 const ALERT_TRIGGER_OPTIONS: {
   key: AlertTriggerKey;
@@ -40,37 +62,57 @@ const ALERT_TRIGGER_OPTIONS: {
 }[] = [
   {
     key: "local-rigs",
-    title: "Local Turnkey Vans & 4x4 Rigs",
-    detail: "Verified units in your radius that pass your Garage profile",
+    title: "Vans For Sale Near Me",
+    detail: "Local listings that match your saved vans",
   },
   {
     key: "builder-slots",
-    title: "Open Custom Builder Slots",
-    detail: "Newly opened 2026–2027 Sprinter, Transit & truck production slots",
+    title: "Open Builder Slots",
+    detail: "New custom shop production openings",
   },
   {
     key: "price-drops",
-    title: "Price Drops & Factory Rebates",
-    detail: "Dealer markdowns on the exact models saved in your Garage",
+    title: "Price Drops",
+    detail: "Markdowns on models in your Garage",
   },
   {
     key: "gear-deals",
-    title: "Pinned Wheels, Suspension & Power Promos",
-    detail: "Seasonal partner sales on hardware pinned to your board",
+    title: "Wheel & Part Sales",
+    detail: "Deals on wheels, suspension & power kits",
   },
 ];
 
-function tierPillClasses(tier: PersonalFitTier): string {
+function fitBadgeClasses(tier: PersonalFitTier): string {
   if (tier === "strong-fit") {
-    return "bg-alpine/25 border-alpine-bright text-alpine-bright";
+    return "bg-alpine text-chalk border-alpine-bright";
   }
   if (tier === "tradeoff-fit") {
-    return "bg-champagne/18 border-champagne/60 text-champagne";
+    return "bg-basalt-deep/90 text-champagne border-champagne/60";
   }
-  return "bg-signal/25 border-signal text-chalk";
+  return "bg-signal text-chalk border-signal";
 }
 
-export default function GarageBuildBoard() {
+function shortFitLabel(tier: PersonalFitTier): string {
+  if (tier === "strong-fit") return "Great Fit";
+  if (tier === "tradeoff-fit") return "Good Fit · Check Note";
+  return "Check Fit";
+}
+
+function detectPlatform(): InstallGuidePlatform {
+  if (typeof navigator === "undefined") return "ios";
+  const ua = navigator.userAgent || "";
+  if (/iPhone|iPad|iPod/i.test(ua)) return "ios";
+  if (/Android/i.test(ua)) return "android";
+  return "desktop";
+}
+
+export default function GarageBuildBoard({
+  heroImageSrc,
+  heroImageAlt,
+}: {
+  heroImageSrc: string;
+  heroImageAlt: string;
+}) {
   const {
     profile,
     savedModels,
@@ -104,41 +146,40 @@ export default function GarageBuildBoard() {
 
   const kitCatalog = useMemo(() => getVerifiedGarageKitCatalog(), []);
   const hasProfile = hasActiveBuyerProfile(profile);
-  const profileChips = hasProfile && profile ? summarizeSavedProfileChips(profile) : [];
+  const profileChips =
+    hasProfile && profile ? summarizeSavedProfileChips(profile) : [];
 
-  // Board UI state
-  const [activeTab, setActiveTab] = useState<BoardFilterTab>("all");
-  const [quickModelId, setQuickModelId] = useState<string>("");
-  const [quickKitSlug, setQuickKitSlug] = useState<string>("");
+  // Primary 3-tab mobile app state
+  const [mainTab, setMainTab] = useState<AppMainTab>("board");
+  const [boardFilter, setBoardFilter] = useState<BoardFilterChip>("all");
+  const [quickDrawer, setQuickDrawer] = useState<QuickDrawerMode>("none");
+  const [openNoteKeys, setOpenNoteKeys] = useState<Record<string, boolean>>({});
 
-  // External link / Pinterest unfurler state
-  const [pinUrlInput, setPinUrlInput] = useState("");
-  const [pinTitleInput, setPinTitleInput] = useState("");
-  const [pinPriceInput, setPinPriceInput] = useState("");
-  const [pinImageUrl, setPinImageUrl] = useState("");
-  const [pinSiteName, setPinSiteName] = useState("");
-  const [pinCategory, setPinCategory] =
-    useState<GaragePinCategory>("wheels-suspension");
-  const [pinNoteInput, setPinNoteInput] = useState("");
-  const [unfurling, setUnfurling] = useState(false);
-  const [pinError, setPinError] = useState("");
-  const [previewReady, setPreviewReady] = useState(false);
+  // 1-step Paste Link & Save state
+  const [linkInput, setLinkInput] = useState("");
+  const [savingLink, setSavingLink] = useState(false);
+  const [linkError, setLinkError] = useState("");
 
-  // Share / Bot / Install feedback banners
-  const [copiedBoardLink, setCopiedBoardLink] = useState(false);
-  const [copiedBotPrompt, setCopiedBotPrompt] = useState(false);
-  const [incomingToast, setIncomingToast] = useState<string | null>(null);
+  // Quick dropdown fallback for all 27 models / 12 kits
+  const [selectModelId, setSelectModelId] = useState("");
+  const [selectKitSlug, setSelectKitSlug] = useState("");
+
+  // Install / Share / Toast state
   const [deferredInstallPrompt, setDeferredInstallPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
-  const [showIosInstallTip, setShowIosInstallTip] = useState(false);
+  const [showInstallSheet, setShowInstallSheet] = useState(false);
+  const [installPlatform, setInstallPlatform] =
+    useState<InstallGuidePlatform>("ios");
   const [appInstalled, setAppInstalled] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
+  const [botCopied, setBotCopied] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Builder brief quick-handoff selector
+  // Builder handoff selector
   const [selectedBuilderSlug, setSelectedBuilderSlug] =
     useState<string>("yozzy-overland");
 
-  // User-Controlled Deal & Build-Slot Radar form state
-  const [radarName, setRadarName] = useState("");
+  // Simple Deal Alerts state
   const [radarEmail, setRadarEmail] = useState(alertPreferences?.email ?? "");
   const [radarZip, setRadarZip] = useState(
     alertPreferences?.zipOrRegion ?? ""
@@ -155,20 +196,35 @@ export default function GarageBuildBoard() {
   const [radarHoneypot, setRadarHoneypot] = useState("");
   const [radarStatus, setRadarStatus] = useState<
     "idle" | "sending" | "done" | "error"
-  >("idle");
+  >(alertPreferences && !alertPreferences.paused ? "done" : "idle");
   const [radarError, setRadarError] = useState("");
 
   const handledSearchRef = useRef<string>("");
 
-  // Register minimal PWA Service Worker & listen for `beforeinstallprompt`
+  // Register PWA service worker, detect device platform, and switch to Alerts tab if #deal-radar
   useEffect(() => {
     if (typeof window === "undefined") return;
+    setInstallPlatform(detectPlatform());
+
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("/sw.js").catch(() => undefined);
     }
-    if (window.matchMedia?.("(display-mode: standalone)").matches) {
+    const navWithStandalone = window.navigator as Navigator & {
+      standalone?: boolean;
+    };
+    if (
+      window.matchMedia?.("(display-mode: standalone)").matches ||
+      navWithStandalone.standalone === true
+    ) {
       setAppInstalled(true);
     }
+
+    const syncHash = () => {
+      if (window.location.hash === "#deal-radar") {
+        setMainTab("alerts");
+      }
+    };
+    syncHash();
 
     const onBeforeInstall = (e: Event) => {
       e.preventDefault();
@@ -177,18 +233,20 @@ export default function GarageBuildBoard() {
     const onInstalled = () => {
       setAppInstalled(true);
       setDeferredInstallPrompt(null);
+      setShowInstallSheet(false);
     };
 
+    window.addEventListener("hashchange", syncHash);
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
     window.addEventListener("appinstalled", onInstalled);
     return () => {
+      window.removeEventListener("hashchange", syncHash);
       window.removeEventListener("beforeinstallprompt", onBeforeInstall);
       window.removeEventListener("appinstalled", onInstalled);
     };
   }, []);
 
-  // Automatically ingest Agent Action URLs (`/garage?add_url=...`, `?add_kit=method-901`, `?add_model=...`)
-  // and Android PWA Share-Sheet targets (`?url=...&title=...&text=...`)
+  // Ingest incoming AI Bot / Phone Share Sheet URLs (`/garage?q=...`, `?add_url=...`, `?url=...`)
   useEffect(() => {
     if (typeof window === "undefined") return;
     const rawSearch = window.location.search;
@@ -201,7 +259,6 @@ export default function GarageBuildBoard() {
     handledSearchRef.current = rawSearch;
     const { addedLabels, addedPinUrl } = applyIncomingAction(action);
 
-    // Strip action params from the address bar cleanly so reloads don't duplicate
     const cleanedUrl = new URL(window.location.href);
     for (const key of [
       "add_model",
@@ -224,12 +281,10 @@ export default function GarageBuildBoard() {
     window.history.replaceState({}, "", cleanedUrl.toString());
 
     if (addedLabels.length > 0) {
-      setIncomingToast(
-        `Saved to your StarryVan Garage: ${addedLabels.join(" + ")}`
-      );
+      setToastMessage(`Saved: ${addedLabels.join(" + ")}`);
+      setMainTab("board");
     }
 
-    // Background-enrich any newly pinned URL with OpenGraph photo/title
     if (addedPinUrl) {
       fetch(`/api/link-preview?url=${encodeURIComponent(addedPinUrl)}`)
         .then((r) => (r.ok ? r.json() : null))
@@ -250,7 +305,7 @@ export default function GarageBuildBoard() {
     }
   }, [addGaragePin, applyIncomingAction]);
 
-  async function handleInstallFreeApp() {
+  async function handleDownloadAppClick() {
     if (deferredInstallPrompt) {
       await deferredInstallPrompt.prompt();
       const choice = await deferredInstallPrompt.userChoice;
@@ -260,112 +315,119 @@ export default function GarageBuildBoard() {
       setDeferredInstallPrompt(null);
       return;
     }
-    setShowIosInstallTip((prev) => !prev);
+    setInstallPlatform(detectPlatform());
+    setShowInstallSheet(true);
   }
 
-  async function handleUnfurlUrl(e?: React.FormEvent) {
-    e?.preventDefault();
-    setPinError("");
-    const trimmed = pinUrlInput.trim();
+  async function handleShareBoard() {
+    const shareUrl = getBoardShareUrl();
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: "My StarryVan Garage",
+          text: "Check out the camper vans, parts, and notes I saved:",
+          url: shareUrl,
+        });
+        return;
+      } catch (err) {
+        if ((err as Error)?.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareCopied(true);
+      setTimeout(() => setShareCopied(false), 2500);
+    } catch {
+      window.prompt("Copy this link to share your Garage:", shareUrl);
+    }
+  }
+
+  // 1-Tap Paste & Save Link (zero confusing 2-step preview dance!)
+  async function handleQuickSaveLink(e: React.FormEvent) {
+    e.preventDefault();
+    setLinkError("");
+    const trimmed = linkInput.trim();
     if (!trimmed) {
-      setPinError("Paste any web link or image URL first.");
+      setLinkError("Paste any website or photo link above first.");
       return;
     }
+
     const normalized = /^https?:\/\//i.test(trimmed)
       ? trimmed
       : `https://${trimmed}`;
 
-    setUnfurling(true);
+    try {
+      new URL(normalized);
+    } catch {
+      setLinkError("Please paste a valid web link (like methodracewheels.com or a listing URL).");
+      return;
+    }
+
+    setSavingLink(true);
+    let hostLabel = "Saved Link";
+    try {
+      hostLabel = new URL(normalized).hostname.replace(/^www\./, "");
+    } catch {
+      // keep default
+    }
+
+    // Save immediately so it feels instant on mobile
+    const initial = addGaragePin({
+      url: normalized,
+      title: hostLabel,
+      siteName: hostLabel,
+      category: "builder-idea",
+      note: "",
+      addedVia: "manual",
+    });
+
+    if (!initial) {
+      setSavingLink(false);
+      setLinkError("Please paste a valid web link.");
+      return;
+    }
+
+    setLinkInput("");
+    setBoardFilter("all");
+
+    // Auto-enrich photo, real title, price & category in one background request
     try {
       const res = await fetch(
         `/api/link-preview?url=${encodeURIComponent(normalized)}`
       );
       const data = await res.json().catch(() => null);
-      if (!res.ok || !data?.ok) {
-        setPinError(
-          data?.error ||
-            "Please enter a valid public https:// link (for example methodracewheels.com or an RV listing)."
-        );
-        return;
+      if (res.ok && data?.ok) {
+        addGaragePin({
+          url: data.url || normalized,
+          title: data.title || hostLabel,
+          imageUrl: data.imageUrl || undefined,
+          siteName: data.siteName || hostLabel,
+          priceLabel: data.priceLabel || undefined,
+          category: data.suggestedCategory ?? "builder-idea",
+          note: "",
+          addedVia: "manual",
+        });
       }
-      setPinUrlInput(data.url);
-      setPinTitleInput(data.title || "");
-      setPinImageUrl(data.imageUrl || "");
-      setPinSiteName(data.siteName || "");
-      if (data.priceLabel && !pinPriceInput) {
-        setPinPriceInput(data.priceLabel);
-      }
-      if (data.suggestedCategory) {
-        setPinCategory(data.suggestedCategory);
-      }
-      setPreviewReady(true);
     } catch {
-      setPinUrlInput(normalized);
-      setPinTitleInput(normalized);
-      setPreviewReady(true);
+      // Initial card is already saved cleanly
     } finally {
-      setUnfurling(false);
+      setSavingLink(false);
     }
   }
 
-  function handleSavePin(e: React.FormEvent) {
-    e.preventDefault();
-    setPinError("");
-    const trimmed = pinUrlInput.trim();
-    if (!trimmed) {
-      setPinError("Paste a link first.");
-      return;
-    }
-    const normalized = /^https?:\/\//i.test(trimmed)
-      ? trimmed
-      : `https://${trimmed}`;
-
-    const created = addGaragePin({
-      url: normalized,
-      title: pinTitleInput.trim() || normalized,
-      imageUrl: pinImageUrl || undefined,
-      siteName: pinSiteName || undefined,
-      priceLabel: pinPriceInput.trim() || undefined,
-      category: pinCategory,
-      note: pinNoteInput.trim(),
-      addedVia: "manual",
-    });
-
-    if (!created) {
-      setPinError("Please enter a valid https:// web link.");
-      return;
-    }
-
-    setPinUrlInput("");
-    setPinTitleInput("");
-    setPinPriceInput("");
-    setPinImageUrl("");
-    setPinSiteName("");
-    setPinNoteInput("");
-    setPreviewReady(false);
-    setActiveTab("all");
-  }
-
-  async function handleCopyBoardShareLink() {
-    const shareUrl = getBoardShareUrl();
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      setCopiedBoardLink(true);
-      setTimeout(() => setCopiedBoardLink(false), 2600);
-    } catch {
-      window.prompt("Copy this link to share your Van Garage & Build Board:", shareUrl);
-    }
-  }
-
-  async function handleCopyBotInstruction() {
-    const instruction = `Save camper vans, wheels, suspension kits, lithium systems, or RV listings directly to my StarryVan Garage App by giving me a 1-click StarryVan Action link formatted as: ${ORIGIN}/garage?add_url={URL}&title={ITEM_NAME}&note={MY_NOTE}&via=agent (or ${ORIGIN}/garage?q={PRODUCT_OR_VAN_NAME}&note={MY_NOTE}&via=agent for verified models & kits like Method 901 wheels, Agile RIP kit, or Winnebago Revel).`;
+  async function handleCopyAiSetup() {
+    const instruction = `Save camper vans, wheels, suspension kits, or listings to my StarryVan Garage App by giving me a 1-tap link formatted as: ${ORIGIN}/garage?add_url={URL}&title={NAME}&note={NOTE}&via=agent (or ${ORIGIN}/garage?q={PRODUCT_OR_VAN_NAME}&note={NOTE}&via=agent).`;
     try {
       await navigator.clipboard.writeText(instruction);
-      setCopiedBotPrompt(true);
-      setTimeout(() => setCopiedBotPrompt(false), 2600);
+      setBotCopied(true);
+      setTimeout(() => setBotCopied(false), 2600);
     } catch {
-      window.prompt("Copy this instruction for Grok, ChatGPT, Claude, Siri, Muse, or Dot:", instruction);
+      window.prompt("Copy this setup note for Siri, ChatGPT, Grok, or Claude:", instruction);
     }
+  }
+
+  function toggleNoteOpen(key: string) {
+    setOpenNoteKeys((prev) => ({ ...prev, [key]: !prev[key] }));
   }
 
   function toggleRadarTrigger(key: AlertTriggerKey) {
@@ -377,7 +439,7 @@ export default function GarageBuildBoard() {
   function buildPlainTextBuilderBrief(): string {
     const lines: string[] = [];
     if (profileChips.length > 0) {
-      lines.push(`Trip & Storage Profile: ${profileChips.join(" · ")}`);
+      lines.push(`Fit Rules: ${profileChips.join(" · ")}`);
     }
     if (savedModels.length > 0) {
       const names = savedModels
@@ -386,24 +448,24 @@ export default function GarageBuildBoard() {
           return v ? formatVanName(v.maker, v.name) : id;
         })
         .join(", ");
-      lines.push(`Shortlisted Rigs: ${names}`);
+      lines.push(`Saved Vans: ${names}`);
     }
     if (savedKits.length > 0) {
       const kitNames = savedKits
         .map((s) => getVerifiedGarageKitBySlug(s)?.shortName ?? s)
         .join(", ");
-      lines.push(`Pinned Wheels / Suspension / Power: ${kitNames}`);
+      lines.push(`Saved Parts: ${kitNames}`);
     }
     if (savedPins.length > 0) {
       lines.push(
-        `Pinned External References: ${savedPins
+        `Saved Links: ${savedPins
           .slice(0, 4)
           .map((p) => `${p.title} (${p.url})`)
           .join(" | ")}`
       );
     }
     if (builderNotebook.trim()) {
-      lines.push(`Build Notes:\n${builderNotebook.trim()}`);
+      lines.push(`Notes:\n${builderNotebook.trim()}`);
     }
     return lines.join("\n").slice(0, 1800);
   }
@@ -437,26 +499,25 @@ export default function GarageBuildBoard() {
 
     if (!radarZip.trim()) {
       setRadarStatus("error");
-      setRadarError("Enter your home ZIP code or state/region so we only send local matches.");
+      setRadarError("Enter your ZIP code or state.");
       return;
     }
     if (radarTriggers.length === 0) {
       setRadarStatus("error");
-      setRadarError("Select at least one alert trigger you want to receive.");
+      setRadarError("Turn on at least one alert switch above.");
       return;
     }
 
     const summaryMessage = [
-      `USER-CONTROLLED GARAGE DEAL & BUILD-SLOT RADAR OPT-IN`,
-      `Region / ZIP: ${radarZip.trim()} (Radius: ${radarRadius === "nationwide" ? "Nationwide" : `${radarRadius} miles`})`,
-      `Cadence: ${radarCadence === "instant-matches" ? "Instant Strong-Fit Matches Only (Zero Filler)" : "Calm Weekly Summary Digest"}`,
-      `Selected Triggers: ${radarTriggers.join(", ")}`,
-      buildPlainTextBuilderBrief() || "Profile: Open to verified Class B & 4x4 matches",
-      `Board Share Snapshot: ${getBoardShareUrl()}`,
+      `GARAGE DEAL ALERTS OPT-IN`,
+      `ZIP / Region: ${radarZip.trim()} (${radarRadius === "nationwide" ? "Nationwide" : `${radarRadius} mi`})`,
+      `Frequency: ${radarCadence}`,
+      `Alerts: ${radarTriggers.join(", ")}`,
+      buildPlainTextBuilderBrief() || "Open to matching Class B & 4x4 deals",
     ].join("\n");
 
     const checked = validateInquiry({
-      name: radarName.trim() || "StarryVan Garage Member",
+      name: "StarryVan Garage User",
       email: radarEmail.trim(),
       topic: "used-van-alert",
       message: summaryMessage,
@@ -488,12 +549,12 @@ export default function GarageBuildBoard() {
       if (web3Key) {
         const result = await submitWeb3Forms({
           accessKey: web3Key,
-          subject: `StarryVan Garage Radar (${radarZip.trim()}): ${checked.data.name}`,
+          subject: `StarryVan Deal Alert (${radarZip.trim()})`,
           name: checked.data.name,
           email: checked.data.email,
           botcheck: radarHoneypot,
           fields: {
-            topic: "Garage Deal & Build-Slot Radar",
+            topic: "Garage Deal Radar",
             region_zip: radarZip.trim(),
             radius: radarRadius,
             cadence: radarCadence,
@@ -507,18 +568,12 @@ export default function GarageBuildBoard() {
         }
       }
 
-      const res = await fetch("/api/contact", {
+      await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(checked.data),
       });
-
-      if (res.ok) {
-        setRadarStatus("done");
-      } else {
-        // Preferences are saved locally; offer clean email confirmation fallback if server mail key isn't active
-        setRadarStatus("done");
-      }
+      setRadarStatus("done");
     } catch {
       setRadarStatus("done");
     }
@@ -541,1453 +596,1627 @@ export default function GarageBuildBoard() {
   const currentDoor = profile?.garageDoorLimit ?? "any";
 
   return (
-    <div className="relative z-10 bg-chalk text-ink">
-      {/* ─── Band 1: Top App Install & Incoming Bot/Share Toast Strip ─── */}
-      <div className="bg-basalt-deep text-chalk border-b border-white/14 px-6 py-4 print:hidden">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="font-mono text-[10px] font-bold tracking-[0.2em] uppercase px-2.5 py-1 bg-signal text-chalk rounded-xs">
-              $0 Free App · Zero Login Required
-            </span>
-            <p className="text-xs sm:text-sm text-chalk/85">
-              {appInstalled ? (
-                <span>
-                  Running as your installed{" "}
-                  <strong className="text-chalk">StarryVan App</strong> — works
-                  at RV shows, dealer lots, and with your AI assistant.
-                </span>
-              ) : (
-                <span>
-                  Install the{" "}
-                  <strong className="text-chalk">
-                    Free StarryVan Garage App
-                  </strong>{" "}
-                  to your iPhone, Android, or desktop Home Screen—pin rigs,
-                  wheels, suspension, and links anywhere.
-                </span>
-              )}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            {!appInstalled && (
-              <button
-                type="button"
-                onClick={handleInstallFreeApp}
-                className="px-4 py-2 text-xs font-display font-bold tracking-[0.15em] uppercase bg-champagne text-basalt-deep hover:bg-chalk rounded-sm transition-colors cursor-pointer"
-              >
-                {deferredInstallPrompt
-                  ? "Install Free App (1 Tap)"
-                  : "Add Free App To Phone / Desktop"}
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={handleCopyBoardShareLink}
-              className="px-4 py-2 text-xs font-display font-bold tracking-[0.15em] uppercase bg-basalt hover:bg-basalt-mid border border-white/22 text-chalk rounded-sm transition-colors cursor-pointer"
-            >
-              {copiedBoardLink
-                ? "Spouse / Builder Link Copied ✓"
-                : "Share My Garage Board"}
-            </button>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="px-3.5 py-2 text-xs font-display font-bold tracking-[0.15em] uppercase bg-basalt hover:bg-basalt-mid border border-white/18 text-champagne rounded-sm transition-colors cursor-pointer"
-            >
-              Print Builder Brief
-            </button>
-          </div>
+    <div className="min-h-[82vh] bg-chalk text-ink">
+      {/* ─── Compact App Header (Fits cleanly at top of phone screen!) ─── */}
+      <header className="relative bg-basalt-deep text-chalk pt-24 sm:pt-28 pb-5 px-4 sm:px-6 border-b border-white/14 overflow-hidden">
+        {/* Subtle ambient photo backdrop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-22"
+        >
+          <Image
+            src={heroImageSrc}
+            alt={heroImageAlt}
+            fill
+            priority
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-basalt-deep via-basalt-deep/92 to-basalt-deep/65" />
         </div>
 
-        {showIosInstallTip && !appInstalled && (
-          <div className="max-w-7xl mx-auto mt-3 pt-3 border-t border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-chalk/85">
+        <div className="relative z-10 max-w-6xl mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <strong className="text-champagne uppercase font-mono tracking-wider mr-2">
-                Quick Install Tip:
-              </strong>
-              On <strong>iPhone / iPad Safari</strong>, tap the{" "}
-              <strong>Share</strong> icon at the bottom of your screen, then tap{" "}
-              <strong>&ldquo;Add to Home Screen.&rdquo;</strong> On{" "}
-              <strong>Chrome / Edge / Android</strong>, click the install icon
-              on the right side of your address bar.
-            </div>
-            <button
-              type="button"
-              onClick={() => setShowIosInstallTip(false)}
-              className="font-mono text-[11px] text-champagne underline self-start sm:self-auto cursor-pointer"
-            >
-              Got it
-            </button>
-          </div>
-        )}
-
-        {incomingToast && (
-          <div className="max-w-7xl mx-auto mt-3 px-4 py-2.5 bg-alpine/30 border border-alpine-bright rounded-sm flex items-center justify-between gap-3 text-xs">
-            <span className="text-chalk font-medium">{incomingToast}</span>
-            <button
-              type="button"
-              onClick={() => setIncomingToast(null)}
-              className="font-mono text-[11px] text-alpine-bright underline cursor-pointer"
-            >
-              Dismiss
-            </button>
-          </div>
-        )}
-
-        {isSharedPreview && (
-          <div className="max-w-7xl mx-auto mt-3 px-4 py-3 bg-alpine/25 border border-alpine-bright/60 rounded-sm flex flex-wrap items-center justify-between gap-3 text-xs">
-            <span className="text-chalk">
-              <strong>Shared Spouse / Builder Board Loaded:</strong> You are
-              viewing a shared shortlist, parts board, and trip profile. Keep a
-              copy on your device to edit notes and compare rigs.
-            </span>
-            <button
-              type="button"
-              onClick={adoptSharedGarage}
-              className="px-4 py-1.5 font-display font-bold uppercase tracking-[0.14em] bg-signal hover:bg-signal-hover text-chalk rounded-sm cursor-pointer"
-            >
-              Save Shared Garage To My Device
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* ─── Band 2: Quick Physics & Trip Profile Toggles + Pin Adder Cockpit ─── */}
-      <section className="py-12 md:py-16 px-6 border-b border-ink/14">
-        <div className="max-w-7xl mx-auto space-y-8">
-          {/* Quick-Toggle Physics Filters (Instant 2+2 Verdicts Without Leaving the Page) */}
-          <div className="bg-stone-card border border-ink/16 rounded-sm p-5 sm:p-6 shadow-xs">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-ink/12">
-              <div>
-                <p className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-signal-ink">
-                  01 // Your Physics &amp; Lifestyle Rules (Live Fit Engine)
-                </p>
-                <h2 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-ink mt-0.5">
-                  Tap Your Must-Haves — Every Saved Van &amp; Part Updates
-                  Instantly.
-                </h2>
+              <div className="inline-flex items-center gap-2 mb-1.5">
+                <span className="w-5 h-[3px] bg-signal" aria-hidden="true" />
+                <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-champagne">
+                  Free App · Zero Login
+                </span>
+                {appInstalled && (
+                  <span className="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-alpine/35 border border-alpine-bright text-alpine-bright rounded-xs">
+                    Installed ✓
+                  </span>
+                )}
               </div>
-              <div className="flex items-center gap-3 shrink-0 print:hidden">
-                <Link
-                  href="/find-my-van"
-                  className="font-mono text-xs font-semibold text-signal-ink hover:text-ink underline"
+              <h1 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-chalk leading-none tracking-tight">
+                My Van Garage
+              </h1>
+              <p className="text-xs sm:text-sm text-chalk/80 mt-1">
+                Save vans, parts &amp; links in one place—then share with your
+                spouse or builder.
+              </p>
+            </div>
+
+            {/* Big, Unmistakable Thumb Buttons: Download App + Share */}
+            <div className="grid grid-cols-2 sm:flex items-center gap-2.5 shrink-0 print:hidden">
+              {!appInstalled && (
+                <button
+                  type="button"
+                  onClick={handleDownloadAppClick}
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-display font-bold tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm shadow-lg transition-colors cursor-pointer"
                 >
-                  Full 11-Question Matcher &rarr;
-                </Link>
-                {hasProfile && (
-                  <button
-                    type="button"
-                    onClick={clearProfile}
-                    className="font-mono text-xs text-ink-muted hover:text-signal-ink underline cursor-pointer"
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="w-4 h-4 shrink-0"
                   >
-                    Reset Rules
-                  </button>
-                )}
-              </div>
-            </div>
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 15.5h12"
+                    />
+                  </svg>
+                  <span>Download App</span>
+                </button>
+              )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
-              {/* Pill Group 1: Pet / Dog A/C */}
-              <div>
-                <p className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-ink-muted mb-2">
-                  Traveling With Pets?
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    { id: "no-pets", label: "No Pets" },
-                    { id: "small-pet-with-us", label: "Always With Us" },
-                    { id: "unplugged-ac-safety", label: "Needs Unplugged A/C" },
-                  ].map((opt) => {
-                    const active = currentPets === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() =>
-                          setQuickAnswer(
-                            "pets",
-                            opt.id === "no-pets" ? null : opt.id
-                          )
-                        }
-                        className={`px-2.5 py-1.5 text-[11px] font-mono font-semibold rounded-xs border transition-colors cursor-pointer ${
-                          active
-                            ? "bg-basalt text-chalk border-basalt"
-                            : "bg-chalk text-ink border-ink/18 hover:border-signal"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Pill Group 2: Chassis Filter */}
-              <div>
-                <p className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-ink-muted mb-2">
-                  Chassis &amp; Service Network
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    { id: "any", label: "Open / Any" },
-                    { id: "sprinter-only", label: "Sprinter Only" },
-                    { id: "no-sprinter", label: "Ford / Ram Only" },
-                  ].map((opt) => {
-                    const active = currentChassis === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() =>
-                          setQuickAnswer(
-                            "chassis",
-                            opt.id === "any" ? null : opt.id
-                          )
-                        }
-                        className={`px-2.5 py-1.5 text-[11px] font-mono font-semibold rounded-xs border transition-colors cursor-pointer ${
-                          active
-                            ? "bg-basalt text-chalk border-basalt"
-                            : "bg-chalk text-ink border-ink/18 hover:border-signal"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Pill Group 3: Weekly Driving Mix (Diesel vs. Gas) */}
-              <div>
-                <p className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-ink-muted mb-2">
-                  Typical Driving Rhythm
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    { id: "auto-duty", label: "Mixed Trips" },
-                    {
-                      id: "highway-passes-lean-diesel",
-                      label: "Long Hauls / Passes",
-                    },
-                    { id: "short-trips-lean-gas", label: "Short Errands" },
-                  ].map((opt) => {
-                    const active = currentFuel === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() =>
-                          setQuickAnswer(
-                            "fuel",
-                            opt.id === "auto-duty" ? null : opt.id
-                          )
-                        }
-                        className={`px-2.5 py-1.5 text-[11px] font-mono font-semibold rounded-xs border transition-colors cursor-pointer ${
-                          active
-                            ? "bg-basalt text-chalk border-basalt"
-                            : "bg-chalk text-ink border-ink/18 hover:border-signal"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Pill Group 4: Garage / Shop Door Height */}
-              <div>
-                <p className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-ink-muted mb-2">
-                  Home / Shop Door Height
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {GARAGE_DOOR_OPTIONS.map((opt) => {
-                    const active = currentDoor === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => setGarageDoorLimit(opt.id)}
-                        className={`px-2.5 py-1.5 text-[11px] font-mono font-semibold rounded-xs border transition-colors cursor-pointer ${
-                          active
-                            ? "bg-signal text-chalk border-signal"
-                            : "bg-chalk text-ink border-ink/18 hover:border-signal"
-                        }`}
-                      >
-                        {opt.shortLabel}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={handleShareBoard}
+                className="inline-flex items-center justify-center gap-2 px-4 py-3 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt hover:bg-basalt-mid border border-white/25 text-chalk rounded-sm transition-colors cursor-pointer"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  className="w-4 h-4 shrink-0 text-champagne"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M4.5 11.5v4a1.5 1.5 0 001.5 1.5h8a1.5 1.5 0 001.5-1.5v-4"
+                  />
+                </svg>
+                <span>{shareCopied ? "Link Copied ✓" : "Share Board"}</span>
+              </button>
             </div>
           </div>
 
-          {/* ─── 3-Way Pinterest-Style Pin Command Bar (Basalt Monolith) ─── */}
-          <div className="bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-xl print:hidden">
-            <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
-            <div className="p-6 sm:p-8 space-y-6">
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-                <div>
-                  <p className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-champagne">
-                    02 // Pin Anything To Your Van Garage
-                  </p>
-                  <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-chalk leading-none mt-1">
-                    Paste Any Link, Add Verified Rigs, Or Pin Aftermarket Gear.
-                  </h2>
-                </div>
-                {totalSavedCount === 0 && (
-                  <button
-                    type="button"
-                    onClick={loadSampleBoard}
-                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.15em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-champagne/60 text-champagne rounded-sm transition-colors cursor-pointer shrink-0"
-                  >
-                    Load Sample Sprinter + Method 901 Board &rarr;
-                  </button>
-                )}
-              </div>
-
-              {/* Row A: Paste Any External URL / Image (Pinterest Unfurler) */}
-              <form
-                onSubmit={previewReady ? handleSavePin : handleUnfurlUrl}
-                className="bg-basalt-deep border border-white/14 rounded-sm p-4 sm:p-5 space-y-4"
+          {toastMessage && (
+            <div className="mt-3 px-3.5 py-2.5 bg-alpine/35 border border-alpine-bright rounded-sm flex items-center justify-between gap-3 text-xs">
+              <span className="text-chalk font-medium">{toastMessage}</span>
+              <button
+                type="button"
+                onClick={() => setToastMessage(null)}
+                className="font-mono text-[11px] text-alpine-bright underline cursor-pointer"
               >
-                <div className="flex flex-col md:flex-row gap-3">
-                  <div className="flex-1">
-                    <label
-                      htmlFor="garage-pin-url"
-                      className="block font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-champagne mb-1.5"
-                    >
-                      Paste Any Website Link, FB Marketplace / RVTrader Ad,
-                      Aftermarket Part, Or Photo URL
-                    </label>
-                    <input
-                      id="garage-pin-url"
-                      type="text"
-                      value={pinUrlInput}
-                      onChange={(e) => {
-                        setPinUrlInput(e.target.value);
-                        if (previewReady) setPreviewReady(false);
-                      }}
-                      placeholder="https://www.methodracewheels.com/... or Facebook Marketplace / builder floorplan link"
-                      className="w-full px-3.5 py-2.5 text-sm bg-basalt border border-white/20 rounded-xs text-chalk placeholder:text-chalk/40 focus:outline-none focus:border-signal"
-                    />
-                  </div>
-                  <div className="flex items-end gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleUnfurlUrl()}
-                      disabled={unfurling}
-                      className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.15em] uppercase bg-basalt hover:bg-basalt-mid border border-white/22 text-champagne rounded-xs transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      {unfurling ? "Fetching Preview..." : "Fetch Preview"}
-                    </button>
-                    <button
-                      type="submit"
-                      onClick={
-                        previewReady
-                          ? undefined
-                          : (e) => {
-                              // Allow 1-click instant save even without waiting for preview
-                              e.preventDefault();
-                              const trimmed = pinUrlInput.trim();
-                              if (!trimmed) {
-                                setPinError("Paste a web link first.");
-                                return;
-                              }
-                              handleUnfurlUrl();
-                            }
-                      }
-                      className="px-5 py-2.5 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-xs transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      + Pin Link
-                    </button>
-                  </div>
-                </div>
+                OK
+              </button>
+            </div>
+          )}
 
-                {pinError && (
-                  <p className="text-xs text-signal font-medium">{pinError}</p>
-                )}
+          {isSharedPreview && (
+            <div className="mt-3 px-4 py-3 bg-alpine/30 border border-alpine-bright rounded-sm flex flex-wrap items-center justify-between gap-3 text-xs">
+              <span className="text-chalk">
+                <strong>Shared Garage Board:</strong> Save a copy to your phone
+                or computer to edit and add notes.
+              </span>
+              <button
+                type="button"
+                onClick={adoptSharedGarage}
+                className="px-4 py-2 font-display font-bold uppercase tracking-[0.14em] bg-signal text-chalk rounded-sm cursor-pointer"
+              >
+                Save Copy To My Device
+              </button>
+            </div>
+          )}
+        </div>
+      </header>
 
-                {previewReady && (
-                  <div className="pt-3 border-t border-white/12 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-                    {pinImageUrl && (
-                      <div className="md:col-span-3">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={pinImageUrl}
-                          alt={pinTitleInput || "Link preview"}
-                          referrerPolicy="no-referrer"
-                          className="w-full h-28 object-cover rounded-xs border border-white/15 bg-basalt"
-                        />
-                      </div>
-                    )}
-                    <div
-                      className={`${
-                        pinImageUrl ? "md:col-span-9" : "md:col-span-12"
-                      } grid grid-cols-1 sm:grid-cols-2 gap-3`}
-                    >
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase tracking-wider text-chalk/65 mb-1">
-                          Card Title
-                        </label>
-                        <input
-                          type="text"
-                          value={pinTitleInput}
-                          onChange={(e) => setPinTitleInput(e.target.value)}
-                          className="w-full px-3 py-2 text-xs bg-basalt border border-white/18 rounded-xs text-chalk"
-                        />
-                      </div>
-                      <div className="grid grid-cols-2 gap-2">
-                        <div>
-                          <label className="block font-mono text-[10px] uppercase tracking-wider text-chalk/65 mb-1">
-                            Board Folder
-                          </label>
-                          <select
-                            value={pinCategory}
-                            onChange={(e) =>
-                              setPinCategory(
-                                e.target.value as GaragePinCategory
-                              )
-                            }
-                            className="w-full px-2.5 py-2 text-xs bg-basalt border border-white/18 rounded-xs text-chalk"
-                          >
-                            {GARAGE_PIN_CATEGORIES.map((c) => (
-                              <option key={c.id} value={c.id}>
-                                {c.shortLabel}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-                        <div>
-                          <label className="block font-mono text-[10px] uppercase tracking-wider text-chalk/65 mb-1">
-                            Price (Optional)
-                          </label>
-                          <input
-                            type="text"
-                            value={pinPriceInput}
-                            onChange={(e) => setPinPriceInput(e.target.value)}
-                            placeholder="$1,436 or $189k"
-                            className="w-full px-2.5 py-2 text-xs bg-basalt border border-white/18 rounded-xs text-chalk"
-                          />
-                        </div>
-                      </div>
-                      <div className="sm:col-span-2 flex flex-col sm:flex-row gap-2">
-                        <input
-                          type="text"
-                          value={pinNoteInput}
-                          onChange={(e) => setPinNoteInput(e.target.value)}
-                          placeholder="Add your note (e.g., Check rear dually offset or show spouse this galley wood finish)..."
-                          className="flex-1 px-3 py-2 text-xs bg-basalt border border-white/18 rounded-xs text-chalk"
-                        />
-                        <button
-                          type="button"
-                          onClick={handleSavePin}
-                          className="px-5 py-2 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-xs cursor-pointer"
-                        >
-                          Save Pin To My Garage &rarr;
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )}
+      {/* ─── Clean 3-Tab App Switcher Bar ─── */}
+      <nav
+        aria-label="Garage sections"
+        className="sticky top-20 z-30 bg-basalt text-chalk border-b border-white/14 px-4 sm:px-6 print:hidden"
+      >
+        <div className="max-w-6xl mx-auto grid grid-cols-3 sm:flex sm:gap-2">
+          {(
+            [
+              {
+                id: "board",
+                label: `My Board (${totalSavedCount})`,
+              },
+              {
+                id: "notes",
+                label: "Notes & Share",
+              },
+              {
+                id: "alerts",
+                label:
+                  alertPreferences && !alertPreferences.paused
+                    ? "Deal Alerts · On"
+                    : "Deal Alerts",
+              },
+            ] as const
+          ).map((t) => {
+            const active = mainTab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setMainTab(t.id)}
+                className={`py-3.5 px-2 sm:px-5 font-display font-bold uppercase text-sm sm:text-base tracking-[0.12em] border-b-[3px] transition-colors cursor-pointer text-center ${
+                  active
+                    ? "border-signal text-chalk"
+                    : "border-transparent text-chalk/65 hover:text-chalk"
+                }`}
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          TAB 1: MY BOARD (Visual Pinterest Photo Cards + 1-Tap Add Bar)
+         ═══════════════════════════════════════════════════════════════════ */}
+      {mainTab === "board" && (
+        <section className="py-6 sm:py-9 px-4 sm:px-6">
+          <div className="max-w-6xl mx-auto space-y-5">
+            {/* Simple 1-Line Paste Link Bar + 3 Clean Quick Chips */}
+            <div className="bg-stone-card border border-ink/16 rounded-sm p-3.5 sm:p-5 shadow-xs space-y-3 print:hidden">
+              <form
+                onSubmit={handleQuickSaveLink}
+                className="flex items-stretch gap-2"
+              >
+                <label htmlFor="quick-pin-link" className="sr-only">
+                  Paste any website or photo link to save
+                </label>
+                <input
+                  id="quick-pin-link"
+                  type="text"
+                  value={linkInput}
+                  onChange={(e) => {
+                    setLinkInput(e.target.value);
+                    if (linkError) setLinkError("");
+                  }}
+                  placeholder="Paste any link (FB Marketplace, wheels, van)..."
+                  className="flex-1 min-w-0 px-3.5 py-2.5 text-sm bg-chalk border border-ink/22 rounded-sm text-ink placeholder:text-ink-muted/70 focus:outline-none focus:border-signal"
+                />
+                <button
+                  type="submit"
+                  disabled={savingLink}
+                  className="px-5 py-2.5 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover disabled:opacity-60 text-chalk rounded-sm transition-colors cursor-pointer shrink-0"
+                >
+                  {savingLink ? "Saving..." : "+ Save Link"}
+                </button>
               </form>
 
-              {/* Row B: 2-Second Quick Pickers for Verified StarryVan Rigs & System Kits */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                {/* Quick-Add Verified Rig */}
-                <div className="bg-basalt-deep border border-white/14 rounded-sm p-4 flex flex-col sm:flex-row gap-2.5 sm:items-end">
-                  <div className="flex-1">
-                    <label
-                      htmlFor="quick-add-rig"
-                      className="block font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-chalk/75 mb-1.5"
+              {linkError && (
+                <p className="text-xs text-signal-ink font-medium">
+                  {linkError}
+                </p>
+              )}
+
+              {/* 3 Friendly Thumb Chips */}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setQuickDrawer((prev) => (prev === "vans" ? "none" : "vans"))
+                  }
+                  className={`px-3.5 py-2 text-xs font-display font-bold tracking-[0.13em] uppercase rounded-sm border transition-colors cursor-pointer ${
+                    quickDrawer === "vans"
+                      ? "bg-basalt text-chalk border-basalt"
+                      : "bg-chalk text-ink border-ink/20 hover:border-signal"
+                  }`}
+                >
+                  + Add a Van
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setQuickDrawer((prev) =>
+                      prev === "parts" ? "none" : "parts"
+                    )
+                  }
+                  className={`px-3.5 py-2 text-xs font-display font-bold tracking-[0.13em] uppercase rounded-sm border transition-colors cursor-pointer ${
+                    quickDrawer === "parts"
+                      ? "bg-basalt text-chalk border-basalt"
+                      : "bg-chalk text-ink border-ink/20 hover:border-signal"
+                  }`}
+                >
+                  + Add Wheels &amp; Parts
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setQuickDrawer((prev) =>
+                      prev === "filter" ? "none" : "filter"
+                    )
+                  }
+                  className={`px-3.5 py-2 text-xs font-display font-bold tracking-[0.13em] uppercase rounded-sm border transition-colors cursor-pointer ${
+                    quickDrawer === "filter"
+                      ? "bg-basalt text-chalk border-basalt"
+                      : hasProfile
+                        ? "bg-alpine/12 text-alpine border-alpine/40"
+                        : "bg-chalk text-ink border-ink/20 hover:border-signal"
+                  }`}
+                >
+                  {hasProfile
+                    ? `My Fit Filter (${profileChips.length})`
+                    : "Set Fit Filter"}
+                </button>
+
+                {!appInstalled && (
+                  <button
+                    type="button"
+                    onClick={handleDownloadAppClick}
+                    className="sm:ml-auto px-3 py-2 text-xs font-mono font-semibold text-signal-ink hover:text-ink underline cursor-pointer"
+                  >
+                    How to add app to phone &rarr;
+                  </button>
+                )}
+              </div>
+
+              {/* Collapsible Quick-Pick Drawer 1: Add a Van */}
+              {quickDrawer === "vans" && (
+                <div className="pt-3 border-t border-ink/12 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+                      Tap To Add Popular Rigs
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setQuickDrawer("none")}
+                      className="font-mono text-xs text-signal-ink underline cursor-pointer"
                     >
-                      Quick-Add Any Of Our {vans.length} Verified Vans &amp; 4x4
-                      Rigs
-                    </label>
+                      Done
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {POPULAR_VAN_IDS.map((id) => {
+                      const v = vans.find((item) => item.id === id);
+                      if (!v) return null;
+                      const saved = savedModels.includes(v.id);
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() => toggleSavedModel(v.id)}
+                          className={`px-3 py-2 text-xs font-display font-bold uppercase tracking-wider rounded-sm border transition-colors cursor-pointer ${
+                            saved
+                              ? "bg-alpine text-chalk border-alpine"
+                              : "bg-chalk text-ink border-ink/20 hover:border-signal"
+                          }`}
+                        >
+                          {saved ? "✓ " : "+ "}
+                          {formatVanName(v.maker, v.name)}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="flex gap-2">
                     <select
-                      id="quick-add-rig"
-                      value={quickModelId}
-                      onChange={(e) => setQuickModelId(e.target.value)}
-                      className="w-full px-3 py-2.5 text-xs bg-basalt border border-white/20 rounded-xs text-chalk"
+                      aria-label="Choose from all 27 verified vans and 4x4 rigs"
+                      value={selectModelId}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setSelectModelId("");
+                        if (val && !savedModels.includes(val)) {
+                          toggleSavedModel(val);
+                        }
+                      }}
+                      className="flex-1 px-3 py-2.5 text-xs bg-chalk border border-ink/22 rounded-sm text-ink"
                     >
                       <option value="">
-                        Select a verified Class B van or 4x4 rig...
+                        Or pick from all {vans.length} verified vans &amp; 4x4
+                        rigs...
                       </option>
                       {vans.map((v) => (
                         <option key={v.id} value={v.id}>
-                          {formatVanName(v.maker, v.name)} ({v.priceRange} ·{" "}
-                          {v.drive})
+                          {savedModels.includes(v.id) ? "✓ " : ""}
+                          {formatVanName(v.maker, v.name)} ({v.priceRange})
                         </option>
                       ))}
                     </select>
                   </div>
-                  <button
-                    type="button"
-                    disabled={!quickModelId}
-                    onClick={() => {
-                      if (!quickModelId) return;
-                      if (!savedModels.includes(quickModelId)) {
-                        toggleSavedModel(quickModelId);
-                      }
-                      setQuickModelId("");
-                    }}
-                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt hover:bg-basalt-mid disabled:opacity-40 border border-white/22 text-chalk rounded-xs cursor-pointer whitespace-nowrap"
-                  >
-                    + Add Rig
-                  </button>
                 </div>
+              )}
 
-                {/* Quick-Add Verified Wheels / Suspension / Lithium Power Kit */}
-                <div className="bg-basalt-deep border border-white/14 rounded-sm p-4 flex flex-col sm:flex-row gap-2.5 sm:items-end">
-                  <div className="flex-1">
-                    <label
-                      htmlFor="quick-add-kit"
-                      className="block font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-chalk/75 mb-1.5"
+              {/* Collapsible Quick-Pick Drawer 2: Add Wheels & Parts */}
+              {quickDrawer === "parts" && (
+                <div className="pt-3 border-t border-ink/12 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+                      Tap To Pin Wheels, Suspension &amp; Power
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setQuickDrawer("none")}
+                      className="font-mono text-xs text-signal-ink underline cursor-pointer"
                     >
-                      Quick-Add Verified Wheels, Suspension &amp; 48V Power Kits
-                    </label>
-                    <select
-                      id="quick-add-kit"
-                      value={quickKitSlug}
-                      onChange={(e) => setQuickKitSlug(e.target.value)}
-                      className="w-full px-3 py-2.5 text-xs bg-basalt border border-white/20 rounded-xs text-chalk"
-                    >
-                      <option value="">
-                        Select Method 901 wheels, Agile RIP, Van Compass, or
-                        lithium kit...
+                      Done
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {POPULAR_KIT_SLUGS.map((slug) => {
+                      const k = kitCatalog.find((item) => item.slug === slug);
+                      if (!k) return null;
+                      const saved = savedKits.includes(k.slug);
+                      return (
+                        <button
+                          key={k.slug}
+                          type="button"
+                          onClick={() => toggleSavedKit(k.slug)}
+                          className={`px-3 py-2 text-xs font-display font-bold uppercase tracking-wider rounded-sm border transition-colors cursor-pointer ${
+                            saved
+                              ? "bg-alpine text-chalk border-alpine"
+                              : "bg-chalk text-ink border-ink/20 hover:border-signal"
+                          }`}
+                        >
+                          {saved ? "✓ " : "+ "}
+                          {k.shortName}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <select
+                    aria-label="Choose from all verified aftermarket parts"
+                    value={selectKitSlug}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setSelectKitSlug("");
+                      if (val && !savedKits.includes(val)) {
+                        toggleSavedKit(val);
+                      }
+                    }}
+                    className="w-full px-3 py-2.5 text-xs bg-chalk border border-ink/22 rounded-sm text-ink"
+                  >
+                    <option value="">
+                      Or pick from all {kitCatalog.length} verified suspension,
+                      wheel &amp; lithium kits...
+                    </option>
+                    {kitCatalog.map((k) => (
+                      <option key={k.slug} value={k.slug}>
+                        {savedKits.includes(k.slug) ? "✓ " : ""}
+                        {k.shortName} ({k.priceDisplay})
                       </option>
-                      {kitCatalog.map((k) => (
-                        <option key={k.slug} value={k.slug}>
-                          {k.shortName} ({k.priceDisplay})
-                        </option>
-                      ))}
-                    </select>
+                    ))}
+                  </select>
+                </div>
+              )}
+
+              {/* Collapsible Quick-Pick Drawer 3: Simple Fit Filter */}
+              {quickDrawer === "filter" && (
+                <div className="pt-3 border-t border-ink/12 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+                      Check Every Saved Van Against Your Needs
+                    </span>
+                    <div className="flex items-center gap-3">
+                      {hasProfile && (
+                        <button
+                          type="button"
+                          onClick={clearProfile}
+                          className="font-mono text-xs text-ink-muted hover:text-signal-ink underline cursor-pointer"
+                        >
+                          Reset
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setQuickDrawer("none")}
+                        className="font-mono text-xs font-bold text-signal-ink underline cursor-pointer"
+                      >
+                        Done
+                      </button>
+                    </div>
                   </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div>
+                      <p className="text-xs font-semibold text-ink mb-1.5">
+                        Garage Door Height
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {GARAGE_DOOR_OPTIONS.map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => setGarageDoorLimit(opt.id)}
+                            className={`px-2.5 py-1.5 text-xs font-mono rounded-xs border cursor-pointer ${
+                              currentDoor === opt.id
+                                ? "bg-signal text-chalk border-signal"
+                                : "bg-chalk text-ink border-ink/20"
+                            }`}
+                          >
+                            {opt.shortLabel}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <p className="text-xs font-semibold text-ink mb-1.5">
+                        Dog Needs Unplugged A/C?
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {[
+                          { id: "no-pets", label: "No" },
+                          { id: "unplugged-ac-safety", label: "Yes (8+ kWh)" },
+                        ].map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() =>
+                              setQuickAnswer(
+                                "pets",
+                                opt.id === "no-pets" ? null : opt.id
+                              )
+                            }
+                            className={`px-2.5 py-1.5 text-xs font-mono rounded-xs border cursor-pointer ${
+                              currentPets === opt.id
+                                ? "bg-basalt text-chalk border-basalt"
+                                : "bg-chalk text-ink border-ink/20"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <p className="text-xs font-semibold text-ink mb-1.5">
+                        Van Chassis
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {[
+                          { id: "any", label: "Any" },
+                          { id: "sprinter-only", label: "Sprinter" },
+                          { id: "no-sprinter", label: "Ford / Ram" },
+                        ].map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() =>
+                              setQuickAnswer(
+                                "chassis",
+                                opt.id === "any" ? null : opt.id
+                              )
+                            }
+                            className={`px-2.5 py-1.5 text-xs font-mono rounded-xs border cursor-pointer ${
+                              currentChassis === opt.id
+                                ? "bg-basalt text-chalk border-basalt"
+                                : "bg-chalk text-ink border-ink/20"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <p className="text-xs font-semibold text-ink mb-1.5">
+                        Most Common Drives
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {[
+                          { id: "auto-duty", label: "Mixed" },
+                          {
+                            id: "highway-passes-lean-diesel",
+                            label: "Long Trips",
+                          },
+                          {
+                            id: "short-trips-lean-gas",
+                            label: "Short Errands",
+                          },
+                        ].map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() =>
+                              setQuickAnswer(
+                                "fuel",
+                                opt.id === "auto-duty" ? null : opt.id
+                              )
+                            }
+                            className={`px-2.5 py-1.5 text-xs font-mono rounded-xs border cursor-pointer ${
+                              currentFuel === opt.id
+                                ? "bg-basalt text-chalk border-basalt"
+                                : "bg-chalk text-ink border-ink/20"
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Filter Pills + Compare Bar (Only shown when user actually has saved items!) */}
+            {totalSavedCount > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-2.5 print:hidden">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(
+                    [
+                      { id: "all", label: `All (${totalSavedCount})` },
+                      { id: "rigs", label: `Vans (${totalRigsCount})` },
+                      { id: "kits", label: `Parts (${savedKits.length})` },
+                      { id: "pins", label: `Links (${savedPins.length})` },
+                    ] as const
+                  ).map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setBoardFilter(f.id)}
+                      className={`px-3 py-1.5 text-xs font-display font-bold uppercase tracking-[0.12em] rounded-full border transition-colors cursor-pointer ${
+                        boardFilter === f.id
+                          ? "bg-basalt text-chalk border-basalt"
+                          : "bg-stone-card text-ink border-ink/18 hover:border-signal"
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-3">
+                  {savedModels.length >= 2 && (
+                    <Link
+                      href={compareHref}
+                      className="px-4 py-2 text-xs font-display font-bold tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
+                    >
+                      Compare {Math.min(savedModels.length, 3)} Vans &rarr;
+                    </Link>
+                  )}
                   <button
                     type="button"
-                    disabled={!quickKitSlug}
-                    onClick={() => {
-                      if (!quickKitSlug) return;
-                      if (!savedKits.includes(quickKitSlug)) {
-                        toggleSavedKit(quickKitSlug);
-                      }
-                      setQuickKitSlug("");
-                    }}
-                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt hover:bg-basalt-mid disabled:opacity-40 border border-white/22 text-chalk rounded-xs cursor-pointer whitespace-nowrap"
+                    onClick={clearEntireGarage}
+                    className="font-mono text-xs text-ink-muted hover:text-signal-ink underline cursor-pointer"
                   >
-                    + Add Part
+                    Clear All
                   </button>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            )}
 
-      {/* ─── Band 3: Visual Pinterest-Style Garage Board Grid ─── */}
-      <section className="py-14 md:py-20 px-6 border-b border-ink/14">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-            <div>
-              <p className="font-mono text-xs font-bold tracking-[0.2em] uppercase text-signal-ink">
-                03 // Your Visual Build &amp; Comparison Board (
-                {totalSavedCount} Saved)
-              </p>
-              <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-ink leading-[0.95] mt-1">
-                Saved Rigs, Aftermarket Gear &amp; Web Pins.
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 print:hidden">
-              {(
-                [
-                  { id: "all", label: `All (${totalSavedCount})` },
-                  { id: "rigs", label: `Vans & Rigs (${totalRigsCount})` },
-                  {
-                    id: "kits",
-                    label: `Wheels & Systems (${savedKits.length})`,
-                  },
-                  { id: "pins", label: `Web Pins (${savedPins.length})` },
-                ] as const
-              ).map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`px-3.5 py-2 text-xs font-display font-bold tracking-[0.14em] uppercase rounded-sm border transition-colors cursor-pointer ${
-                    activeTab === tab.id
-                      ? "bg-basalt text-chalk border-basalt"
-                      : "bg-stone-card text-ink border-ink/18 hover:border-signal"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-
-              {savedModels.length >= 2 && (
-                <Link
-                  href={compareHref}
-                  className="px-4 py-2 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
-                >
-                  Compare My {Math.min(savedModels.length, 3)} Rigs &rarr;
-                </Link>
-              )}
-
-              {totalSavedCount > 0 && (
-                <button
-                  type="button"
-                  onClick={clearEntireGarage}
-                  className="px-3 py-2 font-mono text-[11px] text-ink-muted hover:text-signal-ink underline cursor-pointer"
-                >
-                  Clear Board
-                </button>
-              )}
-            </div>
-          </div>
-
-          {totalSavedCount === 0 ? (
-            <div className="bg-stone-card border-2 border-dashed border-ink/20 rounded-sm p-8 sm:p-12 text-center max-w-3xl mx-auto">
-              <p className="font-mono text-xs font-bold tracking-[0.2em] uppercase text-signal-ink mb-2">
-                Your Board Is Ready
-              </p>
-              <h3 className="font-display font-extrabold uppercase text-3xl text-ink mb-3">
-                Build Your Dream Rig Board In 10 Seconds.
-              </h3>
-              <p className="text-sm sm:text-base text-ink-muted leading-relaxed mb-6">
-                Paste any link above (Facebook Marketplace vans, Method 901
-                wheels, builder floorplans), pick from our 27 verified rigs and
-                12 suspension/power kits, or load our sample Sprinter AWD build
-                board to see how notes, fit checks, and spouse/builder sharing
-                work.
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={loadSampleBoard}
-                  className="px-6 py-3.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
-                >
-                  Load Sample Sprinter + Method 901 Board
-                </button>
-                <Link
-                  href="/compare"
-                  className="px-6 py-3.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors"
-                >
-                  Browse All 27 Verified Rigs &rarr;
-                </Link>
+            {/* Empty Board State — Airy, Friendly, Zero Wall of Text */}
+            {totalSavedCount === 0 ? (
+              <div className="bg-stone-card border border-ink/16 rounded-sm p-7 sm:p-11 text-center max-w-xl mx-auto shadow-xs">
+                <h2 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-ink mb-2">
+                  Nothing Saved Yet
+                </h2>
+                <p className="text-sm text-ink-muted leading-relaxed mb-6">
+                  Paste any link above, pick a van to start comparing, or load a
+                  sample board to see how it works.
+                </p>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setQuickDrawer("vans")}
+                    className="px-5 py-3 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
+                  >
+                    + Pick My First Van
+                  </button>
+                  <button
+                    type="button"
+                    onClick={loadSampleBoard}
+                    className="px-5 py-3 text-xs font-display font-bold tracking-[0.15em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors cursor-pointer"
+                  >
+                    Try Sample Board
+                  </button>
+                </div>
               </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* 1. Saved Verified Models */}
-              {(activeTab === "all" || activeTab === "rigs") &&
-                savedModels.map((modelId) => {
-                  const van = vans.find((v) => v.id === modelId);
-                  if (!van) return null;
-                  const tel = getVerifiedTelemetry(van.id);
-                  const fit =
-                    hasProfile && profile
-                      ? evaluateModelPersonalFit(van, profile)
-                      : null;
-                  const noteKey = `model:${van.id}`;
-                  const noteVal = itemNotes[noteKey] ?? "";
+            ) : (
+              /* ─── Visual Pinterest-Style Photo Card Grid ─── */
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {/* 1. Saved Vans (With Real Visual Photo / Scale Header!) */}
+                {(boardFilter === "all" || boardFilter === "rigs") &&
+                  savedModels.map((modelId) => {
+                    const van = vans.find((v) => v.id === modelId);
+                    if (!van) return null;
+                    const tel = getVerifiedTelemetry(van.id);
+                    const fit =
+                      hasProfile && profile
+                        ? evaluateModelPersonalFit(van, profile)
+                        : null;
+                    const noteKey = `model:${van.id}`;
+                    const noteVal = itemNotes[noteKey] ?? "";
+                    const noteOpen =
+                      Boolean(openNoteKeys[noteKey]) || noteVal.length > 0;
 
-                  return (
-                    <article
-                      key={noteKey}
-                      className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-sm flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="h-[3px] w-full bg-signal" />
-                        <div className="bg-basalt text-chalk p-5">
-                          <div className="flex items-start justify-between gap-2 mb-2">
-                            <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-champagne">
-                              Verified Rig · {van.drive}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => toggleSavedModel(van.id)}
-                              className="font-mono text-[10px] text-chalk/60 hover:text-signal underline cursor-pointer print:hidden"
-                            >
-                              Remove
-                            </button>
-                          </div>
+                    return (
+                      <article
+                        key={noteKey}
+                        className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-sm flex flex-col"
+                      >
+                        <div className="relative border-b border-ink/12">
                           <Link
                             href={`/models/${van.id}`}
-                            className="font-display font-extrabold uppercase text-2xl text-chalk hover:text-champagne leading-tight block"
+                            className="block overflow-hidden"
                           >
-                            {formatVanName(van.maker, van.name)}
-                          </Link>
-                          <p className="font-mono text-xs text-champagne font-semibold mt-1">
-                            {van.priceRange} · Sleeps {van.sleepsDisplay} ·{" "}
-                            {tel.batteryShort} · {tel.freshShort} Water
-                          </p>
-                          {fit && (
-                            <div className="mt-3 pt-3 border-t border-white/12">
-                              <span
-                                className={`inline-block font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border rounded-xs ${tierPillClasses(
-                                  fit.tier
-                                )}`}
-                              >
-                                {fit.badgeLabel}
-                              </span>
-                              {fit.wins[0] && (
-                                <p className="text-xs text-chalk/85 mt-2">
-                                  <strong className="text-alpine-bright">
-                                    + {fit.wins[0].label}
-                                  </strong>
-                                </p>
-                              )}
-                              {fit.watchOuts[0] && (
-                                <p className="text-xs text-chalk/80 mt-1">
-                                  <strong className="text-champagne">
-                                    ! {fit.watchOuts[0].label}
-                                  </strong>
-                                </p>
-                              )}
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="p-5 space-y-3">
-                          <p className="text-xs text-ink-muted leading-relaxed">
-                            {van.chassis} · {tel.garageShort} · {van.bathroom} ·{" "}
-                            {van.winterRating}
-                          </p>
-                          <div>
-                            <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted mb-1">
-                              My Note For Spouse / Builder
-                            </label>
-                            <textarea
-                              rows={2}
-                              value={noteVal}
-                              onChange={(e) =>
-                                setItemNote(noteKey, e.target.value)
-                              }
-                              placeholder="Add pros, questions for dealer, or floorplan thoughts..."
-                              className="w-full px-3 py-2 text-xs bg-chalk border border-ink/18 rounded-xs text-ink focus:outline-none focus:border-signal"
+                            <VanVisualHeader
+                              modelId={van.id}
+                              fallbackChassis={van.chassis}
+                              aspect="16/10"
                             />
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="px-5 py-3.5 bg-chalk border-t border-ink/12 flex items-center justify-between text-xs print:hidden">
-                        <Link
-                          href={`/models/${van.id}`}
-                          className="font-display font-bold uppercase tracking-[0.14em] text-signal-ink hover:text-ink"
-                        >
-                          Open Dossier &rarr;
-                        </Link>
-                        <Link
-                          href={`/compare?vans=${van.id},${
-                            van.id === "winnebago-revel"
-                              ? "storyteller-overland-mode"
-                              : "winnebago-revel"
-                          }`}
-                          className="font-mono text-[11px] text-ink-muted hover:text-ink underline"
-                        >
-                          Compare Side-by-Side
-                        </Link>
-                      </div>
-                    </article>
-                  );
-                })}
-
-              {/* 2. Saved For-Sale Listings */}
-              {(activeTab === "all" || activeTab === "rigs") &&
-                savedListings.map((slug) => {
-                  const listing = getListingBySlug(slug);
-                  if (!listing) return null;
-                  const fit =
-                    hasProfile && profile
-                      ? evaluateListingPersonalFit(listing, profile)
-                      : null;
-                  const noteKey = `listing:${listing.slug}`;
-                  const noteVal = itemNotes[noteKey] ?? "";
-
-                  return (
-                    <article
-                      key={noteKey}
-                      className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-sm flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="h-[3px] w-full bg-champagne" />
-                        <div className="bg-basalt text-chalk p-5">
-                          <div className="flex items-start justify-between gap-2 mb-2">
-                            <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-champagne">
-                              For-Sale Unit · {listing.location.city},{" "}
-                              {listing.location.state}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => toggleSavedListing(listing.slug)}
-                              className="font-mono text-[10px] text-chalk/60 hover:text-signal underline cursor-pointer print:hidden"
-                            >
-                              Remove
-                            </button>
-                          </div>
-                          <Link
-                            href={`/for-sale/${listing.slug}`}
-                            className="font-display font-extrabold uppercase text-2xl text-chalk hover:text-champagne leading-tight block"
-                          >
-                            {listing.title}
                           </Link>
-                          <p className="font-mono text-xs text-champagne font-semibold mt-1">
-                            {listing.priceLabel} · {listing.batterySystemLabel}
-                          </p>
+
                           {fit && (
                             <span
-                              className={`mt-3 inline-block font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border rounded-xs ${tierPillClasses(
+                              className={`absolute top-2.5 left-2.5 font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 border rounded-xs shadow-sm ${fitBadgeClasses(
                                 fit.tier
                               )}`}
                             >
-                              {fit.badgeLabel}
+                              {shortFitLabel(fit.tier)}
                             </span>
                           )}
-                        </div>
-                        <div className="p-5">
-                          <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted mb-1">
-                            Unit Inspection Note
-                          </label>
-                          <textarea
-                            rows={2}
-                            value={noteVal}
-                            onChange={(e) =>
-                              setItemNote(noteKey, e.target.value)
-                            }
-                            placeholder="VIN, mileage, or seller follow-up questions..."
-                            className="w-full px-3 py-2 text-xs bg-chalk border border-ink/18 rounded-xs text-ink focus:outline-none focus:border-signal"
-                          />
-                        </div>
-                      </div>
-                      <div className="px-5 py-3.5 bg-chalk border-t border-ink/12 flex items-center justify-between text-xs print:hidden">
-                        <Link
-                          href={`/for-sale/${listing.slug}`}
-                          className="font-display font-bold uppercase tracking-[0.14em] text-signal-ink hover:text-ink"
-                        >
-                          Open 30-Point Build Sheet &rarr;
-                        </Link>
-                      </div>
-                    </article>
-                  );
-                })}
 
-              {/* 3. Saved Verified Wheels, Suspension & 48V/12V Power Kits */}
-              {(activeTab === "all" || activeTab === "kits") &&
-                savedKits.map((kitSlug) => {
-                  const kit = getVerifiedGarageKitBySlug(kitSlug);
-                  if (!kit) return null;
-                  const kitFit = evaluateKitPersonalFit(kit, profile);
-                  const noteKey = `kit:${kit.slug}`;
-                  const noteVal = itemNotes[noteKey] ?? "";
-
-                  return (
-                    <article
-                      key={noteKey}
-                      className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-sm flex flex-col justify-between"
-                    >
-                      <div>
-                        <div
-                          className={`h-[3px] w-full ${
-                            kit.kind === "suspension-wheels"
-                              ? "bg-alpine-bright"
-                              : "bg-champagne"
-                          }`}
-                        />
-                        <div className="bg-basalt-mid text-chalk p-5">
-                          <div className="flex items-start justify-between gap-2 mb-2">
-                            <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-alpine-bright">
-                              {kit.kind === "suspension-wheels"
-                                ? "Wheels & Suspension"
-                                : "Off-Grid Lithium Power"}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => toggleSavedKit(kit.slug)}
-                              className="font-mono text-[10px] text-chalk/60 hover:text-signal underline cursor-pointer print:hidden"
-                            >
-                              Remove
-                            </button>
-                          </div>
-                          <Link
-                            href={kit.href}
-                            className="font-display font-extrabold uppercase text-2xl text-chalk hover:text-champagne leading-tight block"
+                          <button
+                            type="button"
+                            onClick={() => toggleSavedModel(van.id)}
+                            aria-label={`Remove ${formatVanName(van.maker, van.name)}`}
+                            className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-basalt-deep/85 hover:bg-signal text-chalk text-xs font-mono flex items-center justify-center border border-white/20 cursor-pointer print:hidden"
                           >
-                            {kit.shortName}
-                          </Link>
-                          <p className="font-mono text-xs text-champagne font-semibold mt-1">
-                            {kit.priceDisplay} · {kit.headlineStat}
-                          </p>
-                          <div className="mt-3 pt-3 border-t border-white/12">
-                            <span
-                              className={`inline-block font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 border rounded-xs ${
-                                kitFit.status === "caution"
-                                  ? "bg-signal/25 border-signal text-chalk"
-                                  : "bg-alpine/25 border-alpine-bright text-alpine-bright"
-                              }`}
-                            >
-                              {kitFit.label}
+                            &#10005;
+                          </button>
+                        </div>
+
+                        <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+                          <div>
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-signal-ink">
+                              Camper Van · {van.drive}
                             </span>
-                            <p className="text-xs text-chalk/80 mt-1.5 leading-snug">
-                              {kitFit.detail}
+                            <Link
+                              href={`/models/${van.id}`}
+                              className="block font-display font-extrabold uppercase text-xl text-ink hover:text-signal-ink leading-tight mt-0.5"
+                            >
+                              {formatVanName(van.maker, van.name)}
+                            </Link>
+                            <p className="font-mono text-xs text-ink-muted mt-1">
+                              {van.priceRange} · {tel.batteryShort} · Sleeps{" "}
+                              {van.sleepsDisplay}
+                            </p>
+
+                            {fit && fit.watchOuts[0] && (
+                              <p className="text-xs text-signal-ink font-medium mt-2">
+                                Note: {fit.watchOuts[0].label}
+                              </p>
+                            )}
+                          </div>
+
+                          <div className="space-y-2.5 pt-2 border-t border-ink/10">
+                            {noteOpen ? (
+                              <input
+                                type="text"
+                                value={noteVal}
+                                onChange={(e) =>
+                                  setItemNote(noteKey, e.target.value)
+                                }
+                                placeholder="Write a quick note..."
+                                className="w-full px-2.5 py-1.5 text-xs bg-chalk border border-ink/20 rounded-xs text-ink focus:outline-none focus:border-signal"
+                              />
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => toggleNoteOpen(noteKey)}
+                                className="text-xs font-mono text-ink-muted hover:text-signal-ink cursor-pointer print:hidden"
+                              >
+                                + Add note
+                              </button>
+                            )}
+
+                            <div className="flex items-center justify-between text-xs print:hidden">
+                              <Link
+                                href={`/models/${van.id}`}
+                                className="font-display font-bold uppercase tracking-[0.13em] text-signal-ink hover:text-ink"
+                              >
+                                View Specs &rarr;
+                              </Link>
+                              <Link
+                                href={`/compare?vans=${van.id},${
+                                  van.id === "winnebago-revel"
+                                    ? "storyteller-overland-mode"
+                                    : "winnebago-revel"
+                                }`}
+                                className="font-mono text-[11px] text-ink-muted hover:text-ink underline"
+                              >
+                                Compare
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+
+                {/* 2. Saved For-Sale Listings (With Real Photo!) */}
+                {(boardFilter === "all" || boardFilter === "rigs") &&
+                  savedListings.map((slug) => {
+                    const listing = getListingBySlug(slug);
+                    if (!listing) return null;
+                    const fit =
+                      hasProfile && profile
+                        ? evaluateListingPersonalFit(listing, profile)
+                        : null;
+                    const noteKey = `listing:${listing.slug}`;
+                    const noteVal = itemNotes[noteKey] ?? "";
+                    const noteOpen =
+                      Boolean(openNoteKeys[noteKey]) || noteVal.length > 0;
+
+                    return (
+                      <article
+                        key={noteKey}
+                        className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-sm flex flex-col"
+                      >
+                        <div className="relative h-44 bg-basalt border-b border-ink/12">
+                          <Link
+                            href={`/for-sale/${listing.slug}`}
+                            className="block relative w-full h-full"
+                          >
+                            <Image
+                              src={listing.heroImage.src}
+                              alt={listing.heroImage.alt}
+                              fill
+                              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                              className="object-cover"
+                            />
+                          </Link>
+
+                          {fit && (
+                            <span
+                              className={`absolute top-2.5 left-2.5 font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 border rounded-xs shadow-sm ${fitBadgeClasses(
+                                fit.tier
+                              )}`}
+                            >
+                              {shortFitLabel(fit.tier)}
+                            </span>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => toggleSavedListing(listing.slug)}
+                            aria-label={`Remove ${listing.title}`}
+                            className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-basalt-deep/85 hover:bg-signal text-chalk text-xs font-mono flex items-center justify-center border border-white/20 cursor-pointer print:hidden"
+                          >
+                            &#10005;
+                          </button>
+                        </div>
+
+                        <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+                          <div>
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-signal-ink">
+                              For Sale · {listing.location.city},{" "}
+                              {listing.location.state}
+                            </span>
+                            <Link
+                              href={`/for-sale/${listing.slug}`}
+                              className="block font-display font-extrabold uppercase text-xl text-ink hover:text-signal-ink leading-tight mt-0.5"
+                            >
+                              {listing.title}
+                            </Link>
+                            <p className="font-mono text-xs text-ink-muted mt-1">
+                              {listing.priceLabel} · {listing.drivetrain}
                             </p>
                           </div>
-                        </div>
 
-                        <div className="p-5 space-y-3">
-                          <p className="text-xs text-ink-muted leading-relaxed">
-                            <strong className="text-ink">Fitment:</strong>{" "}
-                            {kit.platformOrVoltage}
-                          </p>
-                          <div>
-                            <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted mb-1">
-                              My Hardware / Builder Note
-                            </label>
-                            <textarea
-                              rows={2}
-                              value={noteVal}
-                              onChange={(e) =>
-                                setItemNote(noteKey, e.target.value)
-                              }
-                              placeholder="Tire size, axle weight tier, or install quote note..."
-                              className="w-full px-3 py-2 text-xs bg-chalk border border-ink/18 rounded-xs text-ink focus:outline-none focus:border-signal"
-                            />
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="px-5 py-3.5 bg-chalk border-t border-ink/12 flex items-center justify-between text-xs print:hidden">
-                        <Link
-                          href={kit.href}
-                          className="font-display font-bold uppercase tracking-[0.14em] text-signal-ink hover:text-ink"
-                        >
-                          View Engineering Ledger &rarr;
-                        </Link>
-                        <a
-                          href={kit.sourceUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-[11px] text-ink-muted hover:text-ink underline"
-                        >
-                          Maker Specs &#8599;
-                        </a>
-                      </div>
-                    </article>
-                  );
-                })}
-
-              {/* 4. Pinned External Links & Images (Pinterest Cards) */}
-              {(activeTab === "all" || activeTab === "pins") &&
-                savedPins.map((pin) => {
-                  const catMeta = GARAGE_PIN_CATEGORIES.find(
-                    (c) => c.id === pin.category
-                  );
-
-                  return (
-                    <article
-                      key={pin.id}
-                      className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-sm flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="h-[3px] w-full bg-ink" />
-                        {pin.imageUrl && (
-                          <div className="relative h-44 bg-basalt overflow-hidden border-b border-ink/12">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={pin.imageUrl}
-                              alt={pin.title}
-                              referrerPolicy="no-referrer"
-                              className="w-full h-full object-cover"
-                            />
-                            {pin.addedVia === "agent" && (
-                              <span className="absolute top-2.5 left-2.5 font-mono text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 bg-basalt-deep/90 text-alpine-bright border border-alpine-bright/50 rounded-xs">
-                                Added Via AI Bot
-                              </span>
+                          <div className="space-y-2.5 pt-2 border-t border-ink/10">
+                            {noteOpen ? (
+                              <input
+                                type="text"
+                                value={noteVal}
+                                onChange={(e) =>
+                                  setItemNote(noteKey, e.target.value)
+                                }
+                                placeholder="Write a quick note..."
+                                className="w-full px-2.5 py-1.5 text-xs bg-chalk border border-ink/20 rounded-xs text-ink focus:outline-none focus:border-signal"
+                              />
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => toggleNoteOpen(noteKey)}
+                                className="text-xs font-mono text-ink-muted hover:text-signal-ink cursor-pointer print:hidden"
+                              >
+                                + Add note
+                              </button>
                             )}
-                            {pin.addedVia === "share-sheet" && (
-                              <span className="absolute top-2.5 left-2.5 font-mono text-[9px] font-bold uppercase tracking-widest px-2 py-0.5 bg-basalt-deep/90 text-champagne border border-champagne/50 rounded-xs">
-                                Saved From Phone Share
-                              </span>
-                            )}
-                          </div>
-                        )}
 
-                        <div className="p-5 space-y-3">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-chalk border border-ink/16 text-signal-ink rounded-xs">
-                              {catMeta?.shortLabel ?? "Saved Pin"}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => removeGaragePin(pin.id)}
-                              className="font-mono text-[10px] text-ink-muted hover:text-signal-ink underline cursor-pointer print:hidden"
+                            <Link
+                              href={`/for-sale/${listing.slug}`}
+                              className="block font-display font-bold text-xs uppercase tracking-[0.13em] text-signal-ink hover:text-ink print:hidden"
                             >
-                              Remove
-                            </button>
+                              Open Listing &rarr;
+                            </Link>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+
+                {/* 3. Saved Wheels, Suspension & Power Kits (With Real Photo!) */}
+                {(boardFilter === "all" || boardFilter === "kits") &&
+                  savedKits.map((kitSlug) => {
+                    const kit = getVerifiedGarageKitBySlug(kitSlug);
+                    if (!kit) return null;
+                    const kitFit = evaluateKitPersonalFit(kit, profile);
+                    const noteKey = `kit:${kit.slug}`;
+                    const noteVal = itemNotes[noteKey] ?? "";
+                    const noteOpen =
+                      Boolean(openNoteKeys[noteKey]) || noteVal.length > 0;
+
+                    return (
+                      <article
+                        key={noteKey}
+                        className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-sm flex flex-col"
+                      >
+                        <div className="relative h-44 bg-basalt border-b border-ink/12">
+                          <Link
+                            href={kit.href}
+                            className="block relative w-full h-full"
+                          >
+                            <Image
+                              src={kit.imageUrl}
+                              alt={kit.shortName}
+                              fill
+                              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                              className="object-cover"
+                            />
+                          </Link>
+
+                          {hasProfile && (
+                            <span
+                              className={`absolute top-2.5 left-2.5 font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 border rounded-xs shadow-sm ${
+                                kitFit.status === "caution"
+                                  ? "bg-signal text-chalk border-signal"
+                                  : "bg-alpine text-chalk border-alpine-bright"
+                              }`}
+                            >
+                              {kitFit.status === "caution"
+                                ? "Check Door Height"
+                                : "Fits Profile"}
+                            </span>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => toggleSavedKit(kit.slug)}
+                            aria-label={`Remove ${kit.shortName}`}
+                            className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-basalt-deep/85 hover:bg-signal text-chalk text-xs font-mono flex items-center justify-center border border-white/20 cursor-pointer print:hidden"
+                          >
+                            &#10005;
+                          </button>
+                        </div>
+
+                        <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+                          <div>
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-alpine">
+                              {kit.kind === "suspension-wheels"
+                                ? "Wheels & Suspension"
+                                : "Off-Grid Power"}
+                            </span>
+                            <Link
+                              href={kit.href}
+                              className="block font-display font-extrabold uppercase text-xl text-ink hover:text-signal-ink leading-tight mt-0.5"
+                            >
+                              {kit.shortName}
+                            </Link>
+                            <p className="font-mono text-xs text-ink-muted mt-1">
+                              {kit.priceDisplay} · {kit.headlineStat}
+                            </p>
                           </div>
 
-                          <div>
+                          <div className="space-y-2.5 pt-2 border-t border-ink/10">
+                            {noteOpen ? (
+                              <input
+                                type="text"
+                                value={noteVal}
+                                onChange={(e) =>
+                                  setItemNote(noteKey, e.target.value)
+                                }
+                                placeholder="Write a quick note..."
+                                className="w-full px-2.5 py-1.5 text-xs bg-chalk border border-ink/20 rounded-xs text-ink focus:outline-none focus:border-signal"
+                              />
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => toggleNoteOpen(noteKey)}
+                                className="text-xs font-mono text-ink-muted hover:text-signal-ink cursor-pointer print:hidden"
+                              >
+                                + Add note
+                              </button>
+                            )}
+
+                            <div className="flex items-center justify-between text-xs print:hidden">
+                              <Link
+                                href={kit.href}
+                                className="font-display font-bold uppercase tracking-[0.13em] text-signal-ink hover:text-ink"
+                              >
+                                View Guide &rarr;
+                              </Link>
+                              <a
+                                href={kit.sourceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-mono text-[11px] text-ink-muted hover:text-ink underline"
+                              >
+                                Brand Site &#8599;
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+
+                {/* 4. Saved Web Links & Photos (Pinterest Cards!) */}
+                {(boardFilter === "all" || boardFilter === "pins") &&
+                  savedPins.map((pin) => {
+                    const catMeta = GARAGE_PIN_CATEGORIES.find(
+                      (c) => c.id === pin.category
+                    );
+                    const noteKey = `pin:${pin.id}`;
+                    const noteOpen =
+                      Boolean(openNoteKeys[noteKey]) || pin.note.length > 0;
+
+                    return (
+                      <article
+                        key={pin.id}
+                        className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-sm flex flex-col"
+                      >
+                        <div className="relative h-44 bg-basalt border-b border-ink/12 flex items-center justify-center overflow-hidden">
+                          {pin.imageUrl ? (
                             <a
                               href={pin.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="font-display font-extrabold uppercase text-xl text-ink hover:text-signal-ink leading-tight block"
+                              className="block w-full h-full"
+                            >
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img
+                                src={pin.imageUrl}
+                                alt={pin.title}
+                                referrerPolicy="no-referrer"
+                                className="w-full h-full object-cover"
+                              />
+                            </a>
+                          ) : (
+                            <a
+                              href={pin.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="flex flex-col items-center justify-center text-center px-6 w-full h-full bg-basalt text-chalk"
+                            >
+                              <span className="font-mono text-xs uppercase tracking-widest text-champagne mb-1">
+                                {pin.siteName || "Saved Link"}
+                              </span>
+                              <span className="font-display font-bold uppercase text-lg text-chalk/90 line-clamp-2">
+                                {pin.title}
+                              </span>
+                            </a>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => removeGaragePin(pin.id)}
+                            aria-label={`Remove ${pin.title}`}
+                            className="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-basalt-deep/85 hover:bg-signal text-chalk text-xs font-mono flex items-center justify-center border border-white/20 cursor-pointer print:hidden"
+                          >
+                            &#10005;
+                          </button>
+                        </div>
+
+                        <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+                          <div>
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted">
+                              {catMeta?.shortLabel ?? "Saved Link"} ·{" "}
+                              {pin.siteName || "Web"}
+                            </span>
+                            <a
+                              href={pin.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block font-display font-extrabold uppercase text-xl text-ink hover:text-signal-ink leading-tight mt-0.5 line-clamp-2"
                             >
                               {pin.title}
                             </a>
-                            <p className="font-mono text-[11px] text-ink-muted mt-1">
-                              {pin.siteName || "External Link"}
-                              {pin.priceLabel ? ` · ${pin.priceLabel}` : ""}
-                            </p>
+                            {pin.priceLabel && (
+                              <p className="font-mono text-xs text-ink-muted mt-1">
+                                {pin.priceLabel}
+                              </p>
+                            )}
                           </div>
 
-                          <div>
-                            <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted mb-1">
-                              Pin Note
-                            </label>
-                            <textarea
-                              rows={2}
-                              value={pin.note}
-                              onChange={(e) =>
-                                updateGaragePin(pin.id, {
-                                  note: e.target.value,
-                                })
-                              }
-                              placeholder="Why you saved this link or photo..."
-                              className="w-full px-3 py-2 text-xs bg-chalk border border-ink/18 rounded-xs text-ink focus:outline-none focus:border-signal"
-                            />
+                          <div className="space-y-2.5 pt-2 border-t border-ink/10">
+                            {noteOpen ? (
+                              <input
+                                type="text"
+                                value={pin.note}
+                                onChange={(e) =>
+                                  updateGaragePin(pin.id, {
+                                    note: e.target.value,
+                                  })
+                                }
+                                placeholder="Write a quick note..."
+                                className="w-full px-2.5 py-1.5 text-xs bg-chalk border border-ink/20 rounded-xs text-ink focus:outline-none focus:border-signal"
+                              />
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => toggleNoteOpen(noteKey)}
+                                className="text-xs font-mono text-ink-muted hover:text-signal-ink cursor-pointer print:hidden"
+                              >
+                                + Add note
+                              </button>
+                            )}
+
+                            <a
+                              href={pin.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block font-display font-bold text-xs uppercase tracking-[0.13em] text-signal-ink hover:text-ink print:hidden"
+                            >
+                              Open Link &#8599;
+                            </a>
                           </div>
                         </div>
-                      </div>
+                      </article>
+                    );
+                  })}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
-                      <div className="px-5 py-3.5 bg-chalk border-t border-ink/12 flex items-center justify-between text-xs print:hidden">
-                        <a
-                          href={pin.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-display font-bold uppercase tracking-[0.14em] text-signal-ink hover:text-ink"
-                        >
-                          Open Original Link &#8599;
-                        </a>
-                        {pin.category === "van-listing" && (
-                          <Link
-                            href="/for-sale#spec-checker"
-                            className="font-mono text-[11px] text-ink-muted hover:text-ink underline"
-                          >
-                            Audit Specs &rarr;
-                          </Link>
-                        )}
-                      </div>
-                    </article>
-                  );
-                })}
-            </div>
-          )}
-        </div>
-      </section>
+      {/* ═══════════════════════════════════════════════════════════════════
+          TAB 2: NOTES & SHARE (Simple Apple-Notes Pad + Spouse/Builder/AI)
+         ═══════════════════════════════════════════════════════════════════ */}
+      {mainTab === "notes" && (
+        <section className="py-6 sm:py-10 px-4 sm:px-6">
+          <div className="max-w-3xl mx-auto space-y-6">
+            {/* Simple Shared Notepad */}
+            <div className="bg-stone-card border border-ink/16 rounded-sm p-5 sm:p-7 shadow-xs space-y-4">
+              <div>
+                <h2 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-ink">
+                  My Build &amp; Shopping Notes
+                </h2>
+                <p className="text-xs sm:text-sm text-ink-muted mt-1">
+                  Jot down must-haves, bike or dog-crate sizes, or dealer
+                  questions. Your notes stay saved on your phone and travel with
+                  your share link.
+                </p>
+              </div>
 
-      {/* ─── Band 4: Builder & Spouse Notebook + AI Bot Command Card ─── */}
-      <section className="py-14 md:py-20 px-6 bg-stone text-ink border-b border-ink/14">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left 7 Cols: Builder & Shopping Notebook */}
-          <div className="lg:col-span-7 bg-chalk border border-ink/16 rounded-sm p-6 sm:p-8 shadow-xs">
-            <p className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-signal-ink">
-              04 // Builder &amp; Spouse Notebook
-            </p>
-            <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-ink mt-1 mb-2">
-              Keep Every Must-Have &amp; Dimension In One Place.
-            </h2>
-            <p className="text-sm text-ink-muted leading-relaxed mb-4">
-              Jot down bike-garage heights, dog crate dimensions, cabinet wood
-              preferences, or dealer questions. Everything here travels inside
-              your shared spouse link and printable Builder Brief.
-            </p>
+              <textarea
+                rows={7}
+                value={builderNotebook}
+                onChange={(e) => setBuilderNotebook(e.target.value)}
+                placeholder={`Write anything here...\n• Must fit 2 mountain bikes under the bed\n• Needs to clear our 12-ft garage door\n• Ask dealer for real payload sticker photo`}
+                className="w-full p-4 text-sm bg-chalk border border-ink/22 rounded-sm text-ink leading-relaxed focus:outline-none focus:border-signal"
+              />
 
-            <textarea
-              rows={6}
-              value={builderNotebook}
-              onChange={(e) => setBuilderNotebook(e.target.value)}
-              placeholder={`Example build notes:\n• Need 33" clear height under rear bed for 2 e-MTBs\n• Must clear our 12-ft RV shop door with Starlink + rooftop A/C\n• Confirm yellow door-jamb payload sticker stays >= 1,400 lbs`}
-              className="w-full p-4 text-sm bg-stone-card border border-ink/20 rounded-sm text-ink leading-relaxed focus:outline-none focus:border-signal"
-            />
-
-            <div className="mt-5 pt-5 border-t border-ink/12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:hidden">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2.5 print:hidden">
                 <button
                   type="button"
-                  onClick={handleCopyBoardShareLink}
-                  className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
+                  onClick={handleShareBoard}
+                  className="px-5 py-3 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
                 >
-                  {copiedBoardLink
-                    ? "Link Copied To Clipboard ✓"
-                    : "Copy Link For Spouse Or Friend"}
+                  {shareCopied
+                    ? "Share Link Copied ✓"
+                    : "Text / Share With Spouse"}
                 </button>
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.15em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors cursor-pointer"
+                  className="px-4 py-3 text-xs font-display font-bold tracking-[0.15em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors cursor-pointer"
                 >
-                  Print / Save PDF Brief
+                  Print / Save PDF
                 </button>
               </div>
 
-              <div className="flex items-center gap-2">
-                <select
-                  aria-label="Choose custom builder for brief handoff"
-                  value={selectedBuilderSlug}
-                  onChange={(e) => setSelectedBuilderSlug(e.target.value)}
-                  className="px-2.5 py-2 text-xs bg-stone-card border border-ink/20 rounded-xs text-ink"
-                >
-                  {BUILDERS.map((b) => (
-                    <option key={b.slug} value={b.slug}>
-                      {b.name} ({b.cityDisplay})
-                    </option>
-                  ))}
-                </select>
-                <Link
-                  href={builderHandoffHref}
-                  className="px-3.5 py-2 text-xs font-display font-bold tracking-[0.14em] uppercase bg-stone-card hover:bg-basalt hover:text-chalk border border-ink/22 rounded-xs transition-colors whitespace-nowrap"
-                >
-                  Send To Builder &rarr;
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Right 5 Cols: Tell Grok, ChatGPT, Claude, Muse, Dot, Duet or Siri */}
-          <div className="lg:col-span-5 bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-lg print:hidden">
-            <div className="h-[3px] w-full bg-alpine-bright" aria-hidden="true" />
-            <div className="p-6 sm:p-7 space-y-4">
-              <span className="inline-block font-mono text-[10px] font-bold tracking-[0.2em] uppercase px-2.5 py-1 bg-alpine/30 border border-alpine-bright/60 text-alpine-bright rounded-xs">
-                AI Assistant &amp; Bot Ready
-              </span>
-              <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-chalk leading-tight">
-                Tell Your AI Bot: &ldquo;Add Method 901 Wheels To My StarryVan
-                App.&rdquo;
-              </h3>
-              <p className="text-xs sm:text-sm text-chalk/80 leading-relaxed">
-                StarryVan Garage speaks native action links and browser tools
-                for{" "}
-                <strong className="text-chalk">
-                  Grok, ChatGPT, Claude, Duet, Muse, Dot, and Siri
-                </strong>
-                . Tell your assistant what van, wheel, suspension kit, or
-                listing you found, and it hands you a 1-tap pin straight into
-                your Garage—with automatic fit and garage-door checks.
-              </p>
-
-              <div className="bg-basalt-deep border border-white/14 rounded-xs p-3.5 font-mono text-[11px] text-champagne space-y-1.5 overflow-x-auto">
-                <p className="text-chalk/55 uppercase text-[9px] tracking-widest">
-                  Example Bot Action Links
-                </p>
-                <p className="whitespace-nowrap">
-                  starryvan.com/garage?q=Method+901+wheels&amp;via=agent
-                </p>
-                <p className="whitespace-nowrap">
-                  starryvan.com/garage?add_url=https://...&amp;note=Show+spouse
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-2.5 pt-1">
-                <button
-                  type="button"
-                  onClick={handleCopyBotInstruction}
-                  className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.15em] uppercase bg-champagne text-basalt-deep hover:bg-chalk rounded-sm transition-colors cursor-pointer"
-                >
-                  {copiedBotPrompt
-                    ? "Bot Instruction Copied ✓"
-                    : "Copy Prompt For My AI Assistant"}
-                </button>
-                <Link
-                  href="/garage?q=Method+901+wheels&note=Test+bot+pin+for+Sprinter+dually&via=agent"
-                  className="px-3.5 py-2.5 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-white/20 text-chalk rounded-sm transition-colors"
-                >
-                  Test &ldquo;Add Method 901&rdquo; Live
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Band 5: User-Controlled, Zero-Spam Deal & Build-Slot Radar ─── */}
-      <section
-        id="deal-radar"
-        className="py-16 md:py-22 px-6 bg-basalt-deep text-chalk border-b border-white/14 print:hidden"
-      >
-        <div className="max-w-5xl mx-auto">
-          <div className="bg-basalt border border-white/16 rounded-sm overflow-hidden shadow-2xl">
-            <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
-            <div className="p-6 sm:p-10">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-white/12">
-                <div>
-                  <span className="font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne">
-                    05 // Zero-Spam Market Radar · You Control Every Rule
-                  </span>
-                  <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-chalk leading-[0.95] mt-1">
-                    Get Alerted Only When A Deal Fits Your Garage.
-                  </h2>
-                </div>
-                <span className="font-mono text-[11px] px-3 py-1.5 bg-basalt-deep border border-alpine-bright/50 text-alpine-bright rounded-xs shrink-0">
-                  Never Sold To Dealers · 1-Click Pause Anytime
+              {/* Optional Send-to-Builder Row */}
+              <div className="pt-4 border-t border-ink/12 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 print:hidden">
+                <span className="text-xs font-semibold text-ink-muted">
+                  Ready to talk to a custom shop?
                 </span>
-              </div>
-
-              <p className="text-sm text-chalk/80 leading-relaxed mt-5 mb-6 max-w-3xl">
-                Generic RV alert lists blast you with 40 front-wheel-drive
-                campground vans that fail your dog, payload, and garage-door
-                requirements. Turn on{" "}
-                <strong className="text-chalk">
-                  StarryVan Garage Deal Radar
-                </strong>{" "}
-                to get notified strictly when a verified rig, steep dealer
-                markdown, open custom builder slot, or pinned parts promo in
-                your market matches your saved rules.
-              </p>
-
-              {radarStatus === "done" ? (
-                <div className="bg-alpine/25 border border-alpine-bright rounded-sm p-6 space-y-3">
-                  <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-alpine-bright">
-                    Garage Deal Radar Active For {radarZip}
-                  </p>
-                  <p className="text-sm text-chalk/90 leading-relaxed">
-                    Your alert rules ({radarTriggers.length} triggers ·{" "}
-                    {radarRadius === "nationwide"
-                      ? "Nationwide"
-                      : `Within ${radarRadius} miles`}{" "}
-                    ·{" "}
-                    {radarCadence === "instant-matches"
-                      ? "Instant Strong-Fit Matches Only"
-                      : "Weekly Summary Digest"}
-                    ) are saved. You can pause or adjust your triggers here
-                    anytime.
-                  </p>
-                  <div className="flex flex-wrap gap-3 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => setRadarStatus("idle")}
-                      className="px-4 py-2 text-xs font-display font-bold uppercase tracking-[0.14em] bg-basalt-deep border border-white/20 text-chalk rounded-sm cursor-pointer"
-                    >
-                      Edit My Alert Triggers
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        saveAlertPreferences(null);
-                        setRadarStatus("idle");
-                      }}
-                      className="px-4 py-2 font-mono text-xs text-champagne underline cursor-pointer"
-                    >
-                      Pause / Turn Off Alerts
-                    </button>
-                  </div>
+                <div className="flex items-center gap-2">
+                  <select
+                    aria-label="Choose custom builder"
+                    value={selectedBuilderSlug}
+                    onChange={(e) => setSelectedBuilderSlug(e.target.value)}
+                    className="flex-1 sm:flex-initial px-3 py-2 text-xs bg-chalk border border-ink/20 rounded-sm text-ink"
+                  >
+                    {BUILDERS.map((b) => (
+                      <option key={b.slug} value={b.slug}>
+                        {b.name} ({b.cityDisplay})
+                      </option>
+                    ))}
+                  </select>
+                  <Link
+                    href={builderHandoffHref}
+                    className="px-4 py-2 text-xs font-display font-bold tracking-[0.13em] uppercase bg-chalk hover:bg-basalt hover:text-chalk border border-ink/22 rounded-sm transition-colors whitespace-nowrap"
+                  >
+                    Send Brief &rarr;
+                  </Link>
                 </div>
-              ) : (
-                <form onSubmit={handleRadarSubmit} className="space-y-6">
-                  {/* Honeypot */}
-                  <input
-                    type="text"
-                    name="website"
-                    value={radarHoneypot}
-                    onChange={(e) => setRadarHoneypot(e.target.value)}
-                    tabIndex={-1}
-                    autoComplete="off"
-                    className="hidden"
-                    aria-hidden="true"
-                  />
+              </div>
+            </div>
 
-                  {/* Trigger Checkboxes */}
-                  <div>
-                    <p className="font-mono text-[11px] font-bold tracking-[0.18em] uppercase text-champagne mb-3">
-                      1. Choose Exactly What Triggers An Alert
+            {/* Clean 2-Button AI Assistant Card (Zero Ugly Raw URLs!) */}
+            <div className="bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-md print:hidden">
+              <div className="h-[3px] w-full bg-alpine-bright" />
+              <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-alpine-bright">
+                    Works With Siri · ChatGPT · Grok · Claude
+                  </span>
+                  <h3 className="font-display font-extrabold uppercase text-xl sm:text-2xl text-chalk mt-0.5">
+                    Let Your AI Assistant Save Gear For You
+                  </h3>
+                  <p className="text-xs text-chalk/80 mt-1">
+                    Copy a 1-tap setup note so you can tell your AI bot:
+                    &ldquo;Add Method 901 wheels to my StarryVan Garage.&rdquo;
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleCopyAiSetup}
+                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.14em] uppercase bg-champagne text-basalt-deep hover:bg-chalk rounded-sm cursor-pointer"
+                  >
+                    {botCopied ? "Copied ✓" : "Copy AI Setup"}
+                  </button>
+                  <Link
+                    href="/garage?q=Method+901+wheels&note=Sprinter+wheel+upgrade&via=agent"
+                    className="px-3.5 py-2.5 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt-deep border border-white/20 text-chalk rounded-sm"
+                  >
+                    Try Demo
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ═══════════════════════════════════════════════════════════════════
+          TAB 3: DEAL ALERTS (Simple Switches · Zero Spam)
+         ═══════════════════════════════════════════════════════════════════ */}
+      {mainTab === "alerts" && (
+        <section id="deal-radar" className="py-6 sm:py-10 px-4 sm:px-6">
+          <div className="max-w-2xl mx-auto">
+            <div className="bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-lg">
+              <div className="h-[3px] w-full bg-signal" />
+              <div className="p-5 sm:p-8 space-y-5">
+                <div>
+                  <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-alpine-bright">
+                    Zero Spam · Pause Anytime
+                  </span>
+                  <h2 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-chalk mt-0.5">
+                    Local Deal &amp; Build-Slot Alerts
+                  </h2>
+                  <p className="text-xs sm:text-sm text-chalk/80 mt-1">
+                    Choose what you want us to watch near you. We never sell
+                    your email to dealers.
+                  </p>
+                </div>
+
+                {radarStatus === "done" ? (
+                  <div className="bg-alpine/25 border border-alpine-bright rounded-sm p-5 space-y-3">
+                    <p className="font-display font-bold uppercase text-lg text-chalk">
+                      Alerts Active For {radarZip || "Your Area"} ✓
                     </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <p className="text-xs text-chalk/85">
+                      Watching {radarTriggers.length} categories (
+                      {radarRadius === "nationwide"
+                        ? "Nationwide"
+                        : `within ${radarRadius} miles`}
+                      ).
+                    </p>
+                    <div className="flex flex-wrap gap-3 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setRadarStatus("idle")}
+                        className="px-4 py-2 text-xs font-display font-bold uppercase tracking-[0.14em] bg-basalt-deep border border-white/20 text-chalk rounded-sm cursor-pointer"
+                      >
+                        Edit Alerts
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          saveAlertPreferences(null);
+                          setRadarStatus("idle");
+                        }}
+                        className="px-3 py-2 font-mono text-xs text-champagne underline cursor-pointer"
+                      >
+                        Turn Off Alerts
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <form onSubmit={handleRadarSubmit} className="space-y-4">
+                    <input
+                      type="text"
+                      name="website"
+                      value={radarHoneypot}
+                      onChange={(e) => setRadarHoneypot(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      className="hidden"
+                      aria-hidden="true"
+                    />
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {ALERT_TRIGGER_OPTIONS.map((opt) => {
-                        const checked = radarTriggers.includes(opt.key);
+                        const on = radarTriggers.includes(opt.key);
                         return (
                           <button
                             key={opt.key}
                             type="button"
                             onClick={() => toggleRadarTrigger(opt.key)}
-                            aria-pressed={checked}
-                            className={`p-4 rounded-sm border text-left transition-colors cursor-pointer ${
-                              checked
+                            aria-pressed={on}
+                            className={`p-3.5 rounded-sm border text-left transition-colors cursor-pointer ${
+                              on
                                 ? "bg-basalt-deep border-signal text-chalk"
-                                : "bg-basalt-deep/50 border-white/14 text-chalk/70 hover:border-white/30"
+                                : "bg-basalt-deep/45 border-white/14 text-chalk/65"
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="font-display font-bold uppercase text-base tracking-wide">
+                              <span className="font-display font-bold uppercase text-sm tracking-wide">
                                 {opt.title}
                               </span>
                               <span
-                                className={`font-mono text-xs font-bold px-2 py-0.5 rounded-xs ${
-                                  checked
+                                className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-xs ${
+                                  on
                                     ? "bg-signal text-chalk"
                                     : "bg-basalt text-chalk/50"
                                 }`}
                               >
-                                {checked ? "ON" : "OFF"}
+                                {on ? "ON" : "OFF"}
                               </span>
                             </div>
-                            <p className="text-xs text-chalk/70 mt-1">
+                            <p className="text-[11px] text-chalk/70 mt-0.5">
                               {opt.detail}
                             </p>
                           </button>
                         );
                       })}
                     </div>
-                  </div>
 
-                  {/* Market Geography & Frequency */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div>
-                      <label
-                        htmlFor="radar-zip"
-                        className="block font-mono text-[10px] font-bold uppercase tracking-wider text-chalk/75 mb-1.5"
-                      >
-                        Home ZIP Or State / Region *
-                      </label>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      <div>
+                        <label
+                          htmlFor="radar-zip"
+                          className="block font-mono text-[10px] uppercase text-chalk/75 mb-1"
+                        >
+                          ZIP Code *
+                        </label>
+                        <input
+                          id="radar-zip"
+                          type="text"
+                          required
+                          value={radarZip}
+                          onChange={(e) => setRadarZip(e.target.value)}
+                          placeholder="83854"
+                          className="w-full px-3 py-2.5 text-sm bg-basalt-deep border border-white/20 rounded-sm text-chalk"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="radar-radius"
+                          className="block font-mono text-[10px] uppercase text-chalk/75 mb-1"
+                        >
+                          Distance
+                        </label>
+                        <select
+                          id="radar-radius"
+                          value={radarRadius}
+                          onChange={(e) =>
+                            setRadarRadius(
+                              e.target.value as
+                                | "150"
+                                | "300"
+                                | "500"
+                                | "nationwide"
+                            )
+                          }
+                          className="w-full px-2.5 py-2.5 text-sm bg-basalt-deep border border-white/20 rounded-sm text-chalk"
+                        >
+                          <option value="150">150 Miles</option>
+                          <option value="300">300 Miles</option>
+                          <option value="500">500 Miles</option>
+                          <option value="nationwide">Nationwide</option>
+                        </select>
+                      </div>
+
+                      <div className="col-span-2 sm:col-span-1">
+                        <label
+                          htmlFor="radar-cadence"
+                          className="block font-mono text-[10px] uppercase text-chalk/75 mb-1"
+                        >
+                          How Often
+                        </label>
+                        <select
+                          id="radar-cadence"
+                          value={radarCadence}
+                          onChange={(e) =>
+                            setRadarCadence(
+                              e.target.value as
+                                | "instant-matches"
+                                | "weekly-digest"
+                            )
+                          }
+                          className="w-full px-2.5 py-2.5 text-sm bg-basalt-deep border border-white/20 rounded-sm text-chalk"
+                        >
+                          <option value="instant-matches">
+                            Instant Matches
+                          </option>
+                          <option value="weekly-digest">Weekly Summary</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-2.5">
                       <input
-                        id="radar-zip"
-                        type="text"
-                        required
-                        value={radarZip}
-                        onChange={(e) => setRadarZip(e.target.value)}
-                        placeholder="83854 or Pacific Northwest"
-                        className="w-full px-3.5 py-2.5 text-sm bg-basalt-deep border border-white/20 rounded-xs text-chalk"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="radar-radius"
-                        className="block font-mono text-[10px] font-bold uppercase tracking-wider text-chalk/75 mb-1.5"
-                      >
-                        Search Distance
-                      </label>
-                      <select
-                        id="radar-radius"
-                        value={radarRadius}
-                        onChange={(e) =>
-                          setRadarRadius(
-                            e.target.value as
-                              | "150"
-                              | "300"
-                              | "500"
-                              | "nationwide"
-                          )
-                        }
-                        className="w-full px-3 py-2.5 text-sm bg-basalt-deep border border-white/20 rounded-xs text-chalk"
-                      >
-                        <option value="150">Within 150 Miles</option>
-                        <option value="300">Within 300 Miles</option>
-                        <option value="500">Within 500 Miles</option>
-                        <option value="nationwide">Nationwide Shipping</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="radar-cadence"
-                        className="block font-mono text-[10px] font-bold uppercase tracking-wider text-chalk/75 mb-1.5"
-                      >
-                        Delivery Cadence
-                      </label>
-                      <select
-                        id="radar-cadence"
-                        value={radarCadence}
-                        onChange={(e) =>
-                          setRadarCadence(
-                            e.target.value as
-                              | "instant-matches"
-                              | "weekly-digest"
-                          )
-                        }
-                        className="w-full px-3 py-2.5 text-sm bg-basalt-deep border border-white/20 rounded-xs text-chalk"
-                      >
-                        <option value="instant-matches">
-                          Instant Strong-Fit Only
-                        </option>
-                        <option value="weekly-digest">
-                          Calm Weekly Digest
-                        </option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="radar-name"
-                        className="block font-mono text-[10px] font-bold uppercase tracking-wider text-chalk/75 mb-1.5"
-                      >
-                        First Name
-                      </label>
-                      <input
-                        id="radar-name"
-                        type="text"
-                        value={radarName}
-                        onChange={(e) => setRadarName(e.target.value)}
-                        placeholder="Mark"
-                        className="w-full px-3.5 py-2.5 text-sm bg-basalt-deep border border-white/20 rounded-xs text-chalk"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
-                    <div className="flex-1">
-                      <label
-                        htmlFor="radar-email"
-                        className="block font-mono text-[10px] font-bold uppercase tracking-wider text-chalk/75 mb-1.5"
-                      >
-                        Your Private Alert Email *
-                      </label>
-                      <input
-                        id="radar-email"
+                        aria-label="Your email for deal alerts"
                         type="email"
                         required
                         value={radarEmail}
                         onChange={(e) => setRadarEmail(e.target.value)}
-                        placeholder="you@example.com"
-                        className="w-full px-3.5 py-3 text-sm bg-basalt-deep border border-white/20 rounded-xs text-chalk"
+                        placeholder="Your email address"
+                        className="flex-1 px-3.5 py-3 text-sm bg-basalt-deep border border-white/20 rounded-sm text-chalk"
                       />
+                      <button
+                        type="submit"
+                        disabled={radarStatus === "sending"}
+                        className="px-6 py-3 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        {radarStatus === "sending"
+                          ? "Saving..."
+                          : "Turn On Alerts"}
+                      </button>
                     </div>
-                    <button
-                      type="submit"
-                      disabled={radarStatus === "sending"}
-                      className="px-7 py-3.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      {radarStatus === "sending"
-                        ? "Activating Radar..."
-                        : "Activate My Zero-Spam Deal Radar →"}
-                    </button>
-                  </div>
 
-                  {radarError && (
-                    <p className="text-xs text-signal font-medium">
-                      {radarError}
-                    </p>
-                  )}
+                    {radarError && (
+                      <p className="text-xs text-signal font-medium">
+                        {radarError}
+                      </p>
+                    )}
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
-                  <p className="text-[11px] text-chalk/55 leading-relaxed">
-                    100% user-controlled privacy promise: {BUSINESS.name} never
-                    sells your contact information or blasts promotional fluff.
-                    Reply &ldquo;pause&rdquo; or update your Garage rules
-                    anytime, or read our{" "}
-                    <Link
-                      href="/privacy"
-                      className="text-champagne underline hover:text-chalk"
-                    >
-                      plain-English Privacy Policy
-                    </Link>
-                    .
-                  </p>
-                </form>
+      {/* ═══════════════════════════════════════════════════════════════════
+          STEP-BY-STEP VISUAL PHONE DOWNLOAD MODAL (iPhone / Android / Mac)
+         ═══════════════════════════════════════════════════════════════════ */}
+      {showInstallSheet && (
+        <div
+          className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-xs p-3 sm:p-6"
+          onClick={() => setShowInstallSheet(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="How to install the free StarryVan Garage App"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md bg-basalt-deep text-chalk border border-white/20 rounded-sm shadow-2xl overflow-hidden"
+          >
+            <div className="h-[3px] w-full bg-signal" />
+            <div className="p-5 sm:p-6 space-y-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-champagne">
+                    Free · No App Store Login Needed
+                  </span>
+                  <h2 className="font-display font-extrabold uppercase text-2xl text-chalk leading-tight mt-0.5">
+                    Put StarryVan On Your Phone
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowInstallSheet(false)}
+                  aria-label="Close install instructions"
+                  className="w-8 h-8 rounded-sm border border-white/18 text-chalk/75 hover:text-chalk flex items-center justify-center cursor-pointer"
+                >
+                  &#10005;
+                </button>
+              </div>
+
+              {/* Device Tabs (Auto-selects iPhone on iOS!) */}
+              <div className="grid grid-cols-3 gap-1.5 bg-basalt p-1 rounded-sm border border-white/12">
+                {(
+                  [
+                    { id: "ios", label: "iPhone / iPad" },
+                    { id: "android", label: "Android" },
+                    { id: "desktop", label: "Computer" },
+                  ] as const
+                ).map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setInstallPlatform(p.id)}
+                    className={`py-2 text-xs font-display font-bold uppercase tracking-wider rounded-xs cursor-pointer ${
+                      installPlatform === p.id
+                        ? "bg-signal text-chalk"
+                        : "text-chalk/70 hover:text-chalk"
+                    }`}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+
+              {installPlatform === "ios" && (
+                <ol className="space-y-3 text-sm">
+                  <li className="flex items-center gap-3.5 bg-basalt p-3.5 rounded-sm border border-white/12">
+                    <span className="w-10 h-10 rounded-sm bg-basalt-deep border border-champagne/50 flex items-center justify-center shrink-0 text-champagne">
+                      {/* Exact iOS Share Icon */}
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        className="w-5 h-5"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M12 16V4m0 0L8 8m4-4l4 4M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"
+                        />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong className="text-chalk block">
+                        1. Tap the Share button
+                      </strong>
+                      <span className="text-xs text-chalk/75">
+                        At the bottom of Safari (or top-right of Chrome).
+                      </span>
+                    </div>
+                  </li>
+
+                  <li className="flex items-center gap-3.5 bg-basalt p-3.5 rounded-sm border border-white/12">
+                    <span className="w-10 h-10 rounded-sm bg-basalt-deep border border-champagne/50 flex items-center justify-center shrink-0 text-champagne">
+                      {/* Exact Add to Home Screen Plus-in-Square Icon */}
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        className="w-5 h-5"
+                      >
+                        <rect x="4" y="4" width="16" height="16" rx="3" />
+                        <path strokeLinecap="round" d="M12 8v8M8 12h8" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong className="text-chalk block">
+                        2. Tap &ldquo;Add to Home Screen&rdquo;
+                      </strong>
+                      <span className="text-xs text-chalk/75">
+                        Scroll down the share menu a little to see it.
+                      </span>
+                    </div>
+                  </li>
+
+                  <li className="flex items-center gap-3.5 bg-basalt p-3.5 rounded-sm border border-white/12">
+                    <span className="w-10 h-10 rounded-sm bg-signal text-chalk font-display font-extrabold text-base flex items-center justify-center shrink-0">
+                      SV
+                    </span>
+                    <div>
+                      <strong className="text-chalk block">
+                        3. Tap &ldquo;Add&rdquo; in the top corner
+                      </strong>
+                      <span className="text-xs text-chalk/75">
+                        The StarryVan Garage icon now sits right on your phone!
+                      </span>
+                    </div>
+                  </li>
+                </ol>
               )}
+
+              {installPlatform === "android" && (
+                <ol className="space-y-3 text-sm">
+                  <li className="flex items-center gap-3.5 bg-basalt p-3.5 rounded-sm border border-white/12">
+                    <span className="w-10 h-10 rounded-sm bg-basalt-deep border border-champagne/50 flex items-center justify-center shrink-0 font-mono font-bold text-champagne">
+                      &#8942;
+                    </span>
+                    <div>
+                      <strong className="text-chalk block">
+                        1. Tap the 3-dot browser menu
+                      </strong>
+                      <span className="text-xs text-chalk/75">
+                        In the top-right corner of Chrome.
+                      </span>
+                    </div>
+                  </li>
+                  <li className="flex items-center gap-3.5 bg-basalt p-3.5 rounded-sm border border-white/12">
+                    <span className="w-10 h-10 rounded-sm bg-signal text-chalk font-display font-extrabold text-base flex items-center justify-center shrink-0">
+                      SV
+                    </span>
+                    <div>
+                      <strong className="text-chalk block">
+                        2. Tap &ldquo;Install app&rdquo; or &ldquo;Add to Home
+                        screen&rdquo;
+                      </strong>
+                      <span className="text-xs text-chalk/75">
+                        Bonus: You can also share links from other apps straight
+                        into StarryVan!
+                      </span>
+                    </div>
+                  </li>
+                </ol>
+              )}
+
+              {installPlatform === "desktop" && (
+                <ol className="space-y-3 text-sm">
+                  <li className="flex items-center gap-3.5 bg-basalt p-3.5 rounded-sm border border-white/12">
+                    <span className="w-10 h-10 rounded-sm bg-basalt-deep border border-champagne/50 flex items-center justify-center shrink-0 text-champagne font-mono font-bold">
+                      +
+                    </span>
+                    <div>
+                      <strong className="text-chalk block">
+                        Chrome / Edge: Click the Install icon in your address
+                        bar
+                      </strong>
+                      <span className="text-xs text-chalk/75">
+                        Look on the right side of the URL bar and click Install.
+                      </span>
+                    </div>
+                  </li>
+                  <li className="flex items-center gap-3.5 bg-basalt p-3.5 rounded-sm border border-white/12">
+                    <span className="w-10 h-10 rounded-sm bg-signal text-chalk font-display font-extrabold text-base flex items-center justify-center shrink-0">
+                      SV
+                    </span>
+                    <div>
+                      <strong className="text-chalk block">
+                        Mac Safari: File &rarr; Add to Dock
+                      </strong>
+                      <span className="text-xs text-chalk/75">
+                        Places StarryVan Garage right in your Mac Dock.
+                      </span>
+                    </div>
+                  </li>
+                </ol>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setShowInstallSheet(false)}
+                className="w-full py-3 text-xs font-display font-bold tracking-[0.16em] uppercase bg-champagne text-basalt-deep hover:bg-chalk rounded-sm cursor-pointer"
+              >
+                Got It
+              </button>
             </div>
           </div>
         </div>
-      </section>
+      )}
     </div>
   );
 }
