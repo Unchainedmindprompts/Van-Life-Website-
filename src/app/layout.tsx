@@ -6,6 +6,7 @@ import {
 } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import WebMcpBridge from "@/components/WebMcpBridge";
 import { BUSINESS, ORIGIN } from "@/lib/business";
 import "./globals.css";
 
@@ -69,6 +70,7 @@ export default function RootLayout({
       className={`${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
     >
       <body className="antialiased bg-basalt-deep text-chalk min-h-screen flex flex-col">
+        <WebMcpBridge />
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />

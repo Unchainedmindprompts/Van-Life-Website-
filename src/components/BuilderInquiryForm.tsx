@@ -1,11 +1,14 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { parseBuilderPrefill } from "@/lib/agent-handoff";
+import type { ReferralChannel } from "@/lib/inquiry-validation";
 import {
   getWeb3FormsKey,
   isValidEmail,
   submitWeb3Forms,
 } from "@/lib/web3forms";
+import { registerWebMcpTools, useUrlSearch } from "@/components/WebMcpBridge";
 
 export default function BuilderInquiryForm({
   builderName,
@@ -16,18 +19,116 @@ export default function BuilderInquiryForm({
   builderSlug: string;
   cityDisplay: string;
 }) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [interestType, setInterestType] = useState(
-    "Turnkey / In-Stock Availability"
-  );
-  const [chassisPref, setChassisPref] = useState("Sprinter 144 AWD");
-  const [notes, setNotes] = useState("");
+  const urlSearch = useUrlSearch();
+  const urlPrefill = useMemo(() => parseBuilderPrefill(urlSearch), [urlSearch]);
+
+  const [nameEdit, setNameEdit] = useState<string | null>(null);
+  const [emailEdit, setEmailEdit] = useState<string | null>(null);
+  const [interestEdit, setInterestEdit] = useState<string | null>(null);
+  const [chassisEdit, setChassisEdit] = useState<string | null>(null);
+  const [notesEdit, setNotesEdit] = useState<string | null>(null);
+  const [webMcpActive, setWebMcpActive] = useState(false);
+
+  const name = nameEdit ?? urlPrefill.name;
+  const email = emailEdit ?? urlPrefill.email;
+  const interestType =
+    interestEdit ?? urlPrefill.interestType ?? "Turnkey / In-Stock Availability";
+  const chassisPref = chassisEdit ?? urlPrefill.chassisPref ?? "Sprinter 144 AWD";
+  const notes = notesEdit ?? urlPrefill.notes;
+  const viaChannel: ReferralChannel = webMcpActive ? "webmcp" : urlPrefill.via;
+  const hasPrefillDraft = webMcpActive || urlPrefill.prefilledFields.length > 0;
+
   const [botcheck, setBotcheck] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle"
   );
   const [errorMsg, setErrorMsg] = useState("");
+  const formRef = useRef<HTMLFormElement | null>(null);
+
+  useEffect(() => {
+    return registerWebMcpTools([
+      {
+        name: "starryvan_fill_builder_intro_draft",
+        description: `Populate the visible ${builderName} (${cityDisplay}) introduction / build-slot request form as a human-reviewable draft without submitting. The buyer reviews and clicks submit.`,
+        annotations: {
+          readOnlyHint: false,
+          destructiveHint: false,
+          idempotentHint: true,
+        },
+        inputSchema: {
+          type: "object",
+          properties: {
+            name: { type: "string", description: "Buyer name (max 100 chars)." },
+            email: { type: "string", description: "Buyer reply email." },
+            interest: {
+              type: "string",
+              enum: ["turnkey", "custom-slot", "byov-upfit", "spec-comparison"],
+              description: "Type of inquiry or build slot.",
+            },
+            platform: {
+              type: "string",
+              enum: [
+                "sprinter-144-awd",
+                "sprinter-170-awd",
+                "transit-148-awd",
+                "truck-or-undecided",
+              ],
+              description: "Preferred van or truck chassis platform.",
+            },
+            notes: {
+              type: "string",
+              description:
+                "Timeline, garage door height, lithium kWh needs, or build goals.",
+            },
+          },
+          additionalProperties: false,
+        },
+        execute: (args) => {
+          const params = new URLSearchParams();
+          for (const key of [
+            "name",
+            "email",
+            "interest",
+            "platform",
+            "notes",
+          ] as const) {
+            const val = args[key];
+            if (typeof val === "string" && val.trim()) {
+              params.set(key, val);
+            }
+          }
+          const parsed = parseBuilderPrefill(params);
+          if (parsed.name) setNameEdit(parsed.name);
+          if (parsed.email) setEmailEdit(parsed.email);
+          if (parsed.interestType) setInterestEdit(parsed.interestType);
+          if (parsed.chassisPref) setChassisEdit(parsed.chassisPref);
+          if (parsed.notes) setNotesEdit(parsed.notes);
+          setWebMcpActive(true);
+          setErrorMsg("");
+
+          formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+
+          const missingRequiredFields: string[] = [];
+          if (!parsed.name && !name) missingRequiredFields.push("name");
+          if (!parsed.email && !email) missingRequiredFields.push("email");
+
+          const payload = {
+            status: "draft_ready_for_human_submit",
+            builderName,
+            builderSlug,
+            populatedFields: parsed.prefilledFields,
+            missingRequiredFields,
+            requiresHumanSubmit: true,
+            message: `Draft fields are now populated on the ${builderName} introduction form. Ask the user to review and click "Request Build Slot / Local Intro".`,
+          };
+          return {
+            content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
+            structuredContent: payload,
+          };
+        },
+      },
+    ]);
+  }, [builderName, builderSlug, cityDisplay, name, email]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -59,6 +160,7 @@ export default function BuilderInquiryForm({
             preferred_platform: chassisPref,
             buyer_notes: notes.trim() || "No additional notes provided.",
             source_page: `/builders/${builderSlug}`,
+            referral_channel: viaChannel,
           },
         });
         if (result.ok) {
@@ -76,9 +178,10 @@ export default function BuilderInquiryForm({
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
-          topic: `Builder Intro: ${builderName}`,
+          topic: "builder-intro",
           message: `Builder: ${builderName} (${cityDisplay})\nInterest: ${interestType}\nPlatform: ${chassisPref}\nNotes: ${notes.trim() || "None"}`,
           website: botcheck,
+          via: viaChannel,
         }),
       });
 
@@ -119,9 +222,21 @@ export default function BuilderInquiryForm({
 
   return (
     <form
+      id="builder-intro"
+      ref={formRef}
       onSubmit={handleSubmit}
       className="bg-basalt-deep border border-white/15 rounded-sm p-6 space-y-4"
     >
+      {hasPrefillDraft && (
+        <p
+          role="status"
+          className="font-mono text-xs text-champagne border-l-2 border-signal pl-3 py-0.5 leading-relaxed"
+        >
+          Draft specs pre-filled — review or edit your details below before
+          requesting an introduction.
+        </p>
+      )}
+
       <input
         type="text"
         name="botcheck"
@@ -143,7 +258,7 @@ export default function BuilderInquiryForm({
             required
             maxLength={100}
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => setNameEdit(e.target.value)}
             placeholder="Alex Morgan"
             className={fieldCls}
           />
@@ -158,7 +273,7 @@ export default function BuilderInquiryForm({
             required
             maxLength={254}
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => setEmailEdit(e.target.value)}
             placeholder="you@example.com"
             className={fieldCls}
           />
@@ -172,7 +287,7 @@ export default function BuilderInquiryForm({
           </span>
           <select
             value={interestType}
-            onChange={(e) => setInterestType(e.target.value)}
+            onChange={(e) => setInterestEdit(e.target.value)}
             className={fieldCls}
           >
             <option value="Turnkey / In-Stock Availability">
@@ -196,7 +311,7 @@ export default function BuilderInquiryForm({
           </span>
           <select
             value={chassisPref}
-            onChange={(e) => setChassisPref(e.target.value)}
+            onChange={(e) => setChassisEdit(e.target.value)}
             className={fieldCls}
           >
             <option value="Sprinter 144 AWD">
@@ -223,7 +338,7 @@ export default function BuilderInquiryForm({
           rows={3}
           maxLength={2000}
           value={notes}
-          onChange={(e) => setNotes(e.target.value)}
+          onChange={(e) => setNotesEdit(e.target.value)}
           placeholder={`e.g. Comparing ${builderName} against a factory AWD Sprinter—need 10+ kWh for summer A/C and have a 12-ft shop door...`}
           className={fieldCls}
         />

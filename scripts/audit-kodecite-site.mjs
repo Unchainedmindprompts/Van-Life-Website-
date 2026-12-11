@@ -653,13 +653,14 @@ if (!logoInfo.exists) {
   )
 }
 
-// AI discovery files check
+// AI discovery & agent operability checks
 const llmsPath = join(rootDir, 'public/llms.txt')
 const hasLlmsTxt = existsSync(llmsPath)
+let llmsContent = ''
 if (!hasLlmsTxt) {
   warn('MISSING_LLMS_TXT', 'public/llms.txt not found')
 } else {
-  const llmsContent = readFileSync(llmsPath, 'utf-8')
+  llmsContent = readFileSync(llmsPath, 'utf-8')
   if (!/when to use/i.test(llmsContent) || !/when not to use/i.test(llmsContent)) {
     warn(
       'LLMS_TXT_ROUTING_GUIDANCE',
@@ -672,6 +673,26 @@ if (!config.agentJsonRelPath) {
 } else if (config.agentJson?.__parseError) {
   fail('INVALID_AGENT_JSON', `${config.agentJsonRelPath} contains invalid JSON`)
 }
+
+const hasMarkdownNegotiation = ['middleware.ts', 'src/middleware.ts', 'proxy.ts', 'src/proxy.ts'].some(
+  (rel) => {
+    const abs = join(rootDir, rel)
+    if (!existsSync(abs)) return false
+    const src = readFileSync(abs, 'utf-8')
+    return /text\/markdown|prefersMarkdown/i.test(src)
+  },
+)
+
+const hasHandoffUrls =
+  Boolean(config.agentJson?.agent_interaction?.human_handoff_urls) ||
+  /[?&]via=agent\b|human handoff url/i.test(llmsContent) ||
+  ['lib/agent-handoff.ts', 'src/lib/agent-handoff.ts'].some((rel) => existsSync(join(rootDir, rel)))
+
+const hasWebMcp =
+  Boolean(config.agentJson?.agent_interaction?.webmcp_browser_tools) ||
+  ['components/WebMcpBridge.tsx', 'src/components/WebMcpBridge.tsx'].some((rel) =>
+    existsSync(join(rootDir, rel)),
+  )
 
 // First pass: parse every page's HTML & JSON-LD @graph
 const definitions = new Map() // top-level @graph id -> [{ routePath, relFile, types, node, serialized, isRouteExclusive }]
@@ -1206,6 +1227,11 @@ console.log(
   `  AI Discovery      : llms.txt=${hasLlmsTxt ? 'yes' : 'no'} · agent.json=${
     config.agentJsonRelPath || 'no'
   }`,
+)
+console.log(
+  `  Agent Operability : markdown-neg=${hasMarkdownNegotiation ? 'yes' : 'no'} · handoff-urls=${
+    hasHandoffUrls ? 'yes' : 'no'
+  } · webmcp=${hasWebMcp ? 'yes' : 'no'}`,
 )
 
 if (isFullSitePreviewNoindex) {

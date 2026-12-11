@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { validateInquiry } from "../src/lib/inquiry-validation.ts";
+import {
+  toStarryProblemJson,
+  validateInquiry,
+} from "../src/lib/inquiry-validation.ts";
 import {
   WEB3FORMS_ENDPOINT,
   WEB3FORMS_FROM_NAME,
@@ -104,4 +107,43 @@ test("buildWeb3FormsPayload formats browser-direct Web3Forms payload cleanly", (
   assert.equal(payload.email, "buyer@example.com");
   assert.equal(payload.replyto, "buyer@example.com");
   assert.equal(payload.top_match, "Winnebago Revel ($261,808+)");
+});
+
+test("accepts builder-intro topic, normalizes legacy Builder Intro prefixes, and formats RFC 9457 problem payloads", () => {
+  const intro = validateInquiry({
+    name: "Alex Morgan",
+    email: "alex@example.com",
+    topic: "Builder Intro: Yozzy Overland",
+    message: "Builder: Yozzy Overland (Post Falls, ID)\nInterest: 2026–2027 Custom Build Slot",
+    website: "",
+    via: "agent",
+  });
+  assert.equal(intro.ok, true);
+  if (intro.ok) {
+    assert.equal(intro.data.topic, "builder-intro");
+    assert.equal(intro.data.via, "agent");
+  }
+
+  const badEmail = validateInquiry({
+    name: "Alex",
+    email: "invalid-email",
+    topic: "builder-intro",
+    message: "Interested in a Ford Transit AWD custom slot.",
+  });
+  assert.equal(badEmail.ok, false);
+  if (!badEmail.ok) {
+    assert.equal(badEmail.field, "email");
+    const problem = toStarryProblemJson(
+      badEmail.status,
+      badEmail.error,
+      badEmail.field,
+      "/api/contact"
+    );
+    assert.equal(problem.ok, false);
+    assert.equal(problem.status, 400);
+    assert.equal(problem.detail, badEmail.error);
+    assert.equal(problem.error, badEmail.error);
+    assert.equal(problem.field, "email");
+    assert.match(problem.type, /^https:\/\/starryvan\.com\/problems\//);
+  }
 });

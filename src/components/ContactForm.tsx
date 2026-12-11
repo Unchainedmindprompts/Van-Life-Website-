@@ -1,9 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { parseContactPrefill } from "@/lib/agent-handoff";
 import { BUSINESS } from "@/lib/business";
-import { validateInquiry, type InquiryTopic } from "@/lib/inquiry-validation";
+import {
+  validateInquiry,
+  type InquiryTopic,
+  type ReferralChannel,
+} from "@/lib/inquiry-validation";
 import { getWeb3FormsKey, submitWeb3Forms } from "@/lib/web3forms";
+import { registerWebMcpTools, useUrlSearch } from "@/components/WebMcpBridge";
 
 const TOPICS: { value: InquiryTopic; label: string }[] = [
   { value: "general", label: "Class B / 4x4 Buying Question" },
@@ -13,25 +19,123 @@ const TOPICS: { value: InquiryTopic; label: string }[] = [
     label: "Report a Manufacturer Spec / Price Update",
   },
   { value: "used-van-alert", label: "Used Class B Van Alert Inquiry" },
+  { value: "builder-intro", label: "PNW Custom Builder Introduction" },
   { value: "builder-press", label: "Manufacturer, Upfitter, or Press Inquiry" },
 ];
 
 export default function ContactForm() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [topic, setTopic] = useState<InquiryTopic>("general");
-  const [message, setMessage] = useState("");
+  const urlSearch = useUrlSearch();
+  const urlPrefill = useMemo(() => parseContactPrefill(urlSearch), [urlSearch]);
+
+  const [nameEdit, setNameEdit] = useState<string | null>(null);
+  const [emailEdit, setEmailEdit] = useState<string | null>(null);
+  const [topicEdit, setTopicEdit] = useState<InquiryTopic | null>(null);
+  const [messageEdit, setMessageEdit] = useState<string | null>(null);
+  const [webMcpActive, setWebMcpActive] = useState(false);
+
+  const name = nameEdit ?? urlPrefill.name;
+  const email = emailEdit ?? urlPrefill.email;
+  const topic: InquiryTopic = topicEdit ?? urlPrefill.topic ?? "general";
+  const message = messageEdit ?? urlPrefill.message;
+  const viaChannel: ReferralChannel = webMcpActive ? "webmcp" : urlPrefill.via;
+  const hasPrefillDraft = webMcpActive || urlPrefill.prefilledFields.length > 0;
+
   const [website, setWebsite] = useState(""); // honeypot / botcheck
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">(
     "idle"
   );
   const [errorText, setErrorText] = useState("");
+  const formRef = useRef<HTMLFormElement | null>(null);
+
+  useEffect(() => {
+    return registerWebMcpTools([
+      {
+        name: "starryvan_fill_contact_draft",
+        description:
+          "Populate the visible Starry Van Contact / Used Van Alert form on /contact as a human-reviewable draft without submitting. The buyer reviews and clicks Send Message.",
+        annotations: {
+          readOnlyHint: false,
+          destructiveHint: false,
+          idempotentHint: true,
+        },
+        inputSchema: {
+          type: "object",
+          properties: {
+            name: { type: "string", description: "Buyer name (max 120 chars)." },
+            email: { type: "string", description: "Buyer reply email." },
+            topic: {
+              type: "string",
+              enum: [
+                "general",
+                "comparison-request",
+                "spec-correction",
+                "used-van-alert",
+                "builder-intro",
+                "builder-press",
+              ],
+            },
+            message: {
+              type: "string",
+              description:
+                "Buying question, used-van alert criteria, or comparison request (10–4000 chars).",
+            },
+          },
+          additionalProperties: false,
+        },
+        execute: (args) => {
+          const params = new URLSearchParams();
+          for (const key of ["name", "email", "topic", "message"] as const) {
+            const val = args[key];
+            if (typeof val === "string" && val.trim()) {
+              params.set(key, val);
+            }
+          }
+          const parsed = parseContactPrefill(params);
+          if (parsed.name) setNameEdit(parsed.name);
+          if (parsed.email) setEmailEdit(parsed.email);
+          if (parsed.topic) setTopicEdit(parsed.topic);
+          if (parsed.message) setMessageEdit(parsed.message);
+          setWebMcpActive(true);
+          setErrorText("");
+
+          formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+
+          const missingRequiredFields: string[] = [];
+          if (!parsed.name && !name) missingRequiredFields.push("name");
+          if (!parsed.email && !email) missingRequiredFields.push("email");
+          if ((parsed.message || message).trim().length < 10) {
+            missingRequiredFields.push("message");
+          }
+
+          const payload = {
+            status: "draft_ready_for_human_submit",
+            populatedFields: parsed.prefilledFields,
+            missingRequiredFields,
+            requiresHumanSubmit: true,
+            message:
+              "Draft fields are now visible on screen. Ask the user to review the form and click Send Message.",
+          };
+          return {
+            content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
+            structuredContent: payload,
+          };
+        },
+      },
+    ]);
+  }, [name, email, message]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setErrorText("");
 
-    const checked = validateInquiry({ name, email, topic, message, website });
+    const checked = validateInquiry({
+      name,
+      email,
+      topic,
+      message,
+      website,
+      via: viaChannel,
+    });
     if (!checked.ok) {
       setStatus("error");
       setErrorText(checked.error);
@@ -56,6 +160,7 @@ export default function ContactForm() {
           fields: {
             topic: topicLabel,
             message: checked.data.message,
+            referral_channel: checked.data.via,
           },
         });
 
@@ -73,7 +178,14 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, topic, message, website }),
+        body: JSON.stringify({
+          name,
+          email,
+          topic,
+          message,
+          website,
+          via: viaChannel,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
@@ -118,6 +230,7 @@ export default function ContactForm() {
 
   return (
     <form
+      ref={formRef}
       onSubmit={handleSubmit}
       className="relative overflow-hidden bg-basalt text-chalk border border-white/15 rounded-2xl p-6 md:p-9 space-y-5 shadow-2xl"
     >
@@ -130,6 +243,15 @@ export default function ContactForm() {
         <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-chalk">
           Send Mark a Note
         </h2>
+        {hasPrefillDraft && (
+          <p
+            role="status"
+            className="mt-3 font-mono text-xs text-champagne border-l-2 border-signal pl-3 py-0.5 leading-relaxed"
+          >
+            Draft details pre-filled — review or edit below before sending to
+            Mark.
+          </p>
+        )}
       </div>
 
       {/* Hidden honeypot for automated bots */}
@@ -158,7 +280,7 @@ export default function ContactForm() {
             required
             maxLength={120}
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => setNameEdit(e.target.value)}
             placeholder="Jane Doe"
             className={inputCls}
           />
@@ -174,7 +296,7 @@ export default function ContactForm() {
             required
             maxLength={254}
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => setEmailEdit(e.target.value)}
             placeholder="you@example.com"
             className={inputCls}
           />
@@ -188,7 +310,7 @@ export default function ContactForm() {
         <select
           name="topic"
           value={topic}
-          onChange={(e) => setTopic(e.target.value as InquiryTopic)}
+          onChange={(e) => setTopicEdit(e.target.value as InquiryTopic)}
           className={inputCls}
         >
           {TOPICS.map((t) => (
@@ -210,7 +332,7 @@ export default function ContactForm() {
           maxLength={4000}
           rows={5}
           value={message}
-          onChange={(e) => setMessage(e.target.value)}
+          onChange={(e) => setMessageEdit(e.target.value)}
           placeholder="Tell Mark which Class B vans or 4x4 rigs you are cross-shopping, share a manufacturer spec link we should verify, or ask a question…"
           className={inputCls}
         />

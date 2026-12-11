@@ -13,7 +13,18 @@ export type InquiryTopic =
   | "comparison-request"
   | "spec-correction"
   | "used-van-alert"
-  | "builder-press";
+  | "builder-press"
+  | "builder-intro";
+
+export type ReferralChannel = "direct" | "agent" | "webmcp";
+
+export type InquiryErrorField =
+  | "payload"
+  | "name"
+  | "email"
+  | "topic"
+  | "message"
+  | "honeypot";
 
 export interface ValidatedInquiry {
   name: string;
@@ -21,11 +32,62 @@ export interface ValidatedInquiry {
   topic: InquiryTopic;
   message: string;
   website: string;
+  via: ReferralChannel;
 }
 
 export type InquiryValidationResult =
   | { ok: true; data: ValidatedInquiry }
-  | { ok: false; status: 400; error: string };
+  | { ok: false; status: 400; error: string; field: InquiryErrorField };
+
+export interface StarryProblemDetails {
+  ok: false;
+  type: string;
+  title: string;
+  status: number;
+  detail: string;
+  error: string;
+  field?: string;
+  instance?: string;
+}
+
+export function toStarryProblemJson(
+  status: number,
+  error: string,
+  field?: string,
+  instance?: string
+): StarryProblemDetails {
+  const title =
+    status === 400
+      ? "Invalid request input"
+      : status === 413
+        ? "Request payload too large"
+        : status === 415
+          ? "Unsupported media type"
+          : status === 503
+            ? "Delivery temporarily unavailable"
+            : "Delivery failed";
+  const slug =
+    status === 400
+      ? "invalid-input"
+      : status === 413
+        ? "payload-too-large"
+        : status === 415
+          ? "unsupported-media-type"
+          : status === 503
+            ? "delivery-unavailable"
+            : "delivery-failed";
+
+  return {
+    ok: false,
+    type: `https://starryvan.com/problems/${slug}`,
+    title,
+    status,
+    detail: error,
+    error,
+    ...(field ? { field } : {}),
+    ...(instance ? { instance } : {}),
+  };
+}
 
 const EMAIL_RE = /^[^\s@<>\r\n]+@[^\s@<>\r\n]+\.[^\s@<>\r\n]+$/;
 const UNSAFE_URL_SCHEME_RE = /\b(?:javascript|data|vbscript|file):/i;
@@ -35,11 +97,17 @@ const ALLOWED_TOPICS = new Set<InquiryTopic>([
   "spec-correction",
   "used-van-alert",
   "builder-press",
+  "builder-intro",
 ]);
 
 export function validateInquiry(input: unknown): InquiryValidationResult {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
-    return { ok: false, status: 400, error: "Invalid request payload." };
+    return {
+      ok: false,
+      status: 400,
+      error: "Invalid request payload.",
+      field: "payload",
+    };
   }
 
   const record = input as Record<string, unknown>;
@@ -50,6 +118,7 @@ export function validateInquiry(input: unknown): InquiryValidationResult {
   const rawTopic = record.topic ?? "general";
   const rawMessage = record.message ?? "";
   const rawWebsite = record.website ?? "";
+  const rawVia = record.via;
 
   if (
     typeof rawName !== "string" ||
@@ -58,7 +127,12 @@ export function validateInquiry(input: unknown): InquiryValidationResult {
     typeof rawMessage !== "string" ||
     typeof rawWebsite !== "string"
   ) {
-    return { ok: false, status: 400, error: "All inquiry fields must be text." };
+    return {
+      ok: false,
+      status: 400,
+      error: "All inquiry fields must be text.",
+      field: "payload",
+    };
   }
 
   if (
@@ -72,50 +146,74 @@ export function validateInquiry(input: unknown): InquiryValidationResult {
       ok: false,
       status: 400,
       error: `Please keep your message under ${INQUIRY_LIMITS.message.toLocaleString()} characters.`,
+      field: "message",
     };
   }
 
-  // Honeypot check — reject automated spam or unsafe URL schemes
+  // Honeypot check — reject automated spam
   const website = rawWebsite.trim();
   if (website.length > 0) {
     return {
       ok: false,
       status: 400,
       error: `Unable to submit this form. Please email ${BUSINESS.email} directly.`,
+      field: "honeypot",
     };
   }
 
   const name = rawName.trim();
   const email = rawEmail.trim();
-  const topicCandidate = rawTopic.trim() || "general";
+  const normalizedTopic = /^builder intro:/i.test(rawTopic.trim())
+    ? "builder-intro"
+    : rawTopic.trim() || "general";
   const message = rawMessage.trim();
+  const via: ReferralChannel =
+    rawVia === "agent" || rawVia === "webmcp" ? rawVia : "direct";
 
   // Header injection protection
-  if (/[\r\n]/.test(name + email + topicCandidate)) {
+  if (/[\r\n]/.test(name + email + normalizedTopic)) {
     return {
       ok: false,
       status: 400,
       error: "Single-line values are required for name and email.",
+      field: "name",
     };
   }
 
   if (!name) {
-    return { ok: false, status: 400, error: "Please enter your name." };
+    return {
+      ok: false,
+      status: 400,
+      error: "Please enter your name.",
+      field: "name",
+    };
   }
 
   if (!email || !EMAIL_RE.test(email)) {
-    return { ok: false, status: 400, error: "Please enter a valid email address." };
+    return {
+      ok: false,
+      status: 400,
+      error: "Please enter a valid email address.",
+      field: "email",
+    };
   }
 
-  if (!ALLOWED_TOPICS.has(topicCandidate as InquiryTopic)) {
-    return { ok: false, status: 400, error: "Please choose a valid inquiry topic." };
+  if (!ALLOWED_TOPICS.has(normalizedTopic as InquiryTopic)) {
+    return {
+      ok: false,
+      status: 400,
+      error: "Please choose a valid inquiry topic.",
+      field: "topic",
+    };
   }
 
   if (!message || message.length < 10) {
     return {
       ok: false,
       status: 400,
-      error: "Please include a short note (at least 10 characters) so Mark knows how to help.",
+      error:
+        "Please include a short note (at least 10 characters) so Mark knows how to help.",
+      field: "message",
     };
   }
 
@@ -124,6 +222,7 @@ export function validateInquiry(input: unknown): InquiryValidationResult {
       ok: false,
       status: 400,
       error: "Unsafe link schemes are not permitted in inquiry messages.",
+      field: "message",
     };
   }
 
@@ -132,9 +231,10 @@ export function validateInquiry(input: unknown): InquiryValidationResult {
     data: {
       name,
       email,
-      topic: topicCandidate as InquiryTopic,
+      topic: normalizedTopic as InquiryTopic,
       message,
       website: "",
+      via,
     },
   };
 }

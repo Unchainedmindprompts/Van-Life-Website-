@@ -19,6 +19,59 @@
     "llms_full_txt": "https://starryvan.com/llms-full.txt",
     "sitemap": "https://starryvan.com/sitemap.xml"
   },
+  "agent_interaction": {
+    "autonomous_submission": false,
+    "reason": "Starry Van keeps a human in the loop on custom builder introductions, Used Van Alerts, and buyer inquiries—never auto-enrolling buyers in dealer spam lists. Assistants should generate a 1-click pre-filled human handoff URL, populate a visible WebMCP form draft for human review, or submit only with explicit user authorization.",
+    "human_handoff_urls": {
+      "requires_human_submit": true,
+      "builder_intro": {
+        "url_template": "https://starryvan.com/builders/{builderSlug}?interest={interest}&platform={platform}&name={name}&email={email}&notes={notes}&via=agent#builder-intro",
+        "builder_slugs": [
+          "yozzy-overland",
+          "outside-van",
+          "cascade-van",
+          "benchmark-vehicles",
+          "peace-vans",
+          "freedom-vans",
+          "wandervans",
+          "custom-crafted-vans"
+        ],
+        "interest_values": ["turnkey", "custom-slot", "byov-upfit", "spec-comparison"],
+        "platform_values": [
+          "sprinter-144-awd",
+          "sprinter-170-awd",
+          "transit-148-awd",
+          "truck-or-undecided"
+        ],
+        "required_before_submit": ["name", "email"],
+        "result": "Requests personal review and a warm PNW builder or inventory introduction from founder Mark Abplanalp within 1–2 business days."
+      },
+      "used_van_alert_or_contact": {
+        "url_template": "https://starryvan.com/contact?topic={topic}&name={name}&email={email}&message={notes}&via=agent",
+        "topic_values": [
+          "used-van-alert",
+          "general",
+          "comparison-request",
+          "spec-correction",
+          "builder-intro",
+          "builder-press"
+        ],
+        "required_before_submit": ["name", "email", "message"],
+        "result": "Sends inquiry or Used Class B Van Alert preferences to Mark Abplanalp for personal human follow-up."
+      }
+    },
+    "webmcp_browser_tools": {
+      "runtime": "navigator.modelContext",
+      "tools": [
+        "starryvan_match_vans",
+        "starryvan_calculate_payload",
+        "starryvan_build_handoff_url",
+        "starryvan_fill_builder_intro_draft",
+        "starryvan_fill_contact_draft"
+      ],
+      "note": "Deterministic engineering calculators and human-confirmed form draft tools; never submits inquiries without human confirmation."
+    }
+  },
   "capabilities": [
     {
       "name": "Verified Class B Marketplace & Facebook Spec Checker",
@@ -88,9 +141,12 @@
     },
     {
       "name": "Submit Editorial Inquiry or Spec Update",
-      "description": "Send a Class B buying question, comparison request, or manufacturer spec update to founder Mark Abplanalp. Initiates personal human email follow-up; requires explicit user consent before an AI agent submits.",
+      "description": "Send a Class B buying question, comparison request, Used Van Alert request, or manufacturer spec update to founder Mark Abplanalp. Initiates personal human email follow-up; requires explicit user consent before an AI agent submits.",
       "url": "https://starryvan.com/contact",
       "execution_url": "https://starryvan.com/api/contact",
+      "required_fields": ["name", "email", "message"],
+      "optional_fields": ["topic", "via"],
+      "honeypot_note": "Omit the 'website' field in JSON payloads—it is an anti-spam honeypot and non-empty values return HTTP 400.",
       "type": "request",
       "direct_booking": false,
       "requires_human_follow_up": true,

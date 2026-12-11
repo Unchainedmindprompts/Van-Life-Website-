@@ -1,8 +1,22 @@
 import { NextResponse } from "next/server";
 import { BUSINESS } from "@/lib/business";
+import { toStarryProblemJson } from "@/lib/inquiry-validation";
 import { vans } from "@/lib/vans";
 
 const EMAIL_RE = /^[^\s@<>\r\n]+@[^\s@<>\r\n]+\.[^\s@<>\r\n]+$/;
+
+function failure(req: Request, error: string, status: number, field?: string) {
+  const payload = toStarryProblemJson(status, error, field, "/api/subscribe");
+  const wantsProblem = (req.headers.get("accept") ?? "").includes(
+    "application/problem+json"
+  );
+  return NextResponse.json(payload, {
+    status,
+    headers: wantsProblem
+      ? { "Content-Type": "application/problem+json; charset=utf-8" }
+      : undefined,
+  });
+}
 
 export async function POST(req: Request) {
   let body: {
@@ -15,18 +29,12 @@ export async function POST(req: Request) {
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json(
-      { ok: false, error: "Invalid JSON request." },
-      { status: 400 }
-    );
+    return failure(req, "Invalid JSON request.", 400, "payload");
   }
 
   const email = typeof body.email === "string" ? body.email.trim() : "";
   if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
-    return NextResponse.json(
-      { ok: false, error: "Please enter a valid email address." },
-      { status: 400 }
-    );
+    return failure(req, "Please enter a valid email address.", 400, "email");
   }
 
   const matchId = typeof body.matchId === "string" ? body.matchId.trim() : "";
@@ -43,12 +51,10 @@ export async function POST(req: Request) {
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
-    return NextResponse.json(
-      {
-        ok: false,
-        error: `Email delivery is temporarily unavailable. You can bookmark your side-by-side comparison link above or email ${BUSINESS.email} directly.`,
-      },
-      { status: 503 }
+    return failure(
+      req,
+      `Email delivery is temporarily unavailable. You can bookmark your side-by-side comparison link above or email ${BUSINESS.email} directly.`,
+      503
     );
   }
 
@@ -117,12 +123,10 @@ export async function POST(req: Request) {
   });
 
   if (!emailRes.ok) {
-    return NextResponse.json(
-      {
-        ok: false,
-        error: `Could not complete email delivery right now. Please email ${BUSINESS.email} directly.`,
-      },
-      { status: 502 }
+    return failure(
+      req,
+      `Could not complete email delivery right now. Please email ${BUSINESS.email} directly.`,
+      502
     );
   }
 

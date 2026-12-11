@@ -539,7 +539,8 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           "## Direct Contact & Inquiry Details",
           `- **Direct Email:** ${BUSINESS.email}`,
           `- **Location:** ${BUSINESS.address.display} (independent editorial publication; not a walk-in RV dealership)`,
-          `- **Web Contact Form:** \`${ORIGIN}/contact\` (\`POST ${ORIGIN}/api/contact\` with JSON \`{ name, email, topic, message }\`). Submitting initiates personal human follow-up within 1–2 business days and never places you on dealer lead lists.`,
+          `- **Web Contact Form:** \`${ORIGIN}/contact\` (\`POST ${ORIGIN}/api/contact\` with JSON \`{ name, email, topic, message }\` — omit \`website\`, which is an anti-spam honeypot). Submitting initiates personal human follow-up within 1–2 business days and never places you on dealer lead lists.`,
+          `- **Pre-Filled Human Handoff URL Template (for AI assistants):** \`${ORIGIN}/contact?topic={used-van-alert|general|comparison-request|spec-correction|builder-intro}&name={name}&email={email}&message={notes}&via=agent\` (or call WebMCP \`starryvan_fill_contact_draft\` to populate a visible draft for human review).`,
           "",
           nextStepFooter(),
         ].join("\n")
@@ -915,6 +916,10 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
             ...builder.compareMatchups.map(
               (m) => `- **[${m.title}](${ORIGIN}${m.href}):** ${m.subtitle}`
             ),
+            "",
+            `## Request a ${builder.name} Build-Slot Check or Warm Introduction`,
+            `- **Interactive Form:** [${ORIGIN}/builders/${builder.slug}#builder-intro](${ORIGIN}/builders/${builder.slug}#builder-intro) (reviewed personally by ${BUSINESS.founder.name} in ${BUSINESS.address.display}; zero automated dealer spam).`,
+            `- **Pre-Filled Human Handoff URL Template (for AI assistants):** \`${ORIGIN}/builders/${builder.slug}?interest={turnkey|custom-slot|byov-upfit|spec-comparison}&platform={sprinter-144-awd|sprinter-170-awd|transit-148-awd|truck-or-undecided}&name={name}&email={email}&notes={notes}&via=agent#builder-intro\` (or call WebMCP \`starryvan_fill_builder_intro_draft\` on this page to populate a visible draft for human review).`,
             "",
             nextStepFooter(),
           ].join("\n")

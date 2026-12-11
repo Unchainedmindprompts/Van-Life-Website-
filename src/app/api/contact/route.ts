@@ -1,56 +1,75 @@
 import { NextResponse } from "next/server";
 import { BUSINESS } from "@/lib/business";
-import { validateInquiry } from "@/lib/inquiry-validation";
+import {
+  toStarryProblemJson,
+  validateInquiry,
+} from "@/lib/inquiry-validation";
 
 export const runtime = "nodejs";
 const MAX_BYTES = 16_384;
 
-function failure(error: string, status: number) {
-  return NextResponse.json({ ok: false, error }, { status });
+function failure(req: Request, error: string, status: number, field?: string) {
+  const payload = toStarryProblemJson(status, error, field, "/api/contact");
+  const wantsProblem = (req.headers.get("accept") ?? "").includes(
+    "application/problem+json"
+  );
+  return NextResponse.json(payload, {
+    status,
+    headers: wantsProblem
+      ? { "Content-Type": "application/problem+json; charset=utf-8" }
+      : undefined,
+  });
 }
 
 export async function POST(req: Request) {
   if (!req.headers.get("content-type")?.includes("application/json")) {
-    return failure("JSON request body is required.", 415);
+    return failure(req, "JSON request body is required.", 415, "payload");
   }
   if (Number(req.headers.get("content-length")) > MAX_BYTES) {
-    return failure("Request payload is too large.", 413);
+    return failure(req, "Request payload is too large.", 413, "payload");
   }
 
   let rawText: string;
   try {
     rawText = await req.text();
   } catch {
-    return failure("Invalid request body.", 400);
+    return failure(req, "Invalid request body.", 400, "payload");
   }
 
   if (Buffer.byteLength(rawText, "utf8") > MAX_BYTES) {
-    return failure("Request payload is too large.", 413);
+    return failure(req, "Request payload is too large.", 413, "payload");
   }
 
   let parsed: unknown;
   try {
     parsed = JSON.parse(rawText);
   } catch {
-    return failure("Malformed JSON payload.", 400);
+    return failure(req, "Malformed JSON payload.", 400, "payload");
   }
 
   const checked = validateInquiry(parsed);
   if (!checked.ok) {
-    return failure(checked.error, checked.status);
+    return failure(req, checked.error, checked.status, checked.field);
   }
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     return failure(
+      req,
       `Online message delivery is temporarily unavailable. Please email ${BUSINESS.email} directly.`,
       503
     );
   }
 
-  const { name, email, topic, message } = checked.data;
+  const { name, email, topic, message, via } = checked.data;
   const from = process.env.RESEND_FROM_EMAIL || BUSINESS.resendFromDefault;
   const to = process.env.RESEND_TO_EMAIL || BUSINESS.email;
+  const sourceLine =
+    via === "webmcp"
+      ? "Referral Source: WebMCP browser draft (human-confirmed)"
+      : via === "agent"
+        ? "Referral Source: Agent-prefilled handoff URL (human-confirmed)"
+        : null;
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
@@ -70,6 +89,7 @@ export async function POST(req: Request) {
           `Name: ${name}`,
           `Reply Email: ${email}`,
           `Topic: ${topic}`,
+          ...(sourceLine ? [sourceLine] : []),
           "",
           "Message:",
           message,
@@ -79,6 +99,7 @@ export async function POST(req: Request) {
 
     if (!res.ok) {
       return failure(
+        req,
         `Unable to send message right now. Please email ${BUSINESS.email} directly.`,
         502
       );
@@ -87,6 +108,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   } catch {
     return failure(
+      req,
       `Unable to send message right now. Please email ${BUSINESS.email} directly.`,
       502
     );
