@@ -212,13 +212,13 @@ export default function ForSalePage() {
             </span>
           </div>
           <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-chalk leading-[0.95] mb-4 drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">
-            Generate A Free 1200×1200{" "}
-            <span className="text-champagne">Photo #2 Spec Card.</span>
+            List Your Rig Or Build Slot{" "}
+            <span className="text-champagne">With A 30-Point Dossier.</span>
           </h2>
           <p className="text-chalk/90 text-base sm:text-lg leading-relaxed max-w-2xl mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
-            Turn Facebook Marketplace swipers into serious buyers with an
-            auto-generated 6-pillar spec card stamped with your verified
-            StarryVan short link.
+            Put turnkey vans and open 2026/2027 production slots in front of
+            serious buyers—complete with independent factory-MSRP benchmarking
+            and a printable 8.5&times;11&Prime; QR-coded Monroney window sticker.
           </p>
           <Link
             href="/sell"
