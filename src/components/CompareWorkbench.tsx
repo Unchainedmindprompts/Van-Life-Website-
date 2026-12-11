@@ -23,6 +23,10 @@ import {
   getVerifiedTelemetry,
 } from "@/components/SpecTelemetry";
 import { SideGlideShowcase } from "@/components/kinetic";
+import ComparePersonalFitStrip from "@/components/garage/ComparePersonalFitStrip";
+import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
+import { hasActiveBuyerProfile } from "@/lib/buyer-garage";
+import { useBuyerGarage } from "@/lib/use-buyer-garage";
 
 const DEFAULT_PAIR = ["winnebago-revel", "storyteller-overland-mode"];
 
@@ -120,6 +124,8 @@ export default function CompareWorkbench({
   const [downPct, setDownPct] = useState<10 | 20 | 30>(20);
   const [aprPct, setAprPct] = useState<number>(7.25);
   const [termYears, setTermYears] = useState<10 | 15 | 20>(20);
+  const { profile: savedBuyerProfile, totalSavedCount, getShareUrl } =
+    useBuyerGarage();
 
   const selectedIds = manualIds ?? urlSlugs;
   const derivedCategory: VehicleType = selectedIds.some(
@@ -230,7 +236,10 @@ export default function CompareWorkbench({
 
   async function handleCopyShareUrl() {
     if (typeof window === "undefined") return;
-    const url = `${window.location.origin}/compare?vans=${selectedIds.join(",")}`;
+    const url =
+      hasActiveBuyerProfile(savedBuyerProfile) || totalSavedCount > 0
+        ? getShareUrl(selectedIds)
+        : `${window.location.origin}/compare?vans=${selectedIds.join(",")}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -516,16 +525,23 @@ export default function CompareWorkbench({
                           ))}
                         </optgroup>
                       </select>
-                      <div className="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-white/12 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mt-3 pt-3 border-t border-white/12 text-xs">
                         <span className="font-mono text-champagne font-bold">
                           {profile.van.priceRange}
                         </span>
-                        <Link
-                          href={`/models/${profile.van.id}`}
-                          className="font-display font-bold tracking-[0.14em] uppercase text-chalk hover:text-champagne"
-                        >
-                          Full Dossier &rarr;
-                        </Link>
+                        <div className="flex items-center gap-2.5">
+                          <SaveToGarageButton
+                            modelId={profile.van.id}
+                            surface="dark"
+                            size="sm"
+                          />
+                          <Link
+                            href={`/models/${profile.van.id}`}
+                            className="font-display font-bold tracking-[0.14em] uppercase text-chalk hover:text-champagne"
+                          >
+                            Dossier &rarr;
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   );
@@ -542,6 +558,11 @@ export default function CompareWorkbench({
               />
             </div>
           )}
+
+          <ComparePersonalFitStrip
+            modelIds={selectedIds}
+            onLoadSavedModels={(ids) => commitSelection(ids, true)}
+          />
 
           {/* ─── Alpine Stone Head-to-Head Showroom Matrix (Zero Dark Spreadsheet Fatigue) ─── */}
           <div className="overflow-x-auto rounded-sm border border-ink/18 bg-stone-card shadow-xl">

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
+import MyGarageNavControl from "@/components/garage/MyGarageNavControl";
 
 const NAV_LINKS: { href: string; label: string; xlOnly?: boolean }[] = [
   { href: "/for-sale", label: "For Sale" },
@@ -94,6 +95,7 @@ export default function Nav() {
               </Link>
             );
           })}
+          <MyGarageNavControl />
           <Link
             href="/find-my-van"
             className="px-3.5 lg:px-5 py-2.5 text-xs lg:text-sm font-display font-bold tracking-[0.16em] uppercase whitespace-nowrap bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-sm shadow-black/40"
@@ -146,6 +148,7 @@ export default function Nav() {
       {menuOpen && (
         <div className="md:hidden bg-basalt-deep border-t border-white/14 px-6 py-6 flex flex-col gap-4 shadow-2xl">
           <div className="w-10 h-[3px] bg-signal mb-1" aria-hidden="true" />
+          <MyGarageNavControl mobile onNavigate={() => setMenuOpen(false)} />
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}

@@ -28,6 +28,8 @@ import CrossoverTradeoffBanner from "@/components/CrossoverTradeoffBanner";
 import CopySpecReceiptButton from "@/components/CopySpecReceiptButton";
 import { SpecMeterBar } from "@/components/SpecTelemetry";
 import { ClippedScrollWindow, SideGlideShowcase } from "@/components/kinetic";
+import ComparePersonalFitStrip from "@/components/garage/ComparePersonalFitStrip";
+import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 
 function makerToOrgKey(maker: string): string {
   return `org:${maker
@@ -392,19 +394,18 @@ export default async function CompareMatchupPage({
                         tone="forest"
                         surface="dark"
                       />
-                      <div className="pt-2 flex items-center justify-between text-xs">
+                      <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                         <Link
                           href={`/models/${profile.van.id}`}
                           className="font-display font-bold uppercase tracking-[0.15em] text-champagne hover:text-chalk"
                         >
                           Full {profile.van.name} Dossier &rarr;
                         </Link>
-                        <Link
-                          href={`/systems/payload-calculator?model=${profile.van.id}`}
-                          className="font-mono text-chalk/65 hover:text-champagne underline"
-                        >
-                          Check Payload
-                        </Link>
+                        <SaveToGarageButton
+                          modelId={profile.van.id}
+                          surface="dark"
+                          size="sm"
+                        />
                       </div>
                     </div>
                   </div>
@@ -428,6 +429,8 @@ export default async function CompareMatchupPage({
       {/* ─── Band 2: Daylight Chalk — 4 Computed Delta Verdict Cards & Decision Split ─── */}
       <section className="relative z-10 bg-chalk text-ink border-b border-ink/14 py-16 md:py-22 px-6">
         <div className="max-w-6xl mx-auto">
+          <ComparePersonalFitStrip modelIds={[leftVan.id, rightVan.id]} />
+
           <div className="inline-flex items-center gap-3 mb-3">
             <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
             <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">

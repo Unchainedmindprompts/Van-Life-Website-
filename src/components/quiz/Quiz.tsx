@@ -20,6 +20,12 @@ import {
 } from "@/lib/web3forms";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import { getVerifiedTelemetry } from "@/components/SpecTelemetry";
+import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
+import {
+  hasActiveBuyerProfile,
+  summarizeSavedProfileChips,
+} from "@/lib/buyer-garage";
+import { openMyGarageDrawer, useBuyerGarage } from "@/lib/use-buyer-garage";
 
 const CLASS_B_COUNT = vans.filter((v) => v.vehicleType === "class-b-van").length;
 const CROSSOVER_COUNT = vans.filter(
@@ -57,6 +63,14 @@ export default function Quiz() {
     "idle" | "sending" | "done" | "error"
   >("idle");
   const [subError, setSubError] = useState("");
+  const [shareCopied, setShareCopied] = useState(false);
+
+  const {
+    profile: savedProfile,
+    totalSavedCount,
+    saveQuizProfile,
+    getShareUrl,
+  } = useBuyerGarage();
 
   const isIntro = step === 0;
   const isDone = step > steps.length;
@@ -64,8 +78,17 @@ export default function Quiz() {
 
   function handleNext() {
     if (!selected || !currentStep) return;
-    setAnswers((a) => ({ ...a, [currentStep.id]: selected }));
+    const nextAnswers = { ...answers, [currentStep.id]: selected };
+    setAnswers(nextAnswers);
     setSelected(null);
+
+    if (step === steps.length) {
+      const rankedNext = rankVans(nextAnswers, vehicleScope);
+      const topIds = [rankedNext[0]?.van.id, rankedNext[1]?.van.id].filter(
+        (id): id is string => Boolean(id)
+      );
+      saveQuizProfile(nextAnswers, vehicleScope, topIds);
+    }
     setStep((s) => s + 1);
   }
 
@@ -228,6 +251,33 @@ export default function Quiz() {
               manufacturer-verified rigs.
             </p>
 
+            {hasActiveBuyerProfile(savedProfile) && (
+              <div className="mb-8 bg-basalt text-chalk border-l-[3px] border-alpine-bright rounded-sm p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <p className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-alpine-bright mb-1">
+                    Active Trip Profile Saved On This Device
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {summarizeSavedProfileChips(savedProfile).map((c) => (
+                      <span
+                        key={c}
+                        className="font-mono text-[10px] px-2 py-0.5 bg-basalt-deep border border-white/14 text-chalk/85 rounded-xs"
+                      >
+                        {c}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={openMyGarageDrawer}
+                  className="px-4 py-2 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shrink-0 cursor-pointer"
+                >
+                  Open My Garage ({totalSavedCount})
+                </button>
+              </div>
+            )}
+
             {/* Tactile Vehicle Scope Selector */}
             <div className="mb-8">
               <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-signal-ink mb-3">
@@ -346,7 +396,10 @@ export default function Quiz() {
                   key={opt.id}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setVehicleScope(opt.id)}
+                  onClick={() => {
+                    setVehicleScope(opt.id);
+                    saveQuizProfile(answers, opt.id);
+                  }}
                   className={`px-3.5 py-2 rounded-sm text-xs font-display font-bold tracking-[0.14em] uppercase border transition-colors cursor-pointer ${
                     active
                       ? "bg-basalt text-chalk border-basalt"
@@ -357,6 +410,48 @@ export default function Quiz() {
                 </button>
               );
             })}
+          </div>
+
+          {/* Saved to My Garage + 1-Click Share With Spouse / Friend Banner */}
+          <div className="mb-6 bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-lg">
+            <div className="h-[3px] w-full bg-alpine-bright" aria-hidden="true" />
+            <div className="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-alpine-bright">
+                  Profile &amp; Top 2 Matches Saved To My Garage
+                </p>
+                <p className="text-xs text-chalk/80 mt-0.5">
+                  Every model and listing now shows your tailored{" "}
+                  <strong className="text-chalk">2 Wins + 2 Watch-Outs</strong>.
+                  Share this shortlist with your partner or friend in one tap:
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const url = getShareUrl([winner.id, runnerUp.id]);
+                    try {
+                      await navigator.clipboard.writeText(url);
+                      setShareCopied(true);
+                      setTimeout(() => setShareCopied(false), 2500);
+                    } catch {
+                      window.prompt("Share this link with your partner:", url);
+                    }
+                  }}
+                  className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
+                >
+                  {shareCopied ? "Partner Link Copied ✓" : "Share With Partner"}
+                </button>
+                <button
+                  type="button"
+                  onClick={openMyGarageDrawer}
+                  className="px-3.5 py-2.5 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-white/20 text-champagne rounded-sm transition-colors cursor-pointer"
+                >
+                  My Garage ({totalSavedCount})
+                </button>
+              </div>
+            </div>
           </div>
 
           {winnerOver > 0 && (
@@ -674,25 +769,24 @@ export default function Quiz() {
             </div>
 
             {/* Primary & Referral CTAs */}
-            <div className="p-6 sm:p-7 flex flex-col sm:flex-row flex-wrap gap-3">
+            <div className="p-6 sm:p-7 flex flex-col sm:flex-row flex-wrap items-center gap-3">
               <Link
                 href={`/models/${winner.id}`}
-                className="flex-1 text-center px-5 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
+                className="w-full sm:flex-1 text-center px-5 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
               >
                 Read Full {winner.name} Dossier &rarr;
               </Link>
               <Link
                 href={`/compare?vans=${winner.id},${runnerUp.id}`}
-                className="flex-1 text-center px-5 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors"
+                className="w-full sm:flex-1 text-center px-5 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors"
               >
                 Compare Winner vs. Runner-Up
               </Link>
-              <Link
-                href="/builders"
-                className="w-full sm:w-auto text-center px-5 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase border border-ink/25 hover:border-signal-ink text-ink hover:text-signal-ink rounded-sm transition-colors"
-              >
-                Custom Builders
-              </Link>
+              <SaveToGarageButton
+                modelId={winner.id}
+                surface="light"
+                className="w-full sm:w-auto justify-center"
+              />
             </div>
           </div>
 
@@ -709,12 +803,19 @@ export default function Quiz() {
                     {VEHICLE_TYPE_LABELS[runnerUp.vehicleType]}
                   </span>
                 </div>
-                <Link
-                  href={`/models/${runnerUp.id}`}
-                  className="font-display font-bold text-xs tracking-[0.16em] uppercase text-signal-ink hover:text-ink"
-                >
-                  View {runnerUp.name} Specs &rarr;
-                </Link>
+                <div className="flex flex-wrap items-center gap-3">
+                  <SaveToGarageButton
+                    modelId={runnerUp.id}
+                    surface="light"
+                    size="sm"
+                  />
+                  <Link
+                    href={`/models/${runnerUp.id}`}
+                    className="font-display font-bold text-xs tracking-[0.16em] uppercase text-signal-ink hover:text-ink"
+                  >
+                    View {runnerUp.name} Specs &rarr;
+                  </Link>
+                </div>
               </div>
               <p className="font-display font-extrabold uppercase text-2xl text-ink">
                 <Link

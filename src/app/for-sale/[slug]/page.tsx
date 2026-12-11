@@ -17,6 +17,8 @@ import {
   CopyMarketplaceTextButton,
   ListingInquiryForm,
 } from "@/components/ListingToolkitAndInquiry";
+import PersonalFitReceiptCard from "@/components/garage/PersonalFitReceiptCard";
+import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 
 export async function generateMetadata({
   params,
@@ -131,6 +133,14 @@ export default async function ListingDetailPage({
                     {listing.vin ? ` · VIN: ${listing.vin}` : ""}
                   </p>
                 )}
+                <div className="mt-3 pt-3 border-t border-white/12">
+                  <SaveToGarageButton
+                    listingSlug={listing.slug}
+                    surface="dark"
+                    size="sm"
+                    showOpenLink
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -177,6 +187,9 @@ export default async function ListingDetailPage({
                 </div>
               )}
             </div>
+
+            {/* Personalized 2+2 Buyer Fit Receipt (Works on Lot QR Scans!) */}
+            <PersonalFitReceiptCard listing={listing} />
 
             {/* 6-Category, 30-Point Structured Build Sheet Dossier */}
             <section>

@@ -38,6 +38,8 @@ import {
 import { getMatchupsForModel } from "@/lib/compare-matchups";
 import { getPayloadProfile } from "@/lib/payload-calculator";
 import { ClippedScrollWindow, SideGlideShowcase } from "@/components/kinetic";
+import PersonalFitReceiptCard from "@/components/garage/PersonalFitReceiptCard";
+import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 
 export function generateStaticParams() {
   return modelPages.map((m) => ({ slug: m.slug }));
@@ -459,7 +461,7 @@ export default async function ModelPage({
                 <RichText text={content.intro} />
               </p>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href={
                     modelMatchups[0]
@@ -470,6 +472,11 @@ export default async function ModelPage({
                 >
                   Compare Side-by-Side &rarr;
                 </Link>
+                <SaveToGarageButton
+                  modelId={slug}
+                  surface="dark"
+                  showOpenLink
+                />
                 <CopySpecReceiptButton receiptText={specReceipt} />
                 <Link
                   href={`/systems/payload-calculator?model=${slug}`}
@@ -613,6 +620,10 @@ export default async function ModelPage({
       {/* ─── Band 2: Daylight Desert Chalk Editorial Review & Sculpted Basalt Monolith Callouts ─── */}
       <section className="relative z-10 bg-chalk text-ink border-b border-ink/14 py-16 md:py-22 px-6 overflow-x-clip">
         <div className="max-w-5xl mx-auto">
+          <div className="mb-10">
+            <PersonalFitReceiptCard modelId={slug} />
+          </div>
+
           <div className="inline-flex items-center gap-3 mb-3">
             <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
             <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
