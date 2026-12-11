@@ -7,6 +7,7 @@ import { vans, VEHICLE_TYPE_LABELS, type VehicleType } from "@/lib/vans";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import { SpecIcon } from "@/components/SpecTelemetry";
 import { SideGlideShowcase } from "@/components/kinetic";
+import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 
 type ChassisFilter = "all" | "Sprinter" | "Transit" | "ProMaster" | "Truck";
 type ScopeFilter = "all" | "verified" | "awd" | "factory" | "builder";
@@ -451,34 +452,38 @@ function BrandSection({
                     </div>
                   </div>
 
-                  {/* Right: Status Pill + Action */}
-                  <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                  {/* Right: Status Pill + Save to Garage + Action */}
+                  <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 shrink-0">
                     {m.verified ? (
-                      <span className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase px-2.5 py-1 bg-alpine/12 border border-alpine/35 text-alpine">
-                        Full Dossier
-                      </span>
+                      <>
+                        <SaveToGarageButton
+                          modelId={m.id}
+                          surface="light"
+                          size="sm"
+                          label="Save"
+                          savedLabel="Saved"
+                        />
+                        <Link
+                          href={`/compare?vans=${m.id},${partnerCompareId}`}
+                          className="px-3.5 py-1.5 rounded-sm text-xs font-display font-bold tracking-[0.15em] uppercase bg-basalt hover:bg-signal text-chalk transition-colors"
+                        >
+                          Compare &rarr;
+                        </Link>
+                      </>
                     ) : (
-                      <span className="font-mono text-[10px] font-semibold tracking-[0.16em] uppercase px-2.5 py-1 text-ink-muted bg-chalk border border-ink/15">
-                        Listed
-                      </span>
-                    )}
-
-                    {m.verified ? (
-                      <Link
-                        href={`/compare?vans=${m.id},${partnerCompareId}`}
-                        className="px-3.5 py-2 rounded-sm text-xs font-display font-bold tracking-[0.15em] uppercase bg-basalt hover:bg-signal text-chalk transition-colors"
-                      >
-                        Compare &rarr;
-                      </Link>
-                    ) : (
-                      <a
-                        href={brand.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono text-xs font-semibold text-ink-muted hover:text-signal-ink underline"
-                      >
-                        Manufacturer ↗
-                      </a>
+                      <>
+                        <span className="font-mono text-[10px] font-semibold tracking-[0.16em] uppercase px-2.5 py-1 text-ink-muted bg-chalk border border-ink/15">
+                          Listed
+                        </span>
+                        <a
+                          href={brand.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono text-xs font-semibold text-ink-muted hover:text-signal-ink underline"
+                        >
+                          Manufacturer ↗
+                        </a>
+                      </>
                     )}
                   </div>
                 </div>

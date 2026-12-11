@@ -14,7 +14,9 @@ import {
   type VanListing,
 } from "./listings";
 import { getPayloadProfile } from "./payload-calculator";
+import { POWER_KITS } from "./power-kits";
 import { getVerifiedTelemetry } from "./spec-telemetry";
+import { SUSPENSION_KITS } from "./suspension-kits";
 import { formatVanName, vans, type VanModel } from "./vans";
 
 export type GarageDoorLimit = "any" | "8ft" | "10ft" | "12ft";
@@ -37,19 +39,272 @@ export interface SavedBuyerProfile {
   updatedAt: string;
 }
 
+export type GaragePinCategory =
+  | "van-listing"
+  | "wheels-suspension"
+  | "power-solar"
+  | "interior-layout"
+  | "builder-idea";
+
+export const GARAGE_PIN_CATEGORIES: {
+  id: GaragePinCategory;
+  label: string;
+  shortLabel: string;
+}[] = [
+  {
+    id: "van-listing",
+    label: "Van / 4x4 Listing (FB Marketplace, RVTrader, Dealer)",
+    shortLabel: "Van Listing",
+  },
+  {
+    id: "wheels-suspension",
+    label: "Wheels, Tires, Suspension & Exterior Armor",
+    shortLabel: "Wheels & Suspension",
+  },
+  {
+    id: "power-solar",
+    label: "48V / 12V Lithium, Solar, A/C & Starlink",
+    shortLabel: "Power & Climate",
+  },
+  {
+    id: "interior-layout",
+    label: "Floorplan, Galley, Bed & Pet Comfort Idea",
+    shortLabel: "Interior & Layout",
+  },
+  {
+    id: "builder-idea",
+    label: "Custom Builder Reference or Shop Question",
+    shortLabel: "Builder Reference",
+  },
+];
+
+export interface GaragePin {
+  id: string;
+  url: string;
+  title: string;
+  imageUrl?: string;
+  siteName?: string;
+  priceLabel?: string;
+  category: GaragePinCategory;
+  note: string;
+  addedVia?: "manual" | "agent" | "share-sheet" | "sample";
+  createdAt: string;
+}
+
+export type AlertTriggerKey =
+  | "local-rigs"
+  | "builder-slots"
+  | "price-drops"
+  | "gear-deals";
+
+export interface SavedAlertPreferences {
+  email?: string;
+  zipOrRegion: string;
+  radiusMiles: "150" | "300" | "500" | "nationwide";
+  triggers: AlertTriggerKey[];
+  cadence: "instant-matches" | "weekly-digest";
+  paused: boolean;
+  updatedAt: string;
+}
+
 export interface BuyerGarageState {
   profile: SavedBuyerProfile | null;
   savedModels: string[];
   savedListings: string[];
+  savedKits?: string[];
+  savedPins?: GaragePin[];
+  itemNotes?: Record<string, string>;
+  builderNotebook?: string;
+  alertPreferences?: SavedAlertPreferences | null;
 }
 
 export const EMPTY_GARAGE_STATE: BuyerGarageState = {
   profile: null,
   savedModels: [],
   savedListings: [],
+  savedKits: [],
+  savedPins: [],
+  itemNotes: {},
+  builderNotebook: "",
+  alertPreferences: null,
 };
 
 export const MAX_GARAGE_ITEMS = 8;
+export const MAX_GARAGE_KITS = 12;
+export const MAX_GARAGE_PINS = 24;
+export const MAX_NOTE_LENGTH = 500;
+export const MAX_NOTEBOOK_LENGTH = 4000;
+
+export interface VerifiedGarageKitItem {
+  slug: string;
+  kind: "suspension-wheels" | "power-lithium";
+  name: string;
+  shortName: string;
+  brand: string;
+  categoryLabel: string;
+  priceDisplay: string;
+  headlineStat: string;
+  secondaryStat: string;
+  platformOrVoltage: string;
+  summary: string;
+  honestTradeoff: string;
+  founderTested: boolean;
+  liftInchesMax: number;
+  usableKwh: number | null;
+  href: string;
+  sourceUrl: string;
+}
+
+export function getVerifiedGarageKitCatalog(): VerifiedGarageKitItem[] {
+  const suspensionItems: VerifiedGarageKitItem[] = SUSPENSION_KITS.map((k) => ({
+    slug: k.slug,
+    kind: "suspension-wheels",
+    name: k.name,
+    shortName: k.shortName,
+    brand: k.brand,
+    categoryLabel: k.categoryLabel,
+    priceDisplay: k.partsDisplay,
+    headlineStat: k.liftLabel,
+    secondaryStat: k.installedDisplay,
+    platformOrVoltage: k.platformFit,
+    summary: k.summary,
+    honestTradeoff: k.honestTradeoff,
+    founderTested: Boolean(k.founderTested),
+    liftInchesMax: k.liftInchesMax,
+    usableKwh: null,
+    href: `/systems/van-suspension#${k.slug}`,
+    sourceUrl: k.sourceUrl,
+  }));
+
+  const powerItems: VerifiedGarageKitItem[] = POWER_KITS.map((p) => ({
+    slug: p.slug,
+    kind: "power-lithium",
+    name: p.name,
+    shortName: p.shortName,
+    brand: p.brand,
+    categoryLabel: p.architecture,
+    priceDisplay: p.priceDisplay,
+    headlineStat: `${p.usableKwh} kWh Usable`,
+    secondaryStat: p.inverterLabel,
+    platformOrVoltage: `${p.voltageLabel}${p.coldWeatherSelfHeating ? " · Self-Heating" : ""}`,
+    summary: p.bestFor[0] ?? p.expandableLabel,
+    honestTradeoff: p.honestTradeoff,
+    founderTested: false,
+    liftInchesMax: 0,
+    usableKwh: p.usableKwh,
+    href: `/systems/off-grid-power-kits#${p.slug}`,
+    sourceUrl: p.sourceUrl,
+  }));
+
+  return [...suspensionItems, ...powerItems];
+}
+
+export function getVerifiedGarageKitBySlug(
+  slug: string
+): VerifiedGarageKitItem | undefined {
+  return getVerifiedGarageKitCatalog().find((item) => item.slug === slug);
+}
+
+export function evaluateKitPersonalFit(
+  kitOrSlug: VerifiedGarageKitItem | string,
+  profile: SavedBuyerProfile | null | undefined
+): { status: "win" | "caution" | "neutral"; label: string; detail: string } {
+  const kit =
+    typeof kitOrSlug === "string"
+      ? getVerifiedGarageKitBySlug(kitOrSlug)
+      : kitOrSlug;
+  if (!kit) {
+    return {
+      status: "neutral",
+      label: "Verified Hardware",
+      detail: "Primary-source audited aftermarket component.",
+    };
+  }
+
+  if (kit.kind === "suspension-wheels") {
+    if (profile?.garageDoorLimit === "10ft" && kit.liftInchesMax >= 1.25) {
+      return {
+        status: "caution",
+        label: `10-Ft Door Alert (+${kit.liftInchesMax}" Max Lift)`,
+        detail: `Adding ~${kit.liftInchesMax}" of suspension lift can push 9' 11"–10' 0" Sprinter/Transit roofs past your saved 10-ft door header—measure clearance first.`,
+      };
+    }
+    if (profile?.garageDoorLimit === "8ft") {
+      return {
+        status: "caution",
+        label: "High-Roof Rigs Exceed 8-Ft Doors",
+        detail: "Plan outdoor parking or a 10–12 ft RV bay regardless of suspension choice.",
+      };
+    }
+    const chassisPref = profile?.answers.chassis;
+    const fitLower = kit.platformOrVoltage.toLowerCase();
+    if (
+      (chassisPref === "sprinter-only" &&
+        !fitLower.includes("sprinter")) ||
+      (chassisPref === "ford-only" && !fitLower.includes("transit")) ||
+      (chassisPref === "promaster-only" && !fitLower.includes("promaster"))
+    ) {
+      return {
+        status: "caution",
+        label: "Check Chassis Compatibility",
+        detail: `Engineered for ${kit.platformOrVoltage}—verify SKU against your saved chassis filter.`,
+      };
+    }
+    return {
+      status: "win",
+      label: kit.founderTested
+        ? "Founder-Tested Upgrade · Clears 12-Ft Bay"
+        : kit.liftInchesMax === 0
+          ? "Zero Roof-Height Penalty"
+          : "Verified Ride & Stability Upgrade",
+      detail:
+        kit.liftInchesMax === 0
+          ? "Adds 0 inches to overall roof height while firming load and crosswind control."
+          : `Adds up to ${kit.liftInchesMax}" of stance while clearing a 12-ft RV shop door comfortably.`,
+    };
+  }
+
+  // Power & Lithium kit evaluation
+  const kwh = kit.usableKwh ?? 0;
+  if (profile?.answers.pets === "unplugged-ac-safety") {
+    if (kwh >= 10) {
+      return {
+        status: "win",
+        label: `Multi-Hour Pet A/C Reserve (${kwh} kWh)`,
+        detail: `Supports ${estimateOffGridAcHours(kwh)} on battery power for warm trailhead stops (always pair with a cellular temp monitor).`,
+      };
+    }
+    if (kwh >= 5) {
+      return {
+        status: "win",
+        label: `Capable Off-Grid A/C Window (${kwh} kWh)`,
+        detail: `Supports ${estimateOffGridAcHours(kwh)}—expandable if you need full-day unplugged pet cooling.`,
+      };
+    }
+    return {
+      status: "caution",
+      label: `Limited Pet A/C Capacity (${kwh} kWh)`,
+      detail: "Sized for 12V house loads and short inverter bursts rather than sustained unplugged rooftop air conditioning.",
+    };
+  }
+
+  if (
+    profile?.answers.winter === "serious" &&
+    !kit.platformOrVoltage.includes("Self-Heating")
+  ) {
+    return {
+      status: "caution",
+      label: "Mount Inside Heated Cabin For Winter",
+      detail: "Verify internal BMS heating or install inside heated living space so cells stay above 32°F for winter charging.",
+    };
+  }
+
+  return {
+    status: "win",
+    label: `${kit.headlineStat} · ${kit.categoryLabel}`,
+    detail: `Supports ${estimateOffGridAcHours(kwh)} of estimated off-grid A/C runtime.`,
+  };
+}
 
 export interface PersonalFitWin {
   label: string;
@@ -1047,7 +1302,84 @@ export function encodeGarageShareToken(state: BuyerGarageState): string {
     .join(",");
 
   const base = `v1.${hasProfileBit}${answersChars}.${scopeIdx}${doorIdx}.${modelPart}`;
-  return listingPart ? `${base}.${encodeURIComponent(listingPart)}` : base;
+  const listingEncoded = listingPart ? encodeURIComponent(listingPart) : "";
+
+  const kitCatalog = getVerifiedGarageKitCatalog();
+  const kitIndices = (state.savedKits ?? [])
+    .map((slug) => kitCatalog.findIndex((k) => k.slug === slug))
+    .filter((idx) => idx >= 0)
+    .slice(0, MAX_GARAGE_KITS)
+    .map((idx) => idx.toString(36))
+    .join("-");
+
+  const compactPins = (state.savedPins ?? []).slice(0, 6).map((p) => ({
+    u: p.url.slice(0, 260),
+    t: p.title.slice(0, 100),
+    c: p.category,
+    n: p.note.slice(0, 160),
+    ...(p.priceLabel ? { p: p.priceLabel.slice(0, 40) } : {}),
+  }));
+
+  const compactNotes: Record<string, string> = {};
+  for (const [k, v] of Object.entries(state.itemNotes ?? {})) {
+    const trimmed = v.trim();
+    if (trimmed) compactNotes[k.slice(0, 60)] = trimmed.slice(0, 180);
+  }
+
+  const trimmedNotebook = (state.builderNotebook ?? "").trim().slice(0, 600);
+  const hasExtended =
+    kitIndices.length > 0 ||
+    compactPins.length > 0 ||
+    Object.keys(compactNotes).length > 0 ||
+    trimmedNotebook.length > 0;
+
+  if (!hasExtended) {
+    return listingEncoded ? `${base}.${listingEncoded}` : base;
+  }
+
+  const extPayload = JSON.stringify({
+    ...(kitIndices ? { k: kitIndices } : {}),
+    ...(compactPins.length > 0 ? { p: compactPins } : {}),
+    ...(Object.keys(compactNotes).length > 0 ? { m: compactNotes } : {}),
+    ...(trimmedNotebook ? { b: trimmedNotebook } : {}),
+  });
+
+  const extB64 = encodeUtf8Base64Url(extPayload);
+  return `${base}.${listingEncoded}.${extB64}`;
+}
+
+function encodeUtf8Base64Url(str: string): string {
+  if (typeof Buffer !== "undefined") {
+    return Buffer.from(str, "utf8")
+      .toString("base64")
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/g, "");
+  }
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  for (const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary)
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
+}
+
+function decodeUtf8Base64Url(b64url: string): string | null {
+  try {
+    const padded =
+      b64url.replace(/-/g, "+").replace(/_/g, "/") +
+      "===".slice((b64url.length + 3) % 4);
+    if (typeof Buffer !== "undefined") {
+      return Buffer.from(padded, "base64").toString("utf8");
+    }
+    const binary = atob(padded);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  } catch {
+    return null;
+  }
 }
 
 export function decodeGarageShareToken(
@@ -1064,6 +1396,7 @@ export function decodeGarageShareToken(
   const metaPart = parts[2] ?? "00";
   const modelPart = parts[3] ?? "";
   const listingPart = parts[4] ?? "";
+  const extPart = parts[5] ?? "";
 
   const hasProfile = ansPart[0] === "1";
   const rawChars = ansPart.slice(1);
@@ -1112,6 +1445,85 @@ export function decodeGarageShareToken(
     }
   }
 
+  const savedKits: string[] = [];
+  const savedPins: GaragePin[] = [];
+  const itemNotes: Record<string, string> = {};
+  let builderNotebook = "";
+
+  if (extPart) {
+    const rawExt = decodeUtf8Base64Url(extPart);
+    if (rawExt) {
+      try {
+        const parsedExt = JSON.parse(rawExt) as {
+          k?: string;
+          p?: Array<{
+            u?: string;
+            t?: string;
+            c?: GaragePinCategory;
+            n?: string;
+            p?: string;
+          }>;
+          m?: Record<string, string>;
+          b?: string;
+        };
+        const kitCatalog = getVerifiedGarageKitCatalog();
+        if (typeof parsedExt.k === "string" && parsedExt.k.length > 0) {
+          for (const code of parsedExt.k.split("-")) {
+            const kIdx = Number.parseInt(code, 36);
+            if (!Number.isNaN(kIdx) && kitCatalog[kIdx]) {
+              const slug = kitCatalog[kIdx].slug;
+              if (!savedKits.includes(slug)) savedKits.push(slug);
+            }
+          }
+        }
+        if (Array.isArray(parsedExt.p)) {
+          for (const [idx, pin] of parsedExt.p.slice(0, 6).entries()) {
+            if (
+              pin &&
+              typeof pin.u === "string" &&
+              /^https?:\/\//i.test(pin.u)
+            ) {
+              const validCat = GARAGE_PIN_CATEGORIES.some(
+                (c) => c.id === pin.c
+              )
+                ? (pin.c as GaragePinCategory)
+                : "builder-idea";
+              savedPins.push({
+                id: `shared-pin-${idx}`,
+                url: pin.u.slice(0, 500),
+                title:
+                  typeof pin.t === "string" && pin.t.trim()
+                    ? pin.t.trim().slice(0, 140)
+                    : pin.u,
+                category: validCat,
+                note:
+                  typeof pin.n === "string"
+                    ? pin.n.slice(0, MAX_NOTE_LENGTH)
+                    : "",
+                ...(typeof pin.p === "string" && pin.p
+                  ? { priceLabel: pin.p.slice(0, 40) }
+                  : {}),
+                createdAt: "shared",
+              });
+            }
+          }
+        }
+        if (parsedExt.m && typeof parsedExt.m === "object") {
+          for (const [nk, nv] of Object.entries(parsedExt.m)) {
+            if (typeof nv === "string" && nv.trim()) {
+              itemNotes[nk.slice(0, 60)] = nv.slice(0, MAX_NOTE_LENGTH);
+            }
+          }
+        }
+        if (typeof parsedExt.b === "string") {
+          builderNotebook = parsedExt.b.slice(0, MAX_NOTEBOOK_LENGTH);
+        }
+      } catch {
+        // Ignore malformed extended segment
+      }
+    }
+  }
+
   const profile: SavedBuyerProfile | null =
     hasProfile && (Object.keys(answers).length > 0 || garageDoorLimit !== "any")
       ? {
@@ -1122,7 +1534,14 @@ export function decodeGarageShareToken(
         }
       : null;
 
-  if (!profile && savedModels.length === 0 && savedListings.length === 0) {
+  if (
+    !profile &&
+    savedModels.length === 0 &&
+    savedListings.length === 0 &&
+    savedKits.length === 0 &&
+    savedPins.length === 0 &&
+    !builderNotebook
+  ) {
     return null;
   }
 
@@ -1130,6 +1549,10 @@ export function decodeGarageShareToken(
     profile,
     savedModels: savedModels.slice(0, MAX_GARAGE_ITEMS),
     savedListings,
+    savedKits: savedKits.slice(0, MAX_GARAGE_KITS),
+    savedPins,
+    itemNotes,
+    builderNotebook,
   };
 }
 
@@ -1157,5 +1580,391 @@ export function buildPartnerGarageShareUrl(
   if (validCompareIds.length === 1) {
     return `${origin}/models/${validCompareIds[0]}?g=${token}`;
   }
+  if (
+    (state.savedKits?.length ?? 0) > 0 ||
+    (state.savedPins?.length ?? 0) > 0 ||
+    (state.builderNotebook?.trim().length ?? 0) > 0
+  ) {
+    return `${origin}/garage?g=${token}`;
+  }
   return `${origin}/compare?g=${token}`;
 }
+
+/**
+ * Builds a shareable Spouse & Builder Notebook URL that always opens the full
+ * visual Pinterest-style `/garage` Build Board with rigs, kits, pins, and notes.
+ */
+export function buildGarageBoardShareUrl(
+  origin: string,
+  state: BuyerGarageState
+): string {
+  const token = encodeGarageShareToken(state);
+  return `${origin}/garage?g=${token}`;
+}
+
+/* ─── Agent / Bot & PWA Share-Sheet Action Resolution ───────────────────
+   Allows Grok, ChatGPT, Claude, Muse, Dot, Duet, Siri Shortcuts, and Android
+   Web Share Target (`manifest.webmanifest`) to add models, aftermarket wheels/
+   suspension/power kits, or external web links directly into a user's Garage. */
+
+export type ResolvedGarageAgentMatch =
+  | { kind: "model"; slug: string; name: string }
+  | { kind: "kit"; slug: string; name: string }
+  | null;
+
+const NATURAL_KIT_ALIASES: Array<{ pattern: RegExp; slug: string }> = [
+  { pattern: /\bmethod\b|\b901\b|\b703\b|\bmr901\b|\bmr703\b|\bdually wheel/i, slug: "method-901-703-hd-van-wheels" },
+  { pattern: /\bagile\b.*\brip\b|\brip kit\b/i, slug: "agile-rip-kit-sprinter-awd" },
+  { pattern: /\bagile\b.*\b(?:bilstein|coilover|fox 2\.5|dually|2wd)\b/i, slug: "agile-2wd-dually-highway-stack" },
+  { pattern: /\bvan compass\b.*\b(?:4\.3|stage 4|falcon)\b|\bstage 4\.3\b/i, slug: "van-compass-stage-43-sprinter" },
+  { pattern: /\btopo\b|\btransit\b.*\bvan compass\b/i, slug: "van-compass-topo-20-transit" },
+  { pattern: /\bsumo\s*springs?\b/i, slug: "sumosprings-damper-promaster" },
+  { pattern: /\becoflow\b.*\b15\s*kwh\b/i, slug: "ecoflow-power-kit-15kwh-gen2" },
+  { pattern: /\becoflow\b/i, slug: "ecoflow-power-kit-5kwh-gen2" },
+  { pattern: /\bbluetti\b|\brv5\b/i, slug: "bluetti-rv5-5kwh-48v" },
+  { pattern: /\bvictron\b.*\b48v\b|\bmultiplus-ii 48v\b/i, slug: "victron-multiplus-ii-48v-epoch-bundle" },
+  { pattern: /\bepoch\b.*\b460\b|\b12v 460ah\b/i, slug: "epoch-12v-460ah-victron-upgrade" },
+  { pattern: /\bbattle\s*born\b|\bgc3\b/i, slug: "battle-born-gc3-270ah-heated" },
+];
+
+export function resolveGarageAgentQuery(
+  rawQuery: string | null | undefined
+): ResolvedGarageAgentMatch {
+  if (!rawQuery || typeof rawQuery !== "string") return null;
+  const q = rawQuery.trim();
+  if (!q) return null;
+  const lower = q.toLowerCase();
+
+  // 1. Exact model slug match
+  const exactModel = vans.find((v) => v.id === lower);
+  if (exactModel) {
+    return {
+      kind: "model",
+      slug: exactModel.id,
+      name: formatVanName(exactModel.maker, exactModel.name),
+    };
+  }
+
+  // 2. Exact kit slug match
+  const kitCatalog = getVerifiedGarageKitCatalog();
+  const exactKit = kitCatalog.find((k) => k.slug === lower);
+  if (exactKit) {
+    return { kind: "kit", slug: exactKit.slug, name: exactKit.shortName };
+  }
+
+  // 3. Natural-language hardware aliases ("Method 901 wheels", "Agile RIP kit", etc.)
+  for (const alias of NATURAL_KIT_ALIASES) {
+    if (alias.pattern.test(q)) {
+      const kit = kitCatalog.find((k) => k.slug === alias.slug);
+      if (kit) return { kind: "kit", slug: kit.slug, name: kit.shortName };
+    }
+  }
+
+  // 4. Fuzzy model name match ("Winnebago Revel", "Storyteller MODE", "EKKO 22A")
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const normQ = norm(q);
+  for (const v of vans) {
+    const full = norm(formatVanName(v.maker, v.name));
+    const short = norm(v.name);
+    if (
+      full === normQ ||
+      short === normQ ||
+      (normQ.length >= 4 && (full.includes(normQ) || normQ.includes(short)))
+    ) {
+      return {
+        kind: "model",
+        slug: v.id,
+        name: formatVanName(v.maker, v.name),
+      };
+    }
+  }
+
+  // 5. Fuzzy kit name match
+  for (const k of kitCatalog) {
+    const kNorm = norm(`${k.brand} ${k.shortName}`);
+    if (normQ.length >= 4 && kNorm.includes(normQ)) {
+      return { kind: "kit", slug: k.slug, name: k.shortName };
+    }
+  }
+
+  return null;
+}
+
+export interface ParsedGarageIncomingAction {
+  modelsToAdd: string[];
+  kitsToAdd: string[];
+  pinToAdd: {
+    url: string;
+    title?: string;
+    category: GaragePinCategory;
+    note: string;
+    priceLabel?: string;
+    addedVia: "agent" | "share-sheet" | "manual";
+  } | null;
+  noteForAddedItem?: string;
+}
+
+function extractFirstHttpsUrl(text: string): string | null {
+  const m = text.match(/https?:\/\/[^\s<>"']+/i);
+  if (!m) return null;
+  try {
+    const parsed = new URL(m[0]);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function inferPinCategoryFromText(text: string): GaragePinCategory {
+  const lower = text.toLowerCase();
+  if (
+    /wheel|method|tire|ko2|ko3|suspension|agile|van compass|shock|strut|bumper|rack|ladder|owl vans|aluminess/.test(
+      lower
+    )
+  ) {
+    return "wheels-suspension";
+  }
+  if (
+    /lithium|battery|solar|victron|ecoflow|bluetti|epoch|lithionics|battle born|inverter|starlink|air condition|nomadic/.test(
+      lower
+    )
+  ) {
+    return "power-solar";
+  }
+  if (
+    /rvtrader|facebook\.com\/marketplace|craigslist|bringatrailer|carsandbids|for-sale|price|msrp|inventory/.test(
+      lower
+    )
+  ) {
+    return "van-listing";
+  }
+  if (/galley|floorplan|layout|bed|shower|cabinet|interior|instagram|pinterest/.test(lower)) {
+    return "interior-layout";
+  }
+  return "builder-idea";
+}
+
+export function parseGarageIncomingAction(
+  searchParams: URLSearchParams
+): ParsedGarageIncomingAction | null {
+  const modelsToAdd: string[] = [];
+  const kitsToAdd: string[] = [];
+
+  const rawModel = searchParams.get("add_model");
+  if (rawModel) {
+    for (const token of rawModel.split(",")) {
+      const match = resolveGarageAgentQuery(token);
+      if (match?.kind === "model" && !modelsToAdd.includes(match.slug)) {
+        modelsToAdd.push(match.slug);
+      }
+    }
+  }
+
+  const rawKit = searchParams.get("add_kit") ?? searchParams.get("add_part");
+  if (rawKit) {
+    for (const token of rawKit.split(",")) {
+      const match = resolveGarageAgentQuery(token);
+      if (match?.kind === "kit" && !kitsToAdd.includes(match.slug)) {
+        kitsToAdd.push(match.slug);
+      }
+    }
+  }
+
+  const rawQuery = searchParams.get("add_query") ?? searchParams.get("q");
+  if (rawQuery) {
+    const match = resolveGarageAgentQuery(rawQuery);
+    if (match?.kind === "model" && !modelsToAdd.includes(match.slug)) {
+      modelsToAdd.push(match.slug);
+    } else if (match?.kind === "kit" && !kitsToAdd.includes(match.slug)) {
+      kitsToAdd.push(match.slug);
+    }
+  }
+
+  // External link or PWA Web Share Target (`add_url`, `url`, or URL embedded inside `text`)
+  const explicitUrl =
+    searchParams.get("add_url") ?? searchParams.get("url") ?? "";
+  const shareText = searchParams.get("text") ?? "";
+  const extractedUrl =
+    extractFirstHttpsUrl(explicitUrl) ?? extractFirstHttpsUrl(shareText);
+
+  const rawTitle = (searchParams.get("title") ?? "").trim().slice(0, 140);
+  const rawNote = (searchParams.get("note") ?? "").trim().slice(0, MAX_NOTE_LENGTH);
+  const rawPrice = (searchParams.get("price") ?? "").trim().slice(0, 40);
+  const rawCat = (searchParams.get("cat") ?? searchParams.get("category") ?? "").trim();
+  const rawVia = searchParams.get("via");
+
+  const addedVia: "agent" | "share-sheet" | "manual" =
+    rawVia === "share-sheet"
+      ? "share-sheet"
+      : rawVia === "manual"
+        ? "manual"
+        : "agent";
+
+  let pinToAdd: ParsedGarageIncomingAction["pinToAdd"] = null;
+  if (extractedUrl) {
+    const validCat = GARAGE_PIN_CATEGORIES.find((c) => c.id === rawCat)?.id;
+    const category =
+      validCat ??
+      inferPinCategoryFromText(`${extractedUrl} ${rawTitle} ${rawNote} ${shareText}`);
+    const fallbackNote =
+      rawNote ||
+      (shareText && shareText.trim() !== extractedUrl
+        ? shareText.replace(extractedUrl, "").trim().slice(0, MAX_NOTE_LENGTH)
+        : "");
+    pinToAdd = {
+      url: extractedUrl,
+      ...(rawTitle ? { title: rawTitle } : {}),
+      category,
+      note: fallbackNote,
+      ...(rawPrice ? { priceLabel: rawPrice } : {}),
+      addedVia,
+    };
+  }
+
+  if (modelsToAdd.length === 0 && kitsToAdd.length === 0 && !pinToAdd) {
+    return null;
+  }
+
+  return {
+    modelsToAdd,
+    kitsToAdd,
+    pinToAdd,
+    ...(rawNote ? { noteForAddedItem: rawNote } : {}),
+  };
+}
+
+export interface GarageAgentActionUrlInput {
+  query?: string;
+  modelSlug?: string;
+  kitSlug?: string;
+  externalUrl?: string;
+  title?: string;
+  category?: GaragePinCategory;
+  note?: string;
+  priceLabel?: string;
+}
+
+export function buildGarageAgentActionUrl(
+  origin: string,
+  input: GarageAgentActionUrlInput
+): {
+  actionUrl: string;
+  resolvedMatch: ResolvedGarageAgentMatch;
+  summary: string;
+} {
+  const baseOrigin = origin.replace(/\/+$/, "");
+  const params = new URLSearchParams();
+  let resolvedMatch: ResolvedGarageAgentMatch = null;
+
+  if (input.modelSlug) {
+    resolvedMatch = resolveGarageAgentQuery(input.modelSlug);
+    if (resolvedMatch?.kind === "model") {
+      params.set("add_model", resolvedMatch.slug);
+    }
+  }
+  if (input.kitSlug) {
+    const kitMatch = resolveGarageAgentQuery(input.kitSlug);
+    if (kitMatch?.kind === "kit") {
+      params.set("add_kit", kitMatch.slug);
+      resolvedMatch = resolvedMatch ?? kitMatch;
+    }
+  }
+  if (input.query && !params.has("add_model") && !params.has("add_kit")) {
+    resolvedMatch = resolveGarageAgentQuery(input.query);
+    if (resolvedMatch?.kind === "model") {
+      params.set("add_model", resolvedMatch.slug);
+    } else if (resolvedMatch?.kind === "kit") {
+      params.set("add_kit", resolvedMatch.slug);
+    } else if (!input.externalUrl) {
+      params.set("q", input.query.trim().slice(0, 120));
+    }
+  }
+
+  if (input.externalUrl && /^https?:\/\//i.test(input.externalUrl.trim())) {
+    params.set("add_url", input.externalUrl.trim());
+    if (input.title) params.set("title", input.title.trim().slice(0, 140));
+    if (input.category) params.set("cat", input.category);
+    if (input.priceLabel) params.set("price", input.priceLabel.trim().slice(0, 40));
+  }
+
+  if (input.note) {
+    params.set("note", input.note.trim().slice(0, MAX_NOTE_LENGTH));
+  }
+  params.set("via", "agent");
+
+  const actionUrl = `${baseOrigin}/garage?${params.toString()}`;
+  const summary = resolvedMatch
+    ? `1-click link to add ${resolvedMatch.name} (${resolvedMatch.kind}) to the user's StarryVan Garage.`
+    : input.externalUrl
+      ? `1-click link to pin ${input.title || input.externalUrl} into the user's StarryVan Garage.`
+      : "1-click link to open the user's StarryVan Garage workspace.";
+
+  return { actionUrl, resolvedMatch, summary };
+}
+
+export const SAMPLE_GARAGE_BUILD_BOARD: BuyerGarageState = {
+  profile: {
+    answers: {
+      party: "couple",
+      pets: "unplugged-ac-safety",
+      chassis: "sprinter-only",
+      fuel: "highway-passes-lean-diesel",
+      winter: "serious",
+      terrain: "gravel",
+      budget: "200to275",
+    },
+    vehicleScope: "all",
+    garageDoorLimit: "12ft",
+    updatedAt: "2026-12-11T12:00:00Z",
+  },
+  savedModels: [
+    "winnebago-revel",
+    "storyteller-overland-mode",
+    "remote-vans-oasis",
+  ],
+  savedListings: [],
+  savedKits: [
+    "method-901-703-hd-van-wheels",
+    "agile-rip-kit-sprinter-awd",
+    "ecoflow-power-kit-15kwh-gen2",
+  ],
+  savedPins: [
+    {
+      id: "sample-pin-1",
+      url: "https://www.methodracewheels.com/products/703-matte-black",
+      title: "Method MR703 Matte Black Bead Grip Wheels (17x7.5 · 3,640-lb Load Rating)",
+      imageUrl: "/images/suspension/sprinter-3500-after-agile-coilover-method-901-golden-hour.webp",
+      siteName: "methodracewheels.com",
+      priceLabel: "$339 / wheel",
+      category: "wheels-suspension",
+      note: "Love the matte black stance with 265/70R17 KO3s — verify rear axle GAWR margin with full 35-gal tank.",
+      addedVia: "agent",
+      createdAt: "2026-12-11T12:00:00Z",
+    },
+    {
+      id: "sample-pin-2",
+      url: "https://starryvan.com/builders/yozzy-overland",
+      title: "Yozzy Overland (Post Falls, ID) — Remote Vans Dealer & Custom Sprinter Upfits",
+      imageUrl: "/images/heroes/pnw-builders-workshop-hero.webp",
+      siteName: "starryvan.com",
+      category: "builder-idea",
+      note: "Ask about walk-through on an Oasis 16.8 kWh 51V build vs. custom 144 AWD gear-garage height for 2 e-MTBs.",
+      addedVia: "manual",
+      createdAt: "2026-12-11T12:00:00Z",
+    },
+  ],
+  itemNotes: {
+    "model:winnebago-revel":
+      "35-gal fresh tank + enclosed 31x26 wet bath is huge for winter ski weekends; negotiate off the $261.8k MSRP.",
+    "model:storyteller-overland-mode":
+      "Open cabin sightlines + 37-gal internal tank; check if spouse is comfortable with fold-away Halo shower.",
+    "kit:method-901-703-hd-van-wheels":
+      "Added via AI bot — zero roof-height penalty and eliminates OEM steel wheel flex.",
+  },
+  builderNotebook:
+    "Must-haves for our 2027 build:\n• 2 adults + 68-lb Golden Retriever (need >= 8.4 to 16.8 kWh lithium + cellular temp alarm for warm trailhead stops)\n• Must clear our 12-ft RV shop bay with rooftop A/C + Starlink mounted\n• Under-bed gear garage needs 33\" vertical clearance for two e-MTBs with front wheels off\n• Confirm yellow-sticker OCCC payload stays >= 1,400 lbs before signing buyer's order",
+  alertPreferences: null,
+};

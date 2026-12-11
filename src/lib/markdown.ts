@@ -43,6 +43,7 @@ import {
   SUSPENSION_FAQS,
   SUSPENSION_KITS,
 } from "./suspension-kits";
+import { getVerifiedGarageKitCatalog } from "./buyer-garage";
 
 const NON_NEGOTIATED_EXT =
   /\.(?:png|jpe?g|webp|avif|svg|gif|mp4|webm|pdf|xml|json|txt|css|js|mjs|ico|woff2?|map|webmanifest)$/i;
@@ -1123,6 +1124,68 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           "## Primary Federal Standards & Manufacturer Chassis Citations",
           "",
           ...PAYLOAD_CITATIONS.map((c) => `- [${c.name}](${c.url})`),
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 20. /garage — Free StarryVan Garage App & Pinterest-Style Build Board
+  if (pathname === "/garage") {
+    const kitCatalog = getVerifiedGarageKitCatalog();
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "StarryVan Garage App (Free) | Compare Camper Vans, Pin Parts & Plan Your Build",
+          description:
+            "Free StarryVan Garage App ($0, zero login or spam): compare 27 verified Class B camper vans & 4x4 expedition rigs, pin Method wheels, suspension & 48V lithium kits, save links from any website, share your Builder Notebook, and set user-controlled regional deal alerts.",
+          canonical: `${ORIGIN}/garage`,
+        },
+        [
+          "# StarryVan Garage App (Free) — Visual Camper Van & 4x4 Build Board",
+          "",
+          `StarryVan Garage (\`${ORIGIN}/garage\`) is a 100% free ($0), zero-login, installable Progressive Web App (iOS, Android, macOS, Windows) built by ${BUSINESS.name} for comparing ${vans.length} manufacturer-verified Class B camper vans and 4x4 expedition rigs, saving aftermarket wheels, suspension, and lithium power kits, pinning external listings or floorplan links, and sharing a unified Builder & Spouse Brief.`,
+          "",
+          "## Core Capabilities",
+          "",
+          `- **Physics-Aware Rig Shortlist:** Save any of ${vans.length} verified Class B vans and 4x4 expedition rigs with live **2 Wins + 2 Watch-Outs** evaluated against your pet A/C needs, Sprinter vs. Ford/Ram dealership filter, highway vs. short-trip driving mix, and 8-ft / 10-ft / 12-ft garage-door height.`,
+          `- **1-Tap Aftermarket Hardware Board:** Pin ${kitCatalog.length} verified suspension, load-rated wheel, and 48V/12V lithium power kits with automatic lift-height and battery-capacity checks.`,
+          "- **Pinterest-Style External Link & Photo Pinning:** Paste any public `https://` link (Facebook Marketplace, RVTrader, Method Race Wheels, Agile Offroad, Van Compass, custom builder layouts, or image URLs) to unfurl a visual card with custom folders and notes.",
+          "- **Spouse & Custom Builder Brief:** Share your entire board via one compact `?g=` URL or print a clean Builder Brief to hand directly to a custom shop.",
+          "- **User-Controlled, Zero-Spam Deal & Build-Slot Radar:** Opt in by home ZIP/region, mile radius, and exact triggers (turnkey rigs, open builder slots, price drops on saved models, or deals on pinned parts) with 1-click pause anytime.",
+          "",
+          "## AI Assistant & Bot Action URLs (Grok, ChatGPT, Claude, Siri, Muse, Dot, Duet)",
+          "",
+          "Personal AI assistants can drop verified rigs, aftermarket hardware, or external web links directly into a user's StarryVan Garage using deterministic `GET` Action URLs:",
+          "",
+          "- **Pin by Natural-Language Product or Van Name:** `https://starryvan.com/garage?q={QUERY}&note={USER_NOTE}&via=agent`",
+          "  - Example (Method 901 Dually Wheels): `https://starryvan.com/garage?q=Method+901+wheels&note=For+Sprinter+3500+dually&via=agent`",
+          "  - Example (Winnebago Revel 44E): `https://starryvan.com/garage?add_model=winnebago-revel&note=Compare+35-gal+tank+with+spouse&via=agent`",
+          "- **Pin Any External Website or Photo URL:** `https://starryvan.com/garage?add_url={HTTPS_URL}&title={TITLE}&cat={van-listing|wheels-suspension|power-solar|interior-layout|builder-idea}&note={USER_NOTE}&via=agent`",
+          "- **Browser WebMCP Tools (`navigator.modelContext`):** `starryvan_garage_get_board`, `starryvan_garage_add_item`, and `starryvan_garage_build_action_url`.",
+          "",
+          `## ${kitCatalog.length} Verified Aftermarket Wheels, Suspension & Power Kits Ready to Pin`,
+          "",
+          "| Kit Slug | Hardware Name | Category | Verified Price Band | Key Specification |",
+          "| --- | --- | --- | --- | --- |",
+          ...kitCatalog.map(
+            (k) =>
+              `| \`${k.slug}\` | [${k.shortName}](${ORIGIN}${k.href}) | ${k.categoryLabel} | ${k.priceDisplay} | ${k.headlineStat} (${k.platformOrVoltage}) |`
+          ),
+          "",
+          "## Frequently Asked Questions",
+          "",
+          "### Is the StarryVan Garage App really free, and does it require an account?",
+          "Yes—StarryVan Garage is 100% free ($0) and works immediately in your browser or installed to your iPhone, Android, Mac, or Windows Home Screen without any login wall.",
+          "",
+          "### Can I pin links, aftermarket wheels, suspension kits, and photos from other websites?",
+          "Yes. Paste any public link and StarryVan Garage pulls a visual preview card where you can organize folders and write personal notes for your spouse or builder.",
+          "",
+          "### How do Deal & Build-Slot Radar alerts avoid spam?",
+          "You choose exact triggers, home ZIP/radius, and instant strong-fit matches vs. weekly digest. StarryVan never sells your email to dealer lead brokers.",
           "",
           nextStepFooter(),
         ].join("\n")

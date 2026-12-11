@@ -8,6 +8,7 @@ import VanVisualHeader, {
   resolveVanVisualSpec,
 } from "@/components/VanVisualHeader";
 import { SpecMeterBar } from "@/components/SpecTelemetry";
+import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 
 export interface ShowroomRigCardProps {
   van: VanModel;
@@ -340,11 +341,16 @@ export default function ShowroomRigCard({
 
         {/* Bottom Showroom CTA Row */}
         <div
-          className={`mt-auto pt-3.5 border-t ${cellBorderCls} flex items-center justify-between gap-3`}
+          className={`mt-auto pt-3.5 border-t ${cellBorderCls} flex flex-wrap items-center justify-between gap-2.5`}
         >
-          <span className={`font-mono text-[11px] truncate ${labelMutedCls}`}>
-            {telemetry.garageShort}
-          </span>
+          <SaveToGarageButton
+            modelId={van.id}
+            surface={surface}
+            size="sm"
+            label="Save Rig"
+            savedLabel="In Garage"
+            showOpenLink
+          />
           <Link
             href={`/models/${van.id}`}
             className={`inline-flex items-center gap-1.5 font-display font-bold text-sm tracking-[0.16em] uppercase whitespace-nowrap transition-colors ${

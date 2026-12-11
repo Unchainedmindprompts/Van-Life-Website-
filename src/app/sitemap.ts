@@ -7,7 +7,7 @@ import { BUILDERS } from "@/lib/builders";
 import { COMPARE_MATCHUP_SLUGS } from "@/lib/compare-matchups";
 
 /**
- * Canonical sitemap across all 90+ indexable routes (`15` core/marketplace/builders/systems/trust pages,
+ * Canonical sitemap across all 91+ indexable routes (`16` core/garage/marketplace/builders/systems/trust pages,
  * `12` `/compare/*` static head-to-head dossiers, `27` `/models/*` dossiers [19 Class B vans + 8 4x4 crossovers & expedition trucks],
  * `8` `/builders/*` dossiers, `28` `/blog/*` guides, plus any active `/for-sale/*` listings).
  * Root URL uses bare `ORIGIN` (`https://starryvan.com` with no trailing slash)
@@ -22,6 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: baseline,
       changeFrequency: "weekly",
       priority: 1,
+    },
+    {
+      url: `${ORIGIN}/garage`,
+      lastModified: new Date("2026-12-11T12:00:00Z"),
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${ORIGIN}/for-sale`,

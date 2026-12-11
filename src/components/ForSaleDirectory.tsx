@@ -12,6 +12,7 @@ import {
 import { formatVanName, vans } from "@/lib/vans";
 import { validateInquiry } from "@/lib/inquiry-validation";
 import { getWeb3FormsKey, submitWeb3Forms } from "@/lib/web3forms";
+import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 
 const TARGET_MODEL_OPTIONS = [
   ...vans.map((v) => ({
@@ -488,12 +489,21 @@ export default function ForSaleDirectory({
                         </li>
                       </ul>
                     </div>
-                    <Link
-                      href={`/for-sale/${item.slug}`}
-                      className="inline-block w-full text-center px-4 py-3 font-display font-bold text-xs tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
-                    >
-                      Inspect Full Verified Sheet &rarr;
-                    </Link>
+                    <div className="flex items-center gap-2">
+                      <SaveToGarageButton
+                        listingSlug={item.slug}
+                        surface="light"
+                        size="md"
+                        label="Save"
+                        savedLabel="Saved"
+                      />
+                      <Link
+                        href={`/for-sale/${item.slug}`}
+                        className="flex-1 text-center px-4 py-3 font-display font-bold text-xs tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
+                      >
+                        Inspect Sheet &rarr;
+                      </Link>
+                    </div>
                   </div>
                 </article>
               ))}

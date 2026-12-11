@@ -1,12 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  buildGarageAgentActionUrl,
+  buildGarageBoardShareUrl,
   buildPartnerGarageShareUrl,
   decodeGarageShareToken,
   encodeGarageShareToken,
+  evaluateKitPersonalFit,
   evaluateListingPersonalFit,
   evaluateModelPersonalFit,
+  parseGarageIncomingAction,
   pickBestComparedFitId,
+  resolveGarageAgentQuery,
+  SAMPLE_GARAGE_BUILD_BOARD,
   summarizeSavedProfileChips,
 } from "../src/lib/buyer-garage.ts";
 import { FOUNDER_REFERENCE_SHOWCASE } from "../src/lib/listings.ts";
@@ -177,4 +183,79 @@ test("encodeGarageShareToken and decodeGarageShareToken round-trip spouse/friend
   const chips = summarizeSavedProfileChips(SKI_DOG_COUPLE_PROFILE);
   assert.ok(chips.includes("Pets · Unplugged A/C"));
   assert.ok(chips.includes("12-Ft RV Bay"));
+});
+
+test("Garage Build Board share codec round-trips kits, Pinterest pins, notes, and Builder Notebook", () => {
+  const token = encodeGarageShareToken(SAMPLE_GARAGE_BUILD_BOARD);
+  const decoded = decodeGarageShareToken(token);
+  assert.ok(decoded);
+  assert.deepEqual(decoded.savedModels, SAMPLE_GARAGE_BUILD_BOARD.savedModels);
+  assert.deepEqual(decoded.savedKits, SAMPLE_GARAGE_BUILD_BOARD.savedKits);
+  assert.equal(decoded.savedPins?.length, 2);
+  assert.equal(
+    decoded.savedPins?.[0]?.url,
+    "https://www.methodracewheels.com/products/703-matte-black"
+  );
+  assert.ok(
+    decoded.itemNotes?.["kit:method-901-703-hd-van-wheels"]?.includes("AI bot")
+  );
+  assert.ok(decoded.builderNotebook?.includes("Golden Retriever"));
+
+  const boardUrl = buildGarageBoardShareUrl(
+    "https://starryvan.com",
+    SAMPLE_GARAGE_BUILD_BOARD
+  );
+  assert.ok(boardUrl.startsWith("https://starryvan.com/garage?g=v1."));
+});
+
+test("AI assistant & Share-Sheet resolver maps Method 901 wheels, kits, and URLs with garage-door physics", () => {
+  const methodMatch = resolveGarageAgentQuery("Method 901 wheels");
+  assert.equal(methodMatch?.kind, "kit");
+  assert.equal(methodMatch?.slug, "method-901-703-hd-van-wheels");
+
+  const ripMatch = resolveGarageAgentQuery("Agile RIP kit");
+  assert.equal(ripMatch?.kind, "kit");
+  assert.equal(ripMatch?.slug, "agile-rip-kit-sprinter-awd");
+
+  const revelMatch = resolveGarageAgentQuery("Winnebago Revel");
+  assert.equal(revelMatch?.kind, "model");
+  assert.equal(revelMatch?.slug, "winnebago-revel");
+
+  // Physics checks: +2.0" RIP lift warns on 10-ft door, Method 901 has 0" height penalty
+  const rip10Ft = evaluateKitPersonalFit(
+    "agile-rip-kit-sprinter-awd",
+    FAMILY_SHORT_TRIP_10FT_PROFILE
+  );
+  assert.equal(rip10Ft.status, "caution");
+  assert.match(rip10Ft.label, /10-Ft Door Alert/);
+
+  const method12Ft = evaluateKitPersonalFit(
+    "method-901-703-hd-van-wheels",
+    SKI_DOG_COUPLE_PROFILE
+  );
+  assert.equal(method12Ft.status, "win");
+
+  // Agent Action URL builder + parser
+  const built = buildGarageAgentActionUrl("https://starryvan.com", {
+    query: "Method 901 wheels",
+    note: "For our Sprinter 3500 dually",
+  });
+  assert.ok(built.actionUrl.includes("add_kit=method-901-703-hd-van-wheels"));
+  const parsedBot = parseGarageIncomingAction(
+    new URL(built.actionUrl).searchParams
+  );
+  assert.deepEqual(parsedBot?.kitsToAdd, ["method-901-703-hd-van-wheels"]);
+  assert.equal(parsedBot?.noteForAddedItem, "For our Sprinter 3500 dually");
+
+  // Android PWA Web Share Target parser (`?title=...&text=Check+this+out+https://...`)
+  const shareParams = new URLSearchParams({
+    title: "2024 Sprinter 144 AWD Build",
+    text: "Check out this galley layout https://www.rvtrader.com/listing/sprinter-144-awd-12345",
+  });
+  const parsedShare = parseGarageIncomingAction(shareParams);
+  assert.equal(
+    parsedShare?.pinToAdd?.url,
+    "https://www.rvtrader.com/listing/sprinter-144-awd-12345"
+  );
+  assert.equal(parsedShare?.pinToAdd?.category, "van-listing");
 });

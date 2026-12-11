@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Barlow_Condensed,
   JetBrains_Mono,
@@ -31,8 +31,18 @@ const jetBrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#0F1417",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(ORIGIN),
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "StarryVan",
+  },
   title: {
     default: "Starry Van | Manufacturer-Verified Class B Camper Van Guide",
     template: "%s",

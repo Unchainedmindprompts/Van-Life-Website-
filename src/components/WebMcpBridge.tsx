@@ -9,6 +9,27 @@ import {
   type StarryMatchInput,
 } from "@/lib/agent-handoff";
 import type { InquiryTopic } from "@/lib/inquiry-validation";
+import {
+  buildGarageBoardShareUrl,
+  buildGarageAgentActionUrl,
+  evaluateKitPersonalFit,
+  evaluateModelPersonalFit,
+  getVerifiedGarageKitBySlug,
+  hasActiveBuyerProfile,
+  inferPinCategoryFromText,
+  MAX_GARAGE_ITEMS,
+  MAX_GARAGE_KITS,
+  MAX_GARAGE_PINS,
+  MAX_NOTE_LENGTH,
+  resolveGarageAgentQuery,
+  summarizeSavedProfileChips,
+  type GaragePinCategory,
+} from "@/lib/buyer-garage";
+import {
+  readGarageStateForAgent,
+  writeGarageStateForAgent,
+} from "@/lib/use-buyer-garage";
+import { formatVanName, vans } from "@/lib/vans";
 
 export interface WebMcpToolDefinition {
   name: string;
@@ -332,6 +353,270 @@ export default function WebMcpBridge() {
           return {
             content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
             structuredContent: result,
+          };
+        },
+      },
+      {
+        name: "starryvan_garage_get_board",
+        description:
+          "Read the user's current StarryVan Garage App board (saved Class B & 4x4 models, pinned aftermarket wheels/suspension/lithium kits, pinned external links, Builder Notebook, active trip/garage-door rules, and Spouse/Builder Share URL).",
+        annotations: {
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+        },
+        inputSchema: {
+          type: "object",
+          properties: {},
+          additionalProperties: false,
+        },
+        execute: () => {
+          const state = readGarageStateForAgent();
+          const hasProf = hasActiveBuyerProfile(state.profile);
+          const payload = {
+            profileChips:
+              hasProf && state.profile
+                ? summarizeSavedProfileChips(state.profile)
+                : [],
+            garageDoorLimit: state.profile?.garageDoorLimit ?? "any",
+            savedModels: state.savedModels.map((id) => {
+              const v = vans.find((item) => item.id === id);
+              const fit =
+                v && hasProf && state.profile
+                  ? evaluateModelPersonalFit(v, state.profile)
+                  : null;
+              return {
+                id,
+                name: v ? formatVanName(v.maker, v.name) : id,
+                priceRange: v?.priceRange ?? null,
+                fitBadge: fit?.badgeLabel ?? null,
+                note: state.itemNotes?.[`model:${id}`] ?? null,
+              };
+            }),
+            savedKits: (state.savedKits ?? []).map((slug) => {
+              const k = getVerifiedGarageKitBySlug(slug);
+              const kFit = k ? evaluateKitPersonalFit(k, state.profile) : null;
+              return {
+                slug,
+                name: k?.shortName ?? slug,
+                priceDisplay: k?.priceDisplay ?? null,
+                fitCheck: kFit?.label ?? null,
+                note: state.itemNotes?.[`kit:${slug}`] ?? null,
+              };
+            }),
+            savedPins: state.savedPins ?? [],
+            builderNotebook: state.builderNotebook ?? "",
+            shareBoardUrl: buildGarageBoardShareUrl(
+              origin ?? "https://starryvan.com",
+              state
+            ),
+          };
+          return {
+            content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
+            structuredContent: payload,
+          };
+        },
+      },
+      {
+        name: "starryvan_garage_add_item",
+        description:
+          "Save a camper van / 4x4 model, aftermarket wheels / suspension / lithium power kit (e.g. 'Method 901 wheels', 'Agile RIP kit', 'EcoFlow 15kWh'), or any external web/photo URL + personal note directly into the user's StarryVan Garage App board and run an instant fitment & garage-door clearance check.",
+        annotations: {
+          readOnlyHint: false,
+          destructiveHint: false,
+          idempotentHint: true,
+        },
+        inputSchema: {
+          type: "object",
+          properties: {
+            query: {
+              type: "string",
+              description:
+                "Natural-language product or model name (e.g. 'Method 901 wheels', 'Agile RIP kit', 'Van Compass Stage 4.3', 'Winnebago Revel', 'Storyteller MODE').",
+            },
+            externalUrl: {
+              type: "string",
+              description:
+                "Optional https:// URL from any website (Facebook Marketplace, RVTrader, wheel/part maker, builder floorplan, or image URL).",
+            },
+            title: {
+              type: "string",
+              description: "Optional display title for an external URL pin.",
+            },
+            category: {
+              type: "string",
+              enum: [
+                "van-listing",
+                "wheels-suspension",
+                "power-solar",
+                "interior-layout",
+                "builder-idea",
+              ],
+            },
+            note: {
+              type: "string",
+              description: "Optional buyer or builder note attached to this saved card.",
+            },
+          },
+          additionalProperties: false,
+        },
+        execute: (args) => {
+          const current = readGarageStateForAgent();
+          const query = typeof args.query === "string" ? args.query.trim() : "";
+          const externalUrl =
+            typeof args.externalUrl === "string" ? args.externalUrl.trim() : "";
+          const note =
+            typeof args.note === "string"
+              ? args.note.trim().slice(0, MAX_NOTE_LENGTH)
+              : "";
+          const nextNotes = { ...(current.itemNotes ?? {}) };
+
+          const resolved = query ? resolveGarageAgentQuery(query) : null;
+          let addedSummary = "";
+          let fitFeedback: unknown = null;
+
+          let nextModels = [...current.savedModels];
+          let nextKits = [...(current.savedKits ?? [])];
+          let nextPins = [...(current.savedPins ?? [])];
+
+          if (resolved?.kind === "model") {
+            nextModels = [
+              resolved.slug,
+              ...nextModels.filter((id) => id !== resolved.slug),
+            ].slice(0, MAX_GARAGE_ITEMS);
+            if (note) nextNotes[`model:${resolved.slug}`] = note;
+            addedSummary = `Saved ${resolved.name} to StarryVan Garage.`;
+            if (hasActiveBuyerProfile(current.profile) && current.profile) {
+              fitFeedback = evaluateModelPersonalFit(
+                resolved.slug,
+                current.profile
+              );
+            }
+          } else if (resolved?.kind === "kit") {
+            nextKits = [
+              resolved.slug,
+              ...nextKits.filter((s) => s !== resolved.slug),
+            ].slice(0, MAX_GARAGE_KITS);
+            if (note) nextNotes[`kit:${resolved.slug}`] = note;
+            addedSummary = `Saved ${resolved.name} to StarryVan Garage.`;
+            fitFeedback = evaluateKitPersonalFit(
+              resolved.slug,
+              current.profile
+            );
+          }
+
+          if (externalUrl && /^https?:\/\//i.test(externalUrl)) {
+            let host = "external";
+            try {
+              host = new URL(externalUrl).hostname.replace(/^www\./, "");
+            } catch {
+              // ignore
+            }
+            const rawCat =
+              typeof args.category === "string"
+                ? (args.category as GaragePinCategory)
+                : inferPinCategoryFromText(`${externalUrl} ${query} ${note}`);
+            const title =
+              (typeof args.title === "string" && args.title.trim()) ||
+              query ||
+              `${host} — Saved Pin`;
+            nextPins = [
+              {
+                id: `pin-${Date.now().toString(36)}`,
+                url: externalUrl.slice(0, 600),
+                title: title.slice(0, 150),
+                siteName: host,
+                category: rawCat,
+                note,
+                addedVia: "agent" as const,
+                createdAt: new Date().toISOString(),
+              },
+              ...nextPins.filter(
+                (p) => p.url.toLowerCase() !== externalUrl.toLowerCase()
+              ),
+            ].slice(0, MAX_GARAGE_PINS);
+            addedSummary = addedSummary
+              ? `${addedSummary} Also pinned ${title}.`
+              : `Pinned ${title} (${host}) to StarryVan Garage.`;
+          }
+
+          if (!addedSummary) {
+            return {
+              content: [
+                {
+                  type: "text",
+                  text: "Provide a recognized van/part query (e.g. 'Method 901 wheels', 'Winnebago Revel') or an https:// externalUrl to pin.",
+                },
+              ],
+            };
+          }
+
+          const nextState = {
+            ...current,
+            savedModels: nextModels,
+            savedKits: nextKits,
+            savedPins: nextPins,
+            itemNotes: nextNotes,
+          };
+          writeGarageStateForAgent(nextState);
+
+          const result = {
+            status: "saved_to_starryvan_garage",
+            summary: addedSummary,
+            fitFeedback,
+            garageUrl: `${origin ?? "https://starryvan.com"}/garage`,
+            shareBoardUrl: buildGarageBoardShareUrl(
+              origin ?? "https://starryvan.com",
+              nextState
+            ),
+          };
+          return {
+            content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+            structuredContent: result,
+          };
+        },
+      },
+      {
+        name: "starryvan_garage_build_action_url",
+        description:
+          "Generate a 1-click StarryVan Garage Action URL (https://starryvan.com/garage?...) so a user in any chat app (Grok, ChatGPT, Claude, Siri, Muse, Dot) can tap once to pin a van, Method wheel, suspension/power kit, or external URL into their StarryVan App.",
+        annotations: {
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+        },
+        inputSchema: {
+          type: "object",
+          properties: {
+            query: {
+              type: "string",
+              description: "Product or van name (e.g. 'Method 901 wheels', 'Winnebago Revel').",
+            },
+            externalUrl: {
+              type: "string",
+              description: "External https:// product, listing, or photo URL.",
+            },
+            title: { type: "string" },
+            note: { type: "string" },
+          },
+          additionalProperties: false,
+        },
+        execute: (args) => {
+          const built = buildGarageAgentActionUrl(
+            origin ?? "https://starryvan.com",
+            {
+              query: typeof args.query === "string" ? args.query : undefined,
+              externalUrl:
+                typeof args.externalUrl === "string"
+                  ? args.externalUrl
+                  : undefined,
+              title: typeof args.title === "string" ? args.title : undefined,
+              note: typeof args.note === "string" ? args.note : undefined,
+            }
+          );
+          return {
+            content: [{ type: "text", text: JSON.stringify(built, null, 2) }],
+            structuredContent: built,
           };
         },
       },

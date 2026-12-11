@@ -18,6 +18,7 @@ import {
 } from "@/lib/schema";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import PowerSystemSizer from "@/components/PowerSystemSizer";
+import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 
 const PAGE_TITLE =
   "Verified 48V & 12V Camper Van Off-Grid Power Kits + A/C Sizer (2026) | Starry Van";
@@ -437,14 +438,17 @@ export default function OffGridPowerKitsPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/12">
-                      <span className="font-mono text-[11px] text-chalk/60">
-                        Verified {kit.verifiedDate} · Brand: {kit.brand}
-                      </span>
+                      <SaveToGarageButton
+                        kitSlug={kit.slug}
+                        surface="dark"
+                        size="sm"
+                        showOpenLink
+                      />
                       <a
                         href={linkProps.href}
                         target={linkProps.target}
                         rel={linkProps.rel}
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-signal hover:bg-signal-hover text-white font-display text-xs font-bold tracking-wider uppercase transition-colors"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-signal hover:bg-signal-hover text-white font-display text-xs font-bold tracking-wider uppercase transition-colors"
                       >
                         View Official Specs &amp; Pricing &#8599;
                       </a>

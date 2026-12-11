@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import FreeAppInviteCard from "@/components/garage/FreeAppInviteCard";
 import { notFound } from "next/navigation";
 import { posts } from "@/lib/posts";
 import { postContent, type ContentBlock } from "@/lib/post-content";
@@ -609,6 +610,11 @@ export default async function BlogPostPage({
               </ul>
             </section>
           )}
+
+          {/* Free StarryVan Garage App Invite */}
+          <div className="my-10">
+            <FreeAppInviteCard />
+          </div>
 
           {/* Sculpted Basalt Referral & Spec Engine Monolith CTA */}
           <div className="my-14 relative overflow-hidden bg-basalt text-chalk border border-white/15 rounded-2xl p-7 sm:p-9 shadow-xl">

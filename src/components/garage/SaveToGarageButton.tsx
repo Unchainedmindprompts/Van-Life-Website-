@@ -1,10 +1,14 @@
 "use client";
 
-import { openMyGarageDrawer, useBuyerGarage } from "@/lib/use-buyer-garage";
+import Link from "next/link";
+import { useBuyerGarage } from "@/lib/use-buyer-garage";
 
 interface SaveToGarageButtonProps {
   modelId?: string;
   listingSlug?: string;
+  kitSlug?: string;
+  label?: string;
+  savedLabel?: string;
   surface?: "dark" | "light";
   size?: "sm" | "md";
   showOpenLink?: boolean;
@@ -14,6 +18,9 @@ interface SaveToGarageButtonProps {
 export default function SaveToGarageButton({
   modelId,
   listingSlug,
+  kitSlug,
+  label,
+  savedLabel,
   surface = "dark",
   size = "md",
   showOpenLink = false,
@@ -22,8 +29,10 @@ export default function SaveToGarageButton({
   const {
     isModelSaved,
     isListingSaved,
+    isKitSaved,
     toggleSavedModel,
     toggleSavedListing,
+    toggleSavedKit,
     totalSavedCount,
   } = useBuyerGarage();
 
@@ -31,17 +40,23 @@ export default function SaveToGarageButton({
     ? isModelSaved(modelId)
     : listingSlug
       ? isListingSaved(listingSlug)
-      : false;
+      : kitSlug
+        ? isKitSaved(kitSlug)
+        : false;
 
   function handleToggle() {
     if (modelId) toggleSavedModel(modelId);
     else if (listingSlug) toggleSavedListing(listingSlug);
+    else if (kitSlug) toggleSavedKit(kitSlug);
   }
+
+  const defaultUnsavedLabel = kitSlug ? "Save Part to Garage" : "Save to Garage";
+  const defaultSavedLabel = "Saved in Garage";
 
   const sizeCls =
     size === "sm"
       ? "px-3 py-1.5 text-[11px] tracking-[0.14em]"
-      : "px-4 py-3 text-xs tracking-[0.15em]";
+      : "px-4 py-2.5 text-xs tracking-[0.15em]";
 
   const baseCls = isSaved
     ? surface === "dark"
@@ -71,21 +86,24 @@ export default function SaveToGarageButton({
         >
           {isSaved ? "✓" : "+"}
         </span>
-        <span>{isSaved ? "Saved in Garage" : "Save to Garage"}</span>
+        <span>
+          {isSaved
+            ? savedLabel ?? defaultSavedLabel
+            : label ?? defaultUnsavedLabel}
+        </span>
       </button>
 
       {showOpenLink && isSaved && totalSavedCount > 0 && (
-        <button
-          type="button"
-          onClick={openMyGarageDrawer}
-          className={`font-mono text-[11px] underline cursor-pointer whitespace-nowrap ${
+        <Link
+          href="/garage"
+          className={`font-mono text-[11px] underline whitespace-nowrap ${
             surface === "dark"
               ? "text-champagne hover:text-chalk"
               : "text-signal-ink hover:text-ink"
           }`}
         >
-          Open ({totalSavedCount})
-        </button>
+          Open Garage ({totalSavedCount})
+        </Link>
       )}
     </span>
   );

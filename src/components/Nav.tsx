@@ -104,14 +104,16 @@ export default function Nav() {
           </Link>
         </div>
 
-        {/* Mobile Menu Toggle */}
-        <button
-          type="button"
-          className="md:hidden text-chalk hover:text-champagne transition-colors p-2 -mr-2"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label="Toggle menu"
-          aria-expanded={menuOpen}
-        >
+        {/* Mobile Garage Pill + Menu Toggle */}
+        <div className="md:hidden flex items-center gap-2">
+          <MyGarageNavControl mobileCompact />
+          <button
+            type="button"
+            className="text-chalk hover:text-champagne transition-colors p-2 -mr-2"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+          >
           {menuOpen ? (
             <svg
               className="w-6 h-6"
@@ -141,7 +143,8 @@ export default function Nav() {
               />
             </svg>
           )}
-        </button>
+          </button>
+        </div>
       </nav>
 
       {/* Mobile Drawer */}

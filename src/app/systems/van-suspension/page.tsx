@@ -21,6 +21,7 @@ import {
 } from "@/lib/schema";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import SuspensionMatcher from "@/components/SuspensionMatcher";
+import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 
 const PAGE_TITLE =
   "Verified Camper Van Suspension, Anti-Sway & Wheel Upgrades (Sprinter, Transit & ProMaster) | Starry Van";
@@ -568,15 +569,18 @@ export default function VanSuspensionPage() {
                       </div>
                     </div>
 
-                    <div className="mt-5 pt-4 border-t border-ink/12 flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-[11px] text-ink-muted max-w-xs">
-                        {kit.factoryCrossRef}
-                      </span>
+                    <div className="mt-5 pt-4 border-t border-ink/12 flex flex-wrap items-center justify-between gap-2.5">
+                      <SaveToGarageButton
+                        kitSlug={kit.slug}
+                        surface="light"
+                        size="sm"
+                        showOpenLink
+                      />
                       <a
                         href={lp.href}
                         target={lp.target}
                         rel={lp.rel}
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-basalt hover:bg-signal text-chalk font-display text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-basalt hover:bg-signal text-chalk font-display text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
                       >
                         Check {kit.brand} Specs &rarr;
                       </a>

@@ -112,12 +112,21 @@ test("agent.json and llms.txt stay synchronized on builder handoffs, honeypot sa
     "starryvan_match_vans",
     "starryvan_calculate_payload",
     "starryvan_build_handoff_url",
+    "starryvan_garage_get_board",
+    "starryvan_garage_add_item",
+    "starryvan_garage_build_action_url",
     "starryvan_fill_builder_intro_draft",
     "starryvan_fill_contact_draft",
   ]);
+  assert.ok(
+    agentJson.agent_interaction.human_handoff_urls.garage_pin_item_or_url.url_template.includes(
+      "/garage?"
+    )
+  );
 
   const llms = fs.readFileSync("public/llms.txt", "utf8");
   assert.match(llms, /#builder-intro/);
   assert.match(llms, /starryvan_match_vans/);
   assert.match(llms, /starryvan_calculate_payload/);
+  assert.match(llms, /starryvan_garage_add_item/);
 });

@@ -189,8 +189,12 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    90,
-    `expected 90 prerendered HTML pages, found ${htmlFiles.length}`
+    91,
+    `expected 91 prerendered HTML pages, found ${htmlFiles.length}`
+  );
+  assert.ok(
+    htmlFiles.some((f) => f.endsWith("garage.html")),
+    "expected prerendered garage.html in .next/server/app"
   );
   for (const newGuideSlug of [
     "diesel-vs-gas-camper-van-dpf-def-mountain-passes",
@@ -550,9 +554,10 @@ test("every blog post has a 100% unique cover image, founder Sprinter <= 3 posts
   }
 });
 
-test("all 12 navigation and core pages carry 100% unique hero images existing on disk", () => {
+test("all 13 navigation and core pages carry 100% unique hero images existing on disk", () => {
   const heroRoutes = [
     { rel: "src/app/page.tsx", pattern: /src="(\/DSC_0795\.jpeg)"/ },
+    { rel: "src/app/garage/page.tsx", pattern: /HERO_IMG =\s*"([^"]+)"/ },
     { rel: "src/app/for-sale/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/compare/page.tsx", pattern: /imageSrc="([^"]+)"/ },
     { rel: "src/app/systems/page.tsx", pattern: /imageSrc="([^"]+)"/ },
@@ -592,7 +597,7 @@ test("all 12 navigation and core pages carry 100% unique hero images existing on
       );
     }
   }
-  assert.equal(seenHeroes.size, 12);
+  assert.equal(seenHeroes.size, 13);
 });
 
 test("modelPages hub-to-spoke internal linking covers core sleeping & comparison guides with zero broken slugs", () => {

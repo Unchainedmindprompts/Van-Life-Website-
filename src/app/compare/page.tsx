@@ -13,6 +13,7 @@ import { MODEL_COUNT } from "@/lib/market";
 import { COMPARE_PROFILES } from "@/lib/compare-data";
 import { COMPARE_MATCHUPS } from "@/lib/compare-matchups";
 import CompareWorkbench from "@/components/CompareWorkbench";
+import FreeAppInviteCard from "@/components/garage/FreeAppInviteCard";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import { ORIGIN } from "@/lib/business";
 import {
@@ -275,6 +276,13 @@ export default function ComparePage() {
       >
         <CompareWorkbench profiles={COMPARE_PROFILES} />
       </Suspense>
+
+      {/* Free StarryVan Garage App Discovery Strip */}
+      <section className="relative z-10 py-10 px-6 bg-chalk text-ink border-t border-ink/12">
+        <div className="max-w-7xl mx-auto">
+          <FreeAppInviteCard />
+        </div>
+      </section>
 
       {/* ─── Mid-Page Clipped Panoramic Scroll Window ─── */}
       <ClippedScrollWindow
