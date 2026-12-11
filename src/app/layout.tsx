@@ -37,12 +37,6 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(ORIGIN),
-  manifest: "/manifest.webmanifest",
-  appleWebApp: {
-    capable: true,
-    statusBarStyle: "black-translucent",
-    title: "StarryVan",
-  },
   title: {
     default: "Starry Van | Manufacturer-Verified Class B Camper Van Guide",
     template: "%s",

@@ -4,7 +4,7 @@ import { BUSINESS } from "@/lib/business";
 import { MODEL_COUNT } from "@/lib/market";
 
 const NAVIGATE_LINKS = [
-  { href: "/garage", label: "Free Van Garage App" },
+  { href: "/garage", label: "My Van Garage & Saved Rigs" },
   { href: "/for-sale", label: "Vans For Sale & Builder Slots" },
   { href: "/sell", label: "List a Van / Builder Slot" },
   { href: "/compare", label: "Compare Class B & 4x4 Rigs" },

@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useBuyerGarage } from "@/lib/use-buyer-garage";
 
 export default function FreeAppInviteCard({
-  eyebrow = "Free StarryVan Garage App · Zero Login Or Spam",
+  eyebrow = "My Van Garage · Built Right Into StarryVan · Zero Login",
   heading = "Save Your Favorite Vans, Parts & Links In One Place.",
-  description = "Bookmark vans, wheels, suspension kits, and links from any site—then text your board to your spouse or builder in one tap.",
+  description = "Bookmark vans, wheels, suspension kits, and links from any site—then text or email your board link to yourself, your spouse, or a builder.",
 }: {
   eyebrow?: string;
   heading?: string;
@@ -16,7 +16,7 @@ export default function FreeAppInviteCard({
 
   return (
     <aside
-      aria-label="Free StarryVan Garage App"
+      aria-label="My Van Garage"
       className="bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-xl"
     >
       <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
@@ -40,7 +40,7 @@ export default function FreeAppInviteCard({
           >
             {totalSavedCount > 0
               ? `Open My Garage (${totalSavedCount}) →`
-              : "Get Free Garage App →"}
+              : "Open My Van Garage →"}
           </Link>
         </div>
       </div>

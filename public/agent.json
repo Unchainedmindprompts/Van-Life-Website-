@@ -72,7 +72,7 @@
           "https://starryvan.com/garage?q=Method+901+wheels&note=Sprinter+3500+dually+stance&via=agent",
           "https://starryvan.com/garage?add_model=winnebago-revel&note=Compare+35-gal+tank+with+spouse&via=agent"
         ],
-        "result": "Pins a verified Class B / 4x4 rig, aftermarket wheel/suspension/power kit, or any external https:// link directly into the user's free StarryVan Garage App with automatic fitment & garage-door clearance checks."
+        "result": "Pins a verified Class B / 4x4 rig, aftermarket wheel/suspension/power kit, or any external https:// link directly into the user's StarryVan Garage board with automatic fitment & garage-door clearance checks."
       }
     },
     "webmcp_browser_tools": {
@@ -92,10 +92,10 @@
   },
   "capabilities": [
     {
-      "name": "Free StarryVan Garage App & Pinterest-Style Build Board",
-      "description": "Free ($0), zero-login installable Progressive Web App (/garage) where buyers save and compare 27 verified Class B & 4x4 rigs, pin aftermarket wheels (Method MR901/MR703), suspension kits (Agile Offroad, Van Compass, SumoSprings), and 48V/12V lithium kits, paste links from any external website with notes, accept pins from AI assistants (Grok, ChatGPT, Claude, Siri, Muse, Dot), share a Spouse & Custom Builder Brief, and configure zero-spam regional Deal & Build-Slot Radar alerts.",
+      "name": "My Van Garage & Visual Build Board",
+      "description": "Free, zero-login web workspace (/garage) where buyers save and compare 27 verified Class B & 4x4 rigs, pin aftermarket wheels (Method MR901/MR703), suspension kits (Agile Offroad, Van Compass, SumoSprings), and 48V/12V lithium kits, paste links from any external website with notes, accept pins from AI assistants (Grok, ChatGPT, Claude, Siri, Muse, Dot), share or email a Spouse & Custom Builder Brief link, and configure zero-spam regional Deal & Build-Slot Radar alerts.",
       "url": "https://starryvan.com/garage",
-      "type": "app",
+      "type": "tool",
       "cost": "free"
     },
     {

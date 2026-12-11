@@ -1131,7 +1131,7 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
     };
   }
 
-  // 20. /garage — Free StarryVan Garage App & Pinterest-Style Build Board
+  // 20. /garage — My Van Garage & Build Board
   if (pathname === "/garage") {
     const kitCatalog = getVerifiedGarageKitCatalog();
     return {
@@ -1139,15 +1139,15 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
       body: frontmatter(
         {
           title:
-            "StarryVan Garage App (Free) | Compare Camper Vans, Pin Parts & Plan Your Build",
+            "My Van Garage | Save & Compare Camper Vans, Parts & Build Notes",
           description:
-            "Free StarryVan Garage App ($0, zero login or spam): compare 27 verified Class B camper vans & 4x4 expedition rigs, pin Method wheels, suspension & 48V lithium kits, save links from any website, share your Builder Notebook, and set user-controlled regional deal alerts.",
+            "Save and compare 27 verified Class B camper vans & 4x4 rigs, pin Method wheels, suspension & lithium power kits, paste links from any website, share your Builder Notebook, and set user-controlled regional deal alerts.",
           canonical: `${ORIGIN}/garage`,
         },
         [
-          "# StarryVan Garage App (Free) — Visual Camper Van & 4x4 Build Board",
+          "# My Van Garage — Visual Camper Van & 4x4 Build Board",
           "",
-          `StarryVan Garage (\`${ORIGIN}/garage\`) is a 100% free ($0), zero-login, installable Progressive Web App (iOS, Android, macOS, Windows) built by ${BUSINESS.name} for comparing ${vans.length} manufacturer-verified Class B camper vans and 4x4 expedition rigs, saving aftermarket wheels, suspension, and lithium power kits, pinning external listings or floorplan links, and sharing a unified Builder & Spouse Brief.`,
+          `My Van Garage (\`${ORIGIN}/garage\`) is a free, zero-login web workspace built right into ${BUSINESS.name} for comparing ${vans.length} manufacturer-verified Class B camper vans and 4x4 expedition rigs, saving aftermarket wheels, suspension, and lithium power kits, pinning external listings or floorplan links, and sharing or emailing one clean board link to yourself, your spouse, or a custom builder.`,
           "",
           "## Core Capabilities",
           "",
@@ -1178,8 +1178,8 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           "",
           "## Frequently Asked Questions",
           "",
-          "### Is the StarryVan Garage App really free, and does it require an account?",
-          "Yes—StarryVan Garage is 100% free ($0) and works immediately in your browser or installed to your iPhone, Android, Mac, or Windows Home Screen without any login wall.",
+          "### How do I find my saved Van Garage again or open it on another device?",
+          "Your saved vans, parts, and notes stay saved right in your browser whenever you visit StarryVan.com—just tap Garage in the top bar, or tap Share / Copy Link or Email Link To Myself to open the exact same board on another phone or computer.",
           "",
           "### Can I pin links, aftermarket wheels, suspension kits, and photos from other websites?",
           "Yes. Paste any public link and StarryVan Garage pulls a visual preview card where you can organize folders and write personal notes for your spouse or builder.",

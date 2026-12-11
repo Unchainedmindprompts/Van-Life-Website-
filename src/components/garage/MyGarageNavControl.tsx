@@ -55,7 +55,7 @@ export default function MyGarageNavControl({
       className="flex items-center justify-between w-full py-3 px-4 bg-basalt border border-white/20 rounded-sm text-left"
     >
       <span className="font-display text-base font-bold tracking-[0.14em] uppercase text-champagne">
-        My Garage App (Free)
+        My Van Garage
       </span>
       <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-xs bg-signal text-chalk">
         {totalSavedCount > 0 ? `${totalSavedCount} Saved` : "Open"}
@@ -65,7 +65,7 @@ export default function MyGarageNavControl({
     <Link
       href="/garage"
       onClick={onNavigate}
-      aria-label="Open My Van Garage App"
+      aria-label="Open My Van Garage"
       className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-display font-bold tracking-[0.13em] uppercase bg-basalt/90 border border-white/22 text-chalk rounded-sm"
     >
       <span>Garage</span>
@@ -83,7 +83,7 @@ export default function MyGarageNavControl({
     <Link
       href="/garage"
       onClick={onNavigate}
-      aria-label="Open My Van Garage App"
+      aria-label="Open My Van Garage"
       className="relative inline-flex items-center gap-1.5 px-3 py-2 text-xs font-display font-bold tracking-[0.14em] uppercase whitespace-nowrap bg-basalt/90 hover:bg-basalt border border-white/22 hover:border-champagne text-chalk rounded-sm transition-colors"
     >
       <span>Garage</span>

@@ -29,7 +29,6 @@ import {
   readGarageStateForAgent,
   writeGarageStateForAgent,
 } from "@/lib/use-buyer-garage";
-import { initGlobalPwaInstallCapture } from "@/lib/pwa-install";
 import { formatVanName, vans } from "@/lib/vans";
 
 export interface WebMcpToolDefinition {
@@ -360,7 +359,7 @@ export default function WebMcpBridge() {
       {
         name: "starryvan_garage_get_board",
         description:
-          "Read the user's current StarryVan Garage App board (saved Class B & 4x4 models, pinned aftermarket wheels/suspension/lithium kits, pinned external links, Builder Notebook, active trip/garage-door rules, and Spouse/Builder Share URL).",
+          "Read the user's current StarryVan Garage board (saved Class B & 4x4 models, pinned aftermarket wheels/suspension/lithium kits, pinned external links, Builder Notebook, active trip/garage-door rules, and Spouse/Builder Share URL).",
         annotations: {
           readOnlyHint: true,
           destructiveHint: false,
@@ -421,7 +420,7 @@ export default function WebMcpBridge() {
       {
         name: "starryvan_garage_add_item",
         description:
-          "Save a camper van / 4x4 model, aftermarket wheels / suspension / lithium power kit (e.g. 'Method 901 wheels', 'Agile RIP kit', 'EcoFlow 15kWh'), or any external web/photo URL + personal note directly into the user's StarryVan Garage App board and run an instant fitment & garage-door clearance check.",
+          "Save a camper van / 4x4 model, aftermarket wheels / suspension / lithium power kit (e.g. 'Method 901 wheels', 'Agile RIP kit', 'EcoFlow 15kWh'), or any external web/photo URL + personal note directly into the user's StarryVan Garage board and run an instant fitment & garage-door clearance check.",
         annotations: {
           readOnlyHint: false,
           destructiveHint: false,
@@ -622,7 +621,13 @@ export default function WebMcpBridge() {
         },
       },
     ]);
-    initGlobalPwaInstallCapture();
+
+    if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((regs) => regs.forEach((r) => r.unregister()))
+        .catch(() => undefined);
+    }
   }, []);
 
   return null;
