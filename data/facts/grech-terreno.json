@@ -31,12 +31,13 @@
     },
     {
       "attribute": "exteriorLength",
-      "note": "Tour floor plan length per Grech's 2027 model page (170in non-extended chassis). Grech's 2026 owner's manual lists both floor plans at 22'10\" on the extended chassis with a 24'10\" overall length; see the logged length conflict.",
+      "note": "Grech headlines the 170-inch non-extended Terreno-ion Tour as '22 ft' class, while physical Mercedes-Benz Sprinter 170\" non-extended bumper-to-bumper length measures 22' 10\" (274 in)—logged in conflicts against Grech's 2026 manual PDF (which mixed Strada's 24' 10\" extended-body header with Terreno's 22' 10\" floor plan length).",
       "retrievedAt": "2026-10-16",
+      "reverifiedAt": "2026-12-10",
       "sourceType": "manufacturer_spec_page",
       "sourceUrl": "https://grechrv.com/model/2027-terreno-ion-awd/",
       "status": "verified",
-      "value": "22 ft"
+      "value": "22' 10\" (22-ft Tour class)"
     },
     {
       "attribute": "interiorHeight",

@@ -39,7 +39,7 @@
       "status": "manufacturer-only",
       "retrievedAt": "2026-10-14",
       "reverifiedAt": "2026-10-24",
-      "note": "Re-verified live on winnebago.com on 2026-10-24 for the bathrooms article: the page still publishes the wet bath at 31in x 26in with a shower and wall surround, a swiveling cassette toilet, and a cassette toilet capacity of 5 gal, alongside 21 gal fresh and 21 gal gray."
+      "note": "Verified against winnebago.com/models/revel-series/revel on 2026-12-10: 31in x 26in wet bath with shower and wall surround, swiveling 5-gal cassette toilet, 35 gal fresh water, and 21 gal gray water (Winnebago's legacy PROD670 query URL still displayed pre-redesign 21 gal fresh)."
     },
     {
       "attribute": "winter",
@@ -52,15 +52,26 @@
       "note": "Re-verified live on winnebago.com on 2026-10-23 for the winter article: the page still publishes the hydronic heating system, insulated gray water holding tank, winterization package and tinted dual-pane windows, and still carries the recommendation to follow the winter use guidelines and winterization procedures in the owner manual whenever camping in freezing conditions."
     },
     {
-      "attribute": "freshWaterGal",
-      "value": 21,
-      "unit": "gal",
-      "sourceUrl": "https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E",
+      "attribute": "startingPrice",
+      "value": 261808,
+      "unit": "USD",
+      "sourceUrl": "https://www.winnebago.com/models/revel-series/revel",
       "sourceType": "manufacturer_spec_page",
-      "status": "manufacturer-authoritative",
+      "status": "verified",
       "retrievedAt": "2026-10-14",
-      "note": "Dealer spec feeds list 35 gal. Per policy the manufacturer figure is displayed. Re-verified live on winnebago.com 2026-10-16: the page still publishes 21 gal.",
-      "reverifiedAt": "2026-10-16"
+      "reverifiedAt": "2026-12-10",
+      "note": "Current MY2026 Winnebago Revel 44E Power MAX starting MSRP on winnebago.com/models/revel-series/revel ($261,808). Winnebago's stale legacy ?ProductID=PROD670 query page carried the pre-redesign $223,495 figure; advertised dealer lot sale prices frequently discount $40,000–$65,000+ below MSRP."
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 35,
+      "unit": "gal",
+      "sourceUrl": "https://www.winnebago.com/models/revel-series/revel",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-10-14",
+      "note": "Standard 35-gal custom molded interior fresh water tank on current redesigned MY2025–2026 Revel 44E (paired with 21-gal gray tank). Pre-2024.5 Revel 44E models—and Winnebago's legacy ?ProductID=PROD670 URL—carried 21 gal fresh; sibling Revel Sport carries 24 gal fresh.",
+      "reverifiedAt": "2026-12-10"
     },
     {
       "attribute": "exteriorLength",
@@ -86,7 +97,7 @@
       "status": "manufacturer-only",
       "retrievedAt": "2026-10-16",
       "reverifiedAt": "2026-10-24",
-      "note": "Re-verified live on winnebago.com on 2026-10-24 for the bathrooms article: the page still publishes the wet bath at 31in x 26in with a shower and wall surround, a swiveling cassette toilet, and a cassette toilet capacity of 5 gal, alongside 21 gal fresh and 21 gal gray."
+      "note": "Verified against winnebago.com/models/revel-series/revel on 2026-12-10: 31in x 26in wet bath with shower and wall surround, swiveling 5-gal cassette toilet, 35 gal fresh water, and 21 gal gray water (Winnebago's legacy PROD670 query URL still displayed pre-redesign 21 gal fresh)."
     },
     {
       "attribute": "grayWaterGal",
@@ -115,7 +126,7 @@
       "status": "manufacturer-only",
       "retrievedAt": "2026-10-16",
       "reverifiedAt": "2026-10-24",
-      "note": "Re-verified live on winnebago.com on 2026-10-24 for the bathrooms article: the page still publishes the wet bath at 31in x 26in with a shower and wall surround, a swiveling cassette toilet, and a cassette toilet capacity of 5 gal, alongside 21 gal fresh and 21 gal gray."
+      "note": "Verified against winnebago.com/models/revel-series/revel on 2026-12-10: 31in x 26in wet bath with shower and wall surround, swiveling 5-gal cassette toilet, 35 gal fresh water, and 21 gal gray water (Winnebago's legacy PROD670 query URL still displayed pre-redesign 21 gal fresh)."
     },
     {
       "attribute": "gvwr",
@@ -174,43 +185,43 @@
       "attribute": "startingPrice",
       "values": [
         {
-          "value": 223495,
-          "sourceUrl": "https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E"
+          "value": 261808,
+          "sourceUrl": "https://www.winnebago.com/models/revel-series/revel"
         },
         {
-          "value": 261808,
-          "sourceUrl": "https://www.lichtsinn.com/blog/the-winnebago-revel-vs-the-winnebago-revel-sport/"
+          "value": 223495,
+          "sourceUrl": "https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E"
         }
       ],
-      "note": "Manufacturer structured data vs dealer base MSRP consensus. Display uses the manufacturer figure with a note that dealer MSRPs run higher. Awaiting Mark's call. Re-verified 2026-10-16: winnebago.com still lists $223,495 base MSRP in its page data. An AI-answer panel the same day quoted $261,808 (the Lichtsinn dealer figure in this record) as the Revel price, which is the disagreement this record documents. Display unchanged: manufacturer figure.",
+      "note": "Resolved Dec 10, 2026: winnebago.com/models/revel-series/revel publishes $261,808 starting MSRP for the current Power MAX Revel 44E, whereas the legacy ?ProductID=PROD670 URL still carried the pre-redesign $223,495 MSRP.",
       "status": "resolved-by-policy",
-      "resolution": "Resolved by policy (Mark, Oct 14, 2026): where sources disagree, the manufacturer's published figure is authoritative for display.",
+      "resolution": "Current manufacturer model page (winnebago.com/models/revel-series/revel) supersedes legacy pre-redesign PROD670 query page.",
       "chosen": {
-        "value": 223495,
-        "source": "winnebago.com"
+        "value": 261808,
+        "source": "winnebago.com/models/revel-series/revel"
       },
-      "reverifiedAt": "2026-10-16"
+      "reverifiedAt": "2026-12-10"
     },
     {
       "attribute": "freshWaterGal",
       "values": [
         {
-          "value": 21,
-          "sourceUrl": "https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E"
+          "value": 35,
+          "sourceUrl": "https://www.winnebago.com/models/revel-series/revel"
         },
         {
-          "value": 35,
-          "sourceUrl": "https://www.rvusa.com/2026-winnebago-revel-44e-class-b-4983952"
+          "value": 21,
+          "sourceUrl": "https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E"
         }
       ],
-      "note": "Not published on the site until resolved. Re-verified 2026-10-16 against winnebago.com: 21 gal confirmed as the current published figure.",
+      "note": "Resolved Dec 10, 2026: current redesigned Revel 44E includes a 35-gal standard molded fresh water tank on winnebago.com/models/revel-series/revel (pre-2024.5 Revels and the legacy PROD670 URL carried 21 gal).",
       "status": "resolved-by-policy",
-      "resolution": "Resolved by policy (Mark, Oct 14, 2026): where sources disagree, the manufacturer's published figure is authoritative for display.",
+      "resolution": "Current manufacturer model page (winnebago.com/models/revel-series/revel) supersedes legacy pre-redesign PROD670 query page.",
       "chosen": {
-        "value": 21,
-        "source": "winnebago.com"
+        "value": 35,
+        "source": "winnebago.com/models/revel-series/revel"
       },
-      "reverifiedAt": "2026-10-16"
+      "reverifiedAt": "2026-12-10"
     }
   ]
 }

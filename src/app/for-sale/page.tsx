@@ -50,12 +50,12 @@ interface ChallengerHighlight {
 const CHALLENGER_HIGHLIGHTS: ChallengerHighlight[] = [
   {
     badge: "Sprinter 144 AWD · Remote Work Powerhouse",
-    title: "Remote Vans Friday ($194,900 Direct) vs. Winnebago Revel ($223,495)",
+    title: "Remote Vans Friday ($194,900 Direct) vs. Winnebago Revel ($261,808 MSRP)",
     modelId: "remote-vans-friday",
     priceLabel: "$194,900 Direct",
     compareHref: "/compare?vans=remote-vans-friday,winnebago-revel",
     compareLabel: "Compare Friday vs. Revel",
-    body: "Packs a standard 16.8 kWh 51V Lithionics battery, 48V 100A second alternator, 30 gal fresh water, and factory Starlink Mini at $28,595 below the Revel's published base MSRP.",
+    body: "Packs a standard 16.8 kWh 51V Lithionics battery, 48V 100A second alternator, 30 gal fresh water, and factory Starlink Mini at $66,908 below the Revel's published $261,808 base MSRP.",
   },
   {
     badge: "Sprinter 144 AWD · Four-Season Overland Benchmark",

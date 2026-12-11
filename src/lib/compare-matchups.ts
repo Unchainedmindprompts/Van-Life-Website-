@@ -58,14 +58,14 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
     shortLabel: "Winnebago Revel vs. Storyteller MODE",
     eyebrow: "Sprinter 144 AWD Class B Benchmark",
     verdictSummary:
-      "Both sit on the 144-inch Mercedes-Benz Sprinter 2500 AWD diesel chassis with 8.4 kWh of lithium power, but they split sharply on price, water, and bathroom architecture: the Storyteller Classic MODE OG starts $31,289 lower ($192,206+ vs. $223,495+) and carries nearly double the fresh water (37 gal vs. 21 gal), while the Winnebago Revel gives you a permanent hard-walled wet bath/gear closet instead of Storyteller's fold-away Halo shower curtain.",
+      "Both sit on the 144-inch Mercedes-Benz Sprinter 2500 AWD diesel chassis with 8.4 kWh of lithium power, but they split sharply on pricing model, water capacity, and bathroom architecture: the Storyteller Classic MODE OG starts $69,602 below Revel's published base MSRP ($192,206 See-Through vs. $261,808 MSRP, before Winnebago dealer discounts) and edges fresh water at 37 gal vs. 35 gal, while the Winnebago Revel gives you a permanent hard-walled wet bath/gear closet instead of Storyteller's fold-away Halo shower curtain.",
     chooseLeftWhen: [
       "You want a permanent, hard-walled enclosed wet bath and gear closet rather than a fold-out Halo curtain shower.",
-      "You want Winnebago's nationwide factory dealer service network and Power Lift Bed over a rear garage.",
-      "21 gallons of fresh water is sufficient for your 2-to-4-day off-grid loops between fills.",
+      "You want Winnebago's nationwide factory dealer service network, Power Lift Bed over a rear garage, and 35-gallon internal fresh tank.",
+      "You are negotiating a steep dealer lot discount off Winnebago's $261,808 MSRP.",
     ],
     chooseRightWhen: [
-      "You want 37 gallons of fresh water (+16 gal / 76% more than Revel) and a $31,289 lower published starting price.",
+      "You want transparent $192,206 See-Through pricing ($69,602 below Revel's base MSRP) and 37 gallons of in-cabin fresh water.",
       "You prefer an open cabin sightline with the fold-away Halo interior shower and portable cassette toilet.",
       "You need secondary GrooveLounge seating and sleeping flexibility for up to 3–4 travelers.",
     ],
@@ -78,9 +78,9 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
     shortLabel: "Winnebago EKKO 22A vs. Winnebago Revel",
     eyebrow: "AWD Class C Crossover vs. Sprinter AWD Class B",
     verdictSummary:
-      "Cross-shopping Winnebago's own AWD icons reveals why the compact 4x4 Class C crossover segment exploded: the Ford Transit AWD-based EKKO 22A actually starts $7,944 below the Sprinter AWD Revel ($215,551+ vs. $223,495+) while delivering more than double the fresh water (50 gal vs. 21 gal), a pivoting-wall dry/wet bath, twin beds, and a heated pass-through gear garage—at the cost of an 86.5-inch-wide, 23-foot composite body.",
+      "Cross-shopping Winnebago's own AWD icons reveals why the compact 4x4 Class C crossover segment exploded: the Ford Transit AWD-based EKKO 22A starts $46,257 below the Sprinter AWD Revel's published base MSRP ($215,551+ vs. $261,808+) while adding 15 more gallons of fresh water (50 gal vs. 35 gal) and more than double the gray tank (51 gal vs. 21 gal), a pivoting-wall dry/wet bath, twin beds, and a heated pass-through gear garage—at the cost of an 86.5-inch-wide, 23-foot composite body.",
     chooseLeftWhen: [
-      "You want 50 gallons of fresh water (+29 gal over Revel), a pivoting-wall dry toilet/vanity separate from the shower, and a heated rear bike garage.",
+      "You want 50 gal fresh / 51 gal gray water (vs. Revel's 35 gal fresh / 21 gal gray), a pivoting-wall dry toilet/vanity separate from the shower, and a heated rear bike garage.",
       "You prefer Ford's twin-turbo 3.5L EcoBoost V6 AWD service network and an 11,000-lb GVWR cutaway chassis.",
       "You have 12-foot RV shop clearance (10' 6\" exterior height) and don't mind an 86.5-inch-wide composite box.",
     ],
@@ -156,9 +156,9 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
     rightId: "remote-vans-oasis",
     category: "class-b-van",
     shortLabel: "Winnebago Revel vs. Remote Vans Oasis",
-    eyebrow: "$224K Sprinter 144 AWD Head-to-Head",
+    eyebrow: "Sprinter 144 AWD Direct vs. Factory MSRP",
     verdictSummary:
-      "Separated by just $1,405 at starting price ($223,495+ Winnebago Revel vs. $224,900 Remote Vans Oasis Series), this matchup highlights factory RV dealership scale vs. modern 51V direct-price engineering. For nearly the exact same money on the same Sprinter 144 AWD chassis, Remote Vans doubles the lithium bank (16.8 kWh 51V Lithionics vs. 8.4 kWh), adds 9 gallons of fresh water (30 gal vs. 21 gal), and includes Van Compass Stage 4.3 suspension + Starlink standard—while Revel counters with a permanent hard-walled wet bath.",
+      "Comparing the $261,808 MSRP Winnebago Revel 44E against the $224,900 Manufacturer-Direct Remote Vans Oasis Series highlights traditional RV dealer MSRP vs. modern 51V direct-price engineering. Starting $36,908 below Revel's published MSRP on the same Sprinter 144 AWD chassis, Remote Vans doubles the lithium bank (16.8 kWh 51V Lithionics vs. 8.4 kWh) and includes Van Compass Stage 4.3 suspension, ARB air, and Starlink standard—while Revel counters with a permanent hard-walled wet bath, a 35-gallon fresh tank (vs. 30 gal), and deep dealer lot discounting.",
     chooseLeftWhen: [
       "A permanent hard-walled enclosed wet bath and gear closet is non-negotiable (Oasis uses a Recirculating CyberShower / stowable setup).",
       "You want local Winnebago RV dealer trade-in and service proximity near home.",

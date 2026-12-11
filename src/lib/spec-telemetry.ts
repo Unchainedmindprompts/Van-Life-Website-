@@ -74,9 +74,9 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
   "winnebago-revel": {
     batteryKwh: 8.4,
     batteryShort: "8.4 kWh Power MAX",
-    freshGal: 21,
-    freshShort: "21 gal",
-    priceUsd: 223495,
+    freshGal: 35,
+    freshShort: "35 gal",
+    priceUsd: 261808,
     garageShort: "19' 7\" L × 10' 0\" H",
   },
   "coachmen-galleria": {
@@ -93,7 +93,7 @@ const VERIFIED_TELEMETRY_MAP: Record<string, VerifiedVanTelemetry> = {
     freshGal: 26,
     freshShort: "26 gal",
     priceUsd: 290400,
-    garageShort: "22' 0\" L × 10' 1\" H",
+    garageShort: "22' 10\" L × 10' 1\" H",
   },
   "airstream-interstate-24glx": {
     batteryKwh: 10.3,

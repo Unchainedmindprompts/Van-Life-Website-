@@ -11,13 +11,13 @@
     },
     {
       "attribute": "drivetrain",
-      "note": "An earlier version of this ledger carried a 280 hp figure sourced from Thor's model page on October 14, 2026. Thor's current Tellaro pages state no horsepower figure, so the claim was dropped rather than carried unverified; the sister Sequence ledger omits it on the same basis.",
+      "note": "Normalized to Ram's MY2022+ ProMaster 3.6L Pentastar V6 + TorqueFlite 9-speed automatic OEM rating (276 hp / 250 lb-ft); some RV builder brochures still reprint the older 6-speed ProMaster 280 hp / 260 lb-ft figure.",
       "retrievedAt": "2026-10-14",
-      "reverifiedAt": "2026-12-02",
+      "reverifiedAt": "2026-12-10",
       "sourceType": "manufacturer_spec_page",
       "sourceUrl": "https://www.thormotorcoach.com/tellaro/floor-plans/20y",
       "status": "manufacturer-only",
-      "value": "FWD · 3.6L Pentastar V6 gasoline (280 hp / 260 lb-ft), 9-speed automatic"
+      "value": "FWD · 3.6L Pentastar V6 gasoline (276 hp / 250 lb-ft), 9-speed automatic"
     },
     {
       "attribute": "startingPrice",

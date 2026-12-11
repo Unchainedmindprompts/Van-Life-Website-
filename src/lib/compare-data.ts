@@ -53,7 +53,7 @@ export interface ComparePreset {
 export const COMPARE_PRESETS: ComparePreset[] = [
   {
     id: "crossover-vs-van-benchmark",
-    label: "Crossover vs. Van: EKKO 22A ($215.6k) vs. AEONrv ($229.5k) vs. Revel ($223.5k)",
+    label: "Crossover vs. Van: EKKO 22A ($215.6k) vs. AEONrv ($229.5k) vs. Revel ($261.8k)",
     shortLabel: "EKKO 22A vs. AEONrv vs. Revel",
     sub: "AWD Class C Crossovers vs. Class B Benchmark",
     category: "crossover-truck",
@@ -124,9 +124,9 @@ export const COMPARE_PRESETS: ComparePreset[] = [
   },
   {
     id: "oasis-vs-revel",
-    label: "$225k AWD Showdown: Oasis ($224.9k) vs. Revel ($223.5k)",
+    label: "Sprinter AWD Showdown: Oasis ($224.9k Direct) vs. Revel ($261.8k MSRP)",
     shortLabel: "Oasis vs. Revel",
-    sub: "$225k Sprinter AWD Showdown",
+    sub: "Direct-Price vs. Factory MSRP",
     category: "class-b-van",
     vans: ["remote-vans-oasis", "winnebago-revel"],
   },

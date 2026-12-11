@@ -443,7 +443,7 @@ export function calculateOffGridPowerPlan(
           },
           {
             slug: "winnebago-revel",
-            label: "Winnebago Revel ($223,495)",
+            label: "Winnebago Revel ($261,808 MSRP)",
             kwhNote: "8.4 kWh Power MAX + EcoFlow hub",
           },
         ];

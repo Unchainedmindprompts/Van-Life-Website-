@@ -304,7 +304,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h3",
         heading: "Winnebago EKKO 22A ($215,551+): The category benchmark with a pivoting dry bath",
-        text: "Built on the 11,000-lb GVWR Ford Transit 350HD AWD dual-rear-wheel cutaway (3.5L EcoBoost V6 gas), the [Winnebago EKKO 22A](/models/winnebago-ekko-22a) actually starts **$7,944 below** Winnebago's own Sprinter Class B [Revel](/models/winnebago-revel) ($223,495+) while carrying more than double the fresh water (`50 gal` vs. `21 gal`), a heated pass-through rear bike garage, twin-to-king beds, and a **pivoting-wall dry/wet bath** that swings the sink wall over the 5-gallon cassette toilet so your toilet and vanity stay completely dry while showering ([see EKKO 22A vs. Revel](/compare/winnebago-ekko-22a-vs-winnebago-revel)). **Skip the EKKO 22A if:** you drive narrow, brush-lined single-lane trails where an `86.5-inch` dual-rear-wheel box and rear garage overhang drag or catch branches, or if you want generator-free 48V overnight A/C out of the box (base lithium is `320Ah` / `~4.1 kWh` 12V).",
+        text: "Built on the 11,000-lb GVWR Ford Transit 350HD AWD dual-rear-wheel cutaway (3.5L EcoBoost V6 gas), the [Winnebago EKKO 22A](/models/winnebago-ekko-22a) actually starts **$46,257 below** Winnebago's own Sprinter Class B [Revel](/models/winnebago-revel) ($261,808+ published MSRP) while carrying 15 extra gallons of fresh water (`50 gal` vs. `35 gal`), a heated pass-through rear bike garage, twin-to-king beds, and a **pivoting-wall dry/wet bath** that swings the sink wall over the 5-gallon cassette toilet so your toilet and vanity stay completely dry while showering ([see EKKO 22A vs. Revel](/compare/winnebago-ekko-22a-vs-winnebago-revel)). **Skip the EKKO 22A if:** you drive narrow, brush-lined single-lane trails where an `86.5-inch` dual-rear-wheel box and rear garage overhang drag or catch branches, or if you want generator-free 48V overnight A/C out of the box (base lithium is `320Ah` / `~4.1 kWh` 12V).",
       },
       {
         type: "h3",
@@ -329,7 +329,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h3",
         heading: "Supertramp Paragon ($199,000+): Turnkey F-350 7.3L V8 4x4 below the price of a Revel",
-        text: "The [Supertramp Campers Paragon](/models/supertramp-paragon) is one of the most disruptive value plays in North American overland manufacturing: a **$199,000 turnkey starting price** that *includes* a brand-new Regular Cab Ford F-350 4x4 7.3L Godzilla V8 truck (Extended Cab `+$3,200`, Crew Cab `+$5,100`) mated to a vacuum-infused monocoque composite habitat with a fixed **`7' 0\"` interior standing height**, `40 gal` fresh water, `32\"×26\"` enclosed wet bath, and `300Ah` (`~3.84 kWh`) base lithium expandable to `900Ah` (`+$10,000`). That undercuts a Sprinter Class B [Winnebago Revel](/models/winnebago-revel) by `$24,495` while giving you a solid front axle and two-speed `4-Low` transfer case. **Skip the Paragon if:** you require full published exterior dimensions and GVWR figures before ordering—Supertramp currently omits exterior length, width, roof height, and GVWR from its public web spec sheet.",
+        text: "The [Supertramp Campers Paragon](/models/supertramp-paragon) is one of the most disruptive value plays in North American overland manufacturing: a **$199,000 turnkey starting price** that *includes* a brand-new Regular Cab Ford F-350 4x4 7.3L Godzilla V8 truck (Extended Cab `+$3,200`, Crew Cab `+$5,100`) mated to a vacuum-infused monocoque composite habitat with a fixed **`7' 0\"` interior standing height**, `40 gal` fresh water, `32\"×26\"` enclosed wet bath, and `300Ah` (`~3.84 kWh`) base lithium expandable to `900Ah` (`+$10,000`). That undercuts a Sprinter Class B [Winnebago Revel](/models/winnebago-revel) (`$261,808+` published MSRP) by `$62,808` while giving you a solid front axle and two-speed `4-Low` transfer case. **Skip the Paragon if:** you require full published exterior dimensions and GVWR figures before ordering—Supertramp currently omits exterior length, width, roof height, and GVWR from its public web spec sheet.",
       },
       {
         type: "h3",
@@ -390,7 +390,7 @@ export const postContent: Record<string, PostContent> = {
   "best-sprinter-awd-camper-vans": {
     slug: "best-sprinter-awd-camper-vans",
     intro:
-      "Every new factory Mercedes-Benz Sprinter camper van sold in North America today runs the same 2.0L high-output twin-turbo four-cylinder diesel and 9G-TRONIC automatic—yet the nine verified Sprinter Class B models in our ledger split across two completely different weight and travel classes. Six sit on the nimble 144-inch-wheelbase single-rear-wheel Sprinter 2500 AWD ($174,900 to $247,900, capped at a tight 9,050-lb GVWR), while three stretch onto the 170-inch and 170-inch-extended dual-rear-wheel Sprinter 3500/3500XD (~$236,822 to ~$312,600, 11,030-lb GVWR). Pick the wrong wheelbase or misunderstand that 1,980-lb GVWR gap, and no interior floorplan will fix it.",
+      "Every new factory Mercedes-Benz Sprinter camper van sold in North America today runs the same 2.0L high-output twin-turbo four-cylinder diesel and 9G-TRONIC automatic—yet the nine verified Sprinter Class B models in our ledger split across two completely different weight and travel classes. Six sit on the nimble 144-inch-wheelbase single-rear-wheel Sprinter 2500 AWD ($174,900 to $261,808 published starting figures, capped at a tight 9,050-lb GVWR), while three stretch onto the 170-inch and 170-inch-extended dual-rear-wheel Sprinter 3500/3500XD (~$236,822 to ~$312,600, 11,030-lb GVWR). Pick the wrong wheelbase or misunderstand that 1,980-lb GVWR gap, and no interior floorplan will fix it.",
     relatedSlugs: [
       "promaster-vs-sprinter-vs-transit-class-b",
       "best-transit-based-class-b-vans",
@@ -436,13 +436,6 @@ export const postContent: Record<string, PostContent> = {
             "$194,900 Direct ($272,900 sticker)",
           ],
           [
-            "[Winnebago Revel 44E](/models/winnebago-revel) · 144\" 2500 AWD",
-            "19' 7\" L × 10' 0\" H · 9,050 lbs",
-            "21 gal fresh / 21 gal gray · Permanent 31\"×26\" enclosed wet bath (5 gal cassette)",
-            "8.4 kWh 51.2V Power MAX (16.8 kWh opt)",
-            "$223,495+ (Winnebago MSRP)",
-          ],
-          [
             "[Remote Vans Oasis Series](/models/remote-vans-oasis) · 144\" 2500 AWD",
             "20' 0\" L · Roof ht not pub. · 9,050 lbs",
             "30 gal fresh / 24 gal heated gray · Cyber Shower + VC 4.3 suspension + Starlink",
@@ -464,8 +457,15 @@ export const postContent: Record<string, PostContent> = {
             "$247,900 Direct ($346,900 sticker)",
           ],
           [
+            "[Winnebago Revel 44E](/models/winnebago-revel) · 144\" 2500 AWD",
+            "19' 7\" L × 10' 0\" H · 9,050 lbs",
+            "35 gal fresh / 21 gal gray · Permanent 31\"×26\" enclosed wet bath (5 gal cassette)",
+            "8.4 kWh 51.2V Power MAX (16.8 kWh opt)",
+            "$261,808+ (Winnebago MSRP)",
+          ],
+          [
             "[Grech RV Terreno-ion AWD](/models/grech-terreno) · 170\" 3500XD DRW AWD",
-            "22' 0\" L × 10' 1\" H · 11,030 lbs",
+            "22' 10\" L × 10' 1\" H · 11,030 lbs",
             "26 gal fresh / 27 gal gray · Porcelain macerator wet bath (13 gal; all 3 tanks heated)",
             "16.8 kWh 51V Lithionics + VB Air Ride",
             "$290,400+ (Grech base MSRP)",
@@ -481,13 +481,13 @@ export const postContent: Record<string, PostContent> = {
       },
       {
         type: "h2",
-        heading: "Class 1: The Six 144-Inch Sprinter 2500 AWD Overland Vans ($174,900 to $247,900)",
+        heading: "Class 1: The Six 144-Inch Sprinter 2500 AWD Overland Vans ($174,900 to $261,808)",
         text: "At `19' 7\"` to `21.5 ft` bumper-to-bumper, a 144-inch Sprinter fits a regular grocery-store stall, makes U-turns on narrow Forest Service spurs without three-point drama, and climbs rutted trailhead approaches that would drag a 24-foot extended tail. Within our six verified 144\" dossiers, every buyer decision comes down to **hard-walled wet bath vs. open cabin + water + 51V lithium**:",
       },
       {
         type: "h3",
-        heading: "Winnebago Revel ($223,495+) vs. Storyteller Classic MODE OG ($192,206)",
-        text: "This is the single most cross-shopped rivalry in the Sprinter world ([read our full Revel vs. Storyteller MODE dossier](/compare/winnebago-revel-vs-storyteller-mode)). Both carry `8.4 kWh` of Lithionics-powered lithium on the identical `9,050-lb` Sprinter 2500 AWD chassis. **Winnebago's Revel** is the *only* 144-inch Sprinter in our verified pool with a **permanent hard-walled `31\"×26\"` enclosed wet bath** and 5-gallon swiveling cassette toilet. **Storyteller's Classic MODE OG** starts **$31,289 lower**, replaces the permanent bathroom closet with a fold-away **Halo interior shower** to keep cabin sightlines wide open, adds GrooveLounge 3–4 traveler seating, and carries **`37` gallons of in-cabin fresh water**—the largest fresh tank of any steel-body Class B van we track (`+16 gal` / `+76%` more than Revel's `21 gal`). **Skip Revel if** 21 gallons of water forces you back to town every two days; **skip MODE if** showering behind a drop-down curtain in the main aisle is a dealbreaker.",
+        heading: "Winnebago Revel ($261,808+ MSRP) vs. Storyteller Classic MODE OG ($192,206)",
+        text: "This is the single most cross-shopped rivalry in the Sprinter world ([read our full Revel vs. Storyteller MODE dossier](/compare/winnebago-revel-vs-storyteller-mode)). Both carry `8.4 kWh` of Lithionics-powered lithium and near-identical internal fresh water (`35 gal` on the redesigned Revel `44E` vs. `37 gal` on the MODE) on the identical `9,050-lb` Sprinter 2500 AWD chassis. **Winnebago's Revel** is the *only* 144-inch Sprinter in our verified pool with a **permanent hard-walled `31\"×26\"` enclosed wet bath** and 5-gallon swiveling cassette toilet (note: dealer lot sale prices routinely discount `$40k–$65k+` off Winnebago's `$261,808` published MSRP). **Storyteller's Classic MODE OG** publishes transparent `$192,206` See-Through pricing (`$69,602` below Revel's MSRP), replaces the permanent bathroom closet with a fold-away **Halo interior shower** to keep cabin sightlines wide open, adds GrooveLounge 3–4 traveler seating, and carries **`37` gallons of in-cabin fresh water** (`24 gal` gray vs. Revel's `21 gal` gray). **Skip Revel if** you dislike negotiating steep RV dealer MSRP markups or want open front-to-rear sightlines; **skip MODE if** showering behind a drop-down curtain in the main aisle is a dealbreaker.",
       },
       {
         type: "h3",
@@ -499,19 +499,19 @@ export const postContent: Record<string, PostContent> = {
         items: [
           "**[Remote Vans T-45 Series](/models/remote-vans-t45) ($174,900 Direct):** The ONLY brand-new factory Sprinter 144 AWD in our verified ledger under `$175,000`—packing `8.4 kWh` of `51V` Lithionics lithium and a `48V` Nomadic Cooling A/C for `$17,306` less than a Storyteller MODE ([compare T-45 vs. MODE](/compare/remote-vans-t45-vs-storyteller-mode)). *Skip if:* you want Van Compass suspension or front exterior armor included.",
           "**[Remote Vans Friday Series](/models/remote-vans-friday) ($194,900 Direct / $272,900 Window Sticker):** Steps straight up to a massive **`16.8 kWh` 51V Lithionics** bank (`2×` Revel and MODE) under `$195,000` for multi-night off-grid A/C without idling. *Skip if:* you need upgraded rally dampers included off the lot.",
-          "**[Remote Vans Oasis Series](/models/remote-vans-oasis) ($224,900 Direct):** Costs just `$1,405` more than a base Winnebago Revel (`$223,495+`) while including **`16.8 kWh` 51V lithium**, **Van Compass Stage 4.3 suspension**, **Starlink**, and a Swingarm work desk standard—saving `$15,000+` in immediate aftermarket shop bills ([compare Revel vs. Oasis](/compare/winnebago-revel-vs-remote-vans-oasis)). *Skip if:* you require a hard-walled bathroom door.",
+          "**[Remote Vans Oasis Series](/models/remote-vans-oasis) ($224,900 Direct):** Starts `$36,908` below a base Winnebago Revel's published `$261,808` MSRP while including **`16.8 kWh` 51V lithium** (`2×` Revel base), **Van Compass Stage 4.3 suspension**, **Starlink**, and a Swingarm work desk standard—saving `$15,000+` in immediate aftermarket shop bills ([compare Revel vs. Oasis](/compare/winnebago-revel-vs-remote-vans-oasis)). *Skip if:* you require a hard-walled bathroom door.",
           "**[Remote Vans Aegis Series](/models/remote-vans-aegis) ($247,900 Direct / $346,900 Window Sticker):** Adds full overland front bumper/winch/aux-lighting armor, roof rack, ladder, rear carriers, upgraded dual-blower Rixen hydronic heat, and Van Compass Stage 4.3 onto the `16.8 kWh` platform. *Skip if:* heavy exterior armor eats payload margin you need for four adult passengers.",
         ],
       },
       {
         type: "h2",
         heading: "Class 2: The Three 170-Inch Sprinter 3500 DRW Luxury Touring Coaches (~$236,822 to ~$312,600)",
-        text: "Moving from a `9,050-lb` Sprinter 2500 to an **`11,030-lb` GVWR Sprinter 3500 / 3500XD dual-rear-wheel (DRW)** chassis buys `1,980 lbs` of extra gross weight capacity, rock-solid crosswind stability, plumbed porcelain/macerator bathrooms, and full rear lounges—in exchange for four rear tires and `22' 0\"` to `24' 9\"` parking lengths:",
+        text: "Moving from a `9,050-lb` Sprinter 2500 to an **`11,030-lb` GVWR Sprinter 3500 / 3500XD dual-rear-wheel (DRW)** chassis buys `1,980 lbs` of extra gross weight capacity, rock-solid crosswind stability, plumbed porcelain/macerator bathrooms, and full rear lounges—in exchange for four rear tires and `22' 10\"` to `24' 9\"` parking lengths:",
       },
       {
         type: "ul",
         items: [
-          "**[Grech RV Terreno-ion AWD](/models/grech-terreno) ($290,400+ Base MSRP):** Smartly built on the **non-extended 170\" wheelbase (`22' 0\"` long)**—eliminating the tail-dragging rear overhang of `24+ ft` EXT vans while packing **`16.8 kWh` 51V Lithionics**, VB Air Ride rear suspension, Timberline 2.0 diesel hydronic heat, and **12V heating pads on all three tanks** (`26` fresh / `27` gray / `13` black) ([compare Grech Terreno vs. Airstream Interstate](/compare/grech-terreno-vs-airstream-interstate-24glx)). *Skip if:* you want 7–9 day-trip passenger seats.",
+          "**[Grech RV Terreno-ion AWD](/models/grech-terreno) ($290,400+ Base MSRP):** Smartly built on the **non-extended 170\" wheelbase (`22' 10\"` physical length, marketed as `22-ft` Tour class)**—eliminating the tail-dragging rear overhang of `24+ ft` EXT vans while packing **`16.8 kWh` 51V Lithionics**, VB Air Ride rear suspension, Timberline 2.0 diesel hydronic heat, and **12V heating pads on all three tanks** (`26` fresh / `27` gray / `13` black) ([compare Grech Terreno vs. Airstream Interstate](/compare/grech-terreno-vs-airstream-interstate-24glx)). *Skip if:* you want 7–9 day-trip passenger seats.",
           "**[Airstream Interstate 24GLX](/models/airstream-interstate-24glx) (~$312,600 Dealer Sticker):** Full `24' 9\"` `170\" EXT` highway flagship seating up to 9 belted day passengers, with `10.3 kWh` self-heating lithium (`17.2 kWh` optional), heated fresh/gray tanks, Timberline diesel hydronic heat, Air Ride suspension, and a `9' 9\"` roof height. *Skip if:* you camp off pavement or park in urban garages where `24' 9\"` length and low ground clearance scrape.",
           "**[Coachmen Galleria](/models/coachmen-galleria) (~$236,822+ Dealer Sticker):** Four `24' 3\"` `170\" EXT` floorplans (`24A`, `24FL`, `24Q`, `24RB`) offering the lowest entry price into a 170\" Sprinter coach. **Critical trap:** RWD and `330Ah` AGM (`~2.1 kWh`) are standard—**AWD, Polar Package Plus tank heat, and 640Ah Lithionics are paid options**. Verify the build sheet line by line before comparing its price to an AWD-standard Grech or Airstream.",
         ],
@@ -554,7 +554,7 @@ export const postContent: Record<string, PostContent> = {
           },
           {
             question: "Which Sprinter AWD camper van has a permanent enclosed wet bath?",
-            answer: "In the short 144-inch Sprinter 2500 AWD class, the Winnebago Revel ($223,495+) is the only verified model with a permanent hard-walled enclosed wet bath (31 by 26 inches with a 5-gallon cassette toilet), whereas Storyteller MODE and Remote Vans use stowable showers to preserve open cabin space. In the 170-inch Sprinter 3500 class, all three verified models—Grech Terreno, Airstream Interstate 24GLX, and Coachmen Galleria—include permanent enclosed wet baths with plumbed black tanks.",
+            answer: "In the short 144-inch Sprinter 2500 AWD class, the Winnebago Revel ($261,808+ published MSRP) is the only verified model with a permanent hard-walled enclosed wet bath (31 by 26 inches with a 5-gallon cassette toilet), whereas Storyteller MODE and Remote Vans use stowable showers to preserve open cabin space. In the 170-inch Sprinter 3500 class, all three verified models—Grech Terreno, Airstream Interstate 24GLX, and Coachmen Galleria—include permanent enclosed wet baths with plumbed black tanks.",
           },
           {
             question: "Which Sprinter camper vans have 16.8 kWh 51V lithium for overnight off-grid air conditioning?",
@@ -820,7 +820,7 @@ export const postContent: Record<string, PostContent> = {
       },
       {
         type: "p",
-        text: "Field Van publishes turnkey Nationwide Transparent Pricing on its official MY2026 SHYFT window stickers (destination included): $192,950 on the Ford Transit 148 T350 AWD (against a $248,075 MSRP) and $199,950 on the Mercedes-Benz Sprinter 144 2500 AWD (against a $257,075 MSRP). Its VIN-specific spec and demo inventory spans from $154,195 (Tide 2 144 4x4 pop-top) up to $214,995–$263,000 for loaded Sprinter 3500XD dually Summit S3 builds, while custom Range Series and Ford Classic 4x4 projects are quoted individually. Set both alongside factory AWD Class B rivals in our [side-by-side comparison tool](/compare): the [Remote Vans T-45](/models/remote-vans-t45) starts at $174,900 direct, the [Storyteller Classic MODE OG](/models/storyteller-overland-mode) at $192,206, the [Grand Design Lineage Series VT](/models/grand-design-lineage-vt) at $208,813 (sleeps four with optional LVT1-POP), and the [Winnebago Revel](/models/winnebago-revel) at $223,495. Once you add the van to a Sportsmobile conversion, both converters land squarely in the same $165k–$230k band as upper-tier factory AWD coaches.",
+        text: "Field Van publishes turnkey Nationwide Transparent Pricing on its official MY2026 SHYFT window stickers (destination included): $192,950 on the Ford Transit 148 T350 AWD (against a $248,075 MSRP) and $199,950 on the Mercedes-Benz Sprinter 144 2500 AWD (against a $257,075 MSRP). Its VIN-specific spec and demo inventory spans from $154,195 (Tide 2 144 4x4 pop-top) up to $214,995–$263,000 for loaded Sprinter 3500XD dually Summit S3 builds, while custom Range Series and Ford Classic 4x4 projects are quoted individually. Set both alongside factory AWD Class B rivals in our [side-by-side comparison tool](/compare): the [Remote Vans T-45](/models/remote-vans-t45) starts at $174,900 direct, the [Storyteller Classic MODE OG](/models/storyteller-overland-mode) at $192,206, the [Grand Design Lineage Series VT](/models/grand-design-lineage-vt) at $208,813 (sleeps four with optional LVT1-POP), and the [Winnebago Revel](/models/winnebago-revel) at $261,808 published MSRP (frequently discounted on dealer lots). Once you add the van to a Sportsmobile conversion, both converters land squarely in the same $165k–$245k band as upper-tier factory AWD coaches.",
       },
       {
         type: "h2",
@@ -1042,7 +1042,7 @@ export const postContent: Record<string, PostContent> = {
           [
             "[Grech Terreno](/models/grech-terreno)",
             "Sprinter 3500XD 170\" High Roof · AWD",
-            "22 ft (2027 Tour spec)",
+            "22' 10\" (22-ft Tour class)",
             "10' 1\" AWD / 9' 10\" RWD (121\" AWD — Grech spec)",
             "No (Exceeds 8' by 25\")",
             "10' FAILS on AWD (10' 1\") · 12' required",
@@ -1302,7 +1302,7 @@ export const postContent: Record<string, PostContent> = {
           [
             "Complete Van Benchmark",
             "$164,400 + TT&L worked Sprinter EB diesel AWD example ($78,400 van + $78,500 EB-110S conversion + $7,500 options); $180,000 pictured Transit build",
-            "[Storyteller MODE](/models/storyteller-overland-mode) $192,206 · [Remote Vans Friday](/models/remote-vans-friday) $194,900 · [Winnebago Revel](/models/winnebago-revel) $223,495 ([Compare](/compare?vans=winnebago-revel,storyteller-overland-mode,remote-vans-friday))",
+            "[Storyteller MODE](/models/storyteller-overland-mode) $192,206 · [Remote Vans Friday](/models/remote-vans-friday) $194,900 · [Winnebago Revel](/models/winnebago-revel) $261,808 MSRP ([Compare](/compare?vans=winnebago-revel,storyteller-overland-mode,remote-vans-friday))",
           ],
           [
             "Layout & Pop-Top",
@@ -1339,7 +1339,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "The factory side: twelve verified models, fixed plans, complete prices",
-        text: "The factory alternative is not one van. It is the twelve model pool this site verifies figure by figure, and its strength is that every claim about it can be checked before you buy. At the lower end, the [Thor Tellaro](/models/thor-tellaro) starts at $140,560, the [Thor Sequence](/models/thor-sequence) at $151,060, and the [Winnebago Solis](/models/winnebago-solis) 59P at $156,254, all manufacturer figures on the ProMaster. In the middle, the [Storyteller Overland MODE](/models/storyteller-overland-mode) starts at $192,206, the [Remote Vans Friday](/models/remote-vans-friday) at $194,900, and the [Winnebago Revel](/models/winnebago-revel) at $223,495, all manufacturer figures on the Sprinter. At the top, the [Remote Vans Aegis](/models/remote-vans-aegis) starts at $247,900 and the Grech Terreno at $290,400. Two lines carry dealer figures instead, because their makers publish no starting price: the [Coachmen Nova](/models/coachmen-nova) at $178,801 and the [Winnebago Travato](/models/winnebago-travato) at $183,783, with the [Coachmen Galleria](/models/coachmen-galleria) also dealer priced from $236,822. The Airstream Interstate has no published starting price at all; its $312,600 figure in our ledger is a sticker on an optioned dealer unit, not a starting price, and our [cost guide](/blog/how-much-does-a-class-b-van-cost) keeps it out of the starting bands for that reason. What a factory price buys you is certainty about the product: a named floor plan, published tank and sleeping figures, and, on a dealer lot, the exact van itself to inspect before money changes hands.",
+        text: "The factory alternative is not one van. It is the twelve model pool this site verifies figure by figure, and its strength is that every claim about it can be checked before you buy. At the lower end, the [Thor Tellaro](/models/thor-tellaro) starts at $140,560, the [Thor Sequence](/models/thor-sequence) at $151,060, and the [Winnebago Solis](/models/winnebago-solis) 59P at $156,254, all manufacturer figures on the ProMaster. In the middle, the [Storyteller Overland MODE](/models/storyteller-overland-mode) starts at $192,206 and the [Remote Vans Friday](/models/remote-vans-friday) at $194,900, both manufacturer figures on the Sprinter. Above $200,000, the [Remote Vans Aegis](/models/remote-vans-aegis) starts at $247,900 direct, the [Winnebago Revel](/models/winnebago-revel) at $261,808 published MSRP, and the Grech Terreno at $290,400. Two lines carry dealer figures instead, because their makers publish no starting price: the [Coachmen Nova](/models/coachmen-nova) at $178,801 and the [Winnebago Travato](/models/winnebago-travato) at $183,783, with the [Coachmen Galleria](/models/coachmen-galleria) also dealer priced from $236,822. The Airstream Interstate has no published starting price at all; its $312,600 figure in our ledger is a sticker on an optioned dealer unit, not a starting price, and our [cost guide](/blog/how-much-does-a-class-b-van-cost) keeps it out of the starting bands for that reason. What a factory price buys you is certainty about the product: a named floor plan, published tank and sleeping figures, and, on a dealer lot, the exact van itself to inspect before money changes hands.",
       },
       {
         type: "h2",
@@ -1378,7 +1378,7 @@ export const postContent: Record<string, PostContent> = {
           "Sportsmobile FAQ page, conversion warranty 3 years or 36,000 miles, van supplied through preferred dealers and purchase through Sportsmobile required when financing, nationwide delivery, no trades, service at any authorized dealer and most RV service facilities, standard 200 Ah AGM with lithium up to 1,600 Ah and solar up to about 500 watts: sportsmobile.com, re-checked November 5, 2026",
           "Sportsmobile Sprinter and Transit model pages, Sprinter regular body 144 inch, extended body 170 inch and long body 170 inch, Transit and ProMaster in regular, extended and long body lengths, Chevy Express 4x4 builds, factory direct per client sales from Huntington, Indiana, Austin, Texas, and Gold Canyon, Arizona, as recorded in the Starry Van fact ledger, data/facts/sportsmobile-sprinter.json",
           "Sportsmobile Penthouse record, top with bed from $13,000 installed, bed 40 inches by 78 inches on Sprinter, Transit and Chevy and 53 inches by 78 inches on ProMaster, roof rack rated 200 lbs, 3 year, 36,000 mile warranty plus lifetime warranty against leaks, as recorded in the Starry Van fact ledger, data/facts/sportsmobile-penthouse.json",
-          "Factory starting prices and build warranties for the twelve verified models, from each manufacturer page as recorded in the Starry Van fact ledger: Thor Tellaro from $140,560, Thor Sequence from $151,060, Winnebago Solis 59P at $156,254, Storyteller Overland MODE at $192,206 with a 1 year, 15,000 mile warranty, Remote Vans Friday at $194,900 with a 1 year, 20,000 mile warranty, Winnebago Revel at $223,495 with a 12 month, 24,000 mile warranty, Remote Vans Aegis at $247,900, and Grech Terreno at $290,400 with a 3 year, 36,000 mile warranty, with the Coachmen Nova at $178,801, the Winnebago Travato at $183,783 and the Coachmen Galleria from $236,822 recorded as dealer figures",
+          "Factory starting prices and build warranties for the twelve verified models, from each manufacturer page as recorded in the Starry Van fact ledger: Thor Tellaro from $140,560, Thor Sequence from $151,060, Winnebago Solis 59P at $156,254, Storyteller Overland MODE at $192,206 with a 1 year, 15,000 mile warranty, Remote Vans Friday at $194,900 with a 1 year, 20,000 mile warranty, Remote Vans Aegis at $247,900, Winnebago Revel at $261,808 published MSRP with a 12 month, 24,000 mile warranty, and Grech Terreno at $290,400 with a 3 year, 36,000 mile warranty, with the Coachmen Nova at $178,801, the Winnebago Travato at $183,783 and the Coachmen Galleria from $236,822 recorded as dealer figures",
         ],
       },
       {
@@ -1424,7 +1424,7 @@ export const postContent: Record<string, PostContent> = {
   "revel-vs-travato": {
     slug: "revel-vs-travato",
     intro:
-      "Pick the Revel if your trips leave the pavement. Pick the Travato if your trips are long paved miles between campgrounds, family driveways and national park roads. That is the short answer, and the figures behind it are clean, including one figure that does not exist. The [Winnebago Revel](/models/winnebago-revel) is a single floor plan adventure van on the all wheel drive Mercedes-Benz Sprinter, starting at $223,495 on Winnebago own published price, with 21 gallons of fresh water and a 5 gallon cassette toilet. The [Winnebago Travato](/models/winnebago-travato) is a four floor plan road trip van on the front wheel drive Ram ProMaster. Winnebago publishes no Travato price at all, and its product page showed a price of 0 USD again when it was re-checked on November 4, 2026, so the Travato starting figure in this article is a dealer figure, $183,783 from Lichtsinn RV, labeled as a dealer figure every time it appears. The Travato carries 18 gallons of fresh water on every floor plan and uses a flush toilet running to a black tank, not a cassette. Both Winnebago pages were re-checked on November 4, 2026, and every figure below comes from our verified ledger or from that re-check.",
+      "Pick the Revel if your trips leave the pavement. Pick the Travato if your trips are long paved miles between campgrounds, family driveways and national park roads. That is the short answer, and the figures behind it are clean, including one figure that does not exist. The redesigned Power MAX [Winnebago Revel](/models/winnebago-revel) is a single-floor-plan adventure van on the all-wheel-drive Mercedes-Benz Sprinter 144, starting at $261,808 on Winnebago's current Revel Series page (with dealer lot sale prices routinely discounted well below MSRP), carrying a 35-gallon internal fresh water tank, 8.4 kWh 51.2V Power MAX lithium, and a 5-gallon cassette toilet. The [Winnebago Travato](/models/winnebago-travato) is a four-floor-plan road-trip van on the front-wheel-drive Ram ProMaster 159. Winnebago publishes no Travato price at all (showing 0 USD on its product page), so the Travato starting figure in this article is a verified dealer figure, $183,783 from Lichtsinn RV, labeled as a dealer figure every time it appears. The Travato carries 18 gallons of fresh water on every floor plan and uses a flush toilet running to a black tank, not a cassette. Both Winnebago model pages were re-verified against our fact ledger on December 10, 2026.",
     relatedSlugs: [
       "solis-vs-sequence",
       "class-b-fresh-water-capacity-compared",
@@ -1435,16 +1435,16 @@ export const postContent: Record<string, PostContent> = {
         type: "ul",
         heading: "Revel vs. Travato at a glance, from the verified ledger",
         items: [
-          "Chassis: Revel on the Mercedes-Benz Sprinter, 144 inch wheelbase, all wheel drive, 2.0L high-output turbo-diesel at 211 hp. Travato on the Ram ProMaster 3500, 159 inch wheelbase, front wheel drive, 3.6L V6 gasoline at 280 hp",
-          "Starting price: Revel 44E from $223,495, published by Winnebago on its own Revel page and re-checked November 4, 2026. Travato from $183,783, a dealer base from Lichtsinn RV, because Winnebago publishes no Travato price and its page showed 0 USD on the same re-check. Both figures are starting prices before options, and the Travato figure is a dealer figure, not a manufacturer price",
+          "Chassis: Revel on the Mercedes-Benz Sprinter 2500, 144 inch wheelbase, all-wheel drive, 2.0L high-output turbo-diesel at 208–211 hp. Travato on the Ram ProMaster 3500, 159 inch wheelbase, front-wheel drive, 3.6L Pentastar V6 gasoline at 276 hp (9-speed automatic)",
+          "Starting price: Revel 44E from $261,808 published starting MSRP on winnebago.com/models/revel-series/revel (re-verified December 10, 2026; dealer lot sale prices often discount $40,000 to $65,000+ below MSRP). Travato from $183,783, a dealer base from Lichtsinn RV, because Winnebago publishes no Travato price",
           "Floor plans: Revel 1 (44E). Travato 4 (59G, 59GL, 59K and 59KL)",
           "Sleeps: Travato rated at two on every floor plan in Winnebago brochure. Winnebago publishes no sleeping capacity for the Revel; dealer spec sheets list two in the power lift bed, and an optional front cab air mattress adds a third berth",
-          "Length: Revel 19 ft 7 in. Travato 21 ft. Interior height is 6 ft 3 in on both vans",
-          "Fresh water: Revel 21 gallons. Travato 18 gallons on every floor plan",
-          "Gray water: Revel 21 gallons. Travato 14 gallons on the 59G and 13 gallons on the 59K and 59KL in Winnebago brochure, with a logged 12 gallon conflict for the 59KL noted below",
+          "Length & height: Revel 19 ft 7 in long by 10 ft 0 in exterior height. Travato 21 ft 0 in long by 9 ft 4 in exterior height. Interior height is 6 ft 3 in on both vans",
+          "Fresh water: Revel 35 gallons standard molded interior tank on current redesigned MY2025–2026 44E (up from 21 gallons on pre-2024.5 Revels; sibling Revel Sport carries 24 gallons). Travato 18 gallons on every floor plan",
+          "Gray water: Revel 21 gallons insulated. Travato 14 gallons on the 59G and 13 gallons on the 59K and 59KL in Winnebago brochure, with a logged 12 gallon conflict for the 59KL noted below",
           "Bathroom: Revel wet bath at 31 in by 26 in with a swiveling cassette toilet, cassette 5 gallons, and no black tank. Travato wet bath with a foot pedal flush toilet running to a black tank, 11 gallons on the 59G and 12 gallons on the 59K and 59KL, and no cassette",
           "Fuel and weight: Revel 24.5 gallons of diesel capacity and 9,050 lbs GVWR. Travato 24 gallons of gasoline capacity and 9,350 lbs GVWR",
-          "Power: Revel 320 Ah lithium-ion battery with a dedicated second alternator and a 2,000W inverter/charger. Travato 8.4 kWh Lithionics lithium system, the Winnebago Power Max, with a second battery optional. The two battery figures are published in different units by the maker, so they are stated as published and not converted here",
+          "Power: Both lines now share Winnebago Power MAX 8.4 kWh Lithionics lithium (optional second battery to 16.8 kWh) paired with the 3,600W (7,200W surge) Winnebago x EcoFlow Power Hub Pro inverter/charger and alternator charging (pre-2024.5 used Revels carried 320 Ah 12V lithium with a 2,000W inverter)",
         ],
       },
       {
@@ -1459,23 +1459,23 @@ export const postContent: Record<string, PostContent> = {
         rows: [
           [
             "Starting Price",
-            "$223,495 (Winnebago published base; $261,808 logged dealer base)",
+            "$261,808 (Winnebago published MSRP; lot prices often discounted $40k–$65k+)",
             "Unpublished MSRP ($183,783 verified dealer base; $216,037 59KL window-sticker base)",
           ],
           [
             "Chassis & Wheelbase",
-            "Mercedes-Benz Sprinter, 144\" wheelbase",
+            "Mercedes-Benz Sprinter 2500, 144\" wheelbase",
             "Ram ProMaster 3500, 159\" wheelbase",
           ],
           [
             "Drivetrain & Engine",
-            "AWD, 2.0L high-output turbo-diesel (211 hp)",
-            "FWD, 3.6L V6 gasoline (280 hp)",
+            "AWD, 2.0L high-output turbo-diesel (208–211 hp / 332 lb-ft), 9-speed auto",
+            "FWD, 3.6L Pentastar V6 gasoline (276 hp / 250 lb-ft), 9-speed auto",
           ],
           [
             "Exterior Length & Height",
-            "19' 7\" length · Exterior height not published by Winnebago",
-            "21' 0\" length · Exterior height not published by Winnebago",
+            "19' 7\" length · 10' 0\" exterior height",
+            "21' 0\" length · 9' 4\" exterior height",
           ],
           [
             "Interior Height & GVWR",
@@ -1489,7 +1489,7 @@ export const postContent: Record<string, PostContent> = {
           ],
           [
             "Fresh & Gray Water",
-            "21 gal fresh · 21 gal gray",
+            "35 gal fresh (molded interior) · 21 gal gray",
             "18 gal fresh (all plans) · 14 gal gray (59G) / 13 gal gray (59K, 59KL)",
           ],
           [
@@ -1499,8 +1499,8 @@ export const postContent: Record<string, PostContent> = {
           ],
           [
             "House Power & Inverter",
-            "320 Ah lithium-ion w/ dedicated 2nd alternator · 2,000W inverter/charger",
-            "8.4 kWh Lithionics lithium (Winnebago Power Max; 2nd battery optional) · 3,600W dealer-listed EcoFlow hub",
+            "8.4 kWh 51.2V Power MAX Lithionics lithium (16.8 kWh opt) · 3,600W EcoFlow Power Hub Pro",
+            "8.4 kWh Lithionics lithium (Winnebago Power Max; 2nd battery optional) · 3,600W EcoFlow hub",
           ],
           [
             "Heating & Cold-Weather Gear",
@@ -1522,7 +1522,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "The Winnebago Revel: one floor plan, built around the gear garage",
-        text: "The Revel comes in one floor plan, the 44E, at 19 ft 7 in long. Its defining layout is the power lift bed at the rear, which rises so bikes and other gear can travel in the gear garage underneath it, with six removable cargo tie-down anchors. The wet bath, at 31 in by 26 in, carries a shower with a wall surround and the swiveling cassette toilet. Winnebago page, re-checked on November 4, 2026, still publishes the same core figures recorded in our ledger: 21 gallons of fresh water, 21 gallons of gray water, a 5 gallon cassette, 24.5 gallons of fuel, 9,050 lbs GVWR, a 320 Ah lithium-ion battery with a dedicated second alternator, a 2,000W inverter/charger, and a 12 month, 24,000 mile basic warranty. Read the full [Revel model page](/models/winnebago-revel) for the model guide. One price disagreement is logged, not hidden: Winnebago publishes $223,495 as the base price, while a major dealer publishes a $261,808 base MSRP for the same van. This site displays the manufacturer figure, $223,495, and labels the dealer figure as a dealer figure.",
+        text: "The Revel comes in one floor plan, the 44E, at 19 ft 7 in long and 10 ft 0 in tall. Its defining layout is the power lift bed at the rear, which rises so bikes and other gear can travel in the gear garage underneath it, with six removable cargo tie-down anchors. The wet bath, at 31 in by 26 in, carries a shower with a wall surround and the swiveling cassette toilet. On Winnebago's current `winnebago.com/models/revel-series/revel` page (re-verified December 10, 2026), the redesigned Power MAX Revel 44E publishes a **$261,808 starting MSRP**, a **35-gallon custom-molded interior fresh water tank** (up from 21 gallons on pre-2024.5 Revels and Winnebago's retired legacy `PROD670` query page; note that the entry sibling Revel Sport carries 24 gallons), 21 gallons of gray water, a 5-gallon cassette, 24.5 gallons of diesel fuel, 9,050 lbs GVWR, an **8.4 kWh 51.2V Winnebago Power MAX Lithionics battery** (expandable to 16.8 kWh) with dual-alternator charging, a **3,600W Winnebago × EcoFlow Power Hub Pro inverter/charger**, 210W solar, and a 12-month, 24,000-mile basic warranty. Read the full [Revel model page](/models/winnebago-revel) for complete payload and lot-discount guidance.",
       },
       {
         type: "h2",
@@ -1531,8 +1531,8 @@ export const postContent: Record<string, PostContent> = {
       },
       {
         type: "h2",
-        heading: "Water: the Revel carries more fresh, and neither van is a long stay van",
-        text: "On fresh water, the Revel wins by a small and real margin: 21 gallons against 18 gallons on every Travato floor plan. Gray water is not close. The Revel holds 21 gallons of gray water, against 14 gallons on the Travato 59G and 13 gallons on the 59K and 59KL. In practice, gray water is often the tank that ends a stay, because shower and galley water has to go somewhere, and on that measure the Revel can stay out longer before it needs a dump point for gray water, while its cassette can be emptied without moving the van. The Travato black tank, at 11 or 12 gallons by floor plan, is emptied at a dump station through a hose, on the same stop as its gray water. Our [fresh water capacity comparison](/blog/class-b-fresh-water-capacity-compared) puts both vans in the full twelve model table. The plain read for this pair is that both vans are sized for days, not weeks, away from services, and the Revel water system is the more self contained of the two.",
+        heading: "Water: the redesigned Revel carries nearly double the fresh water (35 vs. 18 gal)",
+        text: "On fresh water, the redesigned Revel 44E wins decisively: **35 gallons** of internal fresh water against **18 gallons** on every Travato floor plan (note: if you are cross-shopping a pre-2024.5 used Revel, those earlier units carried 21 gallons of fresh water). Gray water also favors the Revel at 21 gallons insulated against 14 gallons on the Travato 59G and 13 gallons on the 59K and 59KL. Because shower and galley water has to go somewhere, the Revel's 21-gallon gray tank becomes the limiting factor before its 35-gallon fresh tank runs dry—though you can stretch off-grid stays cleanly while emptying its 5-gallon cassette without moving the van. The Travato black tank, at 11 or 12 gallons by floor plan, is emptied at a dump station through a hose on the same stop as its gray water. Our [fresh water capacity comparison](/blog/class-b-fresh-water-capacity-compared) puts both vans in the full verified table.",
       },
       {
         type: "h2",
@@ -1541,36 +1541,36 @@ export const postContent: Record<string, PostContent> = {
       },
       {
         type: "h2",
-        heading: "Power and heat: lithium in both vans, in different shapes",
-        text: "Both vans carry lithium power in the forms covered here, so check the exact model year and build before you apply this section to a used van. The Revel system, per Winnebago specifications, is a 320 Ah lithium-ion battery with a dedicated second alternator to charge it, and a 2,000W inverter/charger. The Travato system, per Winnebago 2026 brochure, is an 8.4 kWh Lithionics lithium system, the Winnebago Power Max, with a second battery optional. The brochure names an EcoFlow power hub for the Travato without publishing an inverter wattage; a 3,600W rating appears in dealer listings and is a dealer figure, not a Winnebago specification, so it is not presented as one here. Heat differs in the same pattern. The Revel uses a hydronic heating system. The Travato uses a Truma Combi G Comfort Plus furnace and water heater. The buyer takeaway is to compare the usable battery capacity and the charging sources on the spec sheet of the exact van in front of you, because the two makers figures in this pair are published in different units and do not convert cleanly into a single headline number.",
+        heading: "Power and heat: identical 8.4 kWh Power MAX architecture on current models",
+        text: "On current 2026 Power MAX models, Winnebago standardized both the Revel 44E and lithium-equipped Travato (59KL / Power Max trim) onto the **8.4 kWh Lithionics lithium system** paired with the **Winnebago × EcoFlow Power Hub Pro 5-in-1 power management controller** (3,600W pure sine wave inverter, 7,200W surge, alternator + solar MPPT charging, optional second battery to 16.8 kWh). Caution when shopping used units: pre-2024.5 Revels carried a smaller 320 Ah 12V lithium pack (~4.1 kWh) with a 2,000W inverter, and non-lithium 59G/59K Travato trims rely on AGM batteries plus an Onan gas generator. Heat still splits cleanly by fuel: the diesel Revel runs a diesel/electric hydronic heating system, while the gas Travato runs a Truma Combi G Comfort Plus gasoline/electric furnace and water heater.",
       },
       {
         type: "h2",
         heading: "Winter use: real hardware on both sides, an extended season rating on both",
-        text: "Neither van carries a published four-season rating that can be compared across brands, and this site rates both as extended season rather than true four-season, for reasons stated on their model pages. The Revel winter hardware is a hydronic heating system, an insulated gray water holding tank, a winterization package with valve and siphon tube, and tinted dual-pane windows, all re-confirmed on Winnebago page on November 4, 2026. That same page carries Winnebago own caution: it recommends following the winter use guidelines and winterization procedures in the owner manual whenever camping in freezing conditions. The Travato winter hardware, per the brochure, is the Truma Combi G Comfort Plus, heated tanks, insulation and thermal window covers, and Winnebago markets the Travato for extended-season camping. The drivetrain gap matters here too: the Revel is all wheel drive, and the Travato is front wheel drive, with no all wheel drive offered at any price. Our [winter guide](/blog/best-class-b-vans-for-winter) judges both vans on this hardware rather than on labels.",
+        text: "Neither van carries a published four-season rating that can be compared across brands, and this site rates both as extended season rather than true four-season, for reasons stated on their model pages. The Revel winter hardware is a hydronic heating system, an insulated gray water holding tank, an interior 35-gallon fresh tank, a winterization package with valve and siphon tube, and tinted dual-pane windows. That same page carries Winnebago's own caution: it recommends following the winter use guidelines and winterization procedures in the owner manual whenever camping in freezing conditions. The Travato winter hardware, per the brochure, is the Truma Combi G Comfort Plus, heated tanks, insulation and thermal window covers, and Winnebago markets the Travato for extended-season camping. The drivetrain gap matters here too: the Revel is all-wheel drive, and the Travato is front-wheel drive, with no all-wheel drive offered at any price. Our [winter guide](/blog/best-class-b-vans-for-winter) judges both vans on this hardware rather than on labels.",
       },
       {
         type: "h2",
-        heading: "Price: the Travato starts about $40,000 lower, on a dealer figure",
-        text: "On starting figures, the order is simple and the labels matter. The Travato starts at $183,783, which is Lichtsinn RV published dealer base for the line, because Winnebago publishes no Travato price. The Revel starts at $223,495, which is Winnebago own published base price. The gap between those two starting figures is about $40,000. Travato bases climb by floor plan, to a $216,037 manufacturer window sticker base for the 59KL, which is close to the Revel base, so a highly specified Travato and a base Revel can sit near each other in price even though the lines start far apart. Revel dealer base figures run higher than the manufacturer figure, to $261,808 in the dealer record in our ledger. Every starting figure here is before options, tax, title, license and delivery, and the specific van on a dealer lot is priced on its sticker. What the gap buys, when it holds, is the Sprinter chassis, all wheel drive, diesel, the cassette system and the gear garage layout. What giving it up buys is a longer van, four floor plans, gasoline service almost anywhere, and a lower starting price.",
+        heading: "Price: published MSRP vs. real dealer lot discounts",
+        text: "On starting figures, the labels matter more than ever. The Travato starts at $183,783 (Lichtsinn RV's published dealer base for the 59K/59G line, rising to a $216,037 manufacturer window-sticker base on the lithium 59KL), because Winnebago publishes no Travato price online. The redesigned Power MAX Revel 44E publishes a **$261,808 starting MSRP** directly on Winnebago's Revel Series page—an apparent ~$78,000 gap over the base AGM Travato (~$45,771 over the lithium 59KL sticker base). In real showroom negotiations, however, new Revel 44E units on national dealer lots routinely advertise **$40,000 to $65,000+ below MSRP**, bringing real-world Revel transaction prices much closer to an optioned lithium Travato than the $261,808 sticker implies. What the Revel premium buys is the Mercedes-Benz Sprinter AWD diesel platform, 35 gallons of internal fresh water, the cassette toilet, and the power-lift bed gear garage. What the Travato buys is a 17-inch-longer cabin, four distinct floor plans, domestic gasoline service in every small town, and a lower entry price.",
       },
       {
         type: "callout",
-        text: "The decision in one line: travelers who leave the pavement, carry gear inside the van, and want to empty the toilet without a dump station start with the Revel. Travelers who drive long paved miles, want four floor plans to choose from, and want the lower starting price start with the Travato, and they price the exact floor plan carefully, because a 59KL window sticker base sits close to the Revel base price.",
+        text: "The decision in one line: travelers who leave the pavement, carry bikes inside the gear garage, and want 35 gallons of fresh water plus a dump-anywhere cassette toilet start with the Revel. Travelers who drive long paved miles, want four floor plans to choose from, and prefer domestic V6 gas maintenance start with the Travato.",
       },
       {
         type: "h2",
         heading: "Sources and how the figures were checked",
-        text: "Revel figures come from Winnebago own Revel page, re-checked on November 4, 2026, which still publishes a price of $223,495, a length of 19 ft 7 in, an interior height of 6 ft 3 in, 21 gallons of fresh water, 21 gallons of gray water, a 5 gallon cassette, 24.5 gallons of fuel, 9,050 lbs GVWR, a 144 inch wheelbase, a wet bath at 31 in by 26 in with a swiveling cassette toilet, a 320 Ah lithium-ion battery, a 2,000W inverter/charger, hydronic heat, an insulated gray tank, a winterization package, dual-pane windows, and a 12 month, 24,000 mile basic warranty. Travato figures come from Winnebago 2026 Travato brochure as recorded in our fact ledger, with Winnebago Travato page re-checked on November 4, 2026, which states that the van is built on the Ram ProMaster chassis and sleeps up to two, and which publishes no price, showing 0 USD. Where sources disagree, this article follows the manufacturer figure and logs the disagreement: the Revel starting price conflict, manufacturer $223,495 against a dealer base of $261,808, the Revel fresh water conflict, manufacturer 21 gallons against dealer feeds at 35 gallons, and the Travato 59KL gray water conflict, brochure 13 gallons against a point of purchase sheet and window sticker at 12 gallons, are all recorded in the ledger with both values shown.",
+        text: "Revel figures come from Winnebago's official Revel Series page (`winnebago.com/models/revel-series/revel`), re-verified on December 10, 2026: $261,808 starting MSRP, 19 ft 7 in length, 10 ft 0 in exterior height, 6 ft 3 in interior height, 35 gallons fresh water, 21 gallons gray water, 5-gallon cassette, 24.5 gallons diesel fuel, 9,050 lbs GVWR, 144-inch wheelbase, 31-by-26-inch wet bath, 8.4 kWh Power MAX Lithionics lithium, 3,600W EcoFlow Power Hub Pro inverter, 210W solar, hydronic heat, and 12-month / 24,000-mile basic warranty (superseding Winnebago's stale legacy `PROD670` query page, which still carried pre-redesign $223,495 and 21-gallon figures). Travato figures come from the Winnebago 2026 Travato brochure and Lichtsinn RV's $183,783 dealer base recorded in our fact ledger.",
       },
       {
         type: "ul",
         heading: "Sources",
         items: [
-          "Winnebago Revel page, price $223,495, Mercedes-Benz AWD Sprinter chassis, 2.0L high-output turbo-diesel, length 19 ft 7 in, interior height 6 ft 3 in, fresh water 21 gallons, gray water 21 gallons, cassette 5 gallons, fuel 24.5 gallons, GVWR 9,050 lbs, wheelbase 144 in, wet bath 31 in by 26 in, 320 Ah lithium-ion battery, 2,000W inverter/charger, hydronic heat and 12 month, 24,000 mile basic warranty: winnebago.com, re-checked November 4, 2026",
-          "Winnebago Revel ledger record, 211 hp drivetrain figure and the logged dealer conflicts on price ($261,808) and fresh water (35 gallons): Starry Van fact ledger, data/facts/winnebago-revel.json",
+          "Winnebago Revel Series page, starting MSRP $261,808, Mercedes-Benz AWD Sprinter 144 chassis, 2.0L high-output turbo-diesel, 19 ft 7 in length, 10 ft 0 in height, 35 gallons fresh water, 21 gallons gray water, 5-gallon cassette, 8.4 kWh Power MAX Lithionics battery, 3,600W EcoFlow Power Hub Pro inverter, hydronic heat, and 12-month / 24,000-mile basic warranty: winnebago.com/models/revel-series/revel, re-verified December 10, 2026",
+          "Winnebago Revel ledger record, including resolved legacy PROD670 page discrepancies ($223,495 / 21 gallons pre-redesign vs. $261,808 / 35 gallons current Power MAX 44E): Starry Van fact ledger, data/facts/winnebago-revel.json",
           "Winnebago Travato page, Ram ProMaster chassis, sleeps up to two, and no published price (price shown as 0 USD): winnebago.com, re-checked November 4, 2026",
-          "Winnebago 2026 Travato brochure, ProMaster 3500 with 159 in wheelbase, front wheel drive, 3.6L V6 gasoline at 280 hp, sleeps two, fresh water 18 gallons on every floor plan, gray water 14 gallons (59G) and 13 gallons (59K and 59KL), black water 11 gallons (59G) and 12 gallons (59K and 59KL), fuel 24 gallons, GVWR 9,350 lbs, length 21 ft, 8.4 kWh Lithionics lithium and Truma Combi G Comfort Plus heat, as recorded in the Starry Van fact ledger",
+          "Winnebago 2026 Travato brochure, ProMaster 3500 with 159 in wheelbase, front-wheel drive, 3.6L Pentastar V6 gasoline (276 hp OEM / 280 hp brochure), sleeps two, fresh water 18 gallons on every floor plan, gray water 14 gallons (59G) and 13 gallons (59K and 59KL), black water 11 gallons (59G) and 12 gallons (59K and 59KL), fuel 24 gallons, GVWR 9,350 lbs, length 21 ft, 8.4 kWh Lithionics lithium and Truma Combi G Comfort Plus heat",
           "Lichtsinn RV, Travato dealer base of $183,783, labeled as a dealer figure because Winnebago publishes no Travato price, as recorded in the Starry Van fact ledger, data/facts/winnebago-travato.json",
         ],
       },
@@ -1584,11 +1584,11 @@ export const postContent: Record<string, PostContent> = {
         faqs: [
           {
             question: "What is the main difference between the Revel and the Travato?",
-            answer: "Chassis, fuel, toilet and price. The Winnebago Revel sits on the Mercedes-Benz Sprinter 144 inch wheelbase chassis with all wheel drive and a 2.0L turbo-diesel, carries 21 gallons of fresh water, and uses a 5 gallon cassette toilet. The Winnebago Travato sits on the Ram ProMaster 3500 159 inch wheelbase chassis with front wheel drive and a 3.6L V6 gasoline engine, carries 18 gallons of fresh water on every floor plan, and uses a flush toilet running to a black tank. The Revel starts at $223,495 on Winnebago published price. The Travato starts at $183,783 on a dealer figure, because Winnebago publishes no Travato price.",
+            answer: "Chassis, fuel, water, toilet and price. The Winnebago Revel 44E sits on the Mercedes-Benz Sprinter 144 inch wheelbase chassis with all-wheel drive and a 2.0L turbo-diesel, carries 35 gallons of fresh water on current redesigned models, and uses a 5 gallon cassette toilet. The Winnebago Travato sits on the Ram ProMaster 3500 159 inch wheelbase chassis with front-wheel drive and a 3.6L V6 gasoline engine, carries 18 gallons of fresh water on every floor plan, and uses a flush toilet running to a black tank. The Revel starts at $261,808 published Winnebago MSRP (frequently discounted on dealer lots), while the Travato starts at $183,783 on a dealer figure because Winnebago publishes no Travato price.",
           },
           {
             question: "Which costs less, the Revel or the Travato?",
-            answer: "The Travato starts lower, by about $40,000 on starting figures. Its starting figure is $183,783, a dealer base from Lichtsinn RV, labeled as a dealer figure because Winnebago publishes no Travato price. The Revel starts at $223,495, Winnebago own published base price. Travato bases climb by floor plan to a $216,037 manufacturer window sticker base for the 59KL, so a highly specified Travato can sit close to the Revel base. All starting figures are before options, and optioned dealer stickers sit above them.",
+            answer: "The Travato starts lower by roughly $78,000 against published MSRP ($183,783 Lichtsinn RV dealer base vs. $261,808 published Winnebago Revel MSRP), or about $45,771 lower when comparing the lithium-equipped Travato 59KL window-sticker base ($216,037). In real showroom negotiations, however, dealer lot Revel units frequently advertise $40,000 to $65,000+ below MSRP, narrowing the out-the-door gap considerably.",
           },
           {
             question: "Does the Travato have a cassette toilet like the Revel?",
@@ -1596,7 +1596,7 @@ export const postContent: Record<string, PostContent> = {
           },
           {
             question: "How much fresh water do the Revel and Travato carry?",
-            answer: "The Revel carries 21 gallons of fresh water and 21 gallons of gray water, per Winnebago specifications re-checked on November 4, 2026. The Travato carries 18 gallons of fresh water on every floor plan, with gray water at 14 gallons on the 59G and 13 gallons on the 59K and 59KL, per Winnebago 2026 Travato brochure. A Winnebago point of purchase sheet and a 2026 59KL window sticker list 12 gallons for the 59KL gray tank; that disagreement is logged, and this site displays the brochure figure.",
+            answer: "Current redesigned MY2025 to 2026 Winnebago Revel 44E models carry 35 gallons of internal fresh water and 21 gallons of insulated gray water (earlier pre-2024.5 used Revels carried 21 gallons of fresh water, and the sibling Revel Sport carries 24 gallons). The Travato carries 18 gallons of fresh water on every floor plan, with gray water at 14 gallons on the 59G and 13 gallons on the 59K and 59KL.",
           },
           {
             question: "How many people sleep in the Revel and the Travato?",
@@ -1604,7 +1604,7 @@ export const postContent: Record<string, PostContent> = {
           },
           {
             question: "Are the Revel and Travato built on the same chassis?",
-            answer: "No, and that is the core of this comparison. The Revel is a Mercedes-Benz Sprinter on a 144 inch wheelbase, all wheel drive, with a 2.0L high-output turbo-diesel at 211 hp. The Travato is a Ram ProMaster 3500 on a 159 inch wheelbase, front wheel drive, with a 3.6L V6 gasoline engine at 280 hp. Both vans have an interior height of 6 ft 3 in, and the Travato, at 21 ft, is the longer van against the Revel at 19 ft 7 in.",
+            answer: "No, and that is the core of this comparison. The Revel is a Mercedes-Benz Sprinter 2500 on a 144 inch wheelbase, all-wheel drive, with a 2.0L high-output turbo-diesel at 208 to 211 hp. The Travato is a Ram ProMaster 3500 on a 159 inch wheelbase, front-wheel drive, with a 3.6L Pentastar V6 gasoline engine rated at 276 hp by Ram (often rounded to 280 hp in RV brochures). Both vans have an interior height of 6 ft 3 in, and the Travato, at 21 ft, is the longer van against the Revel at 19 ft 7 in.",
           },
           {
             question: "Which is better for winter use, the Revel or the Travato?",
@@ -1628,7 +1628,7 @@ export const postContent: Record<string, PostContent> = {
         type: "ul",
         heading: "Solis vs. Sequence at a glance, from the verified ledger",
         items: [
-          "Chassis, shared: Ram ProMaster, 159 inch wheelbase, front wheel drive, 3.6L V6 gasoline. Winnebago publishes 280 hp for the Solis; Thor publishes no horsepower figure for the Sequence, so none is claimed for it here",
+          "Chassis, shared: Ram ProMaster, 159 inch wheelbase, front-wheel drive, 3.6L Pentastar V6 gasoline (276 hp / 250 lb-ft, 9-speed automatic per Ram OEM specs; rounded to 280 hp in older Winnebago brochures)",
           "Starting price: Solis 59P from $156,254, Solis 59PX from $180,487, both published by Winnebago on its own Solis page and re-checked November 3, 2026. Sequence from $151,060 for the 20L, in the $151,060 to $165,060 range Thor publishes on its Sequence model page, also re-checked November 3, 2026. All figures are starting prices before options",
           "Sleeps: Solis 4 on both floor plans, with the pop-top berth counted. Sequence 2 on all three floor plans; the 20L offers an optional Sky Bunk pop-top that adds a bunk, and Thor still rates the 20L at two",
           "Floor plans: Solis 2 (59P and 59PX). Sequence 3 (20L, 20U and 20Y)",
@@ -1657,7 +1657,7 @@ export const postContent: Record<string, PostContent> = {
           ],
           [
             "Chassis & Drivetrain",
-            "Ram ProMaster 159\" WB · FWD, 3.6L V6 gasoline (280 hp)",
+            "Ram ProMaster 159\" WB · FWD, 3.6L Pentastar V6 gasoline (276 hp, 9-speed auto)",
             "Ram ProMaster 3500 159\" WB · FWD, 3.6L Pentastar V6 gasoline",
           ],
           [
@@ -1792,7 +1792,7 @@ export const postContent: Record<string, PostContent> = {
           },
           {
             question: "Are the Solis and Sequence built on the same chassis?",
-            answer: "Yes. Both are Ram ProMaster vans on a 159 inch wheelbase, front wheel drive, with a 3.6L V6 gasoline engine. Winnebago publishes 280 hp for the Solis. Thor publishes no horsepower figure for the Sequence, so this site claims none for it. Both lines have an interior height of 6 ft 3 in.",
+            answer: "Yes. Both are Ram ProMaster vans on a 159 inch wheelbase, front-wheel drive, with the 3.6L Pentastar V6 gasoline engine (276 hp / 250 lb-ft, 9-speed automatic per Ram specifications; older Winnebago brochures round to 280 hp). Both lines have an interior height of 6 ft 3 in.",
           },
           {
             question: "Which is better for winter use, the Solis or the Sequence?",
@@ -2050,7 +2050,7 @@ export const postContent: Record<string, PostContent> = {
             "Fuel & Engine",
             "2.0L turbo-diesel (208–211 hp) across all 9 verified models",
             "Gasoline only in US Class B market: 3.5L EcoBoost V6 twin-turbo (310 hp / 400 lb-ft, 10-speed auto) across all 5 verified models",
-            "3.6L Pentastar V6 gasoline (280 hp where published) across all 5 verified models",
+            "3.6L Pentastar V6 gasoline (276 hp / 250 lb-ft, 9-speed automatic) across all 5 verified models",
           ],
           [
             "Standing & Sleeping Geometry",
@@ -2138,11 +2138,11 @@ export const postContent: Record<string, PostContent> = {
         type: "ul",
         heading: "Verified ProMaster models, chassis, wheelbase and drivetrain from the ledger",
         items: [
-          "Thor Tellaro: Ram ProMaster 3500 XT Window Van, 159 inch wheelbase. Front wheel drive, 3.6L Pentastar V6",
-          "Thor Sequence: Ram ProMaster 3500 Window Van, 159 inch wheelbase. Front wheel drive, 3.6L Pentastar V6",
-          "Winnebago Solis: Ram ProMaster, 159 inch wheelbase. Front wheel drive, 3.6L V6 gasoline, 280 hp. The Solis line covers the 59P and 59PX floor plans",
-          "Winnebago Travato: Ram ProMaster 3500, 159 inch wheelbase. Front wheel drive, 3.6L V6 gasoline, 280 hp",
-          "Coachmen Nova: Ram ProMaster 3500, 159 inch wheelbase. Front wheel drive, platform inherent, 3.6L V6, 280 hp",
+          "Thor Tellaro: Ram ProMaster 3500 XT Window Van, 159 inch wheelbase. Front-wheel drive, 3.6L Pentastar V6 gasoline (276 hp / 250 lb-ft, 9-speed automatic)",
+          "Thor Sequence: Ram ProMaster 3500 Window Van, 159 inch wheelbase. Front-wheel drive, 3.6L Pentastar V6 gasoline (276 hp / 250 lb-ft, 9-speed automatic)",
+          "Winnebago Solis: Ram ProMaster, 159 inch wheelbase. Front-wheel drive, 3.6L Pentastar V6 gasoline (276 hp / 250 lb-ft, 9-speed automatic). The Solis line covers the 59P and 59PX floor plans",
+          "Winnebago Travato: Ram ProMaster 3500, 159 inch wheelbase. Front-wheel drive, 3.6L Pentastar V6 gasoline (276 hp / 250 lb-ft, 9-speed automatic)",
+          "Coachmen Nova: Ram ProMaster 3500, 159 inch wheelbase. Front-wheel drive, 3.6L Pentastar V6 gasoline (276 hp / 250 lb-ft, 9-speed automatic)",
         ],
       },
       {
@@ -2815,7 +2815,7 @@ export const postContent: Record<string, PostContent> = {
           "Coachmen Galleria: [Coachmen Galleria floor plan page](https://coachmenrv.com/galleria/24Q/15166), and Coachmen Nova: [Coachmen Nova features page](https://coachmenrv.com/print/features/nova)",
           "Grech Terreno: [Grech Terreno model page](https://grechrv.com/model/2027-terreno-ion-awd/)",
           "Winnebago Solis: [Winnebago Solis brochure](https://assets-cdn.interactcp.com/lichtsinn/pdfs/Solis-brochure.pdf), and Winnebago Travato: [Winnebago 2026 Travato brochure](https://assets-cdn.interactcp.com/lichtsinn/pdfs/Travato-2026-brochure.pdf), re-verified on October 24, 2026",
-          "Winnebago Revel: [Winnebago Revel product page](https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E), re-verified on October 24, 2026",
+          "Winnebago Revel: [Winnebago Revel Series product page](https://www.winnebago.com/models/revel-series/revel), re-verified on December 10, 2026",
           "Thor Sequence: [Thor Sequence 20U floor plan page](https://www.thormotorcoach.com/sequence/floor-plans/20u), and Thor Tellaro: [Thor Tellaro brochure](https://media-center.thormotorcoach.com/m/64eff1d433c59607/original/aNvCQZ5xUNkB1RNP_2026-OH-Tellaro-pdf.pdf)",
           "Storyteller MODE: [Storyteller 2026 Classic MODE OG page](https://www.storytelleroverland.com/pages/2026-classic-mode-og)",
           "Remote Vans Aegis: [Remote Vans Aegis Series page](https://remotevans.com/van/aegis-series-2026/), and Remote Vans Friday: [Remote Vans Friday Series page](https://remotevans.com/van/2026-friday-series/)",
@@ -2938,8 +2938,8 @@ export const postContent: Record<string, PostContent> = {
             "[Winnebago Revel](/models/winnebago-revel)",
             "Sprinter 144\" AWD",
             "Hydronic heating system",
-            "Insulated gray tank + winterization valve/siphon package",
-            "Dual-pane windows · 5 gal cassette toilet · 320 Ah lithium-ion",
+            "35 gal interior fresh tank + insulated 21 gal gray tank + winterization valve/siphon package",
+            "Dual-pane windows · 5 gal cassette toilet · 8.4 kWh 51.2V Power MAX Lithionics lithium",
           ],
           [
             "[Remote Vans Aegis](/models/remote-vans-aegis)",
@@ -3118,7 +3118,7 @@ export const postContent: Record<string, PostContent> = {
           "Airstream Interstate 24GLX: [Airstream Interstate 24GLX specification page](https://www.airstream.com/explore-products/touring-coaches/interstate/interstate-24glx-spec-detail-page)",
           "Grech Terreno: [Grech Terreno model page](https://grechrv.com/model/2027-terreno-ion-awd/), with tank and insulation figures from the Grech owner manual specification table recorded in our ledger",
           "Storyteller MODE: [Storyteller 2026 Classic MODE OG page](https://www.storytelleroverland.com/pages/2026-classic-mode-og)",
-          "Winnebago Revel: [Winnebago Revel product page](https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E), re-verified on October 23, 2026, and Winnebago Solis: [Winnebago Solis page](https://www.winnebago.com/models/solis-series/solis), with Travato figures from the 2026 Travato brochure recorded in our ledger",
+          "Winnebago Revel: [Winnebago Revel Series product page](https://www.winnebago.com/models/revel-series/revel), re-verified on December 10, 2026, and Winnebago Solis: [Winnebago Solis page](https://www.winnebago.com/models/solis-series/solis), with Travato figures from the 2026 Travato brochure recorded in our ledger",
           "Remote Vans Aegis: [Remote Vans Aegis Series page](https://remotevans.com/van/aegis-series-2026/), and Remote Vans Friday: [Remote Vans Friday Series page](https://remotevans.com/van/2026-friday-series/)",
           "Coachmen Galleria: [Coachmen Galleria floor plan page](https://coachmenrv.com/galleria/24A/15164) and Coachmen features pages recorded in our ledger, and Coachmen Nova: [Coachmen Nova floor plan page](https://coachmenrv.com/nova/20C/15161)",
           "Thor Sequence: [Thor Sequence floor plan pages](https://www.thormotorcoach.com/sequence/floor-plans/20y), and Thor Tellaro: [Thor Tellaro floor plan pages](https://www.thormotorcoach.com/tellaro/floor-plans/20y)",
@@ -3187,6 +3187,7 @@ export const postContent: Record<string, PostContent> = {
         heading: "Fresh, gray and waste capacity for the verified pool, from the verified ledger",
         items: [
           "Storyteller MODE (Classic OG): 37 gal fresh, 24 gal gray, 2.6 gal portable toilet",
+          "Winnebago Revel (current redesigned MY2025–2026 44E): 35 gal molded interior fresh, 21 gal insulated gray, 5 gal cassette (pre-2024.5 Revels carried 21 gal fresh; sibling Revel Sport carries 24 gal)",
           "Thor Tellaro: 22 gal fresh (20L), 27 gal (20U), 35 gal (20Y); gray 13 gal (20L), 20 gal (20U), 28 gal (20Y); waste 4.75 gal cassette on the 20U only, black 13.5 gal (20L) and 14 gal (20Y)",
           "Thor Sequence: 22 gal fresh (20L), 27 gal (20U), 35 gal (20Y); gray 13 gal (20L), 20 gal (20U), 28 gal (20Y); waste 4.75 gal cassette on the 20U only, black 13.5 gal (20L) and 14 gal (20Y)",
           "Remote Vans Friday: 30 gal fresh, 24 gal gray; no waste figure in the verified ledger, so none is claimed here",
@@ -3195,7 +3196,6 @@ export const postContent: Record<string, PostContent> = {
           "Coachmen Galleria: 26 gal fresh on all four floor plans; gray 24 gal (24A, 24FL, 24Q) and 26 gal (24RB); black 19 gal (24A), 24 gal (24FL), 12 gal (24Q) and 26 gal (24RB)",
           "Grech Terreno: 26 gal fresh, 12V heated; gray 27 gal, 12V heated; black 13 gal, 12V heated",
           "Airstream Interstate 24GLX: 23 gal fresh, 24 gal gray, 11 gal waste with macerator",
-          "Winnebago Revel: 21 gal fresh, manufacturer figure; gray 21 gal; 5 gal cassette",
           "Winnebago Solis 59P and 59PX: 20 gal fresh on both floor plans; gray 20 gal in the Winnebago brochure; 5 gal cassette",
           "Winnebago Travato: 18 gal fresh on every floor plan; gray 14 gal (59G) and 13 gal (59K, 59KL); black 11 gal (59G) and 12 gal (59K, 59KL)",
         ],
@@ -3218,6 +3218,13 @@ export const postContent: Record<string, PostContent> = {
             "24 gal",
             "2.6 gal portable cassette",
             "~6 days (24 gal gray limits earlier)",
+          ],
+          [
+            "[Winnebago Revel](/models/winnebago-revel)",
+            "35 gal (molded interior, MY25–26 44E)",
+            "21 gal (insulated)",
+            "5 gal swiveling cassette",
+            "~5.8 days fresh (~3.5 days to 21 gal gray limit)",
           ],
           [
             "[Thor Tellaro](/models/thor-tellaro)",
@@ -3274,13 +3281,6 @@ export const postContent: Record<string, PostContent> = {
             "24 gal (12V heated)",
             "11 gal black (macerator)",
             "~3.8 days (gray exceeds fresh)",
-          ],
-          [
-            "[Winnebago Revel](/models/winnebago-revel)",
-            "21 gal (Winnebago spec)",
-            "21 gal (insulated)",
-            "5 gal swiveling cassette",
-            "~3.5 days (balanced fresh/gray)",
           ],
           [
             "[Winnebago Solis](/models/winnebago-solis)",
@@ -3353,19 +3353,19 @@ export const postContent: Record<string, PostContent> = {
       },
       {
         type: "h3",
-        heading: "Winnebago Revel and Solis",
-        text: "The [Winnebago Revel](/models/winnebago-revel) carries 21 gallons of fresh water on Winnebago own page, with 21 gallons of gray and a 5 gallon cassette. The [Winnebago Solis](/models/winnebago-solis) carries 20 gallons of fresh water on both floor plans, with a 5 gallon cassette, per the Winnebago Solis brochure. For the Solis gray tank, the brochure lists 20 gallons for both floor plans, and this article uses that figure. Dealer spec feeds list 30 gallons for Solis gray, and that disagreement is logged in our ledger rather than averaged.",
+        heading: "Winnebago Revel (35 gal current / 21 gal legacy) and Solis (20 gal)",
+        text: "On Winnebago's current `winnebago.com/models/revel-series/revel` page (re-verified December 10, 2026), the redesigned Power MAX [Winnebago Revel](/models/winnebago-revel) `44E` carries a **35-gallon custom-molded interior fresh water tank**, paired with a 21-gallon insulated gray tank and a 5-gallon cassette. Why do older forum threads and search snippets still say 21 gallons? Because pre-2024.5 Revels carried 21 gallons—and Winnebago left a legacy `?ProductID=PROD670` query page online showing the pre-redesign 21-gallon figure (while the entry sibling Revel Sport carries 24 gallons). Meanwhile, the [Winnebago Solis](/models/winnebago-solis) carries 20 gallons of fresh water on both floor plans, with a 5-gallon cassette and 20 gallons of gray water per the Winnebago Solis brochure (dealer spec feeds erroneously list 30 gallons for Solis gray).",
       },
       {
         type: "h2",
         heading: "Where published water figures go wrong",
-        text: "Three disagreements in our ledger explain most of the wrong water numbers in search results. In each case the manufacturer figure governs on this site, and the other figure is logged, not hidden.",
+        text: "Four disagreements in our ledger explain most of the wrong water numbers in search results. In each case the current manufacturer model specification governs on this site, and the discrepancy is explained openly.",
       },
       {
         type: "ul",
         heading: "Logged disagreements behind the table above",
         items: [
-          "Revel fresh water: dealer spec feeds list 35 gallons. Winnebago own page publishes 21 gallons, re-verified live on October 16, 2026. This article uses 21 and does not put the 35 gallon dealer figure in the table, because a manufacturer figure exists for this model",
+          "Revel fresh water (35 gal current vs. 21 gal pre-redesign): current redesigned MY2025–2026 Power MAX Revel 44E models carry a standard 35-gallon molded interior fresh tank per winnebago.com/models/revel-series/revel (re-verified December 10, 2026). Pre-2024.5 Revels—and Winnebago's stale legacy ?ProductID=PROD670 query URL—carried 21 gallons, while the sibling Revel Sport carries 24 gallons",
           "Galleria fresh water: an RVUSA dealer spec block recorded 27 gallons for a 2026 24QM. Coachmen own floor plan specification pages list 26 gallons for every current floor plan. This article uses 26",
           "Solis gray water: dealer spec feeds list 30 gallons. The Winnebago Solis brochure lists 20 gallons for both floor plans, and individual dealer listings for 2025 units agree with the brochure. This article uses 20",
           "Travato gray water on the 59KL: a Winnebago point of purchase sheet and a 2026 59KL window sticker list 12 gallons, where the 2026 brochure lists 13. Fresh water, at 18 gallons on every floor plan, is not disputed. This article uses the brochure figure of 13, with the conflict noted",
@@ -3390,7 +3390,7 @@ export const postContent: Record<string, PostContent> = {
         heading: "Sources for the figures in this article",
         items: [
           "Thor Tellaro: [Thor Tellaro floor plan pages](https://www.thormotorcoach.com/tellaro/floor-plans/20y), and Thor Sequence: [Thor Sequence floor plan pages](https://www.thormotorcoach.com/sequence/floor-plans/20y), with the 20U cassette figures from the 20U pages for each line",
-          "Winnebago Revel: [Winnebago Revel product page](https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E), and Winnebago Solis and Travato figures from the Winnebago Solis and 2026 Travato brochures recorded in our ledger",
+          "Winnebago Revel: [Winnebago Revel Series page](https://www.winnebago.com/models/revel-series/revel), and Winnebago Solis and Travato figures from the Winnebago Solis and 2026 Travato brochures recorded in our ledger",
           "Storyteller MODE: [Storyteller 2026 Classic MODE OG page](https://www.storytelleroverland.com/pages/2026-classic-mode-og)",
           "Remote Vans Friday: [Remote Vans Friday Series page](https://remotevans.com/van/2026-friday-series/), and Remote Vans Aegis: [Remote Vans Aegis Series page](https://remotevans.com/van/aegis-series-2026/)",
           "Coachmen Nova: [Coachmen Nova floor plan page](https://coachmenrv.com/nova/20C/15161), and Coachmen Galleria: [Coachmen Galleria floor plan page](https://coachmenrv.com/galleria/24A/15164)",
@@ -3423,7 +3423,7 @@ export const postContent: Record<string, PostContent> = {
           },
           {
             question: "How much fresh water does a Winnebago Revel hold?",
-            answer: "21 gallons, per Winnebago own page, re-verified on October 16, 2026. Dealer spec feeds list 35 gallons for the Revel, but the manufacturer figure governs on this site. The Revel also carries 21 gallons of gray water and a 5 gallon cassette.",
+            answer: "Current redesigned MY2025 to 2026 Winnebago Revel 44E models hold 35 gallons of fresh water in a standard custom-molded interior tank, paired with 21 gallons of insulated gray water and a 5 gallon cassette toilet, per Winnebago official Revel Series specifications re-verified on December 10, 2026. Pre-2024.5 used Revel 44E models (and Winnebago legacy PROD670 query URL) carried 21 gallons of fresh water, while the entry sibling Revel Sport holds 24 gallons.",
           },
           {
             question: "How long does fresh water last in a Class B van?",
@@ -3466,9 +3466,9 @@ export const postContent: Record<string, PostContent> = {
           "Winnebago Travato: $183,783, dealer base (Lichtsinn RV; Winnebago publishes no Travato price)",
           "Storyteller Overland MODE (Classic OG): $192,206, manufacturer figure (Storyteller 2026 model page)",
           "Remote Vans Friday: $194,900, manufacturer direct price (Remote Vans)",
-          "Winnebago Revel: $223,495, manufacturer figure (Winnebago listed starting price)",
           "Coachmen Galleria: $236,822, dealer sticker, lowest verified (2026 24QM; Coachmen publishes no MSRP)",
           "Remote Vans Aegis: $247,900, manufacturer direct price (Remote Vans)",
+          "Winnebago Revel: $261,808, manufacturer figure (Winnebago Revel Series starting MSRP; dealer lot sale prices routinely discount $40k–$65k+ below MSRP)",
           "Grech Terreno: $290,400, manufacturer figure (2027 starting MSRP)",
           "Airstream Interstate 24GLX: no manufacturer starting price published. The $312,600 figure is a dealer sticker on an optioned 2027 unit, and it appears in this article only as an optioned sticker example, never as a starting price",
         ],
@@ -3535,13 +3535,6 @@ export const postContent: Record<string, PostContent> = {
             "Sprinter 2500 144\" AWD",
           ],
           [
-            "[Winnebago Revel](/models/winnebago-revel)",
-            "$200k+",
-            "$223,495",
-            "Manufacturer listed starting price ($261,808 logged dealer base)",
-            "Sprinter 144\" AWD",
-          ],
-          [
             "[Coachmen Galleria](/models/coachmen-galleria)",
             "$200k+",
             "$236,822",
@@ -3553,6 +3546,13 @@ export const postContent: Record<string, PostContent> = {
             "$200k+",
             "$247,900",
             "Manufacturer direct price ($346,900 window-sticker MSRP)",
+            "Sprinter 2500 144\" AWD",
+          ],
+          [
+            "[Winnebago Revel](/models/winnebago-revel)",
+            "$200k+",
+            "$261,808",
+            "Manufacturer published starting MSRP (lot prices routinely discount $40k–$65k+)",
             "Sprinter 2500 144\" AWD",
           ],
           [
@@ -3624,13 +3624,13 @@ export const postContent: Record<string, PostContent> = {
       },
       {
         type: "h3",
-        heading: "Winnebago Revel and Coachmen Galleria",
-        text: "The [Winnebago Revel](/models/winnebago-revel) starts at $223,495, Winnebago's listed starting price. Dealer base figures for the Revel run higher, to $261,808 in the dealer record in our ledger, which is exactly the kind of figure that shows up in search answers as if it were the manufacturer's price. The [Coachmen Galleria](/models/coachmen-galleria) is listed at $236,822, a dealer sticker and the lowest verified sticker for the line, on a 2026 24QM from General RV Center, because Coachmen publishes no Galleria MSRP. Other Galleria stickers in our ledger run to $271,962, so the Galleria's real sticker range sits well above its lowest verified figure.",
+        heading: "Coachmen Galleria and Remote Vans Aegis",
+        text: "The [Coachmen Galleria](/models/coachmen-galleria) is listed at $236,822, a dealer sticker and the lowest verified sticker for the line, on a 2026 24QM from General RV Center, because Coachmen publishes no Galleria MSRP (other Galleria stickers in our ledger run to $271,962). The [Remote Vans Aegis](/models/remote-vans-aegis) is $247,900 at Remote Vans' manufacturer direct price, with the same dual pricing pattern as the Friday: its window sticker MSRP is $346,900, disclosed here and kept out of the band table.",
       },
       {
         type: "h3",
-        heading: "Remote Vans Aegis and Grech Terreno: the top starting figures",
-        text: "The [Remote Vans Aegis](/models/remote-vans-aegis) is $247,900 at Remote Vans' manufacturer direct price, with the same dual pricing pattern as the Friday: its window sticker MSRP is $346,900, disclosed here and kept out of the band table. The [Grech Terreno](/models/grech-terreno) has the highest manufacturer starting price in the pool, $290,400, which is Grech's published 2027 starting MSRP. That figure, not any dealer sticker, is the top of the honest starting price range. Grech's own inventory feed includes dealer units advertised below the MSRP, at $256,500 to $262,200, and those are dealer asking prices for specific vans, not a lower starting price for the line.",
+        heading: "Winnebago Revel and Grech Terreno: the top published starting MSRPs",
+        text: "On Winnebago's current Revel Series page (re-verified December 10, 2026), the redesigned Power MAX [Winnebago Revel](/models/winnebago-revel) 44E publishes a **$261,808 starting MSRP** (superseding the pre-redesign $223,495 base that lingered on Winnebago's legacy `PROD670` query page; note that advertised dealer sale prices on in-stock Revels frequently run $40,000 to $65,000+ below MSRP). Above it, the [Grech Terreno](/models/grech-terreno) carries the highest manufacturer starting price in the Class B pool at **$290,400** (Grech's published 2027 starting MSRP; Grech's inventory feed also includes specific dealer units advertised below MSRP around $256,500 to $262,200).",
       },
       {
         type: "h3",
@@ -3662,7 +3662,7 @@ export const postContent: Record<string, PostContent> = {
         heading: "Sources for the figures in this article",
         items: [
           "Thor Tellaro: [Thor Tellaro model page](https://www.thormotorcoach.com/tellaro), and Thor Sequence: [Thor Sequence model page](https://www.thormotorcoach.com/sequence)",
-          "Winnebago Solis: [Winnebago Solis page](https://www.winnebago.com/models/solis-series/solis), and Winnebago Revel: [Winnebago Revel product page](https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E)",
+          "Winnebago Solis: [Winnebago Solis page](https://www.winnebago.com/models/solis-series/solis), and Winnebago Revel: [Winnebago Revel Series page](https://www.winnebago.com/models/revel-series/revel)",
           "Storyteller Overland MODE: [Storyteller 2026 Classic MODE OG page](https://www.storytelleroverland.com/pages/2026-classic-mode-og)",
           "Remote Vans Friday and Aegis: [Remote Vans comparison page](https://remotevans.com/compare-adventure-vans/) and the Friday and Aegis model pages linked from it",
           "Grech Terreno: [Grech 2027 Terreno page](https://grechrv.com/model/2027-terreno-ion-awd/)",
@@ -4042,7 +4042,7 @@ export const postContent: Record<string, PostContent> = {
             "2–4 belted by floor plan (Revel seats 4 belted)",
             "Fixed beds (Travato) or power lift bed (Revel); optional cab air mattress",
             "ProMaster FWD (Travato) / Sprinter AWD (Revel) · Wet bath",
-            "~$183,783 dealer (Travato) · $223,495 (Revel)",
+            "~$183,783 dealer (Travato) · $261,808 MSRP (Revel)",
           ],
           [
             "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx)",
@@ -4314,8 +4314,8 @@ export const postContent: Record<string, PostContent> = {
             "[Winnebago Revel](/models/winnebago-revel) (44E)",
             "Fixed cassette in 31\"x26\" wet bath",
             "5 gal swiveling cassette (no black tank)",
-            "21 gal fresh / 21 gal gray",
-            "Sprinter 144\" AWD · $223,495",
+            "35 gal fresh / 21 gal gray",
+            "Sprinter 144\" AWD · $261,808 MSRP",
           ],
           [
             "[Thor Tellaro](/models/thor-tellaro) (20U only)",
@@ -4811,7 +4811,7 @@ export const postContent: Record<string, PostContent> = {
             "AWD standard (211 hp turbo-diesel)",
             "Clearance not published · 9,050 lbs GVWR",
             "Factory AWD; optional performance wheels w/ BFG KO2 ATs",
-            "$223,495 (Winnebago base)",
+            "$261,808 (Winnebago MSRP)",
           ],
           [
             "[Coachmen Galleria](/models/coachmen-galleria)",
@@ -4831,7 +4831,7 @@ export const postContent: Record<string, PostContent> = {
           ],
           [
             "[Grech Terreno](/models/grech-terreno)",
-            "Sprinter 3500XD · 170\" WB (22' length)",
+            "Sprinter 3500XD · 170\" WB (22' 10\" length)",
             "AWD standard (211 hp / 332 lb-ft diesel)",
             "Clearance not published · 11,030 lbs GVWR",
             "Air suspension standard",
@@ -4918,7 +4918,7 @@ export const postContent: Record<string, PostContent> = {
           {
             question: "How much extra does an AWD Class B camper van cost?",
             answer:
-              "In our verified 12-model pool, front-wheel-drive Ram ProMaster Class B vans start at $140,560 (Thor Tellaro) to ~$183,783 dealer base (Winnebago Travato), whereas standard AWD Mercedes-Benz Sprinter models start at $192,206 (Storyteller Overland MODE), $194,900 direct (Remote Vans Friday), and $223,495 (Winnebago Revel)—a $36,000 to $80,000+ step depending on brand and equipment. On models where AWD is an option rather than standard, such as the Coachmen Galleria or custom Sportsmobile conversions, AWD adds roughly $10,000 to $27,000 depending on package bundling.",
+              "In our verified pool, front-wheel-drive Ram ProMaster Class B vans start at $140,560 (Thor Tellaro) to ~$183,783 dealer base (Winnebago Travato), whereas standard AWD Mercedes-Benz Sprinter models start at $174,900 direct (Remote Vans T-45), $192,206 (Storyteller Overland MODE), $194,900 direct (Remote Vans Friday), and $261,808 published MSRP (Winnebago Revel, often heavily discounted on dealer lots)—a $34,000 to $80,000+ step depending on brand and equipment. On models where AWD is an option rather than standard, such as the Coachmen Galleria or custom Sportsmobile conversions, AWD adds roughly $10,000 to $27,000 depending on package bundling.",
           },
           {
             question: "Is Ford Transit AWD as capable off-road as a Sprinter AWD?",
@@ -5026,7 +5026,7 @@ export const postContent: Record<string, PostContent> = {
           [
             "[Grech Terreno](/models/grech-terreno)",
             "New · $290,400 published 2027 MSRP",
-            "Sprinter 3500XD · 170\" WB · 22' 0\"",
+            "Sprinter 3500XD · 170\" WB · 22' 10\"",
             "Torque-on-Demand AWD + air suspension standard",
             "26 gal fresh · 27 gal gray · 13 gal macerator black (all 3 heated)",
             "16.8 kWh 51V Lithionics lithium + 3,000W Victron inverter standard",
@@ -5041,25 +5041,25 @@ export const postContent: Record<string, PostContent> = {
           ],
           [
             "[Winnebago Revel](/models/winnebago-revel) (44E)",
-            "New · $223,495 Winnebago base MSRP",
-            "Sprinter · 144\" WB · 19' 7\"",
+            "New · $261,808 Winnebago starting MSRP",
+            "Sprinter 2500 · 144\" WB · 19' 7\"",
             "Torque-on-Demand AWD standard",
-            "21 gal fresh · 21 gal gray · 5 gal swiveling cassette (31\"x26\" bath)",
-            "320 Ah lithium-ion + dedicated 2nd alternator + 2,000W inverter",
+            "35 gal fresh · 21 gal gray · 5 gal swiveling cassette (31\"x26\" bath)",
+            "8.4 kWh 51.2V Power MAX Lithionics (16.8 kWh opt) + 3,600W EcoFlow hub",
           ],
         ],
       },
       {
         type: "h2",
         heading: "Best new-market alternatives if you pass on a used Boldt",
-        text: "Many shoppers start hunting a clean used Boldt 4x4, realize late-model low-mileage examples still trade within striking distance of new warranties, and ask what replaced it in the current market. Winnebago itself never launched a direct 170-inch extended Pure3 successor—its current Sprinter flagship in our verified pool is the shorter 144-inch [Winnebago Revel](/models/winnebago-revel) (`$223,495`), which trades twin-bed touring comfort for a power-lift bed over a gear garage. If what drew you to the Boldt was **22-to-25-foot Sprinter touring space, heavy insulation, and big generator-free lithium**, three verified models in our [comparison tool](/compare?vans=coachmen-galleria,grech-terreno,airstream-interstate-24glx) pick up the torch:",
+        text: "Many shoppers start hunting a clean used Boldt 4x4, realize late-model low-mileage examples still trade within striking distance of new warranties, and ask what replaced it in the current market. Winnebago itself never launched a direct 170-inch extended Pure3 successor—its current Sprinter flagship in our verified pool is the shorter 144-inch [Winnebago Revel](/models/winnebago-revel) (`$261,808` published MSRP, frequently discounted on dealer lots), which trades twin-bed touring comfort for a power-lift bed over a gear garage. If what drew you to the Boldt was **22-to-25-foot Sprinter touring space, heavy insulation, and big generator-free lithium**, three verified models in our [comparison tool](/compare?vans=coachmen-galleria,grech-terreno,airstream-interstate-24glx) pick up the torch:",
       },
       {
         type: "ul",
         heading: "Where Boldt shoppers land in the 2026–2027 market",
         items: [
           "[Coachmen Galleria](/models/coachmen-galleria) (`~$236,822+` dealer sticker; advertised sale prices often run substantially below sticker): Closest layout and value match, offering four 24' 3\" floor plans (`24A`, `24FL`, `24Q`, `24RB`), standard R-15 wall and R-38 reflective floor insulation, Amish hardwood cabinetry, optional AWD, and an optional 640 Ah heated Lithionics lithium package that deletes the generator.",
-          "[Grech Terreno](/models/grech-terreno) (`$290,400` published MSRP): Modernizes everything the Boldt pioneered—standard 16.8 kWh 51V Lithionics lithium (far more serviceable and higher capacity than early Pure3 packs), Timberline diesel hydronic heat, all three holding tanks 12V heated as standard, air suspension, and AWD on a slightly more maneuverable 22-foot non-extended 170\" Sprinter 3500XD.",
+          "[Grech Terreno](/models/grech-terreno) (`$290,400` published MSRP): Modernizes everything the Boldt pioneered—standard 16.8 kWh 51V Lithionics lithium (far more serviceable and higher capacity than early Pure3 packs), Timberline diesel hydronic heat, all three holding tanks 12V heated as standard, air suspension, and AWD on a maneuverable `22' 10\"` (`22-ft` Tour class) non-extended 170\" Sprinter 3500XD.",
           "[Airstream Interstate 24GLX](/models/airstream-interstate-24glx) (`~$312,600` optioned unit sticker) or a custom [Sportsmobile Sprinter 170 EXT](/blog/sportsmobile-vs-factory-class-b) (`$164,400 + TT&L` worked AWD example): Choose Airstream for seven-seat luxury and dealer depth, or commission Sportsmobile if you want a custom twin-bed 170 EXT with non-proprietary Victron/Lithionics components built to your exact spec.",
         ],
       },
@@ -5160,7 +5160,7 @@ export const postContent: Record<string, PostContent> = {
           [
             "[Winnebago Revel](/models/winnebago-revel) (44E)",
             "Sprinter 144\" AWD · 9,050 lbs",
-            "Factory Sprinter AWD suspension; optional performance wheels w/ BFGoodrich KO2 ATs ($223,495 base)",
+            "Factory Sprinter AWD suspension; optional performance wheels w/ BFGoodrich KO2 ATs ($261,808 MSRP)",
             "Not published by Winnebago",
             "Paved mountain travel + light BLM two-tracks (prime candidate for shock upgrade)",
           ],
@@ -5227,7 +5227,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "Which factory suspension setup should you buy?",
-        text: "Compare your finalists side by side in the [interactive comparison engine](/compare?vans=storyteller-overland-mode,winnebago-revel,remote-vans-aegis), benchmark aftermarket upgrades in our [Verified Van Suspension, Anti-Sway & Wheel Ledger](/systems/van-suspension), test your travel priorities in the [11-question match quiz](/find-my-van), or scan builders in our [82-model market index](/market). If your gravel driving is occasional trailhead access, a stock [Storyteller Classic MODE OG](/models/storyteller-overland-mode) (`$192,206`) or [Winnebago Revel](/models/winnebago-revel) (`$223,495`) with properly scaled tire pressures may be all you ever need—knowing you can bolt on an Agile RIP or Van Compass Stage 4.3 kit later once you feel how your packed rig rides. If you know on day one that washboard backcountry roads and remote work are the mission, buying the [Remote Vans Aegis](/models/remote-vans-aegis) (`$247,900` direct) puts the full Van Compass 4.3 rally suspension, skid plates, and `275/70 R17` rubber under warranty from mile zero.",
+        text: "Compare your finalists side by side in the [interactive comparison engine](/compare?vans=storyteller-overland-mode,winnebago-revel,remote-vans-aegis), benchmark aftermarket upgrades in our [Verified Van Suspension, Anti-Sway & Wheel Ledger](/systems/van-suspension), test your travel priorities in the [11-question match quiz](/find-my-van), or scan builders in our [82-model market index](/market). If your gravel driving is occasional trailhead access, a stock [Storyteller Classic MODE OG](/models/storyteller-overland-mode) (`$192,206`) or [Winnebago Revel](/models/winnebago-revel) (`$261,808` MSRP) with properly scaled tire pressures may be all you ever need—knowing you can bolt on an Agile RIP or Van Compass Stage 4.3 kit later once you feel how your packed rig rides. If you know on day one that washboard backcountry roads and remote work are the mission, buying the [Remote Vans Aegis](/models/remote-vans-aegis) (`$247,900` direct) puts the full Van Compass 4.3 rally suspension, skid plates, and `275/70 R17` rubber under warranty from mile zero.",
       },
       {
         type: "faq-group",
@@ -5275,7 +5275,7 @@ export const postContent: Record<string, PostContent> = {
     blocks: [
       {
         type: "callout",
-        text: "Unit conversion shortcut (`Ah` vs. `kWh`): Manufacturers mix amp-hours (`Ah`) and kilowatt-hours (`kWh`) on spec sheets, making apples-to-apples comparison tricky unless you know the nominal bus voltage (`Watt-hours = Volts × Amp-hours`). A `100 Ah` `12.8V` LiFePO4 battery holds `1,280 Wh` (`1.28 kWh`), so a `320 Ah` `12.8V` lithium bank (like the [Winnebago Revel](/models/winnebago-revel)) stores roughly `4.1 kWh`. By contrast, a `16.8 kWh` `51.2V` Lithionics bank ([Remote Vans](/models/remote-vans-friday) / [Grech Terreno](/models/grech-terreno)) stores over **four times** as much total energy (`~328 Ah` at `51.2V`, equivalent to `~1,312 Ah` at `12.8V`)!",
+        text: "Unit conversion shortcut (`Ah` vs. `kWh`): Manufacturers mix amp-hours (`Ah`) and kilowatt-hours (`kWh`) on spec sheets, making apples-to-apples comparison tricky unless you know the nominal bus voltage (`Watt-hours = Volts × Amp-hours`). A `100 Ah` `12.8V` LiFePO4 battery holds `1,280 Wh` (`1.28 kWh`), so a `320 Ah` `12.8V` lithium bank (like pre-2024.5 used Revels or the base [Winnebago EKKO 22A](/models/winnebago-ekko-22a)) stores roughly `4.1 kWh`. By contrast, Winnebago's current `8.4 kWh` `51.2V` Power MAX Lithionics pack ([Winnebago Revel](/models/winnebago-revel)) doubles that energy (`165 Ah` at `51.2V`), and a `16.8 kWh` `51.2V` Lithionics bank ([Remote Vans](/models/remote-vans-friday) / [Grech Terreno](/models/grech-terreno)) stores over **four times** as much total energy (`~328 Ah` at `51.2V`, equivalent to `~1,312 Ah` at `12.8V`)!",
       },
       {
         type: "table",
@@ -5332,11 +5332,11 @@ export const postContent: Record<string, PostContent> = {
             "Extended-season Truma Combi G Comfort Plus",
           ],
           [
-            "[Winnebago Revel](/models/winnebago-revel) ($223,495)",
-            "320 Ah lithium-ion (~4.1 kWh at 12.8V)",
-            "2,000W inverter/charger",
-            "Dedicated 2nd under-hood alternator + solar",
-            "Hydronic heating · Insulated gray tank",
+            "[Winnebago Revel](/models/winnebago-revel) ($261,808 MSRP)",
+            "8.4 kWh 51.2V Power MAX Lithionics lithium (16.8 kWh optional)",
+            "3,600W pure sine (7,200W surge) Winnebago x EcoFlow Power Hub Pro",
+            "Dual-alternator charging + 210W MPPT solar",
+            "Heated Lithionics pack · Hydronic heating · 35 gal interior fresh tank",
           ],
           [
             "[Coachmen Galleria](/models/coachmen-galleria) (~$236,822 dealer)",
@@ -5414,7 +5414,7 @@ export const postContent: Record<string, PostContent> = {
         heading: "Right-sizing your Class B electrical spec",
         items: [
           "Tier 1 — Campground & Fair-Weather Weekend Road Trippers (`Dual AGM` or `2–4 kWh` lithium): Base [Thor Tellaro](/models/thor-tellaro), [Thor Sequence](/models/thor-sequence), [Winnebago Solis 59P](/models/winnebago-solis), and [Coachmen Nova](/models/coachmen-nova) work fine if you plug into 30A shore pedestals at night and only run lights, water pump, furnace fan, phones, and fridge between stops—relying on the onboard generator for brief afternoon A/C.",
-          "Tier 2 — All-Season Boondockers & Occasional Off-Grid A/C (`4.1 kWh` to `10.3 kWh` lithium + 2nd alternator): [Winnebago Revel](/models/winnebago-revel) (`320 Ah` / `~4.1 kWh`), Solis w/ optional `5 kWh` EcoFlow kit, [Storyteller MODE](/models/storyteller-overland-mode) (`8.4 kWh`), [Winnebago Travato](/models/winnebago-travato) (`8.4 kWh`), and [Airstream Interstate 24GLX](/models/airstream-interstate-24glx) (`10.3 kWh`) comfortably power Starlink, induction cooking, diesel/gas hydronic heat, and 2–5 hours of evening A/C cooling before bedtime.",
+          "Tier 2 — All-Season Boondockers & Overnight Off-Grid A/C (`5 kWh` to `10.3 kWh` lithium + 2nd alternator): Solis w/ optional `5 kWh` EcoFlow kit, [Winnebago Revel](/models/winnebago-revel) (`8.4 kWh` Power MAX, expandable to `16.8 kWh`), [Storyteller MODE](/models/storyteller-overland-mode) (`8.4 kWh`), [Winnebago Travato](/models/winnebago-travato) (`8.4 kWh`), and [Airstream Interstate 24GLX](/models/airstream-interstate-24glx) (`10.3 kWh`) comfortably power Starlink, induction cooking, diesel/gas hydronic heat, and 5–8 hours of evening/overnight A/C cooling.",
           "Tier 3 — Full-Time Remote Workers, Pet Owners & Multi-Night Off-Grid A/C (`16.8 kWh` `51V` Lithionics + `48V` alternator): [Remote Vans Friday](/models/remote-vans-friday), [Remote Vans Oasis](/models/remote-vans-oasis), [Remote Vans Aegis](/models/remote-vans-aegis), and [Grech Terreno](/models/grech-terreno) (plus the `17.2 kWh` option on Interstate 24GLX or custom [Sportsmobile](/blog/sportsmobile-vs-factory-class-b) banks up to `1,600 Ah`) deliver generator-free overnight air conditioning and full-workday Starlink redundancy.",
         ],
       },

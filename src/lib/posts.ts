@@ -526,11 +526,11 @@ export const posts: BlogPost[] = [
     slug: "revel-vs-travato",
     title: "Revel vs. Travato: Which Winnebago Class B Fits You?",
     excerpt:
-      "The Winnebago Revel and the Winnebago Travato are both Winnebago Class B vans for two people, and almost everything else about them splits. The Revel is the all wheel drive diesel adventure van on the short Mercedes-Benz Sprinter, in a single 44E floor plan, starting at $223,495 on Winnebago own published price, with 21 gallons of fresh water and a 5 gallon cassette toilet in a 31 by 26 inch wet bath. The Travato is the front wheel drive gasoline road trip van on the longer Ram ProMaster, in four floor plans, with no manufacturer price published at all: the best verified dealer base is $183,783, about $40,000 below the Revel, and it carries 18 gallons of fresh water on every floor plan with a flush toilet running to a black tank, not a cassette. The full head to head, from the verified ledger, with both Winnebago pages re-checked on November 4, 2026.",
+      "The Winnebago Revel and the Winnebago Travato are both Winnebago Class B vans for two people, and almost everything else about them splits. The redesigned Power MAX Revel 44E is the all-wheel-drive diesel adventure van on the short Mercedes-Benz Sprinter 144, starting at $261,808 on Winnebago's current Revel Series page (though dealer lot prices routinely discount well below MSRP), with a 35-gallon internal fresh water tank, 8.4 kWh 51.2V Lithionics Power MAX lithium, and a 5-gallon cassette toilet in a 31-by-26-inch wet bath. The Travato is the front-wheel-drive gasoline road-trip van on the longer Ram ProMaster 159, in four floor plans, with no manufacturer price published: the verified dealer base is $183,783, about $78,000 below the Revel's published MSRP, carrying 18 gallons of fresh water on every floor plan with a flush toilet running to a black tank.",
     category: "Van Comparison",
     readTime: "10 min",
     date: "2026-11-04",
-    updated: "2026-11-04",
+    updated: "2026-12-10",
     featured: true,
     image: {
       src: "/images/blog-covers/revel-vs-travato-blueprint.png",
@@ -551,8 +551,8 @@ export const posts: BlogPost[] = [
       "@type": "Article",
       headline: "Revel vs. Travato: Which Winnebago Class B Fits You?",
       description:
-        "Winnebago Revel vs Winnebago Travato, compared from the verified ledger, with both Winnebago pages re-checked on November 4, 2026: the Revel starts at $223,495 on Winnebago published price, sits on the all wheel drive Sprinter 144 chassis with a 2.0L turbo diesel, carries 21 gallons of fresh water and uses a 5 gallon cassette toilet, while the Travato has no manufacturer price published, starts at a dealer listed $183,783, sits on the front wheel drive ProMaster 159 chassis with a 3.6L V6 gasoline engine, carries 18 gallons of fresh water on every floor plan, and uses a flush toilet to a black tank of 11 or 12 gallons by floor plan. Both are two person vans with a wet bath and 6 ft 3 in of interior height.",
-      keywords: ["Revel vs Travato", "Winnebago Revel vs Travato", "Revel or Travato camper van", "Winnebago Revel price", "Winnebago Travato price", "Revel fresh water 21 gallons", "Travato fresh water 18 gallons", "Revel cassette toilet vs Travato black tank", "Sprinter vs ProMaster Winnebago", "Winnebago Class B comparison"],
+        "Winnebago Revel vs Winnebago Travato, compared from the verified ledger and re-verified on December 10, 2026: the redesigned Power MAX Revel 44E starts at $261,808 published Winnebago MSRP, sits on the all-wheel-drive Sprinter 144 chassis with a 2.0L turbo-diesel, carries 35 gallons of fresh water (21 gal gray), 8.4 kWh 51.2V Power MAX lithium, and a 5-gallon cassette toilet, while the Travato has no manufacturer price published, starts at a dealer-listed $183,783, sits on the front-wheel-drive ProMaster 159 chassis with a 3.6L V6 gasoline engine (276 hp), carries 18 gallons of fresh water on every floor plan, and uses a flush toilet to an 11- or 12-gallon black tank.",
+      keywords: ["Revel vs Travato", "Winnebago Revel vs Travato", "Revel or Travato camper van", "Winnebago Revel price", "Winnebago Travato price", "Revel fresh water 35 gallons", "Travato fresh water 18 gallons", "Revel cassette toilet vs Travato black tank", "Sprinter vs ProMaster Winnebago", "Winnebago Class B comparison"],
     },
   },
   {
@@ -790,7 +790,7 @@ export const posts: BlogPost[] = [
     category: "Buying Guide",
     readTime: "10 min",
     date: "2026-10-22",
-    updated: "2026-10-22",
+    updated: "2026-12-10",
     featured: true,
     image: {
       src: "/images/blog-covers/fresh-water-fill-port-hose.jpg",
@@ -805,14 +805,14 @@ export const posts: BlogPost[] = [
       { name: "Storyteller Overland — MODE Tank Capacities & Specs", url: "https://www.storytelleroverland.com/" },
       { name: "Thor Motor Coach — Sequence Floor Plan Water Capacities", url: "https://www.thormotorcoach.com/sequence" },
       { name: "Winnebago — Travato Fresh & Waste Tank Specifications", url: "https://www.winnebago.com/models/product/motorhomes/camper-van/travato" },
-      { name: "Winnebago — Revel 21-Gallon Fresh Water Specifications", url: "https://www.winnebago.com/models/revel-series/revel" },
+      { name: "Winnebago — Revel 35-Gallon Fresh Water Specifications", url: "https://www.winnebago.com/models/revel-series/revel" },
     ],
     schema: {
       "@type": "Article",
       headline: "Class B Fresh Water Capacity, Compared",
       description:
-        "Class B fresh water capacity compared for the twelve verified models, from 18 gallons on the Winnebago Travato to 37 gallons on the Storyteller MODE, with the Thor Tellaro and Sequence shown per floor plan at 22, 27 and 35 gallons, gray and waste capacities paired, and manufacturer figures used where dealer feeds disagree.",
-      keywords: ["Class B fresh water capacity", "camper van fresh water tank size", "Winnebago Travato water capacity", "Storyteller MODE 37 gallon", "Thor Tellaro water capacity", "Winnebago Revel 21 gallon fresh water", "Class B gray water capacity", "how long does camper van water last"],
+        "Class B fresh water capacity compared for the twelve verified models, from 18 gallons on the Winnebago Travato to 37 gallons on the Storyteller MODE (with 35 gallons standard on the redesigned Winnebago Revel 44E and Thor 20Y floor plans), gray and waste capacities paired, and current manufacturer figures distinguished from legacy pre-redesign specs.",
+      keywords: ["Class B fresh water capacity", "camper van fresh water tank size", "Winnebago Travato water capacity", "Storyteller MODE 37 gallon", "Thor Tellaro water capacity", "Winnebago Revel 35 gallon fresh water", "Class B gray water capacity", "how long does camper van water last"],
     },
   },
   {

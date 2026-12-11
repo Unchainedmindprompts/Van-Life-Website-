@@ -89,7 +89,7 @@ test("buildWeb3FormsPayload formats browser-direct Web3Forms payload cleanly", (
     subject: "Starry Van Quiz Match / Used Van Alert: Winnebago Revel",
     email: "buyer@example.com",
     fields: {
-      top_match: "Winnebago Revel ($223,495+)",
+      top_match: "Winnebago Revel ($261,808+)",
       used_class_b_van_alert: "Yes",
     },
   });
@@ -103,5 +103,5 @@ test("buildWeb3FormsPayload formats browser-direct Web3Forms payload cleanly", (
   assert.equal(payload.botcheck, "");
   assert.equal(payload.email, "buyer@example.com");
   assert.equal(payload.replyto, "buyer@example.com");
-  assert.equal(payload.top_match, "Winnebago Revel ($223,495+)");
+  assert.equal(payload.top_match, "Winnebago Revel ($261,808+)");
 });

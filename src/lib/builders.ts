@@ -155,7 +155,7 @@ export const BUILDERS: BuilderProfile[] = [
     ],
     compareMatchups: [
       {
-        title: "Oasis ($224.9k) vs. Winnebago Revel ($223.5k)",
+        title: "Oasis ($224.9k Direct) vs. Winnebago Revel ($261.8k MSRP)",
         subtitle: "16.8 kWh + Van Compass 4.3 vs. Enclosed Wet Bath",
         href: "/compare?vans=remote-vans-oasis,winnebago-revel",
       },
@@ -240,8 +240,8 @@ export const BUILDERS: BuilderProfile[] = [
     ],
     compareMatchups: [
       {
-        title: "Remote Vans Aegis ($247.9k) vs. Oasis ($224.9k) vs. Revel ($223.5k)",
-        subtitle: "Compare Factory $223k–$248k AWD Sprinters Against $235k+ Outside Van",
+        title: "Remote Vans Aegis ($247.9k) vs. Oasis ($224.9k) vs. Revel ($261.8k)",
+        subtitle: "Compare Factory $225k–$262k AWD Sprinters Against $235k+ Outside Van",
         href: "/compare?vans=remote-vans-aegis,remote-vans-oasis,winnebago-revel",
       },
     ],
@@ -317,7 +317,7 @@ export const BUILDERS: BuilderProfile[] = [
     ],
     compareMatchups: [
       {
-        title: "MODE ($192.2k) vs. Friday ($194.9k) vs. Revel ($223.5k)",
+        title: "MODE ($192.2k) vs. Friday ($194.9k) vs. Revel ($261.8k MSRP)",
         subtitle: "Benchmark ~$207.5k Turnkey Sprinter Against Factory AWD Rivals",
         href: "/compare?vans=storyteller-overland-mode,remote-vans-friday,winnebago-revel",
       },

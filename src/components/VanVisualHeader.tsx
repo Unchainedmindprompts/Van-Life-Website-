@@ -170,13 +170,13 @@ const VAN_VISUAL_MAP: Record<string, VanVisualSpec> = {
   "grech-terreno": {
     kind: "blueprint",
     silhouette: "sprinter-170-ext-awd",
-    lengthLabel: "22' 0\"",
+    lengthLabel: "22' 10\"",
     roofLabel: "10' 1\" High Roof AWD",
     driveBadge: "AWD",
     driveMode: "AWD",
-    chassisCallout: "Sprinter 3500XD · 170\" High Roof AWD",
+    chassisCallout: "Sprinter 3500XD · 170\" Non-Ext AWD",
     garageRefFeet: 12,
-    caption: "Scale elevation · Mercedes-Benz Sprinter 3500XD 170\" High Roof AWD (22' 0\" L × 10' 1\" H)",
+    caption: "Scale elevation · Mercedes-Benz Sprinter 3500XD 170\" Non-Ext High Roof AWD (22' 10\" L × 10' 1\" H)",
   },
   "airstream-interstate-24glx": {
     kind: "blueprint",
