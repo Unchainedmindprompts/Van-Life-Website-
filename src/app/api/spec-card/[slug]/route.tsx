@@ -11,7 +11,10 @@ import { buildQrSvgPath, generateQrMatrix } from "@/lib/qr-svg";
 
 function truncateText(text: string, maxLen: number): string {
   if (text.length <= maxLen) return text;
-  return `${text.slice(0, maxLen - 1).trimEnd()}…`;
+  const sliced = text.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(" ");
+  const cut = lastSpace > maxLen * 0.65 ? sliced.slice(0, lastSpace) : sliced;
+  return `${cut.trimEnd()}…`;
 }
 
 function getStatusBadge(subject: VanListing): {
@@ -319,7 +322,7 @@ export async function GET(
                     marginTop: "4px",
                   }}
                 >
-                  {truncateText(subject.seller.name, 34)}
+                  {truncateText(subject.seller.name, 48)}
                 </span>
               )}
             </div>
@@ -427,7 +430,7 @@ export async function GET(
                             fontSize: "13px",
                             fontWeight: 700,
                             color: "#9AA8B2",
-                            width: "195px",
+                            width: "176px",
                             flexShrink: 0,
                           }}
                         >
@@ -435,15 +438,15 @@ export async function GET(
                         </span>
                         <span
                           style={{
-                            fontSize: "14px",
+                            fontSize: "13px",
                             fontWeight: 700,
                             color: "#F4F0E8",
                             textAlign: "right",
                             flex: 1,
-                            lineHeight: 1.25,
+                            lineHeight: 1.24,
                           }}
                         >
-                          {truncateText(row.value, 54)}
+                          {truncateText(row.value, 98)}
                         </span>
                       </div>
                     ))}

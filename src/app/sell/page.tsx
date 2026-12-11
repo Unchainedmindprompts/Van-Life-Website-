@@ -340,7 +340,7 @@ export default function SellPage() {
 
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/api/spec-card/demo?v=monroney1"
+                  src="/api/spec-card/demo?v=monroney2"
                   alt="StarryVan 8.5x11 Monroney Lot & Overland-Show Window Sticker preview for Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile"
                   width={1360}
                   height={1760}
