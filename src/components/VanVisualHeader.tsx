@@ -358,7 +358,7 @@ const VAN_VISUAL_MAP: Record<string, VanVisualSpec> = {
     driveMode: "RWD_AWD",
     chassisCallout: "Sportsmobile Sprinter 170\" EXT",
     garageRefFeet: 12,
-    caption: "Founder's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile (24' 2\" tape-measured)",
+    caption: "Founder's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile (24' 2\" overall length)",
   },
   "transit-awd": {
     kind: "blueprint",

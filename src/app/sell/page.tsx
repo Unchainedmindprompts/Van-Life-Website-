@@ -238,7 +238,7 @@ export default function SellPage() {
               href="/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth"
               className="text-champagne underline hover:text-chalk"
             >
-              tape-measured Dec 1, 2026 inside 12-ft RV shop bays
+              measured firsthand Dec 1, 2026 inside 12-ft RV shop bays
             </Link>
             ). Every approved rig or builder slot gets a dedicated dossier page
             plus a downloadable digital build sheet you can share anywhere.
@@ -329,7 +329,7 @@ export default function SellPage() {
 
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/api/spec-card/demo?v=2"
+                  src="/api/spec-card/demo?v=3"
                   alt="StarryVan Verified Digital Build Sheet preview for Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile"
                   width={1200}
                   height={1200}

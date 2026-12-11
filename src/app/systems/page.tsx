@@ -50,7 +50,7 @@ const SUBSYSTEM_GUIDES = [
     eyebrow: "Roof Hardware & Shop Clearance",
     title: "Garage Roof-Clearance & DC A/C Heights",
     summary:
-      "Real manufacturer exterior heights (9' 0\" to 10' 1\"), 48V rooftop A/C shrouds, driveway apron breakover geometry, and tape-measured 12-ft RV shop depth math.",
+      "Real manufacturer exterior heights (9' 0\" to 10' 1\"), 48V rooftop A/C shrouds, driveway apron breakover geometry, and verified 12-ft RV shop depth math.",
     href: "/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     cta: "Read Roof & Garage Fit Test",
   },
@@ -454,7 +454,7 @@ export default function SystemsHubPage() {
             <p className="text-sm sm:text-base text-chalk/85 leading-relaxed">
               Brochures advertise lithium amp-hours without voltage and fresh
               water gallons without curb weight. Our calculators put honest
-              watts, pounds, and tape-measured roof heights in your hands before
+              watts, pounds, and verified roof heights in your hands before
               you sign a build order.
             </p>
           </div>

@@ -254,7 +254,7 @@ export const FOUNDER_REFERENCE_SHOWCASE: VanListing = {
   chemistry: "Custom / Spec to Order",
   solarWatts: null,
   alternatorCharging: "30A shore inlet (tested w/ 50A 14-50R shop dogbone)",
-  exteriorLengthDisplay: "24 ft 2 in (290\" tape-measured)",
+  exteriorLengthDisplay: "24 ft 2 in (290\" overall)",
   exteriorLengthInches: 290,
   exteriorHeightDisplay: "10' 8\"–11' 0\" class (verify w/ rooftop A/C)",
   exteriorHeightInches: null,
@@ -313,9 +313,9 @@ export const FOUNDER_REFERENCE_SHOWCASE: VanListing = {
     },
   ],
   summary:
-    "Founder Mark Abplanalp's personal 2013 Mercedes-Benz Sprinter 3500 170 EXT built by Sportsmobile—owned for 13 years with zero conversion failures and tape-measured on December 1, 2026 inside 12-foot RV shop bays. Displayed here solely as a live preview of how StarryVan standardizes specs and auto-generates 1200x1200 Facebook Marketplace Photo #2 Spec Cards.",
+    "Founder Mark Abplanalp's personal 2013 Mercedes-Benz Sprinter 3500 170 EXT built by Sportsmobile—owned for 13 years with zero conversion failures and fit-tested on December 1, 2026 inside 12-foot RV shop bays. Displayed here solely as a sample preview of how StarryVan standardizes verified specs against factory baselines.",
   highlights: [
-    "Tape-measured 24 ft 2 in (290 in) bumper-to-bumper length on the dually Sprinter 3500 170\" EXT chassis",
+    "Verified 24 ft 2 in (290 in) bumper-to-bumper length on the dually Sprinter 3500 170\" EXT chassis",
     "Verified 12-ft (144 in) RV garage door fit with 10 ft 10 in spare depth inside a 35 ft clear shop bay",
     "13-year single-family ownership durability benchmark: zero roof leaks, zero cabinet delamination",
     "Mid-ship stone-pattern galley, opposing rear lounge/berth, and swiveling front cab dinette",

@@ -350,7 +350,7 @@ export const postContent: Record<string, PostContent> = {
         type: "ul",
         items: [
           "**Trap 1 — Assuming 'All-Wheel Drive' includes a 4-Low transfer case:** Neither Ford Transit Intelligent AWD (EKKO 22A, AEONrv) nor Mercedes-Benz Sprinter 2.0L AWD (EKKO 23B, Open Trail 25 AO) has low-range gearing. For steep, technical rock ledges requiring 4-Low crawl control, you need a truck-frame build (Paragon, Baja, or custom [Field Van Classic 4x4](/blog/field-van-vs-sportsmobile) E-350 cutaway w/ Atlas II transfer case).",
-          "**Trap 2 — The 10-ft, 12-ft & 14-ft Shop Door Trap:** None of these 8 rigs fits a 7–8 ft residential garage. Fixed-roof crossovers (`10' 0\"` to `11' 2\"`) require a **12-ft RV shop door** (even Rossmönster's `9' 11\"` lowered pop-top leaves only `1 inch` under a 10-ft header before driveway apron slope!), and the `12' 7\"` Storyteller GXV HILT crashes into a 12-ft door and demands a **14-ft commercial bay** ([full tape-measure guide](/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth)).",
+          "**Trap 2 — The 10-ft, 12-ft & 14-ft Shop Door Trap:** None of these 8 rigs fits a 7–8 ft residential garage. Fixed-roof crossovers (`10' 0\"` to `11' 2\"`) require a **12-ft RV shop door** (even Rossmönster's `9' 11\"` lowered pop-top leaves only `1 inch` under a 10-ft header before driveway apron slope!), and the `12' 7\"` Storyteller GXV HILT crashes into a 12-ft door and demands a **14-ft commercial bay** ([full garage & shop fit guide](/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth)).",
           "**Trap 3 — Full Water Tanks Eat 334 to 1,001 Pounds of Payload:** `50` to `120` gallons sounds effortless until you multiply by `8.34 lbs/gal` (`417 lbs` on EKKO, `492 lbs` on AEONrv, `1,001 lbs` on GXV HILT). Test your exact passenger + water + e-bike weight in our [Real Payload (OCCC) Calculator](/systems/payload-calculator).",
           "**Trap 4 — Window-Sticker MSRP vs. See-Through / Lot Pricing & Warranty Conflicts:** Storyteller's GXV HILT carries a `$707,311.15` window-sticker MSRP alongside a `$505,222` See-Through direct price; Tiffin omits MSRP entirely online while dealers discount heavily off `~$260k+` stickers; and AEONrv's public website shows a documented discrepancy between 3-year and 10-year Victron battery warranty mentions across subpages (confirm exact written battery term on your purchase contract).",
         ],
@@ -917,7 +917,7 @@ export const postContent: Record<string, PostContent> = {
   "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth": {
     slug: "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     intro:
-      "Every week a prospective Class B buyer asks some version of the same question: *'It's just a van—can I park it inside my home garage so HOA rules, hail, and winter winterizing disappear?'* For a standard residential garage with a `7-foot` (`84-inch`) or `8-foot` (`96-inch`) sectional door, the answer across every high-roof Class B motorhome in our verified pool is an immediate, unforgiving **no**. Even purpose-built 'RV garages' routinely ambush Sprinter and ProMaster owners in two places brochures never mention: `10-foot` doors that clip rooftop air-conditioner shrouds when backing across an angled driveway apron, and nominal `'30-foot'` builder floor-plan callouts that shrink to barely `26 feet` of clear interior depth once concrete stem walls, 2x6 framing, and overhead door tracks take their cut. On December 1, 2026, I backed my own **`24 ft 2 in` `2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile`** into two newly completed residential RV shop bays—tape measure in hand—to document exact roof, track, width, depth, `50A` shore-power, and heated winter-storage math.",
+      "Every week a prospective Class B buyer asks some version of the same question: *'It's just a van—can I park it inside my home garage so HOA rules, hail, and winter winterizing disappear?'* For a standard residential garage with a `7-foot` (`84-inch`) or `8-foot` (`96-inch`) sectional door, the answer across every high-roof Class B motorhome in our verified pool is an immediate, unforgiving **no**. Even purpose-built 'RV garages' routinely ambush Sprinter and ProMaster owners in two places brochures never mention: `10-foot` doors that clip rooftop air-conditioner shrouds when backing across an angled driveway apron, and nominal `'30-foot'` builder floor-plan callouts that shrink to barely `26 feet` of clear interior depth once concrete stem walls, 2x6 framing, and overhead door tracks take their cut. On December 1, 2026, I backed my own **`24 ft 2 in` `2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile`** into two newly completed residential RV shop bays to document exact roof, track, width, depth, `50A` shore-power, and heated winter-storage math.",
     relatedSlugs: [
       "off-grid-power-systems-class-b",
       "best-class-b-vans-for-winter",
@@ -1084,8 +1084,8 @@ export const postContent: Record<string, PostContent> = {
       },
       {
         type: "h2",
-        heading: "December 1, 2026 tape-measure test: Bay A ('22×36') vs. Bay B ('20×30')",
-        text: "Height gets you past the header; **clear interior depth** decides whether the door can actually close behind your rear bumper. Architectural plans and builder spec sheets quote garages by *nominal exterior footprint* (`'20×30'`, `'22×36'`, `'24×40'`). Van owners live inside the *net drywall-to-closed-door interior envelope*. On December 1, 2026, I drove my **`24 ft 2 in` (`290-inch`) `2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile`**—the same long-body Sprinter footprint class as the `24' 3\"` [Coachmen Galleria](/models/coachmen-galleria) and just seven inches shorter than the `24 ft 9 in` [Airstream Interstate 24GLX](/models/airstream-interstate-24glx)—into two newly finished residential RV shop bays (`Bay A` and `Bay B`) and pulled a steel tape across every wall, door track, and threshold.",
+        heading: "December 1, 2026 physical fit test: Bay A ('22×36') vs. Bay B ('20×30')",
+        text: "Height gets you past the header; **clear interior depth** decides whether the door can actually close behind your rear bumper. Architectural plans and builder spec sheets quote garages by *nominal exterior footprint* (`'20×30'`, `'22×36'`, `'24×40'`). Van owners live inside the *net drywall-to-closed-door interior envelope*. On December 1, 2026, I drove my **`24 ft 2 in` (`290-inch`) `2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile`**—the same long-body Sprinter footprint class as the `24' 3\"` [Coachmen Galleria](/models/coachmen-galleria) and just seven inches shorter than the `24 ft 9 in` [Airstream Interstate 24GLX](/models/airstream-interstate-24glx)—into two newly finished residential RV shop bays (`Bay A` and `Bay B`) and measured every interior wall, door track, and threshold directly.",
       },
       {
         type: "image",
@@ -1098,7 +1098,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "table",
         caption:
-          "Table 2 — December 1, 2026 Tape-Measure Fit Test: 24 ft 2 in Sprinter 170 EXT in Two Residential RV Bays",
+          "Table 2 — December 1, 2026 Physical RV Bay Fit Test: 24 ft 2 in Sprinter 170 EXT in Two Residential RV Bays",
         headers: [
           "Measured Dimension",
           "Bay A (Nominal '22×36' RV Shop)",
@@ -1147,7 +1147,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "Where did 3 feet 7 inches go? The 'nominal 30-foot' shop depth lesson",
-        text: "Look closely at the second row of Table 2, because that single tape-measure finding will save extended-Sprinter buyers from a heartbreaking closing-day surprise. `Bay B` is marketed on builder plans as a nominal `'20×30'` RV garage. If you own a `24 ft 2 in` Sprinter `170 EXT`, a `24' 3\"` [Coachmen Galleria](/models/coachmen-galleria), or a `24 ft 9 in` [Airstream Interstate 24GLX](/models/airstream-interstate-24glx), `'30 feet'` sounds like nearly six feet of comfortable cushion. Yet when we hooked the tape against the finished back drywall of `Bay B` and pulled it to the inside face of the closed sectional door panels and vertical steel track brackets, **usable clear interior depth measured exactly `26 ft 5 in` (`317 inches`)**—a **`3 ft 7 in` (`43-inch`)** discrepancy from nominal exterior framing callouts once foundation stem-wall ledges, insulated wall thickness, front return walls, and inner door stiffeners are accounted for.",
+        text: "Look closely at the second row of Table 2, because that single field-test finding will save extended-Sprinter buyers from a heartbreaking closing-day surprise. `Bay B` is marketed on builder plans as a nominal `'20×30'` RV garage. If you own a `24 ft 2 in` Sprinter `170 EXT`, a `24' 3\"` [Coachmen Galleria](/models/coachmen-galleria), or a `24 ft 9 in` [Airstream Interstate 24GLX](/models/airstream-interstate-24glx), `'30 feet'` sounds like nearly six feet of comfortable cushion. Yet when we measured directly from the finished back drywall of `Bay B` to the inside face of the closed sectional door panels and vertical steel track brackets, **usable clear interior depth measured exactly `26 ft 5 in` (`317 inches`)**—a **`3 ft 7 in` (`43-inch`)** discrepancy from nominal exterior framing callouts once foundation stem-wall ledges, insulated wall thickness, front return walls, and inner door stiffeners are accounted for.",
       },
       {
         type: "p",
@@ -1206,12 +1206,12 @@ export const postContent: Record<string, PostContent> = {
       },
       {
         type: "h2",
-        heading: "Pre-purchase & shop-planning tape-measure checklist",
+        heading: "Pre-purchase & shop-planning dimension checklist",
         text: "Whether you are matching a Class B van to a garage you already own or reviewing blueprints for a detached RV shop, run these six physical checks before signing anything—then compare exact model lengths in our [side-by-side spec engine](/compare), narrow candidates with the [11-question Find My Van quiz](/find-my-van), or scan all 81 models in our [Class B market index](/market):",
       },
       {
         type: "ol",
-        heading: "6 measurements to pull with a real steel tape",
+        heading: "6 critical dimensions to verify before buying or building",
         items: [
           "Lowest hanging point in the open door doorway (not framed rough header): Open the garage door completely and measure from the concrete threshold up to whichever hangs lowest—the wood trim stop, weatherseal lip, or hanging bottom door panel.",
           "Driveway apron breakover slope: Check whether your driveway pitches up or down across the garage threshold; allow at least `4 to 6 inches` of extra vertical roof clearance beyond static flat-ground height on 159-inch and 170-inch wheelbases.",
@@ -1237,7 +1237,7 @@ export const postContent: Record<string, PostContent> = {
           {
             question: "Does a 24-foot Sprinter 170 EXT fit inside a nominal '30-foot' RV garage?",
             answer:
-              "Barely, and without rear hitch accessories. In our December 1, 2026 tape-measure test, a newly built nominal '20×30' RV bay measured 26 ft 5 in of clear drywall-to-door interior depth once stem walls, framing, and door tracks took 3 ft 7 in—leaving just 2 ft 3 in of total front-and-rear margin for our 24 ft 2 in Sprinter 170 EXT. A nominal '36-foot' bay (35 ft 0 in clear depth) gave 10 ft 10 in of spare room for rear bike racks and workbenches.",
+              "Barely, and without rear hitch accessories. In our December 1, 2026 physical RV bay fit test, a newly built nominal '20×30' RV bay measured 26 ft 5 in of clear drywall-to-door interior depth once stem walls, framing, and door tracks took 3 ft 7 in—leaving just 2 ft 3 in of total front-and-rear margin for our 24 ft 2 in Sprinter 170 EXT. A nominal '36-foot' bay (35 ft 0 in clear depth) gave 10 ft 10 in of spare room for rear bike racks and workbenches.",
           },
           {
             question: "Can I plug a 30-amp Class B camper van into a 50-amp NEMA 14-50 garage outlet?",
@@ -4874,7 +4874,7 @@ export const postContent: Record<string, PostContent> = {
         heading: "The four hidden penalties of AWD / 4x4 hardware",
         items: [
           "Payload consumption: A front differential, transfer case, front half-shafts, heavier subframes, skid plates, and LT-rated all-terrain tires (such as the BFGoodrich KO2/KO3 `275/70 R17` setup on the [Remote Vans Aegis](/models/remote-vans-aegis)) add hundreds of pounds of curb weight inside a fixed `9,050 lb` Sprinter 2500 GVWR ceiling. Every pound spent under the floor is a pound subtracted from passengers, e-bikes, and fresh water.",
-          "Exterior roof height and garage clearance: Factory AWD Sprinters sit several inches taller than 2WD cargo vans before upfitters bolt on rooftop air conditioners, Maxxair fans, solar racks, and Starlink dishes. As our [Class B garage height & shop fit test](/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth) demonstrates with a tape measure, high-roof AWD Sprinters routinely crowd or clip `10-foot` doors on angled aprons and realistically demand a **`12-foot` (`144-inch`) RV bay door** for indoor storage.",
+          "Exterior roof height and garage clearance: Factory AWD Sprinters sit several inches taller than 2WD cargo vans before upfitters bolt on rooftop air conditioners, Maxxair fans, solar racks, and Starlink dishes. As our [Class B garage height & shop fit test](/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth) demonstrates firsthand, high-roof AWD Sprinters routinely crowd or clip `10-foot` doors on angled aprons and realistically demand a **`12-foot` (`144-inch`) RV bay door** for indoor storage.",
           "Fuel, tires, and driveline service: Expect roughly a 1 to 3 MPG highway penalty from AWD driveline drag, higher stance aerodynamics, and heavy E-load all-terrain tires. Routine diesel Sprinter service runs `$1,200 to $2,500` per year in published maintenance guides (vs. `$1,050 to $1,500` on a gas ProMaster), plus periodic transfer-case and front-differential fluid changes and five-tire rotations.",
           "Higher replacement value and insurance basis: Because AWD Sprinter Class B vans start between `$192,206` and `$290,400+` rather than `$140,560` to `$183,783`, collision and comprehensive premiums—and state registration excise taxes in states that tax MSRP—scale directly with the higher hull value.",
         ],
@@ -5222,7 +5222,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "Don't forget roof height: every inch of suspension lift taxes your garage door",
-        text: "One practical warning from our own shop tape measure: lifting a high-roof AWD Sprinter by two inches and stepping up from `245/70 R17` to `275/70 R17` tires raises your rooftop air-conditioner shroud and Starlink dish by nearly three inches overall. As documented in our [December 2026 Sprinter RV garage fit test](/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth), stock high-roof Class B vans already fail every 7-foot and 8-foot residential door and crowd 10-foot doors on sloped aprons—so verify your storage bay's clear opening height and overhead door-track hang-down before ordering a lift kit.",
+        text: "One practical warning from our own RV shop fit tests: lifting a high-roof AWD Sprinter by two inches and stepping up from `245/70 R17` to `275/70 R17` tires raises your rooftop air-conditioner shroud and Starlink dish by nearly three inches overall. As documented in our [December 2026 Sprinter RV garage fit test](/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth), stock high-roof Class B vans already fail every 7-foot and 8-foot residential door and crowd 10-foot doors on sloped aprons—so verify your storage bay's clear opening height and overhead door-track hang-down before ordering a lift kit.",
       },
       {
         type: "h2",

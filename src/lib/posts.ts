@@ -435,7 +435,7 @@ export const posts: BlogPost[] = [
     slug: "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     title: "Will a Class B Camper Van Fit in a Garage? Real Roof Heights, 12-Ft Doors & Shop Depth Math",
     excerpt:
-      "Standard 7-foot and 8-foot residential garage doors block every high-roof Class B camper van on the market, 10-foot doors leave perilous margin once rooftop A/C shrouds and sloped driveway aprons enter the equation, and nominal '30-foot' RV garage floor plans lose over three and a half feet of interior depth to stem walls, framing, and sectional door tracks. On December 1, 2026, I backed my 24 ft 2 in 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile into two newly built residential RV bays with a tape measure—testing 12-foot doors, 35 ft 0 in vs. 26 ft 5 in clear interior depths, high-lift ceiling tracks, 50A NEMA 14-50 shore power, and 45–55°F mini-split winter storage.",
+      "Standard 7-foot and 8-foot residential garage doors block every high-roof Class B camper van on the market, 10-foot doors leave perilous margin once rooftop A/C shrouds and sloped driveway aprons enter the equation, and nominal '30-foot' RV garage floor plans lose over three and a half feet of interior depth to stem walls, framing, and sectional door tracks. On December 1, 2026, I backed my 24 ft 2 in 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile into two newly built residential RV bays—testing 12-foot doors, 35 ft 0 in vs. 26 ft 5 in clear interior depths, high-lift ceiling tracks, 50A NEMA 14-50 shore power, and 45–55°F mini-split winter storage.",
     category: "Buying Guide",
     readTime: "13 min",
     date: "2026-12-01",
@@ -478,7 +478,7 @@ export const posts: BlogPost[] = [
       "@type": "Article",
       headline: "Will a Class B Camper Van Fit in a Garage? Real Roof Heights, 12-Ft Doors & Shop Depth Math",
       description:
-        "Owner tape-measure field test and 12-model specification ledger answering whether a Class B camper van fits in a home garage or RV shop: verified exterior lengths and heights across Sprinter and ProMaster models, why 7-ft and 8-ft doors fail, 10-ft vs. 12-ft door breakover math, December 1, 2026 Sprinter 170 EXT (24 ft 2 in) fit tests inside 35 ft 0 in and 26 ft 5 in bays, high-lift door tracks, 50A NEMA 14-50 to 30A TT-30 shore adapters, and 45–55°F mini-split winter LiFePO4 protection.",
+        "Firsthand owner RV bay fit test and 12-model specification ledger answering whether a Class B camper van fits in a home garage or RV shop: verified exterior lengths and heights across Sprinter and ProMaster models, why 7-ft and 8-ft doors fail, 10-ft vs. 12-ft door breakover math, December 1, 2026 Sprinter 170 EXT (24 ft 2 in) fit tests inside 35 ft 0 in and 26 ft 5 in bays, high-lift door tracks, 50A NEMA 14-50 to 30A TT-30 shore adapters, and 45–55°F mini-split winter LiFePO4 protection.",
       keywords: [
         "will a Class B van fit in a garage",
         "Class B camper van garage door height",

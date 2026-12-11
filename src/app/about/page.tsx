@@ -205,7 +205,7 @@ export default function AboutPage() {
           <div className="max-w-2xl">
             <div className="w-13 h-[3px] bg-signal mb-4" />
             <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne mb-2">
-              Real Miles · Real Tape-Measure Checks
+              Real Miles · Firsthand Ownership Verification
             </p>
             <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-chalk leading-none mb-4">
               Every Spec Checked Against What Actually Matters at Camp.

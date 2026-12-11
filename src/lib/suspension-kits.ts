@@ -515,7 +515,7 @@ export function calculateSuspensionPlan(
   if (input.garageLimit === "tight-10ft") {
     const liftedKit = matchedKits.find((k) => k.liftInchesMax >= 1.5);
     if (liftedKit) {
-      garageWarning = `10-ft Garage Door Alert: ${liftedKit.shortName} adds up to ${liftedKit.liftInchesMax}" of ride height (and larger AT tires add another ~1"). Stock high-roof Sprinters and Transits already sit at 9' 6"–10' 4"—tape-measure your clear door header and sloped driveway breakover before ordering any lift kit.`;
+      garageWarning = `10-ft Garage Door Alert: ${liftedKit.shortName} adds up to ${liftedKit.liftInchesMax}" of ride height (and larger AT tires add another ~1"). Stock high-roof Sprinters and Transits already sit at 9' 6"–10' 4"—measure your clear door header and sloped driveway breakover before ordering any lift kit.`;
     } else {
       garageWarning =
         "10-ft Door Safe Path: Your top match adds 0\" to ~0.75\" of static height—keeping roof-clearance impact minimal while still eliminating sway and head-toss.";
@@ -628,7 +628,7 @@ export const SUSPENSION_FAQS = [
     question:
       "How much roof height does a Van Compass Topo 2.0 or Agile RIP lift add for garage clearance?",
     answer:
-      "Expect roughly 1.5 to 2.0 inches of height gain from an Agile RIP or Van Compass Topo 2.0 suspension lift, plus another 0.75 to 1.25 inches if you step up to taller LT all-terrain tires. Because stock high-roof Class B vans already measure 9' 4\" to 10' 4\", always tape-measure a 10-foot garage door header and driveway apron slope before ordering a lift.",
+      "Expect roughly 1.5 to 2.0 inches of height gain from an Agile RIP or Van Compass Topo 2.0 suspension lift, plus another 0.75 to 1.25 inches if you step up to taller LT all-terrain tires. Because stock high-roof Class B vans already measure 9' 4\" to 10' 4\", always verify your 10-foot garage door header and driveway apron slope before ordering a lift.",
   },
   {
     question:
