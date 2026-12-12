@@ -10,8 +10,8 @@ import {
 import { vans } from "@/lib/vans";
 
 const PAGE_TITLE =
-  "My Van Garage | Save & Compare Camper Vans, Parts & Build Notes";
-const PAGE_DESCRIPTION = `Save and compare ${vans.length} verified Class B camper vans & 4x4 rigs, pin Method wheels, suspension & lithium power kits, paste links from any website, share or email your board link to your spouse or builder, and set zero-spam local deal alerts.`;
+  "My Van Garage | Save Camper Vans, Accessories, Links & Idea Photos";
+const PAGE_DESCRIPTION = `Copy and paste links to your favorite camper vans, Facebook Marketplace ads, wheels, accessories, and interior idea photos into one visual library—compare ${vans.length} verified Class B & 4x4 rigs, organize build notes, and share one clean link with your spouse or custom builder.`;
 const HERO_IMG =
   "/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test.webp";
 const HERO_OG =
@@ -28,7 +28,7 @@ export const GARAGE_FAQS = [
   {
     question: "Can I save links and photos from Facebook Marketplace, RVTrader, or parts sites?",
     answer:
-      "Yes. Paste any link into the top bar and tap Save Link. StarryVan Garage automatically pulls a visual preview card where you can keep personal notes alongside your saved vans, wheels, and suspension kits.",
+      "Yes. Copy and paste any website or photo link into the top bar—such as Facebook Marketplace or RVTrader listings, wheels, roof racks, accessories, or interior layout photos—choose a folder, and click Save To Library. StarryVan Garage automatically pulls a visual photo card where you can write personal notes alongside your saved vans and suspension kits.",
   },
   {
     question: "Can Siri, ChatGPT, Grok, or Claude add items to my Garage?",

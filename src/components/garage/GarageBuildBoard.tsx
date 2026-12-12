@@ -18,6 +18,7 @@ import {
   parseGarageIncomingAction,
   summarizeSavedProfileChips,
   type AlertTriggerKey,
+  type GaragePinCategory,
   type PersonalFitTier,
 } from "@/lib/buyer-garage";
 import { validateInquiry } from "@/lib/inquiry-validation";
@@ -143,8 +144,13 @@ export default function GarageBuildBoard({
 
   // 1-step Paste Link & Save state
   const [linkInput, setLinkInput] = useState("");
+  const [linkFolder, setLinkFolder] = useState<"auto" | GaragePinCategory>(
+    "auto"
+  );
   const [savingLink, setSavingLink] = useState(false);
   const [linkError, setLinkError] = useState("");
+  const [showHowItWorks, setShowHowItWorks] = useState(false);
+  const linkInputRef = useRef<HTMLInputElement | null>(null);
 
   // Quick dropdown fallback for all 27 models / 12 kits
   const [selectModelId, setSelectModelId] = useState("");
@@ -317,12 +323,15 @@ export default function GarageBuildBoard({
       // keep default
     }
 
+    const chosenCategory: GaragePinCategory =
+      linkFolder === "auto" ? "builder-idea" : linkFolder;
+
     // Save immediately so it feels instant on mobile
     const initial = addGaragePin({
       url: normalized,
       title: hostLabel,
       siteName: hostLabel,
-      category: "builder-idea",
+      category: chosenCategory,
       note: "",
       addedVia: "manual",
     });
@@ -349,7 +358,10 @@ export default function GarageBuildBoard({
           imageUrl: data.imageUrl || undefined,
           siteName: data.siteName || hostLabel,
           priceLabel: data.priceLabel || undefined,
-          category: data.suggestedCategory ?? "builder-idea",
+          category:
+            linkFolder === "auto"
+              ? data.suggestedCategory ?? "builder-idea"
+              : linkFolder,
           note: "",
           addedVia: "manual",
         });
@@ -563,20 +575,23 @@ export default function GarageBuildBoard({
         </div>
 
         <div className="relative z-10 max-w-6xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div className="inline-flex items-center gap-2 mb-1.5">
-                <span className="w-5 h-[3px] bg-signal" aria-hidden="true" />
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 mb-2">
+                <span className="w-6 h-[3px] bg-signal" aria-hidden="true" />
                 <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-champagne">
-                  Saved On This Browser · Zero Login
+                  Your Personal Rig, Accessory &amp; Idea Library · Zero Login
                 </span>
               </div>
-              <h1 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-chalk leading-none tracking-tight">
-                My Van Garage
+              <h1 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-chalk leading-[0.96] tracking-tight">
+                Your Dream Van &amp; Build Library — All In One Place.
               </h1>
-              <p className="text-xs sm:text-sm text-chalk/80 mt-1">
-                Save vans, parts &amp; links right here—then share or email your
-                board link anytime.
+              <p className="text-xs sm:text-sm text-chalk/85 leading-relaxed mt-2.5">
+                Copy and paste links to your favorite camper vans, Facebook
+                Marketplace rigs, wheels, accessories, and interior idea photos
+                into one visual library. Organize notes and folders, check real
+                garage-door &amp; pet A/C fit, and share one clean link with
+                your spouse or custom builder.
               </p>
             </div>
 
@@ -695,16 +710,27 @@ export default function GarageBuildBoard({
       {mainTab === "board" && (
         <section className="py-6 sm:py-9 px-4 sm:px-6">
           <div className="max-w-6xl mx-auto space-y-5">
-            {/* Simple 1-Line Paste Link Bar + 3 Clean Quick Chips */}
-            <div className="bg-stone-card border border-ink/16 rounded-sm p-3.5 sm:p-5 shadow-xs space-y-3 print:hidden">
+            {/* Descriptive Paste Link & Idea Photo Drop Box + Quick Chips */}
+            <div className="bg-stone-card border border-ink/16 rounded-sm p-4 sm:p-5 shadow-xs space-y-3.5 print:hidden">
+              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <label
+                  htmlFor="quick-pin-link"
+                  className="font-display font-extrabold uppercase text-lg sm:text-xl text-ink tracking-wide"
+                >
+                  Copy &amp; Paste Any Rig, Accessory, Or Idea Photo Link
+                </label>
+                <span className="text-xs text-ink-muted">
+                  FB Marketplace · RVTrader · Wheels &amp; Racks · Interior
+                  Photos
+                </span>
+              </div>
+
               <form
                 onSubmit={handleQuickSaveLink}
-                className="flex items-stretch gap-2"
+                className="flex flex-col sm:flex-row items-stretch gap-2"
               >
-                <label htmlFor="quick-pin-link" className="sr-only">
-                  Paste any website or photo link to save
-                </label>
                 <input
+                  ref={linkInputRef}
                   id="quick-pin-link"
                   type="text"
                   value={linkInput}
@@ -712,16 +738,35 @@ export default function GarageBuildBoard({
                     setLinkInput(e.target.value);
                     if (linkError) setLinkError("");
                   }}
-                  placeholder="Paste any link (FB Marketplace, wheels, van)..."
+                  placeholder="Paste any website or photo URL here (e.g. methodracewheels.com, RV listing, galley photo)..."
                   className="flex-1 min-w-0 px-3.5 py-2.5 text-sm bg-chalk border border-ink/22 rounded-sm text-ink placeholder:text-ink-muted/70 focus:outline-none focus:border-signal"
                 />
-                <button
-                  type="submit"
-                  disabled={savingLink}
-                  className="px-5 py-2.5 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover disabled:opacity-60 text-chalk rounded-sm transition-colors cursor-pointer shrink-0"
-                >
-                  {savingLink ? "Saving..." : "+ Save Link"}
-                </button>
+                <div className="flex items-stretch gap-2">
+                  <select
+                    aria-label="Choose library folder"
+                    value={linkFolder}
+                    onChange={(e) =>
+                      setLinkFolder(
+                        e.target.value as "auto" | GaragePinCategory
+                      )
+                    }
+                    className="px-3 py-2.5 text-xs bg-chalk border border-ink/22 rounded-sm text-ink"
+                  >
+                    <option value="auto">Folder: Auto-Sort</option>
+                    {GARAGE_PIN_CATEGORIES.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.shortLabel}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="submit"
+                    disabled={savingLink}
+                    className="px-5 py-2.5 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover disabled:opacity-60 text-chalk rounded-sm transition-colors cursor-pointer shrink-0"
+                  >
+                    {savingLink ? "Saving..." : "+ Save To Library"}
+                  </button>
+                </div>
               </form>
 
               {linkError && (
@@ -781,6 +826,16 @@ export default function GarageBuildBoard({
                     ? `My Fit Filter (${profileChips.length})`
                     : "Set Fit Filter"}
                 </button>
+
+                {totalSavedCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowHowItWorks((prev) => !prev)}
+                    className="sm:ml-auto px-3 py-2 text-xs font-mono font-semibold text-signal-ink hover:text-ink underline cursor-pointer"
+                  >
+                    {showHowItWorks ? "Hide Tips" : "How To Use (?)"}
+                  </button>
+                )}
               </div>
 
               {/* Collapsible Quick-Pick Drawer 1: Add a Van */}
@@ -1114,34 +1169,210 @@ export default function GarageBuildBoard({
               </div>
             )}
 
-            {/* Empty Board State — Airy, Friendly, Zero Wall of Text */}
-            {totalSavedCount === 0 ? (
-              <div className="bg-stone-card border border-ink/16 rounded-sm p-7 sm:p-11 text-center max-w-xl mx-auto shadow-xs">
-                <h2 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-ink mb-2">
-                  Nothing Saved Yet
-                </h2>
-                <p className="text-sm text-ink-muted leading-relaxed mb-6">
-                  Paste any link above, pick a van to start comparing, or load a
-                  sample board to see how it works.
-                </p>
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setQuickDrawer("vans")}
-                    className="px-5 py-3 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
-                  >
-                    + Pick My First Van
-                  </button>
-                  <button
-                    type="button"
-                    onClick={loadSampleBoard}
-                    className="px-5 py-3 text-xs font-display font-bold tracking-[0.15em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors cursor-pointer"
-                  >
-                    Try Sample Board
-                  </button>
+            {/* Visual "4 Ways To Build Your Dream Rig Library" Showcase (Shown on Empty Board OR when "How To Use (?)" is tapped) */}
+            {(totalSavedCount === 0 || showHowItWorks) && (
+              <div className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-sm">
+                <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+                <div className="p-5 sm:p-8 space-y-6">
+                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div className="max-w-2xl">
+                      <span className="font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-signal-ink block mb-1">
+                        Ditch 30 Open Browser Tabs &amp; Scattered Screenshots
+                      </span>
+                      <h2 className="font-display font-extrabold uppercase text-2xl sm:text-4xl text-ink leading-[0.98]">
+                        Think Pinterest For Your Van Search &amp; Dream Build —
+                        With Real Fit Checks Built In.
+                      </h2>
+                      <p className="text-xs sm:text-sm text-ink-muted leading-relaxed mt-2">
+                        Whether you&rsquo;re cross-shopping turnkey vans,
+                        collecting interior layout photos, or pricing wheels and
+                        suspension for a custom build, keep every link, photo,
+                        and note organized right here:
+                      </p>
+                    </div>
+                    {totalSavedCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setShowHowItWorks(false)}
+                        className="font-mono text-xs text-signal-ink underline self-start md:self-auto cursor-pointer"
+                      >
+                        Close Guide
+                      </button>
+                    )}
+                  </div>
+
+                  {/* 4 Interactive How-It-Works Action Cards */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        linkInputRef.current?.focus();
+                        linkInputRef.current?.scrollIntoView({
+                          behavior: "smooth",
+                          block: "center",
+                        });
+                      }}
+                      className="group text-left bg-chalk hover:bg-basalt hover:text-chalk border border-ink/16 rounded-sm p-4 transition-colors cursor-pointer flex flex-col justify-between"
+                    >
+                      <div>
+                        <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-signal-ink group-hover:text-champagne">
+                          01 // Any Link Or Photo
+                        </span>
+                        <h3 className="font-display font-extrabold uppercase text-lg text-ink group-hover:text-chalk leading-tight mt-1">
+                          Paste Links From Any Website
+                        </h3>
+                        <p className="text-xs text-ink-muted group-hover:text-chalk/80 leading-relaxed mt-1.5">
+                          Copy links from Facebook Marketplace, RVTrader, wheel
+                          &amp; rack brands, or interior idea photos—we pull a
+                          visual photo card automatically.
+                        </p>
+                      </div>
+                      <span className="font-mono text-[11px] font-semibold text-signal-ink group-hover:text-champagne mt-3 inline-block">
+                        Paste a link above &uarr;
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setQuickDrawer("vans")}
+                      className="group text-left bg-chalk hover:bg-basalt hover:text-chalk border border-ink/16 rounded-sm p-4 transition-colors cursor-pointer flex flex-col justify-between"
+                    >
+                      <div>
+                        <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-signal-ink group-hover:text-champagne">
+                          02 // Compare Rigs
+                        </span>
+                        <h3 className="font-display font-extrabold uppercase text-lg text-ink group-hover:text-chalk leading-tight mt-1">
+                          Shortlist 27 Verified Vans &amp; 4x4s
+                        </h3>
+                        <p className="text-xs text-ink-muted group-hover:text-chalk/80 leading-relaxed mt-1.5">
+                          Save Revel, Storyteller, Ekko, Oasis, Baja, and more
+                          to compare real prices, water tanks, and garage-door
+                          fit side by side.
+                        </p>
+                      </div>
+                      <span className="font-mono text-[11px] font-semibold text-signal-ink group-hover:text-champagne mt-3 inline-block">
+                        + Pick vans to compare &rarr;
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setQuickDrawer("parts")}
+                      className="group text-left bg-chalk hover:bg-basalt hover:text-chalk border border-ink/16 rounded-sm p-4 transition-colors cursor-pointer flex flex-col justify-between"
+                    >
+                      <div>
+                        <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-signal-ink group-hover:text-champagne">
+                          03 // Upfits &amp; Gear
+                        </span>
+                        <h3 className="font-display font-extrabold uppercase text-lg text-ink group-hover:text-chalk leading-tight mt-1">
+                          Pin Wheels, Suspension &amp; Power
+                        </h3>
+                        <p className="text-xs text-ink-muted group-hover:text-chalk/80 leading-relaxed mt-1.5">
+                          Collect Method Bead Grip wheels, Agile &amp; Van
+                          Compass suspension, and 48V lithium—and check if a
+                          lift still clears your garage door.
+                        </p>
+                      </div>
+                      <span className="font-mono text-[11px] font-semibold text-signal-ink group-hover:text-champagne mt-3 inline-block">
+                        + Browse verified parts &rarr;
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setMainTab("notes")}
+                      className="group text-left bg-chalk hover:bg-basalt hover:text-chalk border border-ink/16 rounded-sm p-4 transition-colors cursor-pointer flex flex-col justify-between"
+                    >
+                      <div>
+                        <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-signal-ink group-hover:text-champagne">
+                          04 // Spouse &amp; Builder
+                        </span>
+                        <h3 className="font-display font-extrabold uppercase text-lg text-ink group-hover:text-chalk leading-tight mt-1">
+                          Keep Notes &amp; Share One Link
+                        </h3>
+                        <p className="text-xs text-ink-muted group-hover:text-chalk/80 leading-relaxed mt-1.5">
+                          Write notes on every photo and part, keep a running
+                          build checklist, and text or email one live link to
+                          your spouse or custom shop.
+                        </p>
+                      </div>
+                      <span className="font-mono text-[11px] font-semibold text-signal-ink group-hover:text-champagne mt-3 inline-block">
+                        Open Build Notebook &rarr;
+                      </span>
+                    </button>
+                  </div>
+
+                  {/* Visual Sample Board Preview Strip (Only when board is empty) */}
+                  {totalSavedCount === 0 && (
+                    <div className="bg-basalt text-chalk rounded-sm p-4 sm:p-5 border border-white/14 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                      <div className="flex items-center gap-3.5">
+                        <div className="hidden sm:flex items-center -space-x-3 shrink-0">
+                          <div className="relative w-14 h-14 rounded-sm overflow-hidden border-2 border-basalt-deep shadow-md">
+                            <Image
+                              src="/hero-storyteller-profile.jpg"
+                              alt="Saved Sprinter van preview"
+                              fill
+                              sizes="56px"
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="relative w-14 h-14 rounded-sm overflow-hidden border-2 border-basalt-deep shadow-md">
+                            <Image
+                              src="/images/suspension/sprinter-3500-after-agile-coilover-method-901-golden-hour.webp"
+                              alt="Saved Method 901 wheels preview"
+                              fill
+                              sizes="56px"
+                              className="object-cover"
+                            />
+                          </div>
+                          <div className="relative w-14 h-14 rounded-sm overflow-hidden border-2 border-basalt-deep shadow-md">
+                            <Image
+                              src="/images/heroes/pnw-builders-workshop-hero.webp"
+                              alt="Saved builder layout idea preview"
+                              fill
+                              sizes="56px"
+                              className="object-cover"
+                            />
+                          </div>
+                        </div>
+                        <div>
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-champagne block">
+                            Want To See It In Action First?
+                          </span>
+                          <p className="text-xs sm:text-sm text-chalk/90 leading-snug mt-0.5">
+                            Load an example board with{" "}
+                            <strong className="text-chalk">
+                              3 AWD Sprinters, Method wheels, Agile suspension,
+                              pinned links &amp; build notes
+                            </strong>{" "}
+                            (you can clear it in 1 click anytime).
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={loadSampleBoard}
+                          className="px-5 py-3 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
+                        >
+                          See Example Build Library &rarr;
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setQuickDrawer("vans")}
+                          className="px-4 py-3 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-white/22 text-chalk rounded-sm transition-colors cursor-pointer"
+                        >
+                          + Start My Own
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
-            ) : (
+            )}
+
+            {totalSavedCount > 0 && (
               /* ─── Visual Pinterest-Style Photo Card Grid ─── */
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {/* 1. Saved Vans (With Real Visual Photo / Scale Header!) */}
@@ -1487,9 +1718,6 @@ export default function GarageBuildBoard({
                 {/* 4. Saved Web Links & Photos (Pinterest Cards!) */}
                 {(boardFilter === "all" || boardFilter === "pins") &&
                   savedPins.map((pin) => {
-                    const catMeta = GARAGE_PIN_CATEGORIES.find(
-                      (c) => c.id === pin.category
-                    );
                     const noteKey = `pin:${pin.id}`;
                     const noteOpen =
                       Boolean(openNoteKeys[noteKey]) || pin.note.length > 0;
@@ -1543,10 +1771,28 @@ export default function GarageBuildBoard({
 
                         <div className="p-4 flex flex-col flex-1 justify-between gap-3">
                           <div>
-                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-ink-muted">
-                              {catMeta?.shortLabel ?? "Saved Link"} ·{" "}
-                              {pin.siteName || "Web"}
-                            </span>
+                            <div className="flex items-center justify-between gap-2 mb-1">
+                              <select
+                                aria-label="Change folder for saved link"
+                                value={pin.category}
+                                onChange={(e) =>
+                                  updateGaragePin(pin.id, {
+                                    category: e.target
+                                      .value as GaragePinCategory,
+                                  })
+                                }
+                                className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-chalk border border-ink/16 rounded-xs text-signal-ink cursor-pointer"
+                              >
+                                {GARAGE_PIN_CATEGORIES.map((c) => (
+                                  <option key={c.id} value={c.id}>
+                                    {c.shortLabel}
+                                  </option>
+                                ))}
+                              </select>
+                              <span className="font-mono text-[10px] text-ink-muted truncate">
+                                {pin.siteName || "Web Link"}
+                              </span>
+                            </div>
                             <a
                               href={pin.url}
                               target="_blank"
