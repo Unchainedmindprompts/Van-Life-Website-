@@ -20,13 +20,13 @@ const PAGE_TITLE =
 const PAGE_DESCRIPTION =
   "Shop and compare 14 manufacturer-verified AWD Compact Class C crossovers and heavy-duty 4x4 Super C motorhomes & expedition trucks—including Entegra Condor & Accolade XT, Winnebago EKKO, Jayco Granite Ridge & Seneca XT, Dynamax Isata 5 4x4, AEONrv, and Storyteller GXV HILT.";
 const HERO_ALT =
-  "Lifted 4x4 overland camper staged above a red-rock desert canyon rim at golden hour";
+  "Lifted 4x4 Super C overland motorhome with molded cab-over cap, steel off-road bumper, and all-terrain tires parked on a Western backcountry canyon overlook at golden hour";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/4x4-class-c-rvs",
-  image: "/images/heroes/sportsmobile-canyon-hero-og-1200x630.jpg",
+  image: "/images/heroes/class-c-4x4-super-c-canyon-hero-og-1200x630.jpg",
   imageAlt: HERO_ALT,
 });
 
@@ -93,7 +93,7 @@ export default function FourByFourClassCShowroomPage() {
       isPartOf: websiteRef,
       primaryImageOfPage: {
         "@type": "ImageObject",
-        url: `${ORIGIN}/images/heroes/sportsmobile-canyon-hero-og-1200x630.jpg`,
+        url: `${ORIGIN}/images/heroes/class-c-4x4-super-c-canyon-hero-og-1200x630.jpg`,
       },
       breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       mainEntity: { "@id": `${pageUrl}#list` },
@@ -150,11 +150,10 @@ export default function FourByFourClassCShowroomPage() {
         eyebrow={`01 // ${allFourByFourRigs.length} Manufacturer-Verified AWD & 4x4 Dossiers`}
         title="4x4 Class C & Super C Showroom."
         subtitle={`Compare ${awdClassCRigs.length} nimble AWD Compact Class C crossovers (Entegra Condor, Winnebago EKKO, Jayco Granite Ridge, AEONrv, Tiffin Open Trail) alongside ${superCRigs.length} heavy-duty 2-speed 4x4 Super Cs & Expedition Trucks (Entegra Accolade XT, Jayco Seneca XT, Dynamax Isata 5, Storyteller GXV HILT, Rossmönster, Supertramp).`}
-        imageSrc="/images/heroes/sportsmobile-canyon-hero-4k.webp"
+        imageSrc="/images/heroes/class-c-4x4-super-c-canyon-hero.jpg"
         imageAlt={HERO_ALT}
-        objectPosition="center 52%"
+        objectPosition="72% 52%"
         textSide="left"
-        unoptimized
       />
 
       {/* ─── Band 1: 3-Architecture Engineering Decision Matrix (Class B vs. AWD Class C vs. 4x4 Super C) ─── */}
