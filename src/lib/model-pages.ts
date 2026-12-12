@@ -25,6 +25,12 @@ import paragonFacts from "../../data/facts/supertramp-paragon.json" with { type:
 import megatronFacts from "../../data/facts/supertramp-megatron.json" with { type: "json" };
 import bajaFacts from "../../data/facts/rossmonster-baja.json" with { type: "json" };
 import gxvHiltFacts from "../../data/facts/storyteller-gxv-hilt.json" with { type: "json" };
+import condor22tFacts from "../../data/facts/entegra-condor-22t.json" with { type: "json" };
+import condor23sFacts from "../../data/facts/entegra-condor-23s.json" with { type: "json" };
+import graniteRidge22tFacts from "../../data/facts/jayco-granite-ridge-22t.json" with { type: "json" };
+import accoladeXt29tFacts from "../../data/facts/entegra-accolade-xt-29t.json" with { type: "json" };
+import senecaXt29tFacts from "../../data/facts/jayco-seneca-xt-29t.json" with { type: "json" };
+import isata528ssFacts from "../../data/facts/dynamax-isata-5-28ss-4x4.json" with { type: "json" };
 
 /**
  * Model pages: the /models/<slug> guides. Display specs come from
@@ -1359,6 +1365,294 @@ export const modelPages: ModelPageContent[] = [
     ],
     ledger: gxvHiltFacts as unknown as FactLedger,
     verifiedDate: "2026-12-04",
+  },
+  {
+    slug: "entegra-condor-22t",
+    tagline: "2026 · Ford Transit 350HD AWD Class C · Factory Van Compass lift, 53 gal water & 2-yr warranty",
+    intro:
+      "The Entegra Coach Condor 22T is Entegra's luxury answer to the Winnebago EKKO 22A: a zero-slide, 23-foot 5-inch compact AWD Class C built on the Ford Transit 350HD dual-rear-wheel cutaway (3.5L EcoBoost V6, 310 hp / 400 lb-ft, 11,000 lbs GVWR). Unlike the stock-height EKKO, the Condor 22T ships standard from the factory with a Van Compass suspension lift, Koni shocks, JRide stabilizer hardware, all-terrain tires, 53 gallons of heated fresh water, 3.9 kWh of heated lithium, and Entegra's 2-year / 24,000-mile limited coach warranty.",
+    whoFor: [
+      "The Condor 22T targets couples and small families who love the compact Ford Transit AWD adventure-crossover formula—twin-to-king beds over a heated pass-through bike and ski garage, seamless fiberglass cap with zero cab-over bunk leak seams, and domestic Ford dealership serviceability—but want factory-installed Van Compass suspension hardware and double Winnebago's 1-year basic warranty.",
+      "Weigh three real trade-offs before signing: first, the factory lift and roof equipment push exterior height to 11 feet 1 inch (7 inches taller than an EKKO 22A, strictly requiring a 12-foot RV shop door). Second, Entegra uses an all-in-one wet bath with a Showermiser and 4.75-gallon swiveling cassette toilet rather than Winnebago's pivoting dry-wall partition. Third, carrying 53 gallons of fresh water (442 lbs) on an 11,000-lb GVWR Transit cutaway demands disciplined gear loading.",
+    ],
+    priceStory:
+      "Entegra Coach does not publish MSRPs on entegracoach.com; 2026 dealer window stickers for the Condor 22T start around a verified $246,443 baseline before options such as the rooftop pop-top. Because Entegra prices on traditional RV dealer MSRP margins, actual lot transaction prices routinely negotiate 20% to 26% below sticker—putting real street prices right alongside its mechanical twin, the [Jayco Granite Ridge 22T](/models/jayco-granite-ridge-22t) ($226,493 base MSRP), and the [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551 base MSRP). Shoppers preferring Mercedes diesel torque can step up to its sibling [Entegra Condor 23S](/models/entegra-condor-23s).",
+    faqs: [
+      {
+        question: "Is the Entegra Condor 22T a Class C or a Super C?",
+        answer:
+          "The Entegra Condor 22T is a compact All-Wheel Drive (AWD) Class C adventure crossover built on the 11,000-lb GVWR Ford Transit 350HD van cutaway chassis—not a Super C. Entegra's heavy-duty Super C is the Accolade XT, which rides on a 19,500-lb GVWR Ford F-550 or F-600 4x4 commercial diesel truck chassis with a 2-speed low-range transfer case.",
+      },
+      {
+        question: "How does the Entegra Condor 22T differ from the Winnebago EKKO 22A?",
+        answer:
+          "Both use the 156-inch-wheelbase Ford Transit 350HD AWD cutaway with zero slide-outs and twin rear beds over a heated gear garage. The Condor 22T adds a standard factory Van Compass suspension lift, Koni shocks, all-terrain tires, 53 gallons of fresh water (vs. 50 gal), a 1.5-inch narrower 85-inch body, and a 2-year / 24,000-mile warranty (vs. Winnebago's 1-year / 15,000-mile basic warranty), while the EKKO 22A sits 7 inches lower (10 ft 6 in vs. 11 ft 1 in) and offers a pivoting dry-wall bathroom partition.",
+      },
+      {
+        question: "How does the Entegra Condor 22T compare to the Jayco Granite Ridge 22T?",
+        answer:
+          "Jayco and Entegra Coach are sister divisions that share the same 23-foot 5-inch chassis, Van Compass lift, 53-gallon fresh / 51-gallon gray tank split, 3.9 kWh lithium bank, and 2-year / 24,000-mile warranty. Entegra positions the Condor 22T as the luxury-trimmed sibling with upgraded exterior graphics, upscale cabinetry finishes, and EZ-Drive sound/ride detailing at a roughly $20,000 higher base MSRP.",
+      },
+      {
+        question: "Will the Entegra Condor 22T fit in a 10-foot garage door?",
+        answer:
+          "No. With its factory Van Compass suspension lift and rooftop air conditioner, the Condor 22T measures 11 feet 1 inch tall—requiring a 12-foot RV shop door or covered outdoor storage.",
+      },
+      {
+        question: "What battery, solar, and bathroom setup come standard on the Condor 22T?",
+        answer:
+          "The Condor 22T includes a 3.9 kWh (310Ah 12V) heated lithium battery bank, a 2,000W pure sine wave inverter, 360W of rooftop solar with a dual controller and portable solar port, Firefly Multiplex controls, Starlink prep, and an enclosed wet bath with an Aqua View Showermiser and 4.75-gallon swiveling cassette toilet.",
+      },
+    ],
+    relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "diesel-vs-gas-camper-van-dpf-def-mountain-passes",
+      "class-b-fresh-water-capacity-compared",
+      "off-grid-power-systems-class-b",
+    ],
+    ledger: condor22tFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-12",
+  },
+  {
+    slug: "entegra-condor-23s",
+    tagline: "2026 · Mercedes-Benz Sprinter 3500 AWD Class C · 53 gal water, zero slides & 2-yr warranty",
+    intro:
+      "The Entegra Coach Condor 23S brings Entegra's zero-slide AWD Class C crossover habitat onto the 170-inch-wheelbase Mercedes-Benz Sprinter 3500 AWD dual-rear-wheel diesel cutaway (2.0L twin-turbo I4, 211 hp / 332 lb-ft, 11,030 lbs GVWR). Measuring 25 feet 2 inches long and 85 inches wide, it pairs 53 gallons of heated fresh water, a heated rear pass-through gear garage, 3.9 kWh of lithium, EZ-Drive suspension upgrades, and a 2-year / 24,000-mile coach warranty.",
+    whoFor: [
+      "The Condor 23S is built for long-haul mountain cruisers who want Mercedes Sprinter diesel torque and 9-speed highway refinement without stepping into a fragile slide-out motorhome. Compared with a steel Sprinter 170 Class B van, the 85-inch fiberglass shell unlocks twin-to-king beds, 53 gallons of fresh water, and an insulated gear garage while eliminating cab-over bunk seams.",
+      "Pay close attention to door-sticker OCCC payload before loading up. At 25 feet 2 inches long on an 11,030-lb GVWR Sprinter 3500 cutaway, filling the 53-gallon fresh tank adds 442 lbs immediately—making lightweight packing essential for couples traveling with e-bikes or optional pop-top gear.",
+    ],
+    priceStory:
+      "Dealer window stickers for the 2026 Entegra Condor 23S start around a verified $284,850 MSRP baseline (Entegra publishes no MSRP online), though competitive dealer lot discounts commonly bring street prices down 20% to 26%. Compare it directly against its Sprinter 3500 AWD rivals—the [Winnebago EKKO 23B](/models/winnebago-ekko-23b) ($250,014+ MSRP) and [Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao) ($260,379+ MSRP)—or save roughly $38,000 on MSRP with the Ford EcoBoost-powered [Entegra Condor 22T](/models/entegra-condor-22t).",
+    faqs: [
+      {
+        question: "What engine and AWD system power the Entegra Condor 23S?",
+        answer:
+          "The Condor 23S rides on the Mercedes-Benz Sprinter 3500 AWD dual-rear-wheel cutaway powered by the 2.0L high-output twin-turbo 4-cylinder diesel (211 hp / 332 lb-ft) paired with the 9G-TRONIC automatic transmission and Mercedes torque-on-demand AWD.",
+      },
+      {
+        question: "How does the Entegra Condor 23S compare to the Winnebago EKKO 23B?",
+        answer:
+          "Both ride on the 170-inch Sprinter 3500 AWD cutaway with zero slide-outs, twin-to-king beds, and heated rear gear garages. The Condor 23S carries 53 gallons of fresh water (vs. 50 gal), a slightly narrower 85-inch body (vs. 86.5 in), and double the basic factory coach warranty (2 years / 24,000 miles vs. 1 year / 15,000 miles), while the EKKO 23B starts at a lower published base MSRP ($250,014) and offers 530W of standard solar.",
+      },
+      {
+        question: "What is the exterior height of the Entegra Condor 23S?",
+        answer:
+          "11 feet 3 inches with rooftop equipment, meaning it will not clear 8-foot residential or 10-foot garage doors and requires a 12-foot RV shop bay.",
+      },
+      {
+        question: "How much can the Entegra Condor 23S tow?",
+        answer:
+          "It carries a 5,000-lb rear receiver hitch rating within a 15,250-lb Gross Combined Weight Rating (GCWR), though tongue weight must always be subtracted from the coach's 11,030-lb GVWR payload allowance.",
+      },
+      {
+        question: "Does the Condor 23S use a black tank or a cassette toilet?",
+        answer:
+          "It uses a 4.75-gallon swiveling cassette toilet inside an enclosed bath with an Aqua View Showermiser, allowing owners to empty waste into any restroom toilet year-round without relying on frozen winter dump stations.",
+      },
+    ],
+    relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
+      "best-sprinter-awd-camper-vans",
+      "diesel-vs-gas-camper-van-dpf-def-mountain-passes",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "class-b-fresh-water-capacity-compared",
+    ],
+    ledger: condor23sFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-12",
+  },
+  {
+    slug: "jayco-granite-ridge-22t",
+    tagline: "2026 · Ford Transit 350HD AWD Class C · Van Compass lift, 53 gal water & $226.5k base MSRP",
+    intro:
+      "The Jayco Granite Ridge 22T is Jayco's direct counterpunch to the Winnebago EKKO 22A: a 23-foot 5-inch zero-slide AWD Class C on the Ford Transit 350HD cutaway (3.5L EcoBoost V6, 11,000 lbs GVWR) that ships from the factory with a standard Van Compass suspension lift, Koni shocks, JRide stabilizer tuning, all-terrain tires, 53 gallons of heated fresh water, 3.9 kWh of heated lithium, and Jayco's 2-year / 24,000-mile limited warranty—starting at a published $226,493 base MSRP.",
+    whoFor: [
+      "If you were pricing out a Winnebago EKKO 22A and immediately budgeting $5,000 to $8,000 in aftermarket Van Compass suspension work and all-terrain tires, the Granite Ridge 22T delivers that lifted stance right off the showroom floor with factory warranty protection and double the basic coach warranty duration.",
+      "Compared with the EKKO 22A, you trade Winnebago's clever pivoting dry-wall sink partition for a traditional enclosed wet bath (with Showermiser and 4.75-gal cassette toilet), and you accept an 11-foot 1-inch roof height that strictly requires a 12-foot RV shop door.",
+    ],
+    priceStory:
+      "Jayco publishes a $226,493 base MSRP for the 2026 Granite Ridge 22T on jayco.com—roughly $10,942 above the stock-suspension [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551+) and nearly $20,000 below its luxury-trimmed corporate twin, the [Entegra Coach Condor 22T](/models/entegra-condor-22t) ($246,443+ dealer MSRP baseline). Because Jayco dealers frequently discount 20% to 27% below MSRP on lot inventory, real out-the-door street pricing is remarkably aggressive against direct-price crossovers like [AEONrv](/models/aeonrv) ($229,500+ direct).",
+    faqs: [
+      {
+        question: "How much does the 2026 Jayco Granite Ridge 22T cost?",
+        answer:
+          "Jayco publishes a $226,493 starting MSRP for the MY2026 Granite Ridge 22T before freight, taxes, or optional upgrades like the pop-top sleeping loft. Actual dealer lot selling prices routinely discount 20% to 27% below window-sticker MSRP.",
+      },
+      {
+        question: "What is the difference between the Jayco Granite Ridge 22T and Entegra Condor 22T?",
+        answer:
+          "Both are built by Jayco Inc. on the identical 156-inch Ford Transit 350HD AWD cutaway with the same factory Van Compass lift, 53-gallon fresh / 51-gallon gray tanks, 3.9 kWh lithium bank, and 2-year / 24,000-mile warranty. The Granite Ridge 22T starts roughly $20,000 lower in base MSRP with Jayco's adventure interior finishes, while the Entegra Condor 22T adds upscale cabinetry, exterior styling, and EZ-Drive trim details.",
+      },
+      {
+        question: "Does the Jayco Granite Ridge 22T come with a suspension lift standard?",
+        answer:
+          "Yes. Jayco's JRide package on the Granite Ridge 22T includes a factory-installed Van Compass lift kit, Koni shocks, a heavy-duty rear stabilizer bar, and all-terrain tires standard.",
+      },
+      {
+        question: "How much water and battery capacity does the Granite Ridge 22T carry?",
+        answer:
+          "It carries 53 gallons of heated fresh water, 51 gallons of gray water, a 4.75-gallon swiveling cassette toilet, a 3.9 kWh (310Ah 12V) heated lithium battery, a 2,000W inverter, and 360W of rooftop solar with an exterior portable solar port.",
+      },
+      {
+        question: "What warranty comes with the Jayco Granite Ridge 22T?",
+        answer:
+          "Jayco backs the Granite Ridge with a 2-year / 24,000-mile limited camping warranty plus a 3-year structural warranty—twice the length of standard 1-year / 15,000-mile industry basic warranties.",
+      },
+    ],
+    relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "diesel-vs-gas-camper-van-dpf-def-mountain-passes",
+      "class-b-fresh-water-capacity-compared",
+      "how-much-does-a-class-b-van-cost",
+    ],
+    ledger: graniteRidge22tFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-12",
+  },
+  {
+    slug: "entegra-accolade-xt-29t",
+    tagline: "2026 · Ford F-550 4x4 Super C · 6.7L Power Stroke (950 lb-ft), 4WD Low-Range & 12,000-lb Hitch",
+    intro:
+      "The Entegra Coach Accolade XT 29T is Entegra's shortest heavy-duty 4x4 Super C diesel motorhome: a 29-foot 10-inch coach built on the 19,500-lb GVWR Ford F-550 4x4 commercial truck chassis powered by the 6.7L Power Stroke V8 turbo diesel (330 hp / 950 lb-ft). Unlike van-based AWD crossovers, the Accolade XT gives you a true mechanical 2-speed 4WD transfer case (4-High and 4-Low), locking front hubs, a factory 2-inch BDS suspension lift with Koni shocks, a 12,000-lb towing hitch, 72 gallons of fresh water, a residential walk-in dry bath, standard factory Starlink, and Entegra's 2-year / 24,000-mile limited warranty.",
+    whoFor: [
+      "The Accolade XT 29T is the natural step-up for buyers who start shopping Sprinter Class B vans or Transit AWD crossovers and hit a hard physics wall: they need to tow an enclosed trailer, Jeep Wrangler, or 24-foot boat (12,000-lb hitch / 31,500-lb GCWR), carry 4 to 6 people without exceeding GVWR, and enjoy a true walk-in dry shower and porcelain macerating toilet.",
+      "Be honest about physical scale and electrical architecture. At 12 feet 6 inches tall and 101 inches (8 feet 5 inches) wide, the Accolade XT will not clear a 12-foot RV shop door (it requires a 14-foot commercial bay) and is built for wide forest roads, desert washes, and snow passes rather than tight Jeep two-tracks. And because the standard electrical spec pairs dual 6V AGM house batteries with a 6,000W diesel generator, buyers wanting silent generator-free overnight A/C should budget for a lithium bank upgrade.",
+    ],
+    priceStory:
+      "Verified 2026 dealer MSRP baselines for the Entegra Accolade XT 29T start around $331,410 (larger F-600 4x4 32U and 35L floorplans sticker between $350,000 and $395,000+), with typical dealer street negotiations landing 22% to 28% below MSRP. Compare it directly against its corporate twin, the [Jayco Seneca XT 29T](/models/jayco-seneca-xt-29t) ($306,300+ base MSRP), the Ram 5500 Cummins-powered [Dynamax Isata 5 28SS 4x4](/models/dynamax-isata-5-28ss-4x4) ($284,518+ base MSRP), or the zero-slide expedition [Storyteller GXV HILT](/models/storyteller-gxv-hilt) ($505,222 See-Through).",
+    faqs: [
+      {
+        question: "Is the Entegra Accolade XT classified as a Super C?",
+        answer:
+          "Yes. Because the Accolade XT is built on a medium-duty Ford F-550 or F-600 4x4 commercial diesel truck cab and frame (19,500+ lbs GVWR, 6.7L Power Stroke V8 with 950 lb-ft of torque, and 31,500+ lbs GCWR) rather than a light-duty Sprinter or Transit van cutaway, it is a true 4x4 Super C motorhome.",
+      },
+      {
+        question: "Does the Entegra Accolade XT 29T have true 4x4 with low-range gearing?",
+        answer:
+          "Yes. Unlike AWD camper vans and cutaway crossovers, the Ford F-550 4x4 chassis under the Accolade XT 29T features a true mechanical 2-speed transfer case (2H, 4H, and 4L low-range crawling) with manual locking front hubs and a factory 2-inch BDS suspension lift.",
+      },
+      {
+        question: "How does Entegra prevent cab-over bunk water leaks on the Accolade XT?",
+        answer:
+          "Entegra molds the entire cab-over aerodynamic front cap from a single seamless piece of fiberglass integrated with a one-piece seamless fiberglass roof and TuffShell vacuum-bonded walls—eliminating the multi-piece corner trim seams that notoriously leak on budget Class C motorhomes.",
+      },
+      {
+        question: "Will the Entegra Accolade XT 29T fit under a 12-foot RV garage door?",
+        answer:
+          "No. With its 2-inch BDS suspension lift, commercial 19.5-inch tires, and ducted rooftop A/C, the Accolade XT 29T stands 12 feet 6 inches tall and requires a 14-foot overhead bay door.",
+      },
+      {
+        question: "How much can the Entegra Accolade XT 29T tow?",
+        answer:
+          "The 29T carries a 12,000-lb rear receiver hitch rating within a 31,500-lb Gross Combined Weight Rating (GCWR), powered by dual diesel fuel tanks totaling 66.5 gallons.",
+      },
+    ],
+    relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
+      "4x4-van-is-it-worth-it",
+      "diesel-vs-gas-camper-van-dpf-def-mountain-passes",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "class-b-van-bathrooms-wet-bath-dry-bath",
+    ],
+    ledger: accoladeXt29tFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-12",
+  },
+  {
+    slug: "jayco-seneca-xt-29t",
+    tagline: "2026 · Ford F-550 4x4 Super C · 950 lb-ft Power Stroke, 12,000-lb Hitch & $306.3k Base MSRP",
+    intro:
+      "The Jayco Seneca XT 29T delivers the exact heavy-duty Ford F-550 4x4 commercial diesel foundation as the Entegra Accolade XT 29T—6.7L Power Stroke V8 (330 hp / 950 lb-ft), mechanical 2-speed 4WD low-range transfer case, 2-inch BDS suspension lift, Koni shocks, 19,500-lb GVWR, 12,000-lb towing hitch, 72-gallon fresh tank, standard Starlink, and 2-year / 24,000-mile warranty—at a roughly $25,000 lower published base MSRP of $306,300.",
+    whoFor: [
+      "For families, racers, snowmobilers, and anglers who need legitimate medium-duty truck towing and true 4WD low-range traction without paying $450,000+ for a boutique expedition rig, the sub-30-foot Seneca XT 29T is one of the highest-capability per-dollar Super Cs in North America.",
+      "Just like its Entegra twin, plan your storage and trail routes around its commercial footprint: 29 feet 10 inches long, 101 inches wide, and 12 feet 6 inches tall (14-foot shop door required), with a single full-wall slide-out and a 6,000W diesel generator electrical baseline that benefits from a lithium upgrade if you camp unplugged without generator hours.",
+    ],
+    priceStory:
+      "Jayco publishes a $306,300 base MSRP for the 2026 Seneca XT 29T (larger F-600 4x4 32U and 35L floorplans climb into the $345,000–$375,000+ range). With typical dealer lot discounts of 20% to 27%, street transaction prices often dip into the mid-$230,000s—overlapping heavily with Sprinter 170 Class B vans while offering 3× the payload and towing. Compare it directly against its luxury twin [Entegra Accolade XT 29T](/models/entegra-accolade-xt-29t) ($331,410+) and the Ram 5500-based [Dynamax Isata 5 28SS 4x4](/models/dynamax-isata-5-28ss-4x4) ($284,518+).",
+    faqs: [
+      {
+        question: "How much does the 2026 Jayco Seneca XT 29T cost?",
+        answer:
+          "Jayco lists the 2026 Seneca XT 29T starting at $306,300 base MSRP before freight and options, while larger Ford F-600 4x4 floorplans (32U and 35L) sticker higher. Actual dealer selling prices routinely negotiate 20% to 27% below MSRP.",
+      },
+      {
+        question: "What is the difference between the Jayco Seneca XT 29T and Entegra Accolade XT 29T?",
+        answer:
+          "Both share the identical 29-foot 10-inch floorplan, Ford F-550 4x4 6.7L Power Stroke powertrain, 2-inch BDS lift, 72-gallon fresh / 43-gallon gray / 43-gallon black tank capacities, standard Starlink, and 2-year / 24,000-mile warranty. The Seneca XT 29T carries Jayco exterior graphics and interior trim at roughly $25,000 less in base MSRP than the luxury-appointed Entegra Accolade XT 29T.",
+      },
+      {
+        question: "Does the Jayco Seneca XT include Starlink standard?",
+        answer:
+          "Yes. Jayco includes a factory-installed Starlink satellite internet system standard on the 2026 Seneca XT lineup alongside Firefly Multiplex cabin controls.",
+      },
+      {
+        question: "What are the water tank and fuel capacities on the Seneca XT 29T?",
+        answer:
+          "The Seneca XT 29T holds 72 gallons of fresh water, 43 gallons of gray water, and 43 gallons of black water (served by a macerating porcelain flush toilet), plus dual diesel tanks totaling 66.5 gallons.",
+      },
+      {
+        question: "What garage door height is needed to store a Jayco Seneca XT?",
+        answer:
+          "At 12 feet 6 inches tall, the Seneca XT exceeds standard 12-foot residential RV shop doors and requires a 14-foot commercial overhead door.",
+      },
+    ],
+    relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
+      "4x4-van-is-it-worth-it",
+      "diesel-vs-gas-camper-van-dpf-def-mountain-passes",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "how-much-does-a-class-b-van-cost",
+    ],
+    ledger: senecaXt29tFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-12",
+  },
+  {
+    slug: "dynamax-isata-5-28ss-4x4",
+    tagline: "2026 · Ram 5500 4x4 Super C · 6.7L Cummins, Xplorer 4-Season Lithium Option & 96\" Width",
+    intro:
+      "The Dynamax Isata 5 28SS 4x4 is the benchmark Ram 5500 Cummins Super C motorhome: built on the 19,500-lb GVWR Ram 5500 SLT 4x4 chassis (6.7L Cummins I6 turbo diesel, 360 hp / 800 lb-ft, BorgWarner 2-speed 4WD transfer case, 37,500-lb GCWR, and 10,000-lb hitch). At 31 feet 2 inches long and 96 inches (8 feet 0 inches) wide—5 inches narrower than 101-inch Ford F-550 Super Cs—it combines 78 gallons of fresh water, a walk-around queen suite, a residential dry bath, an 8,000W Onan diesel generator, and optional factory Xplorer (lithium/solar/4-season) and Extreme Edition (LiquidSpring + 41-inch super-single tires) packages.",
+    whoFor: [
+      "The Isata 5 28SS 4x4 hits a rare sweet spot between luxury highway Super Cs and $500,000+ expedition trucks. It rides on the exact same Ram 5500 6.7L Cummins 4x4 powerhouse as the Storyteller GXV HILT, yet offers a residential walk-around queen bed, dry bath, full-wall slide-out, and 10,000-lb towing starting over $220,000 lower in base trim—with the option to add factory LiquidSpring suspension and 41-inch tires via the Extreme Edition.",
+      "Buyers serious about winter or silent boondocking should check the Xplorer Package box when ordering (upgrading the base battery/200W solar setup to 400Ah–720Ah of heated lithium, 800W–1,000W of solar, dual-pane windows, and an insulated utility bay). Also note that at 12 feet 4 inches tall standard (over 13 feet on the Extreme Edition) and carrying a 1-year / 12,000-mile basic warranty, it demands a 14-foot shop bay and thorough pre-delivery inspection.",
+    ],
+    priceStory:
+      "Dynamax does not publish online pricing on dynamaxcorp.com; verified 2026 dealer base MSRPs for the Isata 5 28SS 4x4 start around $284,518, while builds optioned with the Xplorer off-grid package or Extreme Edition (LiquidSpring + 41-inch single rear tires) sticker between $355,000 and $395,000+ before 20% to 26% dealer discounts. Compare its Ram 5500 Cummins platform against the zero-slide [Storyteller GXV HILT](/models/storyteller-gxv-hilt) ($505,222 See-Through) or cross-shop Ford F-550 Power Stroke rivals like the [Entegra Accolade XT 29T](/models/entegra-accolade-xt-29t) ($331,410+) and [Jayco Seneca XT 29T](/models/jayco-seneca-xt-29t) ($306,300+).",
+    faqs: [
+      {
+        question: "What chassis and engine power the Dynamax Isata 5 28SS 4x4?",
+        answer:
+          "The Isata 5 28SS 4x4 is built on the Ram 5500 SLT 4x4 commercial cab-chassis (19,500 lbs GVWR, 37,500 lbs GCWR) powered by the 6.7L Cummins inline-6 turbo diesel (360 hp / 800 lb-ft) mated to an AISIN heavy-duty 6-speed automatic transmission and a 2-speed 4WD low-range transfer case.",
+      },
+      {
+        question: "What do the Dynamax Xplorer Package and Extreme Edition add?",
+        answer:
+          "The Xplorer Package upgrades off-grid and cold-weather performance with 400Ah to 720Ah of heated lithium house batteries, 800W to 1,000W of rooftop solar, dual-pane frameless windows, upgraded insulation, and heated tanks/utility bays. The Extreme Edition transforms off-road stance with LiquidSpring Smart Suspension, a chassis lift, and 41-inch single rear off-road tires.",
+      },
+      {
+        question: "How does the Dynamax Isata 5 28SS 4x4 compare to the Entegra Accolade XT 29T?",
+        answer:
+          "The Isata 5 28SS rides on the Ram 5500 4x4 (6.7L Cummins I6, 800 lb-ft, 96-inch body width, 78 gal fresh water, 10,000-lb hitch, 8kW Onan diesel generator), whereas the Entegra Accolade XT 29T rides on the Ford F-550 4x4 (6.7L Power Stroke V8, 950 lb-ft, 10-speed transmission, 101-inch body width, 72 gal fresh water, 12,000-lb hitch, standard BDS 2-inch lift, standard Starlink, and a longer 2-year / 24,000-mile warranty vs. Dynamax's 1-year / 12,000-mile basic warranty).",
+      },
+      {
+        question: "Will the Dynamax Isata 5 28SS fit in a 12-foot RV garage?",
+        answer:
+          "No. Standard exterior height is 12 feet 4 inches (and roughly 13 feet 1 inch with the Extreme Edition lift and 41-inch tires), requiring a 14-foot commercial bay door.",
+      },
+      {
+        question: "How much fresh, gray, and black water does the Isata 5 28SS hold?",
+        answer:
+          "It carries 78 gallons of fresh water, 45 gallons of gray water, and 45 gallons of black water, paired with a 52-gallon diesel tank and 86-lb propane tank.",
+      },
+    ],
+    relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
+      "4x4-van-is-it-worth-it",
+      "diesel-vs-gas-camper-van-dpf-def-mountain-passes",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "off-grid-power-systems-class-b",
+    ],
+    ledger: isata528ssFacts as unknown as FactLedger,
+    verifiedDate: "2026-12-12",
   },
 ];
 

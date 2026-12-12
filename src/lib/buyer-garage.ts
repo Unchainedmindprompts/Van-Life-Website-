@@ -380,6 +380,12 @@ const MODEL_ROOF_HEIGHT_INCHES: Record<string, number | null> = {
   "supertramp-megatron": null, // Production hiatus (F-550 on 41" tires -> 14-ft bay class)
   "rossmonster-baja": 119, // 9' 11" lowered pop-top
   "storyteller-gxv-hilt": 151, // 12' 7" (requires 14-ft bay)
+  "entegra-condor-22t": 133, // 11' 1" (requires 12-ft RV shop door)
+  "entegra-condor-23s": 135, // 11' 3" (requires 12-ft RV shop door)
+  "jayco-granite-ridge-22t": 133, // 11' 1" (requires 12-ft RV shop door)
+  "entegra-accolade-xt-29t": 150, // 12' 6" (requires 14-ft bay)
+  "jayco-seneca-xt-29t": 150, // 12' 6" (requires 14-ft bay)
+  "dynamax-isata-5-28ss-4x4": 148, // 12' 4" (requires 14-ft bay)
 };
 
 const BUDGET_LIMIT_MAP: Record<string, { max: number; label: string }> = {
@@ -915,7 +921,15 @@ export function evaluateModelPersonalFit(
 
   // 8. Bathroom requirement
   if (a.bathroom === "full") {
-    if (van.bathroom === "Wet bath") {
+    if (van.bathroom === "Dry bath") {
+      wins.push({
+        weight: 84,
+        label: "Full Residential Walk-In Dry Bath Included",
+        detail:
+          "Separate walk-in shower and dry porcelain flush toilet exceed standard wet-bath comfort.",
+      });
+      score += 10;
+    } else if (van.bathroom === "Wet bath") {
       wins.push({
         weight: 78,
         label: "Enclosed Rigid Wet Bath Included",
@@ -1984,3 +1998,16 @@ export const SAMPLE_GARAGE_BUILD_BOARD: BuyerGarageState = {
     "Must-haves for our 2027 build:\n• 2 adults + 68-lb Golden Retriever (need >= 8.4 to 16.8 kWh lithium + cellular temp alarm for warm trailhead stops)\n• Must clear our 12-ft RV shop bay with rooftop A/C + Starlink mounted\n• Under-bed gear garage needs 33\" vertical clearance for two e-MTBs with front wheels off\n• Confirm yellow-sticker OCCC payload stays >= 1,400 lbs before signing buyer's order",
   alertPreferences: null,
 };
+
+export function isSampleGarageBoard(state: BuyerGarageState): boolean {
+  const pins = state.savedPins ?? [];
+  const kits = state.savedKits ?? [];
+  return (
+    pins.some((p) => p.id === "sample-pin-1" || p.id === "sample-pin-2") &&
+    state.savedModels.length === SAMPLE_GARAGE_BUILD_BOARD.savedModels.length &&
+    state.savedModels.every((id) =>
+      SAMPLE_GARAGE_BUILD_BOARD.savedModels.includes(id)
+    ) &&
+    kits.length === (SAMPLE_GARAGE_BUILD_BOARD.savedKits ?? []).length
+  );
+}

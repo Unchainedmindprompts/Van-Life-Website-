@@ -2,7 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { vans } from "../src/lib/vans.ts";
+import { getVehicleWing, vans } from "../src/lib/vans.ts";
+import {
+  getStreetPriceIntelligence,
+  resolveModelFloorplanGeometry,
+} from "../src/lib/street-pricing.ts";
 import { modelPages, getModelPage } from "../src/lib/model-pages.ts";
 import { COMPARE_PRESETS, COMPARE_PROFILES } from "../src/lib/compare-data.ts";
 import { VERIFIED_COUNT } from "../src/lib/market.ts";
@@ -30,11 +34,11 @@ import {
 
 const ROOT = process.cwd();
 
-test("Remote Vans T-45 ($174,900), Oasis ($224,900), 5 Ford Transit AWD flagships, and 8 4x4 Crossovers/Trucks expand verified pool cleanly to 27 models", () => {
-  assert.equal(vans.length, 27);
-  assert.equal(modelPages.length, 27);
-  assert.equal(COMPARE_PROFILES.length, 27);
-  assert.equal(VERIFIED_COUNT, 27);
+test("Remote Vans T-45 ($174,900), Oasis ($224,900), 5 Ford Transit AWD flagships, and 14 AWD Class C & 4x4 Super C/Expedition rigs expand verified pool cleanly to 33 models", () => {
+  assert.equal(vans.length, 33);
+  assert.equal(modelPages.length, 33);
+  assert.equal(COMPARE_PROFILES.length, 33);
+  assert.equal(VERIFIED_COUNT, 33);
 
   const t45 = vans.find((v) => v.id === "remote-vans-t45");
   const oasis = vans.find((v) => v.id === "remote-vans-oasis");
@@ -148,11 +152,11 @@ test("all 8 PNW builder profiles carry verified specs, Yozzy links all 4 Remote 
     assert.equal(orgNodes[0]["@id"], ORGANIZATION_ID);
   }
 
-  // agent.json reflects 27 models and 8 builders
+  // agent.json reflects 33 models and 8 builders
   const agentJson = JSON.parse(
     fs.readFileSync(path.join(ROOT, "public/agent.json"), "utf8")
   );
-  assert.equal(agentJson.verified_models.length, 27);
+  assert.equal(agentJson.verified_models.length, 33);
   assert.equal(agentJson.verified_builders.length, 8);
 });
 
@@ -205,11 +209,15 @@ test("all 5 Ford Transit AWD dossiers wire presets, quiz constraints, and valid 
   );
 });
 
-test("all 8 4x4 Crossover & Expedition Truck dossiers enforce vehicleType counts, hiatus exclusion, vehicleScope filtering, and presets", () => {
+test("all 14 AWD Class C, 4x4 Super C & Expedition Truck dossiers enforce 3-wing counts, hiatus exclusion, vehicleScope filtering, street-price intelligence, and presets", () => {
   const classBVans = vans.filter((v) => v.vehicleType === "class-b-van");
   const crossoverTrucks = vans.filter((v) => v.vehicleType === "crossover-truck");
+  const awdClassCWing = vans.filter((v) => getVehicleWing(v) === "awd-class-c");
+  const superCWing = vans.filter((v) => getVehicleWing(v) === "super-c-4x4");
   assert.equal(classBVans.length, 19, "expected 19 Class B vans");
-  assert.equal(crossoverTrucks.length, 8, "expected 8 4x4 crossovers & expedition trucks");
+  assert.equal(crossoverTrucks.length, 14, "expected 14 4x4 Class C, Super C & expedition rigs");
+  assert.equal(awdClassCWing.length, 7, "expected 7 AWD Compact Class C crossovers");
+  assert.equal(superCWing.length, 7, "expected 7 4x4 Super C & Expedition Trucks");
 
   const expectedCrossoverIds = [
     "winnebago-ekko-22a",
@@ -220,6 +228,12 @@ test("all 8 4x4 Crossover & Expedition Truck dossiers enforce vehicleType counts
     "supertramp-megatron",
     "rossmonster-baja",
     "storyteller-gxv-hilt",
+    "entegra-condor-22t",
+    "entegra-condor-23s",
+    "jayco-granite-ridge-22t",
+    "entegra-accolade-xt-29t",
+    "jayco-seneca-xt-29t",
+    "dynamax-isata-5-28ss-4x4",
   ];
   assert.deepEqual(
     crossoverTrucks.map((v) => v.id),
@@ -227,14 +241,30 @@ test("all 8 4x4 Crossover & Expedition Truck dossiers enforce vehicleType counts
   );
 
   for (const id of expectedCrossoverIds) {
+    const van = vans.find((v) => v.id === id);
     const page = getModelPage(id);
     const profile = COMPARE_PROFILES.find((p) => p.van.id === id);
-    assert.ok(page && profile, `missing dossier or compare profile for ${id}`);
+    const priceIntel = getStreetPriceIntelligence(id);
+    assert.ok(van && page && profile && priceIntel, `missing dossier, compare profile, or price intel for ${id}`);
     assert.ok(page.faqs.length >= 5, `${id} must have >= 5 FAQs`);
-    assert.equal(profile.specs.vehicleType.text, "4x4 Crossover / Expedition Truck");
+    assert.equal(profile.specs.vehicleType.text, "4x4 Class C / Super C & Expedition");
+    const geom = resolveModelFloorplanGeometry(van);
+    assert.ok(geom.lengthInches >= 220 && geom.widthInches >= 78);
   }
 
+  // Entegra Condor 22T is AWD Class C w/ factory Van Compass lift ($0 add-on); Entegra Accolade XT 29T is 4x4 Super C w/ Dry bath
+  const condorIntel = getStreetPriceIntelligence("entegra-condor-22t");
+  assert.equal(condorIntel.wing, "awd-class-c");
+  assert.equal(condorIntel.architecture, "dealer-discounted-msrp");
+  assert.equal(condorIntel.addOns.find((a) => a.id === "suspension")?.includedStandard, true);
+
+  const accoladeIntel = getStreetPriceIntelligence("entegra-accolade-xt-29t");
+  assert.equal(accoladeIntel.wing, "super-c-4x4");
+  assert.equal(accoladeIntel.addOns.find((a) => a.id === "starlink-comms")?.includedStandard, true);
+
   for (const presetId of [
+    "entegra-vs-jayco-vs-ekko",
+    "super-c-4x4-showdown",
     "crossover-vs-van-benchmark",
     "sprinter-crossover-showdown",
     "expedition-truck-trio",
@@ -263,7 +293,7 @@ test("all 8 4x4 Crossover & Expedition Truck dossiers enforce vehicleType counts
   );
 
   const trucksOnly = rankVans(truckAnswers, "crossover-truck");
-  assert.equal(trucksOnly.length, 7, "expected 7 active crossover-truck rigs in quiz");
+  assert.equal(trucksOnly.length, 13, "expected 13 active crossover-truck rigs in quiz");
   assert.ok(
     trucksOnly.every((r) => r.van.vehicleType === "crossover-truck"),
     "crossover-truck scope must return only crossover-truck models"
@@ -288,8 +318,8 @@ test("all 8 4x4 Crossover & Expedition Truck dossiers enforce vehicleType counts
   );
 });
 
-test("all 12 static /compare/[matchup] dossiers and 27 model SERP titles / 5-line spec receipts generate verified, duplicate-free output", () => {
-  assert.equal(COMPARE_MATCHUPS.length, 12);
+test("all 15 static /compare/[matchup] dossiers and 33 model SERP titles / 5-line spec receipts generate verified, duplicate-free output", () => {
+  assert.equal(COMPARE_MATCHUPS.length, 15);
   const seenSlugs = new Set();
 
   for (const m of COMPARE_MATCHUPS) {
@@ -493,7 +523,7 @@ test("5-option chassis preference enforces Sprinter-only, No-Sprinter, Ford-only
     },
     "all"
   );
-  assert.equal(fordOnly.length, 9, "expected 5 Transit Class B + 2 Transit crossovers + 2 active F-350 trucks");
+  assert.equal(fordOnly.length, 13, "expected 5 Transit Class B + 4 Transit crossovers + 4 active F-350/F-550 trucks");
   assert.ok(
     fordOnly.every((r) => {
       const f = getChassisFamily(r.van);

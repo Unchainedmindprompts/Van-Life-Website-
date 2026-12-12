@@ -244,8 +244,8 @@ export default function BlogBrowser({
                 <span className="inline-block h-[3px] w-10 bg-signal" />
                 <h2 className="font-mono font-semibold text-xs tracking-[0.24em] uppercase text-signal-ink">
                   {activeCategory === "All"
-                    ? `All Field Guides & Comparisons (${gridPosts.length})`
-                    : `More in ${activeCategory}`}
+                    ? `More Field Guides & Comparisons (${gridPosts.length} of ${filteredPosts.length})`
+                    : `More in ${activeCategory} (${gridPosts.length})`}
                 </h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">

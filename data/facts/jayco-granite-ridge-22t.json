@@ -1,0 +1,243 @@
+{
+  "model": "jayco-granite-ridge-22t",
+  "name": "Granite Ridge 22T",
+  "builder": "Jayco",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-12",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Ford Transit 350HD AWD Cutaway, 156\" wheelbase, DRW Fiberglass Coach",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "AWD · 3.5L EcoBoost V6 twin-turbo gas (310 hp / 400 lb-ft), 10-speed SelectShift automatic",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "transferCase",
+      "value": "Intelligent on-demand electronic AWD coupling (no 2-speed 4WD low-range transfer case)",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 226493,
+      "unit": "USD",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12",
+      "note": "Jayco published base MSRP ($226,493 for MY2026 22T before optional pop-top or packages; dealer street transaction prices routinely run 20%–27% lower)."
+    },
+    {
+      "attribute": "suspension",
+      "value": "JRide package w/ factory Van Compass suspension lift kit, Koni shocks & heavy-duty rear stabilizer bar",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "tires",
+      "value": "All-terrain tires on dual rear wheels",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "shellConstruction",
+      "value": "StrongholdVBL vacuum-bond laminated sidewalls w/ one-piece seamless fiberglass roof & aerodynamic molded front cap",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "slideOuts",
+      "value": "0 slide-outs (rigid zero-slide overland body)",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "23' 5\"",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "7' 1\" (85\")",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "11' 1\"",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 8\"",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 11000,
+      "unit": "lbs",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12",
+      "note": "15,000 lbs GCWR; 5,000-lb hitch rating."
+    },
+    {
+      "attribute": "towingCapacity",
+      "value": "5,000-lb rear receiver hitch (15,000 lbs GCWR)",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 31,
+      "unit": "gal",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "sleeps",
+      "value": "2–4 (twin-to-king beds + optional pop-top)",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Enclosed all-in-one wet bath w/ Aqua View Showermiser & 4.75-gal swiveling cassette toilet",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 53,
+      "unit": "gal",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 51,
+      "unit": "gal",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "cassetteToiletGal",
+      "value": 4.75,
+      "unit": "gal",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "battery",
+      "value": "3.9 kWh (310Ah 12V) heated lithium battery system (expandable)",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "inverter",
+      "value": "2,000W pure sine wave inverter + Firefly Multiplex control system",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "solar",
+      "value": "360W rooftop solar panel w/ dual controller + side portable solar port",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "alternatorCharging",
+      "value": "High-output chassis alternator charging",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "starlink",
+      "value": "Starlink satellite internet prep / roof integration",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "13,500 BTU low-profile roof air conditioner",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "winter",
+      "value": "Interior heated holding tanks, dual-pane acrylic windows w/ integrated cassette shades, Nautilus water bay, and heated rear pass-through gear garage",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "warranty",
+      "value": "2-year / 24,000-mile Jayco limited camping warranty + 3-year structural warranty",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Jayco's direct Ford Transit 350HD AWD competitor to the Winnebago EKKO 22A and mechanical twin to the Entegra Coach Condor 22T. Adds a standard Van Compass suspension lift, 53 gal fresh water (+3 gal vs. EKKO 22A), 2-year warranty, and lower published starting MSRP than Entegra's luxury-trimmed Condor 22T, while opting for a traditional enclosed wet bath rather than Winnebago's pivoting dry-wall partition."
+}

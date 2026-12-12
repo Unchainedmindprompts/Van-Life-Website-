@@ -25,7 +25,11 @@ import { validateInquiry } from "@/lib/inquiry-validation";
 import { getListingBySlug } from "@/lib/listings";
 import { getVerifiedTelemetry } from "@/lib/spec-telemetry";
 import { useBuyerGarage } from "@/lib/use-buyer-garage";
-import { formatVanName, vans } from "@/lib/vans";
+import {
+  formatVanName,
+  vans,
+  VEHICLE_TYPE_SHORT_LABELS,
+} from "@/lib/vans";
 import { getWeb3FormsKey, submitWeb3Forms } from "@/lib/web3forms";
 
 type AppMainTab = "board" | "notes" | "alerts";
@@ -111,6 +115,7 @@ export default function GarageBuildBoard({
     alertPreferences,
     totalSavedCount,
     totalRigsCount,
+    isSampleDemo,
     isSharedPreview,
     setQuickAnswer,
     setGarageDoorLimit,
@@ -1373,8 +1378,29 @@ export default function GarageBuildBoard({
             )}
 
             {totalSavedCount > 0 && (
-              /* ─── Visual Pinterest-Style Photo Card Grid ─── */
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <>
+                {isSampleDemo && !isSharedPreview && (
+                  <div className="mb-5 px-4 py-3.5 bg-basalt text-chalk border border-champagne/45 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-md">
+                    <div className="text-xs sm:text-sm">
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 bg-champagne/20 border border-champagne/45 text-champagne rounded-xs mr-2">
+                        Sample Demo Active
+                      </span>
+                      <span className="text-chalk/90">
+                        You&apos;re viewing the example library (3 rigs + 5 parts &amp; links). Clear it anytime to build your own shortlist.
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={clearEntireGarage}
+                      className="px-3.5 py-2 text-xs font-display font-bold tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shrink-0 cursor-pointer"
+                    >
+                      Clear Example &amp; Start Fresh
+                    </button>
+                  </div>
+                )}
+
+                {/* ─── Visual Pinterest-Style Photo Card Grid ─── */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {/* 1. Saved Vans (With Real Visual Photo / Scale Header!) */}
                 {(boardFilter === "all" || boardFilter === "rigs") &&
                   savedModels.map((modelId) => {
@@ -1413,7 +1439,7 @@ export default function GarageBuildBoard({
                             <div className="flex items-center justify-between gap-2 mb-1">
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-signal-ink">
-                                  Camper Van · {van.drive}
+                                  {VEHICLE_TYPE_SHORT_LABELS[van.vehicleType]} · {van.drive}
                                 </span>
                                 {fit && (
                                   <span
@@ -1844,7 +1870,8 @@ export default function GarageBuildBoard({
                       </article>
                     );
                   })}
-              </div>
+                </div>
+              </>
             )}
           </div>
         </section>

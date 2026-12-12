@@ -257,8 +257,8 @@ export default function ComparePage() {
       <PageHeroBanner
         breadcrumbLabel="Compare Vans"
         eyebrow="01 // Side-by-Side Spec Engine"
-        title="Compare Class B Vans & 4x4 Crossovers."
-        subtitle={`Select any 2 or 3 of our ${vans.length} verified models below—19 steel-body Class B vans plus 8 zero-slide 4x4 crossovers & expedition trucks—to compare manufacturer-published pricing, body width, garage door clearance, water tanks, lithium capacity, and four-season plumbing side by side.`}
+        title="Compare Class B Vans & 4x4 Class C RVs."
+        subtitle={`Select any 2 or 3 of our ${vans.length} verified models below—${classBVans.length} steel-body Class B vans plus ${crossoverTrucks.length} AWD Class C crossovers & 4x4 Super C / expedition rigs—to compare manufacturer-published pricing, transfer cases, body width, garage door clearance, water tanks, and lithium power side by side.`}
         imageSrc="/images/heroes/sprinter-sonoran-saguaro-hero.webp"
         imageAlt={HERO_ALT}
         objectPosition="center 58%"
@@ -337,7 +337,7 @@ export default function ComparePage() {
                   </p>
                 </div>
                 <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-ink leading-none">
-                  12 Most-Cross-Shopped Buyer Rivalries.
+                  {COMPARE_MATCHUPS.length} Most-Cross-Shopped Buyer Rivalries.
                 </h2>
               </div>
               <p className="text-sm text-ink-muted">

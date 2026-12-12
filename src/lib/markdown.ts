@@ -6,7 +6,12 @@
  */
 
 import { BUSINESS, ORIGIN } from "./business";
-import { formatVanName, vans, VEHICLE_TYPE_LABELS } from "./vans";
+import {
+  formatVanName,
+  getVehicleWing,
+  vans,
+  VEHICLE_TYPE_LABELS,
+} from "./vans";
 import { getModelPage, MODEL_PAGE_SLUGS } from "./model-pages";
 import { COMPARE_SPEC_GROUPS } from "./compare-data";
 import {
@@ -1186,6 +1191,57 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
           "",
           "### How do Deal & Build-Slot Radar alerts avoid spam?",
           "You choose exact triggers, home ZIP/radius, and instant strong-fit matches vs. weekly digest. StarryVan never sells your email to dealer lead brokers.",
+          "",
+          nextStepFooter(),
+        ].join("\n")
+      ),
+    };
+  }
+
+  // 21. /4x4-class-c-rvs — Dedicated AWD Class C & 4x4 Super C Showroom
+  if (pathname === "/4x4-class-c-rvs") {
+    const awdClassC = vans.filter((v) => getVehicleWing(v) === "awd-class-c");
+    const superC = vans.filter((v) => getVehicleWing(v) === "super-c-4x4");
+    return {
+      status: 200,
+      body: frontmatter(
+        {
+          title:
+            "4x4 Class C & Super C RVs (2026–2027): Entegra, Winnebago EKKO, Jayco & Dynamax Compared | Starry Van",
+          description:
+            "Compare 14 manufacturer-verified AWD Compact Class C crossovers and heavy-duty 4x4 Super C motorhomes & expedition trucks across chassis, 2-speed 4-Low transfer cases, water capacity, towing, and shop door clearance.",
+          canonical: `${ORIGIN}/4x4-class-c-rvs`,
+        },
+        [
+          "# 4x4 Class C & Super C Showroom",
+          "",
+          `Manufacturer-verified engineering showroom separating **${awdClassC.length} AWD Compact Class C adventure crossovers** (Ford Transit 350HD AWD & Mercedes-Benz Sprinter 3500 AWD cutaways) from **${superC.length} heavy-duty 4x4 Super C motorhomes & expedition trucks** (Ford F-350/F-550 Power Stroke & Ram 5500 Cummins w/ 2-speed 4WD low-range transfer cases).`,
+          "",
+          `## Wing A — ${awdClassC.length} Verified AWD Compact Class C Crossovers (22–25.5 ft)`,
+          "",
+          "| Model | Starting Price | Chassis & Drive | Body Width | Bathroom | Winter Rating |",
+          "| --- | --- | --- | --- | --- | --- |",
+          ...awdClassC.map(
+            (v) =>
+              `| [${formatVanName(v.maker, v.name)}](${ORIGIN}/models/${v.id}) | ${v.priceRange} | ${v.chassis} · ${v.drive} | ${v.bodyWidth ?? "See dossier"} | ${v.bathroom} | ${v.winterRating} |`
+          ),
+          "",
+          `## Wing B — ${superC.length} Verified 4x4 Super C Motorhomes & Expedition Trucks`,
+          "",
+          "| Model | Starting Price | Chassis & Drive | Body Width | Bathroom | Winter Rating |",
+          "| --- | --- | --- | --- | --- | --- |",
+          ...superC.map(
+            (v) =>
+              `| [${formatVanName(v.maker, v.name)}](${ORIGIN}/models/${v.id}) | ${v.priceRange} | ${v.chassis} · ${v.drive} | ${v.bodyWidth ?? "See dossier"} | ${v.bathroom} | ${v.winterRating} |`
+          ),
+          "",
+          "## Frequently Asked Questions",
+          "",
+          "### Are Entegra Coach motorhomes classified as Class Cs or Super Cs?",
+          "Entegra Coach builds both: the Entegra Condor (22T Transit AWD and 23S Sprinter AWD) is a compact zero-slide AWD Class C crossover, while the Entegra Accolade XT (29T/32U/35L on Ford F-550/F-600 4x4) is a heavy-duty 4x4 Super C diesel motorhome.",
+          "",
+          "### What separates an AWD Class C from a 4x4 Super C?",
+          "AWD Class Cs ride on 11,000–11,030 lb GVWR van cutaways with electronic on-demand AWD and 5,000-lb towing. 4x4 Super Cs ride on 19,500+ lb GVWR commercial truck frames with mechanical 2-speed 4WD low-range transfer cases and 10,000–12,000+ lb towing.",
           "",
           nextStepFooter(),
         ].join("\n")

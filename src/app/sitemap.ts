@@ -48,6 +48,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${ORIGIN}/4x4-class-c-rvs`,
+      lastModified: new Date("2026-12-12T12:00:00Z"),
+      changeFrequency: "weekly",
+      priority: 0.95,
+    },
+    {
       url: `${ORIGIN}/systems`,
       lastModified: baseline,
       changeFrequency: "weekly",

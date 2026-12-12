@@ -230,6 +230,58 @@ export const ENTITIES: Record<string, EntityDef> = {
     "@type": "Product",
     name: "Storyteller Overland GXV HILT",
   },
+  "class-c-4x4": { "@type": "Thing", name: "4x4 Class C motorhome" },
+  "super-c-4x4": { "@type": "Thing", name: "4x4 Super C motorhome" },
+  "org:jayco": {
+    "@type": "Brand",
+    name: "Jayco",
+    sameAs: [
+      "https://www.jayco.com",
+      "https://en.wikipedia.org/wiki/Jayco",
+    ],
+  },
+  "org:dynamax": {
+    "@type": "Brand",
+    name: "Dynamax",
+    sameAs: ["https://dynamaxcorp.com"],
+  },
+  "org:renegade-rv": {
+    "@type": "Brand",
+    name: "Renegade RV",
+    sameAs: ["https://www.renegaderv.com"],
+  },
+  "org:earthroamer": {
+    "@type": "Brand",
+    name: "EarthRoamer",
+    sameAs: [
+      "https://earthroamer.com",
+      "https://en.wikipedia.org/wiki/EarthRoamer",
+    ],
+  },
+  "model:entegra-condor-22t": {
+    "@type": "Product",
+    name: "Entegra Coach Condor 22T",
+  },
+  "model:entegra-condor-23s": {
+    "@type": "Product",
+    name: "Entegra Coach Condor 23S",
+  },
+  "model:entegra-accolade-xt-29t": {
+    "@type": "Product",
+    name: "Entegra Coach Accolade XT 29T",
+  },
+  "model:jayco-granite-ridge-22t": {
+    "@type": "Product",
+    name: "Jayco Granite Ridge 22T",
+  },
+  "model:jayco-seneca-xt-29t": {
+    "@type": "Product",
+    name: "Jayco Seneca XT 29T",
+  },
+  "model:dynamax-isata-5-28ss-4x4": {
+    "@type": "Product",
+    name: "Dynamax Isata 5 28SS 4x4",
+  },
   "topic:lifepo4": {
     "@type": "Thing",
     name: "Lithium iron phosphate battery",

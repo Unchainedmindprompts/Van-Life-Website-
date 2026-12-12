@@ -1,0 +1,237 @@
+{
+  "model": "dynamax-isata-5-28ss-4x4",
+  "name": "Isata 5 28SS 4x4",
+  "builder": "Dynamax",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-12",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Ram 5500 SLT 4x4 Commercial Chassis (217\" wheelbase), Aluminum-Framed Fiberglass Super C",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "4x4 Low-Range · 6.7L Cummins I6 turbo diesel (360 hp / 800 lb-ft), AISIN HD 6-speed automatic",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "transferCase",
+      "value": "Factory Ram BorgWarner 2-speed electronic/mechanical 4WD transfer case (2WD / 4WD High / 4WD Low)",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 284518,
+      "unit": "USD",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "dealer_spec_table",
+      "status": "dealer-sourced",
+      "retrievedAt": "2026-12-12",
+      "note": "Dynamax publishes no online MSRP on dynamaxcorp.com. Displayed $284,518 is a verified 2026 28SS 4x4 base MSRP baseline; adding the Xplorer off-grid lithium package or Extreme Edition (LiquidSpring + 41\" single rear tires) raises MSRP to $355k–$395k+ before dealer discounts."
+    },
+    {
+      "attribute": "suspension",
+      "value": "Heavy-duty Ram 5500 4x4 suspension w/ Bilstein shocks (optional LiquidSpring Smart Suspension & 41\" single-wheel conversion on Extreme Edition)",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "tires",
+      "value": "19.5\" commercial radial tires on aluminum wheels (optional 41\" off-road super-singles on Extreme Edition)",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "shellConstruction",
+      "value": "2\" aluminum-framed vacuum-bond laminated sidewalls w/ gel-coat fiberglass, crowned one-piece fiberglass roof & molded aerodynamic fiberglass front cap",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "slideOuts",
+      "value": "1 full-wall driver-side slide-out w/ topper awning",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "31' 2\"",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "8' 0\" (96\")",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "12' 4\"",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12",
+      "note": "12' 4\" standard height (~13' 1\" w/ Extreme Edition lift & 41\" tires); requires 14-ft shop door."
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 10\"",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 19500,
+      "unit": "lbs",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12",
+      "note": "37,500 lbs GCWR; 10,000-lb hitch rating."
+    },
+    {
+      "attribute": "towingCapacity",
+      "value": "10,000-lb rear receiver hitch (37,500 lbs GCWR)",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 52,
+      "unit": "gal",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12",
+      "note": "52 gal diesel + 9 gal DEF + 20.3 gal (86 lb) LP tank."
+    },
+    {
+      "attribute": "sleeps",
+      "value": "4–5 (walk-around queen suite + cab-over bunk / lounge)",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Residential dry bath w/ separate fiberglass shower & porcelain foot-flush toilet",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 78,
+      "unit": "gal",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 45,
+      "unit": "gal",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "blackWaterGal",
+      "value": 45,
+      "unit": "gal",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "battery",
+      "value": "Dual 12V AGM / 200Ah standard (optional Xplorer Package upgrades to 400Ah–720Ah ~5.1–9.2 kWh heated lithium) + 8,000W Onan quiet diesel generator",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "inverter",
+      "value": "2,000W–3,000W pure sine wave inverter/charger + 8,000W Onan diesel generator + Firefly Multiplex",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "solar",
+      "value": "200W rooftop solar standard (upgradable to 800W–1,000W MPPT array w/ Xplorer Package)",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "alternatorCharging",
+      "value": "Heavy-duty 220A+ Ram Cummins chassis alternator",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "Dual 15,000 BTU low-profile ducted roof air conditioners w/ heat pumps",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "winter",
+      "value": "Optional Xplorer 4-Season Package adds insulated utility bay, heated tanks, dual-pane frameless windows, upgraded composite insulation & Truma AquaGo tankless hot water",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "warranty",
+      "value": "1-year / 12,000-mile Dynamax coach limited warranty; 2-year / 24,000-mile structural warranty",
+      "sourceUrl": "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    }
+  ],
+  "conflicts": [],
+  "notes": "The benchmark Ram 5500 6.7L Cummins 4x4 Super C motorhome—sharing its 19,500-lb GVWR Ram 5500 4x4 powertrain with the $505k Storyteller GXV HILT, while trading HILT's zero-slide carbon-Kevlar expedition capsule for a 96\"-wide residential full-wall slide-out coach, 78 gal fresh water, 10,000-lb towing, and an 8kW Onan diesel generator starting over $220k less in base trim."
+}

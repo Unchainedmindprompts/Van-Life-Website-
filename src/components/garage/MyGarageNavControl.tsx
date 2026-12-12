@@ -20,9 +20,12 @@ export default function MyGarageNavControl({
   const {
     profile,
     totalSavedCount,
+    totalRigsCount,
+    isSampleDemo,
     setQuickAnswer,
     setGarageDoorLimit,
     clearProfile,
+    clearEntireGarage,
   } = useBuyerGarage();
 
   const [open, setOpen] = useState(false);
@@ -58,7 +61,11 @@ export default function MyGarageNavControl({
         My Van Garage
       </span>
       <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-xs bg-signal text-chalk">
-        {totalSavedCount > 0 ? `${totalSavedCount} Saved` : "Open"}
+        {isSampleDemo
+          ? "Demo"
+          : totalSavedCount > 0
+            ? `${totalSavedCount} Saved`
+            : "Open"}
       </span>
     </Link>
   ) : mobileCompact ? (
@@ -71,12 +78,14 @@ export default function MyGarageNavControl({
       <span>Garage</span>
       <span
         className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-xs leading-none ${
-          totalSavedCount > 0
-            ? "bg-signal text-chalk"
-            : "bg-basalt-deep text-champagne"
+          isSampleDemo
+            ? "bg-champagne/25 text-champagne border border-champagne/40"
+            : totalSavedCount > 0
+              ? "bg-signal text-chalk"
+              : "bg-basalt-deep text-champagne"
         }`}
       >
-        {totalSavedCount}
+        {isSampleDemo ? "DEMO" : totalSavedCount}
       </span>
     </Link>
   ) : (
@@ -84,10 +93,21 @@ export default function MyGarageNavControl({
       href="/garage"
       onClick={onNavigate}
       aria-label="Open My Van Garage"
+      title={
+        isSampleDemo
+          ? "Example Build Library active — click to inspect or clear"
+          : totalSavedCount > 0
+            ? `${totalRigsCount} Rigs · ${totalSavedCount} total items in My Van Garage`
+            : "Open My Van Garage"
+      }
       className="relative inline-flex items-center gap-1.5 px-3 py-2 text-xs font-display font-bold tracking-[0.14em] uppercase whitespace-nowrap bg-basalt/90 hover:bg-basalt border border-white/22 hover:border-champagne text-chalk rounded-sm transition-colors"
     >
       <span>Garage</span>
-      {totalSavedCount > 0 ? (
+      {isSampleDemo ? (
+        <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded-xs bg-champagne/20 border border-champagne/45 text-champagne leading-none">
+          DEMO
+        </span>
+      ) : totalSavedCount > 0 ? (
         <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded-xs bg-signal text-chalk leading-none">
           {totalSavedCount}
         </span>
@@ -185,7 +205,15 @@ export default function MyGarageNavControl({
               </div>
 
               <div className="flex items-center justify-between gap-3 pt-2">
-                {hasProfile ? (
+                {isSampleDemo ? (
+                  <button
+                    type="button"
+                    onClick={clearEntireGarage}
+                    className="text-xs font-mono text-champagne hover:text-signal underline cursor-pointer"
+                  >
+                    Clear Sample Demo
+                  </button>
+                ) : hasProfile ? (
                   <button
                     type="button"
                     onClick={clearProfile}

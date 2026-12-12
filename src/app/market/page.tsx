@@ -97,8 +97,8 @@ export default function MarketPage() {
       <PageHeroBanner
         breadcrumbLabel="Market Index"
         eyebrow="01 // North American Overland Census"
-        title="Every Class B Van & 4x4 Crossover On Sale Today."
-        subtitle={`${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and production upfitters in one master index. ${VERIFIED_COUNT} carry our full manufacturer-verified spec dossier and side-by-side comparison (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks).`}
+        title="Every Class B, AWD Class C & 4x4 Super C On Sale."
+        subtitle={`${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and production upfitters in one master index. ${VERIFIED_COUNT} carry our full manufacturer-verified spec dossier and side-by-side comparison across Class B vans, AWD Class Cs, and 4x4 Super Cs.`}
         imageSrc="/images/heroes/sprinter-sunset-pines-camp-hero.webp"
         imageAlt={HERO_ALT}
         objectPosition="center 52%"

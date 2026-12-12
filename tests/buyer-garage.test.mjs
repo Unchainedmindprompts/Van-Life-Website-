@@ -9,6 +9,8 @@ import {
   evaluateKitPersonalFit,
   evaluateListingPersonalFit,
   evaluateModelPersonalFit,
+  EMPTY_GARAGE_STATE,
+  isSampleGarageBoard,
   parseGarageIncomingAction,
   pickBestComparedFitId,
   resolveGarageAgentQuery,
@@ -258,4 +260,8 @@ test("AI assistant & Share-Sheet resolver maps Method 901 wheels, kits, and URLs
     "https://www.rvtrader.com/listing/sprinter-144-awd-12345"
   );
   assert.equal(parsedShare?.pinToAdd?.category, "van-listing");
+
+  // Sample Garage demo detection distinguishes sample board from empty or user boards
+  assert.equal(isSampleGarageBoard(SAMPLE_GARAGE_BUILD_BOARD), true);
+  assert.equal(isSampleGarageBoard(EMPTY_GARAGE_STATE), false);
 });

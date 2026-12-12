@@ -55,11 +55,13 @@ const featuredVans = FEATURED_SLUGS.map((slug) => {
   return { van, content, telemetry };
 }).filter((f): f is NonNullable<typeof f> => f !== null);
 
-/** Dedicated Separate Wing: Compact 4x4 Class C Crossovers & Expedition Trucks. */
+/** Dedicated Separate Wing: AWD Compact Class C Crossovers, 4x4 Super Cs & Expedition Trucks. */
 const FEATURED_CLASS_C_SLUGS = [
   "winnebago-ekko-22a",
+  "entegra-condor-22t",
   "aeonrv",
-  "rossmonster-baja",
+  "entegra-accolade-xt-29t",
+  "dynamax-isata-5-28ss-4x4",
   "storyteller-gxv-hilt",
 ];
 
@@ -390,34 +392,33 @@ export default function HomePage() {
               <div className="inline-flex items-center gap-3 mb-3">
                 <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
                 <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
-                  04 // Separate Expedition Wing · {classCCount} Composite &amp; 4x4 Rigs
+                  04 // 4x4 Class C &amp; Super C Wing · {classCCount} Verified Dossiers
                 </span>
               </div>
               <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl md:text-6xl text-chalk leading-[0.95] tracking-tight">
-                Compact 4x4 Crossovers &amp; Expedition Trucks.
+                AWD Class C Crossovers &amp; 4x4 Super Cs.
               </h2>
               <p className="text-chalk/78 text-base md:text-lg leading-relaxed mt-4">
-                Outgrowing a steel van&apos;s 20–37 gallon water tank or gear bay
-                without wanting a fragile slide-out motorhome? We isolate all{" "}
-                {classCCount} zero-slide AWD composite Class Cs and 4x4
-                bed-delete trucks in their own dedicated wing—with honest
-                84&Prime;&ndash;96&Prime; width and 12-ft / 14-ft shop door
-                disclosures.
+                Outgrowing a steel van&apos;s 20–37 gallon water tank, wet bath,
+                or towing limit? Explore all {classCCount} verified AWD Compact
+                Class C crossovers and 2-speed 4x4 Super C / expedition rigs—with
+                honest 84&Prime;&ndash;101&Prime; width, cab-over seam, and
+                12-ft / 14-ft shop door disclosures.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
-                href="/compare#class-c-section"
+                href="/4x4-class-c-rvs"
                 className="px-5 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
               >
-                Compare All {classCCount} 4x4 Rigs &rarr;
+                Open 4x4 Class C Showroom ({classCCount}) &rarr;
               </Link>
               <Link
-                href="/blog/best-compact-4x4-class-c-rvs"
+                href="/compare?vans=entegra-condor-22t,jayco-granite-ridge-22t,winnebago-ekko-22a"
                 className="px-5 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase border border-white/25 text-chalk hover:border-champagne hover:text-champagne rounded-sm transition-colors"
               >
-                2026 4x4 Class C Lineup Guide
+                Compare AWD Class C Trio
               </Link>
             </div>
           </div>

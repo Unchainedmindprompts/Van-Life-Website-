@@ -290,6 +290,66 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
       "You have 14-foot bay door clearance (or outdoor storage) for its 29-foot length, 96-inch width, and 12' 7\" height.",
     ],
   },
+  {
+    slug: "entegra-condor-22t-vs-winnebago-ekko-22a",
+    leftId: "entegra-condor-22t",
+    rightId: "winnebago-ekko-22a",
+    category: "crossover-truck",
+    shortLabel: "Entegra Condor 22T vs. Winnebago EKKO 22A",
+    eyebrow: "Ford Transit 350HD AWD Compact Class C Rivalry",
+    verdictSummary:
+      "Built on the identical 156-inch-wheelbase Ford Transit 350HD AWD cutaway (3.5L EcoBoost V6, 11,000 lbs GVWR) with zero slide-outs and twin-to-king beds over a heated rear bike garage, the Entegra Coach Condor 22T ($246,443+ dealer MSRP baseline) and Winnebago EKKO 22A ($215,551+ base MSRP) split on factory suspension, warranty, and bathroom layout. Entegra includes a factory Van Compass suspension lift, Koni shocks, all-terrain tires, 53 gallons of fresh water (+3 gal), and a 2-year / 24,000-mile warranty out of the box, while Winnebago keeps exterior height 7 inches lower (10' 6\" vs. 11' 1\") and features a pivoting dry-wall sink partition.",
+    chooseLeftWhen: [
+      "You want a factory-warranted Van Compass suspension lift, Koni shocks, JRide stabilizer bar, and all-terrain tires installed before delivery.",
+      "You value Entegra's 2-year / 24,000-mile limited coach warranty (double Winnebago's 1-year / 15,000-mile basic warranty) and slightly narrower 85-inch body.",
+      "You want 53 gallons of heated fresh water, Firefly Multiplex controls, and Starlink roof prep standard.",
+    ],
+    chooseRightWhen: [
+      "You prefer Winnebago's pivoting-wall dry/wet bath that keeps the vanity and cassette toilet dry during showers.",
+      "You want a $30,892 lower base MSRP baseline ($215,551+ vs. $246,443+) and 455W of rooftop solar standard.",
+      "You want a lower 10' 6\" roof profile for tree-canopy clearance inside a 12-foot RV shop bay.",
+    ],
+  },
+  {
+    slug: "entegra-condor-22t-vs-jayco-granite-ridge-22t",
+    leftId: "entegra-condor-22t",
+    rightId: "jayco-granite-ridge-22t",
+    category: "crossover-truck",
+    shortLabel: "Entegra Condor 22T vs. Jayco Granite Ridge 22T",
+    eyebrow: "Corporate Twin AWD Class C Comparison",
+    verdictSummary:
+      "As corporate sister coaches engineered on the exact same 23' 5\" Ford Transit 350HD AWD platform, the Entegra Coach Condor 22T ($246,443+ dealer MSRP baseline) and Jayco Granite Ridge 22T ($226,493+ published base MSRP) share the same factory Van Compass lift, 53-gallon fresh / 51-gallon gray tank capacities, 3.9 kWh heated lithium battery, 360W solar array, and 2-year / 24,000-mile warranty. Your choice comes down to ~$19,950 in base MSRP savings on the Jayco versus Entegra's luxury cabinetry, upscale exterior paint/graphics, and local dealer service proximity.",
+    chooseLeftWhen: [
+      "You prefer Entegra Coach's upscale interior cabinetry finishes, exterior aesthetic, and EZ-Drive trim detailing.",
+      "Your nearest trusted servicing RV dealership is an authorized Entegra Coach center offering aggressive lot discounts off MSRP.",
+      "You are cross-shopping the Mercedes Sprinter diesel sibling (Condor 23S) at the same dealership.",
+    ],
+    chooseRightWhen: [
+      "You want the exact same Ford Transit 350HD AWD chassis, Van Compass lift, 53-gallon fresh tank, and 2-year warranty for ~$19,950 less in base MSRP.",
+      "You have a strong local Jayco servicing dealer and want maximum capability per dollar against the Winnebago EKKO 22A.",
+      "You plan to invest the ~$20k savings into expanded lithium capacity or an optional pop-top sleeping loft.",
+    ],
+  },
+  {
+    slug: "entegra-accolade-xt-29t-vs-dynamax-isata-5-28ss-4x4",
+    leftId: "entegra-accolade-xt-29t",
+    rightId: "dynamax-isata-5-28ss-4x4",
+    category: "crossover-truck",
+    shortLabel: "Entegra Accolade XT 29T vs. Dynamax Isata 5 28SS 4x4",
+    eyebrow: "Ford F-550 Power Stroke vs. Ram 5500 Cummins Super C",
+    verdictSummary:
+      "This is the heavyweight 4x4 Super C decision: Ford F-550 6.7L Power Stroke V8 (330 hp / 950 lb-ft, 10-speed automatic) under the 29' 10\" Entegra Accolade XT 29T ($331,410+ MSRP baseline) versus Ram 5500 6.7L Cummins I6 (360 hp / 800 lb-ft, 6-speed AISIN) under the 31' 2\" Dynamax Isata 5 28SS 4x4 ($284,518+ base MSRP baseline). Entegra ships standard with a 2-inch BDS lift, 12,000-lb hitch (+2,000 lbs), standard Starlink, 66.5 gal diesel, and a 2-year / 24,000-mile warranty, while Dynamax offers a 5-inch narrower 96-inch body, 78 gal fresh water, an 8kW Onan diesel generator, and optional factory Xplorer lithium/solar or Extreme Edition LiquidSpring + 41-inch super-single packages.",
+    chooseLeftWhen: [
+      "You want Ford's 950 lb-ft 6.7L Power Stroke V8 + 10-speed automatic, a 12,000-lb hitch rating, and a sub-30-foot (29' 10\") overall length.",
+      "You want a factory 2-inch BDS lift, Koni shocks, standard Starlink satellite internet, and a 2-year / 24,000-mile limited coach warranty included out of the box.",
+      "You want 66.5 gallons of dual-tank diesel range (vs. 52 gal on the Ram 5500) for long Western towing legs.",
+    ],
+    chooseRightWhen: [
+      "You prefer the 6.7L inline-6 Cummins turbo diesel and a 5-inch narrower 96-inch (8' 0\") body width over 101-inch wide-body Super Cs.",
+      "You want to order Dynamax's factory Xplorer Package (400Ah–720Ah heated lithium + up to 1,000W solar + dual-pane windows) or Extreme Edition (LiquidSpring + 41\" tires).",
+      "You want a $46,892 lower base starting MSRP baseline ($284,518+ before Xplorer/Extreme packages) and 78 gallons of fresh water.",
+    ],
+  },
 ];
 
 export const COMPARE_MATCHUP_SLUGS: string[] = COMPARE_MATCHUPS.map(

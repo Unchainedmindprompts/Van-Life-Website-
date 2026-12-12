@@ -8,6 +8,7 @@ import {
   EMPTY_GARAGE_STATE,
   GARAGE_PIN_CATEGORIES,
   getVerifiedGarageKitCatalog,
+  isSampleGarageBoard,
   MAX_GARAGE_ITEMS,
   MAX_GARAGE_KITS,
   MAX_GARAGE_PINS,
@@ -836,6 +837,7 @@ export function useBuyerGarage() {
   const totalRigsCount = state.savedModels.length + state.savedListings.length;
   const totalBoardCount =
     totalRigsCount + savedKits.length + savedPins.length;
+  const isSampleDemo = isSampleGarageBoard(state);
 
   return {
     state,
@@ -849,6 +851,7 @@ export function useBuyerGarage() {
     alertPreferences,
     totalSavedCount: totalBoardCount,
     totalRigsCount,
+    isSampleDemo,
     isSharedPreview,
     isModelSaved: (id: string) => state.savedModels.includes(id),
     isListingSaved: (slug: string) => state.savedListings.includes(slug),

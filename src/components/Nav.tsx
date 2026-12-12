@@ -7,13 +7,13 @@ import { useState, useSyncExternalStore } from "react";
 import MyGarageNavControl from "@/components/garage/MyGarageNavControl";
 
 const NAV_LINKS: { href: string; label: string; xlOnly?: boolean }[] = [
-  { href: "/for-sale", label: "For Sale" },
   { href: "/compare", label: "Compare" },
+  { href: "/4x4-class-c-rvs", label: "4x4 Class C" },
+  { href: "/market", label: "All Rigs" },
   { href: "/systems", label: "Systems" },
   { href: "/builders", label: "Builders" },
-  { href: "/market", label: "All Vans" },
-  { href: "/blog", label: "Articles" },
-  { href: "/about", label: "About", xlOnly: true },
+  { href: "/blog", label: "Articles", xlOnly: true },
+  { href: "/for-sale", label: "Market Watch", xlOnly: true },
 ];
 
 function subscribeScroll(callback: () => void) {
@@ -68,13 +68,13 @@ export default function Nav() {
               STARRY VAN
             </span>
             <span className="hidden sm:block font-mono text-[9px] tracking-[0.22em] text-champagne/85 uppercase mt-1 leading-none">
-              Class B &amp; 4x4 Ledger
+              Class B &amp; 4x4 Class C Ledger
             </span>
           </div>
         </Link>
 
-        {/* Desktop & Tablet Navigation */}
-        <div className="hidden md:flex items-center gap-2.5 lg:gap-5 xl:gap-6 shrink-0">
+        {/* Desktop Navigation (switches to drawer below 1024px so tablet viewports never clip Find My Rig) */}
+        <div className="hidden lg:flex items-center gap-3.5 xl:gap-5 shrink-0">
           {NAV_LINKS.map((item) => {
             const isActive =
               pathname === item.href ||
@@ -85,7 +85,7 @@ export default function Nav() {
                 href={item.href}
                 className={`${
                   item.xlOnly ? "hidden xl:inline-flex " : "inline-flex "
-                }relative py-1.5 text-xs lg:text-sm font-display font-semibold tracking-[0.14em] uppercase whitespace-nowrap transition-colors ${
+                }relative py-1.5 text-xs xl:text-sm font-display font-semibold tracking-[0.14em] uppercase whitespace-nowrap transition-colors ${
                   isActive
                     ? "text-chalk after:content-[''] after:absolute after:left-0 after:right-0 after:bottom-0 after:h-[3px] after:bg-signal"
                     : "text-chalk/85 hover:text-champagne"
@@ -98,14 +98,14 @@ export default function Nav() {
           <MyGarageNavControl />
           <Link
             href="/find-my-van"
-            className="px-3.5 lg:px-5 py-2.5 text-xs lg:text-sm font-display font-bold tracking-[0.16em] uppercase whitespace-nowrap bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-sm shadow-black/40"
+            className="px-4 xl:px-5 py-2.5 text-xs xl:text-sm font-display font-bold tracking-[0.16em] uppercase whitespace-nowrap bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-sm shadow-black/40"
           >
             Find My Rig
           </Link>
         </div>
 
-        {/* Mobile Garage Pill + Menu Toggle */}
-        <div className="md:hidden flex items-center gap-2">
+        {/* Mobile & Tablet Garage Pill + Menu Toggle */}
+        <div className="lg:hidden flex items-center gap-2">
           <MyGarageNavControl mobileCompact />
           <button
             type="button"
@@ -147,9 +147,9 @@ export default function Nav() {
         </div>
       </nav>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       {menuOpen && (
-        <div className="md:hidden bg-basalt-deep border-t border-white/14 px-6 py-6 flex flex-col gap-4 shadow-2xl">
+        <div className="lg:hidden bg-basalt-deep border-t border-white/14 px-6 py-6 flex flex-col gap-4 shadow-2xl">
           <div className="w-10 h-[3px] bg-signal mb-1" aria-hidden="true" />
           <MyGarageNavControl mobile onNavigate={() => setMenuOpen(false)} />
           {NAV_LINKS.map((item) => (
@@ -160,16 +160,27 @@ export default function Nav() {
               onClick={() => setMenuOpen(false)}
             >
               {item.label === "Compare"
-                ? "Compare Vans & 4x4 Rigs"
-                : item.label === "Systems"
-                  ? "Systems & Calculators"
-                  : item.label === "For Sale"
-                    ? "Vans For Sale & Spec Checker"
-                    : item.label === "Builders"
-                      ? "Custom Overland Builders"
-                      : item.label}
+                ? "Compare Class B & 4x4 Rigs"
+                : item.label === "4x4 Class C"
+                  ? "4x4 Class C & Super C Showroom"
+                  : item.label === "All Rigs"
+                    ? "All Rigs — Full Market Index"
+                    : item.label === "Systems"
+                      ? "Systems & Calculators"
+                      : item.label === "Market Watch"
+                        ? "Market Watch & Spec Checker"
+                        : item.label === "Builders"
+                          ? "Custom Overland Builders"
+                          : item.label}
             </Link>
           ))}
+          <Link
+            href="/about"
+            className="font-display text-base font-semibold tracking-[0.14em] text-chalk/90 hover:text-champagne uppercase transition-colors"
+            onClick={() => setMenuOpen(false)}
+          >
+            About
+          </Link>
           <Link
             href="/contact"
             className="font-display text-base font-semibold tracking-[0.14em] text-chalk/90 hover:text-champagne uppercase transition-colors"

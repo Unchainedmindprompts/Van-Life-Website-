@@ -32,8 +32,10 @@ export default function ComparePersonalFitStrip({
   const {
     profile,
     savedModels,
+    isSampleDemo,
     isSharedPreview,
     adoptSharedGarage,
+    clearEntireGarage,
     getShareUrl,
   } = useBuyerGarage();
   const [copied, setCopied] = useState(false);
@@ -87,7 +89,7 @@ export default function ComparePersonalFitStrip({
               onClick={() => onLoadSavedModels(savedModels.slice(0, 3))}
               className="px-3.5 py-2 text-xs font-display font-bold tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
             >
-              Load My Garage ({Math.min(savedModels.length, 3)})
+              Load Saved Rigs ({Math.min(savedModels.length, 3)})
             </button>
           )}
           {savedModels.length > 0 && (
@@ -138,6 +140,24 @@ export default function ComparePersonalFitStrip({
           </div>
         )}
 
+        {isSampleDemo && !isSharedPreview && (
+          <div className="mb-4 px-3.5 py-2.5 bg-champagne/14 border border-champagne/45 rounded-xs flex flex-wrap items-center justify-between gap-2 text-xs text-chalk">
+            <span>
+              <strong className="font-mono uppercase tracking-wider text-champagne mr-1.5">
+                Sample Demo Profile:
+              </strong>
+              Scoring against the example Sprinter + Pet A/C + 12-Ft Shop profile.
+            </span>
+            <button
+              type="button"
+              onClick={clearEntireGarage}
+              className="font-mono text-[11px] font-bold uppercase tracking-wider text-champagne hover:text-chalk underline cursor-pointer"
+            >
+              Clear Sample &amp; Set My Own
+            </button>
+          </div>
+        )}
+
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 mb-5 border-b border-white/12">
           <div>
             <p className="font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne mb-1">
@@ -168,7 +188,7 @@ export default function ComparePersonalFitStrip({
                 onClick={() => onLoadSavedModels(savedModels.slice(0, 3))}
                 className="px-3.5 py-2 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-champagne/60 text-champagne rounded-sm transition-colors cursor-pointer"
               >
-                Load My Garage ({Math.min(savedModels.length, 3)})
+                Load Saved Rigs ({Math.min(savedModels.length, 3)})
               </button>
             )}
             <button

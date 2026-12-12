@@ -1,0 +1,244 @@
+{
+  "model": "entegra-condor-22t",
+  "name": "Condor 22T",
+  "builder": "Entegra Coach",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-12",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Ford Transit 350HD AWD Cutaway, 156\" wheelbase, DRW Fiberglass Coach",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "AWD · 3.5L EcoBoost V6 twin-turbo gas (310 hp / 400 lb-ft), 10-speed SelectShift automatic",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "transferCase",
+      "value": "Intelligent on-demand electronic AWD coupling (no 2-speed 4WD low-range transfer case)",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 246443,
+      "unit": "USD",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "dealer_spec_table",
+      "status": "dealer-sourced",
+      "retrievedAt": "2026-12-12",
+      "note": "Entegra Coach publishes no MSRP on entegracoach.com. Displayed $246,443 is a verified 2026 dealer MSRP baseline; lot transaction prices routinely discount 20%–26% below MSRP."
+    },
+    {
+      "attribute": "suspension",
+      "value": "EZ-Drive / JRide package w/ factory Van Compass lift kit, Koni shocks & heavy-duty rear stabilizer bar",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "tires",
+      "value": "Aggressive all-terrain tires on dual rear wheels",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "shellConstruction",
+      "value": "Vacuum-bond laminated sidewalls & roof w/ one-piece seamless fiberglass roof & front cap (zero cab-over bunk seam)",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "slideOuts",
+      "value": "0 slide-outs (rigid zero-slide overland body)",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "23' 5\"",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "7' 1\" (85\")",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "11' 1\"",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 8\"",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 11000,
+      "unit": "lbs",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12",
+      "note": "15,000 lbs GCWR; 5,000-lb hitch rating."
+    },
+    {
+      "attribute": "towingCapacity",
+      "value": "5,000-lb rear receiver hitch (15,000 lbs GCWR)",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 31,
+      "unit": "gal",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "sleeps",
+      "value": "2–4 (twin-to-king beds + optional pop-top)",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12",
+      "note": "Twin rear beds w/ king filler cushion over heated pass-through gear garage; optional rooftop pop-top sleeping loft."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Enclosed all-in-one wet bath w/ Aqua View Showermiser & 4.75-gal swiveling cassette toilet",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 53,
+      "unit": "gal",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 51,
+      "unit": "gal",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "cassetteToiletGal",
+      "value": 4.75,
+      "unit": "gal",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "battery",
+      "value": "3.9 kWh (310Ah 12V) heated lithium house battery system (expandable)",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "inverter",
+      "value": "2,000W pure sine wave inverter + Firefly Multiplex control system",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "solar",
+      "value": "360W rooftop solar array w/ dual controller + exterior portable solar expansion port",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "alternatorCharging",
+      "value": "High-output chassis alternator charging",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "starlink",
+      "value": "Starlink satellite internet prep / roof integration",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "13,500 BTU low-profile roof air conditioner",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "winter",
+      "value": "Interior heated holding tanks, hydronic/furnace cabin & water heat, dual-pane acrylic windows w/ cassette shades, and heated rear pass-through gear garage",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "warranty",
+      "value": "2-year / 24,000-mile Entegra Coach limited warranty + 3-year structural warranty",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Entegra Coach's luxury Ford Transit 350HD AWD compact Class C crossover (sister platform to Jayco Granite Ridge 22T and direct rival to Winnebago EKKO 22A). Ships standard with a factory Van Compass suspension lift, 53 gal fresh / 51 gal gray tanks, 85\" body width (1.5\" narrower than EKKO 22A), and double Winnebago's basic coach warranty (2 years / 24,000 miles). Ground clearance is not published by Entegra Coach."
+}

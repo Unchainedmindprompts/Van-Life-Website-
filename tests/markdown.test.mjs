@@ -16,6 +16,7 @@ const ROOT = process.cwd();
 
 const ALL_INDEXABLE_ROUTES = [
   "/",
+  "/4x4-class-c-rvs",
   "/garage",
   "/for-sale",
   "/sell",
@@ -37,11 +38,11 @@ const ALL_INDEXABLE_ROUTES = [
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 91 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 101 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    91,
-    "expected 91 indexable routes (16 core/garage/marketplace/systems/builders/trust + 12 compare matchups + 27 models + 8 builders + 28 blog posts)"
+    101,
+    "expected 101 indexable routes (17 core/showroom/garage/marketplace/systems/builders/trust + 15 compare matchups + 33 models + 8 builders + 28 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -67,6 +68,7 @@ test("all 91 indexable routes render 200 Markdown with YAML frontmatter and H1",
 test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
   for (const mirror of [
     "/index.md",
+    "/4x4-class-c-rvs.md",
     "/garage.md",
     "/for-sale.md",
     "/sell.md",
@@ -91,6 +93,10 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/models/supertramp-paragon.md",
     "/models/rossmonster-baja.md",
     "/models/storyteller-gxv-hilt.md",
+    "/models/entegra-condor-22t.md",
+    "/models/entegra-accolade-xt-29t.md",
+    "/models/dynamax-isata-5-28ss-4x4.md",
+    "/compare/entegra-condor-22t-vs-winnebago-ekko-22a.md",
     "/blog/revel-vs-travato.md",
     "/blog/field-van-vs-sportsmobile.md",
     "/blog/diesel-vs-gas-camper-van-dpf-def-mountain-passes.md",

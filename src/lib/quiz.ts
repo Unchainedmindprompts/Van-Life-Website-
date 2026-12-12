@@ -46,7 +46,13 @@ type ModelId =
   | "supertramp-paragon"
   | "supertramp-megatron"
   | "rossmonster-baja"
-  | "storyteller-gxv-hilt";
+  | "storyteller-gxv-hilt"
+  | "entegra-condor-22t"
+  | "entegra-condor-23s"
+  | "jayco-granite-ridge-22t"
+  | "entegra-accolade-xt-29t"
+  | "jayco-seneca-xt-29t"
+  | "dynamax-isata-5-28ss-4x4";
 
 export interface Option {
   id: string;
@@ -74,6 +80,14 @@ export function getChassisFamily(van: VanModel): ChassisFamily {
 export function getFuelProfile(van: VanModel): FuelProfile {
   const family = getChassisFamily(van);
   if (family === "sprinter" || family === "ram-truck") return "diesel-only";
+  if (
+    family === "ford-truck" &&
+    (van.chassis.includes("F-550") ||
+      van.chassis.includes("F-600") ||
+      van.chassis.includes("Power Stroke"))
+  ) {
+    return "diesel-only";
+  }
   if (family === "ford-truck") return "gas-or-diesel";
   return "gas-only";
 }
@@ -611,6 +625,9 @@ const HIGH_STEP_EXPEDITION_IDS = new Set<string>([
   "rossmonster-baja",
   "supertramp-paragon",
   "supertramp-megatron",
+  "entegra-accolade-xt-29t",
+  "jayco-seneca-xt-29t",
+  "dynamax-isata-5-28ss-4x4",
 ]);
 
 export function rankVans(
@@ -674,7 +691,9 @@ export function rankVans(
     const chassisOk = matchesChassisConstraint(van, answers["chassis"]);
     const fuelOk = matchesFuelConstraint(van, answers["fuel"]);
     const bathOk =
-      answers["bathroom"] !== "full" || van.bathroom === "Wet bath";
+      answers["bathroom"] !== "full" ||
+      van.bathroom === "Wet bath" ||
+      van.bathroom === "Dry bath";
     const partyOk =
       answers["party"] !== "group" || van.sleepsMax >= 3;
 

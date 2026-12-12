@@ -1,0 +1,243 @@
+{
+  "model": "jayco-seneca-xt-29t",
+  "name": "Seneca XT 29T",
+  "builder": "Jayco",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-12",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Ford F-550 4x4 Commercial Truck Chassis (optional F-600 upgrade), Fiberglass Super C Coach",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "4x4 Low-Range · 6.7L Power Stroke V8 turbo diesel (330 hp / 950 lb-ft), TorqShift 10-speed HD automatic",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "transferCase",
+      "value": "True mechanical 2-speed 4WD transfer case (2H / 4H / 4L low-range crawling) w/ locking front hubs",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 306300,
+      "unit": "USD",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12",
+      "note": "Jayco published base MSRP for the 29T F-550 4x4 floorplan ($306,300 base; larger F-600 32U/35L trims and optioned stickers reach $345k–$375k+ before 20%–27% dealer discounts)."
+    },
+    {
+      "attribute": "suspension",
+      "value": "JRide Plus w/ factory 2-inch BDS suspension lift, Koni shocks, heavy-duty stabilizer bars & computer-balanced driveshaft",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "tires",
+      "value": "Heavy-duty 19.5\" commercial all-terrain tires on dual rear wheels",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "shellConstruction",
+      "value": "StrongholdVBL vacuum-bond laminated sidewalls, one-piece seamless fiberglass roof & seamless molded fiberglass cab-over cap",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "slideOuts",
+      "value": "1 full-wall / living slide-out w/ slide topper",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "29' 10\"",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "8' 5\" (101\")",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "12' 6\"",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "7' 0\" (84\")",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 19500,
+      "unit": "lbs",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12",
+      "note": "31,500 lbs GCWR; 12,000-lb rear hitch rating."
+    },
+    {
+      "attribute": "towingCapacity",
+      "value": "12,000-lb rear receiver hitch (31,500 lbs GCWR)",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 66.5,
+      "unit": "gal",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "sleeps",
+      "value": "5–6 (rear bedroom suite + cab-over bunk + dinette)",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Residential dry bath w/ separate walk-in shower & macerating porcelain flush toilet",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 72,
+      "unit": "gal",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 43,
+      "unit": "gal",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "blackWaterGal",
+      "value": 43,
+      "unit": "gal",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "battery",
+      "value": "Dual 6V AGM house batteries standard (lithium upgrade options) + 6,000W diesel generator w/ auto-gen start",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "inverter",
+      "value": "2,000W pure sine wave inverter + 6,000W diesel generator + Firefly Multiplex",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "solar",
+      "value": "200W rooftop solar panel w/ dual controller",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "alternatorCharging",
+      "value": "Dual heavy-duty 332A Ford chassis alternators",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "starlink",
+      "value": "Factory-installed Starlink satellite internet system standard",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "15,000 BTU ducted roof A/C w/ heat pump",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "winter",
+      "value": "12V heated holding tank pads, high-output furnace, tankless water heater, Lippert 4000 Series windows w/ Thermofoil cassette shades, and seamless molded cab-over cap",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "warranty",
+      "value": "2-year / 24,000-mile Jayco limited camping warranty + 3-year structural warranty",
+      "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Jayco's Ford F-550 4x4 Super C diesel motorhome (sister platform to Entegra Accolade XT 29T), starting ~$25k lower in base MSRP while sharing the 6.7L Power Stroke V8 (950 lb-ft), 2-inch BDS lift, 12,000-lb hitch, 72-gal fresh water tank, and standard Starlink. At 12' 6\" tall and 101\" wide, it requires a 14-ft shop door."
+}

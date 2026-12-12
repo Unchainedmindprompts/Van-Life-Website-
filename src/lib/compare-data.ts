@@ -1,4 +1,10 @@
-import { vans, VEHICLE_TYPE_LABELS, type VanModel } from "./vans";
+import {
+  getVehicleWing,
+  vans,
+  VEHICLE_TYPE_LABELS,
+  VEHICLE_WING_LABELS,
+  type VanModel,
+} from "./vans";
 import { getModelPage, MODEL_PAGE_SLUGS, type FactAttribute } from "./model-pages";
 
 export interface CompareSpecValue {
@@ -17,7 +23,9 @@ export interface CompareVanProfile {
     startingPrice: CompareSpecValue;
     chassis: CompareSpecValue;
     drivetrain: CompareSpecValue;
+    transferCaseAndTowing: CompareSpecValue;
     suspensionAndTires: CompareSpecValue;
+    shellAndSlides: CompareSpecValue;
     groundClearance: CompareSpecValue;
     offRoadRating: CompareSpecValue;
     exteriorLength: CompareSpecValue;
@@ -51,6 +59,24 @@ export interface ComparePreset {
 }
 
 export const COMPARE_PRESETS: ComparePreset[] = [
+  {
+    id: "entegra-vs-jayco-vs-ekko",
+    label: "AWD Class C Trio: Condor 22T ($246.4k) vs. Granite Ridge 22T ($226.5k) vs. EKKO 22A ($215.6k)",
+    shortLabel: "Condor 22T vs. Granite Ridge vs. EKKO 22A",
+    sub: "Ford Transit 350HD AWD Class C Showdown",
+    category: "crossover-truck",
+    featured: true,
+    vans: ["entegra-condor-22t", "jayco-granite-ridge-22t", "winnebago-ekko-22a"],
+  },
+  {
+    id: "super-c-4x4-showdown",
+    label: "4x4 Super C Showdown: Accolade XT 29T ($331.4k) vs. Seneca XT 29T ($306.3k) vs. Isata 5 28SS ($284.5k)",
+    shortLabel: "Accolade XT vs. Seneca XT vs. Isata 5",
+    sub: "F-550 Power Stroke vs. Ram 5500 Cummins 4x4",
+    category: "crossover-truck",
+    featured: true,
+    vans: ["entegra-accolade-xt-29t", "jayco-seneca-xt-29t", "dynamax-isata-5-28ss-4x4"],
+  },
   {
     id: "crossover-vs-van-benchmark",
     label: "Crossover vs. Van: EKKO 22A ($215.6k) vs. AEONrv ($229.5k) vs. Revel ($261.8k)",
@@ -282,6 +308,22 @@ export const COMPARE_PROFILES: CompareVanProfile[] = vans.map((van) => {
   const warrantyVal = formatLedgerAttr(
     getAttr("warranty") ?? getAttr("conversionWarranty")
   );
+  const wing = getVehicleWing(van);
+  const transferLedger = formatLedgerAttr(getAttr("transferCase"));
+  const towLedger = formatLedgerAttr(getAttr("towingCapacity"));
+  const shellLedger = formatLedgerAttr(getAttr("shellConstruction"));
+  const slideLedger = formatLedgerAttr(getAttr("slideOuts"));
+
+  const transferFallback =
+    wing === "super-c-4x4"
+      ? "True 2-speed 4WD transfer case (4-High / 4-Low)"
+      : van.has4x4
+        ? "On-demand electronic AWD coupling (no 2-speed low-range)"
+        : "Front-wheel drive (2WD)";
+  const shellFallback =
+    wing === "class-b-van"
+      ? "Factory steel high-roof unibody cargo van · 0 slide-outs"
+      : "Insulated composite / fiberglass coach body · 0 slide-outs";
 
   return {
     van,
@@ -294,9 +336,7 @@ export const COMPARE_PROFILES: CompareVanProfile[] = vans.map((van) => {
         subtext:
           van.orderStatus === "production-hiatus"
             ? van.orderStatusNote ?? "Production hiatus — orders paused"
-            : van.vehicleType === "crossover-truck"
-              ? "Zero-slide composite cabin on AWD cutaway or 4x4 truck chassis"
-              : "Steel-body Class B cargo van conversion",
+            : `${VEHICLE_WING_LABELS[wing]}`,
       },
       startingPrice: {
         text: van.priceRange,
@@ -309,8 +349,18 @@ export const COMPARE_PROFILES: CompareVanProfile[] = vans.map((van) => {
         text: drivetrainVal,
         subtext: van.has4x4 ? "AWD / 4x4 equipped or available" : "Front-wheel drive (2WD)",
       },
+      transferCaseAndTowing: {
+        text: transferLedger ?? transferFallback,
+        subtext: towLedger ? `Tow rating: ${towLedger}` : undefined,
+      },
       suspensionAndTires: {
         text: suspensionCombined,
+      },
+      shellAndSlides: {
+        text:
+          shellLedger && slideLedger
+            ? `${slideLedger} · ${shellLedger}`
+            : shellLedger ?? slideLedger ?? shellFallback,
       },
       groundClearance: clearanceVal
         ? { text: clearanceVal }
@@ -422,11 +472,13 @@ export const COMPARE_SPEC_GROUPS: SpecGroupDefinition[] = [
   },
   {
     id: "chassis",
-    title: "Chassis, Drivetrain & Off-Road",
+    title: "Chassis, Drivetrain, 4WD Transfer Case & Shell",
     rows: [
       { key: "chassis", label: "Chassis & Wheelbase" },
       { key: "drivetrain", label: "Drivetrain & Engine" },
+      { key: "transferCaseAndTowing", label: "4WD / AWD System & Towing" },
       { key: "suspensionAndTires", label: "Suspension & Tires" },
+      { key: "shellAndSlides", label: "Body Shell, Seam & Slide-Outs" },
       { key: "groundClearance", label: "Ground Clearance" },
       { key: "offRoadRating", label: "Off-Road Capability" },
     ],

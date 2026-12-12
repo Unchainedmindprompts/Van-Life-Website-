@@ -5,15 +5,16 @@ import { MODEL_COUNT } from "@/lib/market";
 
 const NAVIGATE_LINKS = [
   { href: "/garage", label: "My Van Garage & Saved Rigs" },
-  { href: "/for-sale", label: "Vans For Sale & Builder Slots" },
-  { href: "/sell", label: "List a Van / Builder Slot" },
+  { href: "/4x4-class-c-rvs", label: "4x4 Class C & Super C Showroom" },
   { href: "/compare", label: "Compare Class B & 4x4 Rigs" },
+  { href: "/market", label: `All Rigs (${MODEL_COUNT}-Model Index)` },
+  { href: "/for-sale", label: "Market Watch & Builder Slots" },
+  { href: "/sell", label: "List a Van / Builder Slot" },
   { href: "/systems", label: "Van Systems & Hardware" },
   { href: "/systems/payload-calculator", label: "Real OCCC Payload Calculator" },
   { href: "/systems/off-grid-power-kits", label: "48V Power Kits & A/C Sizer" },
   { href: "/systems/van-suspension", label: "Van Suspension & Anti-Sway" },
   { href: "/builders", label: "PNW Custom Builders (ID/WA/OR)" },
-  { href: "/market", label: `All Vans (${MODEL_COUNT}-Model Index)` },
   { href: "/find-my-van", label: "Find My Van Quiz" },
   { href: "/blog", label: "Guides & Reviews" },
   { href: "/about", label: "About Mark & Verification" },
@@ -46,7 +47,7 @@ export default function Footer() {
                   {BUSINESS.name.toUpperCase()}
                 </span>
                 <span className="block font-mono text-[10px] tracking-[0.2em] text-champagne uppercase mt-1">
-                  Class B Vans · 4x4 Expedition Rigs
+                  Class B Vans · AWD Class C · 4x4 Super C
                 </span>
               </div>
             </Link>

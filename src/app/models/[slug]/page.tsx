@@ -6,7 +6,12 @@ import {
   getModelPage,
   type FactAttribute,
 } from "@/lib/model-pages";
-import { formatVanName, vans, VEHICLE_TYPE_LABELS } from "@/lib/vans";
+import {
+  formatVanName,
+  getVehicleWing,
+  vans,
+  VEHICLE_WING_LABELS,
+} from "@/lib/vans";
 import { posts } from "@/lib/posts";
 import { getListingsForModel } from "@/lib/listings";
 import { entityId, resolveEntity } from "@/lib/entities";
@@ -40,6 +45,12 @@ import { getPayloadProfile } from "@/lib/payload-calculator";
 import { ClippedScrollWindow, SideGlideShowcase } from "@/components/kinetic";
 import PersonalFitReceiptCard from "@/components/garage/PersonalFitReceiptCard";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
+import FloorplanAndScaleStudio from "@/components/FloorplanAndScaleStudio";
+import StreetPriceAndPdiCockpit from "@/components/StreetPriceAndPdiCockpit";
+import {
+  getStreetPriceIntelligence,
+  resolveModelFloorplanGeometry,
+} from "@/lib/street-pricing";
 
 export function generateStaticParams() {
   return modelPages.map((m) => ({ slug: m.slug }));
@@ -110,7 +121,11 @@ const SPEC_ORDER: {
 }[] = [
   { key: "chassis", label: "Chassis", tier: "core" },
   { key: "drivetrain", label: "Drivetrain", tier: "core" },
+  { key: "transferCase", label: "4WD / AWD transfer case", tier: "core" },
   { key: "gvwr", label: "GVWR", tier: "core" },
+  { key: "towingCapacity", label: "Towing & hitch rating", tier: "core" },
+  { key: "shellConstruction", label: "Body shell & cab-over construction", tier: "core" },
+  { key: "slideOuts", label: "Slide-outs", tier: "core" },
   { key: "exteriorLength", label: "Exterior length", tier: "core" },
   { key: "exteriorWidth", label: "Exterior body width", tier: "core" },
   { key: "exteriorHeight", label: "Exterior height", tier: "core" },
@@ -172,6 +187,9 @@ export default async function ModelPage({
   const telemetry = getVerifiedTelemetry(slug);
   const payload = getPayloadProfile(slug);
   const visualSpec = resolveVanVisualSpec(slug, van.chassis);
+  const floorplanGeometry = resolveModelFloorplanGeometry(van);
+  const priceIntel = getStreetPriceIntelligence(slug);
+  const wingLabel = VEHICLE_WING_LABELS[getVehicleWing(van)];
   const pageUrl = `${ORIGIN}/models/${slug}`;
   const modelKey = `model:${slug}`;
   const orgKey = `org:${van.maker
@@ -391,7 +409,7 @@ export default async function ModelPage({
                       : "bg-basalt border-white/18 text-chalk/90"
                   }`}
                 >
-                  {VEHICLE_TYPE_LABELS[van.vehicleType]}
+                  {wingLabel}
                 </span>
                 {van.orderStatus === "production-hiatus" && (
                   <span className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase px-2.5 py-1 border bg-amber-950/75 border-amber-500/80 text-amber-300">
@@ -613,7 +631,7 @@ export default async function ModelPage({
         <CrossoverTradeoffBanner
           context="model"
           modelName={displayName}
-          requires14FtDoor={slug === "storyteller-gxv-hilt"}
+          requires14FtDoor={visualSpec.garageRefFeet === 14}
         />
       )}
 
@@ -623,6 +641,12 @@ export default async function ModelPage({
           <div className="mb-10">
             <PersonalFitReceiptCard modelId={slug} />
           </div>
+
+          <FloorplanAndScaleStudio
+            modelName={displayName}
+            sleepsDisplay={van.sleepsDisplay}
+            geometry={floorplanGeometry}
+          />
 
           <div className="inline-flex items-center gap-3 mb-3">
             <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
@@ -737,6 +761,8 @@ export default async function ModelPage({
               </div>
             </div>
           </div>
+
+          {priceIntel && <StreetPriceAndPdiCockpit intel={priceIntel} />}
 
           {/* Primary-Source Specification Ledger + Progressive <details> Cockpit Drawer */}
           <div>

@@ -1,0 +1,243 @@
+{
+  "model": "entegra-condor-23s",
+  "name": "Condor 23S",
+  "builder": "Entegra Coach",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-12",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Mercedes-Benz Sprinter 3500 AWD Cutaway, 170\" wheelbase, DRW Fiberglass Coach",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "AWD · 2.0L 4-cylinder twin-turbo diesel (211 hp / 332 lb-ft), 9G-TRONIC 9-speed automatic",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "transferCase",
+      "value": "Mercedes-Benz 4ETS torque-on-demand AWD coupling (up to 50:50 split; no 2-speed low-range)",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 284850,
+      "unit": "USD",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "dealer_spec_table",
+      "status": "dealer-sourced",
+      "retrievedAt": "2026-12-12",
+      "note": "Entegra Coach publishes no MSRP on entegracoach.com. Displayed $284,850 is a verified 2026 dealer MSRP baseline (~$279k–$292k window stickers before 20%–26% dealer lot discounts)."
+    },
+    {
+      "attribute": "suspension",
+      "value": "EZ-Drive / JRide Sprinter 3500 AWD suspension package w/ factory lift, upgraded shocks & rear stabilizer bar",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "tires",
+      "value": "All-terrain tires on dual rear wheels",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "shellConstruction",
+      "value": "Vacuum-bond laminated fiberglass sidewalls & one-piece seamless fiberglass roof / aerodynamic front cap",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "slideOuts",
+      "value": "0 slide-outs (rigid zero-slide Sprinter AWD body)",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "25' 2\"",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "7' 1\" (85\")",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "11' 3\"",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 6\"",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 11030,
+      "unit": "lbs",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12",
+      "note": "15,250 lbs GCWR; 5,000-lb hitch rating."
+    },
+    {
+      "attribute": "towingCapacity",
+      "value": "5,000-lb rear receiver hitch (15,250 lbs GCWR)",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 24.5,
+      "unit": "gal",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "sleeps",
+      "value": "2–4 (twin-to-king beds + optional pop-top)",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Enclosed wet/pivoting bath w/ Aqua View Showermiser & 4.75-gal swiveling cassette toilet",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 53,
+      "unit": "gal",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 51,
+      "unit": "gal",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "cassetteToiletGal",
+      "value": 4.75,
+      "unit": "gal",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "battery",
+      "value": "3.9 kWh (310Ah 12V) heated lithium house battery system (expandable)",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "inverter",
+      "value": "2,000W pure sine wave inverter + Firefly Multiplex control system",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "solar",
+      "value": "360W rooftop solar array w/ dual controller + exterior solar expansion port",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "alternatorCharging",
+      "value": "Dedicated high-output alternator charging",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "starlink",
+      "value": "Starlink satellite internet prep / roof integration",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "13,500 BTU low-profile roof air conditioner",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "winter",
+      "value": "Interior heated holding tanks, dual-pane acrylic windows w/ cassette shades, Nautilus winterization bay, and heated rear pass-through gear garage",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "attribute": "warranty",
+      "value": "2-year / 24,000-mile Entegra Coach limited warranty + 3-year structural warranty",
+      "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-12"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Entegra Coach's Mercedes-Benz Sprinter 3500 AWD diesel compact Class C crossover (25' 2\" L × 85\" W × 11' 3\" H), competing head-to-head against Winnebago EKKO 23B and Tiffin Open Trail 25 AO. Watch OCCC payload carefully at 11,030 lbs GVWR when carrying 53 gallons (442 lbs) of fresh water."
+}

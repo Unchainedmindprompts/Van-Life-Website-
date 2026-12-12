@@ -11,7 +11,7 @@
  * Brand URLs were checked live on Oct 14, 2026.
  */
 
-import type { VehicleType } from "./vans";
+import type { VehicleType, VehicleWing } from "./vans";
 
 export interface MarketModel {
   id: string;
@@ -19,6 +19,7 @@ export interface MarketModel {
   chassis?: string;
   verified?: boolean;
   vehicleType?: VehicleType;
+  vehicleWing?: VehicleWing;
 }
 
 export interface MarketBrand {
@@ -57,6 +58,8 @@ export const MARKET: MarketBrand[] = [
       { id: "thor-talavera", name: "Talavera", chassis: "Transit" },
       { id: "thor-sanctuary", name: "Sanctuary", chassis: "Sprinter" },
       { id: "thor-tranquility", name: "Tranquility", chassis: "Sprinter" },
+      { id: "thor-tiburon-awd", name: "Tiburon AWD", chassis: "Sprinter 3500 AWD Cutaway", vehicleType: "crossover-truck", vehicleWing: "awd-class-c" },
+      { id: "thor-magnitude-4x4", name: "Magnitude 4x4", chassis: "Ford F-550 / F-600 4x4", vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
     ],
   },
   {
@@ -68,6 +71,7 @@ export const MARKET: MarketBrand[] = [
       { id: "coachmen-galleria", name: "Galleria", chassis: "Sprinter", verified: true },
       { id: "coachmen-nova", name: "Nova", chassis: "ProMaster", verified: true },
       { id: "coachmen-pixel", name: "Pixel" },
+      { id: "coachmen-cross-trail-awd", name: "Cross Trail EV / AWD", chassis: "Transit 350HD AWD Cutaway", vehicleType: "crossover-truck", vehicleWing: "awd-class-c" },
     ],
   },
   {
@@ -91,6 +95,10 @@ export const MARKET: MarketBrand[] = [
       { id: "jayco-swift", name: "Swift" },
       { id: "jayco-terrain", name: "Terrain", chassis: "Sprinter" },
       { id: "jayco-comet", name: "Comet" },
+      { id: "jayco-granite-ridge-22t", name: "Granite Ridge 22T", chassis: "Transit 350HD AWD Cutaway", verified: true, vehicleType: "crossover-truck", vehicleWing: "awd-class-c" },
+      { id: "jayco-granite-ridge-23s", name: "Granite Ridge 23S", chassis: "Sprinter 3500 AWD Cutaway", vehicleType: "crossover-truck", vehicleWing: "awd-class-c" },
+      { id: "jayco-seneca-xt-29t", name: "Seneca XT 29T", chassis: "Ford F-550 4x4 Super C", verified: true, vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+      { id: "jayco-seneca-xt-35l", name: "Seneca XT 32U / 35L", chassis: "Ford F-600 4x4 Super C", vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
     ],
   },
   {
@@ -101,6 +109,31 @@ export const MARKET: MarketBrand[] = [
       { id: "entegra-ethos", name: "Ethos" },
       { id: "entegra-launch", name: "Launch", chassis: "Sprinter" },
       { id: "entegra-expanse", name: "Expanse", chassis: "Transit", verified: true },
+      { id: "entegra-condor-22t", name: "Condor 22T", chassis: "Transit 350HD AWD Cutaway", verified: true, vehicleType: "crossover-truck", vehicleWing: "awd-class-c" },
+      { id: "entegra-condor-23s", name: "Condor 23S", chassis: "Sprinter 3500 AWD Cutaway", verified: true, vehicleType: "crossover-truck", vehicleWing: "awd-class-c" },
+      { id: "entegra-qwest-se", name: "Qwest / Qwest SE", chassis: "Sprinter 3500/4500 Cutaway", vehicleType: "crossover-truck", vehicleWing: "awd-class-c" },
+      { id: "entegra-accolade-xt-29t", name: "Accolade XT 29T", chassis: "Ford F-550 4x4 Super C", verified: true, vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+      { id: "entegra-accolade-xt-35l", name: "Accolade XT 32U / 35L", chassis: "Ford F-600 4x4 Super C", vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+    ],
+  },
+  {
+    brand: "Dynamax",
+    url: "https://dynamaxcorp.com",
+    type: "factory",
+    note: "Heavy-duty Super C & luxury Class C manufacturer (Elkhart, Indiana).",
+    models: [
+      { id: "dynamax-isata-5-28ss-4x4", name: "Isata 5 28SS 4x4", chassis: "Ram 5500 SLT 4x4 Super C", verified: true, vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+      { id: "dynamax-isata-5-30fw-4x4", name: "Isata 5 30FW / 34DS 4x4", chassis: "Ram 5500 SLT 4x4 Super C", vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+    ],
+  },
+  {
+    brand: "Renegade RV",
+    url: "https://www.renegaderv.com",
+    type: "factory",
+    note: "Heavy-duty Super C diesel builder on Ford F-550/F-600 4x4 and Freightliner chassis.",
+    models: [
+      { id: "renegade-veracruz-4x4", name: "Veracruz 4x4", chassis: "Ford F-550 / F-600 4x4 Super C", vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+      { id: "renegade-villager-4x4", name: "Villager 4x4", chassis: "Ford F-550 4x4 Super C", vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
     ],
   },
   {
@@ -169,7 +202,10 @@ export const MARKET: MarketBrand[] = [
     brand: "Chinook RV",
     url: "https://www.chinookrv.com",
     type: "factory",
-    models: [{ id: "chinook-bayside", name: "Bayside" }],
+    models: [
+      { id: "chinook-bayside", name: "Bayside" },
+      { id: "chinook-maverick-awd", name: "Maverick AWD", chassis: "Transit 350HD AWD Cutaway", vehicleType: "crossover-truck", vehicleWing: "awd-class-c" },
+    ],
   },
   {
     brand: "Roadtrek",
@@ -244,8 +280,9 @@ export const MARKET: MarketBrand[] = [
     note: "Longmont, Colorado builder of Sprinter vans and F-350 / Class 5 hard-sided actuated pop-top expedition trucks.",
     models: [
       { id: "rossmonster-skye", name: "Skye", chassis: "Sprinter" },
-      { id: "rossmonster-baja", name: "Baja Trail", chassis: "Ford F-350 4x4", verified: true, vehicleType: "crossover-truck" },
-      { id: "rossmonster-baja-plus", name: "Baja Plus", chassis: "Ram 5500 / Ford F-550 4x4", vehicleType: "crossover-truck" },
+      { id: "rossmonster-baja", name: "Baja Trail", chassis: "Ford F-350 4x4", verified: true, vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+      { id: "rossmonster-baja-plus", name: "Baja Plus", chassis: "Ram 5500 / Ford F-550 4x4", vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+      { id: "rossmonster-haven", name: "Haven", chassis: "Ford F-350 4x4 Composite Cabin", vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
     ],
   },
   {
@@ -331,8 +368,18 @@ export const MARKET: MarketBrand[] = [
     type: "builder",
     note: "Golden, Colorado vacuum-infused composite 4x4 expedition truck builder.",
     models: [
-      { id: "supertramp-paragon", name: "Paragon", chassis: "Ford F-350 4x4", verified: true, vehicleType: "crossover-truck" },
-      { id: "supertramp-megatron", name: "Megatron", chassis: "Ford F-550 4x4 (EOG)", verified: true, vehicleType: "crossover-truck" },
+      { id: "supertramp-paragon", name: "Paragon", chassis: "Ford F-350 4x4", verified: true, vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+      { id: "supertramp-megatron", name: "Megatron", chassis: "Ford F-550 4x4 (EOG)", verified: true, vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+    ],
+  },
+  {
+    brand: "EarthRoamer",
+    url: "https://earthroamer.com",
+    type: "builder",
+    note: "Dacono, Colorado carbon-fiber monocoque 4x4 expedition vehicle pioneer.",
+    models: [
+      { id: "earthroamer-lti", name: "LTi", chassis: "Ford F-550 4x4 Carbon Monocoque", vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+      { id: "earthroamer-sx", name: "SX", chassis: "Chevy Silverado 6500HD 4x4 Carbon Monocoque", vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
     ],
   },
 ];

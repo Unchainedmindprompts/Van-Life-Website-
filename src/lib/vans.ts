@@ -2,17 +2,55 @@ export type CapabilityLevel = "Low" | "Moderate" | "High" | "Very High";
 export type BuildQuality = "Budget" | "Mid-Range" | "Premium" | "Luxury";
 export type WinterRating = "Three-season" | "Cold-capable" | "Extended season" | "Four-season";
 export type VehicleType = "class-b-van" | "crossover-truck";
+export type VehicleWing = "class-b-van" | "awd-class-c" | "super-c-4x4";
 export type OrderStatus = "active" | "production-hiatus";
 
 export const VEHICLE_TYPE_LABELS: Record<VehicleType, string> = {
   "class-b-van": "Class B Van",
-  "crossover-truck": "4x4 Crossover / Expedition Truck",
+  "crossover-truck": "4x4 Class C / Super C & Expedition",
 };
 
 export const VEHICLE_TYPE_SHORT_LABELS: Record<VehicleType, string> = {
   "class-b-van": "Class B Van",
-  "crossover-truck": "4x4 Class C / Truck",
+  "crossover-truck": "4x4 Class C / Super C",
 };
+
+export const VEHICLE_WING_LABELS: Record<VehicleWing, string> = {
+  "class-b-van": "Class B Camper Van",
+  "awd-class-c": "AWD & 4x4 Compact Class C",
+  "super-c-4x4": "4x4 Super C & Expedition Truck",
+};
+
+export const VEHICLE_WING_SHORT_LABELS: Record<VehicleWing, string> = {
+  "class-b-van": "Class B Van",
+  "awd-class-c": "AWD Class C",
+  "super-c-4x4": "4x4 Super C",
+};
+
+export function getVehicleWing(model: {
+  vehicleType?: VehicleType;
+  vehicleWing?: VehicleWing;
+  chassis?: string;
+}): VehicleWing {
+  if (model.vehicleWing) return model.vehicleWing;
+  if ((model.vehicleType ?? "class-b-van") === "class-b-van") {
+    return "class-b-van";
+  }
+  const c = (model.chassis ?? "").toLowerCase();
+  if (
+    c.includes("f-350") ||
+    c.includes("f-550") ||
+    c.includes("f-600") ||
+    c.includes("5500") ||
+    c.includes("6500") ||
+    c.includes("freightliner") ||
+    c.includes("super c") ||
+    c.includes("superduty")
+  ) {
+    return "super-c-4x4";
+  }
+  return "awd-class-c";
+}
 
 /** Avoids duplicate brand prefixes such as "AEONrv AEONrv". */
 export function formatVanName(maker: string, name: string): string {
@@ -38,6 +76,7 @@ export interface VanModel {
   name: string;
   maker: string;
   vehicleType: VehicleType;
+  vehicleWing?: VehicleWing;
   bodyWidth?: string;
   orderStatus?: OrderStatus;
   orderStatusNote?: string;
@@ -1095,6 +1134,246 @@ export const vans: VanModel[] = [
       "12' 7\" exterior height exceeds even standard 12-ft RV shop doors — strictly requires a 14-ft commercial or agricultural bay door",
       "29' 0\" length, 96\" (8' 0\") body width (103\" mirror-to-mirror), and 19,500-lb GVWR drive and park like a medium-duty commercial truck, not a Class B van",
       "40-gallon gray tank fills well before the 120-gallon fresh water reserve during heavy showering; $505,222 entry price sits 2.5× above factory Class B vans",
+    ],
+  },
+  {
+    id: "entegra-condor-22t",
+    name: "Condor 22T",
+    maker: "Entegra Coach",
+    vehicleType: "crossover-truck",
+    vehicleWing: "awd-class-c",
+    bodyWidth: "85\" (7' 1\")",
+    chassis: "Ford Transit 350HD AWD Cutaway · 156\" DRW Fiberglass Coach",
+    priceRange: "$246,443+",
+    msrp: "From $246,443 (dealer MSRP baseline)",
+    has4x4: true,
+    drive: "AWD",
+    suspensionOptions: "EZ-Drive / JRide w/ standard factory Van Compass lift kit, Koni shocks, heavy-duty rear stabilizer bar & all-terrain tires",
+    offRoadCapability: "High",
+    offroadNote: "Ford Transit 350HD Intelligent AWD cutaway upgraded at the factory with a Van Compass lift kit, Koni shocks, and all-terrain tires (no 2-speed low-range)",
+    sleepingCapacity: 2,
+    sleepsMax: 4,
+    sleepsDisplay: "2–4 (4 w/ optional pop-top)",
+    sleepsNote: "Twin rear beds w/ king filler cushion over heated pass-through gear garage; sleeps up to 4 with optional rooftop pop-top",
+    bathroom: "Wet bath",
+    winterRating: "Extended season",
+    winterNote: "Interior heated 53 gal fresh / 51 gal gray holding tanks, dual-pane acrylic windows w/ cassette shades, Nautilus winterization bay, and heated rear pass-through gear garage",
+    buildQuality: "Luxury",
+    priceFrom: 246443,
+    priceNote: "Entegra Coach publishes no MSRP online. Displayed $246,443 is a verified 2026 dealer MSRP baseline; actual dealer street prices routinely discount 20%–26% below sticker.",
+    sourceUrl: "https://www.entegracoach.com/models/class-c/condor/",
+    verifiedDate: "2026-12-12",
+    bestFor: ["Luxury buyers cross-shopping Winnebago EKKO 22A who want a factory Van Compass lift & 2-year warranty", "Skiers & bikers needing 53 gal fresh water and a heated rear gear garage", "Ford Transit AWD fans wanting Firefly Multiplex & Starlink prep standard"],
+    highlights: [
+      "Factory Van Compass suspension lift, Koni shocks, JRide tuning & all-terrain tires standard out of the box",
+      "53 gal fresh & 51 gal gray heated holding tanks (+3 gal fresh over Winnebago EKKO 22A) in an 85\"-wide zero-slide body",
+      "Industry-leading 2-year / 24,000-mile Entegra limited coach warranty + 3-year structural coverage (double Winnebago's 1-year basic)",
+      "3.9 kWh (310Ah) heated lithium bank, 2,000W inverter, 360W solar, Firefly Multiplex & Starlink prep included",
+    ],
+    considerations: [
+      "11' 1\" exterior height strictly requires a 12-ft RV shop door (7 inches taller than EKKO 22A due to factory Van Compass lift + roof gear)",
+      "All-in-one enclosed wet bath w/ 4.75-gal cassette toilet rather than Winnebago EKKO's pivoting dry-wall sink partition",
+      "11,000-lb Transit 350HD GVWR requires disciplined packing when carrying 53 gal (442 lbs) of fresh water; ground clearance is not published by Entegra",
+    ],
+  },
+  {
+    id: "entegra-condor-23s",
+    name: "Condor 23S",
+    maker: "Entegra Coach",
+    vehicleType: "crossover-truck",
+    vehicleWing: "awd-class-c",
+    bodyWidth: "85\" (7' 1\")",
+    chassis: "Mercedes-Benz Sprinter 3500 AWD Cutaway · 170\" DRW Fiberglass Coach",
+    priceRange: "$284,850+",
+    msrp: "From $284,850 (dealer MSRP baseline)",
+    has4x4: true,
+    drive: "AWD",
+    suspensionOptions: "EZ-Drive / JRide Sprinter 3500 AWD suspension w/ factory lift, upgraded shocks, stabilizer bar & all-terrain tires",
+    offRoadCapability: "High",
+    offroadNote: "Mercedes-Benz Sprinter 3500 torque-on-demand AWD diesel cutaway with factory lift, JRide suspension tuning, and all-terrain tires",
+    sleepingCapacity: 2,
+    sleepsMax: 4,
+    sleepsDisplay: "2–4 (4 w/ optional pop-top)",
+    sleepsNote: "Twin rear beds converting to king over heated pass-through gear garage + optional pop-top sleeping loft",
+    bathroom: "Wet bath",
+    winterRating: "Extended season",
+    winterNote: "Interior heated 53 gal fresh / 51 gal gray holding tanks, dual-pane acrylic windows w/ cassette shades, seamless fiberglass front cap, and heated gear garage",
+    buildQuality: "Luxury",
+    priceFrom: 284850,
+    priceNote: "Entegra Coach publishes no MSRP online. Displayed $284,850 is a verified 2026 dealer MSRP baseline before typical 20%–26% dealer lot discounts.",
+    sourceUrl: "https://www.entegracoach.com/models/class-c/condor/",
+    verifiedDate: "2026-12-12",
+    bestFor: ["Mercedes Sprinter AWD diesel loyalists cross-shopping Winnebago EKKO 23B and Tiffin Open Trail 25 AO", "Long-haul mountain travelers wanting 2-year / 24,000-mile factory coach warranty", "Couples needing 53 gal fresh water and zero slide-out failure points"],
+    highlights: [
+      "Mercedes-Benz Sprinter 3500 AWD twin-turbo diesel (211 hp / 332 lb-ft) paired with Entegra's EZ-Drive / JRide suspension",
+      "53 gal fresh / 51 gal gray heated water capacity + seamless one-piece fiberglass roof and front cap (no cab-over bunk seam)",
+      "2-year / 24,000-mile limited + 3-year structural warranty outlasts 1-year basic coverage on EKKO 23B and Open Trail",
+      "3.9 kWh heated lithium, 2,000W inverter, 360W solar w/ expansion port & Starlink roof prep standard",
+    ],
+    considerations: [
+      "At 25' 2\" long and 11,030 lbs GVWR, full 53-gal fresh water (442 lbs) eats heavily into Sprinter 3500 cutaway OCCC payload margin",
+      "11' 3\" exterior height strictly requires a 12-ft RV shop bay door",
+      "Higher sticker MSRP than Ford Transit AWD Condor 22T, and diesel DPF emissions require highway duty cycles",
+    ],
+  },
+  {
+    id: "jayco-granite-ridge-22t",
+    name: "Granite Ridge 22T",
+    maker: "Jayco",
+    vehicleType: "crossover-truck",
+    vehicleWing: "awd-class-c",
+    bodyWidth: "85\" (7' 1\")",
+    chassis: "Ford Transit 350HD AWD Cutaway · 156\" DRW Fiberglass Coach",
+    priceRange: "$226,493+",
+    msrp: "From $226,493 (Jayco base MSRP)",
+    has4x4: true,
+    drive: "AWD",
+    suspensionOptions: "JRide package w/ standard factory Van Compass lift kit, Koni shocks, heavy-duty stabilizer bar & all-terrain tires",
+    offRoadCapability: "High",
+    offroadNote: "Ford Transit 350HD Intelligent AWD dual-rear-wheel cutaway with standard factory Van Compass lift kit, Koni shocks, and all-terrain tires",
+    sleepingCapacity: 2,
+    sleepsMax: 4,
+    sleepsDisplay: "2–4 (4 w/ optional pop-top)",
+    sleepsNote: "Twin rear beds w/ king conversion over heated pass-through gear garage; sleeps 4 with optional pop-top",
+    bathroom: "Wet bath",
+    winterRating: "Extended season",
+    winterNote: "Heated interior 53 gal fresh / 51 gal gray tanks, StrongholdVBL vacuum-bonded walls, dual-pane acrylic windows w/ cassette shades, and heated rear bike garage",
+    buildQuality: "Premium",
+    priceFrom: 226493,
+    priceNote: "Jayco published MY2026 base MSRP ($226,493) on jayco.com before freight or options; nationwide Jayco dealers frequently discount 20%–27% off sticker.",
+    sourceUrl: "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
+    verifiedDate: "2026-12-12",
+    bestFor: ["Value-focused EKKO 22A cross-shoppers wanting a factory Van Compass lift & 2-year warranty", "Active couples & families wanting Ford Transit EcoBoost AWD serviceability everywhere", "Boondockers wanting 53 gal fresh water without paying aftermarket suspension shop labor"],
+    highlights: [
+      "Undercuts sister Entegra Condor 22T by ~$20k in base MSRP while sharing the exact Van Compass lift, 53-gal tank & Transit 350HD AWD platform",
+      "2-year / 24,000-mile Jayco limited warranty + 3-year structural warranty doubles Winnebago EKKO's 1-year basic coverage",
+      "85\" narrow-body zero-slide fiberglass shell with seamless front cap eliminates traditional Class C cab-over water leaks",
+      "3.9 kWh (310Ah) heated lithium, 2,000W inverter, 360W solar + portable solar port & Firefly Multiplex standard",
+    ],
+    considerations: [
+      "11' 1\" exterior height requires a 12-ft RV shop door and sits 7 inches taller than a stock Winnebago EKKO 22A",
+      "Traditional all-in-one wet bath w/ Showermiser & 4.75-gal cassette rather than EKKO 22A's pivoting dry-wall bath",
+      "3.9 kWh 12V base lithium bank runs cabin loads easily, but prolonged off-grid rooftop A/C requires expansion or generator/shore power",
+    ],
+  },
+  {
+    id: "entegra-accolade-xt-29t",
+    name: "Accolade XT 29T",
+    maker: "Entegra Coach",
+    vehicleType: "crossover-truck",
+    vehicleWing: "super-c-4x4",
+    bodyWidth: "101\" (8' 5\")",
+    chassis: "Ford F-550 4x4 Commercial Truck · 6.7L Power Stroke Super C",
+    priceRange: "$331,410+",
+    msrp: "From $331,410 (29T dealer MSRP baseline)",
+    has4x4: true,
+    drive: "4x4",
+    suspensionOptions: "EZ-Drive Plus w/ factory 2-inch BDS suspension lift, Koni FSD shocks, heavy-duty stabilizer bars & 19.5\" commercial all-terrain tires",
+    offRoadCapability: "High",
+    offroadNote: "Ford F-550 4x4 (19,500 lbs GVWR) with true mechanical 2-speed 4WD low-range transfer case, locking front hubs, 2-inch BDS lift, and 950 lb-ft 6.7L Power Stroke diesel",
+    sleepingCapacity: 5,
+    sleepsMax: 6,
+    sleepsDisplay: "5–6 (rear suite + cab-over + dinette)",
+    sleepsNote: "Rear walk-around bedroom suite + seamless molded cab-over bunk + convertible dinette",
+    bathroom: "Dry bath",
+    winterRating: "Extended season",
+    winterNote: "12V heated holding tank pads (72 gal fresh / 43 gal gray / 43 gal black), TuffShell vacuum-bonded walls, seamless one-piece cab-over cap, Lippert 4000 Thermofoil windows & high-output furnace",
+    buildQuality: "Luxury",
+    priceFrom: 331410,
+    priceNote: "Entegra Coach publishes no MSRP online. Displayed $331,410 is a verified 29T F-550 4x4 base dealer MSRP baseline (larger F-600 32U/35L trims sticker $350k–$395k+; typical dealer street discounts run 22%–28%).",
+    sourceUrl: "https://www.entegracoach.com/models/class-c/accolade-xt/",
+    verifiedDate: "2026-12-12",
+    bestFor: ["Buyers who need true 2-speed 4x4 low-range + 12,000-lb towing for a Jeep, boat, or enclosed toy trailer", "Families outgrowing Class B payload & wet baths who want a sub-30-ft residential Super C", "Remote workers wanting factory-installed Starlink, 72 gal fresh water & 2-year warranty"],
+    highlights: [
+      "Ford F-550 4x4 w/ 6.7L Power Stroke V8 diesel (330 hp / 950 lb-ft), true 2-speed 4WD low-range & 12,000-lb rear hitch (31,500 lbs GCWR)",
+      "Shortest 29' 10\" Accolade XT footprint paired with a 2-inch BDS lift, Koni shocks, 66.5-gal dual diesel tanks & 19,500-lb GVWR payload reserve",
+      "Full residential dry bath w/ walk-in shower & macerating porcelain toilet, 72 gal fresh / 43 gal gray / 43 gal black tanks & standard Starlink",
+      "One-piece seamless molded fiberglass front cap eliminates the #1 traditional Class C cab-over water-intrusion seam, backed by Entegra's 2-yr / 24k-mi warranty",
+    ],
+    considerations: [
+      "12' 6\" exterior height and 101\" (8' 5\") wide-body Super C footprint strictly require a 14-ft commercial/RV bay door and wide road clearance",
+      "Ships standard with dual 6V AGM house batteries + 6,000W diesel generator rather than a silent 48V lithium bank unless upgraded",
+      "1 full-wall slide-out adds parked living room space at the cost of mechanical slide seals and weight vs. zero-slide expedition capsules",
+    ],
+  },
+  {
+    id: "jayco-seneca-xt-29t",
+    name: "Seneca XT 29T",
+    maker: "Jayco",
+    vehicleType: "crossover-truck",
+    vehicleWing: "super-c-4x4",
+    bodyWidth: "101\" (8' 5\")",
+    chassis: "Ford F-550 4x4 Commercial Truck · 6.7L Power Stroke Super C",
+    priceRange: "$306,300+",
+    msrp: "From $306,300 (Jayco 29T base MSRP)",
+    has4x4: true,
+    drive: "4x4",
+    suspensionOptions: "JRide Plus w/ factory 2-inch BDS suspension lift, Koni shocks, heavy-duty stabilizer bars & 19.5\" commercial all-terrain tires",
+    offRoadCapability: "High",
+    offroadNote: "Ford F-550 4x4 (19,500 lbs GVWR) with mechanical 2-speed 4WD low-range transfer case, locking front hubs, 2-inch BDS lift, and 950 lb-ft 6.7L Power Stroke V8",
+    sleepingCapacity: 5,
+    sleepsMax: 6,
+    sleepsDisplay: "5–6 (rear suite + cab-over + dinette)",
+    sleepsNote: "Walk-around rear bedroom + seamless cab-over bunk + convertible dinette",
+    bathroom: "Dry bath",
+    winterRating: "Extended season",
+    winterNote: "12V heated holding tank pads (72 gal fresh / 43 gal gray / 43 gal black), StrongholdVBL vacuum-bonded construction, Lippert 4000 Thermofoil windows & tankless hot water",
+    buildQuality: "Premium",
+    priceFrom: 306300,
+    priceNote: "Jayco published base MSRP ($306,300) for the 29T F-550 4x4 floorplan (larger F-600 32U/35L floorplans sticker higher; dealer street discounts routinely reach 20%–27%).",
+    sourceUrl: "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+    verifiedDate: "2026-12-12",
+    bestFor: ["Heavy-towing families wanting the lowest-priced F-550 4x4 Power Stroke Super C with a 2-year warranty", "Snowmobile, side-by-side & boat haulers needing 12,000-lb hitch capacity + 4WD low-range", "Buyers cross-shopping Entegra Accolade XT 29T who prefer ~$25k lower starting MSRP"],
+    highlights: [
+      "Shares the Ford F-550 4x4 6.7L Power Stroke (950 lb-ft), 2-inch BDS lift, 19,500-lb GVWR & 12,000-lb hitch with Entegra Accolade XT 29T at ~$25k lower base MSRP",
+      "Standard factory Starlink satellite internet, 72 gal fresh / 43 gal gray / 43 gal black tanks, and macerating porcelain toilet in a full dry bath",
+      "Seamless molded fiberglass cab-over cap + 2-year / 24,000-mile Jayco limited warranty & 3-year structural protection",
+      "66.5-gal dual diesel fuel capacity delivers long highway and backcountry towing range between truck stops",
+    ],
+    considerations: [
+      "12' 6\" exterior height exceeds 12-ft RV garage doors (requires a 14-ft bay), and 101\" body width prevents narrow Jeep-trail travel",
+      "Generator-centric electrical baseline (dual 6V AGM + 6,000W diesel generator + 200W solar) requires lithium aftermarket or package upgrades for silent off-grid A/C",
+      "Slide-out seals and 29' 10\" wheelbase length trade tight Forest Service switchback agility for residential interior comfort",
+    ],
+  },
+  {
+    id: "dynamax-isata-5-28ss-4x4",
+    name: "Isata 5 28SS 4x4",
+    maker: "Dynamax",
+    vehicleType: "crossover-truck",
+    vehicleWing: "super-c-4x4",
+    bodyWidth: "96\" (8' 0\")",
+    chassis: "Ram 5500 SLT 4x4 Commercial Chassis · 6.7L Cummins Super C",
+    priceRange: "$284,518+",
+    msrp: "From $284,518 (28SS 4x4 base MSRP baseline)",
+    has4x4: true,
+    drive: "4x4",
+    suspensionOptions: "Heavy-duty Ram 5500 4x4 suspension w/ Bilstein shocks (optional Extreme Edition adds LiquidSpring Smart Suspension & 41\" super-single tires)",
+    offRoadCapability: "High",
+    offroadNote: "Ram 5500 SLT 4x4 (19,500 lbs GVWR) with 6.7L Cummins I6 diesel (800 lb-ft), BorgWarner 2-speed 4WD low-range transfer case, and optional Extreme Edition LiquidSpring + 41\" single-wheel conversion",
+    sleepingCapacity: 4,
+    sleepsMax: 5,
+    sleepsDisplay: "4–5 (queen suite + cab-over / lounge)",
+    sleepsNote: "Walk-around queen bedroom suite + molded cab-over bunk / lounge seating",
+    bathroom: "Dry bath",
+    winterRating: "Four-season",
+    winterNote: "2\" aluminum-framed vacuum-bonded walls w/ crowned fiberglass roof & seamless front cap; optional Xplorer 4-Season Package adds heated utility bay, dual-pane frameless windows, heated tanks & Truma AquaGo",
+    buildQuality: "Luxury",
+    priceFrom: 284518,
+    priceNote: "Dynamax publishes no online MSRP. Displayed $284,518 is a verified 2026 28SS 4x4 base MSRP baseline; adding Xplorer lithium/4-season or Extreme Edition (LiquidSpring + 41\" tires) pushes MSRP to $355k–$395k+ before dealer discounts.",
+    sourceUrl: "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+    verifiedDate: "2026-12-12",
+    bestFor: ["Ram 5500 Cummins 4x4 fans wanting residential dry-bath luxury & 10,000-lb towing for ~$220k less than a GXV HILT", "Four-season Super C buyers ordering the Xplorer lithium/solar/dual-pane package", "Off-roaders who want an optional factory Extreme Edition w/ LiquidSpring & 41\" super-singles"],
+    highlights: [
+      "Proven Ram 5500 4x4 + 6.7L Cummins I6 turbo diesel (360 hp / 800 lb-ft, 19,500 lbs GVWR, 37,500 lbs GCWR & 10,000-lb towing)",
+      "96\" (8' 0\") body width is 5 inches narrower than 101\"-wide F-550 Super Cs while still housing a full-wall slide-out, walk-around queen & dry bath",
+      "78 gal fresh / 45 gal gray / 45 gal black water capacity + 8,000W Onan quiet diesel generator",
+      "Available Xplorer Package (400Ah–720Ah heated lithium, 800W–1,000W solar, dual-pane windows) & Extreme Edition (LiquidSpring + 41\" tires)",
+    ],
+    considerations: [
+      "12' 4\" standard exterior height (~13' 1\" on Extreme Edition) exceeds 12-ft RV shop doors and requires a 14-ft bay door",
+      "31' 2\" overall length and full-wall driver-side slide-out make it a heavy basecamp cruiser rather than a tight single-lane trail rig",
+      "1-year / 12,000-mile basic coach warranty is half the 2-year / 24,000-mile coverage on Entegra Accolade XT and Jayco Seneca XT",
     ],
   },
 ];
