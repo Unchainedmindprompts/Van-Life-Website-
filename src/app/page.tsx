@@ -256,7 +256,7 @@ export default function HomePage() {
         eyebrow="Manufacturer-Verified Class B & 4x4 Overland Ledger"
         headlineTop="Engineered For The"
         headlineAccent="Wild Beyond."
-        description={`From nimble AWD Sprinter and Transit camper vans to composite 4x4 expedition trucks—every tank, kWh, payload ceiling, and winter compromise verified against factory build sheets by a ${BUSINESS.founder.vanOwned} owner.`}
+        description="From nimble AWD Sprinter and Transit camper vans to composite 4x4 Class C crossovers and expedition trucks—every tank, lithium kWh, payload ceiling, and four-season rating verified directly against official factory build sheets."
         primaryCta={{
           label: "Find Your Rig in 60 Seconds",
           href: "/find-my-van",
