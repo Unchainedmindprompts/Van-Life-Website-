@@ -179,6 +179,44 @@ test("Markdown mirrors for /for-sale and /sell return 200 valid Markdown and /v/
   // Reference preview slug must NOT resolve as a live /for-sale/demo listing
   const demoForSale = renderMarkdownForPath("/for-sale/demo");
   assert.equal(demoForSale.status, 404);
+
+  // /for-sale.md reflects 2-tab Buyer's-Side Sourcing & Listing / Quote Sanity-Check parity
+  const forSaleMd = renderMarkdownForPath("/for-sale.md");
+  assert.match(
+    forSaleMd.body,
+    /Free Buyer's-Side Sourcing & Listing \/ Quote Sanity-Check Concierge/
+  );
+  assert.match(forSaleMd.body, /Tab 01 — Source a Vetted Rig or Open Build Slot/);
+  assert.match(forSaleMd.body, /Tab 02 — Free Listing \/ Dealer Quote Sanity Check/);
+  assert.match(forSaleMd.body, /intent=quote-sanity-check/);
+  assert.match(forSaleMd.body, /#buyer-alert/);
+  assert.match(forSaleMd.body, /#spec-checker/);
+
+  // Verify /for-sale UI contracts: hero image preserved, filter bar gated by listings.length > 0, and Spec Checker event wired
+  const pageSrc = fs.readFileSync(
+    path.join(ROOT, "src/app/for-sale/page.tsx"),
+    "utf8"
+  );
+  const dirSrc = fs.readFileSync(
+    path.join(ROOT, "src/components/ForSaleDirectory.tsx"),
+    "utf8"
+  );
+  const checkerSrc = fs.readFileSync(
+    path.join(ROOT, "src/components/MarketplaceSpecChecker.tsx"),
+    "utf8"
+  );
+
+  assert.ok(
+    pageSrc.includes('imageSrc="/images/heroes/sprinter-desert-mtb-hero.webp"')
+  );
+  assert.ok(pageSrc.includes('href="#buyer-alert"'));
+  assert.ok(pageSrc.includes('href="#spec-checker"'));
+  assert.equal(pageSrc.includes("ClippedScrollWindow"), false);
+  assert.ok(dirSrc.includes("listings.length > 0 &&"));
+  assert.ok(dirSrc.includes('id="buyer-alert"'));
+  assert.ok(dirSrc.includes("custom-sportsmobile-sprinter-170"));
+  assert.ok(checkerSrc.includes('id="spec-checker"'));
+  assert.ok(checkerSrc.includes("starryvan:prefill-forsale-concierge"));
 });
 
 test("buildListingSpecSections generates 6 structured categories and 30 complete rows without placeholder leaks", () => {

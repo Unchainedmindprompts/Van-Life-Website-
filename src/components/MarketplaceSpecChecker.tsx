@@ -13,6 +13,16 @@ import {
   type SpecIconKind,
 } from "@/components/SpecTelemetry";
 
+export const PREFILL_FORSALE_CONCIERGE_EVENT =
+  "starryvan:prefill-forsale-concierge";
+
+export interface PrefillForSaleConciergeDetail {
+  modelId: string;
+  shortName: string;
+  askingPriceUsd: number | null;
+  priceHeadline?: string;
+}
+
 interface CheckerOption {
   id: string;
   label: string;
@@ -263,6 +273,32 @@ export default function MarketplaceSpecChecker() {
     }
   }
 
+  function handleSendToConcierge() {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(
+        new CustomEvent<PrefillForSaleConciergeDetail>(
+          PREFILL_FORSALE_CONCIERGE_EVENT,
+          {
+            detail: {
+              modelId: current.id,
+              shortName: current.shortName,
+              askingPriceUsd: parsedAsking,
+              priceHeadline: priceDelta?.headline,
+            },
+          }
+        )
+      );
+    }
+    const target = document.getElementById("buyer-alert");
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  const sanityCheckCtaLabel = `Have Mark Sanity-Check This ${
+    parsedAsking ? `$${parsedAsking.toLocaleString("en-US")} ` : ""
+  }${current.shortName} (Free) ↓`;
+
   const specTiles: {
     icon: SpecIconKind;
     title: string;
@@ -466,9 +502,16 @@ export default function MarketplaceSpecChecker() {
                 </div>
 
                 <div className="flex flex-wrap gap-2.5 mt-5">
+                  <button
+                    type="button"
+                    onClick={handleSendToConcierge}
+                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
+                  >
+                    {sanityCheckCtaLabel}
+                  </button>
                   <Link
                     href={current.compareHref}
-                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-basalt hover:bg-signal text-chalk rounded-sm transition-colors"
+                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors"
                   >
                     Compare Rivals &rarr;
                   </Link>
@@ -518,15 +561,24 @@ export default function MarketplaceSpecChecker() {
                   — Tailored to {current.shortName}&apos;s battery, floor-plan,
                   and recall checkpoints.
                 </div>
-                <button
-                  type="button"
-                  onClick={handleCopyQuestions}
-                  className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shrink-0 cursor-pointer"
-                >
-                  {copied
-                    ? "Copied For Messenger ✓"
-                    : "Copy 5 Questions For Seller"}
-                </button>
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleCopyQuestions}
+                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-champagne/45 text-champagne rounded-sm transition-colors cursor-pointer"
+                  >
+                    {copied
+                      ? "Copied For Messenger ✓"
+                      : "Copy 5 Questions For Seller"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleSendToConcierge}
+                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
+                  >
+                    {sanityCheckCtaLabel}
+                  </button>
+                </div>
               </div>
 
               <details className="cockpit-drawer border-t border-white/12">

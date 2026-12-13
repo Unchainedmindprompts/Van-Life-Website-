@@ -167,4 +167,37 @@ test("buildStarryHandoffUrl and parseBuyerConciergePrefill round-trip model and 
     "stateOrZip",
     "timeline",
   ]);
+
+  // /for-sale Tab 2 quote-sanity-check handoff & prefill round-trip elevates to Tier A
+  const forSaleQuoteHandoff = buildStarryHandoffUrl({
+    target: "buyer-concierge",
+    modelSlug: "sportsmobile-custom",
+    intent: "quote-sanity-check",
+    timeline: "6-12-plus-months",
+    path: "have-quote-to-audit",
+    state: "WA",
+    name: "Jordan Lee",
+    email: "jordan@example.com",
+    notes: "RVTrader Sprinter 170 EXT asking $179,500",
+  });
+  assert.equal(forSaleQuoteHandoff.readinessTier, "Tier A (Ready 0–90d)");
+  assert.match(
+    forSaleQuoteHandoff.url,
+    /^https:\/\/starryvan\.com\/for-sale\?model=sportsmobile-custom&.*intent=quote-sanity-check.*path=have-quote-to-audit.*#buyer-alert$/
+  );
+
+  const parsedForSale = parseBuyerConciergePrefill(
+    new URL(forSaleQuoteHandoff.url).search
+  );
+  assert.equal(parsedForSale.modelSlug, "sportsmobile-custom");
+  assert.equal(parsedForSale.intent, "quote-sanity-check");
+  assert.equal(parsedForSale.path, "have-quote-to-audit");
+  assert.equal(parsedForSale.stateOrZip, "WA");
+  assert.equal(
+    scoreBuyerReadinessTier(
+      parsedForSale.timeline ?? "6-12-plus-months",
+      parsedForSale.path ?? "have-quote-to-audit"
+    ),
+    "Tier A (Ready 0–90d)"
+  );
 });

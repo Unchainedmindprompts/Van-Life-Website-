@@ -14,7 +14,7 @@ import MarketplaceSpecChecker from "@/components/MarketplaceSpecChecker";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import { SpecMeterBar, getVerifiedTelemetry } from "@/components/SpecTelemetry";
-import { ClippedScrollWindow, SideGlideShowcase } from "@/components/kinetic";
+import { SideGlideShowcase } from "@/components/kinetic";
 
 const HERO_ALT =
   "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van with two Specialized mountain bikes mounted on the rear hitch under a clear desert sky";
@@ -153,18 +153,18 @@ export default function ForSalePage() {
       />
 
       <PageHeroBanner
-        breadcrumbLabel="For Sale & Builder Slots"
-        eyebrow="01 // Specification-Verified Marketplace"
-        title="Class B Vans & Custom Builder Slots—Audited By Real Specs."
+        breadcrumbLabel="For Sale & Buyer Sourcing"
+        eyebrow="01 // 100% Free Buyer's-Side Sourcing & Quote Sanity Check"
+        title="Source A Vetted Rig Or Sanity-Check Any Listing—By Real Specs."
         subtitle={
           <p>
-            Every turnkey camper van and open custom-builder slot on StarryVan
-            is standardized across the six numbers generic RV classifieds and
-            Facebook Marketplace omit:{" "}
+            Sit on the buyer&apos;s side of the table. Have founder Mark
+            Abplanalp help you source a verified Class B, AWD Class C, or open
+            custom-builder slot—or benchmark any RVTrader / Facebook Marketplace
+            listing across{" "}
             <strong className="text-chalk">
-              normalized lithium kWh, garage-door height &amp; bumper length,
-              interior standing room, fresh/gray/toilet split, 4-season
-              plumbing, and drivetrain
+              normalized lithium kWh, OCCC payload, garage-door clearance,
+              fresh/gray/toilet split, 4-season plumbing, and real street price
             </strong>
             .
           </p>
@@ -177,57 +177,25 @@ export default function ForSalePage() {
       >
         <div className="flex flex-wrap gap-3">
           <a
+            href="#buyer-alert"
+            className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg shadow-black/40"
+          >
+            Have Mark Source or Sanity-Check a Rig &darr;
+          </a>
+          <a
             href="#spec-checker"
             className="px-5 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep/80 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm transition-colors backdrop-blur-xs"
           >
-            Check A FB Marketplace Van &darr;
+            Benchmark a FB / RVTrader Van &darr;
           </a>
-          <Link
-            href="/sell"
-            className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg shadow-black/40"
-          >
-            List A Van Or Build Slot &rarr;
-          </Link>
         </div>
       </PageHeroBanner>
 
-      {/* Directory + Basalt Command Bar + Buyer Alert on Daylight Chalk */}
+      {/* Directory + Auto-Hidden Command Bar + 2-Tab Buyer Concierge */}
       <ForSaleDirectory listings={publicListings} />
 
       {/* Tactical Basalt + Chalk Facebook Marketplace & Used Van Spec Checker */}
       <MarketplaceSpecChecker />
-
-      {/* Mid-Page Clipped Panoramic Scroll Window */}
-      <ClippedScrollWindow
-        imageSrc="/images/garage-fit-test/sprinter-170-ext-inside-35ft-heated-shop.webp"
-        imageAlt="Sprinter 170 EXT Sportsmobile parked inside an LED-lit 35-foot heated RV shop bay"
-        objectPosition="center 50%"
-        minHeightClassName="min-h-[380px] md:min-h-[440px]"
-      >
-        <div className="max-w-4xl">
-          <div className="inline-flex items-center gap-3 mb-3">
-            <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
-            <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
-              Dealers · Custom Builders · Private Sellers
-            </span>
-          </div>
-          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-chalk leading-[0.95] mb-4 drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">
-            List Your Rig Or Build Slot{" "}
-            <span className="text-champagne">With A 30-Point Dossier.</span>
-          </h2>
-          <p className="text-chalk/90 text-base sm:text-lg leading-relaxed max-w-2xl mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
-            Put turnkey vans and open 2026/2027 production slots in front of
-            serious buyers—complete with independent factory-MSRP benchmarking
-            and a printable 8.5&times;11&Prime; QR-coded Monroney window sticker.
-          </p>
-          <Link
-            href="/sell"
-            className="inline-block px-6 py-3.5 font-display font-bold text-sm tracking-[0.18em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-xl shadow-black/40"
-          >
-            Claim Founding Partner Listing &rarr;
-          </Link>
-        </div>
-      </ClippedScrollWindow>
 
       {/* Challenger Brand & Factory Baseline Cards on Daylight Chalk */}
       <section className="relative z-10 py-18 md:py-22 px-6 bg-chalk text-ink overflow-x-clip">
@@ -334,6 +302,23 @@ export default function ForSalePage() {
                 </SideGlideShowcase>
               );
             })}
+          </div>
+
+          {/* Single Compact Seller / Builder Footer Strip */}
+          <div className="mt-14 bg-basalt text-chalk border border-white/15 rounded-sm px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-xs sm:text-sm text-chalk/85 leading-relaxed">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-champagne mr-2">
+                Sellers &amp; Builders:
+              </span>
+              Selling a verified Class B rig, dealer unit, or open 2026&ndash;2027
+              build slot?
+            </p>
+            <Link
+              href="/sell"
+              className="font-display font-bold text-xs tracking-[0.16em] uppercase text-champagne hover:text-chalk underline underline-offset-4 shrink-0"
+            >
+              Claim a Founding Partner 30-Point Dossier on /sell &rarr;
+            </Link>
           </div>
         </div>
       </section>

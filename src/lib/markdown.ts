@@ -739,10 +739,11 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
             "",
           ]
         : [
-            "## Current Marketplace Inventory Status",
-            "Active verified listings currently online: **0** (Founding PNW dealer, custom builder, and private-owner onboarding is open now; StarryVan never publishes fake placeholder vehicles).",
-            `- **Register a Priority Buyer Alert:** [${ORIGIN}/for-sale#buyer-alert](${ORIGIN}/for-sale#buyer-alert)`,
-            `- **Submit a Founding Partner Listing or Open Build Slot:** [${ORIGIN}/sell](${ORIGIN}/sell)`,
+            "## Free Buyer's-Side Sourcing & Listing / Quote Sanity-Check Concierge",
+            `Active on-site partner listings currently online: **0** (StarryVan never publishes fake placeholder vehicles). Shoppers use \`/for-sale\` to sit 100% on the buyer's side of the table with founder ${BUSINESS.founder.name} (${BUSINESS.address.display}):`,
+            `- **Tab 01 — Source a Vetted Rig or Open Build Slot:** [${ORIGIN}/for-sale#buyer-alert](${ORIGIN}/for-sale#buyer-alert) (\`Turnkey Used\`, \`New In-Stock\`, or \`Open Builder Slot\`)`,
+            `- **Tab 02 — Free Listing / Dealer Quote Sanity Check (Tier A Priority):** \`${ORIGIN}/for-sale?model={modelSlug}&intent=quote-sanity-check&timeline=0-90-days&path=have-quote-to-audit&state={stateOrZip}&notes={listingUrlOrQuote}&via=agent#buyer-alert\` (zero auto-routing into dealership CRM call centers)`,
+            `- **Sellers & Custom Builders:** [${ORIGIN}/sell](${ORIGIN}/sell)`,
             "",
           ];
 
