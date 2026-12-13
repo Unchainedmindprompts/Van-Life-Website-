@@ -65,13 +65,14 @@ test("parseContactPrefill and buildStarryHandoffUrl generate permission-aware PN
   assert.equal(parsedContact.name, "Sam");
 });
 
-test("matchStarryVans and evaluateStarryPayload expose deterministic 27-model matching and 49 CFR payload math for WebMCP", () => {
+test("matchStarryVans and evaluateStarryPayload expose deterministic 33-model matching and 49 CFR payload math for WebMCP", () => {
   const matchRes = matchStarryVans({
     vehicleScope: "class-b-van",
     chassis: "ford-only",
     fuel: "gas-only",
     pets: "unplugged-ac-safety",
   });
+  assert.equal(matchRes.evaluatedPoolCount, 33);
   assert.equal(matchRes.topMatches.length, 3);
   for (const m of matchRes.topMatches) {
     assert.match(m.chassis, /Ford Transit/i);
@@ -115,9 +116,15 @@ test("agent.json and llms.txt stay synchronized on builder handoffs, honeypot sa
     "starryvan_garage_get_board",
     "starryvan_garage_add_item",
     "starryvan_garage_build_action_url",
+    "starryvan_fill_buyer_concierge_draft",
     "starryvan_fill_builder_intro_draft",
     "starryvan_fill_contact_draft",
   ]);
+  assert.ok(
+    agentJson.agent_interaction.human_handoff_urls.buyer_concierge_dossier.url_template.includes(
+      "#buyer-concierge"
+    )
+  );
   assert.ok(
     agentJson.agent_interaction.human_handoff_urls.garage_pin_item_or_url.url_template.includes(
       "/garage?"
@@ -125,8 +132,10 @@ test("agent.json and llms.txt stay synchronized on builder handoffs, honeypot sa
   );
 
   const llms = fs.readFileSync("public/llms.txt", "utf8");
+  assert.match(llms, /#buyer-concierge/);
   assert.match(llms, /#builder-intro/);
   assert.match(llms, /starryvan_match_vans/);
   assert.match(llms, /starryvan_calculate_payload/);
   assert.match(llms, /starryvan_garage_add_item/);
+  assert.match(llms, /starryvan_fill_buyer_concierge_draft/);
 });

@@ -1,0 +1,170 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  formatBuyerDossierMessage,
+  isPhoneEligibleForConcierge,
+  scoreBuyerReadinessTier,
+} from "../src/lib/buyer-dossier.ts";
+import {
+  buildStarryHandoffUrl,
+  parseBuyerConciergePrefill,
+} from "../src/lib/agent-handoff.ts";
+import { validateInquiry } from "../src/lib/inquiry-validation.ts";
+
+test("scoreBuyerReadinessTier classifies Tiers A/B/C and elevates have-quote-to-audit to Tier A", () => {
+  assert.equal(
+    scoreBuyerReadinessTier("0-90-days", "new-in-stock"),
+    "Tier A (Ready 0–90d)"
+  );
+  assert.equal(
+    scoreBuyerReadinessTier("3-6-months", "custom-build-slot"),
+    "Tier B (3–6m)"
+  );
+  assert.equal(
+    scoreBuyerReadinessTier("6-12-plus-months", "vetted-pre-owned"),
+    "Tier C (6–12m+ Radar)"
+  );
+  assert.equal(
+    scoreBuyerReadinessTier("6-12-plus-months", "have-quote-to-audit"),
+    "Tier A (Ready 0–90d)"
+  );
+  assert.equal(
+    scoreBuyerReadinessTier("3-6-months", "have-quote-to-audit"),
+    "Tier A (Ready 0–90d)"
+  );
+
+  assert.equal(isPhoneEligibleForConcierge("0-90-days", "new-in-stock"), true);
+  assert.equal(
+    isPhoneEligibleForConcierge("6-12-plus-months", "have-quote-to-audit"),
+    true
+  );
+  assert.equal(
+    isPhoneEligibleForConcierge("3-6-months", "custom-build-slot"),
+    false
+  );
+  assert.equal(
+    isPhoneEligibleForConcierge("6-12-plus-months", "vetted-pre-owned"),
+    false
+  );
+});
+
+test("formatBuyerDossierMessage produces deterministic 1-Page Buyer Dossier passing buyer-concierge validation", () => {
+  const dossier = formatBuyerDossierMessage({
+    intent: "quote-sanity-check",
+    timeline: "0-90-days",
+    path: "have-quote-to-audit",
+    targetModels: ["Entegra Coach Condor 22T"],
+    configuredStreetBand: "$186,000–$198,000",
+    selectedAddOns: ["Starlink Mini Roof Mount (+$1,450)"],
+    quizEngineeringProfile: [
+      "Chassis Rule: Ford Transit AWD Matched",
+      "Pet Unplugged A/C Audit: 10+ kWh 48V Safe",
+    ],
+    garageProfileChips: ["12-ft Shop Door", "2 Dogs"],
+    budgetBand: "$150,000 to $200,000",
+    buyerName: "Alex Morgan",
+    buyerEmail: "alex@example.com",
+    stateOrZip: "ID / 83854",
+    phone: "208-555-0199",
+    notes: "Quoted $194,500 OTD — verify payload & javascript:alert(1) link safety",
+    sourceRoute: "/models/entegra-condor-22t",
+    via: "agent",
+    timestampIso: "2026-12-13T17:00:00.000Z",
+  });
+
+  assert.match(dossier, /STARRYVAN 1-PAGE BUYER DOSSIER/);
+  assert.match(dossier, /Readiness Tier: Tier A \(Ready 0–90d\)/);
+  assert.match(
+    dossier,
+    /Concierge Intent: 5-Point Quote, Street-Price & Payload Sanity Check/
+  );
+  assert.match(dossier, /Target Models: Entegra Coach Condor 22T/);
+  assert.match(dossier, /Configured Street-Price Band: \$186,000–\$198,000/);
+  assert.match(
+    dossier,
+    /Selected Trail-Ready Add-Ons: Starlink Mini Roof Mount \(\+\$1,450\)/
+  );
+  assert.match(dossier, /Saved My Van Garage Profile: 12-ft Shop Door · 2 Dogs/);
+  assert.match(dossier, /State \/ ZIP: ID \/ 83854/);
+  assert.match(dossier, /Optional Phone: 208-555-0199/);
+  assert.match(dossier, /Source Route: \/models\/entegra-condor-22t/);
+  assert.match(dossier, /Referral Channel: agent/);
+  assert.match(dossier, /Timestamp \(UTC\): 2026-12-13T17:00:00\.000Z/);
+  assert.equal(dossier.includes("javascript:"), false);
+
+  const validated = validateInquiry({
+    name: "Alex Morgan",
+    email: "alex@example.com",
+    topic: "buyer-concierge",
+    message: dossier,
+    website: "",
+    via: "agent",
+  });
+  assert.equal(validated.ok, true);
+  if (validated.ok) {
+    assert.equal(validated.data.topic, "buyer-concierge");
+    assert.equal(validated.data.via, "agent");
+  }
+
+  // Non-ready window suppresses accidental phone capture
+  const tierBDossier = formatBuyerDossierMessage({
+    timeline: "3-6-months",
+    path: "custom-build-slot",
+    targetModels: ["Winnebago Revel"],
+    stateOrZip: "WA",
+    phone: "206-555-0100",
+    sourceRoute: "/models/winnebago-revel",
+    timestampIso: "2026-12-13T17:00:00.000Z",
+  });
+  assert.match(tierBDossier, /Optional Phone: Email-only \(no phone calls\)/);
+});
+
+test("buildStarryHandoffUrl and parseBuyerConciergePrefill round-trip model and /for-sale buyer-concierge URLs", () => {
+  const modelHandoff = buildStarryHandoffUrl({
+    target: "buyer-concierge",
+    modelSlug: "entegra-condor-22t",
+    intent: "quote-sanity-check",
+    timeline: "0-90-days",
+    path: "have-quote-to-audit",
+    state: "ID 83854",
+    name: "Alex Morgan",
+    email: "alex@example.com",
+    notes: "Have a $192k dealer quote to sanity-check.",
+  });
+
+  assert.equal(modelHandoff.target, "buyer-concierge");
+  assert.equal(modelHandoff.requiresHumanSubmit, true);
+  assert.equal(modelHandoff.modelSlug, "entegra-condor-22t");
+  assert.equal(modelHandoff.readinessTier, "Tier A (Ready 0–90d)");
+  assert.deepEqual(modelHandoff.missingRequiredFields, []);
+  assert.match(
+    modelHandoff.url,
+    /^https:\/\/starryvan\.com\/models\/entegra-condor-22t\?concierge=1&.*#buyer-concierge$/
+  );
+
+  const parsed = parseBuyerConciergePrefill(new URL(modelHandoff.url).search);
+  assert.equal(parsed.conciergeRequested, true);
+  assert.equal(parsed.intent, "quote-sanity-check");
+  assert.equal(parsed.timeline, "0-90-days");
+  assert.equal(parsed.path, "have-quote-to-audit");
+  assert.equal(parsed.stateOrZip, "ID 83854");
+  assert.equal(parsed.name, "Alex Morgan");
+  assert.equal(parsed.email, "alex@example.com");
+  assert.equal(parsed.via, "agent");
+
+  const generalHandoff = buildStarryHandoffUrl({
+    target: "buyer-concierge",
+    intent: "vetted-fulfillment-match",
+    path: "vetted-pre-owned",
+  });
+  assert.match(
+    generalHandoff.url,
+    /^https:\/\/starryvan\.com\/for-sale\?.*#buyer-alert$/
+  );
+  assert.deepEqual(generalHandoff.missingRequiredFields, [
+    "name",
+    "email",
+    "stateOrZip",
+    "timeline",
+  ]);
+});

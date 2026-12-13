@@ -25,6 +25,7 @@ import {
 import { SideGlideShowcase } from "@/components/kinetic";
 import ComparePersonalFitStrip from "@/components/garage/ComparePersonalFitStrip";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
+import BuyerConciergeCard from "@/components/BuyerConciergeCard";
 import { hasActiveBuyerProfile } from "@/lib/buyer-garage";
 import { useBuyerGarage } from "@/lib/use-buyer-garage";
 
@@ -1796,6 +1797,18 @@ function RvPaymentAndUpfitCard({
           certification, lender terms, and dealer out-the-door pricing on the
           specific VIN before financing.
         </p>
+
+        {/* Logical Next Step — Inline Buyer's-Side Concierge Card */}
+        <div className="mt-10">
+          <BuyerConciergeCard
+            comparedModels={profiles.map((p) =>
+              formatVanName(p.van.maker, p.van.name)
+            )}
+            sourceRoute="/compare"
+            defaultExpanded={true}
+            headline="Your Logical Next Step — Don't Start Over on a Dealer Sales Floor."
+          />
+        </div>
       </div>
     </div>
   );

@@ -114,8 +114,7 @@ export default function WebMcpBridge() {
     return registerWebMcpTools([
       {
         name: "starryvan_match_vans",
-        description:
-          "Run Starry Van's deterministic 27-model Class B camper van & 4x4 adventure crossover matcher enforcing hard constraints on chassis (Sprinter, Ford, Ram, No-Sprinter), gas vs. diesel duty cycle, budget, sleeping berths, enclosed wet bath, winter camping, and pet unplugged A/C reserve.",
+        description: `Run Starry Van's deterministic ${vans.length}-model Class B camper van, AWD Class C & 4x4 Super C matcher enforcing hard constraints on chassis (Sprinter, Ford, Ram, No-Sprinter), gas vs. diesel duty cycle, budget, sleeping berths, enclosed wet bath, winter camping, and pet unplugged A/C reserve.`,
         annotations: {
           readOnlyHint: true,
           destructiveHint: false,
@@ -127,7 +126,7 @@ export default function WebMcpBridge() {
             vehicleScope: {
               type: "string",
               enum: ["all", "class-b-van", "crossover-truck"],
-              description: "Filter to steel-body Class B vans, 4x4 crossovers/trucks, or all 27 verified rigs.",
+              description: `Filter to steel-body Class B vans, 4x4 crossovers/trucks, or all ${vans.length} verified rigs.`,
             },
             usage: {
               type: "string",
@@ -193,8 +192,7 @@ export default function WebMcpBridge() {
       },
       {
         name: "starryvan_calculate_payload",
-        description:
-          "Run Starry Van's 49 CFR 571.110 OCCC payload & wet-weight calculator for any of the 27 verified Class B vans and 4x4 crossovers (accounting for 8.34 lbs/gal fresh water, passengers, pets, hitch e-bikes, and aftermarket armor).",
+        description: `Run Starry Van's 49 CFR 571.110 OCCC payload & wet-weight calculator for any of the ${vans.length} verified Class B vans, AWD Class Cs, and 4x4 Super Cs (accounting for 8.34 lbs/gal fresh water, passengers, pets, hitch e-bikes, and aftermarket armor).`,
         annotations: {
           readOnlyHint: true,
           destructiveHint: false,
@@ -265,8 +263,7 @@ export default function WebMcpBridge() {
       },
       {
         name: "starryvan_build_handoff_url",
-        description:
-          "Build a 1-click pre-filled human-reviewable referral/inquiry URL for any of Starry Van's 8 verified PNW custom builders (/builders/[slug]) or Used Van Alerts & editorial questions (/contact). Never submits without human confirmation.",
+        description: `Build a 1-click pre-filled human-reviewable URL for Starry Van's 100% free Buyer's-Side Concierge Dossier & 5-Point Quote/Payload Sanity Check (/models/[slug]#buyer-concierge or /for-sale#buyer-alert across ${vans.length} verified rigs), any of 8 verified PNW custom builders (/builders/[slug]), or Used Van Alerts & editorial questions (/contact). Never submits without human confirmation and never auto-routes to dealership CRM call centers.`,
         annotations: {
           readOnlyHint: true,
           destructiveHint: false,
@@ -278,7 +275,45 @@ export default function WebMcpBridge() {
           properties: {
             target: {
               type: "string",
-              enum: ["builder-intro", "used-van-alert", "contact"],
+              enum: [
+                "buyer-concierge",
+                "builder-intro",
+                "used-van-alert",
+                "contact",
+              ],
+            },
+            modelSlug: {
+              type: "string",
+              description:
+                "Optional verified Starry Van model slug (e.g. entegra-condor-22t, winnebago-revel, entegra-accolade-xt-29t) when target is buyer-concierge; omit to target /for-sale#buyer-alert.",
+            },
+            intent: {
+              type: "string",
+              enum: ["vetted-fulfillment-match", "quote-sanity-check"],
+              description:
+                "Buyer's-side concierge goal when target is buyer-concierge.",
+            },
+            timeline: {
+              type: "string",
+              enum: ["0-90-days", "3-6-months", "6-12-plus-months"],
+              description:
+                "Target buying window when target is buyer-concierge.",
+            },
+            path: {
+              type: "string",
+              enum: [
+                "new-in-stock",
+                "custom-build-slot",
+                "vetted-pre-owned",
+                "have-quote-to-audit",
+              ],
+              description:
+                "Preferred purchase path when target is buyer-concierge.",
+            },
+            state: {
+              type: "string",
+              description:
+                "Buyer home state or ZIP code (max 30 chars) when target is buyer-concierge.",
             },
             builderSlug: {
               type: "string",
@@ -310,6 +345,7 @@ export default function WebMcpBridge() {
             topic: {
               type: "string",
               enum: [
+                "buyer-concierge",
                 "general",
                 "comparison-request",
                 "spec-correction",
@@ -321,19 +357,29 @@ export default function WebMcpBridge() {
             email: { type: "string", description: "Buyer reply email." },
             notes: {
               type: "string",
-              description: "Timeline, garage door height, lithium kWh needs, or question.",
+              description:
+                "Dealer quote numbers, listing URL/VIN, timeline, garage door height, lithium kWh needs, or question.",
             },
           },
           additionalProperties: false,
         },
         execute: (args) => {
           const target: StarryHandoffInput["target"] =
-            args.target === "used-van-alert" || args.target === "contact"
+            args.target === "buyer-concierge" ||
+            args.target === "used-van-alert" ||
+            args.target === "contact"
               ? args.target
               : "builder-intro";
           const result = buildStarryHandoffUrl(
             {
               target,
+              modelSlug:
+                typeof args.modelSlug === "string" ? args.modelSlug : undefined,
+              intent: typeof args.intent === "string" ? args.intent : undefined,
+              timeline:
+                typeof args.timeline === "string" ? args.timeline : undefined,
+              path: typeof args.path === "string" ? args.path : undefined,
+              state: typeof args.state === "string" ? args.state : undefined,
               builderSlug:
                 typeof args.builderSlug === "string" ? args.builderSlug : undefined,
               interest:

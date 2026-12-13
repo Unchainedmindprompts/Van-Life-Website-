@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { StreetPriceIntelligence } from "@/lib/street-pricing";
+import BuyerConciergeCard from "@/components/BuyerConciergeCard";
 
 function fmtUsd(n: number): string {
   return `$${n.toLocaleString("en-US")}`;
@@ -35,9 +35,18 @@ export default function StreetPriceAndPdiCockpit({
   const trailReadyLow = intel.estimatedStreetLowUsd + optionalSelectedTotal;
   const trailReadyHigh = intel.estimatedStreetHighUsd + optionalSelectedTotal;
 
-  const quoteAuditHref = `/contact?topic=comparison-request&message=${encodeURIComponent(
-    `Hi Mark — I am shopping the ${intel.displayName} (Published Base: ${fmtUsd(intel.publishedBaseUsd)}) and would love a quick sanity check on street pricing / build slots.`
-  )}`;
+  const streetBandLabel =
+    trailReadyLow === trailReadyHigh
+      ? fmtUsd(trailReadyLow)
+      : `${fmtUsd(trailReadyLow)}–${fmtUsd(trailReadyHigh)}`;
+
+  const selectedAddOnLabels = useMemo(
+    () =>
+      intel.addOns
+        .filter((item) => !item.includedStandard && selectedAddOns[item.id])
+        .map((item) => `${item.label} (+${fmtUsd(item.costUsd)})`),
+    [intel.addOns, selectedAddOns]
+  );
 
   return (
     <div className="mb-14 space-y-6">
@@ -167,21 +176,17 @@ export default function StreetPriceAndPdiCockpit({
             </div>
           </div>
 
-          {/* Concierge Quote & Spec-Sheet Sanity Check CTA */}
-          <div className="mt-6 pt-5 border-t border-white/14 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-xs sm:text-sm text-chalk/85">
-              <strong className="text-champagne font-display uppercase tracking-wide mr-1.5">
-                Have a Dealer Quote or Build Sheet?
-              </strong>
-              Get a free, no-spam 5-point price &amp; payload sanity check—or an intro to vetted regional builders &amp; dealers.
-            </p>
-            <Link
-              href={quoteAuditHref}
-              className="px-5 py-3 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shrink-0 text-center"
-            >
-              Free Quote Sanity Check &rarr;
-            </Link>
-          </div>
+          {/* Inline Buyer's-Side Concierge Dossier & Quote Sanity Check */}
+          <BuyerConciergeCard
+            modelSlug={intel.modelId}
+            modelDisplayName={intel.displayName}
+            streetBandLabel={streetBandLabel}
+            selectedAddOnLabels={selectedAddOnLabels}
+            sourceRoute={`/models/${intel.modelId}`}
+            defaultExpanded={false}
+            defaultIntent="quote-sanity-check"
+            headline={`Your Logical Next Step on the ${intel.displayName}.`}
+          />
         </div>
       </div>
 

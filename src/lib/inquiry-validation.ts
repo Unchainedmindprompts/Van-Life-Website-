@@ -14,7 +14,8 @@ export type InquiryTopic =
   | "spec-correction"
   | "used-van-alert"
   | "builder-press"
-  | "builder-intro";
+  | "builder-intro"
+  | "buyer-concierge";
 
 export type ReferralChannel = "direct" | "agent" | "webmcp";
 
@@ -98,6 +99,7 @@ const ALLOWED_TOPICS = new Set<InquiryTopic>([
   "used-van-alert",
   "builder-press",
   "builder-intro",
+  "buyer-concierge",
 ]);
 
 export function validateInquiry(input: unknown): InquiryValidationResult {

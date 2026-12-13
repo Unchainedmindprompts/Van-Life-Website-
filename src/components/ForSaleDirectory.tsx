@@ -1,8 +1,23 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
+import { parseBuyerConciergePrefill } from "@/lib/agent-handoff";
 import { BUSINESS } from "@/lib/business";
+import {
+  BUYING_TIMELINE_LABELS,
+  BUYING_TIMELINE_SHORT_LABELS,
+  formatBuyerDossierMessage,
+  isPhoneEligibleForConcierge,
+  PURCHASE_PATH_LABELS,
+  scoreBuyerReadinessTier,
+  type BuyingTimeline,
+  type PurchasePath,
+} from "@/lib/buyer-dossier";
+import {
+  hasActiveBuyerProfile,
+  summarizeSavedProfileChips,
+} from "@/lib/buyer-garage";
 import {
   estimateOffGridAcHours,
   type ChassisPlatform,
@@ -11,8 +26,10 @@ import {
 } from "@/lib/listings";
 import { formatVanName, vans } from "@/lib/vans";
 import { validateInquiry } from "@/lib/inquiry-validation";
+import { useBuyerGarage } from "@/lib/use-buyer-garage";
 import { getWeb3FormsKey, submitWeb3Forms } from "@/lib/web3forms";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
+import { useUrlSearch } from "@/components/WebMcpBridge";
 
 const TARGET_MODEL_OPTIONS = [
   ...vans.map((v) => ({
@@ -53,24 +70,12 @@ const MUST_HAVE_OPTIONS = [
   "Fits 10-ft Door",
 ] as const;
 
-function subscribeLocation(callback: () => void): () => void {
-  window.addEventListener("popstate", callback);
-  return () => window.removeEventListener("popstate", callback);
-}
-
-function getModelQuerySnapshot(): string {
-  const param = new URLSearchParams(window.location.search)
-    .get("model")
-    ?.trim()
-    .toLowerCase();
-  return param && TARGET_MODEL_OPTIONS.some((opt) => opt.id === param)
-    ? param
-    : "";
-}
-
-function getServerModelSnapshot(): string {
-  return "";
-}
+const FOR_SALE_PATH_OPTIONS: { id: PurchasePath; label: string }[] = [
+  { id: "vetted-pre-owned", label: "Turnkey Used" },
+  { id: "new-in-stock", label: "New In-Stock" },
+  { id: "custom-build-slot", label: "Open Builder Slot" },
+  { id: "have-quote-to-audit", label: "Sanity-Check a Quote" },
+];
 
 export default function ForSaleDirectory({
   listings,
@@ -89,26 +94,60 @@ export default function ForSaleDirectory({
   const [tenKwhOnly, setTenKwhOnly] = useState(false);
   const [priceCeiling, setPriceCeiling] = useState<number | null>(null);
 
-  const urlModel = useSyncExternalStore(
-    subscribeLocation,
-    getModelQuerySnapshot,
-    getServerModelSnapshot
+  const urlSearch = useUrlSearch();
+  const urlPrefill = useMemo(
+    () => parseBuyerConciergePrefill(urlSearch),
+    [urlSearch]
   );
+  const { profile: garageProfile, isSampleDemo } = useBuyerGarage();
+  const garageProfileChips = useMemo(() => {
+    if (isSampleDemo || !hasActiveBuyerProfile(garageProfile) || !garageProfile) {
+      return [];
+    }
+    return summarizeSavedProfileChips(garageProfile);
+  }, [garageProfile, isSampleDemo]);
+
+  const urlModel =
+    urlPrefill.modelSlug &&
+    TARGET_MODEL_OPTIONS.some((opt) => opt.id === urlPrefill.modelSlug)
+      ? urlPrefill.modelSlug
+      : "";
   const [selectedModelOverride, setSelectedModelOverride] = useState<
     string | null
   >(null);
   const targetModel =
     selectedModelOverride ?? (urlModel || "remote-vans-friday");
+
+  const [timelineEdit, setTimelineEdit] = useState<BuyingTimeline | null>(null);
+  const [pathEdit, setPathEdit] = useState<PurchasePath | null>(null);
+  const [stateZipEdit, setStateZipEdit] = useState<string | null>(null);
+  const [nameEdit, setNameEdit] = useState<string | null>(null);
+  const [emailEdit, setEmailEdit] = useState<string | null>(null);
+  const [phoneEdit, setPhoneEdit] = useState<string | null>(null);
+  const [notesEdit, setNotesEdit] = useState<string | null>(null);
+
+  const timeline: BuyingTimeline =
+    timelineEdit ?? urlPrefill.timeline ?? "0-90-days";
+  const purchasePath: PurchasePath =
+    pathEdit ?? urlPrefill.path ?? "vetted-pre-owned";
+  const stateOrZip = stateZipEdit ?? urlPrefill.stateOrZip;
+  const name = nameEdit ?? urlPrefill.name;
+  const email = emailEdit ?? urlPrefill.email;
+  const phone = phoneEdit ?? urlPrefill.phone;
+  const notes = notesEdit ?? urlPrefill.notes;
+  const readinessTier = scoreBuyerReadinessTier(timeline, purchasePath);
+  const phoneEligible = isPhoneEligibleForConcierge(timeline, purchasePath);
+  const hasPrefillDraft = urlPrefill.prefilledFields.length > 0;
+
   const [budget, setBudget] = useState<string>(BUDGET_BANDS[1]);
   const [mustHaves, setMustHaves] = useState<string[]>(["AWD / 4x4 Required"]);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [notes, setNotes] = useState("");
   const [botcheck, setBotcheck] = useState("");
   const [alertStatus, setAlertStatus] = useState<
     "idle" | "sending" | "done" | "error"
   >("idle");
   const [alertError, setAlertError] = useState("");
+  const [submittedDossier, setSubmittedDossier] = useState("");
+  const [receiptCopied, setReceiptCopied] = useState(false);
 
   const filteredListings = useMemo(() => {
     return listings.filter((item) => {
@@ -173,27 +212,47 @@ export default function ForSaleDirectory({
     e.preventDefault();
     setAlertError("");
 
+    if (!stateOrZip.trim()) {
+      setAlertStatus("error");
+      setAlertError(
+        "Please enter your home State or ZIP so Mark can check regional inventory and PNW/Western builder slots."
+      );
+      return;
+    }
+
     const targetLabel =
       TARGET_MODEL_OPTIONS.find((o) => o.id === targetModel)?.label ??
       targetModel;
     const mustHavesStr =
       mustHaves.length > 0 ? mustHaves.join(", ") : "Flexible";
-    const summaryMsg = [
-      `Marketplace Priority Buyer Alert Request`,
-      `Target Van / Slot: ${targetLabel}`,
-      `Budget Ceiling: ${budget}`,
-      `Must-Haves: ${mustHavesStr}`,
-      notes.trim() ? `Buyer Notes: ${notes.trim()}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
+
+    const dossierMsg = formatBuyerDossierMessage({
+      intent:
+        purchasePath === "have-quote-to-audit"
+          ? "quote-sanity-check"
+          : "vetted-fulfillment-match",
+      timeline,
+      path: purchasePath,
+      targetModels: [targetLabel],
+      quizEngineeringProfile: [`Must-Have Overland Specs: ${mustHavesStr}`],
+      garageProfileChips,
+      budgetBand: budget,
+      buyerName: name.trim(),
+      buyerEmail: email.trim(),
+      stateOrZip: stateOrZip.trim(),
+      phone: phoneEligible ? phone.trim() : "",
+      notes: notes.trim(),
+      sourceRoute: "/for-sale#buyer-alert",
+      via: urlPrefill.via,
+    });
 
     const checked = validateInquiry({
       name,
       email,
-      topic: "used-van-alert",
-      message: summaryMsg,
+      topic: "buyer-concierge",
+      message: dossierMsg,
       website: botcheck,
+      via: urlPrefill.via,
     });
 
     if (!checked.ok) {
@@ -210,20 +269,30 @@ export default function ForSaleDirectory({
       if (web3Key) {
         const res = await submitWeb3Forms({
           accessKey: web3Key,
-          subject: `Starry Van Buyer Alert: ${targetLabel}`,
+          subject: `StarryVan Sourcing & Buyer Alert [${readinessTier}]: ${targetLabel}`,
           name: checked.data.name,
           email: checked.data.email,
           botcheck,
           fields: {
-            inquiry_type: "Marketplace Priority Buyer Alert",
+            inquiry_type: "Marketplace Priority Sourcing & Buyer Alert Dossier",
+            readiness_tier: readinessTier,
+            buying_window: BUYING_TIMELINE_LABELS[timeline],
+            purchase_path: PURCHASE_PATH_LABELS[purchasePath],
+            buyer_state_zip: stateOrZip.trim(),
+            optional_phone:
+              phoneEligible && phone.trim()
+                ? phone.trim()
+                : "Email-only (no phone requested)",
             target_van_or_slot: targetLabel,
             budget_ceiling: budget,
             must_have_specs: mustHavesStr,
-            buyer_notes: notes.trim() || "None",
+            referral_channel: urlPrefill.via,
+            message: dossierMsg,
           },
         });
 
         if (res.ok) {
+          setSubmittedDossier(dossierMsg);
           setAlertStatus("done");
         } else {
           setAlertStatus("error");
@@ -240,13 +309,15 @@ export default function ForSaleDirectory({
         body: JSON.stringify({
           name: checked.data.name,
           email: checked.data.email,
-          topic: "used-van-alert",
-          message: summaryMsg,
+          topic: "buyer-concierge",
+          message: dossierMsg,
           website: botcheck,
+          via: urlPrefill.via,
         }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
+        setSubmittedDossier(dossierMsg);
         setAlertStatus("done");
       } else {
         setAlertStatus("error");
@@ -549,19 +620,54 @@ export default function ForSaleDirectory({
               </p>
 
               {alertStatus === "done" ? (
-                <div className="bg-basalt text-chalk border border-alpine-bright/45 rounded-sm p-6 text-center">
-                  <p className="font-display font-extrabold uppercase text-2xl text-chalk mb-2">
-                    Priority Buyer Alert Registered ✓
-                  </p>
+                <div className="bg-basalt text-chalk border border-alpine-bright/45 rounded-sm p-6 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="font-display font-extrabold uppercase text-2xl text-chalk">
+                      Buyer Dossier &amp; Priority Alert Logged ({readinessTier}) ✓
+                    </p>
+                    {submittedDossier && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            await navigator.clipboard.writeText(
+                              submittedDossier
+                            );
+                            setReceiptCopied(true);
+                            setTimeout(() => setReceiptCopied(false), 2500);
+                          } catch {
+                            // ignore
+                          }
+                        }}
+                        className="px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider bg-alpine hover:bg-alpine/85 border border-alpine-bright text-chalk rounded-xs cursor-pointer"
+                      >
+                        {receiptCopied
+                          ? "Dossier Copied ✓"
+                          : "Copy My Buyer Dossier Receipt"}
+                      </button>
+                    )}
+                  </div>
                   <p className="text-chalk/80 text-sm leading-relaxed">
-                    Thanks, {name.trim()}. Mark has logged your criteria from{" "}
-                    {BUSINESS.address.display} and will email{" "}
+                    Thanks, {name.trim()}. Mark has logged your criteria
+                    personally in {BUSINESS.address.display}—zero auto-routing
+                    into dealership sales CRMs—and will email{" "}
                     <strong className="text-champagne">{email.trim()}</strong>{" "}
-                    when a matching verified rig or builder slot is onboarded.
+                    as matching verified rigs or builder slots match your
+                    window.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleAlertSubmit} className="space-y-4">
+                  {hasPrefillDraft && (
+                    <p
+                      role="status"
+                      className="font-mono text-xs text-signal-ink border-l-2 border-signal pl-3 py-0.5 leading-relaxed bg-chalk rounded-xs"
+                    >
+                      Sourcing dossier pre-filled — confirm your buying window,
+                      state/ZIP, and email below before sending directly to Mark.
+                    </p>
+                  )}
+
                   <div aria-hidden="true" className="hidden">
                     <label>
                       Botcheck
@@ -574,6 +680,67 @@ export default function ForSaleDirectory({
                         onChange={(e) => setBotcheck(e.target.value)}
                       />
                     </label>
+                  </div>
+
+                  {/* Buying Window & Purchase Path */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
+                        Buying Window *
+                      </span>
+                      <div className="grid grid-cols-3 gap-1.5">
+                        {(
+                          [
+                            "0-90-days",
+                            "3-6-months",
+                            "6-12-plus-months",
+                          ] as const
+                        ).map((opt) => {
+                          const active = timeline === opt;
+                          return (
+                            <button
+                              key={opt}
+                              type="button"
+                              onClick={() => setTimelineEdit(opt)}
+                              aria-pressed={active}
+                              className={`px-2 py-2 rounded-sm font-mono text-[11px] font-bold uppercase border transition-colors cursor-pointer ${
+                                active
+                                  ? "bg-basalt border-basalt text-chalk"
+                                  : "bg-chalk border-ink/20 text-ink hover:border-signal"
+                              }`}
+                            >
+                              {BUYING_TIMELINE_SHORT_LABELS[opt]}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div>
+                      <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
+                        Purchase Path *
+                      </span>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {FOR_SALE_PATH_OPTIONS.map((opt) => {
+                          const active = purchasePath === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => setPathEdit(opt.id)}
+                              aria-pressed={active}
+                              className={`px-2 py-1.5 rounded-sm font-mono text-[11px] font-bold uppercase border transition-colors cursor-pointer leading-tight ${
+                                active
+                                  ? "bg-alpine border-alpine text-chalk"
+                                  : "bg-chalk border-ink/20 text-ink hover:border-signal"
+                              }`}
+                            >
+                              {opt.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -640,8 +807,8 @@ export default function ForSaleDirectory({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <label className="block">
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                    <label className="block sm:col-span-4">
                       <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
                         Your Name *
                       </span>
@@ -650,13 +817,13 @@ export default function ForSaleDirectory({
                         required
                         maxLength={120}
                         value={name}
-                        onChange={(e) => setName(e.target.value)}
+                        onChange={(e) => setNameEdit(e.target.value)}
                         placeholder="Alex Morgan"
                         className={lightInputCls}
                       />
                     </label>
 
-                    <label className="block">
+                    <label className="block sm:col-span-5">
                       <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
                         Email Address *
                       </span>
@@ -665,22 +832,55 @@ export default function ForSaleDirectory({
                         required
                         maxLength={254}
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => setEmailEdit(e.target.value)}
                         placeholder="you@example.com"
+                        className={lightInputCls}
+                      />
+                    </label>
+
+                    <label className="block sm:col-span-3">
+                      <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
+                        State or ZIP *
+                      </span>
+                      <input
+                        type="text"
+                        required
+                        maxLength={30}
+                        value={stateOrZip}
+                        onChange={(e) => setStateZipEdit(e.target.value)}
+                        placeholder="ID / 83854"
                         className={lightInputCls}
                       />
                     </label>
                   </div>
 
+                  {phoneEligible && (
+                    <label className="block">
+                      <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-alpine mb-1.5">
+                        Phone (Optional &middot; Only if you want Mark to
+                        text/call)
+                      </span>
+                      <input
+                        type="tel"
+                        maxLength={30}
+                        value={phone}
+                        onChange={(e) => setPhoneEdit(e.target.value)}
+                        placeholder="Optional — leave blank for email-only updates"
+                        className={lightInputCls}
+                      />
+                    </label>
+                  )}
+
                   <label className="block">
                     <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
-                      Timeline or Specific Floor-Plan Notes (Optional)
+                      Quote / Listing Link, Garage Height, or Floor-Plan Notes
+                      (Optional)
                     </span>
                     <input
                       type="text"
-                      maxLength={500}
+                      maxLength={800}
                       value={notes}
-                      onChange={(e) => setNotes(e.target.value)}
+                      onChange={(e) => setNotesEdit(e.target.value)}
                       placeholder="e.g. Shopping PNW / Idaho / Utah within 60 days; prefer cassette toilet & 12-ft garage fit"
                       className={lightInputCls}
                     />
@@ -699,11 +899,11 @@ export default function ForSaleDirectory({
                       className="px-6 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover disabled:opacity-60 text-chalk rounded-sm transition-colors cursor-pointer"
                     >
                       {alertStatus === "sending"
-                        ? "Saving Alert…"
-                        : "Register Priority Buyer Alert →"}
+                        ? "Sending Buyer Dossier…"
+                        : "Send Sourcing Dossier & Priority Alert →"}
                     </button>
                     <span className="font-mono text-[11px] text-ink-muted">
-                      Never sold to lead brokers ·{" "}
+                      100% Free &middot; Zero dealer CRM spam &middot;{" "}
                       <Link
                         href="/privacy"
                         className="underline hover:text-ink"
@@ -741,9 +941,10 @@ export default function ForSaleDirectory({
                     <strong className="text-chalk">
                       High-Intent Buyer Traffic ($0 Founding Placement):
                     </strong>{" "}
-                    Reach shoppers coming straight from our 27-model comparison
-                    engine, payload calculator, and 11-question rig matcher—with
-                    zero classified listing fees or lead-broker resale.
+                    Reach shoppers coming straight from our {vans.length}-model
+                    comparison engine, payload calculator, and 11-question rig
+                    matcher—with zero classified listing fees or lead-broker
+                    resale.
                   </span>
                 </li>
                 <li className="flex gap-3">

@@ -18,6 +18,17 @@ import {
   isValidEmail,
   submitWeb3Forms,
 } from "@/lib/web3forms";
+import {
+  BUYING_TIMELINE_LABELS,
+  BUYING_TIMELINE_SHORT_LABELS,
+  formatBuyerDossierMessage,
+  isPhoneEligibleForConcierge,
+  PURCHASE_PATH_LABELS,
+  scoreBuyerReadinessTier,
+  type BuyingTimeline,
+  type PurchasePath,
+} from "@/lib/buyer-dossier";
+import { validateInquiry } from "@/lib/inquiry-validation";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import { getVerifiedTelemetry } from "@/components/SpecTelemetry";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
@@ -57,12 +68,22 @@ export default function Quiz() {
   const [selected, setSelected] = useState<string | null>(null);
 
   const [email, setEmail] = useState("");
+  const [buyerName, setBuyerName] = useState("");
+  const [stateOrZip, setStateOrZip] = useState("");
+  const [phone, setPhone] = useState("");
+  const [notes, setNotes] = useState("");
+  const [timelineOverride, setTimelineOverride] =
+    useState<BuyingTimeline | null>(null);
+  const [purchasePath, setPurchasePath] =
+    useState<PurchasePath>("new-in-stock");
   const [botcheck, setBotcheck] = useState("");
   const [alerts, setAlerts] = useState(true);
   const [subState, setSubState] = useState<
     "idle" | "sending" | "done" | "error"
   >("idle");
   const [subError, setSubError] = useState("");
+  const [submittedDossier, setSubmittedDossier] = useState("");
+  const [receiptCopied, setReceiptCopied] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
 
   const {
@@ -103,22 +124,64 @@ export default function Quiz() {
     setStep((s) => s - 1);
   }
 
+  function inferQuizTimeline(ans: Record<string, string>): BuyingTimeline {
+    if (ans["timeline"] === "now") return "0-90-days";
+    if (ans["timeline"] === "researching") return "6-12-plus-months";
+    return "3-6-months";
+  }
+
   function handleRestart() {
     setStep(0);
     setAnswers({});
     setSelected(null);
     setEmail("");
+    setBuyerName("");
+    setStateOrZip("");
+    setPhone("");
+    setNotes("");
+    setTimelineOverride(null);
+    setPurchasePath("new-in-stock");
     setBotcheck("");
     setSubState("idle");
     setSubError("");
+    setSubmittedDossier("");
+    setReceiptCopied(false);
   }
 
   async function handleSubscribe(e: React.FormEvent) {
     e.preventDefault();
+    const effectiveTimeline = timelineOverride ?? inferQuizTimeline(answers);
+    const readinessTier = scoreBuyerReadinessTier(
+      effectiveTimeline,
+      purchasePath
+    );
+    const nameRequired = readinessTier !== "Tier C (6–12m+ Radar)";
+    const phoneEligible = isPhoneEligibleForConcierge(
+      effectiveTimeline,
+      purchasePath
+    );
+
     const cleanEmail = email.trim();
+    const cleanName = buyerName.trim();
+    const cleanStateZip = stateOrZip.trim();
+
+    if (nameRequired && !cleanName) {
+      setSubState("error");
+      setSubError(
+        "Please enter your name so Mark can review your match dossier personally."
+      );
+      return;
+    }
     if (!isValidEmail(cleanEmail)) {
       setSubState("error");
       setSubError("Please enter a valid email address.");
+      return;
+    }
+    if (!cleanStateZip) {
+      setSubState("error");
+      setSubError(
+        "Please enter your State or ZIP so we can check regional builders, elevation/winter fit, and local allocation."
+      );
       return;
     }
     if (botcheck.trim() !== "") {
@@ -129,52 +192,115 @@ export default function Quiz() {
       return;
     }
 
-    setSubState("sending");
-    setSubError("");
-
     const ranked = rankVans(answers, vehicleScope);
     const winner = ranked[0]?.van;
     const runnerUp = ranked[1]?.van;
+    if (!winner || !runnerUp) return;
+
+    const winnerFull = formatVanName(winner.maker, winner.name);
+    const runnerUpFull = formatVanName(runnerUp.maker, runnerUp.name);
+    const chassisCheck = buildChassisAssessment(winner, answers, vehicleScope);
+    const powertrainCheck = buildPowertrainAssessment(winner, answers);
+    const petCheck = buildPetAssessment(winner, answers);
+    const budgetOpt = steps
+      .find((s) => s.id === "budget")
+      ?.options.find((o) => o.id === answers["budget"]);
+
+    const engineeringLines: string[] = [
+      `Vehicle Scope: ${SCOPE_OPTIONS.find((s) => s.id === vehicleScope)?.label ?? vehicleScope}`,
+      ...(chassisCheck ? [`Chassis Rule: ${chassisCheck.badge}`] : []),
+      ...(powertrainCheck ? [`Fuel & Duty Cycle: ${powertrainCheck.badge}`] : []),
+      ...(petCheck ? [`Pet Unplugged A/C Audit: ${petCheck.badge}`] : []),
+      `Compare Link: ${ORIGIN}/compare?vans=${winner.id},${runnerUp.id}`,
+      `Used Rig Radar Opt-In: ${alerts ? "Yes" : "No"}`,
+      ...steps.map((s) => {
+        const ansId = answers[s.id];
+        const opt = s.options.find((o) => o.id === ansId);
+        return `${s.id.toUpperCase()}: ${opt ? opt.label : "Not answered"}`;
+      }),
+    ];
+
+    const garageChips =
+      hasActiveBuyerProfile(savedProfile) && savedProfile
+        ? summarizeSavedProfileChips(savedProfile)
+        : [];
+
+    const dossierText = formatBuyerDossierMessage({
+      intent:
+        purchasePath === "have-quote-to-audit"
+          ? "quote-sanity-check"
+          : "vetted-fulfillment-match",
+      timeline: effectiveTimeline,
+      path: purchasePath,
+      targetModels: [
+        `#1 Match: ${winnerFull} (${winner.priceRange})`,
+        `#2 Runner-Up: ${runnerUpFull} (${runnerUp.priceRange})`,
+      ],
+      quizEngineeringProfile: engineeringLines,
+      garageProfileChips: garageChips,
+      budgetBand: budgetOpt?.label,
+      buyerName: cleanName || "Early-Research Radar Buyer",
+      buyerEmail: cleanEmail,
+      stateOrZip: cleanStateZip,
+      phone: phoneEligible ? phone.trim() : "",
+      notes: notes.trim(),
+      sourceRoute: "/find-my-van",
+      via: "direct",
+    });
+
+    const fallbackName = cleanName || "Quiz Match Radar Buyer";
+    const checked = validateInquiry({
+      name: fallbackName,
+      email: cleanEmail,
+      topic: "buyer-concierge",
+      message: dossierText,
+      website: botcheck,
+      via: "direct",
+    });
+
+    if (!checked.ok) {
+      setSubState("error");
+      setSubError(checked.error);
+      return;
+    }
+
+    setSubState("sending");
+    setSubError("");
+
     const web3Key =
       (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "").trim() || getWeb3FormsKey();
 
     try {
-      if (web3Key && winner && runnerUp) {
-        const answerSummary = steps
-          .map((s) => {
-            const ansId = answers[s.id];
-            const opt = s.options.find((o) => o.id === ansId);
-            return `${s.question}: ${opt ? `${opt.label} (${opt.sub})` : "Not answered"}`;
-          })
-          .join("\n");
-
+      if (web3Key) {
         const compareUrl = `${ORIGIN}/compare?vans=${winner.id},${runnerUp.id}`;
         const result = await submitWeb3Forms({
           accessKey: web3Key,
-          subject: `Starry Van Quiz Match${alerts ? " / Used Van Alert" : ""}: ${winner.maker} ${winner.name}`,
+          subject: `StarryVan Scorecard [${readinessTier}]: ${winnerFull}`,
+          name: fallbackName,
           email: cleanEmail,
           botcheck,
           fields: {
-            form_source: `Find My Van ${steps.length}-Question Quiz`,
-            top_match: `${winner.maker} ${winner.name} (${winner.priceRange})`,
-            runner_up: `${runnerUp.maker} ${runnerUp.name} (${runnerUp.priceRange})`,
+            form_source: `Find My Van ${steps.length}-Question Buying-Journey Scorecard`,
+            readiness_tier: readinessTier,
+            buying_window: BUYING_TIMELINE_LABELS[effectiveTimeline],
+            purchase_path: PURCHASE_PATH_LABELS[purchasePath],
+            buyer_state_zip: cleanStateZip,
+            optional_phone:
+              phoneEligible && phone.trim()
+                ? phone.trim()
+                : "Email-only (no phone requested)",
+            top_match: `${winnerFull} (${winner.priceRange})`,
+            runner_up: `${runnerUpFull} (${runnerUp.priceRange})`,
             used_class_b_van_alert: alerts
-              ? "Yes — notify me when vetted used matches become available"
-              : "No — match breakdown only",
+              ? "Yes — notify me when vetted used matches or open build slots go live"
+              : "No — dossier review only",
             comparison_link: compareUrl,
-            message: [
-              `Top Match: ${winner.maker} ${winner.name} (${ORIGIN}/models/${winner.id})`,
-              `Runner-Up: ${runnerUp.maker} ${runnerUp.name} (${ORIGIN}/models/${runnerUp.id})`,
-              `Side-by-Side Comparison: ${compareUrl}`,
-              `Used Class B Van Alert Opt-In: ${alerts ? "Yes" : "No"}`,
-              "",
-              "Buyer Quiz Answers:",
-              answerSummary,
-            ].join("\n"),
+            message: dossierText,
           },
         });
 
         if (result.ok) {
+          setSubmittedDossier(dossierText);
           setSubState("done");
         } else {
           setSubState("error");
@@ -185,19 +311,21 @@ export default function Quiz() {
         return;
       }
 
-      const res = await fetch("/api/subscribe", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: cleanEmail,
-          alerts,
-          answers,
-          matchId: winner?.id,
-          runnerUpId: runnerUp?.id,
+          name: checked.data.name,
+          email: checked.data.email,
+          topic: "buyer-concierge",
+          message: dossierText,
+          website: botcheck,
+          via: "direct",
         }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
+        setSubmittedDossier(dossierText);
         setSubState("done");
       } else {
         setSubState("error");
@@ -842,99 +970,311 @@ export default function Quiz() {
             </div>
           </div>
 
-          {/* Basalt + Signal Orange Buyer Alert Capture */}
-          <div className="mt-6 bg-basalt text-chalk border border-white/15 rounded-sm overflow-hidden shadow-xl">
-            <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
-            <div className="p-6 sm:p-7">
-              <p className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1">
-                Optional · Save Configuration &amp; Pre-Owned Alerts
-              </p>
-              <h3 className="font-display font-extrabold uppercase text-2xl text-chalk mb-2">
-                Email Your Match Breakdown + Used Rig Alert
-              </h3>
-              <p className="text-chalk/80 text-sm leading-relaxed mb-5">
-                Receive your{" "}
-                <strong className="text-chalk">
-                  {winner.name} vs. {runnerUp.name}
-                </strong>{" "}
-                spec comparison and inspection checklist—plus optional notice
-                when vetted used units or open build slots matching your specs
-                are listed.
-              </p>
-              {subState === "done" ? (
-                <p className="font-mono text-alpine-bright font-semibold text-sm">
-                  Saved ✓ Logged your {formatVanName(winner.maker, winner.name)}{" "}
-                  configuration for {email.trim()}.
-                </p>
-              ) : (
-                <form onSubmit={handleSubscribe} className="space-y-3">
-                  <div aria-hidden="true" className="hidden">
-                    <label>
-                      Botcheck
-                      <input
-                        type="text"
-                        name="botcheck"
-                        tabIndex={-1}
-                        autoComplete="off"
-                        value={botcheck}
-                        onChange={(e) => setBotcheck(e.target.value)}
-                      />
-                    </label>
-                  </div>
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <input
-                      type="email"
-                      required
-                      maxLength={254}
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      className="flex-1 px-4 py-3 rounded-sm bg-basalt-deep border border-white/20 text-chalk placeholder:text-chalk/40 text-sm focus:outline-none focus:border-signal"
-                    />
-                    <button
-                      type="submit"
-                      disabled={subState === "sending"}
-                      className="px-6 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors disabled:opacity-50 shrink-0 cursor-pointer"
-                    >
-                      {subState === "sending"
-                        ? "Saving…"
-                        : "Save Match & Alert"}
-                    </button>
-                  </div>
-                  <label className="flex items-start gap-2.5 text-chalk/75 text-xs cursor-pointer leading-relaxed">
-                    <input
-                      type="checkbox"
-                      checked={alerts}
-                      onChange={(e) => setAlerts(e.target.checked)}
-                      className="accent-signal mt-0.5"
-                    />
-                    <span>
-                      Include{" "}
-                      <strong className="text-chalk">
-                        Priority Used Rig Alerts
-                      </strong>{" "}
-                      when vetted {formatVanName(winner.maker, winner.name)} or{" "}
-                      {formatVanName(runnerUp.maker, runnerUp.name)} units match
-                      my budget.
-                    </span>
-                  </label>
-                  {subState === "error" && (
-                    <p className="text-champagne bg-basalt-deep border border-signal/60 rounded-sm p-3 text-xs leading-relaxed">
-                      {subError}{" "}
-                      <a
-                        href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent(
-                          `Starry Van Match Alert: ${winner.maker} ${winner.name}`
-                        )}`}
-                        className="underline text-chalk hover:text-champagne"
-                      >
-                        Email {BUSINESS.email}
-                      </a>
+          {/* Buying-Journey Readiness Scorecard & Logical Next Step Card */}
+          {(() => {
+            const effectiveTimeline =
+              timelineOverride ?? inferQuizTimeline(answers);
+            const readinessTier = scoreBuyerReadinessTier(
+              effectiveTimeline,
+              purchasePath
+            );
+            const isTierA = readinessTier === "Tier A (Ready 0–90d)";
+            const isTierB = readinessTier === "Tier B (3–6m)";
+            const nameRequired = !(!isTierA && !isTierB);
+            const phoneEligible = isPhoneEligibleForConcierge(
+              effectiveTimeline,
+              purchasePath
+            );
+            const quizPathOptions: { id: PurchasePath; label: string }[] = [
+              { id: "new-in-stock", label: "New Stock" },
+              { id: "custom-build-slot", label: "Custom Build Slot" },
+              { id: "vetted-pre-owned", label: "Vetted Used" },
+              { id: "have-quote-to-audit", label: "Sanity-Check a Quote" },
+            ];
+            const submitLabel = isTierA
+              ? "Send My Buyer Dossier to Mark (Free Fit & Price Sanity Check) →"
+              : isTierB
+                ? "Save Match Dossier & Check Build-Slot Lead Times →"
+                : "Email My Match Breakdown + Used Rig Radar →";
+            const inputCls =
+              "w-full px-3.5 py-2.5 rounded-sm bg-basalt-deep border border-white/20 text-chalk placeholder:text-chalk/40 text-sm focus:outline-none focus:border-signal";
+
+            return (
+              <div className="mt-6 bg-basalt text-chalk border border-white/15 rounded-sm overflow-hidden shadow-xl">
+                <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+                <div className="p-6 sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                    <p className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-alpine-bright">
+                      100% Free Buyer&apos;s-Side Concierge &middot; Zero Dealer
+                      CRM Call Centers
                     </p>
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-xs bg-alpine/30 border border-alpine-bright/50 text-alpine-bright">
+                      {readinessTier}
+                    </span>
+                  </div>
+                  <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-chalk mb-2">
+                    Your Buying-Readiness Scorecard &amp; Logical Next Step
+                  </h3>
+                  <p className="text-chalk/80 text-sm leading-relaxed mb-5">
+                    Turn your{" "}
+                    <strong className="text-chalk">
+                      {formatVanName(winner.maker, winner.name)} vs.{" "}
+                      {formatVanName(runnerUp.maker, runnerUp.name)}
+                    </strong>{" "}
+                    engineering profile into a 1-Page Buyer Dossier. Founder
+                    Mark Abplanalp reviews every ready-window dossier personally
+                    in Post Falls, ID—never auto-routing your contact info into
+                    dealership sales call centers.
+                  </p>
+
+                  {subState === "done" ? (
+                    <div className="bg-basalt-deep border border-alpine-bright/50 rounded-sm p-5 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <p className="font-mono text-alpine-bright font-semibold text-sm">
+                          Buyer Dossier Logged ({readinessTier}) ✓ Sent for{" "}
+                          {email.trim()}.
+                        </p>
+                        {submittedDossier && (
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              try {
+                                await navigator.clipboard.writeText(
+                                  submittedDossier
+                                );
+                                setReceiptCopied(true);
+                                setTimeout(
+                                  () => setReceiptCopied(false),
+                                  2500
+                                );
+                              } catch {
+                                // ignore
+                              }
+                            }}
+                            className="px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider bg-alpine hover:bg-alpine/85 border border-alpine-bright text-chalk rounded-xs cursor-pointer"
+                          >
+                            {receiptCopied
+                              ? "Dossier Copied ✓"
+                              : "Copy My Buyer Dossier Receipt"}
+                          </button>
+                        )}
+                      </div>
+                      <p className="text-xs text-chalk/80 leading-relaxed">
+                        {isTierA || isTierB
+                          ? "Mark will review your #1 & #2 matches, payload/pet profile, and regional allocation personally within 1–2 business days."
+                          : "Your match breakdown and Used Rig Radar preferences are logged—zero sales calls."}
+                      </p>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubscribe} className="space-y-4">
+                      <div aria-hidden="true" className="hidden">
+                        <label>
+                          Botcheck
+                          <input
+                            type="text"
+                            name="botcheck"
+                            tabIndex={-1}
+                            autoComplete="off"
+                            value={botcheck}
+                            onChange={(e) => setBotcheck(e.target.value)}
+                          />
+                        </label>
+                      </div>
+
+                      {/* 3-Pill Buying Window Selector */}
+                      <div>
+                        <span className="block font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne mb-2">
+                          01 // Buying Window *
+                        </span>
+                        <div className="grid grid-cols-3 gap-2">
+                          {(
+                            [
+                              "0-90-days",
+                              "3-6-months",
+                              "6-12-plus-months",
+                            ] as const
+                          ).map((opt) => {
+                            const active = effectiveTimeline === opt;
+                            return (
+                              <button
+                                key={opt}
+                                type="button"
+                                onClick={() => setTimelineOverride(opt)}
+                                aria-pressed={active}
+                                className={`px-3 py-2.5 rounded-xs font-mono text-xs font-bold uppercase border transition-colors cursor-pointer ${
+                                  active
+                                    ? "bg-champagne text-basalt-deep border-champagne"
+                                    : "bg-basalt-deep border-white/18 text-chalk/80 hover:border-champagne/60"
+                                }`}
+                              >
+                                {BUYING_TIMELINE_SHORT_LABELS[opt]}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* 4-Pill Purchase Path Selector */}
+                      <div>
+                        <span className="block font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne mb-2">
+                          02 // Purchase Path *
+                        </span>
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                          {quizPathOptions.map((opt) => {
+                            const active = purchasePath === opt.id;
+                            return (
+                              <button
+                                key={opt.id}
+                                type="button"
+                                onClick={() => setPurchasePath(opt.id)}
+                                aria-pressed={active}
+                                className={`px-2.5 py-2.5 rounded-xs font-mono text-[11px] font-bold uppercase border transition-colors cursor-pointer leading-tight ${
+                                  active
+                                    ? "bg-alpine text-chalk border-alpine-bright"
+                                    : "bg-basalt-deep border-white/18 text-chalk/80 hover:border-champagne/60"
+                                }`}
+                              >
+                                {opt.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Name, Email, State/ZIP */}
+                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                        <label className="block sm:col-span-4">
+                          <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne mb-1.5">
+                            Your Name {nameRequired ? "*" : "(Optional)"}
+                          </span>
+                          <input
+                            type="text"
+                            required={nameRequired}
+                            maxLength={100}
+                            value={buyerName}
+                            onChange={(e) => setBuyerName(e.target.value)}
+                            placeholder="Alex Morgan"
+                            className={inputCls}
+                          />
+                        </label>
+
+                        <label className="block sm:col-span-5">
+                          <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne mb-1.5">
+                            Reply Email *
+                          </span>
+                          <input
+                            type="email"
+                            required
+                            maxLength={254}
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="you@example.com"
+                            className={inputCls}
+                          />
+                        </label>
+
+                        <label className="block sm:col-span-3">
+                          <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne mb-1.5">
+                            State or ZIP *
+                          </span>
+                          <input
+                            type="text"
+                            required
+                            maxLength={30}
+                            value={stateOrZip}
+                            onChange={(e) => setStateOrZip(e.target.value)}
+                            placeholder="ID / 83854"
+                            className={inputCls}
+                          />
+                        </label>
+                      </div>
+
+                      {/* Optional Phone — ONLY for 0-90 Days or Sanity-Check a Quote */}
+                      {phoneEligible && (
+                        <label className="block">
+                          <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-alpine-bright mb-1.5">
+                            Phone (Optional &middot; Only if you want Mark to
+                            text/call)
+                          </span>
+                          <input
+                            type="tel"
+                            maxLength={30}
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="Optional — leave blank for email-only reply"
+                            className={inputCls}
+                          />
+                        </label>
+                      )}
+
+                      {/* Optional Question / Notes */}
+                      <label className="block">
+                        <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne mb-1.5">
+                          {purchasePath === "have-quote-to-audit"
+                            ? "Dealer Quote Numbers, Listing URL / VIN, or Spec Questions (Optional)"
+                            : "Garage Door Height, Trade-In, or Question for Mark (Optional)"}
+                        </span>
+                        <textarea
+                          rows={2}
+                          maxLength={1200}
+                          value={notes}
+                          onChange={(e) => setNotes(e.target.value)}
+                          placeholder={
+                            purchasePath === "have-quote-to-audit"
+                              ? "Paste dealer quote numbers, out-the-door price, or a listing URL for a free 5-point sanity check..."
+                              : "e.g. Have a 10-ft home shop door and 2 dogs—want to confirm real street price vs. custom PNW slot..."
+                          }
+                          className={inputCls}
+                        />
+                      </label>
+
+                      <label className="flex items-start gap-2.5 text-chalk/75 text-xs cursor-pointer leading-relaxed">
+                        <input
+                          type="checkbox"
+                          checked={alerts}
+                          onChange={(e) => setAlerts(e.target.checked)}
+                          className="accent-signal mt-0.5"
+                        />
+                        <span>
+                          Include{" "}
+                          <strong className="text-chalk">
+                            Priority Used Rig &amp; Build-Slot Alerts
+                          </strong>{" "}
+                          when vetted {formatVanName(winner.maker, winner.name)}{" "}
+                          or {formatVanName(runnerUp.maker, runnerUp.name)}{" "}
+                          units match my budget.
+                        </span>
+                      </label>
+
+                      <button
+                        type="submit"
+                        disabled={subState === "sending"}
+                        className="w-full px-6 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors disabled:opacity-50 cursor-pointer"
+                      >
+                        {subState === "sending"
+                          ? "Sending Dossier…"
+                          : submitLabel}
+                      </button>
+
+                      {subState === "error" && (
+                        <p className="text-champagne bg-basalt-deep border border-signal/60 rounded-sm p-3 text-xs leading-relaxed">
+                          {subError}{" "}
+                          <a
+                            href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent(
+                              `Starry Van Buyer Dossier: ${winner.maker} ${winner.name}`
+                            )}`}
+                            className="underline text-chalk hover:text-champagne"
+                          >
+                            Email {BUSINESS.email}
+                          </a>
+                        </p>
+                      )}
+                    </form>
                   )}
-                </form>
-              )}
-            </div>
-          </div>
+                </div>
+              </div>
+            );
+          })()}
 
           <div className="flex flex-wrap items-center justify-center gap-6 mt-8">
             <button

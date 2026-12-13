@@ -1,3 +1,12 @@
+import {
+  resolveBuyingTimeline,
+  resolveConciergeIntent,
+  resolvePurchasePath,
+  scoreBuyerReadinessTier,
+  type BuyingTimeline,
+  type ConciergeIntent,
+  type PurchasePath,
+} from "./buyer-dossier";
 import { BUILDERS, getBuilderBySlug } from "./builders";
 import { ORIGIN } from "./business";
 import type { InquiryTopic, ReferralChannel } from "./inquiry-validation";
@@ -14,7 +23,7 @@ import {
   rankVans,
   type VehicleScope,
 } from "./quiz";
-import { formatVanName } from "./vans";
+import { formatVanName, vans } from "./vans";
 
 export type BuilderInterestOption =
   | "Turnkey / In-Stock Availability"
@@ -61,6 +70,7 @@ const ALLOWED_CONTACT_TOPICS = new Set<InquiryTopic>([
   "used-van-alert",
   "builder-press",
   "builder-intro",
+  "buyer-concierge",
 ]);
 
 function sanitizeSingleLine(raw: string | null | undefined, maxLen: number): string {
@@ -253,8 +263,105 @@ export function parseContactPrefill(
   };
 }
 
+export interface ParsedBuyerConciergePrefill {
+  conciergeRequested: boolean;
+  modelSlug: string;
+  intent: ConciergeIntent | null;
+  timeline: BuyingTimeline | null;
+  path: PurchasePath | null;
+  stateOrZip: string;
+  name: string;
+  email: string;
+  phone: string;
+  notes: string;
+  prefilledFields: string[];
+  via: ReferralChannel;
+}
+
+export function parseBuyerConciergePrefill(
+  search: string | URLSearchParams
+): ParsedBuyerConciergePrefill {
+  const params =
+    typeof search === "string"
+      ? new URLSearchParams(search.startsWith("?") ? search.slice(1) : search)
+      : search;
+
+  const conciergeFlag = (params.get("concierge") || "").trim().toLowerCase();
+  const rawModel = sanitizeSingleLine(
+    firstParam(params, ["model", "modelSlug"]),
+    80
+  ).toLowerCase();
+  const intent = resolveConciergeIntent(
+    firstParam(params, ["intent", "conciergeIntent"])
+  );
+  const timeline = resolveBuyingTimeline(
+    firstParam(params, ["timeline", "window", "buyingWindow"])
+  );
+  const path = resolvePurchasePath(
+    firstParam(params, ["path", "purchasePath"])
+  );
+  const stateOrZip = sanitizeSingleLine(
+    firstParam(params, ["state", "zip", "stateZip", "region"]),
+    30
+  );
+  const name = sanitizeSingleLine(firstParam(params, ["name"]), 100);
+  const email = sanitizeSingleLine(firstParam(params, ["email"]), 254);
+  const phone = sanitizeSingleLine(firstParam(params, ["phone"]), 30);
+  const notes = sanitizeMultiLine(
+    firstParam(params, ["notes", "message", "quote", "summary"]),
+    2000
+  );
+
+  const prefilledFields: string[] = [];
+  if (rawModel) prefilledFields.push("modelSlug");
+  if (intent) prefilledFields.push("intent");
+  if (timeline) prefilledFields.push("timeline");
+  if (path) prefilledFields.push("path");
+  if (stateOrZip) prefilledFields.push("stateOrZip");
+  if (name) prefilledFields.push("name");
+  if (email) prefilledFields.push("email");
+  if (phone) prefilledFields.push("phone");
+  if (notes) prefilledFields.push("notes");
+
+  const viaRaw = (params.get("via") || params.get("handoff") || "")
+    .trim()
+    .toLowerCase();
+  const via: ReferralChannel =
+    viaRaw === "webmcp"
+      ? "webmcp"
+      : viaRaw === "agent" || viaRaw === "assistant"
+        ? "agent"
+        : "direct";
+
+  const conciergeRequested =
+    conciergeFlag === "1" ||
+    conciergeFlag === "true" ||
+    via !== "direct" ||
+    prefilledFields.length > 0;
+
+  return {
+    conciergeRequested,
+    modelSlug: rawModel,
+    intent,
+    timeline,
+    path,
+    stateOrZip,
+    name,
+    email,
+    phone,
+    notes,
+    prefilledFields,
+    via,
+  };
+}
+
 export interface StarryHandoffInput {
-  target: "builder-intro" | "used-van-alert" | "contact";
+  target: "buyer-concierge" | "builder-intro" | "used-van-alert" | "contact";
+  modelSlug?: string;
+  intent?: ConciergeIntent | string;
+  timeline?: BuyingTimeline | string;
+  path?: PurchasePath | string;
+  state?: string;
   builderSlug?: string;
   interest?: BuilderInterestSlug | string;
   platform?: BuilderPlatformSlug | string;
@@ -269,6 +376,98 @@ export function buildStarryHandoffUrl(
   origin: string = ORIGIN
 ) {
   const cleanOrigin = origin.replace(/\/+$/, "");
+
+  if (input.target === "buyer-concierge") {
+    const cleanModelSlug = sanitizeSingleLine(input.modelSlug, 80).toLowerCase();
+    const matchedVan = cleanModelSlug
+      ? vans.find((v) => v.id === cleanModelSlug)
+      : undefined;
+
+    const params = new URLSearchParams();
+    const prefilledFields: string[] = [];
+
+    if (matchedVan) {
+      params.set("concierge", "1");
+      prefilledFields.push("modelSlug");
+    } else if (cleanModelSlug) {
+      params.set("model", cleanModelSlug);
+    }
+
+    const resolvedIntent = resolveConciergeIntent(input.intent);
+    const resolvedTimeline = resolveBuyingTimeline(input.timeline);
+    const resolvedPath = resolvePurchasePath(input.path);
+    const cleanState = sanitizeSingleLine(input.state, 30);
+    const cleanName = sanitizeSingleLine(input.name, 100);
+    const cleanEmail = sanitizeSingleLine(input.email, 254);
+    const cleanNotes = sanitizeMultiLine(input.notes, 2000);
+
+    if (resolvedIntent) {
+      params.set("intent", resolvedIntent);
+      prefilledFields.push("intent");
+    }
+    if (resolvedTimeline) {
+      params.set("timeline", resolvedTimeline);
+      prefilledFields.push("timeline");
+    }
+    if (resolvedPath) {
+      params.set("path", resolvedPath);
+      prefilledFields.push("path");
+    }
+    if (cleanState) {
+      params.set("state", cleanState);
+      prefilledFields.push("stateOrZip");
+    }
+    if (cleanName) {
+      params.set("name", cleanName);
+      prefilledFields.push("name");
+    }
+    if (cleanEmail) {
+      params.set("email", cleanEmail);
+      prefilledFields.push("email");
+    }
+    if (cleanNotes) {
+      params.set("notes", cleanNotes);
+      prefilledFields.push("notes");
+    }
+    params.set("via", "agent");
+
+    const effectiveTimeline: BuyingTimeline = resolvedTimeline ?? "0-90-days";
+    const effectivePath: PurchasePath =
+      resolvedPath ??
+      (resolvedIntent === "quote-sanity-check"
+        ? "have-quote-to-audit"
+        : "new-in-stock");
+    const readinessTier = scoreBuyerReadinessTier(
+      effectiveTimeline,
+      effectivePath
+    );
+
+    const missingRequiredFields: string[] = [];
+    if (!cleanName) missingRequiredFields.push("name");
+    if (!cleanEmail) missingRequiredFields.push("email");
+    if (!cleanState) missingRequiredFields.push("stateOrZip");
+    if (!resolvedTimeline) missingRequiredFields.push("timeline");
+
+    return {
+      target: "buyer-concierge" as const,
+      ...(matchedVan
+        ? {
+            modelSlug: matchedVan.id,
+            modelName: formatVanName(matchedVan.maker, matchedVan.name),
+          }
+        : {}),
+      readinessTier,
+      url: matchedVan
+        ? `${cleanOrigin}/models/${matchedVan.id}?${params.toString()}#buyer-concierge`
+        : `${cleanOrigin}/for-sale?${params.toString()}#buyer-alert`,
+      prefilledFields,
+      missingRequiredFields,
+      requiresHumanSubmit: true as const,
+      expectation: matchedVan
+        ? `Opening this URL pre-fills the free, buyer's-side StarryVan Concierge Dossier on ${formatVanName(matchedVan.maker, matchedVan.name)} for human confirmation. Submitting sends your dossier directly to founder Mark Abplanalp within 1–2 business days (zero auto-routing into dealer CRM call centers).`
+        : "Opening this URL pre-fills the free, buyer's-side StarryVan Priority Sourcing & Buyer Alert Dossier on /for-sale for human confirmation. Submitting sends your criteria directly to founder Mark Abplanalp within 1–2 business days (zero dealer CRM call-center spam).",
+    };
+  }
 
   if (input.target === "builder-intro") {
     const builder =
@@ -442,7 +641,7 @@ export function matchStarryVans(
   const compareIds = ranked.map((r) => r.van.id).join(",");
 
   return {
-    evaluatedPoolCount: 27,
+    evaluatedPoolCount: vans.length,
     vehicleScope: scope,
     topMatches: ranked.map((item, index) => {
       const chassisCheck = buildChassisAssessment(item.van, answers);
@@ -527,7 +726,7 @@ export function evaluateStarryPayload(
   if (!matched) {
     return {
       ok: false as const,
-      error: `Unknown modelId "${input.modelId}". Pass one of Starry Van's 27 verified model slugs.`,
+      error: `Unknown modelId "${input.modelId}". Pass one of Starry Van's ${vans.length} verified model slugs.`,
       availableModelIds: PAYLOAD_PROFILES.map((p) => p.id),
     };
   }

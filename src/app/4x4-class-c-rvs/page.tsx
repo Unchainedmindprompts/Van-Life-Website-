@@ -12,6 +12,7 @@ import {
 import { getVerifiedTelemetry } from "@/components/SpecTelemetry";
 import { formatVanName, getVehicleWing, vans } from "@/lib/vans";
 import PageHeroBanner from "@/components/PageHeroBanner";
+import BuyerConciergeCard from "@/components/BuyerConciergeCard";
 import ShowroomRigCard from "@/components/ShowroomRigCard";
 import { ClippedScrollWindow, SideGlideShowcase } from "@/components/kinetic";
 
@@ -425,6 +426,19 @@ export default function FourByFourClassCShowroomPage() {
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* ─── Band 7: Logical Next Step Buyer's-Side Concierge ─── */}
+          <div>
+            <BuyerConciergeCard
+              comparedModels={[
+                "AWD Compact Class C (Condor / EKKO / Granite Ridge / AEONrv)",
+                "4x4 Super C & Expedition (Accolade XT / Seneca XT / Isata 5 / HILT)",
+              ]}
+              sourceRoute="/4x4-class-c-rvs"
+              defaultExpanded={true}
+              headline="Your Logical Next Step — Don't Start Over on a Dealer Sales Floor."
+            />
           </div>
         </div>
       </section>
