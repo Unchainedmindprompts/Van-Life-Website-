@@ -167,9 +167,7 @@ export default function Quiz() {
 
     if (nameRequired && !cleanName) {
       setSubState("error");
-      setSubError(
-        "Please enter your name so Mark can review your match dossier personally."
-      );
+      setSubError("Please enter your name so we can review your match request.");
       return;
     }
     if (!isValidEmail(cleanEmail)) {
@@ -970,7 +968,7 @@ export default function Quiz() {
             </div>
           </div>
 
-          {/* Buying-Journey Readiness Scorecard & Logical Next Step Card */}
+          {/* Buying-Readiness & Pricing / Availability Card */}
           {(() => {
             const effectiveTimeline =
               timelineOverride ?? inferQuizTimeline(answers);
@@ -989,13 +987,13 @@ export default function Quiz() {
               { id: "new-in-stock", label: "New Stock" },
               { id: "custom-build-slot", label: "Custom Build Slot" },
               { id: "vetted-pre-owned", label: "Vetted Used" },
-              { id: "have-quote-to-audit", label: "Sanity-Check a Quote" },
+              { id: "have-quote-to-audit", label: "Check a Quote" },
             ];
             const submitLabel = isTierA
-              ? "Send My Buyer Dossier to Mark (Free Fit & Price Sanity Check) →"
+              ? "Check Availability & Real Pricing →"
               : isTierB
-                ? "Save Match Dossier & Check Build-Slot Lead Times →"
-                : "Email My Match Breakdown + Used Rig Radar →";
+                ? "Save Match & Check Build-Slot Lead Times →"
+                : "Email My Match Breakdown + Used Rig Alerts →";
             const inputCls =
               "w-full px-3.5 py-2.5 rounded-sm bg-basalt-deep border border-white/20 text-chalk placeholder:text-chalk/40 text-sm focus:outline-none focus:border-signal";
 
@@ -1005,33 +1003,33 @@ export default function Quiz() {
                 <div className="p-6 sm:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                     <p className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-alpine-bright">
-                      100% Free Buyer&apos;s-Side Concierge &middot; Zero Dealer
-                      CRM Call Centers
+                      Free Price &amp; Availability Check &middot; Zero Dealer
+                      Spam
                     </p>
                     <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-xs bg-alpine/30 border border-alpine-bright/50 text-alpine-bright">
                       {readinessTier}
                     </span>
                   </div>
                   <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-chalk mb-2">
-                    Your Buying-Readiness Scorecard &amp; Logical Next Step
+                    Save Your Match &amp; Check Real Pricing or Build Slots
                   </h3>
                   <p className="text-chalk/80 text-sm leading-relaxed mb-5">
-                    Turn your{" "}
+                    Save your{" "}
                     <strong className="text-chalk">
                       {formatVanName(winner.maker, winner.name)} vs.{" "}
                       {formatVanName(runnerUp.maker, runnerUp.name)}
                     </strong>{" "}
-                    engineering profile into a 1-Page Buyer Dossier. Founder
-                    Mark Abplanalp reviews every ready-window dossier personally
-                    in Post Falls, ID—never auto-routing your contact info into
-                    dealership sales call centers.
+                    match breakdown&mdash;or check available regional inventory,
+                    custom build-slot lead times, and real street pricing. Your
+                    details stay with StarryVan and are never shared with
+                    dealership call lists.
                   </p>
 
                   {subState === "done" ? (
                     <div className="bg-basalt-deep border border-alpine-bright/50 rounded-sm p-5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <p className="font-mono text-alpine-bright font-semibold text-sm">
-                          Buyer Dossier Logged ({readinessTier}) ✓ Sent for{" "}
+                          Request Received ({readinessTier}) ✓ Logged for{" "}
                           {email.trim()}.
                         </p>
                         {submittedDossier && (
@@ -1061,8 +1059,8 @@ export default function Quiz() {
                       </div>
                       <p className="text-xs text-chalk/80 leading-relaxed">
                         {isTierA || isTierB
-                          ? "Mark will review your #1 & #2 matches, payload/pet profile, and regional allocation personally within 1–2 business days."
-                          : "Your match breakdown and Used Rig Radar preferences are logged—zero sales calls."}
+                          ? "Our team will review your #1 & #2 matches, payload/pet profile, and regional availability within 1–2 business days."
+                          : "Your match breakdown and Used Rig Alerts preferences are logged—zero sales calls."}
                       </p>
                     </div>
                   ) : (
@@ -1189,12 +1187,12 @@ export default function Quiz() {
                         </label>
                       </div>
 
-                      {/* Optional Phone — ONLY for 0-90 Days or Sanity-Check a Quote */}
+                      {/* Optional Phone — ONLY for 0-90 Days or Check a Quote */}
                       {phoneEligible && (
                         <label className="block">
                           <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-alpine-bright mb-1.5">
-                            Phone (Optional &middot; Only if you want Mark to
-                            text/call)
+                            Phone (Optional &middot; Only if you prefer a text
+                            or call)
                           </span>
                           <input
                             type="tel"
@@ -1212,7 +1210,7 @@ export default function Quiz() {
                         <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne mb-1.5">
                           {purchasePath === "have-quote-to-audit"
                             ? "Dealer Quote Numbers, Listing URL / VIN, or Spec Questions (Optional)"
-                            : "Garage Door Height, Trade-In, or Question for Mark (Optional)"}
+                            : "Garage Door Height, Trade-In, or Specific Question (Optional)"}
                         </span>
                         <textarea
                           rows={2}
@@ -1221,8 +1219,8 @@ export default function Quiz() {
                           onChange={(e) => setNotes(e.target.value)}
                           placeholder={
                             purchasePath === "have-quote-to-audit"
-                              ? "Paste dealer quote numbers, out-the-door price, or a listing URL for a free 5-point sanity check..."
-                              : "e.g. Have a 10-ft home shop door and 2 dogs—want to confirm real street price vs. custom PNW slot..."
+                              ? "Paste dealer quote numbers, out-the-door price, or a listing URL for a free price and spec check..."
+                              : "e.g. Have a 10-ft home shop door and 2 dogs—want to confirm real street price vs. custom build slot..."
                           }
                           className={inputCls}
                         />

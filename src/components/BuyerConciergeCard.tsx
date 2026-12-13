@@ -94,9 +94,9 @@ export default function BuyerConciergeCard({
   sourceRoute,
   defaultExpanded = true,
   defaultIntent = "vetted-fulfillment-match",
-  eyebrow = "100% Free Buyer's-Side Concierge · Zero Dealer CRM Call Centers",
-  headline = "Your Logical Next Step — Don't Start Over on a Dealer Sales Floor.",
-  subheadline = "Sit on the buyer's side of the table. Founder Mark Abplanalp (13-year Sprinter 3500 EXT Sportsmobile owner in Post Falls, ID) reviews your specs personally—whether you want a 5-point street-price & payload sanity check on a dealer quote or a warm intro to vetted no-games inventory and open build slots.",
+  eyebrow = "Free Price & Spec Check · Zero Dealer Spam",
+  headline = "Shopping This Rig? Check Real Pricing & Availability.",
+  subheadline = "Check available inventory and open build slots—or send us a dealer quote or used listing for a free, independent check on street pricing, battery capacity, and payload. Never shared with dealer call lists.",
 }: BuyerConciergeCardProps) {
   const urlSearch = useUrlSearch();
   const urlHash = useUrlHash();
@@ -170,7 +170,7 @@ export default function BuyerConciergeCard({
     return registerWebMcpTools([
       {
         name: "starryvan_fill_buyer_concierge_draft",
-        description: `Populate the visible StarryVan Buyer's-Side Concierge Dossier (${targetModels.join(" vs. ")}) as a human-reviewable draft without submitting. 100% free to the buyer; never auto-routes to dealer CRMs.`,
+        description: `Populate the visible StarryVan Price, Spec & Availability Check draft (${targetModels.join(" vs. ")}) for human review without submitting. 100% free; never shared with dealer call lists.`,
         annotations: {
           readOnlyHint: false,
           destructiveHint: false,
@@ -183,7 +183,7 @@ export default function BuyerConciergeCard({
               type: "string",
               enum: ["vetted-fulfillment-match", "quote-sanity-check"],
               description:
-                "Whether the buyer wants vetted stock / open build slots or a 5-point dealer quote / used rig sanity check.",
+                "Whether the buyer wants available stock / open build slots or an independent dealer quote / used listing price and spec check.",
             },
             timeline: {
               type: "string",
@@ -215,7 +215,7 @@ export default function BuyerConciergeCard({
             phone: {
               type: "string",
               description:
-                "Optional phone number (only used when buying window is 0-90-days or have-quote-to-audit and buyer wants a text/call).",
+                "Optional phone number (only used when buying window is 0-90-days or have-quote-to-audit and buyer prefers a text or call).",
             },
             notes: {
               type: "string",
@@ -281,7 +281,7 @@ export default function BuyerConciergeCard({
             missingRequiredFields,
             requiresHumanSubmit: true,
             message:
-              "Buyer Concierge Dossier draft is now populated on screen. Ask the buyer to review their details and click the submit button to send directly to Mark Abplanalp.",
+              "Draft is now populated on screen. Ask the buyer to review their details and click the submit button to send directly to StarryVan.",
           };
           return {
             content: [{ type: "text", text: JSON.stringify(payload, null, 2) }],
@@ -318,7 +318,7 @@ export default function BuyerConciergeCard({
 
     if (botcheck.trim() !== "") return;
     if (!name.trim()) {
-      setErrorMsg("Please enter your name so Mark knows who he is advising.");
+      setErrorMsg("Please enter your name.");
       setStatus("error");
       return;
     }
@@ -329,7 +329,7 @@ export default function BuyerConciergeCard({
     }
     if (!stateOrZip.trim()) {
       setErrorMsg(
-        "Please enter your home State or ZIP so Mark can check regional builders, taxes, and elevation/winter fit."
+        "Please enter your home State or ZIP so we can check regional availability, taxes, and elevation/winter fit."
       );
       setStatus("error");
       return;
@@ -374,12 +374,12 @@ export default function BuyerConciergeCard({
       if (web3Key) {
         const result = await submitWeb3Forms({
           accessKey: web3Key,
-          subject: `StarryVan Buyer Concierge [${readinessTier}]: ${targetModels[0]}`,
+          subject: `StarryVan Price & Availability Check [${readinessTier}]: ${targetModels[0]}`,
           name: checked.data.name,
           email: checked.data.email,
           botcheck,
           fields: {
-            inquiry_type: "StarryVan Buyer's-Side Concierge Dossier",
+            inquiry_type: "StarryVan Price, Spec & Availability Check",
             readiness_tier: readinessTier,
             concierge_intent: CONCIERGE_INTENT_LABELS[intent],
             buying_window: BUYING_TIMELINE_LABELS[timeline],
@@ -460,14 +460,14 @@ export default function BuyerConciergeCard({
       >
         <div>
           <p className="font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-alpine-bright mb-1">
-            100% Free Buyer&apos;s-Side Guidance · Zero Dealer CRM Spam
+            Free Price &amp; Spec Check &middot; Zero Dealer Spam
           </p>
           <p className="text-xs sm:text-sm text-chalk/85 leading-relaxed">
             <strong className="text-champagne font-display uppercase tracking-wide mr-1.5">
-              Ready for Your Next Step on {targetModels[0]}?
+              Comparing numbers on {targetModels[0]}?
             </strong>
-            Get a free 5-point dealer quote &amp; OCCC payload sanity check from
-            Mark—or check vetted no-games regional stock &amp; build slots.
+            Check available inventory and build slots, or send us a quote for an
+            independent price and payload check.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5 shrink-0">
@@ -479,7 +479,7 @@ export default function BuyerConciergeCard({
             }}
             className="px-4 py-3 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-champagne/45 text-champagne rounded-sm transition-colors cursor-pointer"
           >
-            Check Vetted Stock / Slots
+            Check Stock &amp; Build Slots
           </button>
           <button
             type="button"
@@ -489,7 +489,7 @@ export default function BuyerConciergeCard({
             }}
             className="px-5 py-3 text-xs font-display font-bold tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
           >
-            Free Quote Sanity Check &rarr;
+            Check a Quote &rarr;
           </button>
         </div>
       </div>
@@ -571,10 +571,10 @@ export default function BuyerConciergeCard({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-mono font-bold text-xs tracking-[0.2em] uppercase text-alpine-bright mb-1">
-                  Buyer Dossier Logged · {readinessTier} ✓
+                  Request Logged &middot; {readinessTier} ✓
                 </p>
                 <h4 className="font-display font-extrabold uppercase text-2xl text-chalk">
-                  Sent Directly to Mark Abplanalp&apos;s Inbox.
+                  Request Received &mdash; Sent Directly to StarryVan
                 </h4>
               </div>
               <button
@@ -588,15 +588,15 @@ export default function BuyerConciergeCard({
               </button>
             </div>
             <p className="text-sm text-chalk/85 leading-relaxed">
-              Zero auto-routing into dealership CRM call centers. Mark reviews
-              every buyer dossier personally in Post Falls, Idaho and will reply
-              to <strong className="text-champagne">{email.trim()}</strong>{" "}
-              within 1–2 business days with independent street-price, payload, or
-              vetted allocation feedback.
+              We never auto-route your contact info to dealership CRM call
+              lists. Our team reviews every request directly and will reply to{" "}
+              <strong className="text-champagne">{email.trim()}</strong> within
+              1&ndash;2 business days with independent street-price, payload, or
+              availability feedback.
             </p>
             <details className="bg-basalt border border-white/12 rounded-xs p-3.5">
               <summary className="cursor-pointer font-mono text-xs font-semibold uppercase tracking-wider text-champagne">
-                View 1-Page Buyer Dossier Receipt
+                View Request Summary Receipt
               </summary>
               <pre className="mt-3 font-mono text-[11px] text-chalk/80 whitespace-pre-wrap leading-relaxed overflow-x-auto">
                 {submittedDossier}
@@ -610,8 +610,8 @@ export default function BuyerConciergeCard({
                 role="status"
                 className="font-mono text-xs text-champagne border-l-2 border-signal pl-3 py-0.5 leading-relaxed"
               >
-                Buyer Dossier draft pre-filled — confirm your timeline, state,
-                and reply email below before sending to Mark.
+                Draft pre-filled &mdash; confirm your timeline, state, and reply
+                email below before sending.
               </p>
             )}
 
@@ -629,7 +629,7 @@ export default function BuyerConciergeCard({
             {/* Two Tactile Intent Tabs */}
             <div>
               <span className="block font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne mb-2">
-                01 // How Can Mark Help On Your Side of the Table?
+                01 // What Would You Like Us to Check?
               </span>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <button
@@ -643,11 +643,11 @@ export default function BuyerConciergeCard({
                   }`}
                 >
                   <span className="block font-display font-extrabold uppercase text-base sm:text-lg text-chalk mb-0.5">
-                    Check Vetted Stock / Open Build Slots
+                    Check Stock &amp; Open Build Slots
                   </span>
                   <span className="block text-xs text-chalk/75 leading-snug">
-                    Find real regional allocation or custom PNW/Western build
-                    slots without cold-calling 10 sales desks.
+                    Find available regional inventory or open custom build slots
+                    without cold-calling 10 sales desks.
                   </span>
                 </button>
 
@@ -662,11 +662,11 @@ export default function BuyerConciergeCard({
                   }`}
                 >
                   <span className="block font-display font-extrabold uppercase text-base sm:text-lg text-chalk mb-0.5">
-                    Sanity-Check a Quote or Used Rig
+                    Check a Quote or Used Listing
                   </span>
                   <span className="block text-xs text-chalk/75 leading-snug">
-                    5-point audit of dealer out-the-door pricing, lithium kWh,
-                    OCCC payload margin, and lot red flags.
+                    Independent check on out-the-door pricing, usable lithium
+                    kWh, OCCC payload margin, and lot red flags.
                   </span>
                 </button>
               </div>
@@ -780,12 +780,11 @@ export default function BuyerConciergeCard({
               </label>
             </div>
 
-            {/* Strictly Optional Phone — ONLY for 0-90 Days or Quote Sanity Check */}
+            {/* Strictly Optional Phone — ONLY for 0-90 Days or Quote Check */}
             {showOptionalPhone && (
               <label className="block">
                 <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-alpine-bright mb-1.5">
-                  Phone Number (Optional &middot; Only if you want Mark to
-                  text/call)
+                  Phone (Optional &middot; Only if you prefer a text or call)
                 </span>
                 <input
                   type="tel"
@@ -828,16 +827,16 @@ export default function BuyerConciergeCard({
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-2 border-t border-white/12">
               <div className="space-y-1">
                 <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-xs bg-alpine/30 border border-alpine-bright/50 text-alpine-bright">
-                  Readiness Profile: {readinessTier} &middot; 100% Free to Buyer
+                  Readiness Profile: {readinessTier} &middot; 100% Free
                 </span>
                 <p className="font-mono text-[11px] text-chalk/65">
-                  Routes directly to Mark Abplanalp &mdash; never auto-routed to
-                  dealership sales call centers.{" "}
+                  We never auto-route your contact info to dealership CRM call
+                  lists.{" "}
                   <Link
                     href="/privacy"
                     className="underline hover:text-champagne"
                   >
-                    Privacy Promise
+                    Privacy Policy
                   </Link>
                 </p>
               </div>
@@ -847,10 +846,10 @@ export default function BuyerConciergeCard({
                 className="px-6 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover disabled:opacity-60 text-chalk rounded-sm transition-colors shrink-0 cursor-pointer"
               >
                 {status === "sending"
-                  ? "Sending Buyer Dossier…"
+                  ? "Sending Request…"
                   : intent === "quote-sanity-check"
-                    ? "Send Quote / Rig for Free Sanity Check →"
-                    : "Send My Buyer Dossier to Mark →"}
+                    ? "Check This Quote →"
+                    : "Check Availability →"}
               </button>
             </div>
           </form>

@@ -225,7 +225,7 @@ export default function ForSaleDirectory({
         );
       } else {
         setQuoteInputEdit(
-          `${detail.shortName} listing / dealer quote to sanity-check — paste URL, asking price, or VIN`
+          `${detail.shortName} listing / dealer quote to check — paste URL, asking price, or VIN`
         );
       }
 
@@ -322,7 +322,7 @@ export default function ForSaleDirectory({
     ) {
       setAlertStatus("error");
       setAlertError(
-        "Please paste the listing URL, dealer quote amount, or seller asking price you want Mark to sanity-check."
+        "Please paste the listing URL, dealer quote amount, or seller asking price you want us to check."
       );
       return;
     }
@@ -330,7 +330,7 @@ export default function ForSaleDirectory({
     if (!stateOrZip.trim()) {
       setAlertStatus("error");
       setAlertError(
-        "Please enter your home State or ZIP so Mark can check regional inventory, taxes, and PNW/Western builder slots."
+        "Please enter your home State or ZIP so we can check regional inventory, taxes, and builder slots."
       );
       return;
     }
@@ -392,8 +392,8 @@ export default function ForSaleDirectory({
           accessKey: web3Key,
           subject: `StarryVan ${
             activeIntent === "quote-sanity-check"
-              ? "Listing / Quote Sanity Check"
-              : "Buyer Sourcing Dossier"
+              ? "Listing / Quote Check"
+              : "Rig & Build-Slot Request"
           } [${readinessTier}]: ${targetLabel}`,
           name: checked.data.name,
           email: checked.data.email,
@@ -717,28 +717,27 @@ export default function ForSaleDirectory({
                   No current listings match that exact spec combination.
                 </p>
                 <p className="text-sm text-ink-muted">
-                  Send your target specs to Mark below for first notice as
-                  matching verified rigs or builder slots go live.
+                  Send your target specs below for first notice as matching
+                  verified rigs or builder slots go live.
                 </p>
               </div>
             )}
           </>
         )}
 
-        {/* Buyer-First 2-Tab Concierge (#buyer-alert) + Buyer's-Side Promise Panel */}
+        {/* 2-Tab Rig Finder & Listing Check (#buyer-alert) + Why Shop Through StarryVan Panel */}
         <div
           id="buyer-alert"
           ref={buyerAlertRef}
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start scroll-mt-24"
         >
-          {/* Left: Clean 2-Tab Buyer's-Side Sourcing & Quote Audit Form */}
+          {/* Left: Clean 2-Tab Rig Request & Quote Check Form */}
           <div className="lg:col-span-7 bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-md">
             <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
             <div className="p-6 md:p-8">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div className="inline-flex items-center gap-2 px-3 py-1 bg-basalt text-alpine-bright font-mono text-[10px] font-semibold tracking-[0.18em] uppercase">
-                  100% Free Buyer&apos;s-Side Sourcing &amp; Quote Audit &middot;
-                  Zero Dealer CRM Spam
+                  Free Spec &amp; Price Check &middot; Zero Dealer Spam
                 </div>
                 <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-alpine/12 border border-alpine/35 text-alpine rounded-xs">
                   {readinessTier}
@@ -746,24 +745,20 @@ export default function ForSaleDirectory({
               </div>
 
               <h2 className="font-display font-extrabold uppercase text-3xl md:text-4xl text-ink leading-[0.96] mb-3">
-                Don&apos;t Buy Blind&mdash;Have Mark Source Your Rig Or
-                Sanity-Check A Listing You Found.
+                Looking for a Rig&mdash;or Checking One You Already Found?
               </h2>
               <p className="text-ink-muted text-sm leading-relaxed mb-6">
-                Sit on the buyer&apos;s side of the table. Tell founder Mark
-                Abplanalp (13-year Sprinter 3500 EXT Sportsmobile owner in Post
-                Falls, ID) what you&apos;re hunting&mdash;or paste an RVTrader,
-                Facebook Marketplace, or dealer listing for a free street-price,
-                lithium kWh, and payload sanity check.
+                Tell us what you&apos;re shopping for to match with verified
+                inventory and open build slots&mdash;or paste an RVTrader,
+                Facebook Marketplace, or dealer listing for an independent check
+                on real street pricing, battery math, and payload.
               </p>
 
               {alertStatus === "done" ? (
                 <div className="bg-basalt text-chalk border border-alpine-bright/45 rounded-sm p-6 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <p className="font-display font-extrabold uppercase text-2xl text-chalk">
-                      {activeIntent === "quote-sanity-check"
-                        ? `Listing / Quote Sanity Check Logged (${readinessTier}) ✓`
-                        : `Buyer Sourcing Dossier Logged (${readinessTier}) ✓`}
+                      Request Received &mdash; Sent Directly to StarryVan ✓
                     </p>
                     {submittedDossier && (
                       <button
@@ -788,10 +783,9 @@ export default function ForSaleDirectory({
                     )}
                   </div>
                   <p className="text-chalk/80 text-sm leading-relaxed">
-                    Thanks, {name.trim()}. Mark reviews every buyer dossier
-                    personally in {BUSINESS.address.display}&mdash;never
-                    auto-routing into dealership sales call centers&mdash;and
-                    will reply to{" "}
+                    Thanks, {name.trim()}. We never auto-route your contact info
+                    to dealership CRM call lists. Our team will review your
+                    request and reply to{" "}
                     <strong className="text-champagne">{email.trim()}</strong>{" "}
                     within 1&ndash;2 business days.
                   </p>
@@ -803,8 +797,8 @@ export default function ForSaleDirectory({
                       role="status"
                       className="font-mono text-xs text-signal-ink border-l-2 border-signal pl-3 py-1 leading-relaxed bg-chalk rounded-xs"
                     >
-                      Draft pre-filled &mdash; confirm your details below and
-                      send directly to Mark.
+                      Draft pre-filled &mdash; confirm your details below before
+                      sending.
                     </p>
                   )}
 
@@ -835,7 +829,7 @@ export default function ForSaleDirectory({
                       }`}
                     >
                       <span className="block font-display font-extrabold uppercase text-base leading-tight">
-                        01 &middot; Source a Vetted Rig or Open Build Slot
+                        01 &middot; Find a Rig or Open Build Slot
                       </span>
                       <span
                         className={`block text-xs mt-0.5 ${
@@ -844,7 +838,7 @@ export default function ForSaleDirectory({
                             : "text-ink-muted"
                         }`}
                       >
-                        Turnkey used, new allocation, or 2026&ndash;2027 custom
+                        Turnkey used, new inventory, or 2026&ndash;2027 custom
                         slot
                       </span>
                     </button>
@@ -860,7 +854,7 @@ export default function ForSaleDirectory({
                       }`}
                     >
                       <span className="block font-display font-extrabold uppercase text-base leading-tight">
-                        02 &middot; Sanity-Check a Listing or Dealer Quote
+                        02 &middot; Check a Listing or Dealer Quote
                       </span>
                       <span
                         className={`block text-xs mt-0.5 ${
@@ -869,7 +863,7 @@ export default function ForSaleDirectory({
                             : "text-ink-muted"
                         }`}
                       >
-                        Free street-price, kWh &amp; OCCC audit before you buy
+                        Free street-price, kWh &amp; OCCC check before you buy
                       </span>
                     </button>
                   </div>
@@ -1082,8 +1076,8 @@ export default function ForSaleDirectory({
                         {phoneEligible && (
                           <label className="block">
                             <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-alpine mb-1.5">
-                              Phone (Optional &middot; Only if you want Mark to
-                              text/call)
+                              Phone (Optional &middot; Only if you prefer a text
+                              or call)
                             </span>
                             <input
                               type="tel"
@@ -1127,10 +1121,10 @@ export default function ForSaleDirectory({
                       className="px-6 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover disabled:opacity-60 text-chalk rounded-sm transition-colors cursor-pointer"
                     >
                       {alertStatus === "sending"
-                        ? "Sending Buyer Dossier…"
+                        ? "Sending Request…"
                         : activeIntent === "quote-sanity-check"
-                          ? "Send Listing / Quote For Free Sanity Check →"
-                          : "Send My Buyer Sourcing Dossier to Mark →"}
+                          ? "Check This Listing →"
+                          : "Send My Rig Request →"}
                     </button>
                     <span className="font-mono text-[11px] text-ink-muted">
                       100% Free &middot; Zero dealer CRM spam &middot;{" "}
@@ -1147,20 +1141,20 @@ export default function ForSaleDirectory({
             </div>
           </div>
 
-          {/* Right: High-Trust Buyer's-Side Promise & How It Works Panel */}
+          {/* Right: Why Shop Through StarryVan Panel */}
           <div className="lg:col-span-5 bg-basalt text-chalk border border-white/15 rounded-sm overflow-hidden shadow-2xl">
             <div className="h-[3px] w-full bg-alpine-bright" aria-hidden="true" />
             <div className="p-6 md:p-8">
               <p className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-alpine-bright mb-2">
-                Buyer&apos;s-Side Promise &middot; How Mark Works
+                Independent Verification &middot; Zero Dealer Spam
               </p>
               <h3 className="font-display font-extrabold uppercase text-2xl md:text-3xl text-chalk leading-tight mb-3">
-                Why Serious Shoppers Sanity-Check Here Before Wiring A Deposit.
+                Why Shop Through StarryVan
               </h3>
               <p className="text-chalk/80 text-sm leading-relaxed mb-5">
                 A $160,000&ndash;$450,000 Class B or 4x4 Class C purchase is too
                 big to trust to passenger-car classified dropdowns or a
-                commission floor desk:
+                commission sales desk:
               </p>
 
               <ul className="space-y-4 text-sm text-chalk/85 mb-6">
@@ -1170,13 +1164,11 @@ export default function ForSaleDirectory({
                   </span>
                   <span>
                     <strong className="text-chalk">
-                      Independent Truth&mdash;Never Chained to One Lot&apos;s
-                      Aged Inventory:
+                      Independent Advice (Not Tied to One Lot):
                     </strong>{" "}
-                    Dealership salespeople get paid to move whichever units have
-                    sat on their lot the longest. Mark sits 100% on your side
-                    across all {vans.length} verified Class B, AWD Class C &amp;
-                    4x4 Super C dossiers plus 8 vetted PNW custom builders.
+                    Dealers push whatever unit has been sitting on their lot the
+                    longest. We only care that the rig actually fits your trips,
+                    payload, and budget.
                   </span>
                 </li>
                 <li className="flex gap-3">
@@ -1185,13 +1177,11 @@ export default function ForSaleDirectory({
                   </span>
                   <span>
                     <strong className="text-chalk">
-                      Real 48V kWh, OCCC Payload &amp; 10-ft/12-ft Door
-                      Verification:
+                      Real Engineering Numbers:
                     </strong>{" "}
-                    Before you fly out or sign a buyer&apos;s order, we audit
-                    usable lithium kWh (never inflated 12V amp-hours), real
-                    passenger + full-water OCCC payload margins, four-season
-                    plumbing, and shop-door clearance.
+                    We verify usable lithium kWh, wet-weight payload,
+                    garage-door clearance, and four-season plumbing against
+                    primary factory specs&mdash;not brochure fluff.
                   </span>
                 </li>
                 <li className="flex gap-3">
@@ -1200,13 +1190,10 @@ export default function ForSaleDirectory({
                   </span>
                   <span>
                     <strong className="text-chalk">
-                      Zero Dealership Call-Center Spam&mdash;Personal Review in
-                      Post Falls, ID:
+                      Zero Dealership Call-Center Spam:
                     </strong>{" "}
-                    Your dossier lands strictly in founder Mark
-                    Abplanalp&apos;s inbox (13-year Sprinter 3500 EXT
-                    Sportsmobile owner). We never auto-route your email or phone
-                    number into dealer CRM dialers.
+                    Your details stay with StarryVan and are never blasted to
+                    dealer CRM call centers.
                   </span>
                 </li>
               </ul>
@@ -1218,7 +1205,7 @@ export default function ForSaleDirectory({
                 <p className="text-xs text-chalk/80 leading-relaxed mb-2.5">
                   Benchmark the seller&apos;s asking price against our{" "}
                   {vans.length} verified factory baselines right below, then tap
-                  once to send it up here for Mark&apos;s free sanity check.
+                  once to send it up here for a free price and spec check.
                 </p>
                 <a
                   href="#spec-checker"

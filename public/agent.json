@@ -37,7 +37,7 @@
         ],
         "required_before_submit": ["name", "email", "state", "timeline"],
         "cost": "free",
-        "result": "Populates a 100% free, buyer's-side 1-Page Buyer Dossier for human confirmation—reviewed personally by founder Mark Abplanalp within 1–2 business days for 5-point dealer quote/payload sanity checks or vetted no-games stock & open build-slot matching (zero auto-routing into dealership CRM call centers)."
+        "result": "Populates a 100% free StarryVan Price, Spec & Availability Check draft for human confirmation—reviewed directly by StarryVan within 1–2 business days for independent dealer quote/payload checks or available stock & open build-slot matching (never auto-routed to dealership CRM call centers)."
       },
       "builder_intro": {
         "url_template": "https://starryvan.com/builders/{builderSlug}?interest={interest}&platform={platform}&name={name}&email={email}&notes={notes}&via=agent#builder-intro",
@@ -59,7 +59,7 @@
           "truck-or-undecided"
         ],
         "required_before_submit": ["name", "email"],
-        "result": "Requests personal review and a warm PNW builder or inventory introduction from founder Mark Abplanalp within 1–2 business days."
+        "result": "Requests direct review and a PNW builder or inventory introduction through StarryVan within 1–2 business days."
       },
       "used_van_alert_or_contact": {
         "url_template": "https://starryvan.com/contact?topic={topic}&name={name}&email={email}&message={notes}&via=agent",
@@ -73,7 +73,7 @@
           "builder-press"
         ],
         "required_before_submit": ["name", "email", "message"],
-        "result": "Sends inquiry or Used Class B Van Alert preferences to Mark Abplanalp for personal human follow-up."
+        "result": "Sends inquiry or Used Class B Van Alert preferences to StarryVan for direct human follow-up."
       },
       "garage_pin_item_or_url": {
         "url_template": "https://starryvan.com/garage?q={productOrModelQuery}&add_url={externalUrl}&title={title}&cat={category}&note={notes}&via=agent",
@@ -109,8 +109,8 @@
   },
   "capabilities": [
     {
-      "name": "Free Buyer's-Side Concierge & 5-Point Quote / Payload Sanity Check",
-      "description": "100% free, dealer-independent buyer's-side concierge across all 33 verified model dossiers (/models/[slug]#buyer-concierge), /compare, /4x4-class-c-rvs, /find-my-van, and /for-sale#buyer-alert. Founder Mark Abplanalp (13-year Sprinter 3500 EXT Sportsmobile owner) personally reviews dealer quotes, real street-price bands, OCCC wet-weight payload margins, and regional build-slot/inventory availability—with zero auto-routing into dealership CRM call centers.",
+      "name": "Free Price, Spec & Availability Check",
+      "description": "100% free, dealer-independent price, spec, and availability check across all 33 verified model dossiers (/models/[slug]#buyer-concierge), /compare, /4x4-class-c-rvs, /find-my-van, and /for-sale#buyer-alert. StarryVan checks dealer quotes, real street-price bands, OCCC wet-weight payload margins, and regional build-slot/inventory availability—with zero auto-routing into dealership CRM call centers.",
       "url": "https://starryvan.com/for-sale#buyer-alert",
       "type": "concierge",
       "cost": "free"
@@ -190,7 +190,7 @@
     },
     {
       "name": "Submit Editorial Inquiry or Spec Update",
-      "description": "Send a Class B buying question, comparison request, Used Van Alert request, or manufacturer spec update to founder Mark Abplanalp. Initiates personal human email follow-up; requires explicit user consent before an AI agent submits.",
+      "description": "Send a Class B or 4x4 buying question, comparison request, Used Van Alert request, or manufacturer spec update to StarryVan. Initiates direct human email follow-up; requires explicit user consent before an AI agent submits.",
       "url": "https://starryvan.com/contact",
       "execution_url": "https://starryvan.com/api/contact",
       "required_fields": ["name", "email", "message"],

@@ -153,20 +153,14 @@ export default function ForSalePage() {
       />
 
       <PageHeroBanner
-        breadcrumbLabel="For Sale & Buyer Sourcing"
-        eyebrow="01 // 100% Free Buyer's-Side Sourcing & Quote Sanity Check"
-        title="Source A Vetted Rig Or Sanity-Check Any Listing—By Real Specs."
+        breadcrumbLabel="For Sale & Listing Checks"
+        eyebrow="01 // Verified Inventory, Build Slots & Listing Checks"
+        title="Find the Right Rig—Or Check the Numbers Before You Buy."
         subtitle={
           <p>
-            Sit on the buyer&apos;s side of the table. Have founder Mark
-            Abplanalp help you source a verified Class B, AWD Class C, or open
-            custom-builder slot—or benchmark any RVTrader / Facebook Marketplace
-            listing across{" "}
-            <strong className="text-chalk">
-              normalized lithium kWh, OCCC payload, garage-door clearance,
-              fresh/gray/toilet split, 4-season plumbing, and real street price
-            </strong>
-            .
+            Compare real lithium kWh, roof height, payload, and four-season
+            plumbing&mdash;or send us any listing or dealer quote for a free,
+            independent price and spec check.
           </p>
         }
         imageSrc="/images/heroes/sprinter-desert-mtb-hero.webp"
@@ -180,13 +174,13 @@ export default function ForSalePage() {
             href="#buyer-alert"
             className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg shadow-black/40"
           >
-            Have Mark Source or Sanity-Check a Rig &darr;
+            Find a Rig or Check a Quote &darr;
           </a>
           <a
             href="#spec-checker"
             className="px-5 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep/80 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm transition-colors backdrop-blur-xs"
           >
-            Benchmark a FB / RVTrader Van &darr;
+            Benchmark a Used Listing &darr;
           </a>
         </div>
       </PageHeroBanner>

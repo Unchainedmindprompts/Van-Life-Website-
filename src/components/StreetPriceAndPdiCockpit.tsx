@@ -176,7 +176,7 @@ export default function StreetPriceAndPdiCockpit({
             </div>
           </div>
 
-          {/* Inline Buyer's-Side Concierge Dossier & Quote Sanity Check */}
+          {/* Inline Price, Spec & Availability Check */}
           <BuyerConciergeCard
             modelSlug={intel.modelId}
             modelDisplayName={intel.displayName}
@@ -185,7 +185,7 @@ export default function StreetPriceAndPdiCockpit({
             sourceRoute={`/models/${intel.modelId}`}
             defaultExpanded={false}
             defaultIntent="quote-sanity-check"
-            headline={`Your Logical Next Step on the ${intel.displayName}.`}
+            headline={`Shopping the ${intel.displayName}? Check Real Pricing & Availability.`}
           />
         </div>
       </div>

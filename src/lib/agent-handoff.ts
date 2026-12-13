@@ -464,8 +464,8 @@ export function buildStarryHandoffUrl(
       missingRequiredFields,
       requiresHumanSubmit: true as const,
       expectation: matchedVan
-        ? `Opening this URL pre-fills the free, buyer's-side StarryVan Concierge Dossier on ${formatVanName(matchedVan.maker, matchedVan.name)} for human confirmation. Submitting sends your dossier directly to founder Mark Abplanalp within 1–2 business days (zero auto-routing into dealer CRM call centers).`
-        : "Opening this URL pre-fills the free, buyer's-side StarryVan Priority Sourcing & Buyer Alert Dossier on /for-sale for human confirmation. Submitting sends your criteria directly to founder Mark Abplanalp within 1–2 business days (zero dealer CRM call-center spam).",
+        ? `Opening this URL pre-fills the free StarryVan Price, Spec & Availability Check on ${formatVanName(matchedVan.maker, matchedVan.name)} for human confirmation. Submitting sends your request directly to StarryVan for review within 1–2 business days (never auto-routed to dealership CRM call lists).`
+        : "Opening this URL pre-fills the free StarryVan Rig Finder & Listing Check on /for-sale for human confirmation. Submitting sends your criteria directly to StarryVan within 1–2 business days (zero dealer CRM call-center spam).",
     };
   }
 
@@ -529,7 +529,7 @@ export function buildStarryHandoffUrl(
       prefilledFields,
       missingRequiredFields,
       requiresHumanSubmit: true as const,
-      expectation: `Opening this URL pre-fills the ${builder.name} (${builder.cityDisplay}) introduction request on Starry Van for human confirmation. Submitting initiates personal review by founder Mark Abplanalp within 1–2 business days (zero automated dealer lead spam).`,
+      expectation: `Opening this URL pre-fills the ${builder.name} (${builder.cityDisplay}) introduction request on StarryVan for human confirmation. Submitting initiates direct review by StarryVan within 1–2 business days (zero automated dealer lead spam).`,
     };
   }
 
@@ -576,7 +576,7 @@ export function buildStarryHandoffUrl(
     missingRequiredFields,
     requiresHumanSubmit: true as const,
     expectation:
-      "Opening this URL pre-fills the Starry Van contact / buyer-alert form for human review. Submitting requests personal email follow-up from Mark Abplanalp within 1–2 business days.",
+      "Opening this URL pre-fills the StarryVan contact / buyer-alert form for human review. Submitting requests direct email follow-up from StarryVan within 1–2 business days.",
   };
 }
 

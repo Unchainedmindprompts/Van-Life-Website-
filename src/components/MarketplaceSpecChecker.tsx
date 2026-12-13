@@ -295,9 +295,9 @@ export default function MarketplaceSpecChecker() {
     }
   }
 
-  const sanityCheckCtaLabel = `Have Mark Sanity-Check This ${
+  const sanityCheckCtaLabel = `Get a Free Price & Spec Check on This ${
     parsedAsking ? `$${parsedAsking.toLocaleString("en-US")} ` : ""
-  }${current.shortName} (Free) ↓`;
+  }${current.shortName} ↓`;
 
   const specTiles: {
     icon: SpecIconKind;

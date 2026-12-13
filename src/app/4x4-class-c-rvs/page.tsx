@@ -428,7 +428,7 @@ export default function FourByFourClassCShowroomPage() {
             </div>
           </div>
 
-          {/* ─── Band 7: Logical Next Step Buyer's-Side Concierge ─── */}
+          {/* ─── Band 7: Free Price, Spec & Availability Check ─── */}
           <div>
             <BuyerConciergeCard
               comparedModels={[
@@ -437,7 +437,7 @@ export default function FourByFourClassCShowroomPage() {
               ]}
               sourceRoute="/4x4-class-c-rvs"
               defaultExpanded={true}
-              headline="Your Logical Next Step — Don't Start Over on a Dealer Sales Floor."
+              headline="Shopping This Segment? Check Real Pricing & Availability."
             />
           </div>
         </div>

@@ -150,7 +150,7 @@ function nextStepFooter(): string {
     "---",
     "",
     "## Next Steps & Agent Discovery",
-    `- **100% Free Buyer's-Side Concierge & Quote Sanity Check (Human-Confirmed Handoff):** \`${ORIGIN}/models/{modelSlug}?concierge=1&intent={vetted-fulfillment-match|quote-sanity-check}&timeline={0-90-days|3-6-months|6-12-plus-months}&path={new-in-stock|custom-build-slot|vetted-pre-owned|have-quote-to-audit}&state={stateOrZip}&via=agent#buyer-concierge\` (or [${ORIGIN}/for-sale#buyer-alert](${ORIGIN}/for-sale#buyer-alert) — zero auto-routing to dealership CRM call centers; WebMCP tool: \`starryvan_fill_buyer_concierge_draft\`)`,
+    `- **Free Price, Spec & Availability Check (Human-Confirmed Handoff):** \`${ORIGIN}/models/{modelSlug}?concierge=1&intent={vetted-fulfillment-match|quote-sanity-check}&timeline={0-90-days|3-6-months|6-12-plus-months}&path={new-in-stock|custom-build-slot|vetted-pre-owned|have-quote-to-audit}&state={stateOrZip}&via=agent#buyer-concierge\` (or [${ORIGIN}/for-sale#buyer-alert](${ORIGIN}/for-sale#buyer-alert) — never auto-routed to dealership CRM call lists; WebMCP tool: \`starryvan_fill_buyer_concierge_draft\`)`,
     `- **4x4 Class C & Super C Showroom:** [${ORIGIN}/4x4-class-c-rvs](${ORIGIN}/4x4-class-c-rvs)`,
     `- **Verified Class B Vans For Sale & Spec Checker:** [${ORIGIN}/for-sale](${ORIGIN}/for-sale)`,
     `- **Pacific Northwest Custom Van Builders & Outfitters:** [${ORIGIN}/builders](${ORIGIN}/builders)`,
@@ -661,9 +661,9 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
             "## Honest Trade-Offs",
             ...van.considerations.map((c) => `- ${c}`),
             "",
-            `## Free Buyer's-Side Concierge & Quote Sanity Check (${displayName})`,
+            `## Free Price, Spec & Availability Check (${displayName})`,
             `- **1-Click Prefilled Human Handoff URL (\`requiresHumanSubmit: true\`):** \`${ORIGIN}/models/${slug}?concierge=1&intent={vetted-fulfillment-match|quote-sanity-check}&timeline={0-90-days|3-6-months|6-12-plus-months}&path={new-in-stock|custom-build-slot|vetted-pre-owned|have-quote-to-audit}&state={stateOrZip}&via=agent#buyer-concierge\``,
-            `- **Independent Buyer Promise:** 100% free buyer's-side review by founder ${BUSINESS.founder.name} (${BUSINESS.address.display})—zero auto-routing into dealership CRM call centers.`,
+            `- **Independent Verification:** 100% free, independent review by StarryVan—never auto-routed to dealership CRM call centers.`,
             "",
             "## Frequently Asked Questions",
             ...content.faqs.flatMap((f) => [
@@ -739,10 +739,10 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
             "",
           ]
         : [
-            "## Free Buyer's-Side Sourcing & Listing / Quote Sanity-Check Concierge",
-            `Active on-site partner listings currently online: **0** (StarryVan never publishes fake placeholder vehicles). Shoppers use \`/for-sale\` to sit 100% on the buyer's side of the table with founder ${BUSINESS.founder.name} (${BUSINESS.address.display}):`,
-            `- **Tab 01 — Source a Vetted Rig or Open Build Slot:** [${ORIGIN}/for-sale#buyer-alert](${ORIGIN}/for-sale#buyer-alert) (\`Turnkey Used\`, \`New In-Stock\`, or \`Open Builder Slot\`)`,
-            `- **Tab 02 — Free Listing / Dealer Quote Sanity Check (Tier A Priority):** \`${ORIGIN}/for-sale?model={modelSlug}&intent=quote-sanity-check&timeline=0-90-days&path=have-quote-to-audit&state={stateOrZip}&notes={listingUrlOrQuote}&via=agent#buyer-alert\` (zero auto-routing into dealership CRM call centers)`,
+            "## Free Rig Sourcing & Listing / Quote Check",
+            "Active on-site partner listings currently online: **0** (StarryVan never publishes fake placeholder vehicles). Shoppers use `/for-sale` to match with verified inventory and open build slots or check any listing/dealer quote before buying:",
+            `- **Tab 01 — Find a Rig or Open Build Slot:** [${ORIGIN}/for-sale#buyer-alert](${ORIGIN}/for-sale#buyer-alert) (\`Turnkey Used\`, \`New In-Stock\`, or \`Open Builder Slot\`)`,
+            `- **Tab 02 — Check a Listing or Dealer Quote (Tier A Priority):** \`${ORIGIN}/for-sale?model={modelSlug}&intent=quote-sanity-check&timeline=0-90-days&path=have-quote-to-audit&state={stateOrZip}&notes={listingUrlOrQuote}&via=agent#buyer-alert\` (never auto-routed to dealership CRM call centers)`,
             `- **Sellers & Custom Builders:** [${ORIGIN}/sell](${ORIGIN}/sell)`,
             "",
           ];

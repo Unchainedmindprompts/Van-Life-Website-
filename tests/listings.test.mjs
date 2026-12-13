@@ -180,14 +180,11 @@ test("Markdown mirrors for /for-sale and /sell return 200 valid Markdown and /v/
   const demoForSale = renderMarkdownForPath("/for-sale/demo");
   assert.equal(demoForSale.status, 404);
 
-  // /for-sale.md reflects 2-tab Buyer's-Side Sourcing & Listing / Quote Sanity-Check parity
+  // /for-sale.md reflects 2-tab Rig Sourcing & Listing / Quote Check parity
   const forSaleMd = renderMarkdownForPath("/for-sale.md");
-  assert.match(
-    forSaleMd.body,
-    /Free Buyer's-Side Sourcing & Listing \/ Quote Sanity-Check Concierge/
-  );
-  assert.match(forSaleMd.body, /Tab 01 — Source a Vetted Rig or Open Build Slot/);
-  assert.match(forSaleMd.body, /Tab 02 — Free Listing \/ Dealer Quote Sanity Check/);
+  assert.match(forSaleMd.body, /Free Rig Sourcing & Listing \/ Quote Check/);
+  assert.match(forSaleMd.body, /Tab 01 — Find a Rig or Open Build Slot/);
+  assert.match(forSaleMd.body, /Tab 02 — Check a Listing or Dealer Quote/);
   assert.match(forSaleMd.body, /intent=quote-sanity-check/);
   assert.match(forSaleMd.body, /#buyer-alert/);
   assert.match(forSaleMd.body, /#spec-checker/);

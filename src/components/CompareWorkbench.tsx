@@ -1798,7 +1798,7 @@ function RvPaymentAndUpfitCard({
           specific VIN before financing.
         </p>
 
-        {/* Logical Next Step — Inline Buyer's-Side Concierge Card */}
+        {/* Inline Price, Spec & Availability Check */}
         <div className="mt-10">
           <BuyerConciergeCard
             comparedModels={profiles.map((p) =>
@@ -1806,7 +1806,7 @@ function RvPaymentAndUpfitCard({
             )}
             sourceRoute="/compare"
             defaultExpanded={true}
-            headline="Your Logical Next Step — Don't Start Over on a Dealer Sales Floor."
+            headline="Shopping These Rigs? Check Real Pricing & Availability."
           />
         </div>
       </div>

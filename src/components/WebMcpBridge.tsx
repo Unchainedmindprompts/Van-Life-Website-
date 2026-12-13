@@ -263,7 +263,7 @@ export default function WebMcpBridge() {
       },
       {
         name: "starryvan_build_handoff_url",
-        description: `Build a 1-click pre-filled human-reviewable URL for Starry Van's 100% free Buyer's-Side Concierge Dossier & 5-Point Quote/Payload Sanity Check (/models/[slug]#buyer-concierge or /for-sale#buyer-alert across ${vans.length} verified rigs), any of 8 verified PNW custom builders (/builders/[slug]), or Used Van Alerts & editorial questions (/contact). Never submits without human confirmation and never auto-routes to dealership CRM call centers.`,
+        description: `Build a 1-click pre-filled human-reviewable URL for StarryVan's free Price, Spec & Availability Check (/models/[slug]#buyer-concierge or /for-sale#buyer-alert across ${vans.length} verified rigs), any of 8 verified PNW custom builders (/builders/[slug]), or Used Van Alerts & editorial questions (/contact). Never submits without human confirmation and never auto-routes to dealership CRM call centers.`,
         annotations: {
           readOnlyHint: true,
           destructiveHint: false,
@@ -291,7 +291,7 @@ export default function WebMcpBridge() {
               type: "string",
               enum: ["vetted-fulfillment-match", "quote-sanity-check"],
               description:
-                "Buyer's-side concierge goal when target is buyer-concierge.",
+                "Request goal when target is buyer-concierge.",
             },
             timeline: {
               type: "string",

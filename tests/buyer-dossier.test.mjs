@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import {
   formatBuyerDossierMessage,
   isPhoneEligibleForConcierge,
@@ -76,7 +78,7 @@ test("formatBuyerDossierMessage produces deterministic 1-Page Buyer Dossier pass
   assert.match(dossier, /Readiness Tier: Tier A \(Ready 0–90d\)/);
   assert.match(
     dossier,
-    /Concierge Intent: 5-Point Quote, Street-Price & Payload Sanity Check/
+    /Concierge Intent: Independent Quote, Street-Price & Payload Check/
   );
   assert.match(dossier, /Target Models: Entegra Coach Condor 22T/);
   assert.match(dossier, /Configured Street-Price Band: \$186,000–\$198,000/);
@@ -200,4 +202,34 @@ test("buildStarryHandoffUrl and parseBuyerConciergePrefill round-trip model and 
     ),
     "Tier A (Ready 0–90d)"
   );
+});
+
+test("conversion UI, concierge forms, and discovery files contain zero founder bio clichés or banned sales phrases", () => {
+  const root = process.cwd();
+  const auditedFiles = [
+    "src/components/BuyerConciergeCard.tsx",
+    "src/components/ForSaleDirectory.tsx",
+    "src/components/MarketplaceSpecChecker.tsx",
+    "src/components/quiz/Quiz.tsx",
+    "src/components/StreetPriceAndPdiCockpit.tsx",
+    "src/components/CompareWorkbench.tsx",
+    "src/app/for-sale/page.tsx",
+    "src/app/4x4-class-c-rvs/page.tsx",
+    "src/lib/buyer-dossier.ts",
+    "src/lib/agent-handoff.ts",
+    "public/agent.json",
+  ];
+
+  const bannedRe =
+    /buyer's[- ]side|buyer&apos;s[- ]side|13-year Sprinter|Sportsmobile owner|Founder Mark Abplanalp|Have Mark|Send to Mark|How Mark Works|Mark reviews|Only if you want Mark to|no-games|5-point|Your Logical Next Step/i;
+
+  for (const rel of auditedFiles) {
+    const content = fs.readFileSync(path.join(root, rel), "utf8");
+    const match = content.match(bannedRe);
+    assert.equal(
+      match,
+      null,
+      `Found banned phrase "${match?.[0] ?? ""}" in ${rel}`
+    );
+  }
 });

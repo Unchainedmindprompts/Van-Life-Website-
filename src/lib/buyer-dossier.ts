@@ -49,8 +49,9 @@ export const PURCHASE_PATH_SHORT_LABELS: Record<PurchasePath, string> = {
 
 export const CONCIERGE_INTENT_LABELS: Record<ConciergeIntent, string> = {
   "vetted-fulfillment-match":
-    "Match With Vetted No-Games Dealer / Open Build Slot",
-  "quote-sanity-check": "5-Point Quote, Street-Price & Payload Sanity Check",
+    "Check Available Inventory & Open Build Slots",
+  "quote-sanity-check":
+    "Independent Quote, Street-Price & Payload Check",
 };
 
 export function resolveBuyingTimeline(
@@ -265,7 +266,7 @@ export function formatBuyerDossierMessage(input: BuyerDossierInput): string {
   const cleanedNotes = cleanNotes(input.notes, 1400);
 
   const lines: string[] = [
-    "STARRYVAN 1-PAGE BUYER DOSSIER (100% FREE · BUYER-SIDE · ZERO DEALER CRM SPAM)",
+    "STARRYVAN 1-PAGE BUYER DOSSIER (100% FREE · INDEPENDENT · ZERO DEALER CRM SPAM)",
     "──────────────────────────────────────────────────────────────────────────────",
     `Readiness Tier: ${tier}`,
     `Concierge Intent: ${CONCIERGE_INTENT_LABELS[resolvedIntent]}`,

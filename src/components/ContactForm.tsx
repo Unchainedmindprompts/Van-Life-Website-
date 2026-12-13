@@ -14,7 +14,7 @@ import { registerWebMcpTools, useUrlSearch } from "@/components/WebMcpBridge";
 const TOPICS: { value: InquiryTopic; label: string }[] = [
   {
     value: "buyer-concierge",
-    label: "Free Buyer's-Side Concierge / Quote Sanity Check",
+    label: "Free Price, Spec & Availability Check",
   },
   { value: "general", label: "Class B / 4x4 Buying Question" },
   { value: "comparison-request", label: "Request a New Model Comparison" },
