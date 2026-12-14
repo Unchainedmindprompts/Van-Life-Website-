@@ -5,7 +5,8 @@ import {
   VEHICLE_WING_LABELS,
   type VanModel,
 } from "./vans";
-import { getModelPage, MODEL_PAGE_SLUGS, type FactAttribute } from "./model-pages";
+import { formatLedgerAttr } from "./fact-ledgers";
+import { getModelPage, MODEL_PAGE_SLUGS } from "./model-pages";
 
 export interface CompareSpecValue {
   text: string;
@@ -189,30 +190,6 @@ export const COMPARE_PRESETS: ComparePreset[] = [
     vans: ["grech-terreno", "airstream-interstate-24glx", "coachmen-galleria"],
   },
 ];
-
-function formatLedgerAttr(attr?: FactAttribute): string | undefined {
-  if (!attr) return undefined;
-  if (attr.status === "not-published") return undefined;
-  if (typeof attr.value === "number") {
-    const num = attr.value.toLocaleString("en-US");
-    return attr.unit ? `${num} ${attr.unit}` : num;
-  }
-  const str = String(attr.value).trim();
-  // Avoid duplicating unit if already embedded in string (e.g. "3,000W ... boost" with unit: "W")
-  if (attr.unit && attr.unit !== "USD") {
-    const u = attr.unit.trim();
-    const alreadyEndsWith = str.toLowerCase().endsWith(u.toLowerCase());
-    const embeddedUnit =
-      (u === "W" && /\d[\d,]*\s*W\b/i.test(str)) ||
-      (u === "gal" && /\d[\d.]*\s*gal\b/i.test(str)) ||
-      (u === "lbs" && /\d[\d,]*\s*lbs?\b/i.test(str)) ||
-      (u === "kWh" && /\d[\d.]*\s*kWh\b/i.test(str));
-    if (!alreadyEndsWith && !embeddedUnit) {
-      return `${str} ${u}`;
-    }
-  }
-  return str;
-}
 
 function notPublished(maker: string, hint?: string): CompareSpecValue {
   return {

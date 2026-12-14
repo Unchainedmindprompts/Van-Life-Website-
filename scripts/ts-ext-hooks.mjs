@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -19,7 +19,7 @@ export async function resolve(specifier, context, nextResolve) {
       join(REPO_ROOT, "src", `${sub}.tsx`),
     ];
     for (const c of candidates) {
-      if (existsSync(c)) {
+      if (existsSync(c) && statSync(c).isFile()) {
         return { url: pathToFileURL(c).href, shortCircuit: true };
       }
     }
@@ -32,7 +32,8 @@ export async function resolve(specifier, context, nextResolve) {
     !specifier.endsWith(".json")
   ) {
     const ts = new URL(`${specifier}.ts`, context.parentURL);
-    if (existsSync(fileURLToPath(ts))) {
+    const tsPath = fileURLToPath(ts);
+    if (existsSync(tsPath) && statSync(tsPath).isFile()) {
       return { url: ts.href, shortCircuit: true };
     }
   }

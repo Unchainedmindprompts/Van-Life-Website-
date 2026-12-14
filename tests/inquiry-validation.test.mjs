@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  extractProblemError,
   toStarryProblemJson,
   validateInquiry,
 } from "../src/lib/inquiry-validation.ts";
@@ -145,5 +146,26 @@ test("accepts builder-intro topic, normalizes legacy Builder Intro prefixes, and
     assert.equal(problem.error, badEmail.error);
     assert.equal(problem.field, "email");
     assert.match(problem.type, /^https:\/\/starryvan\.com\/problems\//);
+    assert.equal(extractProblemError(problem, "fallback"), badEmail.error);
   }
+
+  for (const topic of ["listing-submission", "listing-inquiry"]) {
+    const res = validateInquiry({
+      name: "Chris Anderson",
+      email: "chris@example.com",
+      topic,
+      message: "Submitting or inquiring about a verified StarryVan 30-point listing.",
+    });
+    assert.equal(res.ok, true);
+    if (res.ok) {
+      assert.equal(res.data.topic, topic);
+    }
+  }
+
+  assert.equal(
+    extractProblemError({ detail: "RFC 9457 detail message" }, "fallback"),
+    "RFC 9457 detail message"
+  );
+  assert.equal(extractProblemError({}, "fallback"), "fallback");
+  assert.equal(extractProblemError(null, "fallback"), "fallback");
 });

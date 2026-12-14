@@ -209,6 +209,10 @@ test("conversion UI, concierge forms, and discovery files contain zero founder b
   const auditedFiles = [
     "src/components/BuyerConciergeCard.tsx",
     "src/components/ForSaleDirectory.tsx",
+    "src/components/ContactForm.tsx",
+    "src/components/BuilderInquiryForm.tsx",
+    "src/components/SellVanForm.tsx",
+    "src/components/ListingToolkitAndInquiry.tsx",
     "src/components/MarketplaceSpecChecker.tsx",
     "src/components/quiz/Quiz.tsx",
     "src/components/StreetPriceAndPdiCockpit.tsx",
@@ -221,7 +225,7 @@ test("conversion UI, concierge forms, and discovery files contain zero founder b
   ];
 
   const bannedRe =
-    /buyer's[- ]side|buyer&apos;s[- ]side|13-year Sprinter|Sportsmobile owner|Founder Mark Abplanalp|Have Mark|Send to Mark|How Mark Works|Mark reviews|Only if you want Mark to|no-games|5-point|Your Logical Next Step/i;
+    /buyer's[- ]side|buyer&apos;s[- ]side|13-year Sprinter|Sportsmobile owner|Founder Mark Abplanalp|Reviewed personally by Mark|Have Mark|Send to Mark|Send Mark a Note|Tell Mark|Mark reads|How Mark Works|Mark reviews|Only if you want Mark to|no-games|5-point|Your Logical Next Step/i;
 
   for (const rel of auditedFiles) {
     const content = fs.readFileSync(path.join(root, rel), "utf8");

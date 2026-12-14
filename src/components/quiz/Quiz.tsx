@@ -14,11 +14,6 @@ import {
 import { formatVanName, vans, VEHICLE_TYPE_LABELS } from "@/lib/vans";
 import { BUSINESS, ORIGIN } from "@/lib/business";
 import {
-  getWeb3FormsKey,
-  isValidEmail,
-  submitWeb3Forms,
-} from "@/lib/web3forms";
-import {
   BUYING_TIMELINE_LABELS,
   BUYING_TIMELINE_SHORT_LABELS,
   formatBuyerDossierMessage,
@@ -28,7 +23,7 @@ import {
   type BuyingTimeline,
   type PurchasePath,
 } from "@/lib/buyer-dossier";
-import { validateInquiry } from "@/lib/inquiry-validation";
+import { useStarryInquirySubmit } from "@/lib/use-starry-inquiry";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import { getVerifiedTelemetry } from "@/components/SpecTelemetry";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
@@ -78,10 +73,13 @@ export default function Quiz() {
     useState<PurchasePath>("new-in-stock");
   const [botcheck, setBotcheck] = useState("");
   const [alerts, setAlerts] = useState(true);
-  const [subState, setSubState] = useState<
-    "idle" | "sending" | "done" | "error"
-  >("idle");
-  const [subError, setSubError] = useState("");
+  const {
+    status: subState,
+    errorMessage: subError,
+    reset: resetSub,
+    fail: failSub,
+    submit: submitSub,
+  } = useStarryInquirySubmit();
   const [submittedDossier, setSubmittedDossier] = useState("");
   const [receiptCopied, setReceiptCopied] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
@@ -142,8 +140,7 @@ export default function Quiz() {
     setTimelineOverride(null);
     setPurchasePath("new-in-stock");
     setBotcheck("");
-    setSubState("idle");
-    setSubError("");
+    resetSub();
     setSubmittedDossier("");
     setReceiptCopied(false);
   }
@@ -166,26 +163,12 @@ export default function Quiz() {
     const cleanStateZip = stateOrZip.trim();
 
     if (nameRequired && !cleanName) {
-      setSubState("error");
-      setSubError("Please enter your name so we can review your match request.");
-      return;
-    }
-    if (!isValidEmail(cleanEmail)) {
-      setSubState("error");
-      setSubError("Please enter a valid email address.");
+      failSub("Please enter your name so we can review your match request.");
       return;
     }
     if (!cleanStateZip) {
-      setSubState("error");
-      setSubError(
+      failSub(
         "Please enter your State or ZIP so we can check regional builders, elevation/winter fit, and local allocation."
-      );
-      return;
-    }
-    if (botcheck.trim() !== "") {
-      setSubState("error");
-      setSubError(
-        `Unable to submit. Please email ${BUSINESS.email} directly.`
       );
       return;
     }
@@ -247,97 +230,53 @@ export default function Quiz() {
     });
 
     const fallbackName = cleanName || "Quiz Match Radar Buyer";
-    const checked = validateInquiry({
-      name: fallbackName,
-      email: cleanEmail,
-      topic: "buyer-concierge",
-      message: dossierText,
-      website: botcheck,
-      via: "direct",
+    const compareUrl = `${ORIGIN}/compare?vans=${winner.id},${runnerUp.id}`;
+
+    const delivered = await submitSub({
+      inquiry: {
+        name: fallbackName,
+        email: cleanEmail,
+        topic: "buyer-concierge",
+        message: dossierText,
+        website: botcheck,
+        via: "direct",
+      },
+      web3Subject: `StarryVan Scorecard [${readinessTier}]: ${winnerFull}`,
+      web3Fields: {
+        topic: "buyer-concierge",
+        form_source: `Find My Van ${steps.length}-Question Buying-Journey Scorecard`,
+        readiness_tier: readinessTier,
+        buying_window: BUYING_TIMELINE_LABELS[effectiveTimeline],
+        purchase_path: PURCHASE_PATH_LABELS[purchasePath],
+        buyer_state_zip: cleanStateZip,
+        optional_phone:
+          phoneEligible && phone.trim()
+            ? phone.trim()
+            : "Email-only (no phone requested)",
+        top_match: `${winnerFull} (${winner.priceRange})`,
+        runner_up: `${runnerUpFull} (${runnerUp.priceRange})`,
+        used_class_b_van_alert: alerts
+          ? "Yes — notify me when vetted used matches or open build slots go live"
+          : "No — dossier review only",
+        comparison_link: compareUrl,
+        message: dossierText,
+      },
+      backgroundSubscriberSync: {
+        enabled: alerts,
+        endpoint: "/api/subscribe",
+        body: {
+          email: cleanEmail,
+          alerts,
+          answers,
+          matchId: winner.id,
+          runnerUpId: runnerUp.id,
+          audienceOnly: true,
+        },
+      },
     });
 
-    if (!checked.ok) {
-      setSubState("error");
-      setSubError(checked.error);
-      return;
-    }
-
-    setSubState("sending");
-    setSubError("");
-
-    const web3Key =
-      (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "").trim() || getWeb3FormsKey();
-
-    try {
-      if (web3Key) {
-        const compareUrl = `${ORIGIN}/compare?vans=${winner.id},${runnerUp.id}`;
-        const result = await submitWeb3Forms({
-          accessKey: web3Key,
-          subject: `StarryVan Scorecard [${readinessTier}]: ${winnerFull}`,
-          name: fallbackName,
-          email: cleanEmail,
-          botcheck,
-          fields: {
-            form_source: `Find My Van ${steps.length}-Question Buying-Journey Scorecard`,
-            readiness_tier: readinessTier,
-            buying_window: BUYING_TIMELINE_LABELS[effectiveTimeline],
-            purchase_path: PURCHASE_PATH_LABELS[purchasePath],
-            buyer_state_zip: cleanStateZip,
-            optional_phone:
-              phoneEligible && phone.trim()
-                ? phone.trim()
-                : "Email-only (no phone requested)",
-            top_match: `${winnerFull} (${winner.priceRange})`,
-            runner_up: `${runnerUpFull} (${runnerUp.priceRange})`,
-            used_class_b_van_alert: alerts
-              ? "Yes — notify me when vetted used matches or open build slots go live"
-              : "No — dossier review only",
-            comparison_link: compareUrl,
-            message: dossierText,
-          },
-        });
-
-        if (result.ok) {
-          setSubmittedDossier(dossierText);
-          setSubState("done");
-        } else {
-          setSubState("error");
-          setSubError(
-            `${result.error} You can compare your top two matches above or email ${BUSINESS.email} directly.`
-          );
-        }
-        return;
-      }
-
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: checked.data.name,
-          email: checked.data.email,
-          topic: "buyer-concierge",
-          message: dossierText,
-          website: botcheck,
-          via: "direct",
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
-        setSubmittedDossier(dossierText);
-        setSubState("done");
-      } else {
-        setSubState("error");
-        setSubError(
-          typeof data.error === "string"
-            ? data.error
-            : `Email delivery is temporarily unavailable. You can compare your top two matches above or email ${BUSINESS.email} directly.`
-        );
-      }
-    } catch {
-      setSubState("error");
-      setSubError(
-        `Something went wrong sending that request. Please email ${BUSINESS.email} directly.`
-      );
+    if (delivered) {
+      setSubmittedDossier(dossierText);
     }
   }
 
@@ -1025,7 +964,7 @@ export default function Quiz() {
                     dealership call lists.
                   </p>
 
-                  {subState === "done" ? (
+                  {subState === "sent" ? (
                     <div className="bg-basalt-deep border border-alpine-bright/50 rounded-sm p-5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <p className="font-mono text-alpine-bright font-semibold text-sm">

@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BUSINESS } from "@/lib/business";
-import { validateInquiry } from "@/lib/inquiry-validation";
-import { getWeb3FormsKey, submitWeb3Forms } from "@/lib/web3forms";
+import { useStarryInquirySubmit } from "@/lib/use-starry-inquiry";
 
 export function CopyMarketplaceTextButton({
   copyText,
@@ -51,14 +49,15 @@ export function ListingInquiryForm({
   );
   const [message, setMessage] = useState("");
   const [botcheck, setBotcheck] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">(
-    "idle"
-  );
-  const [errorText, setErrorText] = useState("");
+  const { status, errorMessage, fail, submit } = useStarryInquirySubmit();
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setErrorText("");
+
+    if (message.trim().length < 10) {
+      fail("Please include a short question or note (at least 10 characters).");
+      return;
+    }
 
     const fullMsg = [
       `Listing Inquiry: ${listingTitle} (${priceLabel})`,
@@ -67,82 +66,27 @@ export function ListingInquiryForm({
       `Message: ${message.trim()}`,
     ].join("\n");
 
-    const checked = validateInquiry({
-      name,
-      email,
-      topic: "general",
-      message: fullMsg,
-      website: botcheck,
+    await submit({
+      inquiry: {
+        name,
+        email,
+        topic: "listing-inquiry",
+        message: fullMsg,
+        website: botcheck,
+      },
+      web3Subject: `Starry Van Listing Inquiry: ${listingTitle}`,
+      web3Fields: {
+        topic: "listing-inquiry",
+        listing_title: listingTitle,
+        listing_slug: listingSlug,
+        listing_price: priceLabel,
+        request_type: requestType,
+        buyer_message: message.trim(),
+      },
     });
-
-    if (!checked.ok) {
-      setStatus("error");
-      setErrorText(checked.error);
-      return;
-    }
-
-    setStatus("sending");
-    const web3Key =
-      (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "").trim() || getWeb3FormsKey();
-
-    try {
-      if (web3Key) {
-        const res = await submitWeb3Forms({
-          accessKey: web3Key,
-          subject: `Starry Van Listing Inquiry: ${listingTitle}`,
-          name: checked.data.name,
-          email: checked.data.email,
-          botcheck,
-          fields: {
-            listing_title: listingTitle,
-            listing_slug: listingSlug,
-            listing_price: priceLabel,
-            request_type: requestType,
-            buyer_message: message.trim(),
-          },
-        });
-        if (res.ok) {
-          setStatus("done");
-        } else {
-          setStatus("error");
-          setErrorText(
-            `${res.error} Please email ${BUSINESS.email} directly.`
-          );
-        }
-        return;
-      }
-
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: checked.data.name,
-          email: checked.data.email,
-          topic: "general",
-          message: fullMsg,
-          website: botcheck,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
-        setStatus("done");
-      } else {
-        setStatus("error");
-        setErrorText(
-          typeof data.error === "string"
-            ? data.error
-            : `Inquiry delivery is temporarily unavailable. Please email ${BUSINESS.email} directly.`
-        );
-      }
-    } catch {
-      setStatus("error");
-      setErrorText(
-        `Could not reach the inquiry service. Please email ${BUSINESS.email} directly.`
-      );
-    }
   }
 
-  if (status === "done") {
+  if (status === "sent") {
     return (
       <div className="bg-basalt text-chalk border border-alpine-bright/45 rounded-sm overflow-hidden shadow-xl">
         <div className="h-[3px] w-full bg-alpine-bright" aria-hidden="true" />
@@ -256,9 +200,9 @@ export function ListingInquiryForm({
           />
         </label>
 
-        {status === "error" && errorText && (
+        {status === "error" && errorMessage && (
           <p className="text-xs text-red-200 bg-red-950/50 border border-red-700 rounded-sm px-3.5 py-2.5">
-            {errorText}
+            {errorMessage}
           </p>
         )}
 

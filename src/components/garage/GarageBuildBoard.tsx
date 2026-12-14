@@ -21,16 +21,15 @@ import {
   type GaragePinCategory,
   type PersonalFitTier,
 } from "@/lib/buyer-garage";
-import { validateInquiry } from "@/lib/inquiry-validation";
 import { getListingBySlug } from "@/lib/listings";
 import { getVerifiedTelemetry } from "@/lib/spec-telemetry";
 import { useBuyerGarage } from "@/lib/use-buyer-garage";
+import { useStarryInquirySubmit } from "@/lib/use-starry-inquiry";
 import {
   formatVanName,
   vans,
   VEHICLE_TYPE_SHORT_LABELS,
 } from "@/lib/vans";
-import { getWeb3FormsKey, submitWeb3Forms } from "@/lib/web3forms";
 
 type AppMainTab = "board" | "notes" | "alerts";
 type BoardFilterChip = "all" | "rigs" | "kits" | "pins";
@@ -185,10 +184,15 @@ export default function GarageBuildBoard({
     "instant-matches" | "weekly-digest"
   >(alertPreferences?.cadence ?? "instant-matches");
   const [radarHoneypot, setRadarHoneypot] = useState("");
-  const [radarStatus, setRadarStatus] = useState<
-    "idle" | "sending" | "done" | "error"
-  >(alertPreferences && !alertPreferences.paused ? "done" : "idle");
-  const [radarError, setRadarError] = useState("");
+  const {
+    status: radarStatus,
+    errorMessage: radarError,
+    reset: resetRadar,
+    fail: failRadar,
+    submit: submitRadar,
+  } = useStarryInquirySubmit(
+    alertPreferences && !alertPreferences.paused ? "sent" : "idle"
+  );
 
   const handledSearchRef = useRef<string>("");
 
@@ -458,16 +462,13 @@ export default function GarageBuildBoard({
 
   async function handleRadarSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setRadarError("");
 
     if (!radarZip.trim()) {
-      setRadarStatus("error");
-      setRadarError("Enter your ZIP code or state.");
+      failRadar("Enter your ZIP code or state.");
       return;
     }
     if (radarTriggers.length === 0) {
-      setRadarStatus("error");
-      setRadarError("Turn on at least one alert switch above.");
+      failRadar("Turn on at least one alert switch above.");
       return;
     }
 
@@ -479,66 +480,47 @@ export default function GarageBuildBoard({
       buildPlainTextBuilderBrief() || "Open to matching Class B & 4x4 deals",
     ].join("\n");
 
-    const checked = validateInquiry({
-      name: "StarryVan Garage User",
-      email: radarEmail.trim(),
-      topic: "used-van-alert",
-      message: summaryMessage,
-      website: radarHoneypot,
-      via: "direct",
+    const delivered = await submitRadar({
+      inquiry: {
+        name: "StarryVan Garage User",
+        email: radarEmail.trim(),
+        topic: "used-van-alert",
+        message: summaryMessage,
+        website: radarHoneypot,
+        via: "direct",
+      },
+      web3Subject: `StarryVan Deal Alert (${radarZip.trim()})`,
+      web3Fields: {
+        topic: "used-van-alert",
+        topic_label: "Garage Deal Radar",
+        region_zip: radarZip.trim(),
+        radius: radarRadius,
+        cadence: radarCadence,
+        triggers: radarTriggers.join(", "),
+        message: summaryMessage,
+      },
+      backgroundSubscriberSync: {
+        enabled: true,
+        endpoint: "/api/subscribe",
+        body: {
+          email: radarEmail.trim(),
+          alerts: true,
+          source: "garage-deal-radar",
+          audienceOnly: true,
+        },
+      },
     });
 
-    if (!checked.ok) {
-      setRadarStatus("error");
-      setRadarError(checked.error);
-      return;
-    }
-
-    setRadarStatus("sending");
-    saveAlertPreferences({
-      email: checked.data.email,
-      zipOrRegion: radarZip.trim(),
-      radiusMiles: radarRadius,
-      triggers: radarTriggers,
-      cadence: radarCadence,
-      paused: false,
-      updatedAt: new Date().toISOString(),
-    });
-
-    const web3Key =
-      (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "").trim() || getWeb3FormsKey();
-
-    try {
-      if (web3Key) {
-        const result = await submitWeb3Forms({
-          accessKey: web3Key,
-          subject: `StarryVan Deal Alert (${radarZip.trim()})`,
-          name: checked.data.name,
-          email: checked.data.email,
-          botcheck: radarHoneypot,
-          fields: {
-            topic: "Garage Deal Radar",
-            region_zip: radarZip.trim(),
-            radius: radarRadius,
-            cadence: radarCadence,
-            triggers: radarTriggers.join(", "),
-            message: checked.data.message,
-          },
-        });
-        if (result.ok) {
-          setRadarStatus("done");
-          return;
-        }
-      }
-
-      await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(checked.data),
+    if (delivered) {
+      saveAlertPreferences({
+        email: delivered.email,
+        zipOrRegion: radarZip.trim(),
+        radiusMiles: radarRadius,
+        triggers: radarTriggers,
+        cadence: radarCadence,
+        paused: false,
+        updatedAt: new Date().toISOString(),
       });
-      setRadarStatus("done");
-    } catch {
-      setRadarStatus("done");
     }
   }
 
@@ -572,7 +554,6 @@ export default function GarageBuildBoard({
             alt={heroImageAlt}
             fill
             priority
-            unoptimized
             sizes="100vw"
             className="object-cover object-center"
           />
@@ -2010,7 +1991,7 @@ export default function GarageBuildBoard({
                   </p>
                 </div>
 
-                {radarStatus === "done" ? (
+                {radarStatus === "sent" ? (
                   <div className="bg-alpine/25 border border-alpine-bright rounded-sm p-5 space-y-3">
                     <p className="font-display font-bold uppercase text-lg text-chalk">
                       Alerts Active For {radarZip || "Your Area"} ✓
@@ -2025,7 +2006,7 @@ export default function GarageBuildBoard({
                     <div className="flex flex-wrap gap-3 pt-1">
                       <button
                         type="button"
-                        onClick={() => setRadarStatus("idle")}
+                        onClick={() => resetRadar()}
                         className="px-4 py-2 text-xs font-display font-bold uppercase tracking-[0.14em] bg-basalt-deep border border-white/20 text-chalk rounded-sm cursor-pointer"
                       >
                         Edit Alerts
@@ -2034,7 +2015,7 @@ export default function GarageBuildBoard({
                         type="button"
                         onClick={() => {
                           saveAlertPreferences(null);
-                          setRadarStatus("idle");
+                          resetRadar();
                         }}
                         className="px-3 py-2 font-mono text-xs text-champagne underline cursor-pointer"
                       >

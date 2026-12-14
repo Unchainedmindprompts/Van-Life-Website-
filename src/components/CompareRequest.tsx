@@ -5,11 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { MARKET, findModel, VERIFIED_COUNT } from "@/lib/market";
 import { BUSINESS } from "@/lib/business";
-import {
-  getWeb3FormsKey,
-  isValidEmail,
-  submitWeb3Forms,
-} from "@/lib/web3forms";
+import { useStarryInquirySubmit } from "@/lib/use-starry-inquiry";
 
 export default function CompareRequest() {
   const router = useRouter();
@@ -17,10 +13,12 @@ export default function CompareRequest() {
   const [vanB, setVanB] = useState("");
   const [email, setEmail] = useState("");
   const [botcheck, setBotcheck] = useState("");
-  const [state, setState] = useState<"idle" | "sending" | "done" | "error">(
-    "idle"
-  );
-  const [errorMsg, setErrorMsg] = useState("");
+  const {
+    status: state,
+    errorMessage: errorMsg,
+    reset: resetState,
+    submit: submitInquiry,
+  } = useStarryInquirySubmit();
 
   const a = vanA ? findModel(vanA) : undefined;
   const b = vanB ? findModel(vanB) : undefined;
@@ -57,75 +55,42 @@ export default function CompareRequest() {
     }
 
     const cleanEmail = email.trim();
-    if (!isValidEmail(cleanEmail)) {
-      setState("error");
-      setErrorMsg("Please enter a valid email address.");
-      return;
-    }
-    if (botcheck.trim() !== "") {
-      setState("error");
-      setErrorMsg(
-        `Unable to submit. Please email ${BUSINESS.email} directly.`
-      );
-      return;
-    }
+    const queueMessage = `Comparison queue request from /market:\n- First Van: ${a.brand} ${a.name} (${a.id})\n- Second Van: ${b.brand} ${b.name} (${b.id})\n- Notify Email: ${cleanEmail}`;
 
-    setState("sending");
-    setErrorMsg("");
-    const web3Key =
-      (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "").trim() || getWeb3FormsKey();
-
-    try {
-      if (web3Key) {
-        const result = await submitWeb3Forms({
-          accessKey: web3Key,
-          subject: `Starry Van Comparison Request: ${a.brand} ${a.name} vs. ${b.brand} ${b.name}`,
+    await submitInquiry({
+      inquiry: {
+        name: "Market Comparison Requester",
+        email: cleanEmail,
+        topic: "comparison-request",
+        message: queueMessage,
+        website: botcheck,
+      },
+      web3Subject: `Starry Van Comparison Request: ${a.brand} ${a.name} vs. ${b.brand} ${b.name}`,
+      web3Fields: {
+        topic: "comparison-request",
+        form_source: "Market Index Comparison Queue",
+        first_van: `${a.brand} ${a.name} (${a.id}${a.verified ? " · Verified" : " · Listed"})`,
+        second_van: `${b.brand} ${b.name} (${b.id}${b.verified ? " · Verified" : " · Listed"})`,
+        message: queueMessage,
+      },
+      fallbackEndpoint: "/api/compare-request",
+      fallbackBody: { email: cleanEmail, vanA, vanB },
+      backgroundSubscriberSync: {
+        enabled: true,
+        endpoint: "/api/subscribe",
+        body: {
           email: cleanEmail,
-          botcheck,
-          fields: {
-            form_source: "Market Index Comparison Queue",
-            first_van: `${a.brand} ${a.name} (${a.id}${a.verified ? " · Verified" : " · Listed"})`,
-            second_van: `${b.brand} ${b.name} (${b.id}${b.verified ? " · Verified" : " · Listed"})`,
-            message: `Comparison queue request from /market:\n- First Van: ${a.brand} ${a.name} (${a.id})\n- Second Van: ${b.brand} ${b.name} (${b.id})\n- Notify Email: ${cleanEmail}`,
-          },
-        });
-
-        if (result.ok) {
-          setState("done");
-        } else {
-          setState("error");
-          setErrorMsg(
-            `${result.error} Please email ${BUSINESS.email} directly.`
-          );
-        }
-        return;
-      }
-
-      const res = await fetch("/api/compare-request", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: cleanEmail, vanA, vanB }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
-        setState("done");
-      } else {
-        setState("error");
-        setErrorMsg(
-          typeof data.error === "string"
-            ? data.error
-            : `Online request delivery is unavailable right now. Please email ${BUSINESS.email} directly.`
-        );
-      }
-    } catch {
-      setState("error");
-      setErrorMsg(
-        `Something went wrong sending that request. Please email ${BUSINESS.email} directly.`
-      );
-    }
+          alerts: true,
+          source: "compare-request",
+          vanA: `${a.brand} ${a.name}`,
+          vanB: `${b.brand} ${b.name}`,
+          audienceOnly: true,
+        },
+      },
+    });
   }
 
-  if (state === "done") {
+  if (state === "sent") {
     return (
       <div className="border border-alpine-bright/45 bg-basalt text-chalk rounded-sm overflow-hidden shadow-xl">
         <div className="h-[3px] w-full bg-alpine-bright" aria-hidden="true" />
@@ -173,7 +138,7 @@ export default function CompareRequest() {
               value={vanA}
               onChange={(e) => {
                 setVanA(e.target.value);
-                setState("idle");
+                resetState();
               }}
               className={selectCls}
               required
@@ -190,7 +155,7 @@ export default function CompareRequest() {
               value={vanB}
               onChange={(e) => {
                 setVanB(e.target.value);
-                setState("idle");
+                resetState();
               }}
               className={selectCls}
               required

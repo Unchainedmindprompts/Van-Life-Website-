@@ -24,25 +24,6 @@ export async function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  if (pathname === "/blog/sprinter-vs-transit-vs-promaster") {
-    return NextResponse.redirect(
-      new URL(
-        `/blog/promaster-vs-sprinter-vs-transit-class-b${request.nextUrl.search}`,
-        ORIGIN
-      ),
-      308
-    );
-  }
-  if (pathname === "/blog/sprinter-vs-transit-vs-promaster.md") {
-    return NextResponse.redirect(
-      new URL(
-        `/blog/promaster-vs-sprinter-vs-transit-class-b.md${request.nextUrl.search}`,
-        ORIGIN
-      ),
-      308
-    );
-  }
-
   // Short-link redirects for Facebook Marketplace Photo #2 Spec Cards (`/v/[code]`)
   if (pathname === "/v" || pathname.startsWith("/v/")) {
     const code = pathname.slice("/v/".length).replace(/\/+$/, "").trim();

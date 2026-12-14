@@ -1,5 +1,4 @@
-import { COMPARE_PROFILES } from "./compare-data";
-import { getModelPage } from "./model-pages";
+import { formatLedgerAttr, getFactLedger } from "./fact-ledgers";
 import { formatVanName, vans, type VehicleType } from "./vans";
 import { getVerifiedTelemetry } from "./spec-telemetry";
 
@@ -87,23 +86,36 @@ function inferFuelKind(chassis: string, drive: string): FuelKind {
   return "gas";
 }
 
+const PUBLISHED_OCCC_BY_ID: Record<
+  string,
+  { lbs: number; publishedNote: string; bandNote: string }
+> = {
+  aeonrv: {
+    lbs: 1550,
+    publishedNote:
+      "1,450–1,650 lbs published by AEONrv (SRW); up to 2,350 lbs on EXT",
+    bandNote:
+      "Manufacturer-published payload: 1,450–1,650 lbs on SRW (up to 2,350 lbs on EXT).",
+  },
+  "supertramp-megatron": {
+    lbs: 5000,
+    publishedNote:
+      "5,000 lbs published payload capacity by Supertramp Campers",
+    bandNote:
+      "Manufacturer-published payload capacity: 5,000 lbs on Ford F-550 Class 5 chassis.",
+  },
+};
+
 function estimateTypicalDoorStickerOccc(
   id: string,
   gvwrLbs: number | null,
   chassis: string
 ): { defaultLbs: number; bandNote: string } {
-  if (id === "aeonrv") {
+  const published = PUBLISHED_OCCC_BY_ID[id];
+  if (published) {
     return {
-      defaultLbs: 1550,
-      bandNote:
-        "Manufacturer-published payload: 1,450–1,650 lbs on SRW (up to 2,350 lbs on EXT).",
-    };
-  }
-  if (id === "supertramp-megatron") {
-    return {
-      defaultLbs: 5000,
-      bandNote:
-        "Manufacturer-published payload capacity: 5,000 lbs on Ford F-550 Class 5 chassis.",
+      defaultLbs: published.lbs,
+      bandNote: published.bandNote,
     };
   }
   if (id === "storyteller-gxv-hilt" || (gvwrLbs !== null && gvwrLbs >= 18000)) {
@@ -157,18 +169,19 @@ function estimateTypicalDoorStickerOccc(
 }
 
 export const PAYLOAD_PROFILES: PayloadModelProfile[] = vans.map((van) => {
-  const page = getModelPage(van.id);
-  const compareProfile = COMPARE_PROFILES.find((p) => p.van.id === van.id);
+  const ledger = getFactLedger(van.id);
   const telemetry = getVerifiedTelemetry(van.id);
-  const attrs = page?.ledger.attributes ?? [];
+  const attrs = ledger?.attributes ?? [];
 
   const gvwrAttr = attrs.find(
     (a) => a.attribute === "gvwr" && a.status !== "not-published"
   );
   const gvwrLbs = gvwrAttr ? parseLeadingNumber(gvwrAttr.value) : null;
   const gvwrDisplay =
-    compareProfile?.specs.gvwr.text ??
-    (gvwrLbs ? `${gvwrLbs.toLocaleString("en-US")} lbs` : `Not published by ${van.maker}`);
+    formatLedgerAttr(gvwrAttr) ??
+    (gvwrLbs
+      ? `${gvwrLbs.toLocaleString("en-US")} lbs`
+      : `Not published by ${van.maker}`);
 
   const fuelAttr = attrs.find(
     (a) => a.attribute === "fuelGal" && a.status !== "not-published"
@@ -186,18 +199,9 @@ export const PAYLOAD_PROFILES: PayloadModelProfile[] = vans.map((van) => {
       ? Math.round(freshWaterGal * FRESH_WATER_LBS_PER_GAL)
       : 0;
 
-  const publishedOcccLbs =
-    van.id === "aeonrv"
-      ? 1550
-      : van.id === "supertramp-megatron"
-        ? 5000
-        : null;
-  const publishedOcccNote =
-    van.id === "aeonrv"
-      ? "1,450–1,650 lbs published by AEONrv (SRW); up to 2,350 lbs on EXT"
-      : van.id === "supertramp-megatron"
-        ? "5,000 lbs published payload capacity by Supertramp Campers"
-        : undefined;
+  const publishedOccc = PUBLISHED_OCCC_BY_ID[van.id];
+  const publishedOcccLbs = publishedOccc?.lbs ?? null;
+  const publishedOcccNote = publishedOccc?.publishedNote;
 
   const { defaultLbs, bandNote } = estimateTypicalDoorStickerOccc(
     van.id,

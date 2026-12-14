@@ -9,8 +9,7 @@ import {
   estimateOffGridAcHours,
   type NominalBatteryVolts,
 } from "@/lib/listings";
-import { validateInquiry } from "@/lib/inquiry-validation";
-import { getWeb3FormsKey, submitWeb3Forms } from "@/lib/web3forms";
+import { useStarryInquirySubmit } from "@/lib/use-starry-inquiry";
 
 const VOLT_CHOICES: { value: NominalBatteryVolts; label: string }[] = [
   { value: 12.8, label: "12.8V LiFePO4 (Standard 12V)" },
@@ -49,10 +48,7 @@ export default function SellVanForm() {
   const [notes, setNotes] = useState("");
   const [botcheck, setBotcheck] = useState("");
 
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">(
-    "idle"
-  );
-  const [errorText, setErrorText] = useState("");
+  const { status, errorMessage, fail, submit } = useStarryInquirySubmit();
 
   const computedKwh = useMemo(() => {
     const ah = Number.parseFloat(calcAh);
@@ -79,11 +75,9 @@ export default function SellVanForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setErrorText("");
 
     if (!makeModel.trim() || !askingPrice.trim() || !location.trim()) {
-      setStatus("error");
-      setErrorText(
+      fail(
         "Please include the Year/Make/Model, Asking or Base Build Price, and City/State."
       );
       return;
@@ -116,94 +110,38 @@ export default function SellVanForm() {
       .filter(Boolean)
       .join("\n");
 
-    const checked = validateInquiry({
-      name,
-      email,
-      topic: "builder-press",
-      message: formattedSummary,
-      website: botcheck,
+    await submit({
+      inquiry: {
+        name,
+        email,
+        topic: "listing-submission",
+        message: formattedSummary,
+        website: botcheck,
+      },
+      web3Subject: `StarryVan Listing Submission (${listingMode}): ${year.trim()} ${makeModel.trim()}`,
+      web3Fields: {
+        topic: "listing-submission",
+        topic_label: "StarryVan Listing Submission",
+        seller_type: sellerType,
+        listing_mode: listingMode,
+        vehicle_year_make_model: `${year.trim()} ${makeModel.trim()}`,
+        chassis_and_drivetrain: `${chassis} · ${drivetrain}`,
+        asking_or_base_price: askingPrice.trim(),
+        location_city_state: location.trim(),
+        normalized_house_battery: effectiveBattery,
+        exterior_roof_height_inches: effectiveRoof,
+        interior_standing_height: interiorHeight.trim() || "TBD",
+        water_and_toilet: waterAndToilet.trim() || "TBD",
+        winter_heating: winterHeating.trim() || "TBD",
+        photo_folder_or_listing_url:
+          photoOrListingUrl.trim() || "Not provided",
+        phone: phone.trim() || "Not provided",
+        notes: notes.trim() || "None",
+      },
     });
-
-    if (!checked.ok) {
-      setStatus("error");
-      setErrorText(checked.error);
-      return;
-    }
-
-    setStatus("sending");
-    const web3Key =
-      (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "").trim() || getWeb3FormsKey();
-
-    try {
-      if (web3Key) {
-        const res = await submitWeb3Forms({
-          accessKey: web3Key,
-          subject: `StarryVan Listing Submission (${listingMode}): ${year.trim()} ${makeModel.trim()}`,
-          name: checked.data.name,
-          email: checked.data.email,
-          botcheck,
-          fields: {
-            topic: "StarryVan Listing Submission",
-            seller_type: sellerType,
-            listing_mode: listingMode,
-            vehicle_year_make_model: `${year.trim()} ${makeModel.trim()}`,
-            chassis_and_drivetrain: `${chassis} · ${drivetrain}`,
-            asking_or_base_price: askingPrice.trim(),
-            location_city_state: location.trim(),
-            normalized_house_battery: effectiveBattery,
-            exterior_roof_height_inches: effectiveRoof,
-            interior_standing_height: interiorHeight.trim() || "TBD",
-            water_and_toilet: waterAndToilet.trim() || "TBD",
-            winter_heating: winterHeating.trim() || "TBD",
-            photo_folder_or_listing_url:
-              photoOrListingUrl.trim() || "Not provided",
-            phone: phone.trim() || "Not provided",
-            notes: notes.trim() || "None",
-          },
-        });
-
-        if (res.ok) {
-          setStatus("done");
-        } else {
-          setStatus("error");
-          setErrorText(
-            `${res.error} Please email ${BUSINESS.email} directly.`
-          );
-        }
-        return;
-      }
-
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: checked.data.name,
-          email: checked.data.email,
-          topic: "builder-press",
-          message: formattedSummary,
-          website: botcheck,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
-        setStatus("done");
-      } else {
-        setStatus("error");
-        setErrorText(
-          typeof data.error === "string"
-            ? data.error
-            : `Submission service is temporarily unavailable. Please email ${BUSINESS.email} directly.`
-        );
-      }
-    } catch {
-      setStatus("error");
-      setErrorText(
-        `Could not reach the submission service. Please email ${BUSINESS.email} directly.`
-      );
-    }
   }
 
-  if (status === "done") {
+  if (status === "sent") {
     return (
       <div className="bg-basalt text-chalk border border-alpine-bright/45 rounded-sm overflow-hidden shadow-xl">
         <div className="h-[3px] w-full bg-alpine-bright" aria-hidden="true" />
@@ -212,8 +150,8 @@ export default function SellVanForm() {
             Founding Listing Received ✓
           </p>
           <p className="text-chalk/80 text-sm leading-relaxed max-w-lg mx-auto">
-            Thanks, {name.trim()}. Mark reviews every founding partner listing
-            personally in {BUSINESS.address.display}, prepares your{" "}
+            Thanks, {name.trim()}. We review every founding partner listing
+            directly in {BUSINESS.address.display}, prepare your{" "}
             <strong className="text-chalk">30-Point Verified Dossier</strong>,
             and will send your live{" "}
             <strong className="text-chalk">/for-sale</strong> link +{" "}
@@ -600,9 +538,9 @@ export default function SellVanForm() {
           />
         </label>
 
-        {status === "error" && errorText && (
+        {status === "error" && errorMessage && (
           <p className="text-xs text-red-800 bg-red-100 border border-red-400 rounded-sm px-4 py-3">
-            {errorText}
+            {errorMessage}
           </p>
         )}
 

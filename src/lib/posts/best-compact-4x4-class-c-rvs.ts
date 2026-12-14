@@ -1,0 +1,180 @@
+import type { PostContent } from "../post-types";
+
+export const article_bestCompact4x4ClassCRvs: PostContent = {
+  "slug": "best-compact-4x4-class-c-rvs",
+  "intro": "A zero-slide 4x4 Class C crossover exists to solve three hard physical ceilings of a ~79-inch-wide steel Class B cargo van—18-to-37-gallon water tanks, cramped single-room wet baths, and stamped-steel thermal bridges—without taking on the heavy mechanisms and leaky seals of a slide-out campground Class C. Across the eight composite models in our primary-source-verified ledger, the market splits straight down the frame rails: four build onto 9,950-to-11,030-lb AWD cutaway van chassis with no low-range transfer case ($215,551 to ~$260,379), and four bolt torsion-isolated composite habitats onto true two-speed 4x4 heavy-duty pickup truck frames ($199,000 to $505,222, including one currently on production hiatus).",
+  "relatedSlugs": [
+    "best-sprinter-awd-camper-vans",
+    "best-transit-based-class-b-vans",
+    "best-class-b-vans-for-winter",
+    "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth"
+  ],
+  "blocks": [
+    {
+      "type": "callout",
+      "text": "**Editorial scope & author disclosure:** StarryVan deliberately excludes 2WD campground Class Cs with slide-out rooms. We track only **zero-slide AWD composite crossovers and 4x4 bed-delete expedition trucks** that Class B buyers cross-shop when they outgrow cargo-van water, payload, or winter insulation. I own a 24' 2\" **2013 Mercedes-Benz Sprinter 3500 170\" EXT Sportsmobile** stored inside a 12-foot residential RV bay in Post Falls, Idaho; I do not own any of the eight factory crossovers below. Every dimension, tank volume, kWh figure, price conflict, and omitted spec is audited directly from each builder's published datasheets, brochures, and window stickers."
+    },
+    {
+      "type": "h2",
+      "heading": "The Core Engineering Split: AWD Van Cutaways vs. 2-Speed 4x4 Truck Frames",
+      "text": "Marketing departments blur the words *AWD*, *4x4*, *B+*, and *Expedition RV* together, so separate the drivetrain physics first. **Group 1 (AWD Cutaway Crossovers)**—the [Winnebago EKKO 22A](/models/winnebago-ekko-22a), [AEONrv](/models/aeonrv), [Winnebago EKKO 23B](/models/winnebago-ekko-23b), and [Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao)—start as commercial Ford Transit or Mercedes-Benz Sprinter cab-chassis cutaways. They drive like refined modern vans on 80-mph interstates and walk confidently up snowy ski-area passes and washboard BLM gravel, **but none of the four has a two-speed low-range transfer case (`4-Low`)**. **Group 2 (4x4 Bed-Delete Expedition Trucks)**—the [Supertramp Paragon](/models/supertramp-paragon), [Rossmönster Baja Trail](/models/rossmonster-baja), [Supertramp Megatron](/models/supertramp-megatron), and [Storyteller GXV HILT](/models/storyteller-gxv-hilt)—sit on heavy-duty Ford F-350, Ford F-550, or Class 5 Ram 5500 frames with true mechanical low-range gearing, solid front axles, and frame-flex isolation."
+    },
+    {
+      "type": "table",
+      "caption": "All 8 Verified Zero-Slide 4x4 & AWD Composite Crossovers and Expedition Trucks (Normalized Specs)",
+      "headers": [
+        "Model & Drivetrain Class",
+        "Verified Footprint (L × W × H) & GVWR",
+        "Fresh / Gray Water & Full Water Weight",
+        "Bathroom & Usable House Lithium",
+        "Verified Starting Price"
+      ],
+      "rows": [
+        [
+          "[Winnebago EKKO 22A](/models/winnebago-ekko-22a) · Transit 350HD DRW AWD",
+          "23' 0\" × 86.5\" × 10' 6\" · 11,000 lbs GVWR",
+          "50 gal fresh (417 lbs) / 51 gal gray",
+          "Pivoting dry/wet bath (5 gal cassette) · 320Ah (~4.1 kWh; 640Ah opt)",
+          "$215,551+ (Winnebago MSRP)"
+        ],
+        [
+          "[AEONrv](/models/aeonrv) · Transit 350 SRW AWD (EXT DRW opt)",
+          "22' 0\" × 84\" × ~10' 0\" · 9,950 lbs GVWR (1,450–1,650 lb pub. OCCC)",
+          "59 gal fresh (492 lbs) / 25 gal gray",
+          "Wet bath (4.75 gal cassette or Separett) · 5.12 kWh 24V (up to 15.36 kWh)",
+          "$229,500+ (Factory direct)"
+        ],
+        [
+          "[Winnebago EKKO 23B](/models/winnebago-ekko-23b) · Sprinter 3500 DRW AWD",
+          "24' 6\" × 86.5\" × 10' 11\" · 11,030 lbs GVWR",
+          "50 gal fresh (417 lbs) / 51 gal gray",
+          "Pivoting dry/wet bath (5 gal cassette) · 320Ah (~4.1 kWh; 630Ah opt)",
+          "$250,014+ (Winnebago MSRP)"
+        ],
+        [
+          "[Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao) · Sprinter 3500XD DRW AWD",
+          "25' 6\" × 84\" × 11' 2\" · 11,030 lbs GVWR",
+          "48 gal fresh (400 lbs) / 48 gal gray",
+          "Wet bath (4.5 gal cassette) · 310Ah (~4.0 kWh) + 4kW Gen + Victron 3kW",
+          "~$260,379+ (Dealer MSRP; no web MSRP)"
+        ],
+        [
+          "[Supertramp Paragon](/models/supertramp-paragon) · Ford F-350 7.3L V8 4x4 (4-Low)",
+          "Ext. dims & GVWR not published · 7' 0\" int. height",
+          "40 gal fresh (334 lbs) / up to 20 gal gray",
+          "Wet bath + garage shower (portable cassette) · 300Ah (~3.84 kWh; 900Ah opt)",
+          "$199,000+ (Turnkey truck + habitat)"
+        ],
+        [
+          "[Rossmönster Baja Trail](/models/rossmonster-baja) · Ford F-350 Lariat 4x4 (4-Low)",
+          "23' 6\" × 85\" × 9' 11\" lowered pop-top · GVWR not pub.",
+          "40 gal fresh (334 lbs) / 11 gal gray",
+          "Interior shower w/ cassette (Infinity opt) · 1,000Ah (~12.8 kWh) + 5kW inv.",
+          "$384,979+ (Adventure Ready)"
+        ],
+        [
+          "[Supertramp Megatron](/models/supertramp-megatron) · EOG Ford F-550 4x4 [Hiatus]",
+          "Ext. dims & GVWR not published (5,000 lb pub. payload · 41\" tires)",
+          "Up to 60 gal fresh (500 lbs) / 25 gal gray",
+          "Full wet bath · 12V/24V lithium (Ah not published on page)",
+          "$495,975+ (Orders paused)"
+        ],
+        [
+          "[Storyteller GXV HILT](/models/storyteller-gxv-hilt) · Ram 5500 Cummins 4x4 (4-Low)",
+          "29' 0\" × 96\" × 12' 7\" · 19,500 lbs GVWR (14-ft door req.)",
+          "120 gal fresh (1,001 lbs!) / 40 gal gray",
+          "28\"×42\" wet/dry bath (4.75 gal cassette) · 16.8 kWh 48V M-Power + 1,325W solar",
+          "$505,222 See-Through ($707,311 MSRP)"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "heading": "Group 1: The 4 AWD Cutaway Crossovers ($215,551 to ~$260,379)",
+      "text": "If 85% of your miles are highway passes, ski-resort parking lots, and graded national-forest gravel—and you are stepping out of a Class B because you want **48 to 59 gallons of internal water**, a heated gear garage for mountain bikes or skis, and foam-core walls that don't sweat in 10°F weather—this is the sweet spot."
+    },
+    {
+      "type": "h3",
+      "heading": "Winnebago EKKO 22A ($215,551+): The category benchmark with a pivoting dry bath",
+      "text": "Built on the 11,000-lb GVWR Ford Transit 350HD AWD dual-rear-wheel cutaway (3.5L EcoBoost V6 gas), the [Winnebago EKKO 22A](/models/winnebago-ekko-22a) actually starts **$46,257 below** Winnebago's own Sprinter Class B [Revel](/models/winnebago-revel) ($261,808+ published MSRP) while carrying 15 extra gallons of fresh water (`50 gal` vs. `35 gal`), a heated pass-through rear bike garage, twin-to-king beds, and a **pivoting-wall dry/wet bath** that swings the sink wall over the 5-gallon cassette toilet so your toilet and vanity stay completely dry while showering ([see EKKO 22A vs. Revel](/compare/winnebago-ekko-22a-vs-winnebago-revel)). **Skip the EKKO 22A if:** you drive narrow, brush-lined single-lane trails where an `86.5-inch` dual-rear-wheel box and rear garage overhang drag or catch branches, or if you want generator-free 48V overnight A/C out of the box (base lithium is `320Ah` / `~4.1 kWh` 12V)."
+    },
+    {
+      "type": "h3",
+      "heading": "AEONrv ($229,500+): Single-rear-wheel lifted Transit AWD, R-15 walls & 59 gal water",
+      "text": "[AEONrv](/models/aeonrv) attacks the two biggest complaints overland buyers level against the EKKO 22A: dual rear wheels and propane dependence ([compare EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv)). Built on a lifted **single-rear-wheel (SRW)** Ford Transit 350 AWD cutaway (`22' 0\"` long × `84\"` wide, `9,950-lb` GVWR), AEONrv vacuum-bonds a 100% wood-free, thermal-bridge-free **R-15 closed-cell foam** cabin, eliminates propane entirely with a `24V` Victron electrical bus (`5.12 kWh` standard, expandable to `15.36 kWh` at `+$3,000` per `5.12 kWh` module), carries **`59` gallons of internal fresh water**, and is one of only two models in our entire 27-rig pool to publish transparent payload right on its spec page (`1,450–1,650 lbs` on SRW; up to `2,350 lbs` on the `$239,500` DRW EXT). **Skip AEONrv if:** you rely on a local walk-in RV dealership in every state rather than factory-direct + marine/Victron service centers, or if you want a separate dry toilet wall rather than a single-room wet bath."
+    },
+    {
+      "type": "h3",
+      "heading": "Winnebago EKKO 23B ($250,014+): Sprinter 3500 AWD diesel torque + optional 5-berth pop-top",
+      "text": "The [Winnebago EKKO 23B](/models/winnebago-ekko-23b) transplants the EKKO's `50-gallon` fresh tank, heated double-floor basement, heated gear garage, and pivoting dry bath onto the `11,030-lb` GVWR **Mercedes-Benz Sprinter 3500 AWD** 2.0L high-output twin-turbo diesel cutaway, stretching `18` inches longer (`24' 6\"` long × `10' 11\"` tall). With the optional pop-top and generator-delete `630Ah` (`~8.1 kWh`) Lithionics upgrade, it sleeps up to five ([compare EKKO 22A vs. EKKO 23B](/compare/winnebago-ekko-22a-vs-winnebago-ekko-23b)). **Skip the EKKO 23B if:** you don't want diesel DEF/DPF emissions complexity or would rather pocket `$34,463` on the shorter, gas-powered EKKO 22A."
+    },
+    {
+      "type": "h3",
+      "heading": "Tiffin Open Trail 25 AO (~$260,379+ Dealer MSRP): 84-inch body, 93 cu. ft. storage & Agile RIP option",
+      "text": "Riding the same `11,030-lb` Sprinter 3500XD AWD diesel cutaway, the MY2027 [Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao) stretches to `25' 6\"` long × `11' 2\"` tall while keeping exterior body width down to `7' 0\"` (`84\"`—2.5 inches trimmer than EKKO). Per Tiffin's MY2027 official PDF spec brochure, the `25 AO` carries `48 gal` fresh / `48 gal` gray in-house tanks, a `4.5-gal` Thetford C220 indexable cassette toilet, `93 cu. ft.` of basement storage, `310Ah` (`~4.0 kWh`) Lithionics lithium with a Victron MultiPlus-II `3,000W` inverter, Nations secondary alternator, `4.0 kW` LP generator (or optional `3.2 kW` diesel generator), Starlink Mini prep, and a factory-orderable **Agile Offroad Premium RIP suspension kit** ([compare EKKO 23B vs. Open Trail 25 AO](/compare/winnebago-ekko-23b-vs-tiffin-open-trail-25ao)). **Skip the Open Trail 25 AO if:** `25' 6\"` length and `11' 2\"` height are too large for your driveway or trailheads, or if you dislike opaque RV dealer pricing (Tiffin publishes no MSRP online; window stickers run `~$260k–$270k+`, though lot units frequently discount heavily)."
+    },
+    {
+      "type": "h2",
+      "heading": "Group 2: The 4 True 4x4 Bed-Delete Expedition Trucks ($199,000 to $505,222)",
+      "text": "When graded gravel turns into deeply rutted two-track ledges, diagonal washouts, and 12,000-foot Colorado shelf roads, unibody van front subframes and cutaway rear overhangs run out of articulation and departure angle. True bed-delete composite trucks solve both—at radically different price tiers."
+    },
+    {
+      "type": "h3",
+      "heading": "Supertramp Paragon ($199,000+): Turnkey F-350 7.3L V8 4x4 below the price of a Revel",
+      "text": "The [Supertramp Campers Paragon](/models/supertramp-paragon) is one of the most disruptive value plays in North American overland manufacturing: a **$199,000 turnkey starting price** that *includes* a brand-new Regular Cab Ford F-350 4x4 7.3L Godzilla V8 truck (Extended Cab `+$3,200`, Crew Cab `+$5,100`) mated to a vacuum-infused monocoque composite habitat with a fixed **`7' 0\"` interior standing height**, `40 gal` fresh water, `32\"×26\"` enclosed wet bath, and `300Ah` (`~3.84 kWh`) base lithium expandable to `900Ah` (`+$10,000`). That undercuts a Sprinter Class B [Winnebago Revel](/models/winnebago-revel) (`$261,808+` published MSRP) by `$62,808` while giving you a solid front axle and two-speed `4-Low` transfer case. **Skip the Paragon if:** you require full published exterior dimensions and GVWR figures before ordering—Supertramp currently omits exterior length, width, roof height, and GVWR from its public web spec sheet."
+    },
+    {
+      "type": "h3",
+      "heading": "Rossmönster Baja Trail ($384,979+): 9' 11\" hard-sided actuating pop-top & 12.8 kWh radiant luxury",
+      "text": "Built in Longmont, Colorado on a Ford F-350 Lariat 4x4, the [Rossmönster Baja Trail](/models/rossmonster-baja) solves the top-heavy sway of tall expedition boxes with an **actuating hard-sided composite pop-top** that lowers driving height to **`9' 11\"`** (`23' 6\"` long × `85\"` wide)—keeping center of gravity low off-road while opening to `6' 6\"` interior headroom at camp ([compare Paragon vs. Baja Trail](/compare/supertramp-paragon-vs-rossmonster-baja)). Standard spec packs **`1,000Ah` (`~12.8 kWh`)** of lithium, a `5,000W` inverter, `40 gal` fresh water, and **hydronic radiant-floor heating**. **Skip the Baja Trail if:** you refuse to raise/lower a roof in severe sleet or 50-mph desert gusts, or if `$384,979+` overshoots your budget when fixed-roof AWD crossovers cost `$155k` less."
+    },
+    {
+      "type": "h3",
+      "heading": "Storyteller GXV HILT ($505,222 See-Through) & Supertramp Megatron ($495,975+, Paused): Class 5 Titans",
+      "text": "Stepping up to `19,500-lb` GVWR **Class 5** commercial chassis (Ram 5500 6.7L Cummins on the [Storyteller GXV HILT](/models/storyteller-gxv-hilt); Elevation Off Grid Ford F-550 on `41-inch` tires on the [Supertramp Megatron](/models/supertramp-megatron)) moves you out of camper-van scale into true expedition trucks ([compare Baja Trail vs. GXV HILT](/compare/rossmonster-baja-vs-storyteller-gxv-hilt)). The GXV HILT pairs LiquidSpring active hydraulic suspension and a carbon/Kevlar vacuum-infused capsule with **`120` gallons of fresh water** (`1,001 lbs` of water alone!), **`16.8 kWh` M-Power 48V lithium**, and `1,325W` of solar. Note that Supertramp's Megatron is currently on **production hiatus (not accepting new orders)** while Supertramp scales Paragon production. **Skip Class 5 trucks if:** you want to park in standard downtown lots (`96\"` wide × `29' 0\"` long on HILT) or store inside a `12-foot` residential RV shop—at **`12' 7\"` tall**, the GXV HILT strictly requires a **14-foot commercial or agricultural bay door**."
+    },
+    {
+      "type": "h2",
+      "heading": "4 Expensive Brochure Traps to Audit Before You Buy a 4x4 Class C",
+      "text": "Before signing a buyer's order on any crossover or expedition truck, run these four primary-source checks:"
+    },
+    {
+      "type": "ul",
+      "items": [
+        "**Trap 1 — Assuming 'All-Wheel Drive' includes a 4-Low transfer case:** Neither Ford Transit Intelligent AWD (EKKO 22A, AEONrv) nor Mercedes-Benz Sprinter 2.0L AWD (EKKO 23B, Open Trail 25 AO) has low-range gearing. For steep, technical rock ledges requiring 4-Low crawl control, you need a truck-frame build (Paragon, Baja, or custom [Field Van Classic 4x4](/blog/field-van-vs-sportsmobile) E-350 cutaway w/ Atlas II transfer case).",
+        "**Trap 2 — The 10-ft, 12-ft & 14-ft Shop Door Trap:** None of these 8 rigs fits a 7–8 ft residential garage. Fixed-roof crossovers (`10' 0\"` to `11' 2\"`) require a **12-ft RV shop door** (even Rossmönster's `9' 11\"` lowered pop-top leaves only `1 inch` under a 10-ft header before driveway apron slope!), and the `12' 7\"` Storyteller GXV HILT crashes into a 12-ft door and demands a **14-ft commercial bay** ([full garage & shop fit guide](/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth)).",
+        "**Trap 3 — Full Water Tanks Eat 334 to 1,001 Pounds of Payload:** `50` to `120` gallons sounds effortless until you multiply by `8.34 lbs/gal` (`417 lbs` on EKKO, `492 lbs` on AEONrv, `1,001 lbs` on GXV HILT). Test your exact passenger + water + e-bike weight in our [Real Payload (OCCC) Calculator](/systems/payload-calculator).",
+        "**Trap 4 — Window-Sticker MSRP vs. See-Through / Lot Pricing & Warranty Conflicts:** Storyteller's GXV HILT carries a `$707,311.15` window-sticker MSRP alongside a `$505,222` See-Through direct price; Tiffin omits MSRP entirely online while dealers discount heavily off `~$260k+` stickers; and AEONrv's public website shows a documented discrepancy between 3-year and 10-year Victron battery warranty mentions across subpages (confirm exact written battery term on your purchase contract)."
+      ]
+    },
+    {
+      "type": "faq-group",
+      "faqs": [
+        {
+          "question": "What is the difference between an AWD Class C crossover and a true 4x4 expedition truck?",
+          "answer": "AWD Class C crossovers like the Winnebago EKKO 22A, EKKO 23B, AEONrv, and Tiffin Open Trail 25 AO build composite cabins onto Ford Transit or Mercedes-Benz Sprinter commercial van cutaways—giving car-like highway manners and automatic all-wheel-drive snow/gravel traction, but zero low-range transfer case (no 4-Low). Expedition trucks like the Supertramp Paragon, Rossmönster Baja Trail, and Storyteller GXV HILT build onto heavy-duty Ford F-350, F-550, or Class 5 Ram 5500 truck frames with solid front axles, two-speed 4WD low-range transfer cases, and torsion-free subframes."
+        },
+        {
+          "question": "Which compact 4x4 or AWD Class C RV has no slide-outs and a dry bath?",
+          "answer": "The Winnebago EKKO 22A ($215,551+, Ford Transit AWD) and Winnebago EKKO 23B ($250,014+, Sprinter 3500 AWD) both eliminate slide-outs completely and feature a pivoting-wall dry/wet bath that swings the sink wall over the 5-gallon cassette toilet to form an isolated 24-by-30-inch shower stall—keeping the toilet and vanity dry."
+        },
+        {
+          "question": "Which compact AWD Class C RV has the best winter insulation and largest water tank?",
+          "answer": "Among van-cutaway AWD crossovers, the AEONrv ($229,500+) leads fresh-water capacity at 59 gallons inside a heated, thermal-bridge-free R-15 vacuum-bonded closed-cell foam cabin, followed closely by the Winnebago EKKO 22A and 23B at 50 gallons in a heated double-floor basement and Tiffin Open Trail 25 AO at 48 gallons in-house. Stepping up to Class 5 expedition trucks, the Storyteller GXV HILT carries 120 gallons of internal fresh water."
+        },
+        {
+          "question": "What is the lowest-priced 4x4 composite truck or AWD Class C crossover in 2026?",
+          "answer": "In our verified ledger, the lowest turnkey starting price is the Supertramp Campers Paragon at $199,000+ (which includes a Regular Cab Ford F-350 7.3L V8 4x4 truck and 7-foot-interior composite habitat with 40 gallons of fresh water). Among van-cutaway AWD crossovers, the Winnebago EKKO 22A starts lowest at $215,551+ manufacturer base MSRP."
+        },
+        {
+          "question": "Will a Winnebago EKKO, AEONrv, or Storyteller GXV HILT fit in a 12-foot RV garage?",
+          "answer": "The AEONrv (~10 feet tall), Winnebago EKKO 22A (10 feet 6 inches), Winnebago EKKO 23B (10 feet 11 inches), Tiffin Open Trail 25 AO (11 feet 2 inches), and lowered Rossmönster Baja Trail (9 feet 11 inches) clear a 12-foot RV shop door with high-lift tracks, though none clears a standard 7-to-8-foot home garage. At 12 feet 7 inches tall, the Storyteller Overland GXV HILT will NOT clear a 12-foot RV door and requires a 14-foot commercial or agricultural bay door."
+        },
+        {
+          "question": "Is the Supertramp Campers Megatron still available to order?",
+          "answer": "No. As verified on supertrampcampers.com/megatron/, the Ford F-550-based Supertramp Megatron ($495,975+) is currently on production hiatus and not accepting new customer orders while Supertramp focuses production on the F-350-based Paragon and slide-in truck campers."
+        }
+      ]
+    }
+  ]
+};

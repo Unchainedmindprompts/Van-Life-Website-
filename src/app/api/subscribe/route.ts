@@ -25,6 +25,10 @@ export async function POST(req: Request) {
     answers?: unknown;
     matchId?: unknown;
     runnerUpId?: unknown;
+    source?: unknown;
+    vanA?: unknown;
+    vanB?: unknown;
+    audienceOnly?: unknown;
   };
   try {
     body = await req.json();
@@ -50,6 +54,13 @@ export async function POST(req: Request) {
       : {};
 
   const apiKey = process.env.RESEND_API_KEY;
+  const audienceId = process.env.RESEND_AUDIENCE_ID;
+  const audienceOnly = body.audienceOnly === true;
+
+  if (audienceOnly && (!apiKey || !audienceId)) {
+    return NextResponse.json({ ok: true, audienceSynced: false });
+  }
+
   if (!apiKey) {
     return failure(
       req,
@@ -58,18 +69,30 @@ export async function POST(req: Request) {
     );
   }
 
-  const audienceId = process.env.RESEND_AUDIENCE_ID;
   const from = process.env.RESEND_FROM_EMAIL || BUSINESS.resendFromDefault;
   const to = process.env.RESEND_TO_EMAIL || BUSINESS.email;
+  const sourceLabel =
+    typeof body.source === "string" && body.source.trim()
+      ? body.source.trim().slice(0, 64)
+      : "find-my-van-quiz";
 
   // 1. Optional Resend Audience storage when configured
   if (audienceId) {
-    const contactData: Record<string, string> = {
-      source: "find-my-van-quiz",
-      match: matchId,
-      runner_up: runnerUpId,
-      used_van_alerts: wantsAlerts ? "yes" : "no",
-    };
+    const contactData: Record<string, string> =
+      sourceLabel === "compare-request"
+        ? {
+            source: "compare-request",
+            van_a:
+              typeof body.vanA === "string" ? body.vanA.trim().slice(0, 120) : "",
+            van_b:
+              typeof body.vanB === "string" ? body.vanB.trim().slice(0, 120) : "",
+          }
+        : {
+            source: sourceLabel,
+            match: matchId,
+            runner_up: runnerUpId,
+            used_van_alerts: wantsAlerts ? "yes" : "no",
+          };
     for (const [k, v] of Object.entries(answersObj)) {
       if (typeof v === "string") contactData[`q_${k}`] = v.slice(0, 64);
     }
@@ -81,6 +104,10 @@ export async function POST(req: Request) {
       },
       body: JSON.stringify({ email, unsubscribed: false, data: contactData }),
     }).catch(() => null);
+  }
+
+  if (audienceOnly) {
+    return NextResponse.json({ ok: true, audienceSynced: Boolean(audienceId) });
   }
 
   // 2. Transactional notification to Starry Van inbox

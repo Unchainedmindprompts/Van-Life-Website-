@@ -1,36 +1,10 @@
-import revelFacts from "../../data/facts/winnebago-revel.json" with { type: "json" };
-import travatoFacts from "../../data/facts/winnebago-travato.json" with { type: "json" };
-import solisFacts from "../../data/facts/winnebago-solis.json" with { type: "json" };
-import sequenceFacts from "../../data/facts/thor-sequence.json" with { type: "json" };
-import tellaroFacts from "../../data/facts/thor-tellaro.json" with { type: "json" };
-import storytellerModeFacts from "../../data/facts/storyteller-overland-mode.json" with { type: "json" };
-import t45Facts from "../../data/facts/remote-vans-t45.json" with { type: "json" };
-import fridayFacts from "../../data/facts/remote-vans-friday.json" with { type: "json" };
-import oasisFacts from "../../data/facts/remote-vans-oasis.json" with { type: "json" };
-import aegisFacts from "../../data/facts/remote-vans-aegis.json" with { type: "json" };
-import novaFacts from "../../data/facts/coachmen-nova.json" with { type: "json" };
-import galleriaFacts from "../../data/facts/coachmen-galleria.json" with { type: "json" };
-import terrenoFacts from "../../data/facts/grech-terreno.json" with { type: "json" };
-import interstateFacts from "../../data/facts/airstream-interstate-24glx.json" with { type: "json" };
-import palladiumFacts from "../../data/facts/thor-palladium.json" with { type: "json" };
-import ontour22Facts from "../../data/facts/pleasure-way-ontour-22.json" with { type: "json" };
-import lineageVtFacts from "../../data/facts/grand-design-lineage-vt.json" with { type: "json" };
-import expanseFacts from "../../data/facts/entegra-expanse.json" with { type: "json" };
-import beyondFacts from "../../data/facts/coachmen-beyond.json" with { type: "json" };
-import ekko22aFacts from "../../data/facts/winnebago-ekko-22a.json" with { type: "json" };
-import ekko23bFacts from "../../data/facts/winnebago-ekko-23b.json" with { type: "json" };
-import aeonrvFacts from "../../data/facts/aeonrv.json" with { type: "json" };
-import openTrail25aoFacts from "../../data/facts/tiffin-open-trail-25ao.json" with { type: "json" };
-import paragonFacts from "../../data/facts/supertramp-paragon.json" with { type: "json" };
-import megatronFacts from "../../data/facts/supertramp-megatron.json" with { type: "json" };
-import bajaFacts from "../../data/facts/rossmonster-baja.json" with { type: "json" };
-import gxvHiltFacts from "../../data/facts/storyteller-gxv-hilt.json" with { type: "json" };
-import condor22tFacts from "../../data/facts/entegra-condor-22t.json" with { type: "json" };
-import condor23sFacts from "../../data/facts/entegra-condor-23s.json" with { type: "json" };
-import graniteRidge22tFacts from "../../data/facts/jayco-granite-ridge-22t.json" with { type: "json" };
-import accoladeXt29tFacts from "../../data/facts/entegra-accolade-xt-29t.json" with { type: "json" };
-import senecaXt29tFacts from "../../data/facts/jayco-seneca-xt-29t.json" with { type: "json" };
-import isata528ssFacts from "../../data/facts/dynamax-isata-5-28ss-4x4.json" with { type: "json" };
+import {
+  FACT_LEDGERS_BY_SLUG,
+  type FactAttribute,
+  type FactLedger,
+} from "./fact-ledgers";
+
+export type { FactAttribute, FactLedger };
 
 /**
  * Model pages: the /models/<slug> guides. Display specs come from
@@ -42,31 +16,6 @@ import isata528ssFacts from "../../data/facts/dynamax-isata-5-28ss-4x4.json" wit
  * to /models/<slug> for exactly the slugs in MODEL_PAGE_SLUGS, and the
  * sitemap is generated from the same list.
  */
-
-export interface FactAttribute {
-  attribute: string;
-  value: string | number;
-  unit?: string;
-  sourceUrl: string;
-  sourceType: string;
-  status: string;
-  retrievedAt: string;
-  note?: string;
-}
-
-export interface FactLedger {
-  model: string;
-  name: string;
-  builder: string;
-  modelYear: number;
-  attributes: FactAttribute[];
-  conflicts: {
-    attribute: string;
-    values: { value: number | string; sourceUrl: string }[];
-    note?: string;
-    chosen: { value: number | string; source: string };
-  }[];
-}
 
 export interface ModelPageContent {
   slug: string;
@@ -131,7 +80,7 @@ export const modelPages: ModelPageContent[] = [
       "4x4-van-is-it-worth-it",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
-    ledger: revelFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["winnebago-revel"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -178,7 +127,7 @@ export const modelPages: ModelPageContent[] = [
       "best-class-b-vans-for-winter",
       "off-grid-power-systems-class-b",
     ],
-    ledger: travatoFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["winnebago-travato"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -225,7 +174,7 @@ export const modelPages: ModelPageContent[] = [
       "class-b-fresh-water-capacity-compared",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
-    ledger: storytellerModeFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["storyteller-overland-mode"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -272,7 +221,7 @@ export const modelPages: ModelPageContent[] = [
       "class-b-vans-with-cassette-toilets",
       "best-class-b-vans-under-175k",
     ],
-    ledger: solisFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["winnebago-solis"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -319,7 +268,7 @@ export const modelPages: ModelPageContent[] = [
       "best-class-b-vans-under-175k",
       "class-b-van-bathrooms-wet-bath-dry-bath",
     ],
-    ledger: sequenceFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["thor-sequence"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -366,7 +315,7 @@ export const modelPages: ModelPageContent[] = [
       "class-b-van-bathrooms-wet-bath-dry-bath",
       "promaster-vs-sprinter-vs-transit-class-b",
     ],
-    ledger: tellaroFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["thor-tellaro"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -413,7 +362,7 @@ export const modelPages: ModelPageContent[] = [
       "best-class-b-vans-for-winter",
       "off-grid-power-systems-class-b",
     ],
-    ledger: t45Facts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["remote-vans-t45"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -460,7 +409,7 @@ export const modelPages: ModelPageContent[] = [
       "best-class-b-vans-for-winter",
       "off-grid-power-systems-class-b",
     ],
-    ledger: fridayFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["remote-vans-friday"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -507,7 +456,7 @@ export const modelPages: ModelPageContent[] = [
       "best-class-b-vans-for-winter",
       "off-grid-power-systems-class-b",
     ],
-    ledger: oasisFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["remote-vans-oasis"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -554,7 +503,7 @@ export const modelPages: ModelPageContent[] = [
       "best-class-b-vans-for-winter",
       "off-grid-power-systems-class-b",
     ],
-    ledger: aegisFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["remote-vans-aegis"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -601,7 +550,7 @@ export const modelPages: ModelPageContent[] = [
       "class-b-fresh-water-capacity-compared",
       "how-much-does-a-class-b-van-cost",
     ],
-    ledger: novaFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["coachmen-nova"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -648,7 +597,7 @@ export const modelPages: ModelPageContent[] = [
       "how-much-does-a-class-b-van-cost",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
-    ledger: galleriaFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["coachmen-galleria"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -695,7 +644,7 @@ export const modelPages: ModelPageContent[] = [
       "how-much-does-a-class-b-van-cost",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
-    ledger: terrenoFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["grech-terreno"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -742,7 +691,7 @@ export const modelPages: ModelPageContent[] = [
       "how-much-does-a-class-b-van-cost",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
-    ledger: interstateFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["airstream-interstate-24glx"],
     verifiedDate: "2026-10-16",
   },
   {
@@ -789,7 +738,7 @@ export const modelPages: ModelPageContent[] = [
       "class-b-vans-with-cassette-toilets",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
-    ledger: palladiumFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["thor-palladium"],
     verifiedDate: "2026-12-03",
   },
   {
@@ -836,7 +785,7 @@ export const modelPages: ModelPageContent[] = [
       "off-grid-power-systems-class-b",
       "class-b-van-bathrooms-wet-bath-dry-bath",
     ],
-    ledger: ontour22Facts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["pleasure-way-ontour-22"],
     verifiedDate: "2026-12-03",
   },
   {
@@ -883,7 +832,7 @@ export const modelPages: ModelPageContent[] = [
       "off-grid-power-systems-class-b",
       "best-class-b-vans-for-winter",
     ],
-    ledger: lineageVtFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["grand-design-lineage-vt"],
     verifiedDate: "2026-12-03",
   },
   {
@@ -930,7 +879,7 @@ export const modelPages: ModelPageContent[] = [
       "class-b-fresh-water-capacity-compared",
       "how-much-does-a-class-b-van-cost",
     ],
-    ledger: expanseFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["entegra-expanse"],
     verifiedDate: "2026-12-03",
   },
   {
@@ -977,7 +926,7 @@ export const modelPages: ModelPageContent[] = [
       "off-grid-power-systems-class-b",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
-    ledger: beyondFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["coachmen-beyond"],
     verifiedDate: "2026-12-03",
   },
   {
@@ -1025,7 +974,7 @@ export const modelPages: ModelPageContent[] = [
       "best-class-b-vans-for-winter",
       "best-transit-based-class-b-vans",
     ],
-    ledger: ekko22aFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["winnebago-ekko-22a"],
     verifiedDate: "2026-12-04",
   },
   {
@@ -1074,7 +1023,7 @@ export const modelPages: ModelPageContent[] = [
       "class-b-fresh-water-capacity-compared",
       "best-class-b-vans-for-winter",
     ],
-    ledger: ekko23bFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["winnebago-ekko-23b"],
     verifiedDate: "2026-12-04",
   },
   {
@@ -1122,7 +1071,7 @@ export const modelPages: ModelPageContent[] = [
       "class-b-fresh-water-capacity-compared",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
-    ledger: aeonrvFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["aeonrv"],
     verifiedDate: "2026-12-04",
   },
   {
@@ -1171,7 +1120,7 @@ export const modelPages: ModelPageContent[] = [
       "how-much-does-a-class-b-van-cost",
       "off-grid-power-systems-class-b",
     ],
-    ledger: openTrail25aoFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["tiffin-open-trail-25ao"],
     verifiedDate: "2026-12-04",
   },
   {
@@ -1219,7 +1168,7 @@ export const modelPages: ModelPageContent[] = [
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
       "off-grid-power-systems-class-b",
     ],
-    ledger: paragonFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["supertramp-paragon"],
     verifiedDate: "2026-12-04",
   },
   {
@@ -1267,7 +1216,7 @@ export const modelPages: ModelPageContent[] = [
       "best-class-b-vans-for-winter",
       "how-much-does-a-class-b-van-cost",
     ],
-    ledger: megatronFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["supertramp-megatron"],
     verifiedDate: "2026-12-04",
   },
   {
@@ -1315,7 +1264,7 @@ export const modelPages: ModelPageContent[] = [
       "off-grid-power-systems-class-b",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
-    ledger: bajaFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["rossmonster-baja"],
     verifiedDate: "2026-12-04",
   },
   {
@@ -1363,7 +1312,7 @@ export const modelPages: ModelPageContent[] = [
       "class-b-fresh-water-capacity-compared",
       "off-grid-power-systems-class-b",
     ],
-    ledger: gxvHiltFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["storyteller-gxv-hilt"],
     verifiedDate: "2026-12-04",
   },
   {
@@ -1411,7 +1360,7 @@ export const modelPages: ModelPageContent[] = [
       "class-b-fresh-water-capacity-compared",
       "off-grid-power-systems-class-b",
     ],
-    ledger: condor22tFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["entegra-condor-22t"],
     verifiedDate: "2026-12-12",
   },
   {
@@ -1459,7 +1408,7 @@ export const modelPages: ModelPageContent[] = [
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
       "class-b-fresh-water-capacity-compared",
     ],
-    ledger: condor23sFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["entegra-condor-23s"],
     verifiedDate: "2026-12-12",
   },
   {
@@ -1507,7 +1456,7 @@ export const modelPages: ModelPageContent[] = [
       "class-b-fresh-water-capacity-compared",
       "how-much-does-a-class-b-van-cost",
     ],
-    ledger: graniteRidge22tFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["jayco-granite-ridge-22t"],
     verifiedDate: "2026-12-12",
   },
   {
@@ -1555,7 +1504,7 @@ export const modelPages: ModelPageContent[] = [
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
       "class-b-van-bathrooms-wet-bath-dry-bath",
     ],
-    ledger: accoladeXt29tFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["entegra-accolade-xt-29t"],
     verifiedDate: "2026-12-12",
   },
   {
@@ -1603,7 +1552,7 @@ export const modelPages: ModelPageContent[] = [
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
       "how-much-does-a-class-b-van-cost",
     ],
-    ledger: senecaXt29tFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["jayco-seneca-xt-29t"],
     verifiedDate: "2026-12-12",
   },
   {
@@ -1651,7 +1600,7 @@ export const modelPages: ModelPageContent[] = [
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
       "off-grid-power-systems-class-b",
     ],
-    ledger: isata528ssFacts as unknown as FactLedger,
+    ledger: FACT_LEDGERS_BY_SLUG["dynamax-isata-5-28ss-4x4"],
     verifiedDate: "2026-12-12",
   },
 ];

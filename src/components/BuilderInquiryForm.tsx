@@ -3,11 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { parseBuilderPrefill } from "@/lib/agent-handoff";
 import type { ReferralChannel } from "@/lib/inquiry-validation";
-import {
-  getWeb3FormsKey,
-  isValidEmail,
-  submitWeb3Forms,
-} from "@/lib/web3forms";
+import { useStarryInquirySubmit } from "@/lib/use-starry-inquiry";
 import { registerWebMcpTools, useUrlSearch } from "@/components/WebMcpBridge";
 
 export default function BuilderInquiryForm({
@@ -39,10 +35,7 @@ export default function BuilderInquiryForm({
   const hasPrefillDraft = webMcpActive || urlPrefill.prefilledFields.length > 0;
 
   const [botcheck, setBotcheck] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle"
-  );
-  const [errorMsg, setErrorMsg] = useState("");
+  const { status, errorMessage, reset, submit } = useStarryInquirySubmit();
   const formRef = useRef<HTMLFormElement | null>(null);
 
   useEffect(() => {
@@ -104,7 +97,7 @@ export default function BuilderInquiryForm({
           if (parsed.chassisPref) setChassisEdit(parsed.chassisPref);
           if (parsed.notes) setNotesEdit(parsed.notes);
           setWebMcpActive(true);
-          setErrorMsg("");
+          reset();
 
           formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
 
@@ -128,75 +121,34 @@ export default function BuilderInquiryForm({
         },
       },
     ]);
-  }, [builderName, builderSlug, cityDisplay, name, email]);
+  }, [builderName, builderSlug, cityDisplay, name, email, reset]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    setErrorMsg("");
+    const formattedMessage = `Builder: ${builderName} (${cityDisplay})\nInterest: ${interestType}\nPlatform: ${chassisPref}\nNotes: ${notes.trim() || "None"}`;
 
-    if (botcheck.trim() !== "") return;
-    if (!name.trim() || !isValidEmail(email)) {
-      setErrorMsg("Please enter your name and a valid email address.");
-      setStatus("error");
-      return;
-    }
-
-    setStatus("sending");
-    const web3Key = getWeb3FormsKey();
-
-    try {
-      if (web3Key) {
-        const result = await submitWeb3Forms({
-          accessKey: web3Key,
-          subject: `Starry Van Builder Intro: ${builderName}`,
-          name: name.trim(),
-          email: email.trim(),
-          botcheck,
-          fields: {
-            builder_name: builderName,
-            builder_slug: builderSlug,
-            builder_location: cityDisplay,
-            inquiry_type: interestType,
-            preferred_platform: chassisPref,
-            buyer_notes: notes.trim() || "No additional notes provided.",
-            source_page: `/builders/${builderSlug}`,
-            referral_channel: viaChannel,
-          },
-        });
-        if (result.ok) {
-          setStatus("sent");
-          return;
-        }
-        setErrorMsg(result.error);
-        setStatus("error");
-        return;
-      }
-
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          topic: "builder-intro",
-          message: `Builder: ${builderName} (${cityDisplay})\nInterest: ${interestType}\nPlatform: ${chassisPref}\nNotes: ${notes.trim() || "None"}`,
-          website: botcheck,
-          via: viaChannel,
-        }),
-      });
-
-      if (res.ok) {
-        setStatus("sent");
-      } else {
-        setErrorMsg(
-          "Unable to send request right now. Please try again or email mark@kodecite.ai."
-        );
-        setStatus("error");
-      }
-    } catch {
-      setErrorMsg("Network error while sending request. Please try again.");
-      setStatus("error");
-    }
+    await submit({
+      inquiry: {
+        name,
+        email,
+        topic: "builder-intro",
+        message: formattedMessage,
+        website: botcheck,
+        via: viaChannel,
+      },
+      web3Subject: `Starry Van Builder Intro: ${builderName}`,
+      web3Fields: {
+        topic: "builder-intro",
+        builder_name: builderName,
+        builder_slug: builderSlug,
+        builder_location: cityDisplay,
+        inquiry_type: interestType,
+        preferred_platform: chassisPref,
+        buyer_notes: notes.trim() || "No additional notes provided.",
+        source_page: `/builders/${builderSlug}`,
+        referral_channel: viaChannel,
+      },
+    });
   }
 
   if (status === "sent") {
@@ -209,7 +161,7 @@ export default function BuilderInquiryForm({
           We&apos;ve received your {builderName} inquiry.
         </h4>
         <p className="text-sm text-chalk/80 leading-relaxed">
-          Mark reviews every regional builder and inventory request personally
+          Our team reviews every regional builder and inventory request directly
           in Post Falls, Idaho—expect a direct human reply with spec guidance or
           a warm shop introduction within 1–2 business days.
         </p>
@@ -344,15 +296,15 @@ export default function BuilderInquiryForm({
         />
       </label>
 
-      {status === "error" && errorMsg && (
+      {status === "error" && errorMessage && (
         <p className="text-xs text-red-200 bg-red-950/60 border border-red-700 rounded-sm px-3 py-2">
-          {errorMsg}
+          {errorMessage}
         </p>
       )}
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
         <p className="font-mono text-[11px] text-chalk/55">
-          Zero automated dealer spam. Reviewed personally by Mark Abplanalp.
+          Zero automated dealer spam. Reviewed directly by StarryVan.
         </p>
         <button
           type="submit"

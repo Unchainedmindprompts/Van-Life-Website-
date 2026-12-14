@@ -10,7 +10,6 @@ import {
   type FormEvent,
 } from "react";
 import { parseBuyerConciergePrefill } from "@/lib/agent-handoff";
-import { BUSINESS } from "@/lib/business";
 import {
   BUYING_TIMELINE_LABELS,
   BUYING_TIMELINE_SHORT_LABELS,
@@ -28,16 +27,9 @@ import {
   hasActiveBuyerProfile,
   summarizeSavedProfileChips,
 } from "@/lib/buyer-garage";
-import {
-  validateInquiry,
-  type ReferralChannel,
-} from "@/lib/inquiry-validation";
+import type { ReferralChannel } from "@/lib/inquiry-validation";
 import { useBuyerGarage } from "@/lib/use-buyer-garage";
-import {
-  getWeb3FormsKey,
-  isValidEmail,
-  submitWeb3Forms,
-} from "@/lib/web3forms";
+import { useStarryInquirySubmit } from "@/lib/use-starry-inquiry";
 import { registerWebMcpTools, useUrlSearch } from "@/components/WebMcpBridge";
 
 function subscribeLocationHash(callback: () => void): () => void {
@@ -157,10 +149,8 @@ export default function BuyerConciergeCard({
   const showOptionalPhone = isPhoneEligibleForConcierge(timeline, path);
 
   const [botcheck, setBotcheck] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
-    "idle"
-  );
-  const [errorMsg, setErrorMsg] = useState("");
+  const { status, errorMessage, reset, fail, submit } =
+    useStarryInquirySubmit();
   const [submittedDossier, setSubmittedDossier] = useState("");
   const [receiptCopied, setReceiptCopied] = useState(false);
 
@@ -254,7 +244,7 @@ export default function BuyerConciergeCard({
 
           setManualExpanded(true);
           setWebMcpActive(true);
-          setErrorMsg("");
+          reset();
 
           containerRef.current?.scrollIntoView({
             behavior: "smooth",
@@ -290,7 +280,7 @@ export default function BuyerConciergeCard({
         },
       },
     ]);
-  }, [modelSlug, targetModels, timeline, path, name, email, stateOrZip]);
+  }, [modelSlug, targetModels, timeline, path, name, email, stateOrZip, reset]);
 
   function handleSelectIntent(nextIntent: ConciergeIntent) {
     setIntentEdit(nextIntent);
@@ -314,24 +304,11 @@ export default function BuyerConciergeCard({
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    setErrorMsg("");
 
-    if (botcheck.trim() !== "") return;
-    if (!name.trim()) {
-      setErrorMsg("Please enter your name.");
-      setStatus("error");
-      return;
-    }
-    if (!isValidEmail(email)) {
-      setErrorMsg("Please enter a valid reply email address.");
-      setStatus("error");
-      return;
-    }
     if (!stateOrZip.trim()) {
-      setErrorMsg(
+      fail(
         "Please enter your home State or ZIP so we can check regional availability, taxes, and elevation/winter fit."
       );
-      setStatus("error");
       return;
     }
 
@@ -352,99 +329,46 @@ export default function BuyerConciergeCard({
       via: viaChannel,
     });
 
-    const checked = validateInquiry({
-      name: name.trim(),
-      email: email.trim(),
-      topic: "buyer-concierge",
-      message: dossierText,
-      website: botcheck,
-      via: viaChannel,
+    const delivered = await submit({
+      inquiry: {
+        name,
+        email,
+        topic: "buyer-concierge",
+        message: dossierText,
+        website: botcheck,
+        via: viaChannel,
+      },
+      web3Subject: `StarryVan Price & Availability Check [${readinessTier}]: ${targetModels[0]}`,
+      web3Fields: {
+        topic: "buyer-concierge",
+        inquiry_type: "StarryVan Price, Spec & Availability Check",
+        readiness_tier: readinessTier,
+        concierge_intent: CONCIERGE_INTENT_LABELS[intent],
+        buying_window: BUYING_TIMELINE_LABELS[timeline],
+        purchase_path: PURCHASE_PATH_LABELS[path],
+        buyer_state_zip: stateOrZip.trim(),
+        optional_phone:
+          showOptionalPhone && phone.trim()
+            ? phone.trim()
+            : "Email-only (no phone requested)",
+        target_models: targetModels.join(" | "),
+        configured_street_band: streetBandLabel || "Published baseline",
+        selected_addons:
+          selectedAddOnLabels.length > 0
+            ? selectedAddOnLabels.join("; ")
+            : "None toggled",
+        garage_profile_chips:
+          garageProfileChips.length > 0
+            ? garageProfileChips.join(" · ")
+            : "None saved",
+        source_page: sourceRoute,
+        referral_channel: viaChannel,
+        message: dossierText,
+      },
     });
 
-    if (!checked.ok) {
-      setErrorMsg(checked.error);
-      setStatus("error");
-      return;
-    }
-
-    setStatus("sending");
-    const web3Key = getWeb3FormsKey();
-
-    try {
-      if (web3Key) {
-        const result = await submitWeb3Forms({
-          accessKey: web3Key,
-          subject: `StarryVan Price & Availability Check [${readinessTier}]: ${targetModels[0]}`,
-          name: checked.data.name,
-          email: checked.data.email,
-          botcheck,
-          fields: {
-            inquiry_type: "StarryVan Price, Spec & Availability Check",
-            readiness_tier: readinessTier,
-            concierge_intent: CONCIERGE_INTENT_LABELS[intent],
-            buying_window: BUYING_TIMELINE_LABELS[timeline],
-            purchase_path: PURCHASE_PATH_LABELS[path],
-            buyer_state_zip: stateOrZip.trim(),
-            optional_phone:
-              showOptionalPhone && phone.trim()
-                ? phone.trim()
-                : "Email-only (no phone requested)",
-            target_models: targetModels.join(" | "),
-            configured_street_band:
-              streetBandLabel || "Published baseline",
-            selected_addons:
-              selectedAddOnLabels.length > 0
-                ? selectedAddOnLabels.join("; ")
-                : "None toggled",
-            garage_profile_chips:
-              garageProfileChips.length > 0
-                ? garageProfileChips.join(" · ")
-                : "None saved",
-            source_page: sourceRoute,
-            referral_channel: viaChannel,
-            message: dossierText,
-          },
-        });
-
-        if (result.ok) {
-          setSubmittedDossier(dossierText);
-          setStatus("sent");
-          return;
-        }
-        setErrorMsg(`${result.error} Or email ${BUSINESS.email} directly.`);
-        setStatus("error");
-        return;
-      }
-
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: checked.data.name,
-          email: checked.data.email,
-          topic: "buyer-concierge",
-          message: dossierText,
-          website: botcheck,
-          via: viaChannel,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
-        setSubmittedDossier(dossierText);
-        setStatus("sent");
-      } else {
-        setErrorMsg(
-          typeof data.error === "string"
-            ? data.error
-            : `Online delivery is temporarily unavailable. Please email ${BUSINESS.email} directly.`
-        );
-        setStatus("error");
-      }
-    } catch {
-      setErrorMsg(
-        `Network error while sending dossier. Please try again or email ${BUSINESS.email}.`
-      );
-      setStatus("error");
+    if (delivered) {
+      setSubmittedDossier(dossierText);
     }
   }
 
@@ -818,9 +742,9 @@ export default function BuyerConciergeCard({
               />
             </label>
 
-            {status === "error" && errorMsg && (
+            {status === "error" && errorMessage && (
               <p className="text-xs text-red-200 bg-red-950/60 border border-red-700 rounded-sm px-3.5 py-2.5">
-                {errorMsg}
+                {errorMessage}
               </p>
             )}
 

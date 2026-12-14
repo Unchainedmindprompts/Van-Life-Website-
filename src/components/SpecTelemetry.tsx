@@ -178,24 +178,24 @@ export function SpecMeterBar({
 
   const isLight = surface === "light";
 
-  const labelCls = isLight ? "text-charcoal-600" : "text-sand-400";
-  const valueCls = isLight ? "text-charcoal-950" : "text-sand-100";
+  const labelCls = isLight ? "text-ink-muted" : "text-chalk/65";
+  const valueCls = isLight ? "text-ink" : "text-chalk";
   const trackCls = isLight
-    ? "bg-sand-200 border border-sand-300/80"
-    : "bg-charcoal-950 border border-charcoal-700";
+    ? "bg-chalk border border-ink/15"
+    : "bg-basalt-deep border border-white/16";
 
   const fillCls =
     tone === "forest"
       ? isLight
-        ? "bg-forest-600"
-        : "bg-forest-500"
+        ? "bg-alpine"
+        : "bg-alpine-bright"
       : isLight
-        ? "bg-earth-700"
-        : "bg-earth-500";
+        ? "bg-signal-ink"
+        : "bg-champagne";
 
   const badgeCls = isLight
-    ? "bg-forest-900/10 border border-forest-700/40 text-forest-800"
-    : "bg-forest-900/60 border border-forest-700 text-forest-400";
+    ? "bg-alpine/12 border border-alpine/35 text-alpine"
+    : "bg-alpine/25 border border-alpine-bright/45 text-alpine-bright";
 
   return (
     <div>
@@ -207,7 +207,7 @@ export function SpecMeterBar({
             <SpecIcon
               kind={icon}
               className={`w-3.5 h-3.5 ${
-                isLight ? "text-earth-700" : "text-earth-400"
+                isLight ? "text-signal-ink" : "text-champagne"
               }`}
             />
           )}
@@ -241,7 +241,7 @@ export function SpecMeterBar({
       {sublabel && (
         <p
           className={`text-[11px] mt-1 leading-snug ${
-            isLight ? "text-charcoal-600" : "text-sand-400"
+            isLight ? "text-ink-muted" : "text-chalk/65"
           }`}
         >
           {sublabel}
@@ -265,19 +265,19 @@ export function SpecPillRow({
       {items.map((item, idx) => {
         const cls = item.highlight
           ? isLight
-            ? "bg-forest-900/10 border-forest-700/40 text-forest-900"
-            : "bg-forest-900/45 border-forest-700 text-forest-400"
+            ? "bg-alpine/12 border-alpine/35 text-alpine"
+            : "bg-alpine/25 border-alpine-bright/45 text-alpine-bright"
           : isLight
-            ? "bg-sand-100 border-sand-300 text-charcoal-800"
-            : "bg-charcoal-900/90 border-charcoal-700 text-sand-200";
+            ? "bg-stone-card border-ink/15 text-ink"
+            : "bg-basalt/90 border-white/16 text-chalk";
 
         const iconCls = item.highlight
           ? isLight
-            ? "text-forest-700"
-            : "text-forest-400"
+            ? "text-alpine"
+            : "text-alpine-bright"
           : isLight
-            ? "text-earth-700"
-            : "text-earth-400";
+            ? "text-signal-ink"
+            : "text-champagne";
 
         return (
           <span

@@ -371,9 +371,15 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
 });
 
 test("retired sprinter-vs-transit-vs-promaster slug is absent from content & llms files and permanently redirected in next.config.ts", () => {
+  const postArticleRels = fs
+    .readdirSync(path.join(ROOT, "src/lib/posts"))
+    .filter((f) => f.endsWith(".ts"))
+    .map((f) => `src/lib/posts/${f}`);
+
   for (const rel of [
     "src/lib/posts.ts",
     "src/lib/post-content.ts",
+    ...postArticleRels,
     "src/lib/model-pages.ts",
     "public/llms.txt",
     "public/llms-full.txt",
@@ -729,4 +735,79 @@ test("zero stale legacy catalog/quiz/article counts across src/, agent.json, llm
       ),
     "public/agent.json capabilities[] must include /4x4-class-c-rvs"
   );
+});
+
+test("data/facts/*.json maps 1-to-1 with active models, legacy color shims & dead public assets are removed, and per-article modules stay under 500 KB", () => {
+  const activeFacts = fs
+    .readdirSync(path.join(ROOT, "data/facts"))
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => f.replace(/\.json$/, ""))
+    .sort();
+  const expectedSlugs = modelPages.map((m) => m.slug).sort();
+  assert.deepEqual(
+    activeFacts,
+    expectedSlugs,
+    "data/facts/*.json must map 1-to-1 with active modelPages slugs"
+  );
+
+  const referenceFacts = fs
+    .readdirSync(path.join(ROOT, "data/facts/reference"))
+    .filter((f) => f.endsWith(".json"))
+    .sort();
+  assert.deepEqual(referenceFacts, [
+    "forest-river-lucent.json",
+    "sportsmobile-penthouse.json",
+    "sportsmobile-sprinter.json",
+  ]);
+
+  assert.equal(fs.existsSync(path.join(ROOT, "public/logo.png")), true);
+  assert.equal(
+    fs.existsSync(path.join(ROOT, "public/images/logo-sv-header.png")),
+    true
+  );
+  for (const deadRel of [
+    "public/sw.js",
+    "public/file.svg",
+    "public/globe.svg",
+    "public/next.svg",
+    "public/vercel.svg",
+    "public/window.svg",
+    "public/images/logo-sv-lockup.png",
+    "public/images/logo-sv-van.png",
+    "public/images/logo-sv.png",
+    "public/images/logo-swirl-full.png",
+    "public/images/logo-swirl.png",
+    "public/images/logo-van-star.png",
+  ]) {
+    assert.equal(
+      fs.existsSync(path.join(ROOT, deadRel)),
+      false,
+      `Expected dead asset ${deadRel} to stay deleted`
+    );
+  }
+
+  const legacyTokenRe =
+    /(?:--color-|\b(?:bg|text|border|from|via|to|ring|divide|fill|stroke)-)(?:charcoal|earth|forest|sand)-[0-9]+\b/;
+  for (const file of walkSrc(path.join(ROOT, "src"))) {
+    const rel = path.relative(ROOT, file);
+    const text = fs.readFileSync(file, "utf8");
+    const match = text.match(legacyTokenRe);
+    assert.equal(
+      match,
+      null,
+      `Found legacy color token "${match?.[0] ?? ""}" in ${rel}`
+    );
+  }
+
+  const postModuleFiles = fs
+    .readdirSync(path.join(ROOT, "src/lib/posts"))
+    .filter((f) => f.endsWith(".ts"));
+  assert.equal(postModuleFiles.length, posts.length);
+  for (const modFile of postModuleFiles) {
+    const stat = fs.statSync(path.join(ROOT, "src/lib/posts", modFile));
+    assert.ok(
+      stat.size < 250_000,
+      `Expected src/lib/posts/${modFile} (${stat.size} B) to stay well below Babel's 500 KB threshold`
+    );
+  }
 });

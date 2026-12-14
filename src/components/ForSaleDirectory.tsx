@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { parseBuyerConciergePrefill } from "@/lib/agent-handoff";
-import { BUSINESS } from "@/lib/business";
 import {
   BUYING_TIMELINE_LABELS,
   BUYING_TIMELINE_SHORT_LABELS,
@@ -27,9 +26,8 @@ import {
   type VanListing,
 } from "@/lib/listings";
 import { formatVanName, vans } from "@/lib/vans";
-import { validateInquiry } from "@/lib/inquiry-validation";
 import { useBuyerGarage } from "@/lib/use-buyer-garage";
-import { getWeb3FormsKey, submitWeb3Forms } from "@/lib/web3forms";
+import { useStarryInquirySubmit } from "@/lib/use-starry-inquiry";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 import {
   PREFILL_FORSALE_CONCIERGE_EVENT,
@@ -195,10 +193,13 @@ export default function ForSaleDirectory({
   const [budget, setBudget] = useState<string>(BUDGET_BANDS[1]);
   const [mustHaves, setMustHaves] = useState<string[]>(["AWD / 4x4 Required"]);
   const [botcheck, setBotcheck] = useState("");
-  const [alertStatus, setAlertStatus] = useState<
-    "idle" | "sending" | "done" | "error"
-  >("idle");
-  const [alertError, setAlertError] = useState("");
+  const {
+    status: alertStatus,
+    errorMessage: alertError,
+    reset: resetAlert,
+    fail: failAlert,
+    submit: submitAlert,
+  } = useStarryInquirySubmit();
   const [submittedDossier, setSubmittedDossier] = useState("");
   const [receiptCopied, setReceiptCopied] = useState(false);
 
@@ -229,8 +230,7 @@ export default function ForSaleDirectory({
         );
       }
 
-      setAlertStatus("idle");
-      setAlertError("");
+      resetAlert();
 
       buyerAlertRef.current?.scrollIntoView({
         behavior: "smooth",
@@ -251,7 +251,7 @@ export default function ForSaleDirectory({
         onSpecCheckerPrefill
       );
     };
-  }, []);
+  }, [resetAlert]);
 
   const filteredListings = useMemo(() => {
     return listings.filter((item) => {
@@ -314,22 +314,19 @@ export default function ForSaleDirectory({
 
   async function handleAlertSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setAlertError("");
 
     if (
       activeIntent === "quote-sanity-check" &&
       !quoteListingInput.trim()
     ) {
-      setAlertStatus("error");
-      setAlertError(
+      failAlert(
         "Please paste the listing URL, dealer quote amount, or seller asking price you want us to check."
       );
       return;
     }
 
     if (!stateOrZip.trim()) {
-      setAlertStatus("error");
-      setAlertError(
+      failAlert(
         "Please enter your home State or ZIP so we can check regional inventory, taxes, and builder slots."
       );
       return;
@@ -367,100 +364,45 @@ export default function ForSaleDirectory({
       via: urlPrefill.via,
     });
 
-    const checked = validateInquiry({
-      name,
-      email,
-      topic: "buyer-concierge",
-      message: dossierMsg,
-      website: botcheck,
-      via: urlPrefill.via,
+    const delivered = await submitAlert({
+      inquiry: {
+        name,
+        email,
+        topic: "buyer-concierge",
+        message: dossierMsg,
+        website: botcheck,
+        via: urlPrefill.via,
+      },
+      web3Subject: `StarryVan ${
+        activeIntent === "quote-sanity-check"
+          ? "Listing / Quote Check"
+          : "Rig & Build-Slot Request"
+      } [${readinessTier}]: ${targetLabel}`,
+      web3Fields: {
+        topic: "buyer-concierge",
+        inquiry_type: CONCIERGE_INTENT_LABELS[activeIntent],
+        readiness_tier: readinessTier,
+        buying_window: BUYING_TIMELINE_LABELS[timeline],
+        purchase_path: PURCHASE_PATH_LABELS[purchasePath],
+        buyer_state_zip: stateOrZip.trim(),
+        optional_phone:
+          phoneEligible && phone.trim()
+            ? phone.trim()
+            : "Email-only (no phone requested)",
+        target_van_or_slot: targetLabel,
+        budget_ceiling: budget,
+        listing_or_quote_details:
+          activeIntent === "quote-sanity-check"
+            ? quoteListingInput.trim()
+            : "Sourcing mode",
+        must_have_specs: mustHavesStr,
+        referral_channel: urlPrefill.via,
+        message: dossierMsg,
+      },
     });
 
-    if (!checked.ok) {
-      setAlertStatus("error");
-      setAlertError(checked.error);
-      return;
-    }
-
-    setAlertStatus("sending");
-    const web3Key =
-      (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "").trim() || getWeb3FormsKey();
-
-    try {
-      if (web3Key) {
-        const res = await submitWeb3Forms({
-          accessKey: web3Key,
-          subject: `StarryVan ${
-            activeIntent === "quote-sanity-check"
-              ? "Listing / Quote Check"
-              : "Rig & Build-Slot Request"
-          } [${readinessTier}]: ${targetLabel}`,
-          name: checked.data.name,
-          email: checked.data.email,
-          botcheck,
-          fields: {
-            inquiry_type: CONCIERGE_INTENT_LABELS[activeIntent],
-            readiness_tier: readinessTier,
-            buying_window: BUYING_TIMELINE_LABELS[timeline],
-            purchase_path: PURCHASE_PATH_LABELS[purchasePath],
-            buyer_state_zip: stateOrZip.trim(),
-            optional_phone:
-              phoneEligible && phone.trim()
-                ? phone.trim()
-                : "Email-only (no phone requested)",
-            target_van_or_slot: targetLabel,
-            budget_ceiling: budget,
-            listing_or_quote_details:
-              activeIntent === "quote-sanity-check"
-                ? quoteListingInput.trim()
-                : "Sourcing mode",
-            must_have_specs: mustHavesStr,
-            referral_channel: urlPrefill.via,
-            message: dossierMsg,
-          },
-        });
-
-        if (res.ok) {
-          setSubmittedDossier(dossierMsg);
-          setAlertStatus("done");
-        } else {
-          setAlertStatus("error");
-          setAlertError(
-            `${res.error} Please email ${BUSINESS.email} directly.`
-          );
-        }
-        return;
-      }
-
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: checked.data.name,
-          email: checked.data.email,
-          topic: "buyer-concierge",
-          message: dossierMsg,
-          website: botcheck,
-          via: urlPrefill.via,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
-        setSubmittedDossier(dossierMsg);
-        setAlertStatus("done");
-      } else {
-        setAlertStatus("error");
-        setAlertError(
-          typeof data.error === "string"
-            ? data.error
-            : `Online concierge delivery is temporarily unavailable. Please email ${BUSINESS.email} directly.`
-        );
-      }
-    } catch {
-      setAlertStatus("error");
-      setAlertError(
-        `Could not reach the concierge service. Please email ${BUSINESS.email} directly.`
-      );
+    if (delivered) {
+      setSubmittedDossier(dossierMsg);
     }
   }
 
@@ -754,7 +696,7 @@ export default function ForSaleDirectory({
                 on real street pricing, battery math, and payload.
               </p>
 
-              {alertStatus === "done" ? (
+              {alertStatus === "sent" ? (
                 <div className="bg-basalt text-chalk border border-alpine-bright/45 rounded-sm p-6 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <p className="font-display font-extrabold uppercase text-2xl text-chalk">

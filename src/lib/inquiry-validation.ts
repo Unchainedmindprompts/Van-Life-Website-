@@ -15,7 +15,9 @@ export type InquiryTopic =
   | "used-van-alert"
   | "builder-press"
   | "builder-intro"
-  | "buyer-concierge";
+  | "buyer-concierge"
+  | "listing-submission"
+  | "listing-inquiry";
 
 export type ReferralChannel = "direct" | "agent" | "webmcp";
 
@@ -90,6 +92,22 @@ export function toStarryProblemJson(
   };
 }
 
+export function extractProblemError(
+  payload: unknown,
+  fallbackMessage: string
+): string {
+  if (payload && typeof payload === "object") {
+    const rec = payload as Record<string, unknown>;
+    if (typeof rec.error === "string" && rec.error.trim()) {
+      return rec.error.trim();
+    }
+    if (typeof rec.detail === "string" && rec.detail.trim()) {
+      return rec.detail.trim();
+    }
+  }
+  return fallbackMessage;
+}
+
 const EMAIL_RE = /^[^\s@<>\r\n]+@[^\s@<>\r\n]+\.[^\s@<>\r\n]+$/;
 const UNSAFE_URL_SCHEME_RE = /\b(?:javascript|data|vbscript|file):/i;
 const ALLOWED_TOPICS = new Set<InquiryTopic>([
@@ -100,6 +118,8 @@ const ALLOWED_TOPICS = new Set<InquiryTopic>([
   "builder-press",
   "builder-intro",
   "buyer-concierge",
+  "listing-submission",
+  "listing-inquiry",
 ]);
 
 export function validateInquiry(input: unknown): InquiryValidationResult {
@@ -214,7 +234,7 @@ export function validateInquiry(input: unknown): InquiryValidationResult {
       ok: false,
       status: 400,
       error:
-        "Please include a short note (at least 10 characters) so Mark knows how to help.",
+        "Please include a short note (at least 10 characters) so we know how to help.",
       field: "message",
     };
   }

@@ -3,12 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { parseContactPrefill } from "@/lib/agent-handoff";
 import { BUSINESS } from "@/lib/business";
-import {
-  validateInquiry,
-  type InquiryTopic,
-  type ReferralChannel,
-} from "@/lib/inquiry-validation";
-import { getWeb3FormsKey, submitWeb3Forms } from "@/lib/web3forms";
+import type { InquiryTopic, ReferralChannel } from "@/lib/inquiry-validation";
+import { useStarryInquirySubmit } from "@/lib/use-starry-inquiry";
 import { registerWebMcpTools, useUrlSearch } from "@/components/WebMcpBridge";
 
 const TOPICS: { value: InquiryTopic; label: string }[] = [
@@ -45,10 +41,7 @@ export default function ContactForm() {
   const hasPrefillDraft = webMcpActive || urlPrefill.prefilledFields.length > 0;
 
   const [website, setWebsite] = useState(""); // honeypot / botcheck
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">(
-    "idle"
-  );
-  const [errorText, setErrorText] = useState("");
+  const { status, errorMessage, reset, submit } = useStarryInquirySubmit();
   const formRef = useRef<HTMLFormElement | null>(null);
 
   useEffect(() => {
@@ -101,7 +94,7 @@ export default function ContactForm() {
           if (parsed.topic) setTopicEdit(parsed.topic);
           if (parsed.message) setMessageEdit(parsed.message);
           setWebMcpActive(true);
-          setErrorText("");
+          reset();
 
           formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
 
@@ -127,91 +120,33 @@ export default function ContactForm() {
         },
       },
     ]);
-  }, [name, email, message]);
+  }, [name, email, message, reset]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setErrorText("");
-
-    const checked = validateInquiry({
-      name,
-      email,
-      topic,
-      message,
-      website,
-      via: viaChannel,
-    });
-    if (!checked.ok) {
-      setStatus("error");
-      setErrorText(checked.error);
-      return;
-    }
-
-    setStatus("sending");
-    const web3Key =
-      (process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "").trim() || getWeb3FormsKey();
     const topicLabel =
-      TOPICS.find((t) => t.value === checked.data.topic)?.label ??
-      checked.data.topic;
+      TOPICS.find((t) => t.value === topic)?.label ?? topic;
 
-    try {
-      if (web3Key) {
-        const result = await submitWeb3Forms({
-          accessKey: web3Key,
-          subject: `Starry Van Contact (${topicLabel}): ${checked.data.name}`,
-          name: checked.data.name,
-          email: checked.data.email,
-          botcheck: website,
-          fields: {
-            topic: topicLabel,
-            message: checked.data.message,
-            referral_channel: checked.data.via,
-          },
-        });
-
-        if (result.ok) {
-          setStatus("done");
-        } else {
-          setStatus("error");
-          setErrorText(
-            `${result.error} Please email ${BUSINESS.email} directly.`
-          );
-        }
-        return;
-      }
-
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          topic,
-          message,
-          website,
-          via: viaChannel,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
-        setStatus("done");
-      } else {
-        setStatus("error");
-        setErrorText(
-          typeof data.error === "string"
-            ? data.error
-            : `Online message delivery is temporarily unavailable. Please email ${BUSINESS.email} directly.`
-        );
-      }
-    } catch {
-      setStatus("error");
-      setErrorText(
-        `Could not reach the delivery service. Please email ${BUSINESS.email} directly.`
-      );
-    }
+    await submit({
+      inquiry: {
+        name,
+        email,
+        topic,
+        message,
+        website,
+        via: viaChannel,
+      },
+      web3Subject: `Starry Van Contact (${topicLabel}): ${name.trim()}`,
+      web3Fields: {
+        topic: topicLabel,
+        topic_slug: topic,
+        message: message.trim(),
+        referral_channel: viaChannel,
+      },
+    });
   }
 
-  if (status === "done") {
+  if (status === "sent") {
     return (
       <div className="relative overflow-hidden bg-basalt text-chalk border border-alpine-bright/50 rounded-2xl p-8 text-center shadow-xl">
         <div className="absolute top-0 inset-x-0 h-[3px] bg-alpine-bright" />
@@ -222,7 +157,7 @@ export default function ContactForm() {
           Message Sent.
         </p>
         <p className="text-chalk/80 text-sm leading-relaxed max-w-md mx-auto">
-          Thanks, {name.trim()}. Mark reads every message personally from{" "}
+          Thanks, {name.trim()}. We review every message directly from{" "}
           {BUSINESS.address.display} and will follow up at{" "}
           <strong className="text-champagne">{email.trim()}</strong>.
         </p>
@@ -246,15 +181,14 @@ export default function ContactForm() {
           Direct Studio Dispatch
         </p>
         <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-chalk">
-          Send Mark a Note
+          Send StarryVan a Note
         </h2>
         {hasPrefillDraft && (
           <p
             role="status"
             className="mt-3 font-mono text-xs text-champagne border-l-2 border-signal pl-3 py-0.5 leading-relaxed"
           >
-            Draft details pre-filled — review or edit below before sending to
-            Mark.
+            Draft details pre-filled — review or edit below before sending.
           </p>
         )}
       </div>
@@ -338,7 +272,7 @@ export default function ContactForm() {
           rows={5}
           value={message}
           onChange={(e) => setMessageEdit(e.target.value)}
-          placeholder="Tell Mark which Class B vans or 4x4 rigs you are cross-shopping, share a manufacturer spec link we should verify, or ask a question…"
+          placeholder="Tell us which Class B vans or 4x4 rigs you are cross-shopping, share a manufacturer spec link we should verify, or ask a question…"
           className={inputCls}
         />
       </label>
@@ -353,7 +287,7 @@ export default function ContactForm() {
 
       {status === "error" && (
         <div className="bg-basalt-deep border border-signal/70 rounded-xl p-4 text-sm text-champagne leading-relaxed">
-          {errorText}{" "}
+          {errorMessage}{" "}
           <a
             href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent(
               `Starry Van Contact (${topic})`
