@@ -108,7 +108,7 @@ export const posts: BlogPost[] = [
     title:
       "Best Compact 4x4 & AWD Class C Motorhomes & Expedition Trucks (No Slide-Outs, 2026–2027)",
     excerpt:
-      "A zero-slide 4x4 Class C crossover exists to break three hard physical limits of a 79-inch-wide steel Class B van—18-to-37-gallon water tanks, single-room wet baths, and stamped-steel thermal bridges—without adding leaky campground slide-outs. Across our 8 primary-source-verified models, four ride 9,950-to-11,030-lb AWD cutaway van chassis ($215,551 to ~$260,379) and four ride two-speed 4x4 heavy-duty pickup frames ($199,000 to $505,222, including one currently on production hiatus).",
+      "A zero-slide 4x4 Class C crossover exists to break three hard physical limits of a 79-inch-wide steel Class B van—18-to-37-gallon water tanks, single-room wet baths, and stamped-steel thermal bridges—without adding leaky campground slide-outs. Across the 8 benchmarked zero-slide models in this guide, four ride 9,950-to-11,030-lb AWD cutaway van chassis ($215,551 to ~$260,379) and four ride two-speed 4x4 heavy-duty pickup frames ($199,000 to $505,222, including one currently on production hiatus).",
     category: "Buying Guide",
     readTime: "14 min",
     date: "2026-12-09",
@@ -178,7 +178,7 @@ export const posts: BlogPost[] = [
       headline:
         "Best Compact 4x4 & AWD Class C Motorhomes & Expedition Trucks (No Slide-Outs, 2026–2027)",
       description:
-        "Primary-source engineering comparison of all 8 verified zero-slide 4x4 and AWD Class C adventure crossovers and expedition trucks: Winnebago EKKO 22A ($215,551+), AEONrv ($229,500+), Winnebago EKKO 23B ($250,014+), Tiffin Open Trail 25 AO (~$260,379+), Supertramp Paragon ($199,000+), Rossmönster Baja Trail ($384,979+), Supertramp Megatron ($495,975+, hiatus), and Storyteller GXV HILT ($505,222)—with normalized lithium kWh, 40–120 gal water weight, body width, and 12-ft vs. 14-ft shop door rules.",
+        "Primary-source engineering comparison of 8 benchmarked zero-slide 4x4 and AWD Class C adventure crossovers and expedition trucks: Winnebago EKKO 22A ($215,551+), AEONrv ($229,500+), Winnebago EKKO 23B ($250,014+), Tiffin Open Trail 25 AO (~$260,379+), Supertramp Paragon ($199,000+), Rossmönster Baja Trail ($384,979+), Supertramp Megatron ($495,975+, hiatus), and Storyteller GXV HILT ($505,222)—with normalized lithium kWh, 40–120 gal water weight, body width, and 12-ft vs. 14-ft shop door rules.",
       keywords: [
         "best 4x4 Class C RV",
         "compact AWD Class C motorhome no slides",
@@ -478,7 +478,7 @@ export const posts: BlogPost[] = [
       "@type": "Article",
       headline: "Will a Class B Camper Van Fit in a Garage? Real Roof Heights, 12-Ft Doors & Shop Depth Math",
       description:
-        "Firsthand owner RV bay fit test and 12-model specification ledger answering whether a Class B camper van fits in a home garage or RV shop: verified exterior lengths and heights across Sprinter and ProMaster models, why 7-ft and 8-ft doors fail, 10-ft vs. 12-ft door breakover math, December 1, 2026 Sprinter 170 EXT (24 ft 2 in) fit tests inside 35 ft 0 in and 26 ft 5 in bays, high-lift door tracks, 50A NEMA 14-50 to 30A TT-30 shore adapters, and 45–55°F mini-split winter LiFePO4 protection.",
+        "Firsthand owner RV bay fit test and manufacturer-verified specification ledger answering whether a Class B camper van fits in a home garage or RV shop: verified exterior lengths and heights across Sprinter, Transit, and ProMaster models, why 7-ft and 8-ft doors fail, 10-ft vs. 12-ft door breakover math, December 1, 2026 Sprinter 170 EXT (24 ft 2 in) fit tests inside 35 ft 0 in and 26 ft 5 in bays, high-lift door tracks, 50A NEMA 14-50 to 30A TT-30 shore adapters, and 45–55°F mini-split winter LiFePO4 protection.",
       keywords: [
         "will a Class B van fit in a garage",
         "Class B camper van garage door height",
@@ -648,7 +648,7 @@ export const posts: BlogPost[] = [
       "@type": "Article",
       headline: "Sprinter vs. Transit vs. ProMaster: Which Chassis Fits Your 2026–2027 Camper Van?",
       description:
-        "Sprinter vs. Transit vs. ProMaster compared across Starry Van's 27-model verified ledger: nine Mercedes-Benz Sprinter diesel Class B models, five Ford Transit AWD 3.5L EcoBoost V6 Class B models, five Ram ProMaster FWD Class B models, plus how Sprinter 3500 AWD and Transit AWD cutaways split zero-slide 4x4 Class C crossovers (EKKO 22A, EKKO 23B, AEONrv, Open Trail 25 AO).",
+        "Sprinter vs. Transit vs. ProMaster compared across Starry Van's 33-model verified ledger: nine Mercedes-Benz Sprinter diesel Class B models, five Ford Transit AWD 3.5L EcoBoost V6 Class B models, five Ram ProMaster FWD Class B models, plus how Sprinter 3500 AWD and Transit AWD cutaways split zero-slide 4x4 Class C crossovers (Condor, Granite Ridge, EKKO 22A, EKKO 23B, AEONrv, Open Trail 25 AO).",
       keywords: ["Sprinter vs Transit vs ProMaster", "Sprinter vs Transit vs ProMaster camper van", "ProMaster vs Sprinter vs Transit", "which chassis Class B van", "Sprinter Class B vans list", "Transit Class B vans list", "ProMaster Class B vans list", "Sprinter vs Transit AWD crossover", "Ford Transit Class B models", "Mercedes Sprinter camper van models"],
     },
   },
@@ -681,7 +681,7 @@ export const posts: BlogPost[] = [
       "@type": "Article",
       headline: "Best Class B Vans Under $175,000",
       description:
-        "The Class B vans under $175,000 on manufacturer-published starting prices from our 14-model verified ledger: Thor Tellaro from $140,560, Thor Sequence from $151,060, and Winnebago Solis 59P at $156,254 on the Ram ProMaster FWD chassis, plus the Remote Vans T-45 at $174,900 direct as the sole AWD Sprinter 144 under $175,000—alongside near misses Coachmen Nova ($178,801 dealer figure), Winnebago Travato ($183,783 dealer figure), and Solis 59PX ($180,487).",
+        "The Class B vans under $175,000 on manufacturer-published starting prices from our verified Class B ledger: Thor Tellaro from $140,560, Thor Sequence from $151,060, and Winnebago Solis 59P at $156,254 on the Ram ProMaster FWD chassis, plus the Remote Vans T-45 at $174,900 direct as the sole AWD Sprinter 144 under $175,000—alongside near misses Coachmen Nova ($178,801 dealer figure), Winnebago Travato ($183,783 dealer figure), and Solis 59PX ($180,487).",
       keywords: ["Class B vans under $175000", "best Class B vans under 175k", "cheapest Class B vans", "Thor Tellaro price", "Thor Sequence price", "Winnebago Solis 59P price", "Class B vans under $175,000", "affordable Class B camper vans", "ProMaster Class B vans", "Coachmen Nova price"],
     },
   },
@@ -1276,7 +1276,7 @@ export const posts: BlogPost[] = [
       "@type": "Article",
       headline: "Off-Grid Power Systems for Class B Vans: Verified Batteries, 48V Alternators, Solar & Cold-Weather BMS Math",
       description:
-        "Verified off-grid electrical comparison across 12 Class B camper vans—from Dual AGM setups on Thor Tellaro, Thor Sequence, and Winnebago Solis to 8.4 kWh M-Power/Power Max banks on Storyteller MODE and Winnebago Travato, 320 Ah on Winnebago Revel, 10.3 kWh on Airstream Interstate 24GLX, and 16.8 kWh 51V Lithionics systems on Remote Vans and Grech Terreno—covering 12V vs. 48V/51V wiring, second-alternator vs. solar yield, 30A/50A shore power, and freezing LiFePO4 BMS protection.",
+        "Verified off-grid electrical comparison across flagship Class B camper vans—from Dual AGM setups on Thor Tellaro, Thor Sequence, and Winnebago Solis to 8.4 kWh M-Power/Power Max banks on Storyteller MODE and Winnebago Travato, 320 Ah on Winnebago Revel, 10.3 kWh on Airstream Interstate 24GLX, and 16.8 kWh 51V Lithionics systems on Remote Vans and Grech Terreno—covering 12V vs. 48V/51V wiring, second-alternator vs. solar yield, 30A/50A shore power, and freezing LiFePO4 BMS protection.",
       keywords: [
         "Class B van off grid power system",
         "12V vs 48V camper van battery",

@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { posts } from "@/lib/posts";
@@ -70,6 +69,16 @@ const jsonLd = buildPageGraph([
 
 export default function BlogPage() {
   const categories = Array.from(new Set(posts.map((p) => p.category)));
+  const slimPosts = posts.map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    excerpt: p.excerpt,
+    category: p.category,
+    readTime: p.readTime,
+    date: p.date,
+    featured: p.featured,
+    image: { src: p.image.src, alt: p.image.alt },
+  }));
 
   return (
     <>
@@ -105,16 +114,8 @@ export default function BlogPage() {
           </div>
         </PageHeroBanner>
 
-        {/* Interactive Category Filter + 28-Post Daylight Magazine Grid */}
-        <Suspense
-          fallback={
-            <div className="py-12 px-6 bg-chalk text-ink max-w-7xl mx-auto font-mono text-sm">
-              Loading field guides…
-            </div>
-          }
-        >
-          <BlogBrowser posts={posts} categories={categories} />
-        </Suspense>
+        {/* Interactive Category Filter + Daylight Magazine Grid (100% SSR Rendered) */}
+        <BlogBrowser posts={slimPosts} categories={categories} />
 
         {/* Basalt Showroom Finale Strip */}
         <section className="py-20 px-6 bg-basalt-deep text-chalk border-t border-white/12">

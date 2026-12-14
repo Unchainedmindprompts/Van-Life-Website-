@@ -2,7 +2,7 @@ import {
   COMPARE_PROFILES,
   type CompareVanProfile,
 } from "./compare-data";
-import { formatVanName, VEHICLE_TYPE_LABELS } from "./vans";
+import { formatVanName, vans, VEHICLE_TYPE_LABELS } from "./vans";
 import {
   getVerifiedTelemetry,
   type VerifiedVanTelemetry,
@@ -205,7 +205,7 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
       "You find a Sequence already optioned with the SkyBunk pop-top or lithium upgrade at clearance pricing.",
     ],
     chooseRightWhen: [
-      "You want the lowest published factory base MSRP in our entire 27-model verified ledger ($140,560+, $10,500 below Sequence).",
+      `You want the lowest published factory base MSRP in our entire ${vans.length}-model verified ledger ($140,560+, $10,500 below Sequence).`,
       "You want the exact same 20' 11\" Ram ProMaster 3500 chassis, enclosed wet bath, and optional 4-sleeper SkyBunk pop-top without paying for trim differentiation.",
       "You plan to invest the $10,500 savings into an aftermarket 460Ah heated lithium bank upgrade.",
     ],

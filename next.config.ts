@@ -10,9 +10,9 @@ const nextConfig: NextConfig = {
     turbopackUseSystemTlsCerts: true,
   },
   images: {
-    formats: ["image/webp"],
+    formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 86400,
-    qualities: [75, 80, 85, 90, 95, 96, 97, 98],
+    qualities: [75, 80, 85, 90, 95],
   },
   async redirects() {
     return [

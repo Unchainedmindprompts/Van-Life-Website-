@@ -651,7 +651,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h3",
         heading: "2. Winnebago Solis 59P ($156,254+): The undisputed 4-sleeper family value king",
-        text: "The [Winnebago Solis 59P](/models/winnebago-solis) (`19' 9\"` long × **`9' 0\"` tall**—the lowest exterior roof height in our entire 27-model verified pool because the base `59P` omits a tall rooftop A/C shroud in favor of its standard fiberglass **pop-top sleeping loft**; the `21' 0\"` `59PX` measures `9' 5\"` with A/C and gear space) is purpose-built for families ([compare Solis vs. Sequence](/blog/solis-vs-sequence)). It sleeps **four standard** (two below, two upstairs on FROLI springs), seats up to **six on travel days**, keeps water lines inside the heated envelope, and uses a zero-dump-station **5-gallon swiveling cassette toilet** on every build. **Skip the Solis 59P if:** you camp primarily in humid 95°F Southern summers without opting for air conditioning + Winnebago's optional `5 kWh` EcoFlow lithium kit, or if you want plush luxury cabinetry rather than rugged, hose-out family vinyl.",
+        text: "The [Winnebago Solis 59P](/models/winnebago-solis) (`19' 9\"` long × **`9' 0\"` tall**—the lowest exterior roof height in our entire 33-model verified pool because the base `59P` omits a tall rooftop A/C shroud in favor of its standard fiberglass **pop-top sleeping loft**; the `21' 0\"` `59PX` measures `9' 5\"` with A/C and gear space) is purpose-built for families ([compare Solis vs. Sequence](/blog/solis-vs-sequence)). It sleeps **four standard** (two below, two upstairs on FROLI springs), seats up to **six on travel days**, keeps water lines inside the heated envelope, and uses a zero-dump-station **5-gallon swiveling cassette toilet** on every build. **Skip the Solis 59P if:** you camp primarily in humid 95°F Southern summers without opting for air conditioning + Winnebago's optional `5 kWh` EcoFlow lithium kit, or if you want plush luxury cabinetry rather than rugged, hose-out family vinyl.",
       },
       {
         type: "h3",
@@ -661,7 +661,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h3",
         heading: "4. Winnebago Travato (~$183,783+ Dealer Base): The 8.4 kWh lithium pavement tourer",
-        text: "The [Winnebago Travato](/models/winnebago-travato) (`21' 0\"` × `9' 4\"`, `59G` corner bed/bath or `59K`/`59KL` twin-bed rear bath) is America's best-selling pavement Class B for good reason—especially in **lithium-equipped Power Max trim (`8.4 kWh` Lithionics**, second pack optional), which gives you genuine generator-free off-grid A/C and alternation charging on a ProMaster platform ([read Revel vs. Travato](/blog/revel-vs-travato)). **Skip the Travato if:** long-boondocking water autonomy is a priority (`18 gallons` of fresh water is the smallest tank in our entire 27-model pool), or if your out-the-door sticker climbs past `$190,000`—because at `$174,900` to `$192,206`, you can buy a brand-new **Mercedes-Benz Sprinter 144 AWD** ([Remote Vans T-45](/models/remote-vans-t45) or [Storyteller MODE](/models/storyteller-overland-mode)) with `30–37` gallons of water and equal `8.4 kWh` lithium!",
+        text: "The [Winnebago Travato](/models/winnebago-travato) (`21' 0\"` × `9' 4\"`, `59G` corner bed/bath or `59K`/`59KL` twin-bed rear bath) is America's best-selling pavement Class B for good reason—especially in **lithium-equipped Power Max trim (`8.4 kWh` Lithionics**, second pack optional), which gives you genuine generator-free off-grid A/C and alternation charging on a ProMaster platform ([read Revel vs. Travato](/blog/revel-vs-travato)). **Skip the Travato if:** long-boondocking water autonomy is a priority (`18 gallons` of fresh water is the smallest tank in our entire 33-model pool), or if your out-the-door sticker climbs past `$190,000`—because at `$174,900` to `$192,206`, you can buy a brand-new **Mercedes-Benz Sprinter 144 AWD** ([Remote Vans T-45](/models/remote-vans-t45) or [Storyteller MODE](/models/storyteller-overland-mode)) with `30–37` gallons of water and equal `8.4 kWh` lithium!",
       },
       {
         type: "h2",
@@ -931,17 +931,17 @@ export const postContent: Record<string, PostContent> = {
       },
       {
         type: "h2",
-        heading: "Real Class B roof heights across all 14 verified models (9' 0\" to 10' 1\")—and who still omits them",
+        heading: "Real Class B roof heights across 14 benchmarked models (9' 0\" to 10' 1\")—and who still omits them",
         text: "Across the fourteen factory Class B models in our [verified comparison pool](/compare), ten models publish official manufacturer exterior heights ranging from **`9' 0\"` (`108 inches`)** on the [Winnebago Solis](/models/winnebago-solis) 59P and **`9' 4\"` (`112 inches`)** on the [Winnebago Travato](/models/winnebago-travato) and [Coachmen Nova](/models/coachmen-nova) up to **`10' 0\"` (`120 inches`)** on the AWD [Winnebago Revel](/models/winnebago-revel) and [Storyteller Overland Classic MODE OG](/models/storyteller-overland-mode) and **`10' 1\"` (`121 inches`)** on the [Grech Terreno-ion AWD](/models/grech-terreno). Meanwhile, all four [Remote Vans](/models/remote-vans-friday) models (`T-45`, `Friday`, `Oasis`, and `Aegis`) still leave overall roof-appliance exterior height unpublished on their manufacturer spec sheets—because optional tire sizes, Van Compass suspension packages, roof racks, Starlink dishes, and 48V Nomadic rooftop A/C units shift final height by several inches across trims.",
       },
       {
         type: "p",
-        text: "Following our strict verification standard on [About Starry Van](/about), Table 1 below lists the exact published exterior length and manufacturer exterior-height status from our `data/facts/` ledger for all fourteen verified Class B models alongside my measured `24 ft 2 in` Sprinter `170 EXT` Sportsmobile—never guessing a number a manufacturer leaves blank, while showing clearly how every model stacks up against `7-foot`, `8-foot`, `10-foot`, and `12-foot` doors.",
+        text: "Following our strict verification standard on [About Starry Van](/about), Table 1 below lists the exact published exterior length and manufacturer exterior-height status from our `data/facts/` ledger across fourteen benchmarked Class B models alongside my measured `24 ft 2 in` Sprinter `170 EXT` Sportsmobile—never guessing a number a manufacturer leaves blank, while showing clearly how every model stacks up against `7-foot`, `8-foot`, `10-foot`, and `12-foot` doors.",
       },
       {
         type: "table",
         caption:
-          "Table 1 — Verified Class B Exterior Lengths & Published Heights Across All 14 Models vs. Standard Garage Doors ([Compare Models](/compare))",
+          "Table 1 — Verified Class B Exterior Lengths & Published Heights Across 14 Benchmarked Models vs. Standard Garage Doors ([Compare Models](/compare))",
         headers: [
           "Model",
           "Chassis & Drive",
@@ -1207,7 +1207,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "Pre-purchase & shop-planning dimension checklist",
-        text: "Whether you are matching a Class B van to a garage you already own or reviewing blueprints for a detached RV shop, run these six physical checks before signing anything—then compare exact model lengths in our [side-by-side spec engine](/compare), narrow candidates with the [11-question Find My Van quiz](/find-my-van), or scan all 81 models in our [Class B market index](/market):",
+        text: "Whether you are matching a Class B van to a garage you already own or reviewing blueprints for a detached RV shop, run these six physical checks before signing anything—then compare exact model lengths in our [side-by-side spec engine](/compare), narrow candidates with the [11-question Find My Van quiz](/find-my-van), or scan all 113 models in our [Class B market index](/market):",
       },
       {
         type: "ol",
@@ -1227,7 +1227,7 @@ export const postContent: Record<string, PostContent> = {
           {
             question: "Will any Class B camper van fit inside a standard 7-foot or 8-foot residential garage?",
             answer:
-              "No high-roof Class B motorhome in our verified 14-model pool fits through a 7-foot (84-inch) or 8-foot (96-inch) residential garage door. Even the lowest published exterior heights in our ledger—9 ft 0 in (108 inches) on the Winnebago Solis 59P and 9 ft 4 in (112 inches) on the Winnebago Travato and Coachmen Nova—exceed an 8-foot header by 12 to 16 inches. Only specialized low-roof pop-top camper conversions (such as certain custom Sportsmobile low-roof builds or compact minivan campers) clear 7-to-8-foot doors.",
+              "No high-roof Class B motorhome in our verified Class B pool fits through a 7-foot (84-inch) or 8-foot (96-inch) residential garage door. Even the lowest published exterior heights in our ledger—9 ft 0 in (108 inches) on the Winnebago Solis 59P and 9 ft 4 in (112 inches) on the Winnebago Travato and Coachmen Nova—exceed an 8-foot header by 12 to 16 inches. Only specialized low-roof pop-top camper conversions (such as certain custom Sportsmobile low-roof builds or compact minivan campers) clear 7-to-8-foot doors.",
           },
           {
             question: "Is a 10-foot garage door tall enough for a Mercedes-Benz Sprinter Class B van?",
@@ -1286,7 +1286,7 @@ export const postContent: Record<string, PostContent> = {
         headers: [
           "Decision Factor",
           "Sportsmobile Custom Build",
-          "Verified Factory Class B Pool (12 Models)",
+          "Verified Factory Class B Comparison Set (12 Models)",
         ],
         rows: [
           [
@@ -2027,7 +2027,7 @@ export const postContent: Record<string, PostContent> = {
       },
       {
         type: "callout",
-        text: "**How Sprinter vs. Transit Also Divides Compact 4x4 Class C Crossovers:** If you outgrow ~79–81 inch steel cargo-van walls and want 48–59 gallons of fresh water plus an insulated composite box without slide-outs, the exact same **Sprinter vs. Transit** split governs zero-slide AWD crossovers—covered across all eight models in our [Best Compact 4x4 & AWD Class C RVs guide](/blog/best-compact-4x4-class-c-rvs). The [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551+) and [AEONrv](/models/aeonrv) ($229,500+) build onto the **Ford Transit 3.5L EcoBoost V6 AWD** cutaway, while the [Winnebago EKKO 23B](/models/winnebago-ekko-23b) ($250,014+) and [Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao) (~$260,379+) build onto the **Mercedes-Benz Sprinter 3500 AWD** 2.0L turbo-diesel cutaway. Ram offers no AWD ProMaster cutaway. Compare them directly in [EKKO 22A vs. EKKO 23B](/compare/winnebago-ekko-22a-vs-winnebago-ekko-23b) and [EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv), or check real passenger and water weight in our [Payload & Wet-Weight Calculator](/systems/payload-calculator).",
+        text: "**How Sprinter vs. Transit Also Divides Compact 4x4 Class C Crossovers:** If you outgrow ~79–81 inch steel cargo-van walls and want 48–59 gallons of fresh water plus an insulated composite box without slide-outs, the exact same **Sprinter vs. Transit** split governs zero-slide AWD crossovers—explored in our [4x4 Class C & Super C Showroom](/4x4-class-c-rvs) and [Best Compact 4x4 & AWD Class C RVs guide](/blog/best-compact-4x4-class-c-rvs). The [Entegra Condor 22T](/models/entegra-condor-22t), [Jayco Granite Ridge 22T](/models/jayco-granite-ridge-22t), [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551+), and [AEONrv](/models/aeonrv) ($229,500+) build onto the **Ford Transit 3.5L EcoBoost V6 AWD** cutaway, while the [Entegra Condor 23S](/models/entegra-condor-23s), [Winnebago EKKO 23B](/models/winnebago-ekko-23b) ($250,014+), and [Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao) (~$260,379+) build onto the **Mercedes-Benz Sprinter 3500 AWD** 2.0L turbo-diesel cutaway. Ram offers no AWD ProMaster cutaway. Compare them directly in [EKKO 22A vs. EKKO 23B](/compare/winnebago-ekko-22a-vs-winnebago-ekko-23b) and [EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv), or check real passenger and water weight in our [Payload & Wet-Weight Calculator](/systems/payload-calculator).",
       },
       {
         type: "table",
@@ -2209,7 +2209,7 @@ export const postContent: Record<string, PostContent> = {
         type: "ul",
         heading: "Sources for the placements in this article",
         items: [
-          "Every chassis, wheelbase and drivetrain placement for the twelve verified models: the Starry Van verified ledger in data/facts, one placement basis throughout, the ledger chassis attribute per model, as recorded from each manufacturer spec or features page and re-verified in October 2026",
+          "Every chassis, wheelbase and drivetrain placement for our verified Sprinter and ProMaster models: the Starry Van verified ledger in data/facts, one placement basis throughout, the ledger chassis attribute per model, as recorded from each manufacturer spec or features page and re-verified in October 2026",
           "Coachmen Galleria drivetrain, rear wheel drive standard with all wheel drive optional on all floor plans: Coachmen Galleria features page, as recorded in our verified ledger",
           "Coachmen Beyond chassis and engine, Entegra Coach Expanse chassis and engine, Thor Palladium chassis, and Forest River Lucent chassis: the listed model ledgers behind our Transit guide, checked against each manufacturer page or launch release on October 20, 2026",
           "Remote Vans Oasis and T-45 chassis, Sprinter 144 inch with all wheel drive, as listed models: Remote Vans own pages, as recorded in our market records",
@@ -2437,7 +2437,7 @@ export const postContent: Record<string, PostContent> = {
         faqs: [
           {
             question: "Which Class B vans cost under $175,000?",
-            answer: "On manufacturer-published starting prices in our 14-model verified pool, four models qualify: three Ram ProMaster FWD vans with enclosed wet baths—the Thor Tellaro from $140,560, the Thor Sequence from $151,060, and the Winnebago Solis 59P at $156,254—plus one all-wheel-drive Mercedes-Benz Sprinter 144, the Remote Vans T-45 at $174,900 Manufacturer Direct (with an 8.4 kWh 51V Lithionics battery and stowable Cyber Shower rather than an enclosed wet bath).",
+            answer: "On manufacturer-published starting prices in our verified Class B pool, four models qualify: three Ram ProMaster FWD vans with enclosed wet baths—the Thor Tellaro from $140,560, the Thor Sequence from $151,060, and the Winnebago Solis 59P at $156,254—plus one all-wheel-drive Mercedes-Benz Sprinter 144, the Remote Vans T-45 at $174,900 Manufacturer Direct (with an 8.4 kWh 51V Lithionics battery and stowable Cyber Shower rather than an enclosed wet bath).",
           },
           {
             question: "What is the cheapest Class B van under $175,000?",
@@ -2642,7 +2642,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "table",
         caption:
-          "Bathroom & Toilet Architecture Across All 12 Verified Class B Models",
+          "Bathroom & Toilet Architecture Across 12 Benchmarked Class B Models",
         headers: [
           "Model",
           "Bath Architecture",
@@ -2904,7 +2904,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "table",
         caption:
-          "Verified Cold-Weather Hardware Matrix Across All 14 Class B Models",
+          "Verified Cold-Weather Hardware Matrix Across 14 Benchmarked Class B Models",
         headers: [
           "Model",
           "Drivetrain",
@@ -3203,7 +3203,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "table",
         caption:
-          "Ranked Fresh, Gray & Waste Capacities Across All 12 Verified Class B Models",
+          "Ranked Fresh, Gray & Waste Capacities Across 12 Benchmarked Class B Models",
         headers: [
           "Model",
           "Fresh Water",
@@ -4294,7 +4294,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "table",
         caption:
-          "Verified Cassette Toilet vs. Black-Tank Matrix Across All 12 Class B Models",
+          "Verified Cassette Toilet vs. Black-Tank Matrix Across 12 Benchmarked Class B Models",
         headers: [
           "Model",
           "Toilet Category",
@@ -4896,7 +4896,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "Decision framework: which Class B drivetrain belongs on your driveway?",
-        text: "Use these three clear profiles before you put down a deposit, then test your shortlist in the [11-question Find My Van quiz](/find-my-van), compare exact specs in the [comparison engine](/compare), or scan all 81 models in the [market index](/market):",
+        text: "Use these three clear profiles before you put down a deposit, then test your shortlist in the [11-question Find My Van quiz](/find-my-van), compare exact specs in the [comparison engine](/compare), or scan all 113 models in the [market index](/market):",
       },
       {
         type: "ul",
@@ -5066,7 +5066,7 @@ export const postContent: Record<string, PostContent> = {
       {
         type: "h2",
         heading: "Verdict: when a used Boldt is a smart buy—and when to walk",
-        text: "Buy a used Winnebago Boldt when you find a garage-kept `70KL` or `70BL` with documented Mercedes-Benz maintenance, zero water-intrusion staining around the acrylic windows, and a Pure3 lithium system that passes a 20-minute unplugged air-conditioning load test and 58V alternator charge check—priced meaningfully below an optioned lithium [Coachmen Galleria](/models/coachmen-galleria) or [Winnebago Revel](/models/winnebago-revel). Walk away immediately if the Pure3 pack won't wake, throws BMS imbalance faults, or has sat dead through northern winters without a hefty five-figure price Escrowed for battery remediation. Not sure whether a 24-foot 170 EXT or a 20-foot 144 fits your driveway, RV garage, and travel style? Run our [11-question Find My Van matcher](/find-my-van) and check our [81-model Class B market index](/market) before you fly out to inspect a rig.",
+        text: "Buy a used Winnebago Boldt when you find a garage-kept `70KL` or `70BL` with documented Mercedes-Benz maintenance, zero water-intrusion staining around the acrylic windows, and a Pure3 lithium system that passes a 20-minute unplugged air-conditioning load test and 58V alternator charge check—priced meaningfully below an optioned lithium [Coachmen Galleria](/models/coachmen-galleria) or [Winnebago Revel](/models/winnebago-revel). Walk away immediately if the Pure3 pack won't wake, throws BMS imbalance faults, or has sat dead through northern winters without a hefty five-figure price Escrowed for battery remediation. Not sure whether a 24-foot 170 EXT or a 20-foot 144 fits your driveway, RV garage, and travel style? Run our [11-question Find My Van matcher](/find-my-van) and check our [113-model Class B & 4x4 market index](/market) before you fly out to inspect a rig.",
       },
       {
         type: "faq-group",
@@ -5492,7 +5492,7 @@ export const postContent: Record<string, PostContent> = {
           {
             question: "Which Class B camper vans have the largest factory lithium battery?",
             answer:
-              "In our verified 12-model pool, three models tie for the largest standard house bank at 16.8 kWh (51V Lithionics lithium): the Remote Vans Friday ($194,900 direct), the Remote Vans Aegis ($247,900 direct), and the Grech Terreno ($290,400 MSRP). The Airstream Interstate 24GLX comes standard with 10.3 kWh and offers an optional 17.2 kWh Advanced Power Plus upgrade, while Sportsmobile offers custom lithium banks up to 1,600 Ah.",
+              "In our verified Class B pool, three models tie for the largest standard house bank at 16.8 kWh (51V Lithionics lithium): the Remote Vans Friday ($194,900 direct), the Remote Vans Aegis ($247,900 direct), and the Grech Terreno ($290,400 MSRP). The Airstream Interstate 24GLX comes standard with 10.3 kWh and offers an optional 17.2 kWh Advanced Power Plus upgrade, while Sportsmobile offers custom lithium banks up to 1,600 Ah.",
           },
           {
             question: "Can you run a Class B van air conditioner all night off lithium batteries?",

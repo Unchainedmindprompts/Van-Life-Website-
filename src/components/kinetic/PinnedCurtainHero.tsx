@@ -57,14 +57,11 @@ export default function PinnedCurtainHero({
       const sy = Math.max(0, window.scrollY);
       const vh = Math.max(window.innerHeight, 1);
       const progress = reducedMotion ? 0 : Math.min(1, sy / vh);
-      // Dissolve hero words & bottom stats over the first ~190px before the rising sheet reaches them
-      const textAlpha = Math.max(0, 1 - sy / 190);
+      // Gentle subtle parallax only — keep H1 and hero CTAs readable & 100% interactive for humans and browser agents
+      const textAlpha = reducedMotion ? 1 : Math.max(0.88, 1 - sy / 900);
       el.style.setProperty("--curtain-p", progress.toFixed(4));
       el.style.setProperty("--curtain-text-alpha", textAlpha.toFixed(4));
-      el.style.setProperty(
-        "--curtain-text-pe",
-        textAlpha < 0.1 ? "none" : "auto"
-      );
+      el.style.setProperty("--curtain-text-pe", "auto");
     };
 
     const onScroll = () => {
@@ -107,8 +104,8 @@ export default function PinnedCurtainHero({
           alt={alt}
           fill
           priority
-          sizes="(min-width: 1024px) 165vw, 100vw"
-          quality={95}
+          sizes="100vw"
+          quality={85}
           className="object-cover object-[center_42%]"
         />
       </div>

@@ -2,9 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { replaceUrlSearch, useUrlSearch } from "@/lib/url-search";
 import {
   COMPARE_PRESETS,
+  COMPARE_PROFILES,
   COMPARE_SPEC_GROUPS,
   type CompareVanProfile,
 } from "@/lib/compare-data";
@@ -22,7 +23,7 @@ import {
   SpecPillRow,
   getVerifiedTelemetry,
 } from "@/components/SpecTelemetry";
-import { SideGlideShowcase } from "@/components/kinetic";
+import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 import ComparePersonalFitStrip from "@/components/garage/ComparePersonalFitStrip";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 import BuyerConciergeCard from "@/components/BuyerConciergeCard";
@@ -84,23 +85,25 @@ function parseValidSlugs(raw: string | null, validIds: Set<string>): string[] {
 }
 
 export default function CompareWorkbench({
-  profiles,
+  profiles = COMPARE_PROFILES,
+  initialVans,
+  guideCount = 28,
 }: {
-  profiles: CompareVanProfile[];
+  profiles?: CompareVanProfile[];
+  initialVans?: string;
+  guideCount?: number;
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const urlSearch = useUrlSearch();
 
   const validIds = useMemo(
     () => new Set(profiles.map((p) => p.van.id)),
     [profiles]
   );
 
-  const urlSlugs = useMemo(
-    () => parseValidSlugs(searchParams.get("vans"), validIds),
-    [searchParams, validIds]
-  );
+  const urlSlugs = useMemo(() => {
+    const fromUrl = new URLSearchParams(urlSearch).get("vans");
+    return parseValidSlugs(fromUrl ?? initialVans ?? null, validIds);
+  }, [urlSearch, initialVans, validIds]);
 
   const byId = useMemo(
     () => new Map(profiles.map((p) => [p.van.id, p])),
@@ -182,9 +185,11 @@ export default function CompareWorkbench({
         ? "crossover-truck"
         : "class-b-van"
     );
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(urlSearch);
     params.set("vans", cleaned.join(","));
-    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+    const pathname =
+      typeof window !== "undefined" ? window.location.pathname : "/compare";
+    replaceUrlSearch(`${pathname}?${params.toString()}`);
     if (scrollToMatrix && typeof window !== "undefined") {
       document
         .getElementById("side-by-side-engine")
@@ -1144,7 +1149,7 @@ export default function CompareWorkbench({
               href="/blog"
               className="font-display font-bold text-sm tracking-[0.14em] uppercase text-signal-ink hover:text-ink underline underline-offset-4 w-fit"
             >
-              Browse All 28 Guides &rarr;
+              Browse All {guideCount} Guides &rarr;
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

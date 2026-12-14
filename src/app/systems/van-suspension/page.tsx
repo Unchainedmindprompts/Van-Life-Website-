@@ -174,7 +174,6 @@ export default function VanSuspensionPage() {
           imageAlt={HERO_ALT}
           objectPosition="center center"
           textSide="left"
-          unoptimized
         >
           <div className="flex flex-wrap gap-3">
             <a

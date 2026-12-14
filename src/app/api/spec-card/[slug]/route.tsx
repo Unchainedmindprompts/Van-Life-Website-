@@ -8,6 +8,7 @@ import {
   type VanListing,
 } from "@/lib/listings";
 import { buildQrSvgPath, generateQrMatrix } from "@/lib/qr-svg";
+import { vans } from "@/lib/vans";
 
 function truncateText(text: string, maxLen: number): string {
   if (text.length <= maxLen) return text;
@@ -506,7 +507,7 @@ export async function GET(
                 color: "#B6C2CA",
               }}
             >
-              Independent 27-Model Class B &amp; 4x4 Fact Ledger · Real OCCC Payload &amp; 48V A/C Runtime Math · Post Falls, ID
+              {`Independent ${vans.length}-Model Class B & 4x4 Fact Ledger · Real OCCC Payload & 48V A/C Runtime Math · Post Falls, ID`}
             </span>
           </div>
 

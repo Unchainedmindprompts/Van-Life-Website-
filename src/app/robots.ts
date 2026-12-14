@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { ORIGIN } from "@/lib/business";
 
+const PUBLIC_ALLOW = ["/", "/api/spec-card/", "/api/window-sticker/"];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: PUBLIC_ALLOW,
         disallow: ["/api/"],
       },
       {
@@ -20,11 +22,10 @@ export default function robots(): MetadataRoute.Robots {
           "Google-Extended",
           "Applebot-Extended",
         ],
-        allow: "/",
+        allow: PUBLIC_ALLOW,
         disallow: ["/api/"],
       },
     ],
     sitemap: `${ORIGIN}/sitemap.xml`,
-    host: ORIGIN,
   };
 }

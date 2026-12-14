@@ -116,8 +116,8 @@ export default function ScrollZoomAperture({
             src={imageSrc}
             alt={imageAlt}
             fill
-            sizes="(min-width: 1024px) 165vw, 100vw"
-            quality={95}
+            sizes="100vw"
+            quality={85}
             className="object-cover"
             style={{ objectPosition }}
           />

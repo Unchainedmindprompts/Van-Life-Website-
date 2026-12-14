@@ -2,19 +2,17 @@ import { NextResponse, type NextRequest } from "next/server";
 import { ORIGIN } from "./lib/business";
 import { getListingByShortCode } from "./lib/listings";
 import {
+  DISCOVERY_LINK_HEADER,
+  HTML_VARY_HEADER,
   isNegotiablePath,
   prefersMarkdown,
-  renderMarkdownForPath,
-} from "./lib/markdown";
+} from "./lib/markdown-negotiation";
+
+export { DISCOVERY_LINK_HEADER, HTML_VARY_HEADER };
 
 const REDIRECT_HOSTS = new Set(["www.starryvan.com"]);
 
-export const DISCOVERY_LINK_HEADER = `<${ORIGIN}/llms.txt>; rel="llms-txt", <${ORIGIN}/.well-known/agent.json>; rel="service-desc"`;
-
-export const HTML_VARY_HEADER =
-  "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept";
-
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const host = request.headers.get("host")?.toLowerCase();
   if (host && REDIRECT_HOSTS.has(host)) {
     const url = new URL(
@@ -71,7 +69,11 @@ export function proxy(request: NextRequest) {
       pathname.endsWith(".md") ||
       prefersMarkdown(request.headers.get("accept"));
     if (wantsMd) {
-      const result = renderMarkdownForPath(pathname);
+      const { renderMarkdownForPath } = await import("./lib/markdown");
+      const result = renderMarkdownForPath(
+        pathname,
+        request.nextUrl.searchParams
+      );
       const headers = new Headers({
         "Content-Type": "text/markdown; charset=utf-8",
         Vary: "Accept",
@@ -96,5 +98,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: [
+    "/((?!api|_next/static|_next/image|images|favicon\\.ico|icon\\.png|apple-icon\\.png|logo\\.png|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|agent\\.json|agents\\.json).*)",
+  ],
 };

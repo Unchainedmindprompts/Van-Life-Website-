@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121417"/>
+      <stop offset="55%" stop-color="#181b1f"/>
+      <stop offset="100%" stop-color="#211d17"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#d9b888" stroke-opacity="0.08" stroke-width="0.75"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="250" fill="url(#bg)"/>
+  <rect width="480" height="250" fill="url(#grid)"/>
+  <line x1="28" y1="34" x2="452" y2="34" stroke="#c9a06a" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="450" y="29" text-anchor="end" fill="#d9b888" fill-opacity="0.72" font-size="8.5" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" letter-spacing="1.2">12-FT SHOP DOOR REF</text>
+  <line x1="28" y1="215" x2="452" y2="215" stroke="#a8906a" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="168" y1="189" x2="362" y2="189" stroke="#6a9e6c" stroke-width="2.5" stroke-dasharray="6 3" stroke-opacity="0.85"/>
+  
+  <g>
+    <rect x="124" y="64" width="196" height="5" rx="2" fill="#2b2b27" stroke="#d9b888" stroke-width="1.2"/>
+    <path d="M146 64 Q168 54 198 55 L212 64 Z" fill="#2b2b27" stroke="#c9a06a" stroke-width="1.2"/>
+    <path d="M110 180 L110 80 Q110 70 122 70 L316 70 Q334 70 350 92 L378 126 L406 135 Q414 140 414 154 L414 178 Q414 184 405 184 L390 184 A28 28 0 0 0 334 184 L196 184 A28 28 0 0 0 140 184 L118 184 Q110 184 110 180 Z" fill="#1e2422" stroke="#f0e9d6" stroke-width="1.85"/>
+    <path d="M322 87 L345 87 L371 124 L322 124 Z" fill="#101413" stroke="#ccb48a" stroke-width="1.15"/>
+    <rect x="234" y="89" width="74" height="35" rx="4" fill="#101413" stroke="#ccb48a" stroke-width="1.15"/>
+    <rect x="124" y="92" width="78" height="28" rx="6" fill="#151918" stroke="#d9b888" stroke-width="1.2"/>
+    <g stroke="#c9a06a" stroke-width="1.2" stroke-opacity="0.8">
+      <line x1="212" y1="70" x2="212" y2="178"/><line x1="220" y1="70" x2="220" y2="178"/>
+      <line x1="212" y1="92" x2="220" y2="92"/><line x1="212" y1="114" x2="220" y2="114"/>
+      <line x1="212" y1="136" x2="220" y2="136"/><line x1="212" y1="158" x2="220" y2="158"/>
+    </g>
+    <line x1="198" y1="175" x2="332" y2="175" stroke="#6a9e6c" stroke-opacity="0.65" stroke-width="2"/>
+  </g>
+  <g>
+    <circle cx="168" cy="189" r="24" fill="#0d0d0d" stroke="#6a9e6c" stroke-width="2.4"/>
+    <circle cx="168" cy="189" r="16" fill="#181a1c" stroke="#d9b888" stroke-width="1.3"/>
+    <circle cx="168" cy="189" r="3.5" fill="#6a9e6c"/>
+  </g>
+<g>
+    <circle cx="362" cy="189" r="24" fill="#0d0d0d" stroke="#6a9e6c" stroke-width="2.4"/>
+    <circle cx="362" cy="189" r="16" fill="#181a1c" stroke="#d9b888" stroke-width="1.3"/>
+    <circle cx="362" cy="189" r="3.5" fill="#6a9e6c"/>
+  </g>
+  <line x1="104" y1="224" x2="104" y2="236" stroke="#c9a06a" stroke-width="1.1"/>
+  <line x1="414" y1="224" x2="414" y2="236" stroke="#c9a06a" stroke-width="1.1"/>
+  <line x1="108" y1="230" x2="410" y2="230" stroke="#c9a06a" stroke-opacity="0.65" stroke-width="1"/>
+</svg>

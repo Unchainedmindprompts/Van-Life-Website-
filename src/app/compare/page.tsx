@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -10,7 +9,8 @@ import {
   type VanModel,
 } from "@/lib/vans";
 import { MODEL_COUNT } from "@/lib/market";
-import { COMPARE_PROFILES } from "@/lib/compare-data";
+import { posts } from "@/lib/posts";
+import { steps } from "@/lib/quiz";
 import { COMPARE_MATCHUPS } from "@/lib/compare-matchups";
 import CompareWorkbench from "@/components/CompareWorkbench";
 import FreeAppInviteCard from "@/components/garage/FreeAppInviteCard";
@@ -22,11 +22,16 @@ import {
   serializeJsonLd,
   websiteRef,
 } from "@/lib/schema";
-import { ClippedScrollWindow } from "@/components/kinetic";
+import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
+
+const CLASS_B_COUNT = vans.filter((v) => v.vehicleType === "class-b-van").length;
+const CROSSOVER_COUNT = vans.filter(
+  (v) => v.vehicleType === "crossover-truck"
+).length;
 
 const PAGE_TITLE =
   "Compare Class B Vans & 4x4 Expedition Crossovers (2026–2027 Specs) | Starry Van";
-const PAGE_DESCRIPTION = `Interactive side-by-side comparison across ${vans.length} manufacturer-verified models (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks): Winnebago Revel & EKKO, AEONrv, Tiffin Open Trail, Storyteller MODE & GXV HILT, Rossmönster Baja, Supertramp Paragon, Remote Vans, and Ford Transit AWD coaches.`;
+const PAGE_DESCRIPTION = `Interactive side-by-side comparison across ${vans.length} manufacturer-verified models (${CLASS_B_COUNT} Class B vans + ${CROSSOVER_COUNT} zero-slide 4x4 crossovers & expedition trucks): Winnebago Revel & EKKO, Entegra Condor & Accolade XT, Jayco Granite Ridge & Seneca XT, Dynamax Isata 5, AEONrv, Tiffin Open Trail, Storyteller MODE & GXV HILT, Rossmönster Baja, Supertramp, Remote Vans, and Ford Transit AWD coaches.`;
 const HERO_ALT =
   "Side-profile elevation of a high-roof Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked in the Sonoran Desert beside a giant Saguaro cactus";
 
@@ -263,19 +268,10 @@ export default function ComparePage() {
         imageAlt={HERO_ALT}
         objectPosition="center 58%"
         textSide="left"
-        unoptimized
       />
 
-      {/* Interactive Side-by-Side Comparison Engine */}
-      <Suspense
-        fallback={
-          <div className="relative z-10 py-14 px-6 bg-chalk text-ink text-sm font-mono">
-            Loading interactive specification comparison matrix…
-          </div>
-        }
-      >
-        <CompareWorkbench profiles={COMPARE_PROFILES} />
-      </Suspense>
+      {/* Interactive Side-by-Side Comparison Engine (100% SSR Rendered + URL Query Synced) */}
+      <CompareWorkbench guideCount={posts.length} />
 
       {/* Free StarryVan Garage App Discovery Strip */}
       <section className="relative z-10 py-10 px-6 bg-chalk text-ink border-t border-ink/12">
@@ -299,7 +295,7 @@ export default function ComparePage() {
             </span>
           </div>
           <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl md:text-6xl text-chalk leading-[0.95] mb-4 drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">
-            Let Our 11-Question Matcher{" "}
+            Let Our {steps.length}-Question Matcher{" "}
             <span className="text-champagne">Narrow The Field.</span>
           </h2>
           <p className="text-chalk/90 text-base sm:text-lg max-w-2xl leading-relaxed mb-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
@@ -312,7 +308,7 @@ export default function ComparePage() {
               href="/find-my-van"
               className="px-7 py-4 font-display font-bold text-sm tracking-[0.18em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-xl shadow-black/40"
             >
-              Take The 11-Question Quiz &rarr;
+              Take The {steps.length}-Question Quiz &rarr;
             </Link>
             <Link
               href="/systems/payload-calculator"
@@ -324,7 +320,7 @@ export default function ComparePage() {
         </div>
       </ClippedScrollWindow>
 
-      {/* ─── Daylight Chalk: 12 Dedicated Head-to-Head Dossiers + Collapsible Quick Reference Ledgers ─── */}
+      {/* ─── Daylight Chalk: Dedicated Head-to-Head Dossiers + Collapsible Quick Reference Ledgers ─── */}
       <section className="relative z-10 py-16 md:py-22 px-6 bg-chalk text-ink">
         <div className="max-w-7xl mx-auto space-y-16">
           <div>

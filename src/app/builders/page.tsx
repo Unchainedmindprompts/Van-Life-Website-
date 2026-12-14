@@ -11,7 +11,7 @@ import {
 } from "@/lib/schema";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import BuildersDirectory from "@/components/BuildersDirectory";
-import { ClippedScrollWindow } from "@/components/kinetic";
+import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
 
 const PAGE_TITLE =
   "Pacific Northwest Custom Camper Van Builders & Outfitters (ID, WA, OR) | Starry Van";
@@ -108,7 +108,6 @@ export default function BuildersHubPage() {
         imageAlt={HERO_ALT}
         objectPosition="center center"
         textSide="left"
-        unoptimized
       >
         <div className="flex flex-wrap gap-3">
           <Link

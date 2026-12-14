@@ -19,7 +19,6 @@ export interface PageHeroBannerProps {
   objectPosition?: string;
   textSide?: "left" | "right";
   size?: "standard" | "compact";
-  unoptimized?: boolean;
   children?: ReactNode;
 }
 
@@ -34,7 +33,6 @@ export default function PageHeroBanner({
   objectPosition = "center center",
   textSide = "left",
   size = "standard",
-  unoptimized = false,
   children,
 }: PageHeroBannerProps) {
   const headerRef = useRef<HTMLElement | null>(null);
@@ -60,11 +58,11 @@ export default function PageHeroBanner({
       const sy = Math.max(0, window.scrollY);
       const h = Math.max(el.offsetHeight, 360);
       const progress = reducedMotion ? 0 : Math.min(1, sy / h);
-      // Dissolve hero words quickly over the first ~155px so the rising sheet never slices through text
-      const textAlpha = Math.max(0, 1 - sy / 155);
+      // Keep H1, breadcrumbs, and hero CTAs readable & 100% clickable for humans and browser agents
+      const textAlpha = reducedMotion ? 1 : Math.max(0.88, 1 - sy / 800);
       el.style.setProperty("--hero-p", progress.toFixed(4));
       el.style.setProperty("--hero-text-alpha", textAlpha.toFixed(4));
-      el.style.setProperty("--hero-text-pe", textAlpha < 0.1 ? "none" : "auto");
+      el.style.setProperty("--hero-text-pe", "auto");
     };
 
     const onScroll = () => {
@@ -116,13 +114,12 @@ export default function PageHeroBanner({
         }}
       >
         <Image
-          src={unoptimized ? `${imageSrc}?v=4k3` : imageSrc}
+          src={imageSrc}
           alt={imageAlt}
           fill
           priority
-          quality={95}
-          unoptimized={unoptimized}
-          sizes="(min-width: 1024px) 165vw, 100vw"
+          quality={85}
+          sizes="100vw"
           className="object-cover"
           style={{ objectPosition }}
         />

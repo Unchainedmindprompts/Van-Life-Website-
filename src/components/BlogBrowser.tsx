@@ -3,8 +3,21 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import type { BlogPost } from "@/lib/posts";
+import { replaceUrlSearch, useUrlSearch } from "@/lib/url-search";
+
+export interface BlogCardItem {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  readTime: string;
+  date: string;
+  featured?: boolean;
+  image: {
+    src: string;
+    alt: string;
+  };
+}
 
 const lightCategoryColors: Record<string, string> = {
   "Buying Guide": "text-signal-ink bg-signal/12 border-signal/30",
@@ -40,22 +53,24 @@ function formatDate(dateStr: string) {
 export default function BlogBrowser({
   posts,
   categories,
+  initialCategory,
 }: {
-  posts: BlogPost[];
+  posts: BlogCardItem[];
   categories: string[];
+  initialCategory?: string;
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const urlSearch = useUrlSearch();
 
   const resolvedUrlCategory = useMemo(() => {
-    const raw = searchParams.get("category")?.trim();
+    const raw =
+      new URLSearchParams(urlSearch).get("category")?.trim() ||
+      initialCategory?.trim();
     if (!raw) return "All";
     const match = categories.find(
       (c) => c.toLowerCase() === raw.toLowerCase()
     );
     return match ?? "All";
-  }, [searchParams, categories]);
+  }, [urlSearch, initialCategory, categories]);
 
   const [activeCategory, setActiveCategory] = useState<string>(
     resolvedUrlCategory
@@ -67,14 +82,16 @@ export default function BlogBrowser({
 
   function selectCategory(cat: string) {
     setActiveCategory(cat);
-    const params = new URLSearchParams(searchParams.toString());
+    const params = new URLSearchParams(urlSearch);
     if (cat === "All") {
       params.delete("category");
     } else {
       params.set("category", cat);
     }
     const qs = params.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    const pathname =
+      typeof window !== "undefined" ? window.location.pathname : "/blog";
+    replaceUrlSearch(qs ? `${pathname}?${qs}` : pathname);
   }
 
   const filteredPosts = useMemo(

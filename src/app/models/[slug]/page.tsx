@@ -42,7 +42,8 @@ import {
 } from "@/lib/spec-receipt";
 import { getMatchupsForModel } from "@/lib/compare-matchups";
 import { getPayloadProfile } from "@/lib/payload-calculator";
-import { ClippedScrollWindow, SideGlideShowcase } from "@/components/kinetic";
+import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
+import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 import PersonalFitReceiptCard from "@/components/garage/PersonalFitReceiptCard";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 import FloorplanAndScaleStudio from "@/components/FloorplanAndScaleStudio";

@@ -14,7 +14,8 @@ import { formatVanName, getVehicleWing, vans } from "@/lib/vans";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import BuyerConciergeCard from "@/components/BuyerConciergeCard";
 import ShowroomRigCard from "@/components/ShowroomRigCard";
-import { ClippedScrollWindow, SideGlideShowcase } from "@/components/kinetic";
+import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
+import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 
 const PAGE_TITLE =
   "4x4 Class C & Super C RVs (2026–2027): Entegra, Winnebago EKKO, Jayco & Dynamax Compared | Starry Van";
@@ -65,7 +66,12 @@ export default function FourByFourClassCShowroomPage() {
     .map((van) => {
       const content = getModelPage(van.id);
       if (!content) return null;
-      return { van, content, telemetry: getVerifiedTelemetry(van.id) };
+      return {
+        van,
+        modelYear: content.ledger.modelYear,
+        tagline: content.tagline,
+        telemetry: getVerifiedTelemetry(van.id),
+      };
     })
     .filter((x): x is NonNullable<typeof x> => x !== null);
 
@@ -74,7 +80,12 @@ export default function FourByFourClassCShowroomPage() {
     .map((van) => {
       const content = getModelPage(van.id);
       if (!content) return null;
-      return { van, content, telemetry: getVerifiedTelemetry(van.id) };
+      return {
+        van,
+        modelYear: content.ledger.modelYear,
+        tagline: content.tagline,
+        telemetry: getVerifiedTelemetry(van.id),
+      };
     })
     .filter((x): x is NonNullable<typeof x> => x !== null);
 
@@ -254,16 +265,17 @@ export default function FourByFourClassCShowroomPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {awdClassCRigs.map(({ van, content, telemetry }, idx) => (
+            {awdClassCRigs.map(({ van, modelYear, tagline, telemetry }, idx) => (
               <SideGlideShowcase
                 key={van.id}
                 direction={idx % 2 === 0 ? "left" : "right"}
-                distancePx={48}
+                distancePx={40}
                 className="h-full"
               >
                 <ShowroomRigCard
                   van={van}
-                  content={content}
+                  modelYear={modelYear}
+                  tagline={tagline}
                   telemetry={telemetry}
                   surface="dark"
                 />
@@ -306,16 +318,17 @@ export default function FourByFourClassCShowroomPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {superCRigs.map(({ van, content, telemetry }, idx) => (
+            {superCRigs.map(({ van, modelYear, tagline, telemetry }, idx) => (
               <SideGlideShowcase
                 key={van.id}
                 direction={idx % 2 === 0 ? "left" : "right"}
-                distancePx={48}
+                distancePx={40}
                 className="h-full"
               >
                 <ShowroomRigCard
                   van={van}
-                  content={content}
+                  modelYear={modelYear}
+                  tagline={tagline}
                   telemetry={telemetry}
                   surface="light"
                 />

@@ -14,7 +14,7 @@ import MarketplaceSpecChecker from "@/components/MarketplaceSpecChecker";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import { SpecMeterBar, getVerifiedTelemetry } from "@/components/SpecTelemetry";
-import { SideGlideShowcase } from "@/components/kinetic";
+import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 
 const HERO_ALT =
   "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van with two Specialized mountain bikes mounted on the rear hitch under a clear desert sky";
@@ -167,7 +167,6 @@ export default function ForSalePage() {
         imageAlt={HERO_ALT}
         objectPosition="center 52%"
         textSide="left"
-        unoptimized
       >
         <div className="flex flex-wrap gap-3">
           <a

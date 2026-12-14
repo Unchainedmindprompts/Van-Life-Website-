@@ -22,12 +22,14 @@ import {
   getModelSchemaImageUrl,
 } from "@/lib/spec-receipt";
 import { stripInlineMarkdown } from "@/lib/text-utils";
-import { VEHICLE_TYPE_SHORT_LABELS } from "@/lib/vans";
+import { vans, VEHICLE_TYPE_SHORT_LABELS } from "@/lib/vans";
+import { steps } from "@/lib/quiz";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import CrossoverTradeoffBanner from "@/components/CrossoverTradeoffBanner";
 import CopySpecReceiptButton from "@/components/CopySpecReceiptButton";
 import { SpecMeterBar } from "@/components/SpecTelemetry";
-import { ClippedScrollWindow, SideGlideShowcase } from "@/components/kinetic";
+import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
+import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 import ComparePersonalFitStrip from "@/components/garage/ComparePersonalFitStrip";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 
@@ -589,8 +591,8 @@ export default async function CompareMatchupPage({
           </h2>
           <p className="text-chalk/90 text-base sm:text-lg leading-relaxed max-w-2xl mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
             Load this exact pair inside our interactive 3-rig workbench to add
-            any of our 27 verified Class B vans or 4x4 crossovers and calculate
-            monthly payments.
+            any of our {vans.length} verified Class B vans or 4x4 crossovers and
+            calculate monthly payments.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link
@@ -603,7 +605,7 @@ export default async function CompareMatchupPage({
               href="/find-my-van"
               className="px-6 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-basalt-deep/85 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm backdrop-blur-xs transition-colors"
             >
-              Take 11-Question Match Quiz
+              Take {steps.length}-Question Match Quiz
             </Link>
           </div>
         </div>

@@ -1,11 +1,13 @@
 /**
  * RFC 9110 `Accept: text/markdown` content negotiation + `.md` URL mirror
- * renderer across all 45+ indexable Starry Van routes (10 core/marketplace/trust
- * pages, 12 `/models/[slug]` dossiers, 23 `/blog/[slug]` guides, plus any active
- * `/for-sale/[slug]` listings), and HTTP `404` agent-friendly Markdown error responses.
+ * renderer across all 101+ indexable Starry Van routes, including query-aware
+ * `/compare?vans=slugA,slugB[,slugC]` side-by-side matrices and
+ * `/blog?category=X` filtered article feeds, plus HTTP `404` Markdown directories.
  */
 
 import { BUSINESS, ORIGIN } from "./business";
+import { isNegotiablePath, prefersMarkdown } from "./markdown-negotiation";
+export { isNegotiablePath, prefersMarkdown };
 import {
   formatVanName,
   getVehicleWing,
@@ -13,7 +15,7 @@ import {
   VEHICLE_TYPE_LABELS,
 } from "./vans";
 import { getModelPage, MODEL_PAGE_SLUGS } from "./model-pages";
-import { COMPARE_SPEC_GROUPS } from "./compare-data";
+import { COMPARE_PROFILES, COMPARE_SPEC_GROUPS } from "./compare-data";
 import {
   buildMatchupAnalysis,
   COMPARE_MATCHUPS,
@@ -50,73 +52,33 @@ import {
 } from "./suspension-kits";
 import { getVerifiedGarageKitCatalog } from "./buyer-garage";
 
-const NON_NEGOTIATED_EXT =
-  /\.(?:png|jpe?g|webp|avif|svg|gif|mp4|webm|pdf|xml|json|txt|css|js|mjs|ico|woff2?|map|webmanifest)$/i;
-
-export function isNegotiablePath(pathname: string): boolean {
-  if (
-    pathname.startsWith("/api/") ||
-    pathname === "/api" ||
-    pathname === "/v" ||
-    pathname.startsWith("/v/") ||
-    pathname.startsWith("/_next/") ||
-    pathname.startsWith("/.well-known/") ||
-    pathname === "/robots.txt" ||
-    pathname === "/sitemap.xml"
-  ) {
-    return false;
+function toUrlSearchParams(
+  rawSearch?:
+    | URLSearchParams
+    | string
+    | Record<string, string | string[] | undefined>
+): URLSearchParams {
+  if (!rawSearch) return new URLSearchParams();
+  if (rawSearch instanceof URLSearchParams) return rawSearch;
+  if (typeof rawSearch === "string") {
+    return new URLSearchParams(
+      rawSearch.startsWith("?") ? rawSearch.slice(1) : rawSearch
+    );
   }
-  if (pathname.endsWith(".md")) return true;
-  return !NON_NEGOTIATED_EXT.test(pathname);
+  const params = new URLSearchParams();
+  for (const [k, v] of Object.entries(rawSearch)) {
+    if (typeof v === "string") params.set(k, v);
+    else if (Array.isArray(v) && v[0]) params.set(k, v[0]);
+  }
+  return params;
 }
 
-/**
- * RFC 9110 `Accept` header quality-weight parser for `text/markdown`.
- */
-export function prefersMarkdown(acceptHeader: string | null): boolean {
-  if (!acceptHeader) return false;
-  let mdQ = -1;
-  let mdPos = Infinity;
-  let htmlQ = -1;
-  let htmlPos = Infinity;
-
-  const ranges = acceptHeader.split(",");
-  for (let i = 0; i < ranges.length; i++) {
-    const parts = ranges[i]
-      .trim()
-      .split(";")
-      .map((s) => s.trim());
-    const mediaType = parts[0]?.toLowerCase();
-    if (!mediaType) continue;
-    let q = 1;
-    for (let j = 1; j < parts.length; j++) {
-      const [k, v] = parts[j].split("=").map((s) => s.trim());
-      if (k?.toLowerCase() === "q" && v !== undefined) {
-        const parsed = Number.parseFloat(v);
-        if (!Number.isNaN(parsed)) q = parsed;
-      }
-    }
-    if (mediaType === "text/markdown" || mediaType === "text/x-markdown") {
-      if (q > mdQ) {
-        mdQ = q;
-        mdPos = i;
-      }
-    } else if (
-      mediaType === "text/html" ||
-      mediaType === "application/xhtml+xml"
-    ) {
-      if (q > htmlQ) {
-        htmlQ = q;
-        htmlPos = i;
-      }
-    }
-  }
-
-  if (mdQ <= 0) return false;
-  if (htmlQ < 0) return true;
-  if (mdQ > htmlQ) return true;
-  if (mdQ === htmlQ) return mdPos < htmlPos;
-  return false;
+function estimate20YrMonthlyPayment(priceUsd: number): number {
+  const principal = Math.max(0, priceUsd - Math.round(priceUsd * 0.2));
+  const months = 240;
+  const r = 0.0725 / 12;
+  const factor = Math.pow(1 + r, months);
+  return Math.round((principal * (r * factor)) / (factor - 1));
 }
 
 function frontmatter(meta: Record<string, string>, body: string): string {
@@ -276,8 +238,22 @@ export interface MarkdownRenderResult {
   robots?: string;
 }
 
-export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult {
-  const pathname = normalizeNegotiatedPath(rawPathname);
+export function renderMarkdownForPath(
+  rawPathname: string,
+  rawSearch?:
+    | URLSearchParams
+    | string
+    | Record<string, string | string[] | undefined>
+): MarkdownRenderResult {
+  const qIdx = rawPathname.indexOf("?");
+  const pathOnly = qIdx >= 0 ? rawPathname.slice(0, qIdx) : rawPathname;
+  const inlineQuery = qIdx >= 0 ? rawPathname.slice(qIdx + 1) : "";
+  const searchParams = toUrlSearchParams(rawSearch ?? inlineQuery);
+  const pathname = normalizeNegotiatedPath(pathOnly);
+  const classBCount = vans.filter((v) => v.vehicleType === "class-b-van").length;
+  const crossoverCount = vans.filter(
+    (v) => v.vehicleType === "crossover-truck"
+  ).length;
 
   // 1. Homepage
   if (pathname === "/") {
@@ -310,23 +286,110 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
     };
   }
 
-  // 2. /compare
+  // 2. /compare (supports ?vans=slugA,slugB[,slugC])
   if (pathname === "/compare") {
+    const rawVans = searchParams.get("vans")?.trim() ?? "";
+    const requestedProfiles = Array.from(
+      new Set(
+        rawVans
+          .split(",")
+          .map((s) => s.trim().toLowerCase())
+          .filter(Boolean)
+      )
+    )
+      .map((id) => COMPARE_PROFILES.find((p) => p.van.id === id))
+      .filter((p): p is NonNullable<typeof p> => Boolean(p))
+      .slice(0, 3);
+
+    if (requestedProfiles.length >= 2) {
+      const names = requestedProfiles.map((p) =>
+        formatVanName(p.van.maker, p.van.name)
+      );
+      const escapeCell = (val: string) =>
+        val.replace(/\|/g, "\\|").replace(/\r?\n/g, " ").trim();
+      const slugList = requestedProfiles.map((p) => p.van.id).join(",");
+      const directMatchup =
+        requestedProfiles.length === 2
+          ? COMPARE_MATCHUPS.find(
+              (m) =>
+                (m.leftId === requestedProfiles[0].van.id &&
+                  m.rightId === requestedProfiles[1].van.id) ||
+                (m.leftId === requestedProfiles[1].van.id &&
+                  m.rightId === requestedProfiles[0].van.id)
+            )
+          : undefined;
+
+      const dynamicTables = COMPARE_SPEC_GROUPS.flatMap((group) => [
+        `### ${group.title}`,
+        "",
+        `| Specification | ${names.map(escapeCell).join(" | ")} |`,
+        `| --- | ${names.map(() => "---").join(" | ")} |`,
+        ...group.rows.map((row) => {
+          const cells = requestedProfiles.map((prof) => {
+            const cell = prof.specs[row.key];
+            return `${escapeCell(cell.text)}${cell.subtext ? ` *(${escapeCell(cell.subtext)})*` : ""}`;
+          });
+          return `| ${escapeCell(row.label)} | ${cells.join(" | ")} |`;
+        }),
+        "",
+      ]);
+
+      return {
+        status: 200,
+        body: frontmatter(
+          {
+            title: `${names.join(" vs. ")} — Side-by-Side Specs | Starry Van`,
+            description: `Manufacturer-verified specification comparison of ${names.join(", ")} across pricing, chassis, drivetrain, garage height, water tanks, lithium kWh, and four-season hardware.`,
+            canonical: directMatchup
+              ? `${ORIGIN}/compare/${directMatchup.slug}`
+              : `${ORIGIN}/compare`,
+            compared_models: slugList,
+          },
+          [
+            `# ${names.join(" vs. ")} — Side-by-Side Specification Matrix`,
+            "",
+            `*Interactive Workbench URL: [${ORIGIN}/compare?vans=${slugList}](${ORIGIN}/compare?vans=${slugList})*`,
+            ...(directMatchup
+              ? [
+                  `*Dedicated Head-to-Head Dossier: [${ORIGIN}/compare/${directMatchup.slug}](${ORIGIN}/compare/${directMatchup.slug})*`,
+                ]
+              : []),
+            "",
+            "## Quick Headline Snapshot & 20-Year RV Financing Baseline",
+            "",
+            `| Metric | ${names.map(escapeCell).join(" | ")} |`,
+            `| --- | ${names.map(() => "---").join(" | ")} |`,
+            `| Starting Price | ${requestedProfiles.map((p) => escapeCell(p.van.msrp)).join(" | ")} |`,
+            `| Est. Monthly (20% down, 7.25% APR, 20 yr) | ${requestedProfiles.map((p) => `$${estimate20YrMonthlyPayment(p.van.priceFrom).toLocaleString("en-US")}/mo`).join(" | ")} |`,
+            `| Chassis & Drive | ${requestedProfiles.map((p) => escapeCell(`${p.van.chassis} · ${p.van.drive}`)).join(" | ")} |`,
+            `| Sleeps & Bathroom | ${requestedProfiles.map((p) => escapeCell(`Sleeps ${p.van.sleepsDisplay} · ${p.van.bathroom}`)).join(" | ")} |`,
+            `| Cold-Weather Rating | ${requestedProfiles.map((p) => escapeCell(p.van.winterRating)).join(" | ")} |`,
+            `| Full Model Dossier | ${requestedProfiles.map((p) => `[View Dossier](${ORIGIN}/models/${p.van.id})`).join(" | ")} |`,
+            "",
+            "## Complete Verified Specification Matrix",
+            "",
+            ...dynamicTables,
+            nextStepFooter(),
+          ].join("\n")
+        ),
+      };
+    }
+
     return {
       status: 200,
       body: frontmatter(
         {
           title:
             "Compare Class B Vans & 4x4 Expedition Crossovers (2026–2027 Specs) | Starry Van",
-          description: `Side-by-side specification comparison across all ${vans.length} manufacturer-verified Class B camper vans and 4x4 crossovers.`,
+          description: `Side-by-side specification comparison across all ${vans.length} manufacturer-verified models (${classBCount} Class B camper vans + ${crossoverCount} 4x4 crossovers & expedition trucks).`,
           canonical: `${ORIGIN}/compare`,
         },
         [
           "# Compare Class B Vans & 4x4 Crossovers Side-by-Side",
           "",
-          `Interactive URL format for human browsers: \`${ORIGIN}/compare?vans=winnebago-revel,storyteller-overland-mode\` (supports 2 or 3 model slugs separated by commas, plus an interactive 20-year RV payment and aftermarket upfit-tax calculator).`,
+          `Interactive & Markdown URL format: \`${ORIGIN}/compare?vans=winnebago-revel,storyteller-overland-mode\` (supports 2 or 3 model slugs separated by commas, plus an interactive 20-year RV payment and aftermarket upfit-tax calculator).`,
           "",
-          `## 12 Dedicated Head-to-Head Matchup Dossiers`,
+          `## ${COMPARE_MATCHUPS.length} Dedicated Head-to-Head Matchup Dossiers`,
           ...COMPARE_MATCHUPS.map(
             (m) =>
               `- **[${m.shortLabel}](${ORIGIN}/compare/${m.slug})** (*${m.eyebrow}*)`
@@ -423,7 +486,7 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
         [
           "# Every Class B Van & 4x4 Crossover You Can Buy — Full Market Index",
           "",
-          `${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and builders. ${VERIFIED_COUNT} carry full manufacturer-verified dossiers on Starry Van (19 Class B vans + 8 zero-slide 4x4 crossovers & expedition trucks); listed-only models link directly to the manufacturer.`,
+          `${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and builders. ${VERIFIED_COUNT} carry full manufacturer-verified dossiers on Starry Van (${classBCount} Class B vans + ${crossoverCount} zero-slide 4x4 crossovers & expedition trucks); listed-only models link directly to the manufacturer.`,
           "",
           ...MARKET.flatMap((b) => [
             `## ${b.brand} (${b.type === "factory" ? "Factory Brand" : "Builder / Upfitter"}) — [Official Site](${b.url})`,
@@ -472,24 +535,41 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
     };
   }
 
-  // 5. /blog
+  // 5. /blog (supports ?category=X)
   if (pathname === "/blog") {
+    const rawCat = searchParams.get("category")?.trim() ?? "";
+    const categories = Array.from(new Set(posts.map((p) => p.category)));
+    const matchedCat = rawCat
+      ? categories.find((c) => c.toLowerCase() === rawCat.toLowerCase())
+      : undefined;
+    const filteredPosts = matchedCat
+      ? posts.filter((p) => p.category === matchedCat)
+      : posts;
+
     return {
       status: 200,
       body: frontmatter(
         {
-          title:
-            "Starry Van Articles | Class B Camper Van Guides, Reviews & Buying Advice",
-          description: `${posts.length} manufacturer-sourced Class B camper van guides, head-to-head comparisons, four-season plumbing & lithium power breakdowns, and used-van inspection checklists.`,
+          title: matchedCat
+            ? `${matchedCat} — Starry Van Guides & Comparisons`
+            : "Starry Van Articles | Class B Camper Van Guides, Reviews & Buying Advice",
+          description: `${filteredPosts.length} manufacturer-sourced Class B camper van & 4x4 guides${matchedCat ? ` in ${matchedCat}` : ""}, head-to-head comparisons, four-season plumbing & lithium power breakdowns, and used-van inspection checklists.`,
           canonical: `${ORIGIN}/blog`,
+          ...(matchedCat ? { filtered_category: matchedCat } : {}),
         },
         [
-          "# Starry Van Guides, Reviews & Buying Advice",
+          matchedCat
+            ? `# Starry Van Field Guides — ${matchedCat} (${filteredPosts.length} Guides)`
+            : `# Starry Van Guides, Reviews & Buying Advice (${posts.length} Guides)`,
           "",
           "Manufacturer-verified spec breakdowns, honest payload and four-season realities, and used Class B inspection checklists written by Mark Abplanalp.",
           "",
-          "## All Published Articles",
-          ...posts.map(
+          `- **Available Categories:** ${categories.map((c) => `[${c}](${ORIGIN}/blog?category=${encodeURIComponent(c)})`).join(" · ")}`,
+          "",
+          matchedCat
+            ? `## ${matchedCat} Articles (${filteredPosts.length} of ${posts.length})`
+            : `## All ${posts.length} Published Articles`,
+          ...filteredPosts.map(
             (p) =>
               `- **[${p.title}](${ORIGIN}/blog/${p.slug})** (*${p.category} · ${p.readTime} · ${p.date}*): ${p.excerpt}`
           ),
@@ -1108,8 +1188,7 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
         {
           title:
             "Camper Van Payload (OCCC), GVWR & Fresh Water Weight Calculator (2026–2027) | Starry Van",
-          description:
-            "Interactive Class B camper van and 4x4 Class C crossover payload (OCCC) calculator across 27 verified models: passenger weight, fresh water at 8.34 lbs/gal, e-bikes, and federal 49 CFR § 571.110 OCCC rules.",
+          description: `Interactive Class B camper van and 4x4 Class C crossover payload (OCCC) calculator across ${PAYLOAD_PROFILES.length} verified models: passenger weight, fresh water at 8.34 lbs/gal, e-bikes, and federal 49 CFR § 571.110 OCCC rules.`,
           canonical: `${ORIGIN}/systems/payload-calculator`,
         },
         [
@@ -1152,8 +1231,7 @@ export function renderMarkdownForPath(rawPathname: string): MarkdownRenderResult
         {
           title:
             "My Van Garage | Save & Compare Camper Vans, Parts & Build Notes",
-          description:
-            "Save and compare 27 verified Class B camper vans & 4x4 rigs, pin Method wheels, suspension & lithium power kits, paste links from any website, share your Builder Notebook, and set user-controlled regional deal alerts.",
+          description: `Save and compare ${vans.length} verified Class B camper vans & 4x4 rigs, pin Method wheels, suspension & lithium power kits, paste links from any website, share your Builder Notebook, and set user-controlled regional deal alerts.`,
           canonical: `${ORIGIN}/garage`,
         },
         [

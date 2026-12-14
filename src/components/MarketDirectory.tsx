@@ -12,7 +12,7 @@ import {
 } from "@/lib/vans";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import { getVerifiedTelemetry, SpecIcon } from "@/components/SpecTelemetry";
-import { SideGlideShowcase } from "@/components/kinetic";
+import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 
 type ChassisFilter = "all" | "Sprinter" | "Transit" | "ProMaster" | "Truck";

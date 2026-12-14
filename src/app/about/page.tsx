@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
+import { vans } from "@/lib/vans";
 import { BUSINESS, ORIGIN } from "@/lib/business";
 import {
   buildPageGraph,
@@ -75,7 +76,6 @@ export default function AboutPage() {
           imageAlt={HERO_ALT}
           objectPosition="center 50%"
           textSide="left"
-          unoptimized
         />
 
         {/* Daylight Desert Chalk Human Story & Credential Strip */}
@@ -96,8 +96,8 @@ export default function AboutPage() {
                 },
                 {
                   label: "Audited Fleet",
-                  value: "27 Dossiers",
-                  sub: "19 Class B + 8 4x4 Trucks",
+                  value: `${vans.length} Dossiers`,
+                  sub: `${vans.filter((v) => v.vehicleType === "class-b-van").length} Class B + ${vans.filter((v) => v.vehicleType === "crossover-truck").length} 4x4 Rigs`,
                 },
                 {
                   label: "Sponsored Bias",

@@ -176,7 +176,7 @@ export default function PayloadCalculator() {
                 htmlFor="payload-model-select"
                 className="block font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-champagne mb-2.5"
               >
-                01 / Select Verified Class B Van or 4x4 Crossover (27 Models)
+                01 / Select Verified Class B Van or 4x4 Crossover ({PAYLOAD_PROFILES.length} Models)
               </label>
               <select
                 id="payload-model-select"

@@ -6,6 +6,7 @@ import {
   resolveListingLedger,
 } from "@/lib/listings";
 import { buildQrSvgPath, generateQrMatrix } from "@/lib/qr-svg";
+import { vans } from "@/lib/vans";
 
 function escapeHtml(raw: string): string {
   return raw
@@ -454,7 +455,7 @@ export async function GET(
       <div>
         <div class="qr-kicker">Scan QR Code For Live 4K Photo Gallery, Payload Calculator &amp; Side-by-Side Rival Comparison</div>
         <div class="qr-url">StarryVan.com/v/${escapeHtml(subject.shortCode)}</div>
-        <div class="qr-sub">Independent 27-Model Class B &amp; 4x4 Fact Ledger · Verified OCCC Payload &amp; 48V A/C Math · ${escapeHtml(BUSINESS.address.display)}</div>
+        <div class="qr-sub">Independent ${vans.length}-Model Class B &amp; 4x4 Fact Ledger · Verified OCCC Payload &amp; 48V A/C Math · ${escapeHtml(BUSINESS.address.display)}</div>
       </div>
       <div class="qr-box">
         <svg width="66" height="66" viewBox="0 0 ${qrSvg.viewBoxSize} ${qrSvg.viewBoxSize}" aria-label="QR Code to ${escapeHtml(shortUrl)}">

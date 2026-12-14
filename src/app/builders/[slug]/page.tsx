@@ -16,7 +16,8 @@ import VanVisualHeader from "@/components/VanVisualHeader";
 import { SpecMeterBar, getVerifiedTelemetry } from "@/components/SpecTelemetry";
 import BuilderInquiryForm from "@/components/BuilderInquiryForm";
 import ShowroomRigCard from "@/components/ShowroomRigCard";
-import { ClippedScrollWindow, SideGlideShowcase } from "@/components/kinetic";
+import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
+import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 
 export function generateStaticParams() {
   return BUILDERS.map((b) => ({ slug: b.slug }));
@@ -510,7 +511,8 @@ export default async function BuilderDossierPage({
                 >
                   <ShowroomRigCard
                     van={van}
-                    content={mp}
+                    modelYear={mp.ledger.modelYear}
+                    tagline={mp.tagline}
                     telemetry={tel}
                     surface="light"
                   />

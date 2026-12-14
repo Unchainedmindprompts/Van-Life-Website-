@@ -232,7 +232,7 @@ export interface ResolvedListingLedger {
 }
 
 /**
- * Resolves a listing's `linkedModelId` against StarryVan's 12-model verified
+ * Resolves a listing's `linkedModelId` against StarryVan's verified
  * manufacturer baseline ledger so buyers can compare asking price & upgrades
  * directly against factory specifications.
  */

@@ -116,6 +116,13 @@
       "cost": "free"
     },
     {
+      "name": "4x4 Class C & Super C Showroom",
+      "description": "Dedicated engineering showroom (/4x4-class-c-rvs) comparing all 14 manufacturer-verified AWD Compact Class C crossovers (Entegra Condor 22T/23S, Jayco Granite Ridge 22T, Winnebago EKKO 22A/23B, AEONrv, Tiffin Open Trail 25 AO) against heavy-duty 2-speed 4x4 Super C motorhomes & expedition trucks (Entegra Accolade XT 29T, Jayco Seneca XT 29T, Dynamax Isata 5 28SS 4x4, Supertramp Paragon/Megatron, Rossmönster Baja Trail, Storyteller GXV HILT) across transfer cases, water weight, towing, and 12-ft vs. 14-ft shop door rules.",
+      "url": "https://starryvan.com/4x4-class-c-rvs",
+      "type": "directory",
+      "cost": "free"
+    },
+    {
       "name": "My Van Garage & Visual Build Board",
       "description": "Free, zero-login web workspace (/garage) where buyers save and compare 33 verified Class B & 4x4 rigs, pin aftermarket wheels (Method MR901/MR703), suspension kits (Agile Offroad, Van Compass, SumoSprings), and 48V/12V lithium kits, paste links from any external website with notes, accept pins from AI assistants (Grok, ChatGPT, Claude, Siri, Muse, Dot), share or email a Spouse & Custom Builder Brief link, and configure zero-spam regional Deal & Build-Slot Radar alerts.",
       "url": "https://starryvan.com/garage",
@@ -182,8 +189,8 @@
       "cost": "free"
     },
     {
-      "name": "112-Model Class B, AWD Class C & 4x4 Super C Market Index",
-      "description": "Complete census of 112 current Class B camper vans, AWD Class C crossovers, and 4x4 Super C / expedition trucks across 33 factory brands and custom upfitters, filterable by vehicle wing, chassis (Sprinter, Transit, ProMaster, Truck), drivetrain, and verification status.",
+      "name": "113-Model Class B, AWD Class C & 4x4 Super C Market Index",
+      "description": "Complete census of 113 current Class B camper vans, AWD Class C crossovers, and 4x4 Super C / expedition trucks across 33 factory brands and custom upfitters, filterable by vehicle wing, chassis (Sprinter, Transit, ProMaster, Truck), drivetrain, and verification status.",
       "url": "https://starryvan.com/market",
       "type": "directory",
       "cost": "free"

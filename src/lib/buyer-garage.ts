@@ -349,7 +349,7 @@ export interface PersonalFitEvaluation {
 }
 
 /**
- * Verified exterior roof heights (in inches) across our 27-model ledger.
+ * Verified exterior roof heights (in inches) across our verified model ledger.
  * `null` indicates the builder does not publish exterior height (Supertramp).
  */
 const MODEL_ROOF_HEIGHT_INCHES: Record<string, number | null> = {
@@ -636,7 +636,7 @@ function finalizeEvaluation(
 }
 
 /**
- * Evaluates any of our 27 verified models against a buyer's saved preferences,
+ * Evaluates any of our verified models against a buyer's saved preferences,
  * strictly enforcing the calm "1 Verdict + Max 2 Wins + Max 2 Watch-Outs" rule.
  */
 export function evaluateModelPersonalFit(

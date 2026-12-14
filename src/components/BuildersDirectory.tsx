@@ -9,7 +9,7 @@ import type {
 } from "@/lib/builders";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import { SpecMeterBar } from "@/components/SpecTelemetry";
-import { SideGlideShowcase } from "@/components/kinetic";
+import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 
 const STATE_OPTIONS: ("All" | BuilderState)[] = [
   "All",

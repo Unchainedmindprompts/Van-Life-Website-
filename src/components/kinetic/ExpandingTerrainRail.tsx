@@ -63,17 +63,18 @@ export default function ExpandingTerrainRail({
       <div className="w-full bg-basalt-deep p-[2px]">
         <div
           className="flex flex-col lg:flex-row w-full gap-[2px] lg:h-[clamp(480px,43vw,620px)]"
-          role="region"
+          role="tablist"
           aria-label="Four Pillars of Modern Van and 4x4 Expedition Life"
         >
           {pillars.map((pillar, idx) => {
             const isActive = activeIndex === idx;
+            const panelId = `terrain-panel-${pillar.index}`;
+            const tabId = `terrain-tab-${pillar.index}`;
 
             return (
               <article
                 key={pillar.index}
                 onMouseEnter={() => setActiveIndex(idx)}
-                onFocus={() => setActiveIndex(idx)}
                 onClick={() => setActiveIndex(idx)}
                 style={{
                   flexGrow: isActive ? 2.55 : 1,
@@ -85,8 +86,8 @@ export default function ExpandingTerrainRail({
                   src={pillar.imageSrc}
                   alt={pillar.imageAlt}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 75vw"
-                  quality={95}
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  quality={85}
                   className={`object-cover transition-[transform,filter] duration-700 ease-out motion-reduce:transition-none ${
                     isActive
                       ? "scale-[1.03] brightness-100"
@@ -131,18 +132,36 @@ export default function ExpandingTerrainRail({
                     }`}
                   />
 
-                  <p className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1">
-                    {pillar.subtitle}
-                  </p>
-                  <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl lg:text-4xl text-chalk leading-[0.98] tracking-tight">
-                    {pillar.title}
-                  </h3>
+                  <button
+                    type="button"
+                    id={tabId}
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-controls={panelId}
+                    onFocus={() => setActiveIndex(idx)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActiveIndex(idx);
+                    }}
+                    className="text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne rounded-xs cursor-pointer"
+                  >
+                    <span className="block font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1">
+                      {pillar.subtitle}
+                    </span>
+                    <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl lg:text-4xl text-chalk leading-[0.98] tracking-tight">
+                      {pillar.title}
+                    </h3>
+                  </button>
 
                   <div
+                    id={panelId}
+                    role="tabpanel"
+                    aria-labelledby={tabId}
+                    inert={!isActive ? true : undefined}
                     className={`overflow-hidden transition-[max-height,opacity,margin] duration-500 ease-out motion-reduce:transition-none ${
                       isActive
                         ? "max-h-72 opacity-100 mt-3.5"
-                        : "max-h-72 opacity-100 mt-3 lg:max-h-0 lg:opacity-0 lg:mt-0"
+                        : "max-h-0 opacity-0 mt-0"
                     }`}
                   >
                     <p className="text-chalk/90 text-sm sm:text-base leading-relaxed max-w-xl mb-4">

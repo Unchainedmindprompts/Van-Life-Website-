@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121417"/>
+      <stop offset="55%" stop-color="#181b1f"/>
+      <stop offset="100%" stop-color="#211d17"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#d9b888" stroke-opacity="0.08" stroke-width="0.75"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="250" fill="url(#bg)"/>
+  <rect width="480" height="250" fill="url(#grid)"/>
+  <line x1="28" y1="34" x2="452" y2="34" stroke="#c9a06a" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="450" y="29" text-anchor="end" fill="#d9b888" fill-opacity="0.72" font-size="8.5" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" letter-spacing="1.2">12-FT SHOP DOOR REF</text>
+  <line x1="28" y1="215" x2="452" y2="215" stroke="#a8906a" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="168" y1="192" x2="362" y2="192" stroke="#6a9e6c" stroke-width="2.5" stroke-dasharray="6 3" stroke-opacity="0.85"/>
+  
+  <g>
+    <rect x="120" y="59" width="192" height="4" rx="2" fill="#2b2b27" stroke="#d9b888" stroke-width="1.1"/>
+    <path d="M98 185 L98 74 Q98 63 114 63 L312 63 Q334 63 352 90 L382 128 L407 138 Q414 143 414 157 L414 184 Q414 190 404 190 L388 190 A25 25 0 0 0 336 190 L192 190 A25 25 0 0 0 140 190 L106 190 Q98 190 98 185 Z" fill="#1d2226" stroke="#f0e9d6" stroke-width="1.85"/>
+    <path d="M320 84 L346 84 L375 126 L320 129 Z" fill="#101316" stroke="#ccb48a" stroke-width="1.15"/>
+    <rect x="230" y="86" width="76" height="38" rx="4" fill="#101316" stroke="#ccb48a" stroke-width="1.1"/>
+    <rect x="114" y="88" width="98" height="36" rx="4" fill="#101316" stroke="#ccb48a" stroke-opacity="0.85" stroke-width="1"/>
+  </g>
+  <g>
+    <circle cx="168" cy="192" r="22" fill="#0d0d0d" stroke="#6a9e6c" stroke-width="2.4"/>
+    <circle cx="168" cy="192" r="14" fill="#181a1c" stroke="#d9b888" stroke-width="1.3"/>
+    <circle cx="168" cy="192" r="3.5" fill="#6a9e6c"/>
+  </g>
+<g>
+    <circle cx="362" cy="192" r="22" fill="#0d0d0d" stroke="#6a9e6c" stroke-width="2.4"/>
+    <circle cx="362" cy="192" r="14" fill="#181a1c" stroke="#d9b888" stroke-width="1.3"/>
+    <circle cx="362" cy="192" r="3.5" fill="#6a9e6c"/>
+  </g>
+  <line x1="104" y1="224" x2="104" y2="236" stroke="#c9a06a" stroke-width="1.1"/>
+  <line x1="414" y1="224" x2="414" y2="236" stroke="#c9a06a" stroke-width="1.1"/>
+  <line x1="108" y1="230" x2="410" y2="230" stroke="#c9a06a" stroke-opacity="0.65" stroke-width="1"/>
+</svg>

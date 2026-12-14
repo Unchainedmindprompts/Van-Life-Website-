@@ -7,11 +7,11 @@ All brand, founder, location (`Post Falls, Idaho`), ownership (`2013 Mercedes-Be
 Both visible JSX components (`Nav`, `Footer`, `/about`, `/contact`, `/privacy`), unified JSON-LD (`src/lib/schema.ts`), and RFC 9110 Markdown negotiation (`src/lib/markdown.ts`) read from `src/lib/business.ts` so copy and machine data never drift.
 
 ## 2. Specification Ledgers, Models & Articles
-- **Primary Manufacturer Fact Ledgers:** `data/facts/<slug>.json`
-- **12 Verified Comparison Models:** `src/lib/vans.ts`, `src/lib/model-pages.ts`, and `src/lib/compare-data.ts`
-- **81-Model Class B Market Census:** `src/lib/market.ts`
-- **8-Question Buyer Matching Engine:** `src/lib/quiz.ts` + `src/components/quiz/Quiz.tsx`
-- **23 Owner-Led Guides & Comparisons:** `src/lib/posts.ts` + `src/lib/post-content.ts` (rendered via `src/components/RichText.tsx` and sanitized via `src/lib/text-utils.ts` so raw `[label](url)` Markdown never leaks into HTML or JSON-LD)
+- **Primary Manufacturer Fact Ledgers:** `data/facts/<slug>.json` (33 active verified model ledgers + `data/facts/reference/` research provenance ledgers)
+- **33 Verified Comparison Models (19 Class B Vans + 14 4x4 Crossovers & Super Cs):** `src/lib/vans.ts`, `src/lib/model-pages.ts`, and `src/lib/compare-data.ts`
+- **113-Model Class B & 4x4 Market Census:** `src/lib/market.ts`
+- **11-Question Buyer Matching Engine:** `src/lib/quiz.ts` + `src/components/quiz/Quiz.tsx`
+- **28 Owner-Led Guides & Comparisons:** `src/lib/posts.ts` + `src/lib/post-content.ts` (rendered via `src/components/RichText.tsx` and sanitized via `src/lib/text-utils.ts` so raw `[label](url)` Markdown never leaks into HTML or JSON-LD)
 - **Verified Marketplace & 1200×1200 Facebook Spec-Card Engine:** `src/lib/listings.ts` (`activeListings` + `FOUNDER_REFERENCE_SHOWCASE` + normalizers), `/for-sale` (`src/app/for-sale/page.tsx` + `MarketplaceSpecChecker.tsx` + `ForSaleDirectory.tsx`), `/for-sale/[slug]` (`src/app/for-sale/[slug]/page.tsx`), `/sell` (`src/app/sell/page.tsx` + `SellVanForm.tsx`), `/api/spec-card/[slug]` (`1200×1200` `next/og` PNG generator), and `/v/[code]` short-link redirects in `src/proxy.ts`
 
 ### How to Add a Verified Model or Article

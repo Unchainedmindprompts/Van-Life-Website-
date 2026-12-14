@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useBuyerGarage } from "@/lib/use-buyer-garage";
+import { useGarageNavBadge } from "@/lib/garage-nav-badge";
 
 export default function FreeAppInviteCard({
   eyebrow = "My Van Garage · Your Personal Rig, Accessory & Idea Library",
@@ -12,7 +12,7 @@ export default function FreeAppInviteCard({
   heading?: string;
   description?: string;
 }) {
-  const { totalSavedCount } = useBuyerGarage();
+  const { totalSavedCount } = useGarageNavBadge();
 
   return (
     <aside

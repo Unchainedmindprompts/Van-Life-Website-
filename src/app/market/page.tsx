@@ -18,7 +18,7 @@ import {
 import MarketDirectory from "@/components/MarketDirectory";
 import CompareRequest from "@/components/CompareRequest";
 import PageHeroBanner from "@/components/PageHeroBanner";
-import { ClippedScrollWindow } from "@/components/kinetic";
+import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
 
 const PAGE_TITLE = `Class B Vans & 4x4 Expedition Crossovers (${MODEL_COUNT}-Model Market Index) | Starry Van`;
 const PAGE_DESCRIPTION = `Complete market index of ${MODEL_COUNT} current Class B vans and zero-slide 4x4 adventure crossovers & expedition trucks across Sprinter, Transit, ProMaster, Ford Super Duty, and Ram 5500 platforms, with ${VERIFIED_COUNT} manufacturer-verified spec guides.`;
@@ -103,7 +103,6 @@ export default function MarketPage() {
         imageAlt={HERO_ALT}
         objectPosition="center 52%"
         textSide="left"
-        unoptimized
       />
 
       {/* ─── Band 2: Daylight Desert Chalk Showroom Canvas + Basalt Command Bar ─── */}

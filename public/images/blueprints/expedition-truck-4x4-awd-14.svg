@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121417"/>
+      <stop offset="55%" stop-color="#181b1f"/>
+      <stop offset="100%" stop-color="#211d17"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#d9b888" stroke-opacity="0.08" stroke-width="0.75"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="250" fill="url(#bg)"/>
+  <rect width="480" height="250" fill="url(#grid)"/>
+  <line x1="28" y1="24" x2="452" y2="24" stroke="#c9a06a" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="450" y="19" text-anchor="end" fill="#d9b888" fill-opacity="0.72" font-size="8.5" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" letter-spacing="1.2">14-FT BAY DOOR REF</text>
+  <line x1="28" y1="215" x2="452" y2="215" stroke="#a8906a" stroke-opacity="0.45" stroke-width="1.2"/>
+  <line x1="158" y1="185" x2="370" y2="185" stroke="#6a9e6c" stroke-width="2.5" stroke-dasharray="6 3" stroke-opacity="0.85"/>
+  
+  <g>
+    <rect x="84" y="42" width="176" height="4.5" rx="1.5" fill="#2b2b27" stroke="#d9b888" stroke-width="1.2"/>
+    <path d="M74 168 L74 54 Q74 47 82 47 L286 47 L330 68 L330 88 L278 88 L278 168 Z" fill="#1f2523" stroke="#f0e9d6" stroke-width="1.85"/>
+    <path d="M282 174 L282 94 Q282 88 292 88 L334 88 L354 120 L408 126 Q418 128 418 142 L418 168 Q418 175 408 175 L402 175 A32 32 0 0 0 338 175 L282 175 Z" fill="#191d20" stroke="#f0e9d6" stroke-width="1.85"/>
+    <line x1="74" y1="170" x2="336" y2="170" stroke="#6a9e6c" stroke-width="2.4" stroke-opacity="0.8"/>
+    <path d="M294 96 L330 96 L348 122 L294 122 Z" fill="#0f1215" stroke="#ccb48a" stroke-width="1.15"/>
+    <rect x="92" y="70" width="74" height="34" rx="3" fill="#0f1215" stroke="#d9b888" stroke-width="1.15"/>
+    <rect x="184" y="70" width="76" height="34" rx="3" fill="#0f1215" stroke="#d9b888" stroke-width="1.15"/>
+    <rect x="84" y="116" width="48" height="46" rx="2.5" fill="#131716" stroke="#6a9e6c" stroke-width="1.25"/>
+    <rect x="408" y="156" width="13" height="17" rx="2" fill="#2b261e" stroke="#d9b888" stroke-width="1.2"/>
+  </g>
+  <g>
+    <circle cx="158" cy="185" r="29" fill="#0d0d0d" stroke="#6a9e6c" stroke-width="2.4"/>
+    <circle cx="158" cy="185" r="21" fill="#181a1c" stroke="#d9b888" stroke-width="1.3"/>
+    <circle cx="158" cy="185" r="3.5" fill="#6a9e6c"/>
+  </g>
+<g>
+    <circle cx="370" cy="185" r="29" fill="#0d0d0d" stroke="#6a9e6c" stroke-width="2.4"/>
+    <circle cx="370" cy="185" r="21" fill="#181a1c" stroke="#d9b888" stroke-width="1.3"/>
+    <circle cx="370" cy="185" r="3.5" fill="#6a9e6c"/>
+  </g>
+  <line x1="74" y1="224" x2="74" y2="236" stroke="#c9a06a" stroke-width="1.1"/>
+  <line x1="420" y1="224" x2="420" y2="236" stroke="#c9a06a" stroke-width="1.1"/>
+  <line x1="78" y1="230" x2="416" y2="230" stroke="#c9a06a" stroke-opacity="0.65" stroke-width="1"/>
+</svg>

@@ -157,7 +157,7 @@ export default function GarageBuildBoard({
   const [showHowItWorks, setShowHowItWorks] = useState(false);
   const linkInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Quick dropdown fallback for all 27 models / 12 kits
+  // Quick dropdown fallback for all verified models & kits
   const [selectModelId, setSelectModelId] = useState("");
   const [selectKitSlug, setSelectKitSlug] = useState("");
 
@@ -884,7 +884,7 @@ export default function GarageBuildBoard({
 
                   <div className="flex gap-2">
                     <select
-                      aria-label="Choose from all 27 verified vans and 4x4 rigs"
+                      aria-label={`Choose from all ${vans.length} verified vans and 4x4 rigs`}
                       value={selectModelId}
                       onChange={(e) => {
                         const val = e.target.value;
@@ -1247,7 +1247,7 @@ export default function GarageBuildBoard({
                           02 // Compare Rigs
                         </span>
                         <h3 className="font-display font-extrabold uppercase text-lg text-ink group-hover:text-chalk leading-tight mt-1">
-                          Shortlist 27 Verified Vans &amp; 4x4s
+                          Shortlist {vans.length} Verified Vans &amp; 4x4s
                         </h3>
                         <p className="text-xs text-ink-muted group-hover:text-chalk/80 leading-relaxed mt-1.5">
                           Save Revel, Storyteller, Ekko, Oasis, Baja, and more

@@ -180,3 +180,25 @@ test("Markdown serializer emits valid GFM pipe tables across upgraded articles",
     );
   }
 });
+
+test("query-aware Markdown negotiation renders tailored /compare?vans= matrices and /blog?category= feeds", () => {
+  const compareMd = renderMarkdownForPath(
+    "/compare",
+    "vans=entegra-condor-22t,winnebago-ekko-22a,aeonrv"
+  );
+  assert.equal(compareMd.status, 200);
+  assert.match(
+    compareMd.body,
+    /# Entegra Coach Condor 22T vs\. Winnebago EKKO 22A vs\. AEONrv/
+  );
+  assert.match(
+    compareMd.body,
+    /compared_models: "entegra-condor-22t,winnebago-ekko-22a,aeonrv"/
+  );
+  assert.match(compareMd.body, /\| Starting Price \|/);
+
+  const blogCatMd = renderMarkdownForPath("/blog", "category=Van+Comparison");
+  assert.equal(blogCatMd.status, 200);
+  assert.match(blogCatMd.body, /filtered_category: "Van Comparison"/);
+  assert.match(blogCatMd.body, /# Starry Van Field Guides — Van Comparison/);
+});

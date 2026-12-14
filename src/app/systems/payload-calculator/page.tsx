@@ -20,8 +20,7 @@ import PayloadCalculator from "@/components/PayloadCalculator";
 
 const PAGE_TITLE =
   "Camper Van Payload (OCCC), GVWR & Fresh Water Weight Calculator (2026–2027) | Starry Van";
-const PAGE_DESCRIPTION =
-  "Interactive Class B camper van and 4x4 Class C crossover payload (OCCC) calculator: test real 2-to-4-passenger weight, full fresh-water tank weight (8.34 lbs/gal), e-bikes, and aftermarket armor against verified 9,050–19,500 lb GVWR specs across 27 models.";
+const PAGE_DESCRIPTION = `Interactive Class B camper van and 4x4 Class C crossover payload (OCCC) calculator: test real 2-to-4-passenger weight, full fresh-water tank weight (8.34 lbs/gal), e-bikes, and aftermarket armor against verified 9,050–19,500 lb GVWR specs across ${PAYLOAD_PROFILES.length} models.`;
 const HERO_ALT =
   "Close-up of a matte-black alloy van wheel and all-terrain tire showing a heavy-duty front coilover strut spring and aluminum piggyback shock damper supporting a loaded adventure camper van";
 
@@ -110,7 +109,7 @@ export default function PayloadCalculatorPage() {
         <PageHeroBanner
           breadcrumbLabel="Payload & Wet-Weight Calculator"
           parentCrumb={{ label: "Van Systems", href: "/systems" }}
-          eyebrow="49 CFR § 571.110 OCCC Math · 27 Verified Models"
+          eyebrow={`49 CFR § 571.110 OCCC Math · ${PAYLOAD_PROFILES.length} Verified Models`}
           title="Real Camper Van Payload (OCCC) & Wet-Weight Calculator."
           subtitle={
             <p>
@@ -127,7 +126,6 @@ export default function PayloadCalculatorPage() {
           imageAlt={HERO_ALT}
           objectPosition="center center"
           textSide="left"
-          unoptimized
         >
           <div className="flex flex-wrap gap-3">
             <a
@@ -140,7 +138,7 @@ export default function PayloadCalculatorPage() {
               href="#gvwr-ledger"
               className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-basalt/90 hover:bg-basalt-mid border border-white/25 text-chalk rounded-lg transition-colors backdrop-blur-xs"
             >
-              27-Model GVWR &amp; Water Weight Table &darr;
+              {PAYLOAD_PROFILES.length}-Model GVWR &amp; Water Weight Table &darr;
             </a>
           </div>
         </PageHeroBanner>
@@ -160,7 +158,7 @@ export default function PayloadCalculatorPage() {
           </div>
         </section>
 
-        {/* Band 2: Alpine Stone 27-Model GVWR & Full Fresh-Water Weight Ledger */}
+        {/* Band 2: Alpine Stone GVWR & Full Fresh-Water Weight Ledger */}
         <section
           id="gvwr-ledger"
           className="py-20 px-4 sm:px-6 bg-stone-card text-ink border-b border-ink/12"
@@ -172,7 +170,8 @@ export default function PayloadCalculatorPage() {
                 Verified Chassis Weight &amp; Fluid Physics Ledger
               </p>
               <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-ink leading-none mb-3">
-                GVWR, Full Water Weight &amp; Payload Disclosure Across All 27
+                GVWR, Full Water Weight &amp; Payload Disclosure Across All{" "}
+                {PAYLOAD_PROFILES.length}
                 Models
               </h2>
               <p className="text-sm sm:text-base text-ink-muted leading-relaxed">

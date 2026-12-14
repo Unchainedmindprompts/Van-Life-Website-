@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { VanModel } from "@/lib/vans";
 import { formatVanName } from "@/lib/vans";
-import type { ModelPageContent } from "@/lib/model-pages";
 import type { VerifiedVanTelemetry } from "@/lib/spec-telemetry";
 import { getPayloadProfile } from "@/lib/payload-calculator";
 import VanVisualHeader, {
@@ -12,7 +11,8 @@ import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 
 export interface ShowroomRigCardProps {
   van: VanModel;
-  content: ModelPageContent;
+  modelYear: number;
+  tagline: string;
   telemetry: VerifiedVanTelemetry;
   surface?: "light" | "dark";
 }
@@ -52,7 +52,8 @@ function shortChassisTag(van: VanModel): string {
 
 export default function ShowroomRigCard({
   van,
-  content,
+  modelYear,
+  tagline,
   telemetry,
   surface = "light",
 }: ShowroomRigCardProps) {
@@ -98,7 +99,7 @@ export default function ShowroomRigCard({
               </span>
               <span className="text-white/25 font-mono text-[10px]">/</span>
               <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-chalk/65">
-                MY{content.ledger.modelYear}
+                MY{modelYear}
               </span>
             </div>
             <Link
@@ -140,7 +141,7 @@ export default function ShowroomRigCard({
             isLight ? "text-ink-muted" : "text-chalk/80"
           }`}
         >
-          {content.tagline}
+          {tagline}
         </p>
 
         {/* 2x2 Monumental Cockpit Numerals Grid */}

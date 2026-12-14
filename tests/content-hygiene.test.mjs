@@ -695,3 +695,38 @@ test("prerendered /blog/[slug] pages emit BlogPosting.citation (@type WebPage) a
     );
   }
 });
+
+test("zero stale legacy catalog/quiz/article counts across src/, agent.json, llms.txt, and HANDOFF.md", () => {
+  const stalePhraseRe =
+    /\b(?:27[- ](?:model|models|verified|rigs|dossiers)|19 Class B(?: vans)? \+ 8|81[- ](?:model|models)|112[- ](?:model|models)|8[- ]question|23 (?:owner-led )?guides|12[- ]model (?:verified|specification)|14[- ]model verified|12 Dedicated Head-to-Head)\b/i;
+
+  const checkPaths = [
+    ...walkSrc(path.join(ROOT, "src")),
+    path.join(ROOT, "public/agent.json"),
+    path.join(ROOT, "public/llms.txt"),
+    path.join(ROOT, "public/llms-full.txt"),
+    path.join(ROOT, "HANDOFF.md"),
+  ];
+
+  for (const file of checkPaths) {
+    const rel = path.relative(ROOT, file);
+    const text = fs.readFileSync(file, "utf8");
+    const match = text.match(stalePhraseRe);
+    assert.equal(
+      match,
+      null,
+      `Found stale hardcoded count phrase "${match?.[0] ?? ""}" in ${rel}`
+    );
+  }
+
+  const agentJson = JSON.parse(
+    fs.readFileSync(path.join(ROOT, "public/agent.json"), "utf8")
+  );
+  assert.ok(
+    Array.isArray(agentJson.capabilities) &&
+      agentJson.capabilities.some(
+        (c) => c.url === "https://starryvan.com/4x4-class-c-rvs"
+      ),
+    "public/agent.json capabilities[] must include /4x4-class-c-rvs"
+  );
+});

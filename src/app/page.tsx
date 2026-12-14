@@ -4,6 +4,7 @@ import { formatVanName, vans } from "@/lib/vans";
 import { BRAND_COUNT, MODEL_COUNT } from "@/lib/market";
 import { getModelPage } from "@/lib/model-pages";
 import { posts } from "@/lib/posts";
+import { steps } from "@/lib/quiz";
 import { BUSINESS, ORIGIN } from "@/lib/business";
 import {
   buildPageGraph,
@@ -12,16 +13,15 @@ import {
   serializeJsonLd,
   websiteRef,
 } from "@/lib/schema";
-import { getVerifiedTelemetry } from "@/components/SpecTelemetry";
+import { getVerifiedTelemetry } from "@/lib/spec-telemetry";
 import ShowroomRigCard from "@/components/ShowroomRigCard";
-import {
-  ClippedScrollWindow,
-  ExpandingTerrainRail,
-  PinnedCurtainHero,
-  ScrollZoomAperture,
-  SideGlideShowcase,
+import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
+import ExpandingTerrainRail, {
   type TerrainPillarItem,
-} from "@/components/kinetic";
+} from "@/components/kinetic/ExpandingTerrainRail";
+import PinnedCurtainHero from "@/components/kinetic/PinnedCurtainHero";
+import ScrollZoomAperture from "@/components/kinetic/ScrollZoomAperture";
+import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 
 const PAGE_TITLE =
   "Starry Van | Manufacturer-Verified Class B Camper Van & 4x4 Expedition Guide";
@@ -32,7 +32,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/",
-  image: "/DSC_0795.jpeg",
+  image: "/images/heroes/starryvan-home-og-1200x630.jpg",
   imageAlt:
     "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked at a coastal campsite with mountain bikes",
 });
@@ -52,7 +52,12 @@ const featuredVans = FEATURED_SLUGS.map((slug) => {
   const content = getModelPage(slug);
   if (!van || !content) return null;
   const telemetry = getVerifiedTelemetry(slug);
-  return { van, content, telemetry };
+  return {
+    van,
+    modelYear: content.ledger.modelYear,
+    tagline: content.tagline,
+    telemetry,
+  };
 }).filter((f): f is NonNullable<typeof f> => f !== null);
 
 /** Dedicated Separate Wing: AWD Compact Class C Crossovers, 4x4 Super Cs & Expedition Trucks. */
@@ -70,7 +75,12 @@ const featuredClassCRigs = FEATURED_CLASS_C_SLUGS.map((slug) => {
   const content = getModelPage(slug);
   if (!van || !content) return null;
   const telemetry = getVerifiedTelemetry(slug);
-  return { van, content, telemetry };
+  return {
+    van,
+    modelYear: content.ledger.modelYear,
+    tagline: content.tagline,
+    telemetry,
+  };
 }).filter((f): f is NonNullable<typeof f> => f !== null);
 
 const classBCount = vans.filter((v) => v.vehicleType === "class-b-van").length;
@@ -114,7 +124,7 @@ const TERRAIN_PILLARS: TerrainPillarItem[] = [
       { label: "Winnebago Travato", href: "/models/winnebago-travato" },
       { label: "Thor Tellaro", href: "/models/thor-tellaro" },
     ],
-    ctaLabel: "Take 11-Question Family & Pet Match Quiz",
+    ctaLabel: `Take ${steps.length}-Question Family & Pet Match Quiz`,
     ctaHref: "/find-my-van",
   },
   {
@@ -173,8 +183,8 @@ const TACTICAL_COCKPITS = [
   {
     index: "01",
     badge: "60-Second Match",
-    title: "11-Question Rig Matcher",
-    metric: "27 Rigs Ranked",
+    title: `${steps.length}-Question Rig Matcher`,
+    metric: `${vans.length} Rigs Ranked`,
     summary:
       "Filter by Sprinter vs. Ford/Ram dealerships, Gas vs. Diesel driving habits, budget, sleeping berths, pets & unplugged A/C safety, wet vs. dry bath, and winter rating.",
     href: "/find-my-van",
@@ -225,7 +235,7 @@ const jsonLd = buildPageGraph([
     about: organizationRef,
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: `${ORIGIN}/DSC_0795.jpeg`,
+      url: `${ORIGIN}/images/heroes/starryvan-home-og-1200x630.jpg`,
     },
     mainEntity: { "@id": `${ORIGIN}/#featured-models` },
   },
@@ -328,16 +338,17 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {featuredVans.map(({ van, content, telemetry }, idx) => (
+            {featuredVans.map(({ van, modelYear, tagline, telemetry }, idx) => (
               <SideGlideShowcase
                 key={van.id}
                 direction={idx % 2 === 0 ? "left" : "right"}
-                distancePx={56}
+                distancePx={40}
                 className="h-full"
               >
                 <ShowroomRigCard
                   van={van}
-                  content={content}
+                  modelYear={modelYear}
+                  tagline={tagline}
                   telemetry={telemetry}
                   surface="light"
                 />
@@ -424,21 +435,24 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {featuredClassCRigs.map(({ van, content, telemetry }, idx) => (
-              <SideGlideShowcase
-                key={van.id}
-                direction={idx % 2 === 0 ? "left" : "right"}
-                distancePx={64}
-                className="h-full"
-              >
-                <ShowroomRigCard
-                  van={van}
-                  content={content}
-                  telemetry={telemetry}
-                  surface="dark"
-                />
-              </SideGlideShowcase>
-            ))}
+            {featuredClassCRigs.map(
+              ({ van, modelYear, tagline, telemetry }, idx) => (
+                <SideGlideShowcase
+                  key={van.id}
+                  direction={idx % 2 === 0 ? "left" : "right"}
+                  distancePx={40}
+                  className="h-full"
+                >
+                  <ShowroomRigCard
+                    van={van}
+                    modelYear={modelYear}
+                    tagline={tagline}
+                    telemetry={telemetry}
+                    surface="dark"
+                  />
+                </SideGlideShowcase>
+              )
+            )}
           </div>
         </div>
       </section>

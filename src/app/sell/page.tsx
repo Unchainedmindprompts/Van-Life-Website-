@@ -15,7 +15,9 @@ import {
 import { CopyMarketplaceTextButton } from "@/components/ListingToolkitAndInquiry";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import SellVanForm from "@/components/SellVanForm";
-import { SideGlideShowcase } from "@/components/kinetic";
+import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
+import { steps } from "@/lib/quiz";
+import { vans } from "@/lib/vans";
 
 const HERO_ALT =
   "4K Nikon Z8 photograph of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile parked inside an LED-lit 35-foot heated RV bay";
@@ -46,7 +48,7 @@ const PARTNER_TRACKS = [
     eyebrow: "Track A · RV Dealers & Sales Teams",
     title: "Reach Qualified Six-Figure Buyers Already Comparing Your Lineup",
     points: [
-      "Put in-stock Sprinter, Transit, ProMaster, and 4x4 units directly in front of nationwide shoppers using our 27-model spec comparison engine and 11-question rig matcher.",
+      `Put in-stock Sprinter, Transit, ProMaster, and 4x4 units directly in front of nationwide shoppers using our ${vans.length}-model spec comparison engine and ${steps.length}-question rig matcher.`,
       "Highlight real engineering advantages—like 16.8 kWh 51V lithium, 48V second alternators, and heated tanks—side-by-side against rival nameplates.",
       "Receive structured buyer inquiries (budget, timeline, financing/cash status) directly to your sales desk with zero lead-broker resale.",
     ],
@@ -149,7 +151,6 @@ export default function SellPage() {
         imageAlt={HERO_ALT}
         objectPosition="center 52%"
         textSide="left"
-        unoptimized
       >
         <div className="flex flex-wrap gap-3">
           <a

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 250">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121417"/>
+      <stop offset="55%" stop-color="#181b1f"/>
+      <stop offset="100%" stop-color="#211d17"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#d9b888" stroke-opacity="0.08" stroke-width="0.75"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="250" fill="url(#bg)"/>
+  <rect width="480" height="250" fill="url(#grid)"/>
+  <line x1="28" y1="52" x2="452" y2="52" stroke="#c9a06a" stroke-opacity="0.42" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="450" y="47" text-anchor="end" fill="#d9b888" fill-opacity="0.72" font-size="8.5" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" letter-spacing="1.2">10-FT DOOR REF</text>
+  <line x1="28" y1="215" x2="452" y2="215" stroke="#a8906a" stroke-opacity="0.45" stroke-width="1.2"/>
+  
+  
+  <g>
+    <path d="M158 76 Q182 65 214 66 L232 69 L232 76 Z" fill="#2b2b27" stroke="#d9b888" stroke-width="1.3"/>
+    <rect x="138" y="79" width="174" height="4" rx="2" fill="#9a7040" fill-opacity="0.7"/>
+    <path d="M106 186 L106 86 Q106 76 118 76 L316 76 Q336 76 350 96 L380 132 L404 142 Q413 147 413 160 L413 184 Q413 190 404 190 L392 190 A26 26 0 0 0 340 190 L194 190 A26 26 0 0 0 142 190 L114 190 Q106 190 106 186 Z" fill="#1f2328" stroke="#f0e9d6" stroke-width="1.8"/>
+    <path d="M324 92 L346 92 L373 129 L324 129 Z" fill="#111316" stroke="#ccb48a" stroke-width="1.1"/>
+    <rect x="236" y="94" width="74" height="36" rx="4" fill="#111316" stroke="#ccb48a" stroke-width="1.1"/>
+    <rect x="124" y="96" width="92" height="34" rx="4" fill="#111316" stroke="#ccb48a" stroke-opacity="0.8" stroke-width="1"/>
+    <line x1="228" y1="82" x2="228" y2="184" stroke="#a8906a" stroke-opacity="0.45" stroke-width="1"/>
+    <line x1="154" y1="142" x2="298" y2="142" stroke="#c9a06a" stroke-opacity="0.55" stroke-width="1.2"/>
+  </g>
+  <g>
+    <circle cx="168" cy="192" r="22" fill="#0d0d0d" stroke="#a8906a" stroke-width="1.5"/>
+    <circle cx="168" cy="192" r="14" fill="#181a1c" stroke="#6b665c" stroke-width="1.3"/>
+    <circle cx="168" cy="192" r="3.5" fill="#c9a06a"/>
+  </g>
+<g>
+    <circle cx="366" cy="192" r="22" fill="#0d0d0d" stroke="#6a9e6c" stroke-width="2.4"/>
+    <circle cx="366" cy="192" r="14" fill="#181a1c" stroke="#d9b888" stroke-width="1.3"/>
+    <circle cx="366" cy="192" r="3.5" fill="#6a9e6c"/>
+  </g>
+  <line x1="104" y1="224" x2="104" y2="236" stroke="#c9a06a" stroke-width="1.1"/>
+  <line x1="414" y1="224" x2="414" y2="236" stroke="#c9a06a" stroke-width="1.1"/>
+  <line x1="108" y1="230" x2="410" y2="230" stroke="#c9a06a" stroke-opacity="0.65" stroke-width="1"/>
+</svg>

@@ -47,7 +47,7 @@ export const organizationEntity: JsonLdNode = {
     width: 512,
     height: 512,
   },
-  image: `${ORIGIN}/DSC_0795.jpeg`,
+  image: `${ORIGIN}/images/heroes/starryvan-home-og-1200x630.jpg`,
   description: BUSINESS.description,
   slogan: BUSINESS.slogan,
   email: BUSINESS.email,
@@ -99,7 +99,7 @@ export const founderEntity: JsonLdNode = {
   url: `${ORIGIN}/about`,
   jobTitle: BUSINESS.founder.jobTitle,
   description: BUSINESS.founder.bio,
-  image: `${ORIGIN}/DSC_0795.jpeg`,
+  image: `${ORIGIN}/images/heroes/starryvan-home-og-1200x630.jpg`,
   worksFor: organizationRef,
   homeLocation: {
     "@type": "Place",
@@ -176,11 +176,13 @@ export function buildPageGraph(routeNodes: JsonLdNode[]): JsonLdGraph {
       anonymous.push(node);
       continue;
     }
+    const normalizedNode =
+      id === ORGANIZATION_ID ? { ...node, logo: logoRef } : node;
     const existing = byId.get(id);
     if (existing) {
-      byId.set(id, { ...existing, ...node });
+      byId.set(id, { ...existing, ...normalizedNode });
     } else {
-      byId.set(id, node);
+      byId.set(id, normalizedNode);
     }
   }
 
@@ -215,7 +217,9 @@ export interface PageMetadataOptions {
 
 export function buildPageMetadata(opts: PageMetadataOptions): Metadata {
   const canonical = canonicalUrlFor(opts.path);
-  const imgUrl = absoluteImageUrl(opts.image ?? "/DSC_0795.jpeg");
+  const imgUrl = absoluteImageUrl(
+    opts.image ?? "/images/heroes/starryvan-home-og-1200x630.jpg"
+  );
   const imgAlt =
     opts.imageAlt ??
     "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van at a coastal campsite";
