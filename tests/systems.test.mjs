@@ -192,8 +192,9 @@ test("prerendered /systems and /systems/off-grid-power-kits preserve #organizati
   for (const entry of itemList.itemListElement) {
     assert.equal(entry.item["@type"], "Product");
     assert.equal(entry.item.brand["@type"], "Brand");
-    assert.equal(entry.item.offers["@type"], "AggregateOffer");
+    assert.equal(entry.item.offers["@type"], "Offer");
     assert.equal(entry.item.offers.priceCurrency, "USD");
+    assert.ok(typeof entry.item.offers.price === "number" && entry.item.offers.price > 0);
   }
 });
 
@@ -348,8 +349,9 @@ test("/systems/van-suspension renders 200 Markdown mirror and prerendered HTML p
   for (const entry of itemList.itemListElement) {
     assert.equal(entry.item["@type"], "Product");
     assert.equal(entry.item.brand["@type"], "Brand");
-    assert.equal(entry.item.offers["@type"], "AggregateOffer");
+    assert.equal(entry.item.offers["@type"], "Offer");
     assert.equal(entry.item.offers.priceCurrency, "USD");
+    assert.ok(typeof entry.item.offers.price === "number" && entry.item.offers.price > 0);
   }
 });
 

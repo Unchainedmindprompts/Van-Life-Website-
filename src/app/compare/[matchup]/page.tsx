@@ -21,7 +21,6 @@ import {
   buildMatchupSpecReceipt,
   getModelSchemaImageUrl,
 } from "@/lib/spec-receipt";
-import { getStreetPriceIntelligence } from "@/lib/street-pricing";
 import { stripInlineMarkdown } from "@/lib/text-utils";
 import { vans, VEHICLE_TYPE_SHORT_LABELS } from "@/lib/vans";
 import { steps } from "@/lib/quiz";
@@ -106,14 +105,6 @@ export default async function CompareMatchupPage({
   const rightOfferId = `${pageUrl}#offer-right`;
   const leftPrice = leftTelemetry.priceUsd ?? leftVan.priceFrom;
   const rightPrice = rightTelemetry.priceUsd ?? rightVan.priceFrom;
-  const leftPriceIntel = getStreetPriceIntelligence(leftVan.id);
-  const rightPriceIntel = getStreetPriceIntelligence(rightVan.id);
-  const leftLowPrice = leftPriceIntel
-    ? Math.min(leftPriceIntel.estimatedStreetLowUsd, leftPrice)
-    : leftPrice;
-  const rightLowPrice = rightPriceIntel
-    ? Math.min(rightPriceIntel.estimatedStreetLowUsd, rightPrice)
-    : rightPrice;
   const leftModelContent = getModelPage(leftVan.id);
   const rightModelContent = getModelPage(rightVan.id);
   const leftProductDesc = stripInlineMarkdown(
@@ -188,15 +179,14 @@ export default async function CompareMatchupPage({
       offers: { "@id": leftOfferId },
     },
     {
-      "@type": "AggregateOffer",
+      "@type": "Offer",
       "@id": leftOfferId,
-      lowPrice: leftLowPrice,
-      highPrice: leftPrice,
+      price: leftPrice,
       priceCurrency: "USD",
       availability:
         leftVan.orderStatus === "production-hiatus"
           ? "https://schema.org/OutOfStock"
-          : "https://schema.org/LimitedAvailability",
+          : "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
       url: leftVan.sourceUrl,
     },
@@ -209,15 +199,14 @@ export default async function CompareMatchupPage({
       offers: { "@id": rightOfferId },
     },
     {
-      "@type": "AggregateOffer",
+      "@type": "Offer",
       "@id": rightOfferId,
-      lowPrice: rightLowPrice,
-      highPrice: rightPrice,
+      price: rightPrice,
       priceCurrency: "USD",
       availability:
         rightVan.orderStatus === "production-hiatus"
           ? "https://schema.org/OutOfStock"
-          : "https://schema.org/LimitedAvailability",
+          : "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
       url: rightVan.sourceUrl,
     },

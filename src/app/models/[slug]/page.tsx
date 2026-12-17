@@ -300,10 +300,6 @@ export default async function ModelPage({
     numericStartingPrice !== undefined && Number.isFinite(numericStartingPrice)
       ? numericStartingPrice
       : undefined;
-  const streetLowPrice =
-    resolvedHighPrice !== undefined && priceIntel
-      ? Math.min(priceIntel.estimatedStreetLowUsd, resolvedHighPrice)
-      : resolvedHighPrice;
 
   const jsonLd = buildPageGraph([
     {
@@ -345,21 +341,42 @@ export default async function ModelPage({
       datePublished: toUtcIso8601(content.verifiedDate),
       reviewBody: stripInlineMarkdown(content.whoFor[0] ?? content.intro),
       itemReviewed: { "@id": entityId(modelKey) },
+      ...(van.highlights.length > 0
+        ? {
+            positiveNotes: {
+              "@type": "ItemList",
+              itemListElement: van.highlights.map((note, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                name: stripInlineMarkdown(note),
+              })),
+            },
+          }
+        : {}),
+      ...(van.considerations.length > 0
+        ? {
+            negativeNotes: {
+              "@type": "ItemList",
+              itemListElement: van.considerations.map((note, idx) => ({
+                "@type": "ListItem",
+                position: idx + 1,
+                name: stripInlineMarkdown(note),
+              })),
+            },
+          }
+        : {}),
     },
     ...(resolvedHighPrice !== undefined
       ? [
           {
-            "@type": "AggregateOffer",
+            "@type": "Offer",
             "@id": offerId,
-            lowPrice: streetLowPrice,
-            highPrice: resolvedHighPrice,
+            price: resolvedHighPrice,
             priceCurrency: "USD",
             availability:
               van.orderStatus === "production-hiatus"
                 ? "https://schema.org/OutOfStock"
-                : matchingListings.length > 0
-                  ? "https://schema.org/InStock"
-                  : "https://schema.org/LimitedAvailability",
+                : "https://schema.org/InStock",
             itemCondition: "https://schema.org/NewCondition",
             url: priceSourceUrl,
           },

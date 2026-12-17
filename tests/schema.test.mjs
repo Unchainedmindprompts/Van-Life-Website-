@@ -238,14 +238,18 @@ test("every built HTML @type Product node carries absolute https:// image, descr
           : node.offers;
         assert.ok(offerNode, `${label} missing offers`);
         assert.equal(
+          offerNode["@type"],
+          "Offer",
+          `${label} offer must use @type "Offer" (Google Merchant Listings rejects AggregateOffer)`
+        );
+        assert.equal(
           offerNode.priceCurrency,
           "USD",
           `${label} offer missing priceCurrency USD`
         );
         assert.ok(
-          typeof offerNode.price === "number" ||
-            typeof offerNode.lowPrice === "number",
-          `${label} offer missing numeric price or lowPrice`
+          typeof offerNode.price === "number" && offerNode.price > 0,
+          `${label} offer missing numeric price > 0`
         );
         assert.match(
           String(offerNode.availability ?? ""),

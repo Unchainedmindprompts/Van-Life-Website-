@@ -83,11 +83,9 @@ const jsonLd = buildPageGraph([
         },
         url: kit.sourceUrl,
         offers: {
-          "@type": "AggregateOffer",
+          "@type": "Offer",
           priceCurrency: "USD",
-          lowPrice: kit.priceLowUsd,
-          highPrice: kit.priceHighUsd,
-          offerCount: 1,
+          price: kit.priceLowUsd,
           availability: "https://schema.org/InStock",
           itemCondition: "https://schema.org/NewCondition",
           url: kit.sourceUrl,
