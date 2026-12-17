@@ -1,6 +1,8 @@
 export interface BlogPost {
   slug: string;
   title: string;
+  seoTitle?: string;
+  seoDescription?: string;
   excerpt: string;
   category: string;
   readTime: string;
@@ -32,6 +34,9 @@ export const posts: BlogPost[] = [
     slug: "diesel-vs-gas-camper-van-dpf-def-mountain-passes",
     title:
       "Diesel vs. Gas Camper Vans: DPF Regen, DEF, Short-Trip Traps, Mountain Passes & How to Keep a Diesel Healthy",
+    seoTitle: "Diesel vs. Gas Camper Vans: DPF, Short Trips & Altitude",
+    seoDescription:
+      "Turbo-diesel vs. gas camper vans compared: DPF short-trip traps, DEF freeze rules, 10,000-ft mountain pass torque, MPG, resale & highway regen routines.",
     excerpt:
       "First-time Class B buyers rarely hear what constant 10-minute town errands do to a modern turbo-diesel's DPF emissions filter—or why long highway hauls, 10,000-foot mountain passes, towing, fuel range, and 5-year resale tilt heavily back toward diesel. Here is the plain-English powertrain breakdown across Sprinter, Ford Transit, Ram ProMaster, and 4x4 trucks—plus the exact highway regeneration routine if you mix short trips with a diesel van.",
     category: "Buying Guide",
@@ -107,6 +112,9 @@ export const posts: BlogPost[] = [
     slug: "best-compact-4x4-class-c-rvs",
     title:
       "Best Compact 4x4 & AWD Class C Motorhomes & Expedition Trucks (No Slide-Outs, 2026–2027)",
+    seoTitle: "Best Compact 4x4 & AWD Class C RVs (No Slides, 2026)",
+    seoDescription:
+      "8 verified zero-slide 4x4 & AWD Class C crossovers and expedition trucks ($199k–$505k): EKKO 22A/23B, AEONrv, Open Trail, Paragon, Baja & GXV HILT.",
     excerpt:
       "A zero-slide 4x4 Class C crossover exists to break three hard physical limits of a 79-inch-wide steel Class B van—18-to-37-gallon water tanks, single-room wet baths, and stamped-steel thermal bridges—without adding leaky campground slide-outs. Across the 8 benchmarked zero-slide models in this guide, four ride 9,950-to-11,030-lb AWD cutaway van chassis ($215,551 to ~$260,379) and four ride two-speed 4x4 heavy-duty pickup frames ($199,000 to $505,222, including one currently on production hiatus).",
     category: "Buying Guide",
@@ -195,6 +203,9 @@ export const posts: BlogPost[] = [
     slug: "best-sprinter-awd-camper-vans",
     title:
       "Best Mercedes-Benz Sprinter AWD Camper Vans (2026–2027): All 9 Verified Models Compared",
+    seoTitle: "Best Sprinter AWD Camper Vans (2026): 9 Verified Models",
+    seoDescription:
+      "All 9 verified Mercedes Sprinter AWD Class B vans ($174,900–$312,600) compared on 144 vs. 170 wheelbase, payload, 51V lithium kWh & fresh water.",
     excerpt:
       "Every new factory Sprinter camper van on sale today runs Mercedes-Benz's 2.0L twin-turbo diesel—yet the nine verified Sprinter Class B models in our ledger split sharply across two weight classes: six 9,050-lb GVWR 144-inch single-rear-wheel overland vans ($174,900 to $247,900) and three 11,030-lb GVWR 170-inch dual-rear-wheel touring coaches (~$236,822 to ~$312,600), plus two Sprinter 3500 AWD composite crossovers.",
     category: "Buying Guide",
@@ -280,6 +291,9 @@ export const posts: BlogPost[] = [
     slug: "best-ram-promaster-class-b-vans",
     title:
       "Best Ram ProMaster Class B Camper Vans (2026–2027): All 5 Verified Models Compared",
+    seoTitle: "Best Ram ProMaster Class B Vans (2026): 5 Models Compared",
+    seoDescription:
+      "All 5 verified Ram ProMaster Class B camper vans ($140,560–$183,783): Tellaro, Sequence, Solis, Nova & Travato compared on baths, lithium & width.",
     excerpt:
       "Every Ram ProMaster camper van in North America trades away all-wheel drive for two decisive advantages: a 60-inch-wide cargo box that lets medium-height adults sleep crosswise without fiberglass body flares, and starting MSRPs $35,000 to $70,000 below diesel AWD Sprinters. Here is our verified audit across all five factory ProMaster models ($140,560 to ~$183,783), exposing corporate badge-twins, floorplan-split toilets, and AGM vs. 8.4 kWh lithium reality.",
     category: "Buying Guide",
@@ -350,6 +364,9 @@ export const posts: BlogPost[] = [
     slug: "field-van-vs-sportsmobile",
     title:
       "Field Van vs. Sportsmobile: The West Coast Split, Locations, Pricing & Build Differences",
+    seoTitle: "Field Van vs. Sportsmobile: Pricing, Shops & Warranties",
+    seoDescription:
+      "Field Van (formerly Sportsmobile West) vs. Sportsmobile compared: 2026 SHYFT window stickers vs. conversion-only pricing, shops & 5-yr vs. 3-yr warranties.",
     excerpt:
       "Why do Field Van and Sportsmobile builds look like close cousins? Because Field Van spent 31 years as Sportsmobile West before going independent in 2021. Here is the verified corporate history, shop map, MY2026 window-sticker vs. conversion-only pricing, E-350 Classic 4x4 status, warranty fine print, and second-owner support reality.",
     category: "Van Comparison",
@@ -434,6 +451,9 @@ export const posts: BlogPost[] = [
   {
     slug: "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     title: "Will a Class B Camper Van Fit in a Garage? Real Roof Heights, 12-Ft Doors & Shop Depth Math",
+    seoTitle: "Will a Class B Van Fit in a Garage? 10-Ft vs. 12-Ft Doors",
+    seoDescription:
+      "Real Class B camper van roof heights (9' 4\" to 11'+) and Sprinter 170 EXT fit tests inside 12-ft RV garage doors, high-lift tracks & 35-ft shop bays.",
     excerpt:
       "Standard 7-foot and 8-foot residential garage doors block every high-roof Class B camper van on the market, 10-foot doors leave perilous margin once rooftop A/C shrouds and sloped driveway aprons enter the equation, and nominal '30-foot' RV garage floor plans lose over three and a half feet of interior depth to stem walls, framing, and sectional door tracks. On December 1, 2026, I backed my 24 ft 2 in 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile into two newly built residential RV bays—testing 12-foot doors, 35 ft 0 in vs. 26 ft 5 in clear interior depths, high-lift ceiling tracks, 50A NEMA 14-50 shore power, and 45–55°F mini-split winter storage.",
     category: "Buying Guide",
@@ -623,6 +643,9 @@ export const posts: BlogPost[] = [
   {
     slug: "promaster-vs-sprinter-vs-transit-class-b",
     title: "Sprinter vs. Transit vs. ProMaster: Which Chassis Fits Your 2026–2027 Camper Van?",
+    seoTitle: "Sprinter vs. Transit vs. ProMaster Camper Vans (2026)",
+    seoDescription:
+      "Sprinter vs. Ford Transit AWD vs. Ram ProMaster compared across 33 verified rigs: standing height, AWD vs. FWD, diesel vs. gas, payload & starting prices.",
     excerpt:
       "Pick a chassis first and the camper van market sorts itself into three distinct short lists. Across our verified factory Class B models, nine sit on the Mercedes-Benz Sprinter (diesel), five sit on the Ford Transit AWD (3.5L EcoBoost V6 gas), and five sit on the Ram ProMaster (3.6L Pentastar V6 FWD)—while Sprinter 3500 AWD and Transit AWD cutaways also divide zero-slide 4x4 Class C crossovers.",
     category: "Buying Guide",
@@ -654,7 +677,10 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "best-class-b-vans-under-175k",
-    title: "Best Class B Vans Under $175,000",
+    title: "Best Class B Camper Vans Under $175,000 (2026 Verified)",
+    seoTitle: "Best Class B Vans Under $175,000 (2026 Verified Specs)",
+    seoDescription:
+      "All 4 verified Class B camper vans starting under $175,000: Thor Tellaro ($140,560), Sequence ($151,060), Winnebago Solis ($156,254) & AWD Remote Vans T-45.",
     excerpt:
       "Four of the fourteen verified Class B models start under $175,000 on a manufacturer-published starting price: three Ram ProMaster FWD vans with enclosed wet baths—the Thor Tellaro from $140,560, the Thor Sequence from $151,060, and the Winnebago Solis 59P at $156,254—plus one all-wheel-drive Mercedes-Benz Sprinter 144, the Remote Vans T-45 at $174,900 direct (8.4 kWh 51V lithium, stowable Cyber Shower, no enclosed wet bath). The Coachmen Nova ($178,801 dealer MSRP) and Winnebago Travato ($183,783 dealer base) remain near misses above the line.",
     category: "Buying Guide",
@@ -679,7 +705,7 @@ export const posts: BlogPost[] = [
     ],
     schema: {
       "@type": "Article",
-      headline: "Best Class B Vans Under $175,000",
+      headline: "Best Class B Camper Vans Under $175,000 (2026 Verified)",
       description:
         "The Class B vans under $175,000 on manufacturer-published starting prices from our verified Class B ledger: Thor Tellaro from $140,560, Thor Sequence from $151,060, and Winnebago Solis 59P at $156,254 on the Ram ProMaster FWD chassis, plus the Remote Vans T-45 at $174,900 direct as the sole AWD Sprinter 144 under $175,000—alongside near misses Coachmen Nova ($178,801 dealer figure), Winnebago Travato ($183,783 dealer figure), and Solis 59PX ($180,487).",
       keywords: ["Class B vans under $175000", "best Class B vans under 175k", "cheapest Class B vans", "Thor Tellaro price", "Thor Sequence price", "Winnebago Solis 59P price", "Class B vans under $175,000", "affordable Class B camper vans", "ProMaster Class B vans", "Coachmen Nova price"],
@@ -687,7 +713,10 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "cost-of-owning-a-class-b-van",
-    title: "What It Costs to Own a Class B Van",
+    title: "Cost of Owning a Class B Camper Van: Insurance, Storage & Service",
+    seoTitle: "Class B Van Ownership Costs: Insurance, Service & Storage",
+    seoDescription:
+      "Real annual Class B camper van ownership costs: RV insurance ($504–$1,500/yr), Sprinter vs. ProMaster service, storage ($160+/mo), tires & 5-yr depreciation.",
     excerpt:
       "Owning a Class B van costs money in five places the purchase price does not cover: insurance, maintenance, fuel, storage and tires, plus depreciation, which is the largest cost of all and not a cash cost. Recreational insurance runs $504 to $1,500 a year in the ranges published by Roamly, citing Progressive data, checked on October 25, 2026. Annual routine maintenance runs $1,050 to $1,500 for a gas ProMaster van and $1,200 to $2,500 for a diesel Sprinter in the published guides checked the same day. Paid storage for a Class B starts at $160 a month in Neighbor figures. Depreciation estimates disagree: one published curve puts a Class B down 31.5 percent at five years, another compilation puts the five year loss at 35 to 45 percent. Every range in the article is named, dated and shown with its basis, because our verified ledger contains no ownership cost figures at all.",
     category: "Buying Guide",
@@ -712,7 +741,7 @@ export const posts: BlogPost[] = [
     ],
     schema: {
       "@type": "Article",
-      headline: "What It Costs to Own a Class B Van",
+      headline: "Cost of Owning a Class B Camper Van: Insurance, Storage & Service",
       description:
         "What it costs to own a Class B van beyond the purchase price, with every figure named, dated and shown with its basis, checked on October 25, 2026: insurance at $504 to $1,500 a year for recreational use in Roamly ranges citing Progressive data, routine maintenance at $1,050 to $1,500 a year for a gas ProMaster and $1,200 to $2,500 for a diesel Sprinter in published guides, paid Class B storage from $160 a month in Neighbor figures, all-terrain tire prices for the two verified Remote Vans fitments, a fuel example built only on labeled assumptions, and depreciation estimates that disagree, 31.5 percent at five years on one published curve and 35 to 45 percent in another compilation.",
       keywords: ["cost of owning a Class B van", "Class B van ownership costs", "Class B RV insurance cost", "Sprinter van maintenance cost", "ProMaster maintenance cost", "RV storage cost Class B", "Class B depreciation", "camper van running costs", "Class B van tires cost", "how much does it cost to own a camper van"],
@@ -721,6 +750,9 @@ export const posts: BlogPost[] = [
   {
     slug: "class-b-van-bathrooms-wet-bath-dry-bath",
     title: "Camper Van Bathrooms: Wet Bath vs. Dry Bath & What You Actually Get (2026–2027)",
+    seoTitle: "Camper Van Bathrooms: Wet Bath vs. Dry Bath (2026 Guide)",
+    seoDescription:
+      "Wet bath vs. dry bath in Class B camper vans: cassette vs. black tanks, fold-away Halo/Cyber showers, and compact AWD crossovers with pivoting dry baths.",
     excerpt:
       "No steel-body Class B van in our verified pool offers a true separate dry bath—you choose between an enclosed wet bath (plumbed black tank or fixed 5-gal cassette) and a stowable Halo/Cyber shower with a portable toilet. Buyers who want a pivoting-wall dry toilet separate from the shower without slide-outs step up to 86.5-inch-wide AWD Class C crossovers like the Winnebago EKKO 22A and EKKO 23B.",
     category: "Buying Guide",
@@ -754,6 +786,9 @@ export const posts: BlogPost[] = [
   {
     slug: "best-class-b-vans-for-winter",
     title: "Best Class B Vans & 4x4 Crossovers for Winter and Four-Season Camping",
+    seoTitle: "Best Winter Class B Camper Vans (2026): Heated Tanks & AWD",
+    seoDescription:
+      "Best four-season Class B vans and 4x4 crossovers for sub-freezing ski camping: internal & 12V-heated water tanks, hydronic heat, R-15 walls & self-heated Li.",
     excerpt:
       "No North American camper van carries a standardized four-season rating you can compare on labels alone—winter survival comes down to hydronic heat, internal or 12V-heated tanks, self-heating lithium, and thermal-bridge-free insulation. Here is the verified cold-weather hardware across steel-body Class B vans (Grech Terreno, Airstream Interstate, Storyteller MODE, Revel) plus R-15 composite AWD crossovers (AEONrv, Winnebago EKKO 22A) and radiant-floor expedition trucks.",
     category: "Buying Guide",
@@ -784,7 +819,10 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "class-b-fresh-water-capacity-compared",
-    title: "Class B Fresh Water Capacity, Compared",
+    title: "Class B Camper Van Fresh Water Tank Sizes Compared (18–37 Gal)",
+    seoTitle: "Class B Van Fresh Water Capacity Compared (18–37 Gal Chart)",
+    seoDescription:
+      "Verified fresh, gray & waste tank sizes across Class B camper vans—from 18 gal (Winnebago Travato) to 35 gal (Revel 44E) and 37 gal (Storyteller MODE).",
     excerpt:
       "Fresh water in the verified Class B pool runs from 18 gallons on the Winnebago Travato to 37 gallons on the Storyteller MODE. The Thor Tellaro and Sequence have no single figure: they carry 22, 27 or 35 gallons depending on floor plan. The clean per floor plan table for all twelve verified models, with gray and waste paired alongside, and the dealer figures that should not be in the table.",
     category: "Buying Guide",
@@ -809,7 +847,7 @@ export const posts: BlogPost[] = [
     ],
     schema: {
       "@type": "Article",
-      headline: "Class B Fresh Water Capacity, Compared",
+      headline: "Class B Camper Van Fresh Water Tank Sizes Compared (18–37 Gal)",
       description:
         "Class B fresh water capacity compared for the twelve verified models, from 18 gallons on the Winnebago Travato to 37 gallons on the Storyteller MODE (with 35 gallons standard on the redesigned Winnebago Revel 44E and Thor 20Y floor plans), gray and waste capacities paired, and current manufacturer figures distinguished from legacy pre-redesign specs.",
       keywords: ["Class B fresh water capacity", "camper van fresh water tank size", "Winnebago Travato water capacity", "Storyteller MODE 37 gallon", "Thor Tellaro water capacity", "Winnebago Revel 35 gallon fresh water", "Class B gray water capacity", "how long does camper van water last"],
@@ -817,7 +855,10 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "how-much-does-a-class-b-van-cost",
-    title: "How Much Does a Class B Van Cost in 2026?",
+    title: "How Much Does a Class B Camper Van Cost in 2026? ($140k–$312k)",
+    seoTitle: "How Much Does a Class B Van Cost? ($140k–$312k Real Prices)",
+    seoDescription:
+      "Verified 2026 Class B camper van prices from $140,560 (Thor Tellaro) to $312,600 (Airstream Interstate), explaining direct net pricing vs. dealer discounts.",
     excerpt:
       "A new Class B van starts at $140,560 and runs to $290,400 in verified starting figures across the models we track. Only one model starts under $150,000, six sit between $150,000 and $200,000, and four starting figures are over $200,000. The Airstream Interstate has no published starting price: its $312,600 figure is a sticker on an optioned unit. Which figures are manufacturer prices, which are dealer figures, and why a sticker can sit well above the starting price.",
     category: "Buying Guide",
@@ -840,7 +881,7 @@ export const posts: BlogPost[] = [
     ],
     schema: {
       "@type": "Article",
-      headline: "How Much Does a Class B Van Cost in 2026?",
+      headline: "How Much Does a Class B Camper Van Cost in 2026? ($140k–$312k)",
       description:
         "How much a new Class B van costs in 2026, from verified starting prices: the Thor Tellaro at $140,560 is the only model under $150,000, six models sit between $150,000 and $200,000, and manufacturer starting figures run to the Grech Terreno at $290,400, with dealer figures labeled and the Airstream Interstate optioned sticker explained.",
       keywords: ["how much does a Class B van cost", "Class B van prices 2026", "Class B camper van cost", "cheapest Class B van", "Thor Tellaro price", "Winnebago Solis price", "Winnebago Revel price", "Storyteller MODE price", "Grech Terreno price", "Class B starting price vs sticker"],
@@ -848,7 +889,10 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "best-transit-based-class-b-vans",
-    title: "Best Transit-Based Class B Vans",
+    title: "Best Ford Transit AWD Class B Camper Vans (2026–2027): 5 Verified Models",
+    seoTitle: "Best Ford Transit AWD Class B Vans (2026): 5 Models Compared",
+    seoDescription:
+      "Compare all 5 verified Ford Transit AWD Class B camper vans ($189k–$215k)—Lineage VT, Ontour 2.2, Palladium, Expanse & Beyond—plus custom Transit builders.",
     excerpt:
       "Five flagship Ford Transit AWD Class B vans now carry full manufacturer-verified dossiers on Starry Van: Thor Palladium ($189,560+), Pleasure-Way Ontour 2.2 ($207,995+), Grand Design Lineage Series VT ($208,813+, optional 4-sleeper pop-top), Entegra Coach Expanse (~$213,713 dealer baseline), and Coachmen Beyond (~$215,000 dealer baseline)—plus listed siblings (Thor Talavera, Forest River Lucent) and custom Transit builders (Sportsmobile, VanDOit, ModVans, PNW outfitters).",
     category: "Buying Guide",
@@ -874,7 +918,7 @@ export const posts: BlogPost[] = [
     ],
     schema: {
       "@type": "Article",
-      headline: "Best Transit-Based Class B Vans",
+      headline: "Best Ford Transit AWD Class B Camper Vans (2026–2027): 5 Verified Models",
       description:
         "Complete buyer's guide to the five manufacturer-verified Ford Transit AWD Class B camper vans—Thor Palladium, Pleasure-Way Ontour 2.2, Grand Design Lineage Series VT, Entegra Coach Expanse, and Coachmen Beyond—plus listed Transit siblings, custom builders (Sportsmobile, VanDOit, ModVans), and why buyers choose Transit over Sprinter and ProMaster.",
       keywords: ["Transit based Class B vans", "Ford Transit camper van", "best Transit camper vans", "Grand Design Lineage VT", "Pleasure-Way Ontour 2.2", "Coachmen Beyond Transit", "Thor Palladium Transit", "Entegra Expanse Transit", "Transit vs Sprinter camper van", "Sportsmobile Transit conversion"],
@@ -883,6 +927,9 @@ export const posts: BlogPost[] = [
   {
     slug: "class-b-vans-that-sleep-four",
     title: "Class B Vans That Sleep 4 (2026–2027): Pop-Tops, Belted Seats & True Ratings",
+    seoTitle: "Class B Camper Vans That Sleep 4: Pop-Tops & Belted Seats",
+    seoDescription:
+      "Verified Class B camper vans that sleep 4 with 4 belted seats: Winnebago Solis, Grand Design Lineage VT (AWD pop-top), Thor Tellaro Sky Bunk & Remote Vans.",
     excerpt:
       "Most Class B vans sleep two. Across our 19 verified models, the Winnebago Solis sleeps 4 standard with its pop-top, all four Remote Vans models (T-45, Friday, Oasis, Aegis) reach 2–4 with their forward seating/sleeping packages, and two models reach 4 with factory pop-top options: the Thor Tellaro (Sky Bunk, ProMaster FWD) and Grand Design Lineage Series VT (LVT1-POP, Ford Transit 350HD AWD). Pairs verified sleep ratings with belted travel seats, car-seat/LATCH checks, and wider-market 4-sleeper models.",
     category: "Buying Guide",
@@ -917,6 +964,9 @@ export const posts: BlogPost[] = [
   {
     slug: "class-b-vans-with-cassette-toilets",
     title: "Which Class B Vans Have Cassette Toilets?",
+    seoTitle: "Class B Camper Vans With Cassette Toilets (Verified List)",
+    seoDescription:
+      "Every verified Class B van with a fixed or portable cassette toilet—Winnebago Revel & Solis, Grand Design Lineage VT, Thor 20U, Storyteller MODE & Remote Vans.",
     excerpt:
       "Two Winnebago vans use a fixed cassette toilet, two Thor lines offer one on a single floor plan, and three adventure vans carry a portable cassette. The other five use a black tank. The full list, with cassette sizes from each manufacturer, and how to choose.",
     category: "Buying Guide",
@@ -978,6 +1028,9 @@ export const posts: BlogPost[] = [
   {
     slug: "sportsmobile-review",
     title: "Sportsmobile Review: The Original Converter, Still Building One Van at a Time",
+    seoTitle: "Sportsmobile Review: Custom Pricing, Penthouse Top & Build Quality",
+    seoDescription:
+      "Independent Sportsmobile review: $75k–$125k conversion pricing, Penthouse pop-top, Sprinter vs. Transit builds, 3-yr warranty & long-term durability.",
     excerpt:
       "Founded in 1961, Sportsmobile builds every van per client, with no dealer network and published conversion pricing. The author has owned one for thirteen years. The company, the process, the real costs, the warranty, and how they hold up.",
     category: "Van Review",
@@ -1008,6 +1061,9 @@ export const posts: BlogPost[] = [
   {
     slug: "remote-vans-review",
     title: "Remote Vans Review: The Class B Built for Working From Anywhere",
+    seoTitle: "Remote Vans Review (2026): T-45, Friday, Oasis & Aegis Specs",
+    seoDescription:
+      "Independent Remote Vans review ($174,900–$247,900 direct): 16.8 kWh 51V lithium, standard Starlink, Van Compass suspension & two trade-offs before buying.",
     excerpt:
       "A Cincinnati startup founded by an Army logistics officer and a tech founder who worked his way around the world without flying. A 16.8 kWh battery, real off-road hardware, Starlink fitted as standard, and two catches you need to know before you buy.",
     category: "Van Review",
@@ -1085,6 +1141,9 @@ export const posts: BlogPost[] = [
   {
     slug: "4x4-van-is-it-worth-it",
     title: "4x4 & AWD Class B Vans: Is the Off-Road Premium Actually Worth It?",
+    seoTitle: "4x4 & AWD Camper Vans: Is the Off-Road Cost Worth It?",
+    seoDescription:
+      "Sprinter AWD vs. 2015–2022 4x4 low-range vs. Ford Transit AWD vs. ProMaster FWD on snow tires: real ground clearance, $36k+ price gap, insurance & resale.",
     excerpt:
       "Mercedes-Benz retired its selectable low-range Sprinter 4x4 after 2022 in favor of Torque-on-Demand AWD, Ford Transit Class B vans run Intelligent AWD without a two-speed transfer case, and Ram ProMaster campers are front-wheel drive only. Across our verified Class B ledger, stepping into a Sprinter AWD model starts at $192,206 for the Storyteller Overland MODE—roughly $36,000 to $51,000 above entry ProMaster campers. Here is the mechanical difference between 2015–2022 4x4, 2023+ Sprinter AWD, Transit AWD, and ProMaster FWD on proper winter/AT tires, plus real ground-clearance, breakover-angle, weight, insurance, and resale math.",
     category: "Off-Road",
@@ -1135,6 +1194,9 @@ export const posts: BlogPost[] = [
   {
     slug: "winnebago-boldt-review",
     title: "Winnebago Boldt Review (Discontinued): Complete Used-Buyer Inspection Guide",
+    seoTitle: "Winnebago Boldt Review (Discontinued): Used Inspection Guide",
+    seoDescription:
+      "Used Winnebago Boldt (2019–2023 Sprinter 170) buyer's checklist: Pure3 lithium BMS load test, recalls, 70KL vs. 70BL layouts & active Sprinter alternatives.",
     excerpt:
       "Winnebago discontinued the Boldt after its 2019–2023 production run on the extended 170-inch Mercedes-Benz Sprinter, leaving used-market buyers to hunt down clean 70KL twin-bed and 70BL rear-lounge rigs. What made the Boldt a cult favorite for cold-weather full-timers—heavy cabin insulation, automotive-grade Pure3 lithium energy storage, and factory 4x4 availability—is also where the biggest used-inspection risks hide. Here is our step-by-step pre-purchase inspection checklist for Pure3 BMS health, recalls, Sprinter chassis service, and how current new Sprinter coaches (Revel, Galleria, Terreno, Interstate 24GLX) compare.",
     category: "Van Review",
@@ -1185,6 +1247,9 @@ export const posts: BlogPost[] = [
   {
     slug: "storyteller-overland-mode-suspension",
     title: "Storyteller Overland MODE Suspension Explained: Stock Sprinter vs. Tuned Dampers & Stage Kits",
+    seoTitle: "Storyteller MODE Suspension Explained vs. Agile & Van Compass",
+    seoDescription:
+      "Storyteller Overland MODE Sprinter AWD suspension (10.5\" clearance) compared against stock Mercedes struts, Van Compass Stage 4.3 & Agile Offroad RIP kits.",
     excerpt:
       "A fully built high-roof Mercedes-Benz Sprinter Class B weighs 9,050 to 11,030 lbs GVWR with a center of gravity high enough to wallow in crosswinds, porpoise over highway expansion joints, and chatter violently on washboard forest roads. Storyteller Overland built its reputation on chassis tuning—first on its discontinued Ford Transit MODE lift and today on the 144-inch Sprinter 2500 AWD lineup (10.5 inches of verified ground clearance on the Classic MODE OG). Here is how Storyteller's suspension compares against stock Sprinter struts/leafs, Remote Vans' Van Compass packages, and Agile Offroad RIP vs. Van Compass aftermarket stages.",
     category: "Tech Deep Dive",
@@ -1234,6 +1299,9 @@ export const posts: BlogPost[] = [
   {
     slug: "off-grid-power-systems-class-b",
     title: "Off-Grid Power Systems for Class B Vans: Verified Batteries, 48V Alternators, Solar & Cold-Weather BMS Math",
+    seoTitle: "Class B Van Off-Grid Power: 48V Lithium, Alternators & A/C",
+    seoDescription:
+      "Verified Class B electrical systems compared (AGM to 16.8 kWh 51V Lithionics): 48V second alternators vs. solar, unplugged A/C runtime & freezing BMS cutoffs.",
     excerpt:
       "House electrical systems separate weekend campground vans from genuine off-grid Class B rigs. Across our verified 19-model ledger, standard house banks span from dual Group 31 AGM batteries on entry ProMaster models to 16.8 kWh 51V Lithionics lithium systems on the Remote Vans Friday, Oasis, Aegis, and Grech Terreno. Here is the complete engineering breakdown: verified battery and inverter specs model by model, 12V vs. 48V/51V architecture, why dedicated second alternators beat 200W rooftop solar panels when running off-grid A/C and induction cooktops, 30A TT-30 vs. 50A 14-50 shore charging, and sub-freezing LiFePO4 BMS charge cutoffs.",
     category: "Systems & Gear",

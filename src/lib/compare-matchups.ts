@@ -3,6 +3,7 @@ import {
   type CompareVanProfile,
 } from "./compare-data";
 import { formatVanName, vans, VEHICLE_TYPE_LABELS } from "./vans";
+import { shortSerpModelName } from "./spec-receipt";
 import {
   getVerifiedTelemetry,
   type VerifiedVanTelemetry,
@@ -78,7 +79,7 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
     shortLabel: "Winnebago EKKO 22A vs. Winnebago Revel",
     eyebrow: "AWD Class C Crossover vs. Sprinter AWD Class B",
     verdictSummary:
-      "Cross-shopping Winnebago's own AWD icons reveals why the compact 4x4 Class C crossover segment exploded: the Ford Transit AWD-based EKKO 22A starts $46,257 below the Sprinter AWD Revel's published base MSRP ($215,551+ vs. $261,808+) while adding 15 more gallons of fresh water (50 gal vs. 35 gal) and more than double the gray tank (51 gal vs. 21 gal), a pivoting-wall dry/wet bath, twin beds, and a heated pass-through gear garage—at the cost of an 86.5-inch-wide, 23-foot composite body.",
+      "Cross-shopping Winnebago's own AWD icons—the Winnebago EKKO 22A (often transcribed in voice search as \"Winnebago Echo\") and the Winnebago Revel—reveals why the compact 4x4 Class C crossover segment exploded: the Ford Transit AWD-based EKKO 22A starts $46,257 below the Sprinter AWD Revel's published base MSRP ($215,551+ vs. $261,808+) while adding 15 more gallons of fresh water (50 gal vs. 35 gal) and more than double the gray tank (51 gal vs. 21 gal), a pivoting-wall dry/wet bath, twin beds, and a heated pass-through gear garage—at the cost of an 86.5-inch-wide, 23-foot composite body.",
     chooseLeftWhen: [
       "You want 50 gal fresh / 51 gal gray water (vs. Revel's 35 gal fresh / 21 gal gray), a pivoting-wall dry toilet/vanity separate from the shower, and a heated rear bike garage.",
       "You prefer Ford's twin-turbo 3.5L EcoBoost V6 AWD service network and an 11,000-lb GVWR cutaway chassis.",
@@ -350,6 +351,46 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
       "You want a $46,892 lower base starting MSRP baseline ($284,518+ before Xplorer/Extreme packages) and 78 gallons of fresh water.",
     ],
   },
+  {
+    slug: "winnebago-travato-vs-thor-sequence",
+    leftId: "winnebago-travato",
+    rightId: "thor-sequence",
+    category: "class-b-van",
+    shortLabel: "Winnebago Travato vs. Thor Sequence",
+    eyebrow: "Ram ProMaster 3500 Class B Benchmark",
+    verdictSummary:
+      "Both ride the 159-inch-wheelbase Ram ProMaster 3500 High Roof FWD chassis (3.6L Pentastar V6, 276 hp, 9,350 lbs GVWR), yet they take opposite approaches to standard off-grid power and fresh-water storage: the Winnebago Travato (~$183,783+ verified dealer base MSRP) includes an 8.4 kWh Lithionics Power Max lithium bank and 3,600W EcoFlow inverter standard while carrying 18 gallons of fresh water, whereas the Thor Sequence ($151,060+ published starting MSRP) starts $32,723 lower with dual Group 31 AGM batteries (400Ah lithium optional), a 2-year conversion warranty, and 22 to 35 gallons of fresh water depending on floor plan (20L, 20U cassette, or 20Y).",
+    chooseLeftWhen: [
+      "You want 8.4 kWh of Lithionics lithium energy and a 3,600W EcoFlow 5-in-1 pure sine inverter included standard without adding an optional battery package.",
+      "You prefer Winnebago's extended-season Truma Combi G Comfort Plus heating, heated holding tanks, and twin-bed 59K/59KL or corner-bed 59G layouts.",
+      "You want a slightly lower 9' 4\" exterior roof height and plumbed 11–12 gallon black-water tank across every floor plan.",
+    ],
+    chooseRightWhen: [
+      "You want a $32,723 lower starting MSRP baseline ($151,060+ vs. ~$183,783+) and Thor's 2-year limited Class B conversion warranty.",
+      "You want up to nearly double the fresh-water capacity (22 gal on 20L, 27 gal on 20U, or 35 gal on 20Y vs. Travato's 18 gal).",
+      "You want the option of a 4.75-gallon cassette toilet on the 20U floor plan instead of a mandatory dump-station black tank.",
+    ],
+  },
+  {
+    slug: "winnebago-travato-vs-winnebago-solis",
+    leftId: "winnebago-travato",
+    rightId: "winnebago-solis",
+    category: "class-b-van",
+    shortLabel: "Winnebago Travato vs. Winnebago Solis",
+    eyebrow: "Winnebago ProMaster Sibling Showdown",
+    verdictSummary:
+      "Cross-shopping Winnebago's two Ram ProMaster Class B lines comes down to two-person lithium touring versus four-person pop-top simplicity: the Winnebago Travato (~$183,783+ dealer base MSRP on the 9,350-lb ProMaster 3500) ships standard with 8.4 kWh of Lithionics Power Max lithium, a 3,600W inverter, rooftop A/C, and a plumbed 11–12 gallon black tank, while the Winnebago Solis ($156,254+ published 59P starting MSRP) saves $27,529 upfront, sleeps four standard via its fiberglass pop-top loft, carries 20 gallons of fresh and 20 gallons of gray water, and uses a freeze-simple 5-gallon swiveling cassette toilet.",
+    chooseLeftWhen: [
+      "You travel primarily as a couple or solo buyer and want 8.4 kWh of Lithionics lithium + a 3,600W inverter for unplugged A/C out of the box.",
+      "You prefer twin rear beds (59K/59KL) or a corner double bed (59G) under a hard insulated steel roof rather than canvas pop-top walls.",
+      "You prefer a traditional plumbed flush toilet with an 11- or 12-gallon black tank over emptying a 5-gallon cassette.",
+    ],
+    chooseRightWhen: [
+      "You need belted seating and true two-zone sleeping for four people via the standard fiberglass pop-top sky bunk.",
+      "You want a $27,529 lower starting MSRP ($156,254+ on the 19' 9\" 59P vs. ~$183,783+ on the 21' 0\" Travato) with optional 5 kWh EcoFlow lithium available.",
+      "You prefer a 5-gallon swiveling cassette toilet, 20 gallons of fresh / 20 gallons of gray water, and simpler cold-weather winterizing.",
+    ],
+  },
 ];
 
 export const COMPARE_MATCHUP_SLUGS: string[] = COMPARE_MATCHUPS.map(
@@ -459,9 +500,22 @@ export function buildMatchupAnalysis(
 
   const deltaHeadline = `${priceHeadline} · ${waterHeadline} · ${powerHeadline}`;
 
-  const coreTitle = `${leftName} vs. ${rightName} (2026): ${leftVan.priceRange} vs. ${rightVan.priceRange} Specs`;
-  const seoTitle = `${coreTitle} | Starry Van`;
-  const seoDescription = `Verified ${leftName} (${leftVan.priceRange}) vs. ${rightName} (${rightVan.priceRange}) comparison: ${priceHeadline.toLowerCase()}, ${leftTelemetry.freshShort} vs. ${rightTelemetry.freshShort} water, ${leftTelemetry.batteryShort} vs. ${rightTelemetry.batteryShort} power, dimensions, and honest trade-offs.`;
+  const cheaperShortName =
+    lPrice <= rPrice ? shortSerpModelName(leftVan) : shortSerpModelName(rightVan);
+  const serpPriceNote =
+    priceDiff === 0
+      ? `Tied at ${formatUsd(lPrice)}+`
+      : `${cheaperShortName} starts ${formatUsd(priceDiff)} lower`;
+  const webPageName = `${leftName} vs. ${rightName} (2026): ${leftVan.priceRange} vs. ${rightVan.priceRange} Specs`;
+  const seoTitle =
+    matchup.shortLabel.length > 44
+      ? `${matchup.shortLabel}: Price & Specs | Starry Van`
+      : `${matchup.shortLabel} (2026): Price & Specs | Starry Van`;
+  const fullSeoDesc = `${matchup.shortLabel}: ${serpPriceNote}, ${leftTelemetry.freshShort} vs. ${rightTelemetry.freshShort} water, ${leftTelemetry.batteryShort} vs. ${rightTelemetry.batteryShort} power & trade-offs.`;
+  const seoDescription =
+    fullSeoDesc.length <= 165
+      ? fullSeoDesc
+      : `${matchup.shortLabel}: ${serpPriceNote}, ${leftTelemetry.freshShort} vs. ${rightTelemetry.freshShort} water, power, footprint & trade-offs.`;
 
   const faqs: MatchupFaq[] = [
     {
@@ -495,7 +549,7 @@ export function buildMatchupAnalysis(
     leftName,
     rightName,
     seoTitle,
-    webPageName: coreTitle,
+    webPageName,
     seoDescription,
     deltaHeadline,
     deltas,

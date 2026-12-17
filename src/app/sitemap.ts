@@ -7,8 +7,8 @@ import { BUILDERS } from "@/lib/builders";
 import { COMPARE_MATCHUP_SLUGS } from "@/lib/compare-matchups";
 
 /**
- * Canonical sitemap across all 101+ indexable routes (`17` core/showroom/garage/marketplace/builders/systems/trust pages,
- * `15` `/compare/*` static head-to-head dossiers, `33` `/models/*` dossiers [19 Class B vans + 14 4x4 crossovers & expedition trucks],
+ * Canonical sitemap across all 103+ indexable routes (`17` core/showroom/garage/marketplace/builders/systems/trust pages,
+ * `17` `/compare/*` static head-to-head dossiers, `33` `/models/*` dossiers [19 Class B vans + 14 4x4 crossovers & expedition trucks],
  * `8` `/builders/*` dossiers, `28` `/blog/*` guides, plus any active `/for-sale/*` listings).
  * Root URL uses bare `ORIGIN` (`https://starryvan.com` with no trailing slash)
  * for 100% parity with `<link rel="canonical">` and JSON-LD `@id`s.

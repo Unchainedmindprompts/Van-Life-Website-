@@ -219,6 +219,7 @@ test("conversion UI, concierge forms, and discovery files contain zero founder b
     "src/components/CompareWorkbench.tsx",
     "src/app/for-sale/page.tsx",
     "src/app/4x4-class-c-rvs/page.tsx",
+    "src/app/compare/[matchup]/page.tsx",
     "src/lib/buyer-dossier.ts",
     "src/lib/agent-handoff.ts",
     "public/agent.json",

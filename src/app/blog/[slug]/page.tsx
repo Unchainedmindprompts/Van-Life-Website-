@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import FreeAppInviteCard from "@/components/garage/FreeAppInviteCard";
+import BuyerConciergeCard from "@/components/BuyerConciergeCard";
 import { notFound } from "next/navigation";
 import { posts } from "@/lib/posts";
 import { postContent, type ContentBlock } from "@/lib/post-content";
 import { resolveReference } from "@/lib/entities";
+import { formatVanName, vans } from "@/lib/vans";
 import { BUSINESS, ORIGIN } from "@/lib/business";
 import {
   absoluteImageUrl,
@@ -36,8 +38,8 @@ export async function generateMetadata({
   const post = posts.find((p) => p.slug === slug);
   if (!post) return {};
   return buildPageMetadata({
-    title: `${post.title} | Starry Van`,
-    description: post.schema.description,
+    title: `${post.seoTitle ?? post.title} | Starry Van`,
+    description: post.seoDescription ?? post.schema.description,
     path: `/blog/${post.slug}`,
     image: post.image.ogSrc ?? post.image.src,
     imageAlt: post.image.alt,
@@ -282,6 +284,16 @@ export default async function BlogPostPage({
   const related = content.relatedSlugs
     .map((s) => posts.find((p) => p.slug === s))
     .filter(Boolean);
+
+  const articleTargetModels = [...new Set([...post.about, ...post.mentions])]
+    .filter((key) => key.startsWith("model:"))
+    .map((key) => {
+      const id = key.slice("model:".length);
+      const found = vans.find((v) => v.id === id);
+      return found ? formatVanName(found.maker, found.name) : null;
+    })
+    .filter((label): label is string => label !== null)
+    .slice(0, 4);
 
   const pageUrl = `${ORIGIN}/blog/${post.slug}`;
   const fullImageUrl = absoluteImageUrl(post.image.ogSrc ?? post.image.src);
@@ -610,6 +622,20 @@ export default async function BlogPostPage({
               </ul>
             </section>
           )}
+
+          {/* Buyer Concierge Street-Price, Quote & Availability Bridge */}
+          <div className="my-12">
+            <BuyerConciergeCard
+              comparedModels={
+                articleTargetModels.length > 0 ? articleTargetModels : undefined
+              }
+              sourceRoute={`/blog/${post.slug}`}
+              defaultExpanded={false}
+              eyebrow="Free Price & Spec Check · Zero Dealer Spam"
+              headline="Narrowing Down a Van or Looking at a Listing? Get a Free Price & Payload Check."
+              subheadline="Check available inventory and open build slots—or send us a dealer quote or used listing for a free, independent check on street pricing, battery capacity, and payload. Never shared with dealer call lists."
+            />
+          </div>
 
           {/* Free StarryVan Garage App Invite */}
           <div className="my-10">

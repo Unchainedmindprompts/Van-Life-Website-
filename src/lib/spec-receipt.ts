@@ -2,8 +2,9 @@ import { ORIGIN } from "./business";
 import { COMPARE_PROFILES } from "./compare-data";
 import { getModelPage } from "./model-pages";
 import { absoluteImageUrl } from "./schema";
-import { formatVanName, vans, VEHICLE_TYPE_SHORT_LABELS } from "./vans";
+import { formatVanName, vans, type VanModel, VEHICLE_TYPE_SHORT_LABELS } from "./vans";
 import { getVerifiedTelemetry } from "./spec-telemetry";
+import { getStreetPriceIntelligence } from "./street-pricing";
 
 /** Cleared model-specific photography/graphics on disk for OpenGraph & Product JSON-LD image metadata. */
 export const MODEL_CLEARED_PHOTOS: Record<
@@ -24,10 +25,38 @@ export const MODEL_CLEARED_PHOTOS: Record<
   },
 };
 
+export function getModelOgImagePath(slug: string): string {
+  return MODEL_CLEARED_PHOTOS[slug]?.src ?? `/api/og/model/${slug}`;
+}
+
 export function getModelSchemaImageUrl(slug: string): string {
-  return absoluteImageUrl(
-    MODEL_CLEARED_PHOTOS[slug]?.src ?? "/images/chassis-comparison.png"
-  );
+  return absoluteImageUrl(getModelOgImagePath(slug));
+}
+
+/**
+ * Concise buyer-query model label (e.g. "Thor Sequence", "Storyteller MODE",
+ * "Grand Design Lineage VT") so SERP <title> tags fit inside ~56–66 chars
+ * instead of truncating at 95–107 chars on mobile and desktop search.
+ */
+export function shortSerpModelName(van: VanModel): string {
+  const shortMaker = van.maker
+    .replace(/^Thor Motor Coach$/, "Thor")
+    .replace(/^Storyteller Overland$/, "Storyteller")
+    .replace(/^Entegra Coach$/, "Entegra")
+    .replace(/^Supertramp Campers$/, "Supertramp")
+    .replace(/^Grech RV$/, "Grech");
+
+  const shortModel = van.name
+    .replace(/^Classic MODE OG$/, "MODE")
+    .replace(/\s+Series$/, "")
+    .replace(/^Lineage Series VT$/, "Lineage VT")
+    .replace(/^Isata 5 28SS 4x4$/, "Isata 5 28SS");
+
+  return formatVanName(shortMaker, shortModel);
+}
+
+function formatCompactThousands(usd: number): string {
+  return `$${Math.round(usd / 1000)}k`;
 }
 
 export interface ModelSeoMeta {
@@ -37,8 +66,8 @@ export interface ModelSeoMeta {
 }
 
 /**
- * Data-rich SERP <title> and meta description leading with verified dollar price,
- * fresh-water capacity, and house battery spec to maximize Google organic CTR.
+ * High-CTR ~58–66 char SERP <title> and ~140–158 char meta description leading with
+ * buyer query name, verified priceRange, street-vs-MSRP band, water, and lithium kWh.
  */
 export function buildModelSeoMeta(slug: string): ModelSeoMeta | null {
   const van = vans.find((v) => v.id === slug);
@@ -46,24 +75,42 @@ export function buildModelSeoMeta(slug: string): ModelSeoMeta | null {
   if (!van || !content) return null;
 
   const telemetry = getVerifiedTelemetry(slug);
+  const priceIntel = getStreetPriceIntelligence(slug);
   const displayName = formatVanName(van.maker, van.name);
+  const serpName = shortSerpModelName(van);
   const year = content.ledger.modelYear;
+  const driveTag = van.drive.toUpperCase().includes("4WD")
+    ? "4x4"
+    : van.has4x4
+      ? "AWD"
+      : "";
 
   const coreTitle =
+    van.orderStatus === "production-hiatus"
+      ? `${year} ${serpName}: ${van.priceRange} Specs (Paused)`
+      : driveTag
+        ? `${year} ${serpName}: ${van.priceRange} ${driveTag} Specs`
+        : `${year} ${serpName}: ${van.priceRange} Specs & Price`;
+
+  const webPageName =
     van.orderStatus === "production-hiatus"
       ? `${year} ${displayName}: ${van.priceRange} Price (Orders Paused) & ${telemetry.freshShort} Water Specs`
       : `${year} ${displayName}: ${van.priceRange} Price, ${telemetry.freshShort} Water & ${telemetry.batteryShort} Specs`;
 
-  const statusClause =
-    van.orderStatus === "production-hiatus"
-      ? " (currently on production hiatus with orders paused)"
-      : "";
+  let priceBasis = `${van.priceRange} MSRP`;
+  if (van.orderStatus === "production-hiatus") {
+    priceBasis = `${van.priceRange}, orders paused`;
+  } else if (priceIntel?.architecture === "dealer-discounted-msrp") {
+    priceBasis = `${van.priceRange} MSRP; ~${formatCompactThousands(priceIntel.estimatedStreetLowUsd)}–${formatCompactThousands(priceIntel.estimatedStreetHighUsd)} street`;
+  } else if (priceIntel?.architecture === "factory-direct-net") {
+    priceBasis = `${van.priceRange} direct`;
+  }
 
-  const description = `Verified ${year} ${displayName} spec ledger${statusClause}: ${van.priceRange} base MSRP, ${van.drive} (${van.chassis}), ${telemetry.freshShort} fresh water, ${telemetry.batteryShort} house battery, ${van.bathroom.toLowerCase()}, ${telemetry.garageShort}, and honest trade-offs.`;
+  const description = `${year} ${serpName} (${priceBasis}): ${van.drive}, ${telemetry.freshShort} water, ${telemetry.batteryShort} power, ${van.bathroom.toLowerCase()} & real payload trade-offs.`;
 
   return {
     title: `${coreTitle} | Starry Van`,
-    webPageName: coreTitle,
+    webPageName,
     description,
   };
 }

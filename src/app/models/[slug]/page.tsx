@@ -19,7 +19,10 @@ import { ORIGIN } from "@/lib/business";
 import {
   buildPageGraph,
   buildPageMetadata,
+  founderRef,
+  organizationRef,
   serializeJsonLd,
+  toUtcIso8601,
   websiteRef,
 } from "@/lib/schema";
 import RichText from "@/components/RichText";
@@ -37,6 +40,7 @@ import CopySpecReceiptButton from "@/components/CopySpecReceiptButton";
 import {
   buildModelSeoMeta,
   buildModelSpecReceipt,
+  getModelOgImagePath,
   getModelSchemaImageUrl,
   MODEL_CLEARED_PHOTOS,
 } from "@/lib/spec-receipt";
@@ -78,10 +82,10 @@ export async function generateMetadata({
       seoMeta?.description ??
       `${displayName} model guide: verified starting price (${van.priceRange}), full manufacturer specification ledger, water and battery capacities, strengths, and honest trade-offs.`,
     path: `/models/${slug}`,
-    image: clearedPhoto?.src ?? "/images/chassis-comparison.png",
+    image: getModelOgImagePath(slug),
     imageAlt:
       clearedPhoto?.alt ??
-      `${displayName} specification guide on Starry Van`,
+      `${displayName} verified specification card on Starry Van`,
   });
 }
 
@@ -285,6 +289,21 @@ export default async function ModelPage({
     .filter(Boolean);
 
   const offerId = `${pageUrl}#offer`;
+  const reviewId = `${pageUrl}#editorial-review`;
+  const numericStartingPrice =
+    typeof startingPrice === "number"
+      ? startingPrice
+      : startingPrice !== undefined
+        ? Number(startingPrice)
+        : undefined;
+  const resolvedHighPrice =
+    numericStartingPrice !== undefined && Number.isFinite(numericStartingPrice)
+      ? numericStartingPrice
+      : undefined;
+  const streetLowPrice =
+    resolvedHighPrice !== undefined && priceIntel
+      ? Math.min(priceIntel.estimatedStreetLowUsd, resolvedHighPrice)
+      : resolvedHighPrice;
 
   const jsonLd = buildPageGraph([
     {
@@ -313,20 +332,34 @@ export default async function ModelPage({
       image: ogImgUrl,
       brand: { "@id": entityId(orgKey) },
       sameAs: [manufacturerUrl],
-      ...(startingPrice ? { offers: { "@id": offerId } } : {}),
+      review: { "@id": reviewId },
+      ...(resolvedHighPrice !== undefined ? { offers: { "@id": offerId } } : {}),
       ...(headlineProps.length > 0 ? { additionalProperty: headlineProps } : {}),
     },
-    ...(startingPrice
+    {
+      "@type": "Review",
+      "@id": reviewId,
+      name: `${displayName} (${ledger.modelYear}) Independent Specification & Trade-Off Review`,
+      author: founderRef,
+      publisher: organizationRef,
+      datePublished: toUtcIso8601(content.verifiedDate),
+      reviewBody: stripInlineMarkdown(content.whoFor[0] ?? content.intro),
+      itemReviewed: { "@id": entityId(modelKey) },
+    },
+    ...(resolvedHighPrice !== undefined
       ? [
           {
-            "@type": "Offer",
+            "@type": "AggregateOffer",
             "@id": offerId,
-            price: startingPrice,
+            lowPrice: streetLowPrice,
+            highPrice: resolvedHighPrice,
             priceCurrency: "USD",
             availability:
               van.orderStatus === "production-hiatus"
                 ? "https://schema.org/OutOfStock"
-                : "https://schema.org/InStock",
+                : matchingListings.length > 0
+                  ? "https://schema.org/InStock"
+                  : "https://schema.org/LimitedAvailability",
             itemCondition: "https://schema.org/NewCondition",
             url: priceSourceUrl,
           },

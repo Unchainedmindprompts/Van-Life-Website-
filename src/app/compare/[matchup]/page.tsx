@@ -21,6 +21,7 @@ import {
   buildMatchupSpecReceipt,
   getModelSchemaImageUrl,
 } from "@/lib/spec-receipt";
+import { getStreetPriceIntelligence } from "@/lib/street-pricing";
 import { stripInlineMarkdown } from "@/lib/text-utils";
 import { vans, VEHICLE_TYPE_SHORT_LABELS } from "@/lib/vans";
 import { steps } from "@/lib/quiz";
@@ -32,6 +33,7 @@ import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
 import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 import ComparePersonalFitStrip from "@/components/garage/ComparePersonalFitStrip";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
+import BuyerConciergeCard from "@/components/BuyerConciergeCard";
 
 function makerToOrgKey(maker: string): string {
   return `org:${maker
@@ -104,6 +106,14 @@ export default async function CompareMatchupPage({
   const rightOfferId = `${pageUrl}#offer-right`;
   const leftPrice = leftTelemetry.priceUsd ?? leftVan.priceFrom;
   const rightPrice = rightTelemetry.priceUsd ?? rightVan.priceFrom;
+  const leftPriceIntel = getStreetPriceIntelligence(leftVan.id);
+  const rightPriceIntel = getStreetPriceIntelligence(rightVan.id);
+  const leftLowPrice = leftPriceIntel
+    ? Math.min(leftPriceIntel.estimatedStreetLowUsd, leftPrice)
+    : leftPrice;
+  const rightLowPrice = rightPriceIntel
+    ? Math.min(rightPriceIntel.estimatedStreetLowUsd, rightPrice)
+    : rightPrice;
   const leftModelContent = getModelPage(leftVan.id);
   const rightModelContent = getModelPage(rightVan.id);
   const leftProductDesc = stripInlineMarkdown(
@@ -178,14 +188,15 @@ export default async function CompareMatchupPage({
       offers: { "@id": leftOfferId },
     },
     {
-      "@type": "Offer",
+      "@type": "AggregateOffer",
       "@id": leftOfferId,
-      price: leftPrice,
+      lowPrice: leftLowPrice,
+      highPrice: leftPrice,
       priceCurrency: "USD",
       availability:
         leftVan.orderStatus === "production-hiatus"
           ? "https://schema.org/OutOfStock"
-          : "https://schema.org/InStock",
+          : "https://schema.org/LimitedAvailability",
       itemCondition: "https://schema.org/NewCondition",
       url: leftVan.sourceUrl,
     },
@@ -198,14 +209,15 @@ export default async function CompareMatchupPage({
       offers: { "@id": rightOfferId },
     },
     {
-      "@type": "Offer",
+      "@type": "AggregateOffer",
       "@id": rightOfferId,
-      price: rightPrice,
+      lowPrice: rightLowPrice,
+      highPrice: rightPrice,
       priceCurrency: "USD",
       availability:
         rightVan.orderStatus === "production-hiatus"
           ? "https://schema.org/OutOfStock"
-          : "https://schema.org/InStock",
+          : "https://schema.org/LimitedAvailability",
       itemCondition: "https://schema.org/NewCondition",
       url: rightVan.sourceUrl,
     },
@@ -679,6 +691,15 @@ export default async function CompareMatchupPage({
               ))}
             </div>
           </div>
+
+          <BuyerConciergeCard
+            comparedModels={[leftName, rightName]}
+            sourceRoute={`/compare/${slug}`}
+            defaultExpanded={false}
+            eyebrow="Free Price & Spec Check · Zero Dealer Spam"
+            headline={`Cross-Shopping ${analysis.matchup.shortLabel}? Check Real Pricing & Availability.`}
+            subheadline="Check available inventory and open build slots—or send us a dealer quote or used listing for a free, independent check on street pricing, battery capacity, and payload. Never shared with dealer call lists."
+          />
 
           <div>
             <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink mb-4">

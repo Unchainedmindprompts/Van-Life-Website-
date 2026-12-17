@@ -30,6 +30,7 @@ import {
 import {
   buildModelSeoMeta,
   buildModelSpecReceipt,
+  getModelSchemaImageUrl,
 } from "../src/lib/spec-receipt.ts";
 
 const ROOT = process.cwd();
@@ -318,8 +319,8 @@ test("all 14 AWD Class C, 4x4 Super C & Expedition Truck dossiers enforce 3-wing
   );
 });
 
-test("all 15 static /compare/[matchup] dossiers and 33 model SERP titles / 5-line spec receipts generate verified, duplicate-free output", () => {
-  assert.equal(COMPARE_MATCHUPS.length, 15);
+test("all 17 static /compare/[matchup] dossiers and 33 model SERP titles / 5-line spec receipts generate verified, concise, duplicate-free output", () => {
+  assert.equal(COMPARE_MATCHUPS.length, 17);
   const seenSlugs = new Set();
 
   for (const m of COMPARE_MATCHUPS) {
@@ -331,6 +332,19 @@ test("all 15 static /compare/[matchup] dossiers and 33 model SERP titles / 5-lin
     assert.ok(analysis, `failed to build analysis for ${m.slug}`);
     assert.equal(analysis.deltas.length, 4);
     assert.equal(analysis.faqs.length, 5);
+    assert.ok(
+      analysis.seoTitle.length <= 82,
+      `${m.slug} seoTitle too long (${analysis.seoTitle.length}): ${analysis.seoTitle}`
+    );
+    assert.ok(
+      analysis.seoDescription.length <= 165,
+      `${m.slug} seoDescription too long (${analysis.seoDescription.length}): ${analysis.seoDescription}`
+    );
+    assert.equal(
+      /comparison:\s+[a-z]/.test(analysis.seoDescription),
+      false,
+      `${m.slug} seoDescription leaked lowercased brand name`
+    );
     assert.equal(
       /AEONrv AEONrv/.test(analysis.seoTitle),
       false,
@@ -338,15 +352,36 @@ test("all 15 static /compare/[matchup] dossiers and 33 model SERP titles / 5-lin
     );
   }
 
+  const seenModelImages = new Set();
   for (const van of vans) {
     const seo = buildModelSeoMeta(van.id);
     const receipt = buildModelSpecReceipt(van.id);
+    const imgUrl = getModelSchemaImageUrl(van.id);
     assert.ok(seo, `missing seo meta for ${van.id}`);
     assert.ok(seo.title.includes(van.priceRange), `${van.id} SERP title missing priceRange`);
+    assert.ok(
+      seo.title.length <= 72,
+      `${van.id} SERP title too long (${seo.title.length}): ${seo.title}`
+    );
+    assert.ok(
+      seo.description.length <= 175,
+      `${van.id} SERP description too long (${seo.description.length}): ${seo.description}`
+    );
     assert.equal(/AEONrv AEONrv/.test(seo.title), false);
+    assert.equal(
+      imgUrl.endsWith("/images/chassis-comparison.png"),
+      false,
+      `${van.id} Product/OG image must not fall back to generic chassis-comparison.png`
+    );
+    seenModelImages.add(imgUrl);
     assert.equal(receipt.split("\n").length, 5, `${van.id} spec receipt must be 5 lines`);
     assert.ok(receipt.includes(`${ORIGIN}/models/${van.id}`));
   }
+  assert.equal(
+    seenModelImages.size,
+    vans.length,
+    "every model must resolve a 100% unique Product/OG image URL"
+  );
 });
 
 test("11-question Find My Van quiz evaluates pet travel, unplugged 48V A/C safety, and AGM pet-safety cautions accurately", () => {

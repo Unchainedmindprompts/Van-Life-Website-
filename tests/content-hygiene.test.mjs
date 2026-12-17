@@ -189,8 +189,8 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    101,
-    `expected 101 prerendered HTML pages, found ${htmlFiles.length}`
+    103,
+    `expected 103 prerendered HTML pages, found ${htmlFiles.length}`
   );
   assert.ok(
     htmlFiles.some((f) => f.endsWith("4x4-class-c-rvs.html")),
@@ -704,7 +704,7 @@ test("prerendered /blog/[slug] pages emit BlogPosting.citation (@type WebPage) a
 
 test("zero stale legacy catalog/quiz/article counts across src/, agent.json, llms.txt, and HANDOFF.md", () => {
   const stalePhraseRe =
-    /\b(?:27[- ](?:model|models|verified|rigs|dossiers)|19 Class B(?: vans)? \+ 8|81[- ](?:model|models)|112[- ](?:model|models)|8[- ]question|23 (?:owner-led )?guides|12[- ]model (?:verified|specification)|14[- ]model verified|12 Dedicated Head-to-Head)\b/i;
+    /\b(?:27[- ](?:model|models|verified|rigs|dossiers)|19 Class B(?: vans)? \+ 8|81[- ](?:model|models)|112[- ](?:model|models)|8[- ]question|23 (?:owner-led )?guides|12[- ]model (?:verified|specification)|14[- ]model verified|12 Dedicated Head-to-Head|15 Dedicated Head-to-Head)\b/i;
 
   const checkPaths = [
     ...walkSrc(path.join(ROOT, "src")),

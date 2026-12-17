@@ -33,8 +33,8 @@ export async function generateMetadata({
   if (!builder) return {};
 
   return buildPageMetadata({
-    title: `${builder.name} (${builder.cityDisplay}): Pricing, Lithium Specs & Class B Alternatives | Starry Van`,
-    description: `${builder.name} (${builder.cityDisplay}) verified dossier: ${builder.startingPriceHeadline}, normalized lithium kWh (${builder.powerBadgeShort}), water/winter specs, and side-by-side factory Class B comparisons.`,
+    title: `${builder.name} (${builder.cityDisplay}): Pricing & Specs | Starry Van`,
+    description: `${builder.name} (${builder.cityDisplay}): ${builder.startingPriceHeadline}, ${builder.powerBadgeShort} power, chassis platforms, lead times & factory Class B comparisons.`,
     path: `/builders/${builder.slug}`,
     image: "/images/heroes/pnw-builders-workshop-hero-og-1200x630.jpg",
     imageAlt: `${builder.name} (${builder.cityDisplay}) custom camper van builder & outfitter profile on Starry Van`,

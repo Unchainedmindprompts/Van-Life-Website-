@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { ORIGIN } from "@/lib/business";
 
-const PUBLIC_ALLOW = ["/", "/api/spec-card/", "/api/window-sticker/"];
+const PUBLIC_ALLOW = ["/", "/api/og/", "/api/spec-card/", "/api/window-sticker/"];
 
 export default function robots(): MetadataRoute.Robots {
   return {
