@@ -391,6 +391,106 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
       "You prefer a 5-gallon swiveling cassette toilet, 20 gallons of fresh / 20 gallons of gray water, and simpler cold-weather winterizing.",
     ],
   },
+  {
+    slug: "winnebago-ekko-23b-vs-winnebago-revel",
+    leftId: "winnebago-ekko-23b",
+    rightId: "winnebago-revel",
+    category: "crossover-truck",
+    shortLabel: "Winnebago EKKO 23B vs. Winnebago Revel",
+    eyebrow: "Sprinter 3500 AWD Crossover vs. Sprinter 2500 AWD Class B",
+    verdictSummary:
+      "Both ride Mercedes-Benz Sprinter AWD twin-turbo diesel foundations under the Winnebago badge, yet the larger Sprinter 3500 dual-rear-wheel Winnebago EKKO 23B (often transcribed in voice search as \"Winnebago Echo 23B\") actually starts $11,794 below the Sprinter 2500 single-rear-wheel Winnebago Revel 44E on published base MSRP ($250,014+ vs. $261,808+). EKKO 23B uses its 24' 6\" × 86.5\" × 10' 11\" composite coach body and 11,030-lb GVWR to deliver 50 gal fresh / 51 gal gray heated above-floor tanks, a pivoting-wall dry/wet bath, a 54.6 cu. ft. heated gear garage, a 4-mode lounge, and up to 5-person pop-top sleeping—while Revel counters with a 4' 11\" shorter 19' 7\" × 10' 0\" steel van footprint (9,050 lbs GVWR) for tight forest two-tracks and city parking, double the standard lithium energy out of the box (8.4 kWh 51.2V Power MAX + 3,600W inverter vs. 320Ah / ~4.1 kWh 12V base), and steep dealer lot discounts.",
+    chooseLeftWhen: [
+      "You want 50 gal fresh / 51 gal gray heated double-floor water capacity (vs. Revel's 35 gal / 21 gal), a pivoting-wall dry toilet/vanity, and a 54.6 cu. ft. heated bike garage at an $11,794 lower base MSRP.",
+      "You need Sprinter 3500 dual-rear-wheel 11,030-lb GVWR highway stability, 530W of standard rooftop solar, and 3-to-5-person sleeping via the 4-mode lounge and optional pop-top.",
+      "You store your rig in a 12-foot RV shop bay (10' 11\" roof height) rather than squeezing into compact downtown parking stalls.",
+    ],
+    chooseRightWhen: [
+      "You want a 4' 11\" shorter (19' 7\"), narrower single-rear-wheel Sprinter 144 AWD steel van that fits standard parking spaces and tight backcountry switchbacks.",
+      "You want Winnebago's 8.4 kWh 51.2V Lithionics Power MAX lithium bank and 3,600W inverter/charger standard without paying extra to delete a propane generator.",
+      "You are shopping aggressive dealer lot discounts ($40k–$65k+ off Revel's $261,808 MSRP) on a nimble two-person Power Lift Bed overland van.",
+    ],
+  },
+  {
+    slug: "entegra-condor-23s-vs-winnebago-ekko-23b",
+    leftId: "entegra-condor-23s",
+    rightId: "winnebago-ekko-23b",
+    category: "crossover-truck",
+    shortLabel: "Entegra Condor 23S vs. Winnebago EKKO 23B",
+    eyebrow: "Sprinter 3500 AWD Zero-Slide Class C Showdown",
+    verdictSummary:
+      "Built on the identical 170-inch-wheelbase, 11,030-lb GVWR Mercedes-Benz Sprinter 3500 AWD dual-rear-wheel diesel cutaway with zero slide-outs, the Entegra Coach Condor 23S (~$284,850+ dealer MSRP baseline, 25' 2\" × 85\" × 11' 3\") and Winnebago EKKO 23B ($250,014+ published base MSRP, 24' 6\" × 86.5\" × 10' 11\") battle directly for Sprinter crossover buyers. Entegra delivers a factory-lifted EZ-Drive / JRide suspension with upgraded shocks, a 1.5-inch trimmer 85-inch body width, 53 gal fresh water (+3 gal), Starlink roof prep, and double the basic coach warranty (2 years / 24,000 miles vs. 12 months / 15,000 miles), while Winnebago starts $34,836 lower at base MSRP with a pivoting-wall dry/wet bath, 530W solar (+170W), an 8-inch shorter overall length, and an optional 5-berth pop-top.",
+    chooseLeftWhen: [
+      "You want Entegra's factory suspension lift, upgraded shocks, heavy-duty rear stabilizer bar, and a 1.5-inch narrower 85-inch fiberglass shell out of the box.",
+      "You value a 2-year / 24,000-mile limited coach warranty + 3-year structural coverage, 53 gallons of heated fresh water, Firefly Multiplex controls, and aggressive Entegra dealer lot discounting.",
+      "You prefer upscale Entegra residential cabinetry and factory Starlink roof integration on a zero-slide Sprinter 3500 AWD coach.",
+    ],
+    chooseRightWhen: [
+      "You want Winnebago's dedicated pivoting-wall dry/wet bath (keeping the sink and 5-gal cassette dry while showering) and 530W of standard rooftop solar.",
+      "You want a $34,836 lower starting MSRP baseline ($250,014+ vs. ~$284,850+), an 8-inch shorter 24' 6\" length, and a 4-inch lower 10' 11\" roof height.",
+      "You need the 4-mode multifunctional front lounge sleeping 3 standard (or up to 5 with the optional pop-top loft) and optional 630Ah (~8.1 kWh) generator-delete lithium.",
+    ],
+  },
+  {
+    slug: "entegra-accolade-xt-29t-vs-jayco-seneca-xt-29t",
+    leftId: "entegra-accolade-xt-29t",
+    rightId: "jayco-seneca-xt-29t",
+    category: "crossover-truck",
+    shortLabel: "Entegra Accolade XT 29T vs. Jayco Seneca XT 29T",
+    eyebrow: "Corporate-Twin Ford F-550 4x4 Super C Audit",
+    verdictSummary:
+      "As corporate sister 4x4 Super C motorhomes built on the exact same 19,500-lb GVWR Ford F-550 4x4 chassis (6.7L Power Stroke V8 turbo diesel, 330 hp / 950 lb-ft, mechanical 2-speed 4-Low transfer case with locking front hubs, factory 2-inch BDS lift, and Koni shocks), the 29' 10\" Entegra Coach Accolade XT 29T (~$331,410+ dealer MSRP baseline) and Jayco Seneca XT 29T ($306,300+ published base MSRP) match bolt-for-bolt on 72-gal fresh / 43-gal gray / 43-gal black tanks, 12,000-lb towing, 66.5-gal dual diesel tanks, 1 full-wall slide-out, residential dry bath, 6,000W diesel generator, standard Starlink, and 2-year / 24,000-mile warranty. Your decision comes down to ~$25,110 in base MSRP savings on the Jayco versus Entegra's luxury EZ-Drive Plus interior appointments, paint scheme, and local dealer street-discount quotes (typically 20%–28% off MSRP on both).",
+    chooseLeftWhen: [
+      "You prefer Entegra Coach's upscale hardwood cabinetry, EZ-Drive Plus acoustic/trim detailing, and exterior full-body paint options.",
+      "Your preferred regional Super C servicing dealership is an authorized Entegra Coach dealer quoting an aggressive 22%–28% lot discount off window-sticker MSRP.",
+      "You are cross-shopping larger Ford F-600 4x4 Accolade XT floor plans (32U or 35L) under the same brand umbrella.",
+    ],
+    chooseRightWhen: [
+      "You want the exact same Ford F-550 6.7L Power Stroke 4x4 drivetrain, 2-inch BDS lift, Koni shocks, 12,000-lb hitch, 72-gal fresh tank, standard Starlink, and 2-year warranty for ~$25,110 less at base MSRP ($306,300+).",
+      "You appreciate Jayco's transparent online MSRP publishing on jayco.com combined with 20%–27% dealer street discounts.",
+      "You plan to redirect the ~$25k upfront savings into a factory or aftermarket multi-kilowatt-hour lithium house-battery upgrade.",
+    ],
+  },
+  {
+    slug: "winnebago-revel-vs-grand-design-lineage-vt",
+    leftId: "winnebago-revel",
+    rightId: "grand-design-lineage-vt",
+    category: "class-b-van",
+    shortLabel: "Winnebago Revel vs. Grand Design Lineage VT",
+    eyebrow: "Sprinter 144 AWD Diesel vs. Transit 350HD AWD Gas",
+    verdictSummary:
+      "This cross-chassis flagship Class B showdown pits the Mercedes-Benz Sprinter 2500 144\" AWD 2.0L twin-turbo diesel Winnebago Revel 44E ($261,808+ published MSRP, 19' 7\" long, 9,050 lbs GVWR) against the Ford Transit 350HD 148\" AWD 3.5L EcoBoost twin-turbo gas Grand Design Lineage Series VT ($208,813+ published MSRP, 20' 11\" long, 9,950 lbs GVWR). Both deliver 8.4 kWh of high-voltage 51V Lithionics lithium power, diesel hydronic heating, and nearly identical fresh water (35 gal on Revel vs. 34 gal on Lineage VT)—yet Grand Design starts $52,995 below Revel's base MSRP with 900 lbs more GVWR headroom, an under-chassis 20,000 BTU split A/C that frees the roof for Merlin solar or the optional LVT1-POP 4-sleeper pop-top, and Ford's ubiquitous gas V6 service network.",
+    chooseLeftWhen: [
+      "You want the shorter 19' 7\" Sprinter 144 AWD footprint (-16 inches shorter than Lineage VT) with higher factory Sprinter ground clearance and short trail overhangs.",
+      "You prefer Mercedes-Benz's 2.0L high-output twin-turbo diesel highway fuel economy, 3,600W EcoFlow Power Hub Pro inverter, and permanent 31\" × 26\" hard-walled wet bath / gear closet.",
+      "You are buying off a Winnebago dealer lot where $40,000–$65,000+ MSRP discounts narrow or erase the sticker gap.",
+    ],
+    chooseRightWhen: [
+      "You want a $52,995 lower published base MSRP ($208,813+ vs. $261,808+) while still getting an 8.4 kWh 51V Lithionics bank, 3,000W inverter, and 34 gallons of fresh water.",
+      "You prefer Ford's 310 hp / 400 lb-ft 3.5L EcoBoost gasoline V6 (zero diesel DEF/DPF short-trip emissions hardware and 3,000+ Ford service bays) plus a 9,950-lb GVWR (+900 lbs over Sprinter 2500).",
+      "You want the space-saving AquaHaven expandable 4.7-gal cassette wet bath, whisper-quiet 20,000 BTU under-chassis split A/C, and optional LVT1-POP 4-person rooftop pop-top.",
+    ],
+  },
+  {
+    slug: "remote-vans-oasis-vs-storyteller-mode",
+    leftId: "remote-vans-oasis",
+    rightId: "storyteller-overland-mode",
+    category: "class-b-van",
+    shortLabel: "Remote Vans Oasis vs. Storyteller MODE",
+    eyebrow: "Sprinter 144 AWD Direct-Price vs. See-Through Showdown",
+    verdictSummary:
+      "Both publish transparent, no-haggle pricing on the 20-foot Mercedes-Benz Sprinter 2500 144\" AWD twin-turbo diesel chassis (9,050 lbs GVWR) with stowable indoor showers and portable cassette toilets instead of fixed wet-bath walls—leaving a clean $32,694 equipment decision. The Remote Vans Oasis Series ($224,900 Manufacturer Direct) doubles the lithium battery bank to 16.8 kWh 51V Lithionics (vs. 8.4 kWh M-Power on MODE) and bundles a Van Compass Stage 4.3 suspension, BFGoodrich KO2/KO3 275/70 R17 tires, ARB twin air, front bumper/armor, recirculating Cyber Shower, standard Starlink dish, and ergonomic Swingarm remote-work desk—whereas the Storyteller Classic MODE OG ($192,206 See-Through) saves $32,694 upfront while carrying 7 more gallons of in-cabin fresh water (37 gal vs. 30 gal), 10.5 inches of published ground clearance, the convertible GrooveLounge, and a nationwide dealer service network.",
+    chooseLeftWhen: [
+      "You want double the standard lithium capacity (16.8 kWh 51V Lithionics vs. 8.4 kWh) for multi-night unplugged 48V Nomadic X3 A/C and dual-laptop remote work.",
+      "You want Van Compass Stage 4.3 adjustable piggyback shocks, 275/70 R17 BFG tires, ARB onboard air, front armor, standard Starlink, and a recirculating Cyber Shower factory-installed under one $224,900 direct price.",
+      "You work full-time from the road and prefer Remote Vans' Vanhalla 90-degree swivel lounge and dedicated front Swingarm desk.",
+    ],
+    chooseRightWhen: [
+      "You want a $32,694 lower entry price ($192,206 See-Through vs. $224,900 direct) on the same Sprinter 2500 144\" AWD diesel foundation while still getting 8.4 kWh of Lithionics M-Power.",
+      "You prioritize maximum non-recirculating fresh-water capacity in the Class B segment (37 gal internal fresh tank vs. 30 gal on Oasis).",
+      "You want Storyteller's GrooveLounge second-row seating/bed versatility and a broad nationwide Storyteller Overland dealer service network.",
+    ],
+  },
 ];
 
 export const COMPARE_MATCHUP_SLUGS: string[] = COMPARE_MATCHUPS.map(

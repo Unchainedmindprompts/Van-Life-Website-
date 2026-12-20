@@ -38,11 +38,11 @@ const ALL_INDEXABLE_ROUTES = [
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 103 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 111 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    103,
-    "expected 103 indexable routes (17 core/showroom/garage/marketplace/systems/builders/trust + 17 compare matchups + 33 models + 8 builders + 28 blog posts)"
+    111,
+    "expected 111 indexable routes (17 core/showroom/garage/marketplace/systems/builders/trust + 22 compare matchups + 33 models + 8 builders + 31 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -170,6 +170,9 @@ test("Markdown serializer emits valid GFM pipe tables across upgraded articles",
     "best-compact-4x4-class-c-rvs",
     "best-sprinter-awd-camper-vans",
     "best-ram-promaster-class-b-vans",
+    "winnebago-ekko-22a-vs-23b-price-payload-buying-guide",
+    "entegra-condor-vs-accolade-xt-4x4-price-buying-guide",
+    "best-camper-vans-for-remote-work-starlink-lithium-desks",
   ]) {
     const res = renderMarkdownForPath(`/blog/${slug}`);
     assert.equal(res.status, 200);

@@ -319,8 +319,8 @@ test("all 14 AWD Class C, 4x4 Super C & Expedition Truck dossiers enforce 3-wing
   );
 });
 
-test("all 17 static /compare/[matchup] dossiers and 33 model SERP titles / 5-line spec receipts generate verified, concise, duplicate-free output", () => {
-  assert.equal(COMPARE_MATCHUPS.length, 17);
+test("all 22 static /compare/[matchup] dossiers and 33 model SERP titles / 5-line spec receipts generate verified, concise, duplicate-free output", () => {
+  assert.equal(COMPARE_MATCHUPS.length, 22);
   const seenSlugs = new Set();
 
   for (const m of COMPARE_MATCHUPS) {

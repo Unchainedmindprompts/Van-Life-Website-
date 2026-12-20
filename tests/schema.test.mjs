@@ -139,8 +139,8 @@ test("toUtcIso8601 produces consistent UTC ISO 8601 timestamps", () => {
   );
 });
 
-test("all 28 blog posts carry >= 2 verified https:// primary citations", () => {
-  assert.equal(posts.length, 28);
+test("all 31 blog posts carry >= 2 verified https:// primary citations", () => {
+  assert.equal(posts.length, 31);
   for (const post of posts) {
     assert.ok(
       Array.isArray(post.citations) && post.citations.length >= 2,
@@ -266,10 +266,10 @@ test("every built HTML @type Product node carries absolute https:// image, descr
     inspect(graph);
   }
 
-  // 33 /models/* + 34 across 17 /compare/* + 6 power kits + 6 suspension kits = 79 Product nodes
+  // 33 /models/* + 44 across 22 /compare/* + 6 power kits + 6 suspension kits = 89 Product nodes
   assert.equal(
     productCount,
-    79,
-    `expected 79 validated Product nodes across built HTML, found ${productCount}`
+    89,
+    `expected 89 validated Product nodes across built HTML, found ${productCount}`
   );
 });

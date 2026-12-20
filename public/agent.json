@@ -176,7 +176,7 @@
     },
     {
       "name": "Compare Class B Vans & 4x4 Crossovers Side-by-Side & 20-Year RV Payment Calculator",
-      "description": "Interactive 2-or-3 rig specification matrix (/compare?vans=slugA,slugB[,slugC]) plus 17 dedicated static head-to-head comparison dossiers (/compare/[matchup]) comparing 33 manufacturer-verified models (19 Class B vans + 14 AWD Class C, 4x4 Super C & Expedition Trucks) on starting price, vehicle type, chassis, drivetrain, body width, garage door clearance, water capacities, toilet setup, lithium battery capacity, cold-weather hardware, and 20-year RV loan payments.",
+      "description": "Interactive 2-or-3 rig specification matrix (/compare?vans=slugA,slugB[,slugC]) plus 22 dedicated static head-to-head comparison dossiers (/compare/[matchup]) comparing 33 manufacturer-verified models (19 Class B vans + 14 AWD Class C, 4x4 Super C & Expedition Trucks) on starting price, vehicle type, chassis, drivetrain, body width, garage door clearance, water capacities, toilet setup, lithium battery capacity, cold-weather hardware, and 20-year RV loan payments.",
       "url": "https://starryvan.com/compare",
       "type": "tool",
       "cost": "free"

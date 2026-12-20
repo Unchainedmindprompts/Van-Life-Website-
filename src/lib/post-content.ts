@@ -1,5 +1,8 @@
 export type { FAQ, ContentBlock, PostContent } from "./post-types";
 import type { PostContent } from "./post-types";
+import { article_winnebagoEkko22aVs23bPricePayloadBuyingGuide } from "./posts/winnebago-ekko-22a-vs-23b-price-payload-buying-guide";
+import { article_entegraCondorVsAccoladeXt4x4PriceBuyingGuide } from "./posts/entegra-condor-vs-accolade-xt-4x4-price-buying-guide";
+import { article_bestCamperVansForRemoteWorkStarlinkLithiumDesks } from "./posts/best-camper-vans-for-remote-work-starlink-lithium-desks";
 import { article_dieselVsGasCamperVanDpfDefMountainPasses } from "./posts/diesel-vs-gas-camper-van-dpf-def-mountain-passes";
 import { article_bestCompact4x4ClassCRvs } from "./posts/best-compact-4x4-class-c-rvs";
 import { article_bestSprinterAwdCamperVans } from "./posts/best-sprinter-awd-camper-vans";
@@ -30,6 +33,9 @@ import { article_sportsmobileReview } from "./posts/sportsmobile-review";
 import { article_shouldYouBuyACovidEraUsedVan } from "./posts/should-you-buy-a-covid-era-used-van";
 
 export const postContent: Record<string, PostContent> = {
+  "winnebago-ekko-22a-vs-23b-price-payload-buying-guide": article_winnebagoEkko22aVs23bPricePayloadBuyingGuide,
+  "entegra-condor-vs-accolade-xt-4x4-price-buying-guide": article_entegraCondorVsAccoladeXt4x4PriceBuyingGuide,
+  "best-camper-vans-for-remote-work-starlink-lithium-desks": article_bestCamperVansForRemoteWorkStarlinkLithiumDesks,
   "diesel-vs-gas-camper-van-dpf-def-mountain-passes": article_dieselVsGasCamperVanDpfDefMountainPasses,
   "best-compact-4x4-class-c-rvs": article_bestCompact4x4ClassCRvs,
   "best-sprinter-awd-camper-vans": article_bestSprinterAwdCamperVans,

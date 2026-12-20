@@ -31,6 +31,256 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "winnebago-ekko-22a-vs-23b-price-payload-buying-guide",
+    title:
+      "Winnebago EKKO 22A vs. EKKO 23B (2026–2027): Real Street Prices, Payload, Transit Gas vs. Sprinter Diesel & Rivals",
+    seoTitle: "Winnebago EKKO 22A vs. 23B (2026): Real Price & Payload",
+    seoDescription:
+      "Winnebago EKKO 22A ($215,551+ Transit AWD) vs. 23B ($250,014+ Sprinter AWD): real 20%–26% dealer discounts, 417-lb water payload math, pop-top & rivals.",
+    excerpt:
+      "Winnebago's EKKO 22A ($215,551+ Ford Transit 350HD AWD gas) and EKKO 23B ($250,014+ Mercedes-Benz Sprinter 3500 AWD diesel)—often transcribed as \"Winnebago Echo\" in voice search—share the same 86.5-inch zero-slide composite shell, 50-gallon heated fresh tank (417 lbs of water), and pivoting dry/wet bath. Paying $34,463 more at base MSRP for the 23B buys 18 extra inches of length (24' 6\" vs. 23' 0\"), diesel highway efficiency, 530W solar, and a 4-mode lounge sleeping up to 5 with pop-top—at the cost of smaller rear garage volume (54.6 vs. 65.3 cu. ft.) and tighter payload margin inside an 11,030-lb GVWR ceiling.",
+    category: "Van Comparison",
+    readTime: "13 min",
+    date: "2026-12-19",
+    updated: "2026-12-19",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/editorial-mountain-pass-camp-banner.jpg",
+      width: 1600,
+      height: 900,
+      alt: "All-wheel-drive composite adventure camper parked at a high alpine mountain pass pullout comparing Winnebago EKKO 22A Ford Transit AWD against Winnebago EKKO 23B Mercedes-Benz Sprinter 3500 AWD",
+      caption:
+        "Winnebago EKKO 22A ($215,551+ Transit AWD) vs. EKKO 23B ($250,014+ Sprinter 3500 AWD): 50 gallons of heated fresh water weighs 417 lbs on both rigs, making OCCC payload math and 17%–25% dealer lot discount benchmarks essential.",
+    },
+    about: [
+      "class-c-4x4",
+      "class-b",
+      "chassis:transit",
+      "chassis:sprinter",
+      "topic:lifepo4",
+    ],
+    mentions: [
+      "org:winnebago",
+      "model:winnebago-ekko-22a",
+      "model:winnebago-ekko-23b",
+      "model:winnebago-revel",
+      "model:jayco-granite-ridge-22t",
+      "model:aeonrv",
+      "model:entegra-condor-22t",
+      "model:entegra-condor-23s",
+      "model:tiffin-open-trail-25ao",
+      "org:jayco",
+      "org:aeonrv",
+      "org:entegra-coach",
+      "org:tiffin",
+    ],
+    citations: [
+      {
+        name: "Winnebago — Official EKKO 22A Ford Transit AWD Specifications & Base MSRP",
+        url: "https://www.winnebago.com/models/product/motorhomes/class-c/ekko",
+      },
+      {
+        name: "Winnebago — Official EKKO Sprinter 23B AWD Specifications & Base MSRP",
+        url: "https://www.winnebago.com/models/product/motorhomes/class-c/ekko-sprinter",
+      },
+      {
+        name: "Ford Commercial Vehicles — Transit 350HD 3.5L EcoBoost V6 AWD Cutaway Specifications",
+        url: "https://www.ford.com/commercial-trucks/transit-cutaway/",
+      },
+      {
+        name: "Mercedes-Benz Vans USA — Sprinter 3500 Cab Chassis AWD 2.0L Twin-Turbo Diesel Specifications",
+        url: "https://www.mbvans.com/en/sprinter",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Winnebago EKKO 22A vs. EKKO 23B (2026–2027): Real Street Prices, Payload, Transit Gas vs. Sprinter Diesel & Rivals",
+      description:
+        "Engineering and street-price comparison of the 2026 Winnebago EKKO 22A ($215,551+ Ford Transit 350HD AWD) vs. Winnebago EKKO 23B ($250,014+ Sprinter 3500 AWD): 417-lb fresh-water OCCC payload math inside 11,000 vs. 11,030 lbs GVWR, 65.3 vs. 54.6 cu. ft. heated garages, 4-mode lounge, generator-delete 640Ah/630Ah Lithionics upgrades, 17%–25% dealer discount bands, and all 5 direct zero-slide AWD cutaway rivals.",
+      keywords: [
+        "Winnebago EKKO 22A vs 23B",
+        "Winnebago Echo 22A vs 23B",
+        "Winnebago EKKO real street price",
+        "Winnebago EKKO 23B payload OCCC",
+        "Winnebago EKKO vs Entegra Condor",
+        "Winnebago EKKO 23B vs Revel",
+        "Transit AWD vs Sprinter AWD EKKO",
+      ],
+    },
+  },
+  {
+    slug: "entegra-condor-vs-accolade-xt-4x4-price-buying-guide",
+    title:
+      "Entegra Condor (22T & 23S) & Accolade XT (29T): 2026 Real Dealer Prices, Specs & AWD vs. F-550 4x4 Buyer's Guide",
+    seoTitle: "Entegra Condor & Accolade XT (2026): Real Prices & 4x4 Specs",
+    seoDescription:
+      "2026 Entegra Condor 22T/23S AWD vs. Accolade XT 29T F-550 4x4: why Entegra hides MSRP online, real 20%–28% lot discounts, specs & Jayco twin savings.",
+    excerpt:
+      "Entegra Coach hides public retail MSRPs on entegracoach.com while spanning two completely different 4-wheel-traction architectures: zero-slide AWD cutaway crossovers (Condor 22T at ~$246,443+ dealer MSRP on Ford Transit 350HD AWD and Condor 23S at ~$284,850+ on Sprinter 3500 AWD) versus the 19,500-lb GVWR Ford F-550 6.7L Power Stroke Super C with a mechanical 2-speed 4-Low transfer case and 12,000-lb hitch (Accolade XT 29T at ~$331,410+). Here are the verified specs, 20%–28% dealer lot discount math, and corporate-twin savings against Jayco's Granite Ridge 22T and Seneca XT 29T.",
+    category: "Buying Guide",
+    readTime: "13 min",
+    date: "2026-12-19",
+    updated: "2026-12-19",
+    featured: true,
+    image: {
+      src: "/images/heroes/class-c-4x4-super-c-canyon-hero.jpg",
+      ogSrc: "/images/heroes/class-c-4x4-super-c-canyon-hero-og-1200x630.jpg",
+      width: 1344,
+      height: 756,
+      alt: "Heavy-duty 4x4 Class C and Super C overland motorhomes staged in red-rock desert canyon terrain illustrating Entegra Condor AWD crossovers versus Entegra Accolade XT Ford F-550 4x4",
+      caption:
+        "Entegra's zero-slide Condor 22T/23S crossovers (11,000–11,030 lbs GVWR, fits 12-ft shop doors) and Ford F-550 4x4 Accolade XT 29T Super C (19,500 lbs GVWR, 2-speed 4-Low, 14-ft shop door) target completely different overland and towing missions.",
+    },
+    about: [
+      "class-c-4x4",
+      "super-c-4x4",
+      "class-b",
+      "chassis:transit",
+      "chassis:sprinter",
+      "chassis:ford-super-duty",
+    ],
+    mentions: [
+      "org:entegra-coach",
+      "org:jayco",
+      "org:winnebago",
+      "org:dynamax",
+      "model:entegra-condor-22t",
+      "model:entegra-condor-23s",
+      "model:entegra-accolade-xt-29t",
+      "model:entegra-expanse",
+      "model:jayco-granite-ridge-22t",
+      "model:jayco-seneca-xt-29t",
+      "model:winnebago-ekko-22a",
+      "model:winnebago-ekko-23b",
+      "model:dynamax-isata-5-28ss-4x4",
+    ],
+    citations: [
+      {
+        name: "Entegra Coach — Official Condor 22T & 23S AWD Compact Class C Specifications",
+        url: "https://www.entegracoach.com/models/class-c/condor/",
+      },
+      {
+        name: "Entegra Coach — Official Accolade XT 29T Ford F-550 4x4 Super C Specifications",
+        url: "https://www.entegracoach.com/models/class-c/accolade-xt/",
+      },
+      {
+        name: "Jayco — 2026 Granite Ridge 22T & Seneca XT 29T Official Published MSRPs & Specifications",
+        url: "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
+      },
+      {
+        name: "Dynamax — Isata 5 28SS 4x4 Ram 5500 Cummins Super C Official Specifications",
+        url: "https://dynamaxcorp.com/class-c-motorhomes/isata-5",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Entegra Condor (22T & 23S) & Accolade XT (29T): 2026 Real Dealer Prices, Specs & AWD vs. F-550 4x4 Buyer's Guide",
+      description:
+        "Complete 2026–2027 buyer's guide to Entegra Coach's AWD and 4x4 motorhome lineup: verified dealer MSRP baselines (~$246,443+ Condor 22T Transit AWD, ~$284,850+ Condor 23S Sprinter AWD, ~$331,410+ Accolade XT 29T Ford F-550 4x4), real 20%–28% lot discount bands, on-demand AWD vs. mechanical 2-speed 4-Low transfer cases, 12-ft vs. 14-ft shop door rules, and ~$19,950–$25,110 corporate-twin MSRP comparisons against Jayco Granite Ridge 22T and Seneca XT 29T.",
+      keywords: [
+        "Entegra Condor price",
+        "Entegra Condor 22T vs 23S",
+        "Entegra Accolade XT 29T price",
+        "Entegra Condor for sale",
+        "Entegra Accolade XT vs Jayco Seneca XT",
+        "Entegra Condor vs Jayco Granite Ridge",
+        "Ford F-550 4x4 Super C motorhome",
+      ],
+    },
+  },
+  {
+    slug: "best-camper-vans-for-remote-work-starlink-lithium-desks",
+    title:
+      "Best Camper Vans for Remote Work (2026–2027): Starlink Watt-Hours, 48V/51V Lithium Autonomy & Two-Person Desk Setups",
+    seoTitle: "Best Camper Vans for Remote Work (2026): Starlink & 51V Math",
+    seoDescription:
+      "Best Class B vans & AWD crossovers for full-time remote work: Starlink + dual-laptop watt-hour math, 8.4–16.8 kWh 51V lithium & true 2-person desk layouts.",
+    excerpt:
+      "A brochure photo of a laptop on a cab swivel table does not make a camper van viable for a 40-hour remote workweek. Full-time off-grid video calls require two independent seated workstations, 8.4 to 16.8 kWh of 48V/51V lithium paired with a dedicated second alternator so Starlink, dual laptops, and afternoon DC air conditioning run silently without a roaring generator, and a private restroom setup. Here is the exact 8-hour workday watt-hour budget and our top six verified remote-work rigs.",
+    category: "Buying Guide",
+    readTime: "12 min",
+    date: "2026-12-19",
+    updated: "2026-12-19",
+    featured: true,
+    image: {
+      src: "/images/heroes/van-48v-power-system-hero.webp",
+      ogSrc: "/images/heroes/van-48v-power-system-hero-og-1200x630.jpg",
+      width: 1600,
+      height: 900,
+      alt: "High-voltage 48V and 51V lithium off-grid camper van electrical bay and telemetry monitor powering Starlink satellite internet, laptops, and quiet DC air conditioning for remote work",
+      caption:
+        "Running Starlink, two laptops, an external monitor, and afternoon 48V DC air conditioning consumes 6.2 to 8.4 kWh per hot workday—making 8.4 to 16.8 kWh 51V Lithionics banks and dedicated second alternators essential for silent off-grid calls.",
+    },
+    about: [
+      "class-b",
+      "class-c-4x4",
+      "chassis:sprinter",
+      "chassis:transit",
+      "topic:lifepo4",
+    ],
+    mentions: [
+      "org:remote-vans",
+      "org:storyteller-overland",
+      "org:grand-design",
+      "org:winnebago",
+      "org:grech-rv",
+      "model:remote-vans-friday",
+      "model:remote-vans-oasis",
+      "model:remote-vans-aegis",
+      "model:remote-vans-t45",
+      "model:storyteller-overland-mode",
+      "model:grand-design-lineage-vt",
+      "model:winnebago-revel",
+      "model:winnebago-ekko-23b",
+      "model:grech-terreno",
+      "model:aeonrv",
+      "model:airstream-interstate-24glx",
+      "model:entegra-accolade-xt-29t",
+      "model:jayco-seneca-xt-29t",
+      "model:storyteller-gxv-hilt",
+    ],
+    citations: [
+      {
+        name: "Remote Vans — Official Adventure Van Lineup (16.8 kWh 51V Lithionics, Starlink & Swingarm Desk Specs)",
+        url: "https://remotevans.com/compare-adventure-vans/",
+      },
+      {
+        name: "Grand Design RV — Lineage Series VT 8.4 kWh 51V Lithionics & Under-Chassis Split A/C Specifications",
+        url: "https://www.granddesignrv.com/motorized/lineage-series-vt",
+      },
+      {
+        name: "Storyteller Overland — 2026 Classic MODE OG 8.4 kWh M-Power & GrooveLounge Specifications",
+        url: "https://www.storytelleroverland.com/pages/2026-classic-mode-og",
+      },
+      {
+        name: "Winnebago — EKKO Sprinter 23B 4-Mode Lounge & Dual-Lithionics Option Specifications",
+        url: "https://www.winnebago.com/models/product/motorhomes/class-c/ekko-sprinter",
+      },
+      {
+        name: "Grech RV — 2027 Terreno-ion AWD 16.8 kWh 51V Lithionics Standard Specifications",
+        url: "https://grechrv.com/model/2027-terreno-ion-awd/",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Best Camper Vans for Remote Work (2026–2027): Starlink Watt-Hours, 48V/51V Lithium Autonomy & Two-Person Desk Setups",
+      description:
+        "Engineering guide to the best Class B camper vans and AWD crossovers for full-time remote work: 8-hour Starlink Mini vs. Standard + dual-laptop + 48V DC air-conditioning watt-hour load tables, two-person call separation ergonomics, and 1:1 verified comparisons of Remote Vans Friday ($194,900), Remote Vans Oasis ($224,900), Storyteller MODE ($192,206), Grand Design Lineage Series VT ($208,813+), Winnebago EKKO 23B ($250,014+), and Grech Terreno ($290,400+).",
+      keywords: [
+        "best camper vans for remote work",
+        "camper van with desk and Starlink",
+        "Starlink power consumption camper van",
+        "working remotely from a Class B van",
+        "Remote Vans Oasis vs Storyteller MODE remote work",
+        "16.8 kWh lithium camper van",
+        "two person remote work camper van",
+      ],
+    },
+  },
+  {
     slug: "diesel-vs-gas-camper-van-dpf-def-mountain-passes",
     title:
       "Diesel vs. Gas Camper Vans: DPF Regen, DEF, Short-Trip Traps, Mountain Passes & How to Keep a Diesel Healthy",
