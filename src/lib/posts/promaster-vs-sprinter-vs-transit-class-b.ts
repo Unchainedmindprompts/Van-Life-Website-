@@ -157,11 +157,11 @@ export const article_promasterVsSprinterVsTransitClassB: PostContent = {
       "type": "ul",
       "heading": "Verified Ford Transit AWD models, chassis, wheelbase and drivetrain from the ledger",
       "items": [
-        "[Thor Palladium](/models/thor-palladium): Ford Transit 350 High Roof AWD (148-inch WB, single rear wheel), 19' 8\" long, $189,560–$190,960 factory MSRP",
-        "[Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22): Ford Transit 350HD High Roof AWD (148-inch Extended WB, dual rear wheel), 21' 10\" long, $207,995 factory MSRP, 600Ah standard lithium",
-        "[Grand Design Lineage Series VT](/models/grand-design-lineage-vt): Ford Transit 350HD High Roof AWD (148-inch Extended WB, dual rear wheel), 22' 5\" long, $208,813 factory MSRP, 8.6 kWh 48V Lithionics & optional 4-sleeper LVT1-POP pop-top",
-        "[Entegra Coach Expanse](/models/entegra-expanse): Ford Transit 350HD High Roof AWD (148-inch Extended WB, dual rear wheel, 3.73 LSD), 22' 0\" long, two floor plans (21B power sofa, 21T twin beds w/ 48V option), ~$213,713 dealer MSRP baseline",
-        "[Coachmen Beyond](/models/coachmen-beyond): Ford Transit 350HD High Roof AWD (148-inch Extended WB, dual rear wheel), 22' 2\" long, three floor plans (22C, 22D, 22RB) w/ optional 13.8 kWh Li3 lithium, ~$215,000 dealer MSRP baseline"
+        "[Thor Palladium](/models/thor-palladium): Ford Transit 350 High Roof AWD (148-inch WB, single rear wheel, 9,500-lb GVWR), 19' 8\" long, $189,560–$190,960 factory MSRP, 400Ah (~5.1 kWh) standard lithium",
+        "[Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22): Ford Transit 350HD High Roof AWD (148-inch EXT DRW, 11,000-lb GVWR), 21' 10\" long, $207,995 factory MSRP, 460Ah / ~5.9 kWh standard Eco-Ion lithium & 5-yr/60k-mi coach warranty",
+        "[Grand Design Lineage Series VT](/models/grand-design-lineage-vt): Ford Transit 350HD High Roof AWD (148-inch WB, 9,950-lb GVWR), 20' 11\" long, $208,813 factory MSRP, 8.4 kWh 51V Lithionics & optional 4-sleeper LVT1-POP pop-top",
+        "[Entegra Coach Expanse](/models/entegra-expanse): Ford Transit 350HD High Roof AWD (148-inch EXT, 11,000-lb GVWR), 22' 0\" long, two floor plans (21B power sofa, 21T twin beds w/ optional 48V smart lithium), ~$213,713 dealer MSRP baseline",
+        "[Coachmen Beyond](/models/coachmen-beyond): Ford Transit 350HD High Roof AWD (148-inch EXT DRW, 10,360-lb GVWR), 22' 2\" long, three floor plans (22C, 22D, 22RB) w/ optional Li3 640Ah / ~8.2 kWh Lithionics lithium, ~$215,000 dealer MSRP baseline"
       ]
     },
     {

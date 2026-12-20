@@ -923,7 +923,7 @@ export const posts: BlogPost[] = [
     category: "Buying Guide",
     readTime: "12 min",
     date: "2026-10-27",
-    updated: "2026-12-08",
+    updated: "2026-12-19",
     featured: true,
     image: {
       src: "/images/chassis-comparison.png",
@@ -1239,7 +1239,7 @@ export const posts: BlogPost[] = [
     category: "Buying Guide",
     readTime: "10 min",
     date: "2026-10-20",
-    updated: "2026-12-03",
+    updated: "2026-12-19",
     featured: true,
     image: {
       src: "/images/blog-covers/transit-class-b-blueprint.png",
@@ -1276,7 +1276,7 @@ export const posts: BlogPost[] = [
     category: "Buying Guide",
     readTime: "12 min",
     date: "2026-10-19",
-    updated: "2026-12-03",
+    updated: "2026-12-19",
     featured: true,
     image: {
       src: "/images/blog-covers/family-poptop-camper-van-twilight.jpg",

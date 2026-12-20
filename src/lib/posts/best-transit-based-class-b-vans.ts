@@ -18,11 +18,11 @@ export const article_bestTransitBasedClassBVans: PostContent = {
       "type": "ul",
       "heading": "The 5 verified Ford Transit AWD Class B models (plus listed & custom options)",
       "items": [
-        "[Thor Palladium](/models/thor-palladium) (2027 — Verified): Ford Transit 350 High Roof AWD (148\" WB), 19' 8\" long, 10' 4\" exterior height, 20 gal fresh water, 6.1 kWh 12V lithium + 200W solar, wet bath w/ cassette toilet, sleeps 1–2. Manufacturer-published MSRP $189,560–$190,960",
-        "[Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22) (2026 — Verified): Ford Transit 350HD High Roof AWD (148\" Extended WB, DRW), 21' 10\" long, 9' 11\" exterior height, 24 gal fresh water, 7.68 kWh (600Ah Eco-Ion) lithium + 400W solar, Truma VarioHeat & AquaGo, wet bath w/ 12 gal black tank, sleeps 2. Manufacturer-published MSRP $207,995",
-        "[Grand Design Lineage Series VT](/models/grand-design-lineage-vt) (2026 — Verified): Ford Transit 350HD High Roof AWD (148\" Extended WB, DRW), 22' 5\" long, 10' 1\" exterior height, 25 gal fresh water, 8.6 kWh 48V Lithionics lithium + 400W solar, AquaHaven enclosed wet bath w/ cassette, sleeps 2 standard or 4 with optional LVT1-POP pop-top. Manufacturer-published MSRP $208,813",
-        "[Entegra Coach Expanse](/models/entegra-expanse) (2027 — Verified): Ford Transit 350HD High Roof AWD (148\" Extended WB, DRW, 3.73 LSD), 22' 0\" long, 10' 1\" exterior height, 25 gal fresh water, up to 10.08 kWh 48V lithium (21T all-electric) or 21B power-sofa propane layout, wet bath w/ 11 gal black tank, sleeps 2. Dealer MSRP baseline ~$213,713 (factory omits public MSRP)",
-        "[Coachmen Beyond](/models/coachmen-beyond) (2026 — Verified): Ford Transit 350HD High Roof AWD (148\" Extended WB, DRW), 22' 2\" long, 9' 11\" exterior height, 25 gal fresh water, optional 13.8 kWh Li3 lithium package, three floor plans (22C rear couch, 22D rear dinette, 22RB rear bath), wet bath w/ 12–13 gal black tank, sleeps 2. Dealer MSRP baseline ~$215,000 (factory omits public MSRP)",
+        "[Thor Palladium](/models/thor-palladium) (2027 — Verified): Ford Transit 350 High Roof AWD (148\" WB, SRW, 9,500 lbs GVWR), 19' 8\" long, 10' 4\" exterior height, 23 gal fresh / 20 gal gray water, 400Ah 12V Re(Li)able® lithium (~5.1 kWh) + 3,000W inverter + 200W solar, enclosed wet bath w/ 4.75-gal cassette toilet, sleeps 2. Manufacturer-published MSRP $189,560–$190,960",
+        "[Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22) (2026 — Verified): Ford Transit 350HD High Roof AWD (148\" EXT DRW, 11,000 lbs GVWR), 21' 10\" long, 10' 0\" exterior height, 28.2 gal fresh / 15 gal gray / 11 gal black tank wet bath, 460Ah Eco-Ion self-heating LiFePO4 (~5.9 kWh) + 3,000W Xantrex inverter + 300W solar, Truma VarioHeat & AquaGo, 5-year / 60,000-mile coach warranty, sleeps 2. Manufacturer-published MSRP $207,995",
+        "[Grand Design Lineage Series VT](/models/grand-design-lineage-vt) (2026 — Verified): Ford Transit 350HD High Roof AWD (148\" WB, 9,950 lbs GVWR), 20' 11\" long, 9' 11\"–10' 2\" exterior height, 34 gal fresh / 23 gal gray water, 8.4 kWh 51V Lithionics lithium (8,448 Wh) + 3,000W inverter + Merlin solar + 20,000 BTU under-chassis split A/C, AquaHaven expandable wet bath w/ 4.7-gal Thetford cassette, sleeps 2 standard or 4 with optional LVT1-POP pop-top. Manufacturer-published MSRP $208,813",
+        "[Entegra Coach Expanse](/models/entegra-expanse) (2027 — Verified): Ford Transit 350HD High Roof AWD (148\" EXT, 11,000 lbs GVWR), 22' 0\" long, 10' 0\" exterior height, 26 gal (24–26 gal) fresh / 26 gal gray / 16 gal black tank wet bath, Dual 12V AGM standard (2,800W Onan gas generator on 21B; optional 48V smart lithium package + 48V A/C on 21T) + 200W solar, sleeps 2. Dealer MSRP baseline ~$213,713 (factory omits public MSRP)",
+        "[Coachmen Beyond](/models/coachmen-beyond) (2026 — Verified): Ford Transit 350HD High Roof AWD (148\" EXT DRW, 10,360 lbs GVWR), 22' 2\" long, 9' 11\" exterior height, 27 gal fresh (28 gal on 22RB) / 15 gal gray / 12 gal black (12–16 gal on 22RB), Dual AGM w/ Onan generator standard or optional Li3 640Ah Lithionics lithium (~8.2 kWh) + 3,000W Victron + 12V DC A/C + 220W–330W solar, three floor plans (22C, 22D, 22RB), sleeps 2. Dealer MSRP baseline ~$215,000 (factory omits public MSRP)",
         "Thor Talavera & Forest River Lucent (Listed in [Market Index](/market)): Thor's Transit Trail lifted sister to the Palladium and Forest River's 2027 debut Transit line (2TBA, 5RLA) remain listed pending complete published specification sheets",
         "Custom & PNW Transit Builders: [Sportsmobile](/blog/sportsmobile-review) ($80,000–$125,000 conversion range; $180,000 pictured complete Transit), VanDOit (MOOV, LIV, DO), ModVans (CV1, MH1), plus regional Transit builders in our [PNW Builders Directory](/builders) including [Outside Van](/builders/outside-van), [Benchmark Vehicles](/builders/benchmark-vehicles), and [WanderVans](/builders/wandervans)"
       ]
@@ -40,37 +40,37 @@ export const article_bestTransitBasedClassBVans: PostContent = {
       "rows": [
         [
           "[Thor Palladium](/models/thor-palladium) (Verified)",
-          "19' 8\" L · 10' 4\" H (350 SRW AWD)",
-          "20 gal fresh · Wet bath (cassette)",
-          "6.1 kWh 12V lithium · Sleeps 1–2",
+          "19' 8\" L · 10' 4\" H (350 148\" SRW AWD · 9,500 lbs)",
+          "23 gal fresh / 20 gal gray · Wet bath (4.75-gal cassette)",
+          "400Ah 12V (~5.1 kWh) Re(Li)able® Li · Sleeps 2",
           "$189,560–$190,960 (Mfr. MSRP)"
         ],
         [
           "[Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22) (Verified)",
-          "21' 10\" L · 9' 11\" H (350HD DRW AWD)",
-          "24 gal fresh · Wet bath (12 gal black)",
-          "7.68 kWh (600Ah) lithium · Sleeps 2",
+          "21' 10\" L · 10' 0\" H (350HD 148\" EXT DRW AWD · 11,000 lbs)",
+          "28.2 gal fresh / 15 gal gray · Wet bath (11 gal black)",
+          "460Ah (~5.9 kWh) self-heating Eco-Ion Li · Sleeps 2",
           "$207,995 (Mfr. MSRP)"
         ],
         [
           "[Grand Design Lineage Series VT](/models/grand-design-lineage-vt) (Verified)",
-          "22' 5\" L · 10' 1\" H (350HD DRW AWD)",
-          "25 gal fresh · AquaHaven wet bath (cassette)",
-          "8.6 kWh 48V Lithionics · Sleeps 2 (4 w/ LVT1-POP)",
+          "20' 11\" L · 9' 11\"–10' 2\" H (350HD 148\" AWD · 9,950 lbs)",
+          "34 gal fresh / 23 gal gray · AquaHaven wet bath (4.7-gal cassette)",
+          "8.4 kWh 51V Lithionics (8,448 Wh) · Sleeps 2 (4 w/ LVT1-POP)",
           "$208,813 (Mfr. MSRP)"
         ],
         [
           "[Entegra Coach Expanse](/models/entegra-expanse) (Verified)",
-          "22' 0\" L · 10' 1\" H (350HD DRW AWD)",
-          "25 gal fresh · Wet bath (11 gal black)",
-          "Up to 10.08 kWh 48V (21T) · Sleeps 2",
+          "22' 0\" L · 10' 0\" H (350HD 148\" EXT AWD · 11,000 lbs)",
+          "26 gal fresh / 26 gal gray · Wet bath (16 gal black)",
+          "Dual AGM std / opt. 48V smart Li (21T) · Sleeps 2",
           "~$213,713 (Dealer MSRP baseline)"
         ],
         [
           "[Coachmen Beyond](/models/coachmen-beyond) (Verified)",
-          "22' 2\" L · 9' 11\" H (350HD DRW AWD)",
-          "25 gal fresh · Wet bath (12–13 gal black)",
-          "AGM std / 13.8 kWh Li3 opt · Sleeps 2 (22C/22D/22RB)",
+          "22' 2\" L · 9' 11\" H (350HD 148\" EXT DRW AWD · 10,360 lbs)",
+          "27 gal fresh (28 on 22RB) / 15 gal gray · Wet bath (12–16 gal black)",
+          "Dual AGM std / opt. Li3 640Ah (~8.2 kWh) · Sleeps 2 (22C/22D/22RB)",
           "~$215,000 (Dealer MSRP baseline)"
         ],
         [
@@ -102,27 +102,27 @@ export const article_bestTransitBasedClassBVans: PostContent = {
     {
       "type": "h3",
       "heading": "Thor Palladium: the sub-20-foot, lowest-MSRP verified Transit AWD",
-      "text": "The [Thor Palladium](/models/thor-palladium) is built on the single-rear-wheel Ford Transit 350 High Roof AWD chassis at 19 feet 8 inches long and 10 feet 4 inches tall—over two feet shorter than the 350HD dual-rear-wheel touring Transits. That compact footprint fits standard parking stalls while still carrying 20 gallons of fresh water, a wet bath with cassette toilet, a 6.1 kWh 12V lithium bank with 200W solar, and Timberline hydronic heat. Thor publishes a clear manufacturer MSRP band of $189,560 to $190,960, making it the lowest factory-priced AWD Transit in our verified pool."
+      "text": "The [Thor Palladium](/models/thor-palladium) is built on the single-rear-wheel Ford Transit 350 High Roof AWD chassis (`148-inch` wheelbase, `9,500 lbs` GVWR) at `19' 8\"` long and `10' 4\"` tall (`6' 7\"` interior standing height)—over two feet shorter than the extended-body 350HD touring Transits. That compact footprint fits standard parking stalls while packing a `31-gallon` extended-range fuel tank, `23 gallons` of fresh water (`20 gal` gray), an enclosed wet bath with a `4.75-gallon` cassette toilet, a `400Ah` 12V Re(Li)able® lithium bank (`~5.1 kWh`) paired with a `3,000W` pure sine inverter and `200W` solar, Timberline hydronic heating, and sleeping for 2. Thor publishes a clear manufacturer MSRP band of `$189,560` to `$190,960`, making it the lowest factory-priced AWD Transit in our verified pool."
     },
     {
       "type": "h3",
       "heading": "Pleasure-Way Ontour 2.2: handcrafted cabinet quality & 5-year house warranty",
-      "text": "The [Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22) sits on the extended-body Ford Transit 350HD DRW AWD chassis at 21 feet 10 inches long and 9 feet 11 inches tall, with a manufacturer-published starting MSRP of $207,995. Pleasure-Way's differentiators are structural and electrical: custom-fitted cabinetry, 600Ah (7.68 kWh) of standard Eco-Ion lithium with 400W solar and dual-alternator charging, Truma VarioHeat plus Truma AquaGo tankless hot water, 24 gallons of fresh water, a 12-gallon black tank wet bath, and a 5-year/60,000-mile coach warranty that outlasts typical 1-year factory RV coverage."
+      "text": "The [Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22) sits on the extended-body Ford Transit 350HD `148\" EXT` DRW High Roof AWD chassis (`11,000 lbs` GVWR) at `21' 10\"` long and `10' 0\"` tall (`6' 6\"` interior height), with a manufacturer-published starting MSRP of `$207,995`. Pleasure-Way's differentiators are structural and electrical: custom-fitted Saskatoon cabinetry, `460Ah` (`~5.9 kWh`) of standard self-heating Eco-Ion LiFePO4 lithium with a `3,000W` Xantrex Freedom XC Pro inverter/charger and `300W` solar, Truma VarioHeat plus Truma AquaGo instant hot water, `28.2 gallons` of fresh water (`15 gal` gray), a private enclosed wet bath with porcelain toilet to an `11-gallon` black tank, sleeping for 2, and a **5-year / 60,000-mile coach warranty**—the longest factory conversion warranty in our entire 19-model Class B pool."
     },
     {
       "type": "h3",
-      "heading": "Grand Design Lineage Series VT: 48V Lithionics & the only verified 4-sleeper Transit pop-top",
-      "text": "The [Grand Design Lineage Series VT](/models/grand-design-lineage-vt) is Grand Design's flagship motorized Class B on the Ford Transit 350HD DRW AWD chassis (22 feet 5 inches long, 10 feet 1 inch tall, $208,813 manufacturer-published starting MSRP). It stands out for two big architectural choices: a standard 8.6 kWh 48V Lithionics lithium system paired with 400W solar and a 48V rooftop A/C, and the optional factory LVT1-POP pop-top roof that turns it into the only verified Ford Transit AWD model in our 19-van pool capable of sleeping four. Its AquaHaven enclosed wet bath pairs a cassette toilet with 25 gallons of fresh water."
+      "heading": "Grand Design Lineage Series VT: 8.4 kWh 51V Lithionics & the only verified 4-sleeper Transit pop-top",
+      "text": "The [Grand Design Lineage Series VT](/models/grand-design-lineage-vt) is Grand Design's flagship motorized Class B on the Ford Transit 350HD `148\"` High Roof AWD chassis (`9,950 lbs` GVWR, `20' 11\"` long, `9' 11\"–10' 2\"` exterior height, `$208,813` manufacturer-published base MSRP). It stands out for three architectural choices: a standard **`8.4 kWh` `51V` Lithionics lithium bank** (`8,448 Wh`) with a `3,000W` Lithionics inverter, Merlin rooftop solar, and a whisper-quiet **`20,000 BTU` under-chassis split air conditioner** (keeping the roof clean); **`34 gallons` of fresh water** (`23 gal` gray—largest fresh tank in the Transit AWD group) paired with diesel hydronic heat and the **AquaHaven expandable wet bath** (`4.7-gallon` electric-flush Thetford cassette toilet); and the optional factory **`LVT1-POP` pop-top roof** that raises sleeping capacity from `2` standard to `4`."
     },
     {
       "type": "h3",
-      "heading": "Entegra Coach Expanse: 22-foot dual-layout Transit with 48V all-electric option",
-      "text": "The [Entegra Coach Expanse](/models/entegra-expanse) rides on the 22-foot Ford Transit 350HD DRW AWD chassis with a 3.73 limited-slip rear axle, 25 gallons of fresh water, 11-gallon black tank wet bath, and 10 feet 1 inch exterior height. Buyers split cleanly between two layouts: the 21B power-sofa propane layout and the 21T twin-bed configuration that steps up to a 48V lithium bank (up to 10.08 kWh) for generator-free off-grid A/C. Because Entegra does not publish retail MSRPs on its public product page, our ledger labels its ~$213,713 starting point transparently as a dealer MSRP baseline."
+      "heading": "Entegra Coach Expanse: 22-foot dual-layout Transit with 48V smart lithium option",
+      "text": "The [Entegra Coach Expanse](/models/entegra-expanse) rides on the `22' 0\"` Ford Transit 350HD `148\" EXT` High Roof AWD chassis (`11,000 lbs` GVWR, `10' 0\"` exterior height, `6' 6\"` interior height) with balanced **`26-gallon` fresh** (`24–26 gal` across production sheets), **`26-gallon` gray**, and **`16-gallon` black** holding tanks with 12V tank heating pads, plus a **2-year / 24,000-mile** Entegra Coach limited warranty. Buyers split between two 2-sleeper layouts: the `21B` rear power-sofa layout (Dual 12V AGM standard + `2,800W` Onan gas generator + `200W` solar) and the `21T` twin/king-bed layout offering an optional **`48V` smart lithium package** with `48V` air conditioning. Because Entegra publishes no MSRP on `entegracoach.com`, our ledger labels its `~$213,713` starting point (`~$213,713–$222,225` stickers) transparently as a dealer MSRP baseline."
     },
     {
       "type": "h3",
-      "heading": "Coachmen Beyond: three floor plans and the biggest optional lithium bank",
-      "text": "The [Coachmen Beyond](/models/coachmen-beyond) stretches 22 feet 2 inches on the Ford Transit 350HD DRW AWD platform (9 feet 11 inches exterior height, 25 gallons fresh water) and offers the widest floor-plan spread in the factory Transit field: 22C (rear power couch), 22D (rear twin-bed/dinette), and 22RB (full rear wet bath). Standard electrical uses dual AGM batteries, while Coachmen's optional Li3 package upgrades the house bank to a massive 13.8 kWh lithium system. Just like the [Coachmen Nova](/models/coachmen-nova) (ProMaster) and [Coachmen Galleria](/models/coachmen-galleria) (Sprinter), Coachmen withholds public factory MSRPs, so our ~$215,000 starting figure is explicitly marked as a dealer MSRP baseline."
+      "heading": "Coachmen Beyond: three floor plans and optional Li3 640Ah (~8.2 kWh) Lithionics",
+      "text": "The [Coachmen Beyond](/models/coachmen-beyond) stretches `22' 2\"` on the Ford Transit 350HD `148\" EXT` DRW High Roof AWD platform (`10,360 lbs` GVWR, `9' 11\"` exterior height) and offers the widest floor-plan spread in the factory Transit field across three 2-sleeper layouts: `22C` (rear power sofa), `22D` (convertible twin/king rear dinette), and `22RB` (rear bath with twin beds). Fresh water measures `27 gallons` (`28 gal` on `22RB`) with `15 gallons` gray and a `12-gallon` black tank (`12–16 gal` on `22RB`) protected by 12V tank heat pads and a Truma Combi Eco Plus system. Base builds ship with Dual AGM batteries, a `2,000W` Xantrex inverter, Onan generator, and `220W–330W` solar, while Coachmen's optional **`Li3` package** upgrades to **`640Ah` (`~8.2 kWh`) Lithionics lithium**, a `3,000W` Victron inverter, and `12V` DC air conditioning. Like Nova and Galleria, Coachmen omits public web MSRPs, so `~$215,000` is labeled as a dealer MSRP baseline."
     },
     {
       "type": "h2",
@@ -141,7 +141,7 @@ export const article_bestTransitBasedClassBVans: PostContent = {
         "You are tall or want the airiest interior cabin: the high-roof Transit's 81.5 inches of bare standing height leads Sprinter and ProMaster by 4+ inches",
         "You want all-wheel-drive traction on gasoline with 310 hp / 400 lb-ft EcoBoost torque and zero diesel DEF/DPF emissions maintenance",
         "You value nationwide Ford dealer serviceability and domestic parts pricing over a Mercedes commercial service network",
-        "You want 48V lithium off-grid capability (Grand Design Lineage VT, Entegra Expanse 21T, Coachmen Beyond Li3) or a 4-sleeper AWD pop-top (Lineage VT LVT1-POP) without stepping into a $220k+ diesel Sprinter"
+        "You want high-capacity lithium off-grid capability—standard 8.4 kWh 51V Lithionics + 20,000 BTU under-chassis split A/C on Grand Design Lineage VT, 460Ah (~5.9 kWh) self-heating Eco-Ion on Pleasure-Way Ontour 2.2, 400Ah (~5.1 kWh) on Thor Palladium, or optional 48V / Li3 640Ah (~8.2 kWh) packages on Entegra Expanse 21T and Coachmen Beyond—or a 4-sleeper AWD pop-top (Lineage VT LVT1-POP) without stepping into a $225k+ diesel Sprinter"
       ]
     },
     {
@@ -163,11 +163,11 @@ export const article_bestTransitBasedClassBVans: PostContent = {
       "faqs": [
         {
           "question": "Which Class B vans are built on the Ford Transit AWD chassis?",
-          "answer": "Our five manufacturer-verified Ford Transit AWD Class B models are the Thor Palladium (19' 8\", $189,560+), Pleasure-Way Ontour 2.2 (21' 10\", $207,995+), Grand Design Lineage Series VT (22' 5\", $208,813+), Entegra Coach Expanse (22' 0\", ~$213,713 dealer baseline), and Coachmen Beyond (22' 2\", ~$215,000 dealer baseline). Listed factory models include the Thor Talavera and 2027 Forest River Lucent, plus custom builders Sportsmobile, VanDOit, ModVans, Outside Van, and Benchmark Vehicles."
+          "answer": "Our five manufacturer-verified Ford Transit AWD Class B models are the Thor Palladium (19' 8\", $189,560+), Pleasure-Way Ontour 2.2 (21' 10\", $207,995+), Grand Design Lineage Series VT (20' 11\", $208,813+), Entegra Coach Expanse (22' 0\", ~$213,713 dealer baseline), and Coachmen Beyond (22' 2\", ~$215,000 dealer baseline). Listed factory models include the Thor Talavera and 2027 Forest River Lucent, plus custom builders Sportsmobile, VanDOit, ModVans, Outside Van, and Benchmark Vehicles."
         },
         {
           "question": "Which is the best Transit-based Class B van?",
-          "answer": "It splits cleanly by mission: pick the Thor Palladium for the shortest 19' 8\" parking footprint and lowest factory MSRP ($189,560); Pleasure-Way Ontour 2.2 ($207,995) for build finish, 600Ah standard lithium, and a 5-year house warranty; Grand Design Lineage Series VT ($208,813) for 8.6 kWh 48V Lithionics power and the only verified 4-sleeper Transit pop-top option (LVT1-POP); Entegra Expanse for the 21T twin-bed 48V all-electric layout; or Coachmen Beyond for three floor plans (22C, 22D, 22RB) and optional 13.8 kWh Li3 lithium."
+          "answer": "It splits cleanly by mission: pick the Thor Palladium for the shortest 19' 8\" parking footprint, 400Ah (~5.1 kWh) standard lithium, and lowest factory MSRP ($189,560); Pleasure-Way Ontour 2.2 ($207,995) for handcrafted cabinetry, 460Ah (~5.9 kWh) self-heating Eco-Ion lithium, and a 5-year / 60,000-mile coach warranty; Grand Design Lineage Series VT ($208,813) for 8.4 kWh 51V Lithionics power, 34 gallons of fresh water, 20,000 BTU under-chassis split A/C, and the only verified 4-sleeper Transit pop-top option (LVT1-POP); Entegra Expanse for balanced 26/26/16-gallon tanks and the optional 21T 48V smart lithium package; or Coachmen Beyond for three floor plans (22C, 22D, 22RB) and optional Li3 640Ah (~8.2 kWh) Lithionics power."
         },
         {
           "question": "How much does a Transit-based Class B van cost?",

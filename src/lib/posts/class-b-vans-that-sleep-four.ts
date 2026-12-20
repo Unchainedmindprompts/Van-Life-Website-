@@ -299,20 +299,20 @@ export const article_classBVansThatSleepFour: PostContent = {
       "items": [
         "Your group is two adults and two smaller children, which is exactly the group the Solis pop-top loft and the Remote Vans swing-seat bed are built around",
         "You accept a pop-top loft as the second bed and the climbing, weather and headroom limits that come with one",
-        "You order the option that creates the rating, such as the Sky Bunk on a Tellaro 20L or 20U, and confirm it is fitted on the specific van you buy"
+        "You order the option that creates the rating—such as the Sky Bunk on a Thor Tellaro 20L or 20U, or the LVT1-POP pop-top on a Grand Design Lineage Series VT—and confirm it is fitted on the specific van you buy"
       ]
     },
     {
       "type": "h2",
       "heading": "Start with the rating, then check the bed",
-      "text": "Settle the sleeping question with the manufacturer's rating first, then look at what the second bed actually is. If you need four as a standard configuration, your factory short list is the Solis and the Remote Vans line. If you are open to an ordered option, the Tellaro 20L and 20U with the Sky Bunk join it. Everything else in the verified pool is a two sleeper, or a two to three in the MODE, however a listing describes it. Run your short list through the [comparison tool](/compare), take the [match quiz](/find-my-van) to check sleeping capacity against the rest of your priorities, browse the [full market index](/market) for the wider field, and read our [cassette toilet guide](/blog/class-b-vans-with-cassette-toilets) next, because bathroom type is the other decision that four people sharing a van feel every day."
+      "text": "Settle the sleeping question with the manufacturer's rating first, then look at what the second bed actually is. If you need four as a standard configuration, your factory short list is the [Winnebago Solis](/models/winnebago-solis) and the four [Remote Vans](/models/remote-vans-friday) models. If you are open to a factory-ordered pop-top option, both the [Grand Design Lineage Series VT](/models/grand-design-lineage-vt) (with the optional LVT1-POP pop-top on Ford Transit 350HD AWD) and the [Thor Tellaro](/models/thor-tellaro) 20L and 20U (with the optional Sky Bunk on Ram ProMaster FWD) join that short list. Everything else in the 19-model verified Class B pool is rated at two—or two to three in the [Storyteller Overland MODE](/models/storyteller-overland-mode)—however a dealer listing describes it. Run your short list through the [comparison tool](/compare), take the [match quiz](/find-my-van) to check sleeping capacity against the rest of your priorities, browse the [full market index](/market) for the wider field, and read our [cassette toilet guide](/blog/class-b-vans-with-cassette-toilets) next, because bathroom type is the other decision that four people sharing a van feel every day."
     },
     {
       "type": "faq-group",
       "faqs": [
         {
           "question": "Which Class B vans sleep four?",
-          "answer": "Among the vans we track with verified figures, the Winnebago Solis 59P and 59PX are rated at four by Winnebago as a standard configuration, with two in the rear bed and two in the pop-top loft. The Remote Vans Friday, Aegis, Oasis and T-45 are rated at two to four by Remote Vans, using a queen bed plus a Vanhalla swing-seat bed. The Thor Tellaro 20L and 20U sleep four only with the optional Sky Bunk pop-top. Every other model in the verified pool is rated at two, except the Storyteller Overland MODE at two to three."
+          "answer": "Across our 19 verified Class B models, the Winnebago Solis 59P and 59PX are rated at four by Winnebago as a standard configuration, with two in the rear bed and two in the pop-top loft. All four Remote Vans models (T-45, Friday, Oasis, and Aegis) are rated at two to four by Remote Vans, using a rear queen bed plus the Vanhalla swing-seat bed. Two additional models reach four when ordered with a factory pop-top option: the Grand Design Lineage Series VT (with the optional LVT1-POP pop-top on Ford Transit 350HD AWD) and the Thor Tellaro 20L and 20U (with the optional Sky Bunk pop-top on Ram ProMaster FWD). Every other model in our verified Class B pool is rated at two, except the Storyteller Overland MODE at two to three."
         },
         {
           "question": "Does the Winnebago Solis sleep four?",
@@ -340,7 +340,7 @@ export const article_classBVansThatSleepFour: PostContent = {
         },
         {
           "question": "Can a Class B van sleep four adults?",
-          "answer": "Not in four full-size beds. The vans rated for four get there with a second bed that is smaller than the main one: a pop-top loft on the Winnebago Solis and the optional Thor Tellaro Sky Bunk, or the Vanhalla swing-seat bed on the Remote Vans models, which Remote Vans describes as suiting two smaller children on the Friday and two smaller occupants on the Aegis. Four works best as two adults plus two smaller sleepers."
+          "answer": "Not in four full-size residential beds. The Class B vans rated for four get there with a second berth that is more compact than the primary bed: a rooftop pop-top loft on the Winnebago Solis, the Grand Design Lineage Series VT (with the optional LVT1-POP pop-top), and the Thor Tellaro 20L/20U (with the optional Sky Bunk), or the Vanhalla swing-seat bed on the four Remote Vans models, which Remote Vans describes as suiting two smaller children or smaller occupants. Sleeping four inside a steel-body Class B van works best as two adults plus two children or smaller sleepers."
         }
       ]
     }

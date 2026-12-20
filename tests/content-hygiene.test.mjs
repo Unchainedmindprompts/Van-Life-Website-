@@ -844,6 +844,15 @@ test("cross-page factual parity: zero stale 12/14/27 pool counts in posts, zero 
         `Found stale pre-expansion pool-count phrase "${match?.[0] ?? ""}" in ${rel}`
       );
     }
+
+    const staleTransitMatch = text.match(
+      /\b(?:6\.1|7\.68|8\.6|10\.08|13\.8)\s*kWh\b|22'\s*5"|\b22\s+feet\s+5\s+inches\b/i
+    );
+    assert.equal(
+      staleTransitMatch,
+      null,
+      `Found stale pre-ledger Ford Transit figure "${staleTransitMatch?.[0] ?? ""}" in ${rel}`
+    );
   }
 
   function walkPublicText(dir) {
