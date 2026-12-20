@@ -107,7 +107,7 @@ function buildVerifiedOptions(): CheckerOption[] {
       }`,
       sleepingCapacity: `${v.sleepsDisplay}`,
       dossierHref: `/models/${v.id}`,
-      dossierLabel: `Read ${v.name} Verified Dossier`,
+      dossierLabel: `View ${v.name} Specs`,
       compareHref: `/compare?vans=${v.id},${partner}`,
       questions: [
         `1. VIN & Open Recalls: Can you share the 17-character VIN so I can check NHTSA chassis and RV campaigns before scheduling an inspection?`,
@@ -180,7 +180,7 @@ function buildVerifiedOptions(): CheckerOption[] {
       waterAndToilet:
         "Custom per-client fresh/gray tanks & portable, cassette, or wet-bath layout",
       lengthAndHeight:
-        "24 ft 2 in (290\") measured on author's 170 EXT · Verify Penthouse pop-top & A/C height (12-ft RV door benchmark)",
+        "24 ft 2 in (290\") on Sprinter 170 EXT · Verify Penthouse pop-top & A/C height (12-ft RV door benchmark)",
       winterHardware:
         "Per-client insulation & diesel/LP heating — verify tank placement (inside cabin vs. underbody)",
       sleepingCapacity:
@@ -295,9 +295,7 @@ export default function MarketplaceSpecChecker() {
     }
   }
 
-  const sanityCheckCtaLabel = `Get a Free Price & Spec Check on This ${
-    parsedAsking ? `$${parsedAsking.toLocaleString("en-US")} ` : ""
-  }${current.shortName} ↓`;
+  const sanityCheckCtaLabel = `Looking for This ${current.shortName}? ↓`;
 
   const specTiles: {
     icon: SpecIconKind;
@@ -346,17 +344,16 @@ export default function MarketplaceSpecChecker() {
           <div className="inline-flex items-center gap-3 mb-3">
             <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
             <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-              Tactical Inspection Cockpit · Free Buyer Audit
+              Instant Factory Price &amp; Spec Lookup
             </p>
           </div>
           <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-ink leading-[0.96] mb-3">
-            Spotted A Van On Facebook Marketplace? Pull The Real Factory Specs.
+            Looking At A Van Listing? Pull Its Real Factory Specs &amp; MSRP.
           </h2>
           <p className="text-ink-muted text-sm md:text-base leading-relaxed">
-            Facebook Marketplace forces camper vans into passenger-car
-            dropdowns—hiding lithium kWh, fresh/gray tank splits, roof height,
-            and winter plumbing. Pick the model and enter the seller&apos;s
-            asking price to benchmark it live.
+            Pick any model below and enter an optional asking price to see how
+            it compares to factory MSRP—along with the real battery capacity,
+            tank sizes, roof height, and winter setup.
           </p>
         </div>
 
@@ -368,7 +365,7 @@ export default function MarketplaceSpecChecker() {
             <div className="p-6 md:p-7 grid grid-cols-1 md:grid-cols-12 gap-5">
               <label className="md:col-span-7 block">
                 <span className="block font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne mb-2">
-                  01 // Select Rig Baseline
+                  1. Choose a Van Model
                 </span>
                 <select
                   value={selectedId}
@@ -400,7 +397,7 @@ export default function MarketplaceSpecChecker() {
 
               <label className="md:col-span-5 block">
                 <span className="block font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne mb-2">
-                  02 // Seller&apos;s Asking Price (Optional)
+                  2. Asking Price (Optional)
                 </span>
                 <input
                   type="text"
@@ -525,10 +522,10 @@ export default function MarketplaceSpecChecker() {
               </div>
             </div>
 
-            {/* 6 Critical Specs Facebook Leaves Blank */}
+            {/* 6 Key Factory Specs */}
             <div className="mb-6">
               <h3 className="font-mono font-semibold text-xs tracking-[0.2em] uppercase text-ink-muted mb-3">
-                The 6 Critical Specs Facebook Marketplace Leaves Blank
+                Key Factory Specs to Check Before You Buy
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {specTiles.map((tile) => (
@@ -556,10 +553,10 @@ export default function MarketplaceSpecChecker() {
               <div className="p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="text-xs text-chalk/80">
                   <span className="font-mono font-bold uppercase tracking-wider text-champagne">
-                    Messenger Inspection Script Ready
+                    5 Smart Questions to Ask the Seller
                   </span>{" "}
-                  — Tailored to {current.shortName}&apos;s battery, floor-plan,
-                  and recall checkpoints.
+                  — Tailored to {current.shortName}&apos;s battery, floor plan,
+                  and service checkpoints.
                 </div>
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                   <button

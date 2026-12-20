@@ -685,9 +685,9 @@ export default async function CompareMatchupPage({
             comparedModels={[leftName, rightName]}
             sourceRoute={`/compare/${slug}`}
             defaultExpanded={false}
-            eyebrow="Free Price & Spec Check · Zero Dealer Spam"
-            headline={`Cross-Shopping ${analysis.matchup.shortLabel}? Check Real Pricing & Availability.`}
-            subheadline="Check available inventory and open build slots—or send us a dealer quote or used listing for a free, independent check on street pricing, battery capacity, and payload. Never shared with dealer call lists."
+            eyebrow="In-Stock Vans & Builder Connections"
+            headline={`Interested in ${analysis.matchup.shortLabel}? Check Regional Availability.`}
+            subheadline="Tell us which model you're leaning toward and where you're located—we'll help connect you when a matching van or build spot is available."
           />
 
           <div>

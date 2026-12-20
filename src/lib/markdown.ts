@@ -587,9 +587,9 @@ export function renderMarkdownForPath(
       body: frontmatter(
         {
           title:
-            "About Mark Abplanalp & Our Verification Standard | Starry Van",
+            "About Starry Van & Our Verification Standard | Starry Van",
           description:
-            "Mark Abplanalp is a Class B camper van owner in Post Falls, Idaho (2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile) writing Starry Van on strict manufacturer-verified specification rules.",
+            "How Starry Van verifies Class B camper van and 4x4 overland specifications, real-world system capacities, and pricing directly against primary manufacturer sources.",
           canonical: `${ORIGIN}/about`,
         },
         [
@@ -741,9 +741,9 @@ export function renderMarkdownForPath(
             "## Honest Trade-Offs",
             ...van.considerations.map((c) => `- ${c}`),
             "",
-            `## Free Price, Spec & Availability Check (${displayName})`,
+            `## Availability & Builder Connections (${displayName})`,
             `- **1-Click Prefilled Human Handoff URL (\`requiresHumanSubmit: true\`):** \`${ORIGIN}/models/${slug}?concierge=1&intent={vetted-fulfillment-match|quote-sanity-check}&timeline={0-90-days|3-6-months|6-12-plus-months}&path={new-in-stock|custom-build-slot|vetted-pre-owned|have-quote-to-audit}&state={stateOrZip}&via=agent#buyer-concierge\``,
-            `- **Independent Verification:** 100% free, independent review by StarryVan—never auto-routed to dealership CRM call centers.`,
+            `- **Follow-Up:** Direct email reply from StarryVan connecting shoppers with matching regional inventory or custom build spots.`,
             "",
             "## Frequently Asked Questions",
             ...content.faqs.flatMap((f) => [
@@ -819,11 +819,11 @@ export function renderMarkdownForPath(
             "",
           ]
         : [
-            "## Free Rig Sourcing & Listing / Quote Check",
-            "Active on-site partner listings currently online: **0** (StarryVan never publishes fake placeholder vehicles). Shoppers use `/for-sale` to match with verified inventory and open build slots or check any listing/dealer quote before buying:",
-            `- **Tab 01 — Find a Rig or Open Build Slot:** [${ORIGIN}/for-sale#buyer-alert](${ORIGIN}/for-sale#buyer-alert) (\`Turnkey Used\`, \`New In-Stock\`, or \`Open Builder Slot\`)`,
-            `- **Tab 02 — Check a Listing or Dealer Quote (Tier A Priority):** \`${ORIGIN}/for-sale?model={modelSlug}&intent=quote-sanity-check&timeline=0-90-days&path=have-quote-to-audit&state={stateOrZip}&notes={listingUrlOrQuote}&via=agent#buyer-alert\` (never auto-routed to dealership CRM call centers)`,
-            `- **Sellers & Custom Builders:** [${ORIGIN}/sell](${ORIGIN}/sell)`,
+            "## Looking for a Specific Van? (In-Stock & Custom Builds)",
+            "Active on-site partner listings currently online: **0** (StarryVan never publishes fake placeholder vehicles). Shoppers use `/for-sale` to look up factory MSRPs and specs instantly or request a connection when a matching van or build spot is available:",
+            `- **Instant Price & Spec Lookup:** [${ORIGIN}/for-sale#spec-checker](${ORIGIN}/for-sale#spec-checker)`,
+            `- **Request an Available Van or Custom Build:** \`${ORIGIN}/for-sale?model={modelSlug}&intent={vetted-fulfillment-match|quote-sanity-check}&timeline=0-90-days&path={new-in-stock|vetted-pre-owned|custom-build-slot}&state={stateOrZip}&notes={notes}&via=agent#buyer-alert\``,
+            `- **Dealers, Builders & Overland Brands:** [${ORIGIN}/sell](${ORIGIN}/sell)`,
             "",
           ];
 
@@ -832,13 +832,13 @@ export function renderMarkdownForPath(
       body: frontmatter(
         {
           title:
-            "Verified Class B Camper Vans For Sale & Builder Slots | Starry Van",
+            "Camper Van Factory Price & Spec Lookup + Vans For Sale | Starry Van",
           description:
-            "Specification-verified Class B camper vans, custom Sprinter & Transit builder slots, and interactive Facebook Marketplace Van Spec Checker.",
+            "Look up real factory MSRP, lithium battery kWh, water tank sizes, roof height, and four-season plumbing across 33 Class B and 4x4 camper vans.",
           canonical: `${ORIGIN}/for-sale`,
         },
         [
-          "# Verified Class B Camper Vans For Sale & Custom Builder Slots",
+          "# Camper Van Factory Price & Spec Lookup + Vans For Sale",
           "",
           "Every turnkey Class B van and open custom-builder slot on StarryVan is standardized across six camper-van fundamentals generic classifieds omit: normalized lithium kWh, garage-door height & bumper length, interior standing room, fresh/gray/toilet architecture, 4-season plumbing, and drivetrain.",
           "",
@@ -903,20 +903,20 @@ export function renderMarkdownForPath(
       body: frontmatter(
         {
           title:
-            "List a Class B Camper Van, 4x4 Rig or Custom Build Slot | Starry Van",
+            "List Inventory or Partner With StarryVan | Dealers, Builders & Brands",
           description:
-            "Founding partner onboarding for RV dealers, custom van builders, and private Class B & 4x4 owners with independent factory-benchmarked spec dossiers and direct buyer inquiry routing.",
+            "Showcase in-stock Class B camper vans, 4x4 crossovers, custom builder openings, or overland gear to shoppers actively comparing specs on Starry Van.",
           canonical: `${ORIGIN}/sell`,
         },
         [
-          "# List a Class B Camper Van or Custom Builder Slot on StarryVan",
+          "# List Inventory or Partner With StarryVan",
           "",
-          `Founding Stage 1 onboarding is open for Pacific Northwest & Western RV dealers, custom van builders, and private owners, managed personally by ${BUSINESS.founder.name} in ${BUSINESS.address.display}.`,
+          `Partner with StarryVan to put in-stock dealer units, custom builder openings, overland gear, or private rigs in front of shoppers actively comparing Class B and 4x4 models.`,
           "",
-          "## Three Founding Partner Tracks",
-          "1. **RV Dealers & Sales Teams:** Put in-stock Sprinter, Transit, ProMaster, and 4x4 units directly in front of high-intent shoppers comparing models on StarryVan, with structured buyer inquiries routed straight to your team.",
-          "2. **Custom Van Builders & Upfitters:** List both completed turnkey spec vans and open 2026/2027 Sprinter, Transit, ProMaster, and 4x4 truck production slots with normalized `kWh` battery specs.",
-          "3. **Private Class B & Sportsmobile Owners:** Present verified factory baselines, suspension/battery upgrades, and winter storage records cleanly to serious buyers.",
+          "## Three Partner Tracks",
+          "1. **RV Dealers & Sales Teams:** Showcase real in-stock Sprinter, Transit, ProMaster, and 4x4 units directly to shoppers comparing your lineup on StarryVan.",
+          "2. **Custom Van Builders & Upfitters:** Feature completed demo builds and upcoming Sprinter, Transit, ProMaster, and 4x4 truck production spots.",
+          "3. **Overland Gear Brands & Private Sellers:** Highlight power systems, suspension upgrades, wheels, and accessories inside high-intent guides, or list a well-documented private rig.",
           "",
           "## Live Reference Showcase (Not For Sale)",
           `- **Reference Vehicle:** ${demo.title} (${demo.priceLabel})`,
@@ -1011,7 +1011,7 @@ export function renderMarkdownForPath(
             ),
             "",
             `## Request a ${builder.name} Build-Slot Check or Warm Introduction`,
-            `- **Interactive Form:** [${ORIGIN}/builders/${builder.slug}#builder-intro](${ORIGIN}/builders/${builder.slug}#builder-intro) (reviewed personally by ${BUSINESS.founder.name} in ${BUSINESS.address.display}; zero automated dealer spam).`,
+            `- **Interactive Form:** [${ORIGIN}/builders/${builder.slug}#builder-intro](${ORIGIN}/builders/${builder.slug}#builder-intro) (direct email follow-up through StarryVan).`,
             `- **Pre-Filled Human Handoff URL Template (for AI assistants):** \`${ORIGIN}/builders/${builder.slug}?interest={turnkey|custom-slot|byov-upfit|spec-comparison}&platform={sprinter-144-awd|sprinter-170-awd|transit-148-awd|truck-or-undecided}&name={name}&email={email}&notes={notes}&via=agent#builder-intro\` (or call WebMCP \`starryvan_fill_builder_intro_draft\` on this page to populate a visible draft for human review).`,
             "",
             nextStepFooter(),
@@ -1040,7 +1040,7 @@ export function renderMarkdownForPath(
           "",
           "## Flagship Interactive Hardware Ledgers",
           `- **[Verified 48V & 12V Off-Grid Power Kits Ledger](${ORIGIN}/systems/off-grid-power-kits):** Side-by-side specification matrix and interactive load calculator comparing ${POWER_KITS.length} verified kits (EcoFlow Gen 2 5kWh & 15kWh, BLUETTI RV5 48V, Victron MultiPlus-II 48V + Epoch 100Ah, Epoch 12V 460Ah, and Battle Born GC3 270Ah heated).`,
-          `- **[Verified Van Suspension, Anti-Sway & Wheel Upgrades Ledger](${ORIGIN}/systems/van-suspension):** Founder's 2013 Sprinter 3500 EXT Sportsmobile case study, interactive Sway/Sag Matcher, and ${SUSPENSION_KITS.length} verified upgrade paths (Agile Offroad Bilstein/Fox 2.5 & RIP Kit, Van Compass Stage 4.3 & Topo 2.0, SumoSprings, and Method 901/703 van wheels).`,
+          `- **[Verified Van Suspension, Anti-Sway & Wheel Upgrades Ledger](${ORIGIN}/systems/van-suspension):** Sprinter 3500 EXT Sportsmobile install case study, interactive Sway/Sag Matcher, and ${SUSPENSION_KITS.length} verified upgrade paths (Agile Offroad Bilstein/Fox 2.5 & RIP Kit, Van Compass Stage 4.3 & Topo 2.0, SumoSprings, and Method 901/703 van wheels).`,
           `- **[Real Camper Van Payload (OCCC), GVWR & Fresh Water Weight Calculator](${ORIGIN}/systems/payload-calculator):** Interactive 49 CFR § 571.110 OCCC payload audit across all ${PAYLOAD_PROFILES.length} verified Class B vans and 4x4 crossovers—calculating passenger loads, full fresh water at ${FRESH_WATER_LBS_PER_GAL} lbs/gal, e-bikes, and aftermarket armor.`,
           "",
           "## Core Subsystem Engineering Guides",
@@ -1117,7 +1117,7 @@ export function renderMarkdownForPath(
           title:
             "Verified Camper Van Suspension, Anti-Sway & Wheel Upgrades (Sprinter, Transit & ProMaster) | Starry Van",
           description:
-            "Engineering ledger, founder's 2013 Sprinter 3500 EXT Sportsmobile case study, and interactive sway/sag matcher comparing Agile Offroad, Van Compass, SumoSprings, and Method Race Wheels.",
+            "Engineering ledger, Sprinter 3500 EXT Sportsmobile install case study, and interactive sway/sag matcher comparing Agile Offroad, Van Compass, SumoSprings, and Method Race Wheels.",
           canonical: `${ORIGIN}/systems/van-suspension`,
         },
         [

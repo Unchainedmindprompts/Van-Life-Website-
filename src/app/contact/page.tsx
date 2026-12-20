@@ -15,7 +15,7 @@ const PAGE_TITLE = "Contact Mark Abplanalp | Starry Van";
 const PAGE_DESCRIPTION =
   "Contact Starry Van founder Mark Abplanalp in Post Falls, Idaho with Class B camper van buying questions, model comparison requests, or manufacturer specification updates.";
 const HERO_ALT =
-  "2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile parked along a canyon rock wall with the sliding cabin door open";
+  "Mercedes-Benz Sprinter 170 EXT Sportsmobile parked along a canyon rock wall with the sliding cabin door open";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -67,7 +67,7 @@ export default function ContactPage() {
           breadcrumbLabel="Contact"
           eyebrow="Get in Touch"
           title="Questions, spec updates, or comparison requests."
-          subtitle={`Direct human follow-up from ${BUSINESS.founder.name} in ${BUSINESS.address.display}—zero automated call centers and zero lead-broker resale.`}
+          subtitle={`Direct reply from ${BUSINESS.founder.name} in ${BUSINESS.address.display}—whether you have a van question, a spec update, or an advertising/partner inquiry.`}
           imageSrc="/IMG_2448.jpeg"
           imageAlt={HERO_ALT}
           objectPosition="center 56%"

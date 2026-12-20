@@ -21,7 +21,7 @@
   },
   "agent_interaction": {
     "autonomous_submission": false,
-    "reason": "Starry Van keeps a human in the loop on custom builder introductions, Used Van Alerts, and buyer inquiries—never auto-enrolling buyers in dealer spam lists. Assistants should generate a 1-click pre-filled human handoff URL, populate a visible WebMCP form draft for human review, or submit only with explicit user authorization.",
+    "reason": "Starry Van keeps a human in the loop on custom builder introductions, Used Van Alerts, and buyer inquiries. Assistants should generate a 1-click pre-filled human handoff URL, populate a visible WebMCP form draft for human review, or submit only with explicit user authorization.",
     "human_handoff_urls": {
       "requires_human_submit": true,
       "buyer_concierge_dossier": {
@@ -37,7 +37,7 @@
         ],
         "required_before_submit": ["name", "email", "state", "timeline"],
         "cost": "free",
-        "result": "Populates a 100% free StarryVan Price, Spec & Availability Check draft for human confirmation—reviewed directly by StarryVan within 1–2 business days for independent dealer quote/payload checks or available stock & open build-slot matching (never auto-routed to dealership CRM call centers)."
+        "result": "Populates a StarryVan Availability & Builder Inquiry draft for human confirmation—reviewed directly by StarryVan within 1–2 business days to connect buyers with available inventory or custom build openings."
       },
       "builder_intro": {
         "url_template": "https://starryvan.com/builders/{builderSlug}?interest={interest}&platform={platform}&name={name}&email={email}&notes={notes}&via=agent#builder-intro",
@@ -109,8 +109,8 @@
   },
   "capabilities": [
     {
-      "name": "Free Price, Spec & Availability Check",
-      "description": "100% free, dealer-independent price, spec, and availability check across all 33 verified model dossiers (/models/[slug]#buyer-concierge), /compare, /compare/[matchup], /blog/[slug], /4x4-class-c-rvs, /find-my-van, and /for-sale#buyer-alert. StarryVan checks dealer quotes, real street-price bands, OCCC wet-weight payload margins, and regional build-slot/inventory availability—with zero auto-routing into dealership CRM call centers.",
+      "name": "Van Availability & Builder Connections",
+      "description": "Availability and builder connection inquiries across all 33 verified models (/models/[slug]#buyer-concierge), /compare, /compare/[matchup], /blog/[slug], /4x4-class-c-rvs, /find-my-van, and /for-sale#buyer-alert—connecting buyers with regional inventory and custom build spots alongside instant factory MSRP and spec lookups.",
       "url": "https://starryvan.com/for-sale#buyer-alert",
       "type": "concierge",
       "cost": "free"

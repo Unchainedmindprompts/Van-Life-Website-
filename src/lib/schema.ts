@@ -106,10 +106,10 @@ export const founderEntity: JsonLdNode = {
     name: BUSINESS.address.display,
   },
   knowsAbout: [
-    "Class B camper van ownership",
-    "2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile",
+    "Class B camper van systems and comparisons",
+    "4x4 overland crossovers and custom builders",
     "Manufacturer specification verification",
-    "Used Class B camper van inspection",
+    "Off-grid 48V lithium and van suspension upgrades",
   ],
 };
 
@@ -222,7 +222,7 @@ export function buildPageMetadata(opts: PageMetadataOptions): Metadata {
   );
   const imgAlt =
     opts.imageAlt ??
-    "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van at a coastal campsite";
+    "Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van at a coastal campsite";
 
   return {
     title: opts.title,

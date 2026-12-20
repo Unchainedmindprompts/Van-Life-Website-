@@ -513,7 +513,8 @@ export default async function BlogPostPage({
                 {post.slug === "off-grid-power-systems-class-b" && i === 0 && (
                   <PowerSystemSizer compact />
                 )}
-                {post.slug === "storyteller-overland-mode-suspension" &&
+                {/* Real-World Install Case Study */}
+          {post.slug === "storyteller-overland-mode-suspension" &&
                   i === 0 && (
                     <div className="my-10 space-y-6">
                       <section
@@ -524,7 +525,7 @@ export default async function BlogPostPage({
                         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
                           <div>
                             <p className="font-mono text-[10px] font-semibold tracking-[0.22em] uppercase text-signal-ink">
-                              First-Party Owner Proof · 2013 Sprinter 3500 EXT
+                              Real-World Install · Sprinter 3500 EXT Dually
                             </p>
                             <h2 className="font-display font-black text-2xl uppercase tracking-tight text-ink mt-1 leading-tight">
                               Before vs. After: Agile Bilstein Front Coilovers,
@@ -623,7 +624,7 @@ export default async function BlogPostPage({
             </section>
           )}
 
-          {/* Buyer Concierge Street-Price, Quote & Availability Bridge */}
+          {/* Slim Availability & Builder Connection Strip */}
           <div className="my-12">
             <BuyerConciergeCard
               comparedModels={
@@ -631,9 +632,9 @@ export default async function BlogPostPage({
               }
               sourceRoute={`/blog/${post.slug}`}
               defaultExpanded={false}
-              eyebrow="Free Price & Spec Check · Zero Dealer Spam"
-              headline="Narrowing Down a Van or Looking at a Listing? Get a Free Price & Payload Check."
-              subheadline="Check available inventory and open build slots—or send us a dealer quote or used listing for a free, independent check on street pricing, battery capacity, and payload. Never shared with dealer call lists."
+              eyebrow="In-Stock Vans & Builder Connections"
+              headline="Interested in One of These Vans? Check Regional Availability."
+              subheadline="Let us know which model you're researching and where you're located—we'll help connect you when a matching unit or build spot is available."
             />
           </div>
 

@@ -8,8 +8,8 @@ const NAVIGATE_LINKS = [
   { href: "/4x4-class-c-rvs", label: "4x4 Class C & Super C Showroom" },
   { href: "/compare", label: "Compare Class B & 4x4 Rigs" },
   { href: "/market", label: `All Rigs (${MODEL_COUNT}-Model Index)` },
-  { href: "/for-sale", label: "Market Watch & Builder Slots" },
-  { href: "/sell", label: "List a Van / Builder Slot" },
+  { href: "/for-sale", label: "Price & Spec Lookup" },
+  { href: "/sell", label: "Advertise & List a Van" },
   { href: "/systems", label: "Van Systems & Hardware" },
   { href: "/systems/payload-calculator", label: "Real OCCC Payload Calculator" },
   { href: "/systems/off-grid-power-kits", label: "48V Power Kits & A/C Sizer" },
@@ -17,7 +17,7 @@ const NAVIGATE_LINKS = [
   { href: "/builders", label: "PNW Custom Builders (ID/WA/OR)" },
   { href: "/find-my-van", label: "Find My Van Quiz" },
   { href: "/blog", label: "Guides & Reviews" },
-  { href: "/about", label: "About Mark & Verification" },
+  { href: "/about", label: "About & Editorial Rules" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy Policy" },
 ] as const;
@@ -52,10 +52,9 @@ export default function Footer() {
               </div>
             </Link>
             <p className="text-chalk/75 text-sm leading-relaxed mb-4 max-w-md">
-              Independent Class B camper van and compact 4x4 expedition guidance
-              built on manufacturer-verified specifications—written by{" "}
-              {BUSINESS.founder.name} in {BUSINESS.address.display} from real
-              ownership of a {BUSINESS.founder.vanOwned}.
+              Independent Class B camper van and compact 4x4 overland guide
+              built on manufacturer-verified specifications, side-by-side
+              comparisons, and straightforward buying &amp; upgrade advice.
             </p>
             <p className="text-xs text-chalk/60">
               Questions or spec updates?{" "}

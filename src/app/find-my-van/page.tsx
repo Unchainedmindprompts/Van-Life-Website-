@@ -19,7 +19,7 @@ const CROSSOVER_COUNT = vans.filter(
 const PAGE_TITLE = `Find My Van | ${steps.length}-Question Class B & 4x4 Crossover Match Quiz | Starry Van`;
 const PAGE_DESCRIPTION = `Answer eleven plain-English questions about your roads, Sprinter vs. Ford/Ram dealership preference, Gas vs. Diesel driving habits, sleeping berths, pets & furry friends, winter camping, and budget ceiling to get matched across ${vans.length} manufacturer-verified Class B camper vans and 4x4 crossovers & expedition trucks.`;
 const HERO_ALT =
-  "Front fender and all-terrain tire of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile reflecting a golden pine-ridge twilight horizon";
+  "Front fender and all-terrain tire of a Mercedes-Benz Sprinter 170 EXT Sportsmobile reflecting a golden pine-ridge twilight horizon";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,

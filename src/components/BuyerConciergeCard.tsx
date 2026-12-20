@@ -17,7 +17,6 @@ import {
   formatBuyerDossierMessage,
   isPhoneEligibleForConcierge,
   PURCHASE_PATH_LABELS,
-  PURCHASE_PATH_SHORT_LABELS,
   scoreBuyerReadinessTier,
   type BuyingTimeline,
   type ConciergeIntent,
@@ -56,11 +55,10 @@ const TIMELINE_OPTIONS: BuyingTimeline[] = [
   "6-12-plus-months",
 ];
 
-const PATH_OPTIONS: PurchasePath[] = [
-  "new-in-stock",
-  "custom-build-slot",
-  "vetted-pre-owned",
-  "have-quote-to-audit",
+const PATH_OPTIONS: { id: PurchasePath; label: string }[] = [
+  { id: "new-in-stock", label: "New" },
+  { id: "vetted-pre-owned", label: "Used" },
+  { id: "custom-build-slot", label: "Custom Build" },
 ];
 
 export interface BuyerConciergeCardProps {
@@ -84,11 +82,11 @@ export default function BuyerConciergeCard({
   streetBandLabel,
   selectedAddOnLabels = [],
   sourceRoute,
-  defaultExpanded = true,
+  defaultExpanded = false,
   defaultIntent = "vetted-fulfillment-match",
-  eyebrow = "Free Price & Spec Check · Zero Dealer Spam",
-  headline = "Shopping This Rig? Check Real Pricing & Availability.",
-  subheadline = "Check available inventory and open build slots—or send us a dealer quote or used listing for a free, independent check on street pricing, battery capacity, and payload. Never shared with dealer call lists.",
+  eyebrow = "In-Stock Vans & Builder Connections",
+  headline = "Interested in This Rig? Check Availability.",
+  subheadline = "Tell us where you're located and whether you're looking for new, used, or a custom build. When a matching rig or build spot is available through a dealer or builder partner, we'll connect you.",
 }: BuyerConciergeCardProps) {
   const urlSearch = useUrlSearch();
   const urlHash = useUrlHash();
@@ -151,8 +149,6 @@ export default function BuyerConciergeCard({
   const [botcheck, setBotcheck] = useState("");
   const { status, errorMessage, reset, fail, submit } =
     useStarryInquirySubmit();
-  const [submittedDossier, setSubmittedDossier] = useState("");
-  const [receiptCopied, setReceiptCopied] = useState(false);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -160,7 +156,7 @@ export default function BuyerConciergeCard({
     return registerWebMcpTools([
       {
         name: "starryvan_fill_buyer_concierge_draft",
-        description: `Populate the visible StarryVan Price, Spec & Availability Check draft (${targetModels.join(" vs. ")}) for human review without submitting. 100% free; never shared with dealer call lists.`,
+        description: `Populate the visible StarryVan Availability & Pricing inquiry draft (${targetModels.join(" vs. ")}) for human review without submitting.`,
         annotations: {
           readOnlyHint: false,
           destructiveHint: false,
@@ -291,17 +287,6 @@ export default function BuyerConciergeCard({
     }
   }
 
-  async function handleCopyReceipt() {
-    if (!submittedDossier) return;
-    try {
-      await navigator.clipboard.writeText(submittedDossier);
-      setReceiptCopied(true);
-      setTimeout(() => setReceiptCopied(false), 2600);
-    } catch {
-      // Ignore clipboard permission blocks
-    }
-  }
-
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
 
@@ -329,7 +314,7 @@ export default function BuyerConciergeCard({
       via: viaChannel,
     });
 
-    const delivered = await submit({
+    await submit({
       inquiry: {
         name,
         email,
@@ -338,10 +323,10 @@ export default function BuyerConciergeCard({
         website: botcheck,
         via: viaChannel,
       },
-      web3Subject: `StarryVan Price & Availability Check [${readinessTier}]: ${targetModels[0]}`,
+      web3Subject: `StarryVan Availability Request: ${targetModels[0]}`,
       web3Fields: {
         topic: "buyer-concierge",
-        inquiry_type: "StarryVan Price, Spec & Availability Check",
+        inquiry_type: "StarryVan Availability & Builder Inquiry",
         readiness_tier: readinessTier,
         concierge_intent: CONCIERGE_INTENT_LABELS[intent],
         buying_window: BUYING_TIMELINE_LABELS[timeline],
@@ -366,10 +351,6 @@ export default function BuyerConciergeCard({
         message: dossierText,
       },
     });
-
-    if (delivered) {
-      setSubmittedDossier(dossierText);
-    }
   }
 
   const fieldCls =
@@ -380,18 +361,18 @@ export default function BuyerConciergeCard({
       <div
         id="buyer-concierge"
         ref={containerRef}
-        className="scroll-mt-24 pt-5 mt-6 border-t border-white/14 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+        className="scroll-mt-24 bg-basalt text-chalk border border-white/15 rounded-sm p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-md"
       >
         <div>
-          <p className="font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-alpine-bright mb-1">
-            Free Price &amp; Spec Check &middot; Zero Dealer Spam
+          <p className="font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne mb-1">
+            {eyebrow}
           </p>
           <p className="text-xs sm:text-sm text-chalk/85 leading-relaxed">
-            <strong className="text-champagne font-display uppercase tracking-wide mr-1.5">
-              Comparing numbers on {targetModels[0]}?
+            <strong className="text-chalk font-display uppercase tracking-wide mr-1.5">
+              Interested in {targetModels[0]}?
             </strong>
-            Check available inventory and build slots, or send us a quote for an
-            independent price and payload check.
+            Ask about regional availability, custom build timing, or current
+            options.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5 shrink-0">
@@ -401,19 +382,9 @@ export default function BuyerConciergeCard({
               handleSelectIntent("vetted-fulfillment-match");
               setManualExpanded(true);
             }}
-            className="px-4 py-3 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-champagne/45 text-champagne rounded-sm transition-colors cursor-pointer"
-          >
-            Check Stock &amp; Build Slots
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              handleSelectIntent("quote-sanity-check");
-              setManualExpanded(true);
-            }}
             className="px-5 py-3 text-xs font-display font-bold tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
           >
-            Check a Quote &rarr;
+            Check Availability &rarr;
           </button>
         </div>
       </div>
@@ -428,10 +399,9 @@ export default function BuyerConciergeCard({
     >
       <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
       <div className="p-6 sm:p-8">
-        {/* Header & Collapse Option (when embedded in Cockpit) */}
         <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
           <div className="max-w-3xl">
-            <p className="font-mono text-[10px] font-bold tracking-[0.22em] uppercase text-alpine-bright mb-1.5">
+            <p className="font-mono text-[10px] font-bold tracking-[0.22em] uppercase text-champagne mb-1.5">
               {eyebrow}
             </p>
             <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-chalk leading-tight mb-2">
@@ -441,22 +411,22 @@ export default function BuyerConciergeCard({
               {subheadline}
             </p>
           </div>
-          {!defaultExpanded && status !== "sent" && (
+          {status !== "sent" && (
             <button
               type="button"
               onClick={() => setManualExpanded(false)}
               className="font-mono text-[11px] uppercase tracking-wider text-chalk/60 hover:text-champagne cursor-pointer"
             >
-              Minimize &times;
+              Close &times;
             </button>
           )}
         </div>
 
-        {/* Pre-Attached Context Chips */}
-        <div className="bg-basalt-deep border border-white/12 rounded-xs p-3.5 mb-6">
+        {/* Selected Models Context */}
+        <div className="bg-basalt-deep border border-white/12 rounded-xs p-3.5 mb-5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-champagne mr-1">
-              Attached to Your Dossier:
+              Selected Rig:
             </span>
             {targetModels.map((m) => (
               <span
@@ -468,7 +438,7 @@ export default function BuyerConciergeCard({
             ))}
             {streetBandLabel && (
               <span className="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-xs bg-alpine/25 border border-alpine-bright/50 text-alpine-bright">
-                Est. Band: {streetBandLabel}
+                Est. Range: {streetBandLabel}
               </span>
             )}
             {selectedAddOnLabels.map((addon) => (
@@ -479,63 +449,29 @@ export default function BuyerConciergeCard({
                 + {addon}
               </span>
             ))}
-            {garageProfileChips.map((chip) => (
-              <span
-                key={chip}
-                className="font-mono text-[11px] px-2.5 py-0.5 rounded-xs bg-basalt border border-white/20 text-chalk/85"
-              >
-                Garage: {chip}
-              </span>
-            ))}
           </div>
         </div>
 
         {status === "sent" ? (
-          <div className="bg-basalt-deep border border-alpine-bright/50 rounded-sm p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="font-mono font-bold text-xs tracking-[0.2em] uppercase text-alpine-bright mb-1">
-                  Request Logged &middot; {readinessTier} ✓
-                </p>
-                <h4 className="font-display font-extrabold uppercase text-2xl text-chalk">
-                  Request Received &mdash; Sent Directly to StarryVan
-                </h4>
-              </div>
-              <button
-                type="button"
-                onClick={handleCopyReceipt}
-                className="px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider bg-alpine hover:bg-alpine/85 border border-alpine-bright text-chalk rounded-xs transition-colors cursor-pointer"
-              >
-                {receiptCopied
-                  ? "Dossier Receipt Copied ✓"
-                  : "Copy My Buyer Dossier Receipt"}
-              </button>
-            </div>
+          <div className="bg-basalt-deep border border-alpine-bright/50 rounded-sm p-6 space-y-3">
+            <h4 className="font-display font-extrabold uppercase text-2xl text-chalk">
+              Request Sent ✓
+            </h4>
             <p className="text-sm text-chalk/85 leading-relaxed">
-              We never auto-route your contact info to dealership CRM call
-              lists. Our team reviews every request directly and will reply to{" "}
+              Thanks, {name.trim()}. We received your inquiry and will reply to{" "}
               <strong className="text-champagne">{email.trim()}</strong> within
-              1&ndash;2 business days with independent street-price, payload, or
-              availability feedback.
+              1&ndash;2 business days.
             </p>
-            <details className="bg-basalt border border-white/12 rounded-xs p-3.5">
-              <summary className="cursor-pointer font-mono text-xs font-semibold uppercase tracking-wider text-champagne">
-                View Request Summary Receipt
-              </summary>
-              <pre className="mt-3 font-mono text-[11px] text-chalk/80 whitespace-pre-wrap leading-relaxed overflow-x-auto">
-                {submittedDossier}
-              </pre>
-            </details>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4">
             {hasPrefillDraft && (
               <p
                 role="status"
                 className="font-mono text-xs text-champagne border-l-2 border-signal pl-3 py-0.5 leading-relaxed"
               >
-                Draft pre-filled &mdash; confirm your timeline, state, and reply
-                email below before sending.
+                Details pre-filled &mdash; confirm your contact info below
+                before sending.
               </p>
             )}
 
@@ -550,57 +486,40 @@ export default function BuyerConciergeCard({
               aria-hidden="true"
             />
 
-            {/* Two Tactile Intent Tabs */}
-            <div>
-              <span className="block font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne mb-2">
-                01 // What Would You Like Us to Check?
-              </span>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => handleSelectIntent("vetted-fulfillment-match")}
-                  aria-pressed={intent === "vetted-fulfillment-match"}
-                  className={`text-left p-4 rounded-sm border transition-all cursor-pointer ${
-                    intent === "vetted-fulfillment-match"
-                      ? "bg-signal/20 border-signal text-chalk shadow-md"
-                      : "bg-basalt-deep border-white/16 text-chalk/80 hover:border-champagne/60"
-                  }`}
-                >
-                  <span className="block font-display font-extrabold uppercase text-base sm:text-lg text-chalk mb-0.5">
-                    Check Stock &amp; Open Build Slots
-                  </span>
-                  <span className="block text-xs text-chalk/75 leading-snug">
-                    Find available regional inventory or open custom build slots
-                    without cold-calling 10 sales desks.
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleSelectIntent("quote-sanity-check")}
-                  aria-pressed={intent === "quote-sanity-check"}
-                  className={`text-left p-4 rounded-sm border transition-all cursor-pointer ${
-                    intent === "quote-sanity-check"
-                      ? "bg-signal/20 border-signal text-chalk shadow-md"
-                      : "bg-basalt-deep border-white/16 text-chalk/80 hover:border-champagne/60"
-                  }`}
-                >
-                  <span className="block font-display font-extrabold uppercase text-base sm:text-lg text-chalk mb-0.5">
-                    Check a Quote or Used Listing
-                  </span>
-                  <span className="block text-xs text-chalk/75 leading-snug">
-                    Independent check on out-the-door pricing, usable lithium
-                    kWh, OCCC payload margin, and lot red flags.
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            {/* Buying Window + Purchase Path Pills */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              <div className="lg:col-span-5">
+            {/* Condition + Timeline */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div className="lg:col-span-6">
                 <span className="block font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne mb-2">
-                  02 // Target Buying Window *
+                  New, Used, or Custom Build
+                </span>
+                <div className="grid grid-cols-3 gap-2">
+                  {PATH_OPTIONS.map((opt) => {
+                    const active = path === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => {
+                          setPathEdit(opt.id);
+                          setIntentEdit("vetted-fulfillment-match");
+                        }}
+                        aria-pressed={active}
+                        className={`px-2.5 py-2.5 rounded-xs font-mono text-xs font-bold uppercase border transition-colors cursor-pointer leading-tight ${
+                          active
+                            ? "bg-champagne text-basalt-deep border-champagne"
+                            : "bg-basalt-deep border-white/18 text-chalk/80 hover:border-champagne/60"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <span className="block font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne mb-2">
+                  Timeline
                 </span>
                 <div className="grid grid-cols-3 gap-2">
                   {TIMELINE_OPTIONS.map((opt) => {
@@ -613,42 +532,11 @@ export default function BuyerConciergeCard({
                         aria-pressed={active}
                         className={`px-2.5 py-2.5 rounded-xs font-mono text-xs font-bold uppercase border transition-colors cursor-pointer ${
                           active
-                            ? "bg-champagne text-basalt-deep border-champagne"
-                            : "bg-basalt-deep border-white/18 text-chalk/80 hover:border-champagne/60"
-                        }`}
-                      >
-                        {BUYING_TIMELINE_SHORT_LABELS[opt]}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div className="lg:col-span-7">
-                <span className="block font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne mb-2">
-                  03 // Preferred Purchase Path *
-                </span>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {PATH_OPTIONS.map((opt) => {
-                    const active = path === opt;
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => {
-                          setPathEdit(opt);
-                          if (opt === "have-quote-to-audit") {
-                            setIntentEdit("quote-sanity-check");
-                          }
-                        }}
-                        aria-pressed={active}
-                        className={`px-2.5 py-2.5 rounded-xs font-mono text-[11px] font-bold uppercase border transition-colors cursor-pointer leading-tight ${
-                          active
                             ? "bg-alpine text-chalk border-alpine-bright"
                             : "bg-basalt-deep border-white/18 text-chalk/80 hover:border-champagne/60"
                         }`}
                       >
-                        {PURCHASE_PATH_SHORT_LABELS[opt]}
+                        {BUYING_TIMELINE_SHORT_LABELS[opt]}
                       </button>
                     );
                   })}
@@ -675,7 +563,7 @@ export default function BuyerConciergeCard({
 
               <label className="block sm:col-span-5">
                 <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1.5">
-                  Reply Email (Email-First, Zero Spam) *
+                  Email *
                 </span>
                 <input
                   type="email"
@@ -690,7 +578,7 @@ export default function BuyerConciergeCard({
 
               <label className="block sm:col-span-3">
                 <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1.5">
-                  Home State or ZIP *
+                  State or ZIP *
                 </span>
                 <input
                   type="text"
@@ -704,40 +592,32 @@ export default function BuyerConciergeCard({
               </label>
             </div>
 
-            {/* Strictly Optional Phone — ONLY for 0-90 Days or Quote Check */}
             {showOptionalPhone && (
               <label className="block">
-                <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-alpine-bright mb-1.5">
-                  Phone (Optional &middot; Only if you prefer a text or call)
+                <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1.5">
+                  Phone (Optional)
                 </span>
                 <input
                   type="tel"
                   maxLength={30}
                   value={phone}
                   onChange={(e) => setPhoneEdit(e.target.value)}
-                  placeholder="Optional — leave blank for email-only reply"
+                  placeholder="Optional — leave blank if you prefer email"
                   className={fieldCls}
                 />
               </label>
             )}
 
-            {/* Notes / Quote or Listing Details */}
             <label className="block">
               <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1.5">
-                {intent === "quote-sanity-check"
-                  ? "Dealer Quote Numbers, Listing URL / VIN, or Spec Questions (Optional)"
-                  : "Must-Have Specs, Garage Door Height, Pet A/C, or Trade-In Notes (Optional)"}
+                Questions or Notes (Optional)
               </span>
               <textarea
-                rows={3}
+                rows={2}
                 maxLength={1400}
                 value={notes}
                 onChange={(e) => setNotesEdit(e.target.value)}
-                placeholder={
-                  intent === "quote-sanity-check"
-                    ? "e.g. Quoted $198k out-the-door on a 2026 unit—want to check fair street band, yellow OCCC sticker weight with 2 dogs, and doc/prep add-ons..."
-                    : "e.g. Need true 4-season heated plumbing, 10+ kWh for summer pet A/C, and a 12-ft shop door fit..."
-                }
+                placeholder="e.g. Looking for an AWD floor plan with 4-season plumbing or an upcoming custom build spot..."
                 className={fieldCls}
               />
             </label>
@@ -749,31 +629,21 @@ export default function BuyerConciergeCard({
             )}
 
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-2 border-t border-white/12">
-              <div className="space-y-1">
-                <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-xs bg-alpine/30 border border-alpine-bright/50 text-alpine-bright">
-                  Readiness Profile: {readinessTier} &middot; 100% Free
-                </span>
-                <p className="font-mono text-[11px] text-chalk/65">
-                  We never auto-route your contact info to dealership CRM call
-                  lists.{" "}
-                  <Link
-                    href="/privacy"
-                    className="underline hover:text-champagne"
-                  >
-                    Privacy Policy
-                  </Link>
-                </p>
-              </div>
+              <p className="font-mono text-[11px] text-chalk/65">
+                Direct email follow-up &middot;{" "}
+                <Link
+                  href="/privacy"
+                  className="underline hover:text-champagne"
+                >
+                  Privacy Policy
+                </Link>
+              </p>
               <button
                 type="submit"
                 disabled={status === "sending"}
                 className="px-6 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover disabled:opacity-60 text-chalk rounded-sm transition-colors shrink-0 cursor-pointer"
               >
-                {status === "sending"
-                  ? "Sending Request…"
-                  : intent === "quote-sanity-check"
-                    ? "Check This Quote →"
-                    : "Check Availability →"}
+                {status === "sending" ? "Sending…" : "Send Request →"}
               </button>
             </div>
           </form>

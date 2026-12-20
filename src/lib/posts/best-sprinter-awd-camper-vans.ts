@@ -12,7 +12,7 @@ export const article_bestSprinterAwdCamperVans: PostContent = {
   "blocks": [
     {
       "type": "callout",
-      "text": "**Firsthand Sprinter owner perspective & verification standard:** I own and maintain a **2013 Mercedes-Benz Sprinter 3500 170\" EXT Sportsmobile** (`24' 2\"` bumper-to-bumper, dual rear wheels, upgraded with [Agile Bilstein B6 front coilovers, tuned Fox 2.5 rear shocks, and Method 901 dually wheels](/systems/van-suspension)). Thirteen model years with an extended Sprinter dually teaches you two truths fast: dual rear wheels track noticeably steadier in 40-mph Wyoming crosswinds than single-rear-wheel 2500s, and a 24-foot body overhangs standard parking spaces by four feet. Every specification on the nine factory 2026–2027 models below is audited directly from manufacturer datasheets and window stickers."
+      "text": "**Sprinter 2500 vs. 3500 dually perspective & verification standard:** Driving a **Mercedes-Benz Sprinter 3500 170\" EXT Sportsmobile** (`24' 2\"` bumper-to-bumper, dual rear wheels, upgraded with [Agile Bilstein B6 front coilovers, tuned Fox 2.5 rear shocks, and Method 901 dually wheels](/systems/van-suspension)) highlights two real-world truths fast: dual rear wheels track noticeably steadier in 40-mph crosswinds than single-rear-wheel 2500s, and a 24-foot body overhangs standard parking spaces by four feet. Every specification on the nine factory 2026–2027 models below is audited directly from manufacturer datasheets and window stickers."
     },
     {
       "type": "table",

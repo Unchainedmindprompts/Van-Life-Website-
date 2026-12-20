@@ -266,7 +266,7 @@ export function formatBuyerDossierMessage(input: BuyerDossierInput): string {
   const cleanedNotes = cleanNotes(input.notes, 1400);
 
   const lines: string[] = [
-    "STARRYVAN 1-PAGE BUYER DOSSIER (100% FREE · INDEPENDENT · ZERO DEALER CRM SPAM)",
+    "STARRYVAN 1-PAGE BUYER DOSSIER (AVAILABILITY & BUILDER INQUIRY)",
     "──────────────────────────────────────────────────────────────────────────────",
     `Readiness Tier: ${tier}`,
     `Concierge Intent: ${CONCIERGE_INTENT_LABELS[resolvedIntent]}`,

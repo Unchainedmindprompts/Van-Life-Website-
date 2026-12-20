@@ -304,7 +304,7 @@ export default function BuilderInquiryForm({
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
         <p className="font-mono text-[11px] text-chalk/55">
-          Zero automated dealer spam. Reviewed directly by StarryVan.
+          Direct email follow-up · Reviewed by StarryVan.
         </p>
         <button
           type="submit"

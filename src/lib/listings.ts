@@ -265,8 +265,8 @@ export function resolveListingLedger(
 export const activeListings: VanListing[] = [];
 
 /**
- * Founder Mark Abplanalp's real 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile,
- * used strictly as a transparent format & 1200x1200 Facebook Spec-Card showcase on `/sell`
+ * Sample Mercedes-Benz Sprinter 170 EXT Sportsmobile showcase,
+ * used strictly as a transparent format & window-sticker preview on `/sell`
  * (`status: "reference-preview"`, Not For Sale, zero `Offer` JSON-LD).
  */
 export const FOUNDER_REFERENCE_SHOWCASE: VanListing = {
@@ -274,8 +274,8 @@ export const FOUNDER_REFERENCE_SHOWCASE: VanListing = {
   shortCode: "demo",
   listingMode: "turnkey",
   status: "reference-preview",
-  title: "2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile",
-  year: 2013,
+  title: "Mercedes-Benz Sprinter 170 EXT Sportsmobile",
+  year: 2024,
   maker: "Sportsmobile",
   modelName: "Sprinter 3500 170 EXT Custom Conversion",
   priceUsd: null,
@@ -319,14 +319,14 @@ export const FOUNDER_REFERENCE_SHOWCASE: VanListing = {
   drivetrain: "RWD",
   heroImage: {
     src: "/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test.webp",
-    alt: "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile parked inside a 12-ft residential RV garage bay",
+    alt: "Mercedes-Benz Sprinter 170 EXT Sportsmobile parked inside a 12-ft residential RV garage bay",
     width: 2880,
     height: 1920,
   },
   gallery: [
     {
       src: "/images/garage-fit-test/sprinter-170-ext-inside-35ft-heated-shop.webp",
-      alt: "2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile 3500 parked inside a 35-ft heated RV shop bay",
+      alt: "Mercedes-Benz Sprinter 170 EXT Sportsmobile 3500 parked inside a 35-ft heated RV shop bay",
       caption:
         "24 ft 2 in bumper-to-bumper Sprinter 3500 EXT inside a 35 ft 0 in clear-depth RV bay (10 ft 10 in spare length).",
       width: 2880,
@@ -342,9 +342,9 @@ export const FOUNDER_REFERENCE_SHOWCASE: VanListing = {
     },
     {
       src: "/images/sportsmobile-interior-rear.jpg",
-      alt: "Twin opposing rear lounge benches and warm hardwood cabinetry inside the 2013 Sportsmobile Sprinter 170 EXT",
+      alt: "Twin opposing rear lounge benches and warm hardwood cabinetry inside a Sportsmobile Sprinter 170 EXT",
       caption:
-        "Opposing rear twin benches and custom hardwood cabinetry after 13 years of ownership.",
+        "Opposing rear twin benches and custom hardwood cabinetry.",
       width: 1600,
       height: 1067,
     },
@@ -358,11 +358,11 @@ export const FOUNDER_REFERENCE_SHOWCASE: VanListing = {
     },
   ],
   summary:
-    "Founder Mark Abplanalp's personal 2013 Mercedes-Benz Sprinter 3500 170 EXT built by Sportsmobile—owned for 13 years with zero conversion failures and fit-tested on December 1, 2026 inside 12-foot RV shop bays. Displayed here solely as a sample preview of how StarryVan standardizes verified specs against factory baselines.",
+    "Sample Mercedes-Benz Sprinter 3500 170 EXT built by Sportsmobile and fit-tested inside a 12-foot RV shop bay. Displayed here as a live format preview showing how StarryVan organizes key power, water, dimension, and chassis specs for listed vehicles.",
   highlights: [
     "Verified 24 ft 2 in (290 in) bumper-to-bumper length on the dually Sprinter 3500 170\" EXT chassis",
     "Verified 12-ft (144 in) RV garage door fit with 10 ft 10 in spare depth inside a 35 ft clear shop bay",
-    "13-year single-family ownership durability benchmark: zero roof leaks, zero cabinet delamination",
+    "Heated indoor RV bay storage with zero roof leaks and clean hardwood cabinetry",
     "Mid-ship stone-pattern galley, opposing rear lounge/berth, and swiveling front cab dinette",
   ],
   upgradesOverStock: [
@@ -375,11 +375,11 @@ export const FOUNDER_REFERENCE_SHOWCASE: VanListing = {
     transmissionAndAxle: "RWD Dual-Rear-Wheel (3500 6-Wheel Heavy-Duty Axle)",
     odometerOrSlotStatus: "Reference Owner Build · Not For Sale",
     titleAndStorageHistory:
-      "13-Yr Verified Durability · Heated Indoor 12-Ft RV Shop Winter Storage",
+      "Clean Title · Heated Indoor 12-Ft RV Shop Winter Storage",
     inverterAndShorePower:
       "Pure Sine Inverter/Charger · 30A Shore Inlet (Tested w/ 50A 14-50R Adapter)",
     rooftopAirConditioning:
-      "Low-Profile Rooftop A/C Unit (Shore / Generator Powered on 2013 Architecture)",
+      "Low-Profile Rooftop A/C Unit (Shore / Generator Powered)",
     showerConfiguration:
       "Tall Wardrobe / Utility Core + Exterior Camp Washdown Flexibility",
     plumbingFreezeProtection:

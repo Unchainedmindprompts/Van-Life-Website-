@@ -176,17 +176,19 @@ export default function StreetPriceAndPdiCockpit({
             </div>
           </div>
 
-          {/* Inline Price, Spec & Availability Check */}
-          <BuyerConciergeCard
-            modelSlug={intel.modelId}
-            modelDisplayName={intel.displayName}
-            streetBandLabel={streetBandLabel}
-            selectedAddOnLabels={selectedAddOnLabels}
-            sourceRoute={`/models/${intel.modelId}`}
-            defaultExpanded={false}
-            defaultIntent="quote-sanity-check"
-            headline={`Shopping the ${intel.displayName}? Check Real Pricing & Availability.`}
-          />
+          {/* Inline Availability & Builder Connection Strip */}
+          <div className="mt-6">
+            <BuyerConciergeCard
+              modelSlug={intel.modelId}
+              modelDisplayName={intel.displayName}
+              streetBandLabel={streetBandLabel}
+              selectedAddOnLabels={selectedAddOnLabels}
+              sourceRoute={`/models/${intel.modelId}`}
+              defaultExpanded={false}
+              defaultIntent="vetted-fulfillment-match"
+              headline={`Interested in the ${intel.displayName}? Check Availability.`}
+            />
+          </div>
         </div>
       </div>
 

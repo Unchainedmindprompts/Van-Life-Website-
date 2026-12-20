@@ -17,21 +17,21 @@ import { SpecMeterBar, getVerifiedTelemetry } from "@/components/SpecTelemetry";
 import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 
 const HERO_ALT =
-  "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van with two Specialized mountain bikes mounted on the rear hitch under a clear desert sky";
+  "Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van with two mountain bikes mounted on the rear hitch under a clear desert sky";
 
 export const metadata: Metadata = buildPageMetadata({
   title:
-    "Verified Class B Camper Vans For Sale & Builder Slots | Starry Van",
+    "Camper Van Factory Price & Spec Lookup + Vans For Sale | Starry Van",
   description:
-    "Browse specification-verified Class B camper vans, custom Sprinter & Transit builder slots, and our interactive Facebook Marketplace Van Spec Checker—audited across lithium kWh, garage clearance, water capacity, and four-season plumbing.",
+    "Look up real factory MSRP, lithium battery kWh, water tank sizes, roof height, and four-season plumbing across 33 Class B and 4x4 camper vans—or connect with available inventory and custom build slots.",
   path: "/for-sale",
   image: "/images/heroes/sprinter-desert-mtb-hero-og-1200x630.jpg",
   imageAlt: HERO_ALT,
   keywords: [
     "Class B camper vans for sale",
-    "verified Sprinter camper van marketplace",
+    "camper van price and spec lookup",
     "custom van builder slots",
-    "Facebook Marketplace camper van spec checker",
+    "used camper van spec checker",
     "4x4 AWD Class B vans for sale",
     "Remote Vans vs Winnebago Revel specs",
   ],
@@ -153,14 +153,14 @@ export default function ForSalePage() {
       />
 
       <PageHeroBanner
-        breadcrumbLabel="For Sale & Listing Checks"
-        eyebrow="01 // Verified Inventory, Build Slots & Listing Checks"
-        title="Find the Right Rig—Or Check the Numbers Before You Buy."
+        breadcrumbLabel="Price & Spec Lookup"
+        eyebrow="Instant Factory Price & Spec Lookup"
+        title="Check Real Factory Specs & MSRP—Or Find a Van In Stock."
         subtitle={
           <p>
-            Compare real lithium kWh, roof height, payload, and four-season
-            plumbing&mdash;or send us any listing or dealer quote for a free,
-            independent price and spec check.
+            Pick any Class B or 4x4 model below to check its real battery size,
+            water capacity, roof height, and factory starting price in
+            seconds&mdash;or tell us which van you&apos;re trying to track down.
           </p>
         }
         imageSrc="/images/heroes/sprinter-desert-mtb-hero.webp"
@@ -170,25 +170,25 @@ export default function ForSalePage() {
       >
         <div className="flex flex-wrap gap-3">
           <a
-            href="#buyer-alert"
+            href="#spec-checker"
             className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg shadow-black/40"
           >
-            Find a Rig or Check a Quote &darr;
+            Look Up Van Specs &amp; Price &darr;
           </a>
           <a
-            href="#spec-checker"
+            href="#buyer-alert"
             className="px-5 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep/80 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm transition-colors backdrop-blur-xs"
           >
-            Benchmark a Used Listing &darr;
+            Looking for a Specific Van? &darr;
           </a>
         </div>
       </PageHeroBanner>
 
-      {/* Directory + Auto-Hidden Command Bar + 2-Tab Buyer Concierge */}
-      <ForSaleDirectory listings={publicListings} />
-
-      {/* Tactical Basalt + Chalk Facebook Marketplace & Used Van Spec Checker */}
+      {/* Instant Self-Serve Factory Price & Spec Lookup Tool First */}
       <MarketplaceSpecChecker />
+
+      {/* Active Partner Inventory (when listings > 0) + Simple Van Finder & Partner Invite */}
+      <ForSaleDirectory listings={publicListings} />
 
       {/* Challenger Brand & Factory Baseline Cards on Daylight Chalk */}
       <section className="relative z-10 py-18 md:py-22 px-6 bg-chalk text-ink overflow-x-clip">
@@ -198,18 +198,18 @@ export default function ForSalePage() {
               <div className="inline-flex items-center gap-3 mb-2">
                 <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
                 <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-                  Manufacturer-Verified Baselines ({vans.length} Full Dossiers)
+                  Factory Price &amp; Spec Benchmarks ({vans.length} Verified Models)
                 </p>
               </div>
               <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-ink leading-[0.96]">
-                Benchmark Asking Prices Against Factory Ledgers.
+                Compare Popular Rigs Side by Side.
               </h2>
             </div>
             <Link
               href="/compare"
               className="px-5 py-3 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-basalt hover:bg-signal text-chalk rounded-sm transition-colors w-fit"
             >
-              Open Full {vans.length}-Rig Spec Engine &rarr;
+              Compare All {vans.length} Rigs &rarr;
             </Link>
           </div>
 
@@ -288,7 +288,7 @@ export default function ForSalePage() {
                         href={`/models/${card.modelId}`}
                         className="font-display font-bold text-xs tracking-[0.16em] uppercase text-signal-ink hover:text-ink underline underline-offset-4"
                       >
-                        Read Verified Dossier
+                        View Full Specs
                       </Link>
                     </div>
                   </article>
@@ -297,20 +297,20 @@ export default function ForSalePage() {
             })}
           </div>
 
-          {/* Single Compact Seller / Builder Footer Strip */}
+          {/* Single Compact Dealer, Builder & Brand Partner Footer Strip */}
           <div className="mt-14 bg-basalt text-chalk border border-white/15 rounded-sm px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-xs sm:text-sm text-chalk/85 leading-relaxed">
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-champagne mr-2">
-                Sellers &amp; Builders:
+                Dealers, Builders &amp; Brands:
               </span>
-              Selling a verified Class B rig, dealer unit, or open 2026&ndash;2027
-              build slot?
+              Have an in-stock Class B van, 4x4 rig, custom build slot, or
+              overland product to feature?
             </p>
             <Link
               href="/sell"
               className="font-display font-bold text-xs tracking-[0.16em] uppercase text-champagne hover:text-chalk underline underline-offset-4 shrink-0"
             >
-              Claim a Founding Partner 30-Point Dossier on /sell &rarr;
+              List Inventory or Partner With StarryVan &rarr;
             </Link>
           </div>
         </div>

@@ -13,7 +13,7 @@ export const article_dieselVsGasCamperVanDpfDefMountainPasses: PostContent = {
   "blocks": [
     {
       "type": "callout",
-      "text": "**Author perspective:** I drive a 24' 2\" **2013 Mercedes-Benz Sprinter 3500 170\" EXT Sportsmobile** turbo-diesel based in Post Falls, Idaho. When our Sprinter leaves the 12-foot RV bay, it is almost always warming up properly and running real highway miles across Idaho, Montana, Washington, Utah, or Arizona—the exact duty cycle modern turbo-diesels love. Most expensive diesel horror stories come from buyers who treat a heavy emissions-equipped diesel like a suburban hybrid commuter without understanding **DPF**, **DEF**, and **active regeneration**."
+      "text": "**Real-world duty cycle perspective:** When a turbo-diesel Sprinter leaves a home RV bay for open interstate stretches across Idaho, Montana, Washington, Utah, or Arizona, it warms up completely and runs the exact steady highway load modern turbo-diesels love. Most expensive diesel horror stories come from buyers who treat a heavy emissions-equipped diesel like a short-trip suburban commuter without understanding **DPF**, **DEF**, and **active regeneration**."
     },
     {
       "type": "h2",

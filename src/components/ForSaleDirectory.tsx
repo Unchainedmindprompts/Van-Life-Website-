@@ -80,9 +80,9 @@ type SourcingPurchasePath =
   | "custom-build-slot";
 
 const SOURCING_PATH_OPTIONS: { id: SourcingPurchasePath; label: string }[] = [
-  { id: "vetted-pre-owned", label: "Turnkey Used" },
-  { id: "new-in-stock", label: "New In-Stock" },
-  { id: "custom-build-slot", label: "Open Builder Slot" },
+  { id: "new-in-stock", label: "New" },
+  { id: "vetted-pre-owned", label: "Used" },
+  { id: "custom-build-slot", label: "Custom Build" },
 ];
 
 export function mapCheckerModelToForSaleTarget(checkerId: string): string {
@@ -164,7 +164,7 @@ export default function ForSaleDirectory({
   const urlSourcingPath: SourcingPurchasePath =
     urlPrefill.path && urlPrefill.path !== "have-quote-to-audit"
       ? urlPrefill.path
-      : "vetted-pre-owned";
+      : "new-in-stock";
 
   const purchasePath: PurchasePath =
     activeIntent === "quote-sanity-check"
@@ -178,7 +178,9 @@ export default function ForSaleDirectory({
 
   const autoExpandExtras =
     Boolean(urlPrefill.phone) ||
-    (activeIntent === "vetted-fulfillment-match" && Boolean(urlPrefill.notes));
+    Boolean(urlPrefill.notes) ||
+    quoteInputEdit !== null ||
+    activeIntent === "quote-sanity-check";
   const extrasOpen = extrasOpenEdit ?? autoExpandExtras;
 
   const stateOrZip = stateZipEdit ?? urlPrefill.stateOrZip;
@@ -200,8 +202,6 @@ export default function ForSaleDirectory({
     fail: failAlert,
     submit: submitAlert,
   } = useStarryInquirySubmit();
-  const [submittedDossier, setSubmittedDossier] = useState("");
-  const [receiptCopied, setReceiptCopied] = useState(false);
 
   const buyerAlertRef = useRef<HTMLDivElement | null>(null);
   const quoteFieldRef = useRef<HTMLInputElement | null>(null);
@@ -213,21 +213,17 @@ export default function ForSaleDirectory({
       if (!detail) return;
 
       const mappedModel = mapCheckerModelToForSaleTarget(detail.modelId);
-      setIntentEdit("quote-sanity-check");
+      setIntentEdit("vetted-fulfillment-match");
       setSelectedModelOverride(mappedModel);
+      setExtrasOpenEdit(true);
 
       if (detail.askingPriceUsd) {
         const formattedPrice = `$${detail.askingPriceUsd.toLocaleString("en-US")}`;
-        const deltaNote = detail.priceHeadline
-          ? ` (${detail.priceHeadline})`
-          : "";
-        setQuoteInputEdit(
-          `${detail.shortName} — Seller asking ${formattedPrice}${deltaNote} · Paste FB / RVTrader URL or VIN if handy`
+        setExtraNotesEdit(
+          `Interested in ${detail.shortName} (comparing against a ${formattedPrice} listing)`
         );
       } else {
-        setQuoteInputEdit(
-          `${detail.shortName} listing / dealer quote to check — paste URL, asking price, or VIN`
-        );
+        setExtraNotesEdit(`Interested in ${detail.shortName}`);
       }
 
       resetAlert();
@@ -364,7 +360,7 @@ export default function ForSaleDirectory({
       via: urlPrefill.via,
     });
 
-    const delivered = await submitAlert({
+    await submitAlert({
       inquiry: {
         name,
         email,
@@ -400,10 +396,6 @@ export default function ForSaleDirectory({
         message: dossierMsg,
       },
     });
-
-    if (delivered) {
-      setSubmittedDossier(dossierMsg);
-    }
   }
 
   const commandSelectCls =
@@ -667,67 +659,38 @@ export default function ForSaleDirectory({
           </>
         )}
 
-        {/* 2-Tab Rig Finder & Listing Check (#buyer-alert) + Why Shop Through StarryVan Panel */}
+        {/* Clean Van Availability Request (#buyer-alert) + Partner With StarryVan Panel */}
         <div
           id="buyer-alert"
           ref={buyerAlertRef}
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start scroll-mt-24"
         >
-          {/* Left: Clean 2-Tab Rig Request & Quote Check Form */}
+          {/* Left: Simple, Plain-English Van Finder Form */}
           <div className="lg:col-span-7 bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-md">
             <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
             <div className="p-6 md:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-basalt text-alpine-bright font-mono text-[10px] font-semibold tracking-[0.18em] uppercase">
-                  Free Spec &amp; Price Check &middot; Zero Dealer Spam
-                </div>
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-alpine/12 border border-alpine/35 text-alpine rounded-xs">
-                  {readinessTier}
-                </span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-basalt text-champagne font-mono text-[10px] font-semibold tracking-[0.18em] uppercase mb-3">
+                In-Stock Vans &amp; Custom Builds
               </div>
 
               <h2 className="font-display font-extrabold uppercase text-3xl md:text-4xl text-ink leading-[0.96] mb-3">
-                Looking for a Rig&mdash;or Checking One You Already Found?
+                Looking for a Specific Van?
               </h2>
               <p className="text-ink-muted text-sm leading-relaxed mb-6">
-                Tell us what you&apos;re shopping for to match with verified
-                inventory and open build slots&mdash;or paste an RVTrader,
-                Facebook Marketplace, or dealer listing for an independent check
-                on real street pricing, battery math, and payload.
+                Tell us which model you&apos;re interested in and where
+                you&apos;re located. When a matching in-stock van or build spot
+                is available through one of our dealer or custom-builder
+                partners, we&apos;ll help connect you.
               </p>
 
               {alertStatus === "sent" ? (
                 <div className="bg-basalt text-chalk border border-alpine-bright/45 rounded-sm p-6 space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="font-display font-extrabold uppercase text-2xl text-chalk">
-                      Request Received &mdash; Sent Directly to StarryVan ✓
-                    </p>
-                    {submittedDossier && (
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          try {
-                            await navigator.clipboard.writeText(
-                              submittedDossier
-                            );
-                            setReceiptCopied(true);
-                            setTimeout(() => setReceiptCopied(false), 2500);
-                          } catch {
-                            // ignore
-                          }
-                        }}
-                        className="px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider bg-alpine hover:bg-alpine/85 border border-alpine-bright text-chalk rounded-xs cursor-pointer"
-                      >
-                        {receiptCopied
-                          ? "Dossier Copied ✓"
-                          : "Copy My Buyer Dossier Receipt"}
-                      </button>
-                    )}
-                  </div>
+                  <p className="font-display font-extrabold uppercase text-2xl text-chalk">
+                    Request Sent ✓
+                  </p>
                   <p className="text-chalk/80 text-sm leading-relaxed">
-                    Thanks, {name.trim()}. We never auto-route your contact info
-                    to dealership CRM call lists. Our team will review your
-                    request and reply to{" "}
+                    Thanks, {name.trim()}. We received your request and will
+                    follow up at{" "}
                     <strong className="text-champagne">{email.trim()}</strong>{" "}
                     within 1&ndash;2 business days.
                   </p>
@@ -739,8 +702,8 @@ export default function ForSaleDirectory({
                       role="status"
                       className="font-mono text-xs text-signal-ink border-l-2 border-signal pl-3 py-1 leading-relaxed bg-chalk rounded-xs"
                     >
-                      Draft pre-filled &mdash; confirm your details below before
-                      sending.
+                      Details pre-filled &mdash; confirm your contact info below
+                      before sending.
                     </p>
                   )}
 
@@ -758,181 +721,64 @@ export default function ForSaleDirectory({
                     </label>
                   </div>
 
-                  {/* 2 Clear Top Intent Tabs */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => setIntentEdit("vetted-fulfillment-match")}
-                      aria-pressed={activeIntent === "vetted-fulfillment-match"}
-                      className={`text-left p-3.5 rounded-sm border transition-all cursor-pointer ${
-                        activeIntent === "vetted-fulfillment-match"
-                          ? "bg-basalt border-basalt text-chalk shadow-md"
-                          : "bg-chalk border-ink/20 text-ink hover:border-signal"
-                      }`}
+                  {/* Full-Width Model Selector (Never Truncated) */}
+                  <label className="block">
+                    <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
+                      Which Van Are You Looking For? *
+                    </span>
+                    <select
+                      value={targetModel}
+                      onChange={(e) =>
+                        setSelectedModelOverride(e.target.value)
+                      }
+                      className={lightInputCls}
                     >
-                      <span className="block font-display font-extrabold uppercase text-base leading-tight">
-                        01 &middot; Find a Rig or Open Build Slot
-                      </span>
-                      <span
-                        className={`block text-xs mt-0.5 ${
-                          activeIntent === "vetted-fulfillment-match"
-                            ? "text-champagne"
-                            : "text-ink-muted"
-                        }`}
-                      >
-                        Turnkey used, new inventory, or 2026&ndash;2027 custom
-                        slot
-                      </span>
-                    </button>
+                      {TARGET_MODEL_OPTIONS.map((opt) => (
+                        <option key={opt.id} value={opt.id}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
 
-                    <button
-                      type="button"
-                      onClick={() => setIntentEdit("quote-sanity-check")}
-                      aria-pressed={activeIntent === "quote-sanity-check"}
-                      className={`text-left p-3.5 rounded-sm border transition-all cursor-pointer ${
-                        activeIntent === "quote-sanity-check"
-                          ? "bg-basalt border-basalt text-chalk shadow-md"
-                          : "bg-chalk border-ink/20 text-ink hover:border-signal"
-                      }`}
-                    >
-                      <span className="block font-display font-extrabold uppercase text-base leading-tight">
-                        02 &middot; Check a Listing or Dealer Quote
-                      </span>
-                      <span
-                        className={`block text-xs mt-0.5 ${
-                          activeIntent === "quote-sanity-check"
-                            ? "text-champagne"
-                            : "text-ink-muted"
-                        }`}
-                      >
-                        Free street-price, kWh &amp; OCCC check before you buy
-                      </span>
-                    </button>
-                  </div>
-
-                  {/* Tab-Specific Top Control: Tab 1 = 3-Pill Purchase Path | Tab 2 = Prominent Listing / Quote Input */}
-                  {activeIntent === "quote-sanity-check" ? (
-                    <label className="block bg-chalk/85 border border-signal/45 rounded-sm p-3.5">
-                      <span className="block font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-signal-ink mb-1.5">
-                        Listing URL, Dealer Quote, or Seller Asking Price *
-                      </span>
-                      <input
-                        ref={quoteFieldRef}
-                        type="text"
-                        required
-                        maxLength={800}
-                        value={quoteListingInput}
-                        onChange={(e) => setQuoteInputEdit(e.target.value)}
-                        placeholder="Paste RVTrader / Facebook Marketplace link, dealer quote, or VIN…"
-                        className={lightInputCls}
-                      />
-                    </label>
-                  ) : (
-                    <div>
-                      <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
-                        Purchase Path *
-                      </span>
-                      <div className="grid grid-cols-3 gap-2">
-                        {SOURCING_PATH_OPTIONS.map((opt) => {
-                          const active = purchasePath === opt.id;
-                          return (
-                            <button
-                              key={opt.id}
-                              type="button"
-                              onClick={() => setSourcingPathEdit(opt.id)}
-                              aria-pressed={active}
-                              className={`px-2.5 py-2 rounded-sm font-mono text-[11px] font-bold uppercase border transition-colors cursor-pointer leading-tight ${
-                                active
-                                  ? "bg-alpine border-alpine text-chalk"
-                                  : "bg-chalk border-ink/20 text-ink hover:border-signal"
-                              }`}
-                            >
-                              {opt.label}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Tight Criteria Block: Target Rig/Slot + Budget Ceiling + 3-Pill Buying Window */}
-                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                    <label className="block sm:col-span-5">
-                      <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
-                        Target Rig / Slot *
-                      </span>
-                      <select
-                        value={targetModel}
-                        onChange={(e) =>
-                          setSelectedModelOverride(e.target.value)
-                        }
-                        className={lightInputCls}
-                      >
-                        {TARGET_MODEL_OPTIONS.map((opt) => (
-                          <option key={opt.id} value={opt.id}>
+                  {/* Simple 3-Choice Condition Toggle: New / Used / Custom Build */}
+                  <div>
+                    <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
+                      New, Used, or Custom Build
+                    </span>
+                    <div className="grid grid-cols-3 gap-2">
+                      {SOURCING_PATH_OPTIONS.map((opt) => {
+                        const active = purchasePath === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => {
+                              setIntentEdit("vetted-fulfillment-match");
+                              setSourcingPathEdit(opt.id);
+                            }}
+                            aria-pressed={active}
+                            className={`px-3 py-2.5 rounded-sm font-mono text-xs font-bold uppercase border transition-colors cursor-pointer leading-tight ${
+                              active
+                                ? "bg-basalt border-basalt text-chalk"
+                                : "bg-chalk border-ink/20 text-ink hover:border-signal"
+                            }`}
+                          >
                             {opt.label}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-
-                    <label className="block sm:col-span-3">
-                      <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
-                        Budget Ceiling *
-                      </span>
-                      <select
-                        value={budget}
-                        onChange={(e) => setBudget(e.target.value)}
-                        className={lightInputCls}
-                      >
-                        {BUDGET_BANDS.map((b) => (
-                          <option key={b} value={b}>
-                            {b}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-
-                    <div className="sm:col-span-4">
-                      <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
-                        Buying Window *
-                      </span>
-                      <div className="grid grid-cols-3 gap-1">
-                        {(
-                          [
-                            "0-90-days",
-                            "3-6-months",
-                            "6-12-plus-months",
-                          ] as const
-                        ).map((opt) => {
-                          const active = timeline === opt;
-                          return (
-                            <button
-                              key={opt}
-                              type="button"
-                              onClick={() => setTimelineEdit(opt)}
-                              aria-pressed={active}
-                              className={`px-1.5 py-2.5 rounded-sm font-mono text-[10px] font-bold uppercase border transition-colors cursor-pointer leading-none ${
-                                active
-                                  ? "bg-basalt border-basalt text-chalk"
-                                  : "bg-chalk border-ink/20 text-ink hover:border-signal"
-                              }`}
-                            >
-                              {BUYING_TIMELINE_SHORT_LABELS[opt]}
-                            </button>
-                          );
-                        })}
-                      </div>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
-                  {/* Essentials Only by Default: Name + Email + State/ZIP */}
+                  {/* Essentials Only Upfront: Name + Email + State/ZIP */}
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                     <label className="block sm:col-span-4">
                       <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
                         Your Name *
                       </span>
                       <input
+                        ref={quoteFieldRef}
                         type="text"
                         required
                         maxLength={120}
@@ -945,7 +791,7 @@ export default function ForSaleDirectory({
 
                     <label className="block sm:col-span-5">
                       <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
-                        Email Address *
+                        Email *
                       </span>
                       <input
                         type="email"
@@ -974,7 +820,7 @@ export default function ForSaleDirectory({
                     </label>
                   </div>
 
-                  {/* 1-Click Progressive Disclosure for Optional Spec Chips, Phone & Extra Notes */}
+                  {/* 1-Click Progressive Disclosure for Optional Budget, Timeline & Notes */}
                   <div className="pt-1">
                     <button
                       type="button"
@@ -983,15 +829,66 @@ export default function ForSaleDirectory({
                       className="font-mono text-xs font-semibold text-signal-ink hover:text-ink underline underline-offset-4 cursor-pointer"
                     >
                       {extrasOpen
-                        ? "− Hide optional spec tags, phone & extra notes"
-                        : "+ Add must-have spec tags, phone, or extra notes (optional)"}
+                        ? "− Hide optional budget, timeline & notes"
+                        : "+ Add budget, timeline, or notes (optional)"}
                     </button>
 
                     {extrasOpen && (
                       <div className="mt-3 p-4 bg-chalk/75 border border-ink/14 rounded-sm space-y-3.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <label className="block">
+                            <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
+                              Approximate Budget
+                            </span>
+                            <select
+                              value={budget}
+                              onChange={(e) => setBudget(e.target.value)}
+                              className={lightInputCls}
+                            >
+                              {BUDGET_BANDS.map((b) => (
+                                <option key={b} value={b}>
+                                  {b}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+
+                          <div>
+                            <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
+                              Timeline
+                            </span>
+                            <div className="grid grid-cols-3 gap-1.5">
+                              {(
+                                [
+                                  "0-90-days",
+                                  "3-6-months",
+                                  "6-12-plus-months",
+                                ] as const
+                              ).map((opt) => {
+                                const active = timeline === opt;
+                                return (
+                                  <button
+                                    key={opt}
+                                    type="button"
+                                    onClick={() => setTimelineEdit(opt)}
+                                    aria-pressed={active}
+                                    className={`px-2 py-2.5 rounded-sm font-mono text-[10px] font-bold uppercase border transition-colors cursor-pointer leading-none ${
+                                      active
+                                        ? "bg-basalt border-basalt text-chalk"
+                                        : "bg-chalk border-ink/20 text-ink hover:border-signal"
+                                    }`}
+                                  >
+                                    {BUYING_TIMELINE_SHORT_LABELS[opt]}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        </div>
+
                         <div>
                           <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-2">
-                            Must-Have Specs (Select Any)
+                            Key Features (Optional)
                           </span>
                           <div className="flex flex-wrap gap-2">
                             {MUST_HAVE_OPTIONS.map((tag) => {
@@ -1015,18 +912,33 @@ export default function ForSaleDirectory({
                           </div>
                         </div>
 
+                        {activeIntent === "quote-sanity-check" && (
+                          <label className="block">
+                            <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
+                              Listing Link or Asking Price
+                            </span>
+                            <input
+                              type="text"
+                              maxLength={800}
+                              value={quoteListingInput}
+                              onChange={(e) => setQuoteInputEdit(e.target.value)}
+                              placeholder="Optional listing URL or asking price…"
+                              className={lightInputCls}
+                            />
+                          </label>
+                        )}
+
                         {phoneEligible && (
                           <label className="block">
-                            <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-alpine mb-1.5">
-                              Phone (Optional &middot; Only if you prefer a text
-                              or call)
+                            <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
+                              Phone (Optional)
                             </span>
                             <input
                               type="tel"
                               maxLength={30}
                               value={phone}
                               onChange={(e) => setPhoneEdit(e.target.value)}
-                              placeholder="Optional — leave blank for email-only updates"
+                              placeholder="Optional — leave blank if you prefer email"
                               className={lightInputCls}
                             />
                           </label>
@@ -1034,15 +946,14 @@ export default function ForSaleDirectory({
 
                         <label className="block">
                           <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-ink mb-1.5">
-                            Garage Door Height, Pet A/C, or Floor-Plan Notes
-                            (Optional)
+                            Notes or Questions (Optional)
                           </span>
                           <input
                             type="text"
                             maxLength={600}
                             value={extraNotes}
                             onChange={(e) => setExtraNotesEdit(e.target.value)}
-                            placeholder="e.g. Have a 12-ft home shop door and 2 dogs; prefer cassette toilet & true 4-season tanks"
+                            placeholder="e.g. Prefer AWD, cassette toilet, or a van that fits a 12-ft garage door"
                             className={lightInputCls}
                           />
                         </label>
@@ -1063,13 +974,11 @@ export default function ForSaleDirectory({
                       className="px-6 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover disabled:opacity-60 text-chalk rounded-sm transition-colors cursor-pointer"
                     >
                       {alertStatus === "sending"
-                        ? "Sending Request…"
-                        : activeIntent === "quote-sanity-check"
-                          ? "Check This Listing →"
-                          : "Send My Rig Request →"}
+                        ? "Sending…"
+                        : "Send Request →"}
                     </button>
                     <span className="font-mono text-[11px] text-ink-muted">
-                      100% Free &middot; Zero dealer CRM spam &middot;{" "}
+                      Direct email follow-up &middot;{" "}
                       <Link
                         href="/privacy"
                         className="underline hover:text-ink"
@@ -1083,90 +992,76 @@ export default function ForSaleDirectory({
             </div>
           </div>
 
-          {/* Right: Why Shop Through StarryVan Panel */}
+          {/* Right: Welcoming Partner & Inventory Panel for Dealers, Builders & Brands */}
           <div className="lg:col-span-5 bg-basalt text-chalk border border-white/15 rounded-sm overflow-hidden shadow-2xl">
-            <div className="h-[3px] w-full bg-alpine-bright" aria-hidden="true" />
+            <div className="h-[3px] w-full bg-champagne" aria-hidden="true" />
             <div className="p-6 md:p-8">
-              <p className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-alpine-bright mb-2">
-                Independent Verification &middot; Zero Dealer Spam
+              <p className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne mb-2">
+                For Dealers, Builders &amp; Overland Brands
               </p>
               <h3 className="font-display font-extrabold uppercase text-2xl md:text-3xl text-chalk leading-tight mb-3">
-                Why Shop Through StarryVan
+                Feature Your Vans or Gear on StarryVan
               </h3>
               <p className="text-chalk/80 text-sm leading-relaxed mb-5">
-                A $160,000&ndash;$450,000 Class B or 4x4 Class C purchase is too
-                big to trust to passenger-car classified dropdowns or a
-                commission sales desk:
+                Get your in-stock inventory, custom build openings, or camper
+                van hardware directly in front of shoppers actively comparing
+                Class B and 4x4 models:
               </p>
 
               <ul className="space-y-4 text-sm text-chalk/85 mb-6">
                 <li className="flex gap-3">
-                  <span className="font-mono text-alpine-bright font-bold shrink-0">
+                  <span className="font-mono text-champagne font-bold shrink-0">
                     01
                   </span>
                   <span>
                     <strong className="text-chalk">
-                      Independent Advice (Not Tied to One Lot):
+                      RV Dealers &amp; Specialty Lots:
                     </strong>{" "}
-                    Dealers push whatever unit has been sitting on their lot the
-                    longest. We only care that the rig actually fits your trips,
-                    payload, and budget.
+                    Move units sitting on your lot faster by matching ready
+                    buyers with the exact model and floor plan they are already
+                    researching.
                   </span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="font-mono text-alpine-bright font-bold shrink-0">
+                  <span className="font-mono text-champagne font-bold shrink-0">
                     02
                   </span>
                   <span>
                     <strong className="text-chalk">
-                      Real Engineering Numbers:
+                      Custom Van &amp; 4x4 Builders:
                     </strong>{" "}
-                    We verify usable lithium kWh, wet-weight payload,
-                    garage-door clearance, and four-season plumbing against
-                    primary factory specs&mdash;not brochure fluff.
+                    Showcase completed demo rigs and open Sprinter, Transit,
+                    ProMaster, or expedition truck production spots.
                   </span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="font-mono text-alpine-bright font-bold shrink-0">
+                  <span className="font-mono text-champagne font-bold shrink-0">
                     03
                   </span>
                   <span>
                     <strong className="text-chalk">
-                      Zero Dealership Call-Center Spam:
+                      Overland Gear &amp; Upgrade Brands:
                     </strong>{" "}
-                    Your details stay with StarryVan and are never blasted to
-                    dealer CRM call centers.
+                    Feature lithium power systems, suspension kits, wheels,
+                    racks, and accessories inside high-intent buying guides.
                   </span>
                 </li>
               </ul>
 
-              <div className="bg-basalt-deep border border-white/12 rounded-xs p-4 mb-5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-champagne mb-1">
-                  Already Spotted A Rig On Facebook Or RVTrader?
-                </p>
-                <p className="text-xs text-chalk/80 leading-relaxed mb-2.5">
-                  Benchmark the seller&apos;s asking price against our{" "}
-                  {vans.length} verified factory baselines right below, then tap
-                  once to send it up here for a free price and spec check.
-                </p>
-                <a
-                  href="#spec-checker"
-                  className="font-mono text-xs font-bold uppercase tracking-wider text-alpine-bright hover:text-champagne underline underline-offset-4"
-                >
-                  Jump to Live FB / RVTrader Spec Checker &darr;
-                </a>
-              </div>
-
-              <p className="pt-4 border-t border-white/12 text-xs text-chalk/65 leading-relaxed">
-                Private owner, custom builder, or dealer with a spec-verified
-                rig?{" "}
+              <div className="flex flex-col gap-2.5 pt-2">
                 <Link
                   href="/sell"
-                  className="text-champagne underline hover:text-chalk font-semibold"
+                  className="block w-full text-center px-5 py-3.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
                 >
-                  List a 30-Point Dossier on /sell &rarr;
+                  List Inventory or Partner With Us &rarr;
                 </Link>
-              </p>
+                <Link
+                  href="/contact"
+                  className="block w-full text-center px-5 py-3 text-xs font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-white/20 text-chalk rounded-sm transition-colors"
+                >
+                  Advertising &amp; Brand Inquiries &rarr;
+                </Link>
+              </div>
             </div>
           </div>
         </div>

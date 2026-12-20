@@ -14,11 +14,11 @@ import {
 } from "@/lib/schema";
 
 const PAGE_TITLE =
-  "About Mark Abplanalp & Our Verification Standard | Starry Van";
+  "About Starry Van & Our Verification Standard | Starry Van";
 const PAGE_DESCRIPTION =
-  "Mark Abplanalp is a Class B camper van owner in Post Falls, Idaho (2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile) writing Starry Van on strict manufacturer-verified specification rules.";
+  "How Starry Van verifies Class B camper van and 4x4 overland specifications, real-world system capacities, and pricing directly against primary manufacturer sources.";
 const HERO_ALT =
-  "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile with both rear barn doors and passenger sliding door wide open in a sunny mountain pine meadow";
+  "Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van with rear barn doors and passenger sliding door open in a mountain pine meadow";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -70,8 +70,8 @@ export default function AboutPage() {
         <PageHeroBanner
           breadcrumbLabel="About"
           eyebrow={`About ${BUSINESS.name}`}
-          title="The guide is written by someone who sleeps in the product."
-          subtitle={`Independent Class B camper van and 4x4 overland verification from ${BUSINESS.address.display}—grounded in real ownership of a ${BUSINESS.founder.vanOwned} and primary manufacturer spec sheets.`}
+          title="Straightforward Van Specs, Real Comparisons & Practical Advice."
+          subtitle={`Independent Class B camper van and 4x4 overland guidance from ${BUSINESS.address.display}—checked directly against primary manufacturer spec sheets.`}
           imageSrc="/images/heroes/sprinter-open-doors-meadow-hero.webp"
           imageAlt={HERO_ALT}
           objectPosition="center 50%"
@@ -85,24 +85,24 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
               {[
                 {
-                  label: "Owner Rig",
-                  value: "2013 Sprinter",
-                  sub: "170 EXT Sportsmobile 3500",
+                  label: "Verified Lineup",
+                  value: `${vans.length} Rigs`,
+                  sub: `${vans.filter((v) => v.vehicleType === "class-b-van").length} Class B + ${vans.filter((v) => v.vehicleType === "crossover-truck").length} 4x4 Models`,
                 },
                 {
                   label: "Home Base",
                   value: "Post Falls, ID",
-                  sub: "4-Season North Idaho Testing",
+                  sub: "4-Season Inland Northwest",
                 },
                 {
-                  label: "Audited Fleet",
-                  value: `${vans.length} Dossiers`,
-                  sub: `${vans.filter((v) => v.vehicleType === "class-b-van").length} Class B + ${vans.filter((v) => v.vehicleType === "crossover-truck").length} 4x4 Rigs`,
+                  label: "Spec Rule",
+                  value: "Primary OEM",
+                  sub: "Factory Spec Sheets & Stickers",
                 },
                 {
                   label: "Sponsored Bias",
                   value: "0%",
-                  sub: "Zero Paid Rankings or Fluff",
+                  sub: "Zero Paid Rankings",
                 },
               ].map((stat) => (
                 <div
@@ -142,14 +142,14 @@ export default function AboutPage() {
                 <div className="relative w-full aspect-[16/9] bg-basalt-deep">
                   <Image
                     src="/images/sportsmobile-interior-door.jpg"
-                    alt="Inside Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile showing the sliding-door galley, opposing lounge bench, and rear sleeping cabin"
+                    alt="Inside a Mercedes-Benz Sprinter 170 EXT Sportsmobile showing the sliding-door galley, opposing lounge bench, and rear sleeping cabin"
                     fill
                     sizes="(max-width: 768px) 100vw, 768px"
                     className="object-cover"
                   />
                 </div>
                 <figcaption className="text-xs text-ink-muted px-5 py-3.5 border-t border-ink/10 leading-relaxed">
-                  Inside our 2013 Mercedes-Benz Sprinter 170 EXT built by
+                  Inside our Mercedes-Benz Sprinter 170 EXT built by
                   Sportsmobile: galley by the sliding door, opposing lounge
                   bench, and rear sleeping space.
                 </figcaption>
@@ -176,10 +176,10 @@ export default function AboutPage() {
                 followed. I&apos;d find a model I liked, dig into owner reports,
                 and discover cabinets stapled together or water lines routed
                 underneath the floor where the first mountain freeze would end
-                the trip. In 2019 we found our 2013 Mercedes-Benz Sprinter 170
-                EXT built by Sportsmobile with 54,000 miles on it, and it has
-                delivered years of unforgettable weekend and multi-week trips
-                ever since.
+                the trip. We eventually found our Mercedes-Benz Sprinter 170 EXT
+                built by Sportsmobile, and it has delivered years of
+                unforgettable weekend and multi-week trips across the West ever
+                since.
               </p>
               <p>
                 We aren&apos;t full-time influencers selling a hashtag.
@@ -198,7 +198,7 @@ export default function AboutPage() {
         {/* Mid-Page Clipped Panoramic Coastal Sprinter Break */}
         <ClippedScrollWindow
           imageSrc="/DSC_0795.jpeg"
-          imageAlt="Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camped along the Pacific coast with hitch mountain bikes and sliding cabin door open"
+          imageAlt="Mercedes-Benz Sprinter 170 EXT Sportsmobile camped along the Pacific coast with hitch mountain bikes and sliding cabin door open"
           objectPosition="center 52%"
           minHeightClassName="min-h-[420px] md:min-h-[500px]"
         >

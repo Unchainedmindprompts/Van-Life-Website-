@@ -292,7 +292,7 @@ export default function SystemsHubPage() {
                     <p className="text-sm sm:text-base text-ink-muted leading-relaxed mb-6">
                       Eliminate semi-truck crosswind push, driveway &ldquo;boat
                       rocking,&rdquo; and rear bump-stop sag across Sprinter,
-                      Transit AWD, and ProMaster—featuring Mark&apos;s own 2013
+                      Transit AWD, and ProMaster—featuring our real-world
                       Sprinter 3500 EXT Sportsmobile upgrade (
                       <strong className="text-ink">
                         Agile Bilstein B6 + Fox 2.5 + Method 901
@@ -437,7 +437,7 @@ export default function SystemsHubPage() {
         {/* Mid-Page Clipped Panoramic Scroll Window */}
         <ClippedScrollWindow
           imageSrc="/images/suspension/sprinter-3500-after-agile-coilover-method-901-golden-hour.webp"
-          imageAlt="Mark Abplanalp's 2013 Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile upgraded with Agile Bilstein front coilovers, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels"
+          imageAlt="Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile upgraded with Agile Bilstein front coilovers, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels"
           objectPosition="center 60%"
           minHeightClassName="min-h-[420px] md:min-h-[500px]"
         >
@@ -471,9 +471,9 @@ export default function SystemsHubPage() {
                 Explore Every Critical Class B Subsystem
               </h2>
               <p className="text-chalk/75 text-sm md:text-base leading-relaxed">
-                Every subsystem guide below pairs manufacturer specifications
-                with firsthand ownership math from a 2013 Sprinter 170 EXT
-                Sportsmobile in North Idaho.
+                Every subsystem guide below pairs official manufacturer
+                specifications with practical ownership math for real-world
+                travel and storage.
               </p>
             </div>
 

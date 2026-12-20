@@ -5,7 +5,7 @@ import { BRAND_COUNT, MODEL_COUNT } from "@/lib/market";
 import { getModelPage } from "@/lib/model-pages";
 import { posts } from "@/lib/posts";
 import { steps } from "@/lib/quiz";
-import { BUSINESS, ORIGIN } from "@/lib/business";
+import { ORIGIN } from "@/lib/business";
 import {
   buildPageGraph,
   buildPageMetadata,
@@ -34,7 +34,7 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/",
   image: "/images/heroes/starryvan-home-og-1200x630.jpg",
   imageAlt:
-    "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked at a coastal campsite with mountain bikes",
+    "Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked at a coastal campsite with mountain bikes",
 });
 
 /** Featured Class B camper van dossiers, spanning entry ProMasters to AWD Sprinters. */
@@ -264,7 +264,7 @@ export default function HomePage() {
       {/* ─── Band 1: Pinned Full-Viewport Curtain Hero (Desert Chalk Sheet Scrolls Over It) ─── */}
       <PinnedCurtainHero
         src="/DSC_0795.jpeg"
-        alt="Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked at a coastal campsite with mountain bikes"
+        alt="Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked at a coastal campsite with mountain bikes"
         eyebrow="Manufacturer-Verified Class B & 4x4 Overland Ledger"
         headlineTop="Engineered For The"
         headlineAccent="Wild Beyond."
@@ -361,7 +361,7 @@ export default function HomePage() {
       {/* ─── Band 4: Scroll-Driven Zoom Aperture (Expands Inset Desert Frame to 100vw Stage) ─── */}
       <ScrollZoomAperture
         imageSrc="/images/heroes/sprinter-sonoran-saguaro-hero.webp"
-        imageAlt="Side-profile elevation of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked in the Sonoran Desert beside a giant Saguaro cactus"
+        imageAlt="Side-profile elevation of a Mercedes-Benz Sprinter 170 EXT Sportsmobile camper van parked in the Sonoran Desert beside a giant Saguaro cactus"
         objectPosition="center 56%"
         eyebrow="03 // Zero Brochure Spin · Primary-Source Fact Ledgers"
         heading="We Verify The Physics Before You Place A Deposit."
@@ -460,7 +460,7 @@ export default function HomePage() {
       {/* ─── Band 6: Clipped Panoramic Scroll Window (Page Scrolls Literally Over Coastal Imagery) ─── */}
       <ClippedScrollWindow
         imageSrc="/IMG_1329.jpeg"
-        imageAlt="Mark Abplanalp's 2013 Sportsmobile Sprinter Class B camper van parked at an ocean overlook with mountain bikes on the rear hitch"
+        imageAlt="Sportsmobile Sprinter Class B camper van parked at an ocean overlook with mountain bikes on the rear hitch"
         objectPosition="center 52%"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -468,19 +468,17 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-3 mb-4">
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
               <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
-                05 // Owner-Built In North Idaho · Custom &amp; Pre-Owned
+                05 // Custom Builders &amp; Factory Spec Lookup
               </span>
             </div>
             <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl md:text-6xl text-chalk leading-[0.95] tracking-tight mb-5 drop-shadow-[0_3px_16px_rgba(0,0,0,0.8)]">
               Ordering Custom Or Shopping Used?{" "}
-              <span className="text-champagne">Check The Build First.</span>
+              <span className="text-champagne">Check The Numbers First.</span>
             </h2>
             <p className="text-chalk/92 text-base sm:text-lg leading-relaxed max-w-2xl mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
-              After thirteen model years in a pre-owned{" "}
-              {BUSINESS.founder.vanOwned}—zero conversion failures, coastal bike
-              trips to single-digit ski lots—we built direct directories for
-              vetted custom overland shops and a live price-audit tool for
-              Facebook Marketplace and dealer listings.
+              Whether you&apos;re ordering a custom Sprinter or Transit build or
+              comparing a pre-owned listing, browse regional custom shops side
+              by side and pull real factory specs and MSRPs in seconds.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap gap-3.5">
               <Link

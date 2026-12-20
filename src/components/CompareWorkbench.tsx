@@ -1803,15 +1803,15 @@ function RvPaymentAndUpfitCard({
           specific VIN before financing.
         </p>
 
-        {/* Inline Price, Spec & Availability Check */}
+        {/* Compact Availability & Builder Connection Strip */}
         <div className="mt-10">
           <BuyerConciergeCard
             comparedModels={profiles.map((p) =>
               formatVanName(p.van.maker, p.van.name)
             )}
             sourceRoute="/compare"
-            defaultExpanded={true}
-            headline="Shopping These Rigs? Check Real Pricing & Availability."
+            defaultExpanded={false}
+            headline="Interested in One of These Rigs? Check Availability."
           />
         </div>
       </div>

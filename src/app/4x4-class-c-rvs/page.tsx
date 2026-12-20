@@ -441,7 +441,7 @@ export default function FourByFourClassCShowroomPage() {
             </div>
           </div>
 
-          {/* ─── Band 7: Free Price, Spec & Availability Check ─── */}
+          {/* ─── Band 7: Compact Availability & Builder Connection Strip ─── */}
           <div>
             <BuyerConciergeCard
               comparedModels={[
@@ -449,8 +449,8 @@ export default function FourByFourClassCShowroomPage() {
                 "4x4 Super C & Expedition (Accolade XT / Seneca XT / Isata 5 / HILT)",
               ]}
               sourceRoute="/4x4-class-c-rvs"
-              defaultExpanded={true}
-              headline="Shopping This Segment? Check Real Pricing & Availability."
+              defaultExpanded={false}
+              headline="Interested in One of These 4x4 Rigs? Check Availability."
             />
           </div>
         </div>

@@ -73,11 +73,11 @@ export interface FounderCaseStudy {
 
 export const FOUNDER_SUSPENSION_CASE_STUDY: FounderCaseStudy = {
   vehicleTitle:
-    "Mark's 24' 2\" 2013 Mercedes-Benz Sprinter 3500 170\" EXT 2WD Dually (DRW) Sportsmobile",
+    "24' 2\" Mercedes-Benz Sprinter 3500 170\" EXT Dually (DRW) Sportsmobile",
   photoSrc:
     "/images/suspension/sprinter-3500-after-agile-coilover-method-901-golden-hour.webp",
   photoAlt:
-    "After upgrade at golden hour: Mark Abplanalp's 2013 Sprinter 3500 170 EXT Sportsmobile lifted ~1.5 to 2 inches up front with Agile Bilstein coilovers visible in the front wheel well, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels",
+    "After upgrade at golden hour: Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile lifted ~1.5 to 2 inches up front with Agile Bilstein coilovers visible in the front wheel well, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels",
   photoCaption:
     "After upgrade at golden hour: ~1.5\"–2.0\" higher front stance erasing factory nose-down rake, silver Agile coilover spring visible above the front tire, matte-black Method 901 dually wheels, and better ground clearance on rutted camp pullouts.",
   gallery: [
@@ -87,9 +87,9 @@ export const FOUNDER_SUSPENSION_CASE_STUDY: FounderCaseStudy = {
       title:
         "Stock Sprinter 3500 Suspension & Silver Steel Dually Wheels — Factory Nose-Down Rake",
       src: "/images/suspension/sprinter-3500-before-stock-suspension-steel-wheels.webp",
-      alt: "Before upgrade: 2013 Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile on stock suspension and silver 18-hole steel dually wheels showing low front fender gap and nose-down rake",
+      alt: "Before upgrade: Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile on stock suspension and silver 18-hole steel dually wheels showing low front fender gap and nose-down rake",
       caption:
-        "Stock 2013 Sprinter 3500 stance on silver 18-hole OEM steel dually wheels: noticeably tucked front fender clearance, nose-down rake, and soft commercial damping that swayed in semi crosswinds and angled driveways.",
+        "Stock Sprinter 3500 stance on silver 18-hole OEM steel dually wheels: noticeably tucked front fender clearance, nose-down rake, and soft commercial damping that swayed in semi crosswinds and angled driveways.",
       aspectClass: "aspect-video",
     },
     {
@@ -98,7 +98,7 @@ export const FOUNDER_SUSPENSION_CASE_STUDY: FounderCaseStudy = {
       title:
         "Higher Ride Height (+1.5\"–2.0\" Front), Better Ground Clearance & Zero Sway",
       src: "/images/suspension/sprinter-3500-after-agile-coilover-method-901-golden-hour.webp",
-      alt: "After upgrade at golden hour: 2013 Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile with raised front stance, visible silver Agile coilover spring above the front tire, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels",
+      alt: "After upgrade at golden hour: Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile with raised front stance, visible silver Agile coilover spring above the front tire, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels",
       caption:
         "Same van after installing Agile Bilstein B6 front coilovers, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels + AT tires. Look inside the front wheel well: the silver Agile helper coilover spring is clearly visible above the tire, erasing factory nose-down sag and opening front and rocker ground clearance.",
       aspectClass: "aspect-video",
@@ -370,7 +370,7 @@ export const SUSPENSION_KITS: SuspensionKit[] = [
     bestFor:
       "Sprinter 3500/Transit 350HD duallies upgrading narrow OEM steel wheels (MR901) or AWD single-rear-wheel rigs airing down LT tires on washboard gravel (MR703 Bead Grip).",
     factoryCrossRef:
-      "Founder-tested MR901 Matte Black on Mark's 2013 Sprinter 3500 EXT Sportsmobile; MR703 popular on Revel, MODE & Transit Trail builds",
+      "Tested MR901 Matte Black on our Sprinter 3500 EXT Sportsmobile; MR703 popular on Revel, MODE & Transit Trail builds",
     honestTradeoff:
       "Always verify exact wheel load rating against your yellow door-jamb Rear GAWR, confirm hub-centric fitment and lug hardware (extended bolts/lug nuts), and budget for braided stainless valve-stem extensions on dually rear inner tires.",
     keySpecs: [
@@ -610,7 +610,7 @@ export const SUSPENSION_FAQS = [
     question:
       "What actually fixes highway crosswind sway and driveway rocking on a Sprinter Class B?",
     answer:
-      "Upgraded shock valving and front coilover support fix lateral sway and driveway head-toss while also curing factory front sag. On Mark Abplanalp's 24' 2\" 2013 Sprinter 3500 EXT Sportsmobile, pairing Agile Offroad Bilstein B6 front coilovers ($1,008.67 pair) with Agile-valved Fox 2.5 rear shocks ($549.99 pair) and load-rated Method 901 dually wheels delivered ~1.5\"–2.0\" higher front ride height, better camp-pullout ground clearance, smoother highway tracking, and zero side-to-side rocking.",
+      "Upgraded shock valving and front coilover support fix lateral sway and driveway head-toss while also curing factory front sag. On a 24' 2\" Sprinter 3500 EXT Sportsmobile, pairing Agile Offroad Bilstein B6 front coilovers ($1,008.67 pair) with Agile-valved Fox 2.5 rear shocks ($549.99 pair) and load-rated Method 901 dually wheels delivered ~1.5\"–2.0\" higher front ride height, better camp-pullout ground clearance, smoother highway tracking, and zero side-to-side rocking.",
   },
   {
     question:

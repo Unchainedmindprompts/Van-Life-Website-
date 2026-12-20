@@ -16,7 +16,7 @@ export const BUSINESS = {
   slogan:
     "Manufacturer-verified Class B camper van comparisons, specs, and buyer guidance",
   description:
-    "Starry Van is an independent Class B camper and adventure van buyer's guide founded by Mark Abplanalp in Post Falls, Idaho. Built on manufacturer-verified specification ledgers and real ownership of a 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile.",
+    "Starry Van is an independent Class B camper van and 4x4 overland buyer's guide founded by Mark Abplanalp in Post Falls, Idaho, built on manufacturer-verified specifications, practical upgrade guides, and straightforward buying advice.",
   email: "mark@kodecite.ai",
   resendFromDefault: "Starry Van Website <inquiries@contact.kodecite.com>",
   foundingYear: "2024",
@@ -31,10 +31,10 @@ export const BUSINESS = {
   areaServed: "United States & Canada (National Class B Buyer Guide)",
   founder: {
     name: "Mark Abplanalp",
-    jobTitle: "Founder & Class B Van Owner",
+    jobTitle: "Founder & Editor",
     location: "Post Falls, Idaho",
-    vanOwned: "2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile",
-    bio: "Owner of a 2013 Mercedes-Benz Sprinter 170 EXT built by Sportsmobile, based in Post Falls, Idaho. After starting in a self-converted Ford Transit work van and spending two years researching factory and custom builders, Mark built Starry Van to give Class B buyers one place where every specification is checked against manufacturer sources.",
+    vanOwned: "Mercedes-Benz Sprinter 170 EXT Sportsmobile",
+    bio: "Founder of Starry Van in Post Falls, Idaho, and longtime Mercedes-Benz Sprinter and Ford Transit camper van owner. Mark built Starry Van to give Class B and 4x4 shoppers one straightforward place where specifications, pricing, and practical upgrades are checked straight against manufacturer sources.",
   },
   editorialRules: [
     "Every published specification in our comparison pool traces to a manufacturer spec page, brochure, or explicitly labeled dealer sticker in our fact ledger.",

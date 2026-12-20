@@ -22,9 +22,9 @@ const VOLT_CHOICES: { value: NominalBatteryVolts; label: string }[] = [
 
 export default function SellVanForm() {
   const [sellerType, setSellerType] = useState(
-    "Authorized Dealer / Floor Salesperson"
+    "RV Dealer / Sales Team"
   );
-  const [listingMode, setListingMode] = useState("Turnkey Van Ready Now");
+  const [listingMode, setListingMode] = useState("In-Stock Van Ready Now");
   const [year, setYear] = useState("2026");
   const [makeModel, setMakeModel] = useState("");
   const [chassis, setChassis] = useState("Mercedes-Benz Sprinter");
@@ -147,18 +147,14 @@ export default function SellVanForm() {
         <div className="h-[3px] w-full bg-alpine-bright" aria-hidden="true" />
         <div className="p-8 text-center">
           <p className="font-display font-extrabold uppercase text-3xl text-chalk mb-2">
-            Founding Listing Received ✓
+            Submission Received ✓
           </p>
           <p className="text-chalk/80 text-sm leading-relaxed max-w-lg mx-auto">
-            Thanks, {name.trim()}. We review every founding partner listing
-            directly in {BUSINESS.address.display}, prepare your{" "}
-            <strong className="text-chalk">30-Point Verified Dossier</strong>,
-            and will send your live{" "}
-            <strong className="text-chalk">/for-sale</strong> link +{" "}
-            <strong className="text-chalk">
-              Printable 8.5×11&Prime; Monroney Window Sticker (with QR code)
-            </strong>{" "}
-            to <strong className="text-champagne">{email.trim()}</strong>.
+            Thanks, {name.trim()}. We received your details in{" "}
+            {BUSINESS.address.display} and will follow up at{" "}
+            <strong className="text-champagne">{email.trim()}</strong> with a
+            preview link and printable QR window sticker before anything goes
+            live.
           </p>
         </div>
       </div>
@@ -204,22 +200,24 @@ export default function SellVanForm() {
               onChange={(e) => setSellerType(e.target.value)}
               className={inputCls}
             >
-              <option>Authorized Dealer / Floor Salesperson</option>
+              <option>RV Dealer / Sales Team</option>
               <option>Custom Van Builder / Upfitter</option>
-              <option>Private Owner / Consignment</option>
+              <option>Overland Gear / Accessory Brand</option>
+              <option>Private Seller</option>
             </select>
           </label>
 
           <label className="block">
-            <span className={labelCls}>Listing Mode *</span>
+            <span className={labelCls}>What Are You Featuring? *</span>
             <select
               value={listingMode}
               onChange={(e) => setListingMode(e.target.value)}
               className={inputCls}
             >
-              <option>Turnkey Van Ready Now</option>
-              <option>Open 2026 / 2027 Custom Build Slot</option>
-              <option>Private Owner Sale</option>
+              <option>In-Stock Van Ready Now</option>
+              <option>Open Custom Build Spot</option>
+              <option>Featured Gear / Brand Sponsorship</option>
+              <option>Private Van Sale</option>
             </select>
           </label>
         </div>

@@ -17,7 +17,7 @@ const HERO_IMG =
 const HERO_OG =
   "/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test-og-1200x630.jpg";
 const HERO_ALT =
-  "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile backed up to a 12-foot residential RV shop garage door";
+  "Mercedes-Benz Sprinter 170 EXT Sportsmobile backed up to a 12-foot residential RV shop garage door";
 
 export const GARAGE_FAQS = [
   {
@@ -36,9 +36,9 @@ export const GARAGE_FAQS = [
       "Yes. Open the Notes & Share tab and tap Copy AI Setup to give your assistant StarryVan's 1-tap Action link format so it can save vans, Method wheels, suspension kits, or web links directly to your board.",
   },
   {
-    question: "Will Deal Alerts spam me or share my email with dealers?",
+    question: "Will Deal Alerts spam my inbox?",
     answer:
-      "Never. Deal Alerts are off by default, never sold to dealers, and only notify you for the exact triggers and ZIP radius you pick. You can turn them off in one tap anytime.",
+      "Never. Deal Alerts are off by default and only notify you for the exact triggers and ZIP radius you pick. You can turn them off in one tap anytime.",
   },
 ] as const;
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BUSINESS, ORIGIN } from "@/lib/business";
+import { ORIGIN } from "@/lib/business";
 import {
   FOUNDER_REFERENCE_SHOWCASE,
   buildFacebookMarketplaceCopy,
@@ -20,24 +20,24 @@ import { steps } from "@/lib/quiz";
 import { vans } from "@/lib/vans";
 
 const HERO_ALT =
-  "4K Nikon Z8 photograph of Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile parked inside an LED-lit 35-foot heated RV bay";
+  "Mercedes-Benz Sprinter 170 EXT Sportsmobile parked inside an LED-lit 35-foot heated RV bay";
 
 export const metadata: Metadata = buildPageMetadata({
   title:
-    "List a Class B Camper Van, 4x4 Rig or Custom Build Slot | Starry Van",
+    "List Inventory or Partner With StarryVan | Dealers, Builders & Brands",
   description:
-    "Founding partner onboarding for RV dealers, custom van builders, and private Class B & 4x4 owners. Reach high-intent shoppers with independent factory-benchmarked spec dossiers and direct buyer inquiry routing.",
+    "Showcase in-stock Class B camper vans, 4x4 crossovers, custom builder openings, or overland gear to high-intent shoppers actively comparing specs on Starry Van.",
   path: "/sell",
   image:
     "/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test-og-1200x630.jpg",
   imageAlt:
-    "Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile reference showcase inside a 12-foot RV garage bay",
+    "Mercedes-Benz Sprinter 170 EXT Sportsmobile inside a 12-foot RV garage bay",
   keywords: [
     "sell Class B camper van",
     "list custom camper van build slot",
-    "camper van Monroney window sticker",
-    "Class B camper van 30-point build sheet",
-    "sell Sportsmobile Sprinter",
+    "camper van dealer inventory partner",
+    "Class B camper van advertising",
+    "camper van window sticker",
     "list Remote Vans Storyteller Revel",
   ],
 });
@@ -45,32 +45,32 @@ export const metadata: Metadata = buildPageMetadata({
 const PARTNER_TRACKS = [
   {
     index: "01",
-    eyebrow: "Track A · RV Dealers & Sales Teams",
-    title: "Reach Qualified Six-Figure Buyers Already Comparing Your Lineup",
+    eyebrow: "RV Dealers & Sales Teams",
+    title: "Move In-Stock Units Sitting On Your Lot Faster",
     points: [
-      `Put in-stock Sprinter, Transit, ProMaster, and 4x4 units directly in front of nationwide shoppers using our ${vans.length}-model spec comparison engine and ${steps.length}-question rig matcher.`,
-      "Highlight real engineering advantages—like 16.8 kWh 51V lithium, 48V second alternators, and heated tanks—side-by-side against rival nameplates.",
-      "Receive structured buyer inquiries (budget, timeline, financing/cash status) directly to your sales desk with zero lead-broker resale.",
+      `Put real in-stock Sprinter, Transit, ProMaster, and 4x4 units directly in front of buyers already researching your lineup across our ${vans.length}-model comparison engine and ${steps.length}-question matcher.`,
+      "Highlight real factory options—like 48V lithium banks, second alternators, AWD packages, and heated tanks—so buyers see the true value on your window sticker.",
+      "Receive qualified buyer inquiries straight to your sales team.",
     ],
   },
   {
     index: "02",
-    eyebrow: "Track B · Custom Van & 4x4 Builders",
-    title: "List Turnkey Spec Rigs & Open 2026/2027 Production Slots",
+    eyebrow: "Custom Van & 4x4 Builders",
+    title: "Showcase Demo Builds & Upcoming Production Openings",
     points: [
-      "Publish open Sprinter, Transit, ProMaster, and 4x4 truck build slots alongside completed shop demo vans—with clear conversion-only vs. turnkey pricing.",
-      "Translate raw electrical engineering (Ah × Voltage) into normalized kWh and off-grid A/C runtime hours buyers understand immediately.",
-      "Reach buyers actively filtering by 4-season plumbing, 12-ft RV shop door clearance, and custom layouts.",
+      "Feature completed spec vans alongside open Sprinter, Transit, ProMaster, and 4x4 truck build spots—with clear conversion-only vs. turnkey pricing.",
+      "Translate electrical specs (Ah × Voltage) into straightforward usable kWh and off-grid A/C runtime hours buyers understand immediately.",
+      "Connect with shoppers actively filtering by 4-season plumbing, garage-door clearance, and custom floor plans.",
     ],
   },
   {
     index: "03",
-    eyebrow: "Track C · Private Class B & Overland Owners",
-    title: "Document Real Upgrades & Winter Storage History Properly",
+    eyebrow: "Overland Gear Brands & Private Sellers",
+    title: "Feature Upgrades, Accessories, Or Well-Kept Private Rigs",
     points: [
-      "Show prospective buyers what generic classifieds bury: Agile/Van Compass suspension stages, LiFePO4 BMS health, and indoor heated winter storage.",
-      "Auto-attach our verified manufacturer baseline ledger so buyers see exactly what your factory options and aftermarket upgrades cost new.",
-      "Zero consignment lock-ins and zero automated lead-broker spam.",
+      "Gear & accessory brands: sponsor relevant model, power, and suspension guides where owners are actively choosing upgrades.",
+      "Private sellers: showcase aftermarket suspension, lithium battery health, and indoor storage history clearly alongside factory baseline specs.",
+      "Simple flat-rate or partner options—reach out below or on /contact.",
     ],
   },
 ] as const;
@@ -126,25 +126,15 @@ export default function SellPage() {
       />
 
       <PageHeroBanner
-        parentCrumb={{ label: "Vans For Sale", href: "/for-sale" }}
-        breadcrumbLabel="List a Van or Build Slot"
-        eyebrow={`01 // Founding Partner Onboarding · ${BUSINESS.address.display}`}
-        title="Put Your Rigs & Build Slots In Front Of Serious Overland Buyers."
+        parentCrumb={{ label: "Price & Spec Lookup", href: "/for-sale" }}
+        breadcrumbLabel="Partner & List With StarryVan"
+        eyebrow="For Dealers, Custom Builders, Gear Brands & Sellers"
+        title="Put Your Vans, Build Spots, Or Gear In Front Of Ready Buyers."
         subtitle={
           <p>
-            We are onboarding founding Pacific Northwest &amp; Western RV
-            dealers, custom van builders, and private owners—pairing qualified{" "}
-            <Link
-              href="/for-sale"
-              className="text-champagne underline hover:text-chalk font-semibold"
-            >
-              /for-sale
-            </Link>{" "}
-            placement with{" "}
-            <strong className="text-chalk">
-              independent factory-benchmarked spec verification
-            </strong>{" "}
-            and direct buyer inquiry routing.
+            Work with StarryVan to feature in-stock dealer units, custom build
+            openings, overland hardware, or private rigs right where high-intent
+            Class B and 4x4 shoppers are comparing models.
           </p>
         }
         imageSrc="/images/garage-fit-test/sprinter-170-ext-inside-35ft-heated-shop.webp"
@@ -157,13 +147,13 @@ export default function SellPage() {
             href="#submit-listing"
             className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg shadow-black/40"
           >
-            Submit A Van Or Build Slot &darr;
+            Submit Inventory or Partner Inquiry &darr;
           </a>
           <a
             href="#live-listing-preview"
             className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep/80 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm transition-colors backdrop-blur-xs"
           >
-            Inspect Sample Verified Dossier
+            See Sample Listing &amp; Window Sticker
           </a>
         </div>
       </PageHeroBanner>
@@ -219,8 +209,7 @@ export default function SellPage() {
             <div className="inline-flex items-center gap-3">
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
               <span className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne">
-                Founder&apos;s Reference Build — Live Format Preview (Not For
-                Sale)
+                Sample Spec Sheet &amp; Lot Sticker Preview (Not For Sale)
               </span>
             </div>
             <span className="font-mono text-xs text-chalk/65">
@@ -232,28 +221,20 @@ export default function SellPage() {
           </div>
 
           <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-chalk leading-[0.95] mb-3">
-            See Our 30-Point Build Dossier &amp; 8.5&times;11&quot; Monroney Window Sticker.
+            Clean Online Spec Sheet + Printable 8.5&times;11&quot; Lot Window Sticker.
           </h2>
           <p className="text-chalk/80 text-sm md:text-base max-w-3xl leading-relaxed mb-10">
-            Shown below using founder {BUSINESS.founder.name}&apos;s real{" "}
-            <strong className="text-chalk">{demo.title}</strong> (
+            Every listed van gets a clear, easy-to-scan spec sheet covering
+            power, water, roof clearance, and winter setup—plus a printable
+            8.5&times;11&quot; QR window sticker for showroom floors, overland
+            events, and walkaround packets (
             <Link
               href="/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth"
               className="text-champagne underline hover:text-chalk"
             >
-              measured firsthand Dec 1, 2026 inside 12-ft RV shop bays
+              see our 12-ft RV garage clearance guide
             </Link>
-            ). Real custom vans and 4x4 rigs have dozens of critical system
-            details—so every approved listing gets a structured{" "}
-            <strong className="text-chalk">
-              6-category, 30-point online build dossier
-            </strong>{" "}
-            plus a{" "}
-            <strong className="text-chalk">
-              1-page printable 8.5&times;11&quot; Monroney window sticker with QR
-              code
-            </strong>{" "}
-            for dealer lots, Overland Expo booths, and buyer packets.
+            ).
           </p>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -273,8 +254,7 @@ export default function SellPage() {
               <div className="p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                   <span className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
-                    {demo.year} · {demo.maker} · {demo.location.city},{" "}
-                    {demo.location.state}
+                    {demo.maker} · {demo.location.city}, {demo.location.state}
                   </span>
                   <span className="font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 bg-basalt-deep border border-white/16 text-chalk">
                     {demo.priceLabel}
@@ -289,10 +269,10 @@ export default function SellPage() {
 
                 <div className="flex items-center justify-between gap-2 pb-2.5 mb-4 border-b border-white/14">
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne">
-                    Structured 6-Category · 30-Point Build Dossier
+                    6-Category Structured Build Spec Sheet
                   </span>
                   <span className="font-mono text-[11px] text-chalk/60">
-                    Answers 90% of repetitive buyer DMs upfront
+                    Answers key buyer questions upfront
                   </span>
                 </div>
 
@@ -342,7 +322,7 @@ export default function SellPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/api/spec-card/demo?v=monroney2"
-                  alt="StarryVan 8.5x11 Monroney Lot & Overland-Show Window Sticker preview for Mark Abplanalp's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile"
+                  alt="StarryVan 8.5x11 Lot & Show Window Sticker preview for a Mercedes-Benz Sprinter 170 EXT Sportsmobile"
                   width={1360}
                   height={1760}
                   loading="eager"
@@ -386,17 +366,24 @@ export default function SellPage() {
             <div className="inline-flex items-center gap-3 mb-2">
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
               <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-                Founding Listing Intake Studio
+                Submit Inventory or Partner Inquiry
               </p>
             </div>
             <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-ink leading-[0.96] mb-3">
-              Submit A Turnkey Rig Or Custom Builder Slot.
+              List a Van, Build Spot, or Brand Partnership.
             </h2>
             <p className="text-ink-muted text-sm md:text-base leading-relaxed">
-              Complete what you have on hand—Mark verifies factory baselines
-              from our primary ledger, prepares your{" "}
-              <strong className="text-ink">Verified Listing Dossier</strong>,
-              and emails a proof link before anything goes live.
+              Share the basics you have on hand below—we&apos;ll match factory
+              specs, put together a clean preview, and follow up before anything
+              goes live. For gear sponsorships or affiliate inquiries, you can
+              also{" "}
+              <Link
+                href="/contact"
+                className="text-signal-ink font-semibold underline hover:text-ink"
+              >
+                reach out on /contact
+              </Link>
+              .
             </p>
           </div>
 

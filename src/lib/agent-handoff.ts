@@ -464,8 +464,8 @@ export function buildStarryHandoffUrl(
       missingRequiredFields,
       requiresHumanSubmit: true as const,
       expectation: matchedVan
-        ? `Opening this URL pre-fills the free StarryVan Price, Spec & Availability Check on ${formatVanName(matchedVan.maker, matchedVan.name)} for human confirmation. Submitting sends your request directly to StarryVan for review within 1–2 business days (never auto-routed to dealership CRM call lists).`
-        : "Opening this URL pre-fills the free StarryVan Rig Finder & Listing Check on /for-sale for human confirmation. Submitting sends your criteria directly to StarryVan within 1–2 business days (zero dealer CRM call-center spam).",
+        ? `Opening this URL pre-fills the StarryVan Availability & Builder Inquiry on ${formatVanName(matchedVan.maker, matchedVan.name)} for human confirmation. Submitting sends your request directly to StarryVan for email follow-up within 1–2 business days.`
+        : "Opening this URL pre-fills the StarryVan Van Availability Request on /for-sale for human confirmation. Submitting sends your criteria directly to StarryVan for email follow-up within 1–2 business days.",
     };
   }
 

@@ -133,7 +133,7 @@ export function ListingInquiryForm({
           Inquire Or Request Walkaround Video
         </h3>
         <p className="text-xs text-chalk/65 leading-relaxed">
-          Direct human follow-up—never routed into automated call-center spam.
+          Direct email follow-up on availability, build sheet, or walkaround video.
         </p>
 
         <label className="block">

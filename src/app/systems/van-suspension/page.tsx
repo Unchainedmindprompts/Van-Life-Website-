@@ -26,7 +26,7 @@ import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 const PAGE_TITLE =
   "Verified Camper Van Suspension, Anti-Sway & Wheel Upgrades (Sprinter, Transit & ProMaster) | Starry Van";
 const PAGE_DESCRIPTION =
-  "Engineering ledger, founder's 2013 Sprinter 3500 EXT Sportsmobile case study, and interactive sway/sag matcher comparing Agile Offroad Bilstein & RIP kits, Van Compass Stage 4.3 & Topo 2.0, SumoSprings, and Method 901/703 van wheels.";
+  "Engineering ledger, Sprinter 3500 EXT Sportsmobile install case study, and interactive sway/sag matcher comparing Agile Offroad Bilstein & RIP kits, Van Compass Stage 4.3 & Topo 2.0, SumoSprings, and Method 901/703 van wheels.";
 const HERO_ALT =
   "Close-up of a matte-black alloy van wheel and all-terrain tire showing a golden-yellow front coilover strut spring and brushed aluminum piggyback shock damper inside the wheel well of a white adventure camper van";
 
@@ -66,13 +66,13 @@ const jsonLd = buildPageGraph([
         "@type": "ImageObject",
         url: `${ORIGIN}/images/suspension/sprinter-3500-before-stock-suspension-steel-wheels.webp`,
         caption:
-          "Before upgrade: 2013 Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile on stock suspension and silver steel dually wheels with nose-down rake.",
+          "Before upgrade: Mercedes-Benz Sprinter 3500 170 EXT Sportsmobile on stock suspension and silver steel dually wheels with nose-down rake.",
       },
       {
         "@type": "ImageObject",
         url: `${ORIGIN}/images/suspension/sprinter-3500-after-agile-coilover-method-901-golden-hour.webp`,
         caption:
-          "After upgrade: 2013 Sprinter 3500 EXT lifted ~1.5–2.0 inches up front with Agile Bilstein coilovers, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels.",
+          "After upgrade: Sprinter 3500 EXT lifted ~1.5–2.0 inches up front with Agile Bilstein coilovers, Fox 2.5 rear shocks, and matte-black Method 901 dually wheels.",
       },
     ],
     breadcrumb: { "@id": `${PAGE_URL}#breadcrumb` },

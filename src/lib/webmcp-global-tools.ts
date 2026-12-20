@@ -220,7 +220,7 @@ export function buildGlobalWebMcpTools(
     },
     {
       name: "starryvan_build_handoff_url",
-      description: `Build a 1-click pre-filled human-reviewable URL for StarryVan's free Price, Spec & Availability Check (/models/[slug]#buyer-concierge or /for-sale#buyer-alert across ${vans.length} verified rigs), any of 8 verified PNW custom builders (/builders/[slug]), or Used Van Alerts & editorial questions (/contact). Never submits without human confirmation and never auto-routes to dealership CRM call centers.`,
+      description: `Build a 1-click pre-filled human-reviewable URL for StarryVan's Availability & Builder Inquiry (/models/[slug]#buyer-concierge or /for-sale#buyer-alert across ${vans.length} verified rigs), any of 8 verified PNW custom builders (/builders/[slug]), or Used Van Alerts & editorial questions (/contact). Never submits without human confirmation.`,
       annotations: {
         readOnlyHint: true,
         destructiveHint: false,

@@ -319,7 +319,7 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
       "/images/garage-fit-test/sprinter-170-ext-12ft-rv-garage-door-fit-test.webp",
     secondaryPhotoSrc: "/DSC_0795.jpeg",
     photoAlt:
-      "Founder Mark Abplanalp's 24 ft 2 in 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile parked inside a 12-foot RV garage bay",
+      "24 ft 2 in Mercedes-Benz Sprinter 170 EXT Sportsmobile parked inside a 12-foot RV garage bay",
     photoFit: "cover",
     silhouette: "sprinter-170-ext-awd",
     lengthLabel: "24' 2\" (290\")",
@@ -329,7 +329,7 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
     chassisCallout: "Sportsmobile Sprinter 170\" EXT",
     garageRefFeet: 12,
     caption:
-      "Founder's 2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile (24' 2\" overall length)",
+      "Mercedes-Benz Sprinter 170 EXT Sportsmobile (24' 2\" overall length)",
   },
   "transit-awd": {
     silhouette: "transit-awd",
