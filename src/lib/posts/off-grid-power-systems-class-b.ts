@@ -16,7 +16,7 @@ export const article_offGridPowerSystemsClassB: PostContent = {
     },
     {
       "type": "table",
-      "caption": "Verified House Battery, Inverter, Solar & Alternator Benchmarks Across Our 19-Model Class B Pool ([Compare Live](/compare))",
+      "caption": "Verified House Battery, Inverter, Solar & Alternator Benchmarks Across All 19 Verified Class B Models",
       "headers": [
         "Model",
         "Standard House Battery",
@@ -33,6 +33,13 @@ export const article_offGridPowerSystemsClassB: PostContent = {
           "5-yr / 2,000-cycle Lithionics warranty · Nomadic X2 48V A/C"
         ],
         [
+          "[Remote Vans Oasis](/models/remote-vans-oasis) ($224,900)",
+          "16.8 kWh 51V Lithionics NEVERDIE lithium (100% usable)",
+          "3,000W inverter/charger (5,500W boost)",
+          "48V 100A Lithionics generator alternator + 200W roof solar",
+          "5-yr / 2,000-cycle Lithionics warranty · Nomadic X3 48V A/C"
+        ],
+        [
           "[Remote Vans Aegis](/models/remote-vans-aegis) ($247,900)",
           "16.8 kWh 51V Lithionics NEVERDIE lithium (100% usable)",
           "3,000W inverter/charger (5,500W boost)",
@@ -40,7 +47,7 @@ export const article_offGridPowerSystemsClassB: PostContent = {
           "5-yr / 2,000-cycle Lithionics warranty · Nomadic X3 48V A/C"
         ],
         [
-          "[Grech Terreno](/models/grech-terreno) ($290,400)",
+          "[Grech Terreno](/models/grech-terreno) ($290,400+)",
           "16.8 kWh 51V Lithionics lithium-ion (generator replacement)",
           "3,000W Victron inverter/charger",
           "High-output alternator charging + rooftop solar",
@@ -54,6 +61,20 @@ export const article_offGridPowerSystemsClassB: PostContent = {
           "Built-in internal battery heater standard"
         ],
         [
+          "[Remote Vans T-45](/models/remote-vans-t45) ($174,900)",
+          "8.4 kWh 51V Lithionics NEVERDIE lithium",
+          "3,000W inverter/charger (5,500W boost)",
+          "48V 100A Lithionics generator alternator + 200W roof solar",
+          "Lowest-priced 51V Sprinter AWD · Nomadic X2 48V A/C"
+        ],
+        [
+          "[Grand Design Lineage Series VT](/models/grand-design-lineage-vt) ($208,813+)",
+          "8.4 kWh 51V Lithionics lithium (8,448 Wh)",
+          "3,000W Lithionics pure sine wave inverter",
+          "Dedicated 51V alternator charging + Merlin rooftop solar",
+          "Heated 51V lithium + 20,000 BTU under-chassis split A/C"
+        ],
+        [
           "[Storyteller Overland MODE](/models/storyteller-overland-mode) ($192,206)",
           "8.4 kWh M-Power lithium system (Lithionics)",
           "3,000W high-capacity inverter",
@@ -63,23 +84,30 @@ export const article_offGridPowerSystemsClassB: PostContent = {
         [
           "[Winnebago Travato](/models/winnebago-travato) (~$183,783 dealer)",
           "8.4 kWh Lithionics lithium (Winnebago Power Max; 2nd pack optional)",
-          "3,600W pure sine (7,200W surge) EcoFlow Power Hub Pro (dealer spec)",
-          "Alternator + solar integration via 5-in-1 hub",
+          "3,600W pure sine (7,200W surge) EcoFlow Power Hub Pro",
+          "Alternator + 245W solar integration via 5-in-1 hub",
           "Extended-season Truma Combi G Comfort Plus"
         ],
         [
-          "[Winnebago Revel](/models/winnebago-revel) ($261,808 MSRP)",
+          "[Winnebago Revel](/models/winnebago-revel) ($261,808+ MSRP)",
           "8.4 kWh 51.2V Power MAX Lithionics lithium (16.8 kWh optional)",
           "3,600W pure sine (7,200W surge) Winnebago x EcoFlow Power Hub Pro",
           "Dual-alternator charging + 210W MPPT solar",
           "Heated Lithionics pack · Hydronic heating · 35 gal interior fresh tank"
         ],
         [
-          "[Coachmen Galleria](/models/coachmen-galleria) (~$236,822 dealer)",
-          "330 Ah AGM standard (optional 640 Ah Lithionics lithium deletes gen)",
-          "2,000W Victron standard (3,000W on lithium option)",
-          "330W solar (3x110W); 2nd alternator included w/ 640 Ah lithium option",
-          "Optional 640 Ah Lithionics pack includes internal battery heater"
+          "[Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22) ($207,995+)",
+          "460Ah Eco-Ion self-heating LiFePO4 (~5.9 kWh)",
+          "3,000W Xantrex Freedom XC Pro inverter/charger",
+          "300W rooftop solar w/ MPPT + chassis alternator charging",
+          "Self-heating Eco-Ion lithium standard · 5-yr/60k-mi coach warranty"
+        ],
+        [
+          "[Thor Palladium](/models/thor-palladium) ($189,560+)",
+          "400Ah 12V Re(Li)able lithium (~5.1 kWh)",
+          "3,000W pure sine wave inverter",
+          "200W rooftop solar w/ MPPT + alternator charging",
+          "Timberline hydronic heat + heated holding tanks"
         ],
         [
           "[Coachmen Nova](/models/coachmen-nova) (~$178,801 dealer)",
@@ -87,6 +115,27 @@ export const article_offGridPowerSystemsClassB: PostContent = {
           "2,000W Xantrex inverter w/ Auto Gen Start",
           "220W standard solar (+190W on optional pop-top)",
           "AGM tolerates cold charging better than unheated LiFePO4, at 50% usable depth"
+        ],
+        [
+          "[Coachmen Galleria](/models/coachmen-galleria) (~$236,822 dealer)",
+          "330 Ah AGM standard (optional 640 Ah Lithionics lithium deletes gen)",
+          "2,000W Victron standard (3,000W on lithium option)",
+          "330W solar (3×110W); 2nd alternator included w/ 640 Ah lithium option",
+          "Optional 640 Ah Lithionics pack includes internal battery heater"
+        ],
+        [
+          "[Coachmen Beyond](/models/coachmen-beyond) (~$215,000 dealer)",
+          "Dual AGM w/ Onan generator std (optional Li3 640Ah ~8.2 kWh Lithionics)",
+          "2,000W Xantrex std (3,000W Victron w/ Li3 lithium option)",
+          "220W–330W rooftop solar; high-output charging on Li3 option",
+          "12V tank heating pads std · Verify Li3 option on build sheet"
+        ],
+        [
+          "[Entegra Coach Expanse](/models/entegra-expanse) (~$213,713 dealer)",
+          "Dual 12V AGM standard (optional 48V smart lithium package on 21T)",
+          "2,000W–3,000W pure sine inverter + 2,800W Onan gas gen (21B)",
+          "200W rooftop solar + chassis charging",
+          "12V heated tank pads std · Optional 21T adds 48V A/C & lithium"
         ],
         [
           "[Winnebago Solis](/models/winnebago-solis) ($156,254 59P)",
@@ -107,7 +156,7 @@ export const article_offGridPowerSystemsClassB: PostContent = {
     {
       "type": "h2",
       "heading": "12V vs. 48V / 51.2V architecture: why flagship vans left 12 volts behind",
-      "text": "Look at the top three rows of our verified ledger table—[Remote Vans Friday](/models/remote-vans-friday), [Remote Vans Aegis](/models/remote-vans-aegis), and [Grech Terreno](/models/grech-terreno)—plus optional EcoFlow Power Hub architectures on Winnebago models. All of them run **`48V` nominal (`51.2V` LiFePO4)** primary house buses rather than traditional `12V` (`12.8V`) banks. Basic Ohm's Law (`Amps = Watts ÷ Volts`, and resistive heat loss `P = I²R`) explains why. Pulling `3,000 watts` simultaneously for an induction burner and a hair dryer or microwave across a `12V` battery bank draws **`250 amps` of continuous DC current**, requiring wrist-thick `4/0 AWG` copper welding cables, massive busbars, heavy fusing, and significant inverter thermal throttling. Raise the battery voltage fourfold to `51.2V` and that exact same `3,000-watt` load pulls under **`60 amps`**, slashing resistive heat losses by a factor of sixteen (`1/16`), shrinking cable weight, and allowing native `48V` DC rooftop air conditioners (such as the Nomadic Cooling X2 and X3 units on Remote Vans) to run overnight without DC-to-120V-AC inverter conversion losses."
+      "text": "Look at the top rows of our verified ledger table—[Remote Vans Friday](/models/remote-vans-friday), [Remote Vans Oasis](/models/remote-vans-oasis), [Remote Vans Aegis](/models/remote-vans-aegis), and [Grech Terreno](/models/grech-terreno) at `16.8 kWh`, plus `8.4 kWh` `51V` architectures on the [Remote Vans T-45](/models/remote-vans-t45), [Grand Design Lineage Series VT](/models/grand-design-lineage-vt), and [Winnebago Revel](/models/winnebago-revel). All of them run **`48V` nominal (`51.2V` LiFePO4)** primary house buses rather than traditional `12V` (`12.8V`) banks. Basic Ohm's Law (`Amps = Watts ÷ Volts`, and resistive heat loss `P = I²R`) explains why. Pulling `3,000 watts` simultaneously for an induction burner and a hair dryer or microwave across a `12V` battery bank draws **`250 amps` of continuous DC current**, requiring wrist-thick `4/0 AWG` copper welding cables, massive busbars, heavy fusing, and significant inverter thermal throttling. Raise the battery voltage fourfold to `51.2V` and that exact same `3,000-watt` load pulls under **`60 amps`**, slashing resistive heat losses by a factor of sixteen (`1/16`), shrinking cable weight, and allowing native `48V` DC rooftop air conditioners (such as the Nomadic Cooling X2 and X3 units on Remote Vans) to run overnight without DC-to-120V-AC inverter conversion losses."
     },
     {
       "type": "p",
@@ -149,8 +198,8 @@ export const article_offGridPowerSystemsClassB: PostContent = {
       "type": "ul",
       "heading": "Right-sizing your Class B electrical spec",
       "items": [
-        "Tier 1 — Campground & Fair-Weather Weekend Road Trippers (`Dual AGM` or `2–4 kWh` lithium): Base [Thor Tellaro](/models/thor-tellaro), [Thor Sequence](/models/thor-sequence), [Winnebago Solis 59P](/models/winnebago-solis), and [Coachmen Nova](/models/coachmen-nova) work fine if you plug into 30A shore pedestals at night and only run lights, water pump, furnace fan, phones, and fridge between stops—relying on the onboard generator for brief afternoon A/C.",
-        "Tier 2 — All-Season Boondockers & Overnight Off-Grid A/C (`5 kWh` to `10.3 kWh` lithium + 2nd alternator): Solis w/ optional `5 kWh` EcoFlow kit, [Winnebago Revel](/models/winnebago-revel) (`8.4 kWh` Power MAX, expandable to `16.8 kWh`), [Storyteller MODE](/models/storyteller-overland-mode) (`8.4 kWh`), [Winnebago Travato](/models/winnebago-travato) (`8.4 kWh`), and [Airstream Interstate 24GLX](/models/airstream-interstate-24glx) (`10.3 kWh`) comfortably power Starlink, induction cooking, diesel/gas hydronic heat, and 5–8 hours of evening/overnight A/C cooling.",
+        "Tier 1 — Campground & Fair-Weather Weekend Road Trippers (`Dual AGM` or `2–4 kWh` lithium): Base [Thor Tellaro](/models/thor-tellaro), [Thor Sequence](/models/thor-sequence), [Winnebago Solis 59P](/models/winnebago-solis), [Coachmen Nova](/models/coachmen-nova), [Entegra Expanse](/models/entegra-expanse) (base 21B), [Coachmen Beyond](/models/coachmen-beyond) (base AGM), and [Coachmen Galleria](/models/coachmen-galleria) (base AGM) work fine if you plug into 30A shore pedestals at night and only run lights, water pump, furnace fan, phones, and fridge between stops—relying on the onboard generator for brief afternoon A/C.",
+        "Tier 2 — All-Season Boondockers & Overnight Off-Grid A/C (`5.1 kWh` to `10.3 kWh` lithium + high-output charging): [Thor Palladium](/models/thor-palladium) (`~5.1 kWh`), [Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22) (`~5.9 kWh` self-heating), [Remote Vans T-45](/models/remote-vans-t45) (`8.4 kWh` 51V), [Grand Design Lineage Series VT](/models/grand-design-lineage-vt) (`8.4 kWh` 51V), [Winnebago Revel](/models/winnebago-revel) (`8.4 kWh` Power MAX, expandable to `16.8 kWh`), [Storyteller MODE](/models/storyteller-overland-mode) (`8.4 kWh`), [Winnebago Travato](/models/winnebago-travato) (`8.4 kWh`), and [Airstream Interstate 24GLX](/models/airstream-interstate-24glx) (`10.3 kWh`) comfortably power Starlink, induction cooking, diesel/gas hydronic heat, and 5–8 hours of evening/overnight A/C cooling.",
         "Tier 3 — Full-Time Remote Workers, Pet Owners & Multi-Night Off-Grid A/C (`16.8 kWh` `51V` Lithionics + `48V` alternator): [Remote Vans Friday](/models/remote-vans-friday), [Remote Vans Oasis](/models/remote-vans-oasis), [Remote Vans Aegis](/models/remote-vans-aegis), and [Grech Terreno](/models/grech-terreno) (plus the `17.2 kWh` option on Interstate 24GLX or custom [Sportsmobile](/blog/sportsmobile-vs-factory-class-b) banks up to `1,600 Ah`) deliver generator-free overnight air conditioning and full-workday Starlink redundancy."
       ]
     },
@@ -226,7 +275,7 @@ export const article_offGridPowerSystemsClassB: PostContent = {
       "faqs": [
         {
           "question": "Which Class B camper vans have the largest factory lithium battery?",
-          "answer": "In our verified Class B pool, three models tie for the largest standard house bank at 16.8 kWh (51V Lithionics lithium): the Remote Vans Friday ($194,900 direct), the Remote Vans Aegis ($247,900 direct), and the Grech Terreno ($290,400 MSRP). The Airstream Interstate 24GLX comes standard with 10.3 kWh and offers an optional 17.2 kWh Advanced Power Plus upgrade, while Sportsmobile offers custom lithium banks up to 1,600 Ah."
+          "answer": "In our 19-model verified Class B pool, four verified Sprinter models tie for the largest standard house bank at 16.8 kWh (51V Lithionics lithium): the Remote Vans Friday ($194,900 direct), Remote Vans Oasis ($224,900 direct), Remote Vans Aegis ($247,900 direct), and Grech Terreno ($290,400+ MSRP). The Airstream Interstate 24GLX comes standard with 10.3 kWh and offers an optional 17.2 kWh Advanced Power Plus upgrade, Winnebago Revel (8.4 kWh base) offers a second Power MAX pack to reach 16.8 kWh, and Sportsmobile offers custom lithium banks up to 1,600 Ah."
         },
         {
           "question": "Can you run a Class B van air conditioner all night off lithium batteries?",
@@ -238,7 +287,7 @@ export const article_offGridPowerSystemsClassB: PostContent = {
         },
         {
           "question": "What happens to Class B lithium batteries below 32°F (0°C)?",
-          "answer": "LiFePO4 batteries can safely power appliances below freezing, but their Battery Management System (BMS) blocks incoming charging below ~32°F–35°F internal cell temperature to prevent permanent lithium plating damage. Cold-climate vans solve this with built-in internal battery heaters (standard on Airstream Interstate 24GLX, optional on Coachmen Galleria 640 Ah Lithionics) or mounting the bank inside the heated living envelope."
+          "answer": "LiFePO4 batteries can safely power appliances below freezing, but their Battery Management System (BMS) blocks incoming charging below roughly 32 to 35 degrees Fahrenheit internal cell temperature to prevent permanent lithium plating damage. Cold-climate vans solve this with built-in internal battery heaters (standard on Airstream Interstate 24GLX, Winnebago Revel Power MAX, Grand Design Lineage Series VT, and Pleasure-Way Ontour 2.2 Eco-Ion, and included with the optional 640 Ah Lithionics package on Coachmen Galleria) or by mounting the bank inside the heated living envelope."
         },
         {
           "question": "Can I plug a 30-amp Class B van into a 50-amp NEMA 14-50 RV outlet?",

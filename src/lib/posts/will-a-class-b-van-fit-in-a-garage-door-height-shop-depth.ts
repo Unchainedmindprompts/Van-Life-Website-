@@ -16,16 +16,16 @@ export const article_willAClassBVanFitInAGarageDoorHeightShopDepth: PostContent 
     },
     {
       "type": "h2",
-      "heading": "Real Class B roof heights across 14 benchmarked models (9' 0\" to 10' 1\")—and who still omits them",
-      "text": "Across the fourteen factory Class B models in our [verified comparison pool](/compare), ten models publish official manufacturer exterior heights ranging from **`9' 0\"` (`108 inches`)** on the [Winnebago Solis](/models/winnebago-solis) 59P and **`9' 4\"` (`112 inches`)** on the [Winnebago Travato](/models/winnebago-travato) and [Coachmen Nova](/models/coachmen-nova) up to **`10' 0\"` (`120 inches`)** on the AWD [Winnebago Revel](/models/winnebago-revel) and [Storyteller Overland Classic MODE OG](/models/storyteller-overland-mode) and **`10' 1\"` (`121 inches`)** on the [Grech Terreno-ion AWD](/models/grech-terreno). Meanwhile, all four [Remote Vans](/models/remote-vans-friday) models (`T-45`, `Friday`, `Oasis`, and `Aegis`) still leave overall roof-appliance exterior height unpublished on their manufacturer spec sheets—because optional tire sizes, Van Compass suspension packages, roof racks, Starlink dishes, and 48V Nomadic rooftop A/C units shift final height by several inches across trims."
+      "heading": "Real Class B roof heights across all 19 verified models (9' 0\" to 10' 4\")—and who still omits them",
+      "text": "Across all nineteen factory Class B models in our [verified comparison pool](/compare), fifteen models publish official manufacturer exterior heights ranging from **`9' 0\"` (`108 inches`)** on the [Winnebago Solis](/models/winnebago-solis) 59P and **`9' 4\"` (`112 inches`)** on the [Winnebago Travato](/models/winnebago-travato) and [Coachmen Nova](/models/coachmen-nova) up to **`10' 0\"` (`120 inches`)** on the AWD [Winnebago Revel](/models/winnebago-revel), [Storyteller Overland Classic MODE OG](/models/storyteller-overland-mode), [Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22), and [Entegra Coach Expanse](/models/entegra-expanse), **`10' 1\"` (`121 inches`)** on the [Grech Terreno-ion AWD](/models/grech-terreno), **`9' 11\" – 10' 2\"` (`119\"–122\"`)** on the [Grand Design Lineage Series VT](/models/grand-design-lineage-vt), and **`10' 4\"` (`124 inches`)** on the Ford Transit AWD [Thor Palladium](/models/thor-palladium). Meanwhile, all four [Remote Vans](/models/remote-vans-friday) models (`T-45`, `Friday`, `Oasis`, and `Aegis`) still leave overall roof-appliance exterior height unpublished on their manufacturer spec sheets—because optional tire sizes, Van Compass suspension packages, roof racks, Starlink dishes, and 48V Nomadic rooftop A/C units shift final height by several inches across trims."
     },
     {
       "type": "p",
-      "text": "Following our strict verification standard on [About Starry Van](/about), Table 1 below lists the exact published exterior length and manufacturer exterior-height status from our `data/facts/` ledger across fourteen benchmarked Class B models alongside my measured `24 ft 2 in` Sprinter `170 EXT` Sportsmobile—never guessing a number a manufacturer leaves blank, while showing clearly how every model stacks up against `7-foot`, `8-foot`, `10-foot`, and `12-foot` doors."
+      "text": "Following our strict verification standard on [About Starry Van](/about), Table 1 below lists the exact published exterior length and manufacturer exterior-height status from our `data/facts/` ledger across all nineteen verified Class B models alongside my measured `24 ft 2 in` Sprinter `170 EXT` Sportsmobile—never guessing a number a manufacturer leaves blank, while showing clearly how every model stacks up against `7-foot`, `8-foot`, `10-foot`, and `12-foot` doors."
     },
     {
       "type": "table",
-      "caption": "Table 1 — Verified Class B Exterior Lengths & Published Heights Across 14 Benchmarked Models vs. Standard Garage Doors ([Compare Models](/compare))",
+      "caption": "Table 1 — Verified Class B Exterior Lengths & Published Heights Across All 19 Verified Models vs. Standard Garage Doors",
       "headers": [
         "Model",
         "Chassis & Drive",
@@ -42,6 +42,14 @@ export const article_willAClassBVanFitInAGarageDoorHeightShopDepth: PostContent 
           "10' 0\" (120\" — Winnebago spec)",
           "No (Exceeds 8' by 24\")",
           "10' zero margin (clip risk) · 12' clears easily"
+        ],
+        [
+          "[Thor Palladium](/models/thor-palladium)",
+          "Ford Transit 350 148\" High Roof · AWD",
+          "19' 8\"",
+          "10' 4\" (124\" — Thor spec)",
+          "No (Exceeds 8' by 28\")",
+          "10' FAILS (10' 4\") · 12' clears easily"
         ],
         [
           "[Winnebago Solis](/models/winnebago-solis)",
@@ -108,6 +116,14 @@ export const article_willAClassBVanFitInAGarageDoorHeightShopDepth: PostContent 
           "10' leaves 8\" static margin · 12' leaves 32\" margin"
         ],
         [
+          "[Grand Design Lineage Series VT](/models/grand-design-lineage-vt)",
+          "Ford Transit 350HD 148\" High Roof · AWD",
+          "20' 11\"",
+          "9' 11\" – 10' 2\" (119\"–122\" — Grand Design spec)",
+          "No (Exceeds 8' by 23\"–26\")",
+          "10' FAILS up to 10' 2\" · 12' clears easily"
+        ],
+        [
           "[Winnebago Travato](/models/winnebago-travato)",
           "ProMaster 3500 159\" High Roof · FWD",
           "21' 0\"",
@@ -122,6 +138,30 @@ export const article_willAClassBVanFitInAGarageDoorHeightShopDepth: PostContent 
           "Not published by Remote Vans (275/70R17 + rack + X3 A/C)",
           "No (Lifted AWD + roof rack)",
           "10' high clip risk · 12' strongly recommended"
+        ],
+        [
+          "[Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22)",
+          "Ford Transit 350HD 148\" EXT DRW High Roof · AWD",
+          "21' 10\"",
+          "10' 0\" (120\" — Pleasure-Way spec)",
+          "No (Exceeds 8' by 24\")",
+          "10' zero margin (clip risk) · 12' clears easily"
+        ],
+        [
+          "[Entegra Coach Expanse](/models/entegra-expanse)",
+          "Ford Transit 350HD 148\" EXT High Roof · AWD",
+          "22' 0\"",
+          "10' 0\" (120\" — Entegra spec)",
+          "No (Exceeds 8' by 24\")",
+          "10' zero margin (clip risk) · 12' clears easily"
+        ],
+        [
+          "[Coachmen Beyond](/models/coachmen-beyond)",
+          "Ford Transit 350HD 148\" EXT DRW High Roof · AWD",
+          "22' 2\"",
+          "9' 11\" (119\" — Coachmen spec)",
+          "No (Exceeds 8' by 23\")",
+          "10' leaves 1\" static (apron risk!) · 12' clears"
         ],
         [
           "[Grech Terreno](/models/grech-terreno)",

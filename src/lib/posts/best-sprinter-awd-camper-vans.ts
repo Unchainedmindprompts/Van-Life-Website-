@@ -142,7 +142,7 @@ export const article_bestSprinterAwdCamperVans: PostContent = {
     },
     {
       "type": "callout",
-      "text": "**Outgrowing Cargo-Van Width or Want Custom Layout Authorship?** If you love the Sprinter 3500 AWD diesel powertrain but want `48–50` gallons of fresh water and an `84\"–86.5\"` insulated composite box, compare the [Winnebago EKKO 23B vs. Tiffin Open Trail 25 AO](/compare/winnebago-ekko-23b-vs-tiffin-open-trail-25ao). Prefer a custom 144\" or 170\" Sprinter tailored to your exact bike/ski garage? Read our [Field Van vs. Sportsmobile comparison](/blog/field-van-vs-sportsmobile) and [Pacific Northwest Custom Builders Directory](/builders)."
+      "text": "**Outgrowing Cargo-Van Width or Want Custom Layout Authorship?** If you love the Sprinter 3500 AWD diesel powertrain but want `48–53` gallons of fresh water and an `84\"–86.5\"` zero-slide insulated composite box, compare our three verified Sprinter 3500 AWD crossovers—the [Winnebago EKKO 23B vs. Tiffin Open Trail 25 AO](/compare/winnebago-ekko-23b-vs-tiffin-open-trail-25ao) and the [Entegra Coach Condor 23S](/models/entegra-condor-23s). Prefer a custom 144\" or 170\" Sprinter tailored to your exact bike/ski garage? Read our [Field Van vs. Sportsmobile comparison](/blog/field-van-vs-sportsmobile) and [Pacific Northwest Custom Builders Directory](/builders)."
     },
     {
       "type": "faq-group",

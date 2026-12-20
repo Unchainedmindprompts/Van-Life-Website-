@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { posts } from "../src/lib/posts.ts";
 import { postContent } from "../src/lib/post-content.ts";
+import { vans } from "../src/lib/vans.ts";
 import { modelPages, MODEL_PAGE_SLUGS } from "../src/lib/model-pages.ts";
 import { BUILDER_SLUGS } from "../src/lib/builders.ts";
 import { COMPARE_MATCHUP_SLUGS } from "../src/lib/compare-matchups.ts";
@@ -810,4 +811,72 @@ test("data/facts/*.json maps 1-to-1 with active models, legacy color shims & dea
       `Expected src/lib/posts/${modFile} (${stat.size} B) to stay well below Babel's 500 KB threshold`
     );
   }
+});
+
+test("cross-page factual parity: zero stale 12/14/27 pool counts in posts, zero internal links to retired /blog/sprinter-vs-transit-vs-promaster, and corporate twins share winterRating", () => {
+  const stalePoolPatterns = [
+    /\b(?:twelve|12|fourteen|14)\s+(?:verified|benchmarked)\s+(?:Class B\s+)?models\b/i,
+    /\b(?:twelve|12)\s+models\s+we\s+track\b/i,
+    /\b(?:twelve|12)\s+Class B\s+vans\s+we\s+track\b/i,
+    /\b27-rig\s+pool\b/i,
+    /\b27\s+verified\b/i,
+  ];
+
+  const postFiles = [
+    path.join(ROOT, "src/lib/posts.ts"),
+    ...fs
+      .readdirSync(path.join(ROOT, "src/lib/posts"))
+      .filter((f) => f.endsWith(".ts"))
+      .map((f) => path.join(ROOT, "src/lib/posts", f)),
+  ];
+
+  for (const file of postFiles) {
+    const rel = path.relative(ROOT, file);
+    const text = fs.readFileSync(file, "utf8");
+    for (const pattern of stalePoolPatterns) {
+      const match = text.match(pattern);
+      assert.equal(
+        match,
+        null,
+        `Found stale pre-expansion pool-count phrase "${match?.[0] ?? ""}" in ${rel}`
+      );
+    }
+  }
+
+  function walkPublicText(dir) {
+    const out = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) out.push(...walkPublicText(full));
+      else if (/\.(?:txt|md|json|html|xml|svg|js|webmanifest)$/i.test(entry.name)) {
+        out.push(full);
+      }
+    }
+    return out;
+  }
+
+  const linkCheckFiles = [
+    ...walkSrc(path.join(ROOT, "src")),
+    ...walkPublicText(path.join(ROOT, "public")),
+  ];
+  for (const file of linkCheckFiles) {
+    const rel = path.relative(ROOT, file);
+    const text = fs.readFileSync(file, "utf8");
+    assert.equal(
+      text.includes("/blog/sprinter-vs-transit-vs-promaster"),
+      false,
+      `Found internal link to legacy redirected slug /blog/sprinter-vs-transit-vs-promaster in ${rel}`
+    );
+  }
+
+  const thorSequence = vans.find((v) => v.id === "thor-sequence");
+  const thorTellaro = vans.find((v) => v.id === "thor-tellaro");
+  assert.ok(thorSequence, "thor-sequence missing in src/lib/vans.ts");
+  assert.ok(thorTellaro, "thor-tellaro missing in src/lib/vans.ts");
+  assert.equal(
+    thorSequence.winterRating,
+    thorTellaro.winterRating,
+    `Expected corporate twins thor-sequence ("${thorSequence.winterRating}") and thor-tellaro ("${thorTellaro.winterRating}") to share identical winterRating`
+  );
+  assert.equal(thorSequence.winterRating, "Extended season");
 });

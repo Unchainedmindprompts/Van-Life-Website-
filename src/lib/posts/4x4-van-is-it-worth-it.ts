@@ -2,7 +2,7 @@ import type { PostContent } from "../post-types";
 
 export const article_4x4VanIsItWorthIt: PostContent = {
   "slug": "4x4-van-is-it-worth-it",
-  "intro": "Walk any overland expo or RV showroom and almost every flagship Class B camper van wears aggressive all-terrain tires, recovery shackles, and an AWD or 4x4 badge. Behind that badge sits the single biggest price divide in the segment. In our verified twelve-model ledger, every Ram ProMaster camper is front-wheel drive and starts between $140,560 ([Thor Tellaro](/models/thor-tellaro)) and an ~$183,783 verified dealer base ([Winnebago Travato](/models/winnebago-travato)). Stepping up to an all-wheel-drive Mercedes-Benz Sprinter starts at $192,206 for the [Storyteller Overland MODE](/models/storyteller-overland-mode) and climbs to $290,400 for the [Grech Terreno](/models/grech-terreno)—a $36,000 to $51,000 jump over entry front-wheel-drive vans before you add a single option. Even more important, the phrase '4x4 van' no longer means one mechanical system: Mercedes-Benz retired its selectable low-range 4x4 after the 2022 model year in favor of Torque-on-Demand AWD, Ford Transit builders rely on Intelligent AWD without a transfer case, and front-wheel-drive ProMasters handle far more snow and graded gravel than Instagram admits when shod with proper Three-Peak Mountain Snowflake (3PMSF) tires. Here is how each drivetrain actually works, what the verified specs show, and whether the premium pays off for the roads you drive.",
+  "intro": "Walk any overland expo or RV showroom and almost every flagship Class B camper van wears aggressive all-terrain tires, recovery shackles, and an AWD or 4x4 badge. Behind that badge sits the single biggest price divide in the segment. In our verified nineteen-model Class B ledger, every Ram ProMaster camper is front-wheel drive and starts between $140,560 ([Thor Tellaro](/models/thor-tellaro)) and an ~$183,783 verified dealer base ([Winnebago Travato](/models/winnebago-travato)). Stepping up to an all-wheel-drive Mercedes-Benz Sprinter starts at $174,900 direct for the [Remote Vans T-45](/models/remote-vans-t45) and $192,206 for the [Storyteller Overland MODE](/models/storyteller-overland-mode) (or $189,560 on Ford Transit AWD for the [Thor Palladium](/models/thor-palladium)), climbing to $290,400 for the [Grech Terreno](/models/grech-terreno)—a $34,000+ jump over entry front-wheel-drive vans before you add a single option. Even more important, the phrase '4x4 van' no longer means one mechanical system: Mercedes-Benz retired its selectable low-range 4x4 after the 2022 model year in favor of Torque-on-Demand AWD, Ford Transit builders rely on Intelligent AWD without a transfer case, and front-wheel-drive ProMasters handle far more snow and graded gravel than Instagram admits when shod with proper Three-Peak Mountain Snowflake (3PMSF) tires. Here is how each drivetrain actually works, what the verified specs show, and whether the premium pays off for the roads you drive.",
   "relatedSlugs": [
     "promaster-vs-sprinter-vs-transit-class-b",
     "storyteller-overland-mode-suspension",
@@ -31,8 +31,8 @@ export const article_4x4VanIsItWorthIt: PostContent = {
     },
     {
       "type": "h3",
-      "heading": "3. Ford Transit Intelligent AWD (listed factory vans & custom builders)",
-      "text": "Across the five listed factory Transit models covered in our [Transit Class B guide](/blog/best-transit-based-class-b-vans)—the Coachmen Beyond, Entegra Coach Expanse, Thor Palladium, Thor Talavera, and Forest River Lucent—plus custom builders like Sportsmobile, VanDOit, and ModVans, Ford supplies a gasoline-only Intelligent AWD system (often paired with the 310 hp / 400 lb-ft 3.5L EcoBoost V6 and 10-speed automatic on 350HD models). Transit AWD can pre-emptively send torque to the front axle before slip occurs and includes selectable Mud/Ruts and Slippery drive modes, but it has **no low-range transfer case** and lower stock axle/subframe clearance than a factory AWD Sprinter. Even on lifted packages like the Ford Transit Trail chassis under the Thor Palladium/Talavera or the earlier Transit-generation Storyteller MODE (~8.5 inches of clearance vs. ~7 inches stock), Transit AWD is an all-weather snow, rain, and graded-forest-road traction tool rather than a boulder-straddling rig."
+      "heading": "3. Ford Transit Intelligent AWD (5 verified factory vans & custom builders)",
+      "text": "Across the five verified factory Ford Transit AWD models covered in our [Transit Class B guide](/blog/best-transit-based-class-b-vans)—the [Thor Palladium](/models/thor-palladium), [Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22), [Grand Design Lineage Series VT](/models/grand-design-lineage-vt), [Entegra Coach Expanse](/models/entegra-expanse), and [Coachmen Beyond](/models/coachmen-beyond) (plus listed models like the Thor Talavera and 2027 Forest River Lucent)—as well as custom builders like Sportsmobile, VanDOit, and ModVans, Ford supplies a gasoline-only Intelligent AWD system paired with the 310 hp / 400 lb-ft 3.5L EcoBoost V6 and 10-speed automatic. Transit AWD can pre-emptively send torque to the front axle before slip occurs and includes selectable Mud/Ruts and Slippery drive modes, but it has **no low-range transfer case** and lower stock axle/subframe clearance than a factory AWD Sprinter. Even on lifted packages like the Ford Transit Trail-inspired stance under the Thor Palladium/Talavera or the earlier Transit-generation Storyteller MODE (~8.5 inches of clearance vs. ~7 inches stock), Transit AWD is an all-weather snow, rain, and graded-forest-road traction tool rather than a boulder-straddling rig."
     },
     {
       "type": "h3",
@@ -51,6 +51,14 @@ export const article_4x4VanIsItWorthIt: PostContent = {
         "Verified Starting Price"
       ],
       "rows": [
+        [
+          "[Remote Vans T-45](/models/remote-vans-t45)",
+          "Sprinter 2500 · 144\" WB (20' length)",
+          "AWD standard (208–211 hp twin-turbo diesel)",
+          "Clearance not published · 9,050 lbs GVWR",
+          "Heavy-duty Opti-Leaf pack · BFG KO2/KO3 245/70 R17",
+          "$174,900 (manufacturer direct)"
+        ],
         [
           "[Storyteller Overland MODE](/models/storyteller-overland-mode)",
           "Sprinter 2500 · 144\" WB (20' length)",
@@ -74,6 +82,14 @@ export const article_4x4VanIsItWorthIt: PostContent = {
           "Clearance not published · 9,050 lbs GVWR",
           "Factory AWD; optional performance wheels w/ BFG KO2 ATs",
           "$261,808 (Winnebago MSRP)"
+        ],
+        [
+          "[Remote Vans Oasis](/models/remote-vans-oasis)",
+          "Sprinter 2500 · 144\" WB (20' length)",
+          "AWD standard (208–211 hp twin-turbo diesel)",
+          "9.5\" rear diff · 9,050 lbs GVWR",
+          "Van Compass 4.3 piggyback shocks, Opti-Leaf · BFG 275/70 R17",
+          "$224,900 (manufacturer direct)"
         ],
         [
           "[Coachmen Galleria](/models/coachmen-galleria)",
@@ -108,6 +124,14 @@ export const article_4x4VanIsItWorthIt: PostContent = {
           "~$312,600 (optioned unit sticker)"
         ],
         [
+          "Ford Transit AWD Group ([Palladium](/models/thor-palladium) to [Beyond](/models/coachmen-beyond))",
+          "Ford Transit 350 / 350HD · 148\" & 148\" EXT (19' 8\"–22' 2\")",
+          "Intelligent AWD standard (310 hp 3.5L EcoBoost V6 gas)",
+          "Clearance not published · 9,500–11,000 lbs GVWR",
+          "Transit Trail stance + ATs on Palladium; highway DRW on Ontour 2.2 & Beyond",
+          "$189,560 to ~$215,000 dealer"
+        ],
+        [
           "ProMaster FWD Baseline ([Tellaro](/models/thor-tellaro) to [Travato](/models/winnebago-travato))",
           "Ram ProMaster 3500 · 159\" WB (19' 9\"–21')",
           "FWD only (3.6L V6 gas)",
@@ -120,11 +144,11 @@ export const article_4x4VanIsItWorthIt: PostContent = {
     {
       "type": "h2",
       "heading": "Clearance, wheelbase breakover, and rear overhang: what actually stops a van",
-      "text": "Buyers obsess over whether torque reaches four wheels, when the physical geometry of the van usually ends the trail two miles earlier. Look closely at the verified table above: even within our seven Sprinter models, wheelbase and body length split into two completely different off-pavement classes. The 144-inch wheelbase adventure group—[Winnebago Revel](/models/winnebago-revel) (`19' 7\"`), [Storyteller MODE](/models/storyteller-overland-mode) (`20'`, with `10.5 inches` of published ground clearance), [Remote Vans Friday](/models/remote-vans-friday) (`20.8'`, `8.25 inches` at the rear differential), and [Remote Vans Aegis](/models/remote-vans-aegis) (`21.5'`, `9.5 inches` at the rear differential with engine, transmission, and rear-diff skid plates)—keeps overhangs relatively short so you can drop through a drainage waterbar on a U.S. Forest Service road without dragging the rear hitch or under-mounted plumbing."
+      "text": "Buyers obsess over whether torque reaches four wheels, when the physical geometry of the van usually ends the trail two miles earlier. Look closely at the verified table above: even within our nine verified Sprinter models, wheelbase and body length split into two completely different off-pavement classes. The 144-inch wheelbase adventure group—[Winnebago Revel](/models/winnebago-revel) (`19' 7\"`), [Storyteller MODE](/models/storyteller-overland-mode) (`20'`, with `10.5 inches` of published ground clearance), [Remote Vans T-45](/models/remote-vans-t45) (`20'`), [Remote Vans Oasis](/models/remote-vans-oasis) (`20'`, `9.5 inches` at the rear differential), [Remote Vans Friday](/models/remote-vans-friday) (`20.8'`, `8.25 inches` at the rear differential), and [Remote Vans Aegis](/models/remote-vans-aegis) (`21.5'`, `9.5 inches` at the rear differential with engine, transmission, and rear-diff skid plates)—keeps overhangs relatively short so you can drop through a drainage waterbar on a U.S. Forest Service road without dragging the rear hitch or under-mounted plumbing."
     },
     {
       "type": "p",
-      "text": "Now compare the 170-inch extended touring Sprinters: the [Coachmen Galleria](/models/coachmen-galleria) (`24' 3\"`), the [Airstream Interstate 24GLX](/models/airstream-interstate-24glx) (`24' 9\"`), and custom 170 EXT builds like my own `24 ft 2 in` 2013 Sprinter 170 EXT Sportsmobile. Adding 26 inches between the axles plus an extended rear body creates a long, low departure overhang behind the dually rear axle, often occupied by macerator plumbing, generators, or spare-tire carriers. All-wheel drive on an Interstate 24GLX, Grech Terreno, or optioned Galleria is phenomenal for snowy interstate passes, wet boat ramps, and muddy vineyard or national-park pullouts—but taking a 24.5-foot, 11,030-pound dually coach down a rutted Utah two-track invites thousands of dollars in rocker-panel and macerator damage. Note also the Galleria exception: unlike the other six verified Sprinters, the Galleria comes standard in **rear-wheel drive**, with AWD sold as an option across its floor plans. Always verify the VIN build sheet before assuming any used or lot Galleria drives all four wheels."
+      "text": "Now compare the 170-inch extended touring Sprinters: the [Coachmen Galleria](/models/coachmen-galleria) (`24' 3\"`), the [Airstream Interstate 24GLX](/models/airstream-interstate-24glx) (`24' 9\"`), and custom 170 EXT builds like my own `24 ft 2 in` 2013 Sprinter 170 EXT Sportsmobile. Adding 26 inches between the axles plus an extended rear body creates a long, low departure overhang behind the dually rear axle, often occupied by macerator plumbing, generators, or spare-tire carriers. All-wheel drive on an Interstate 24GLX, Grech Terreno, or optioned Galleria is phenomenal for snowy interstate passes, wet boat ramps, and muddy vineyard or national-park pullouts—but taking a 24.5-foot, 11,030-pound dually coach down a rutted Utah two-track invites thousands of dollars in rocker-panel and macerator damage. Note also the Galleria exception: unlike the other eight verified Sprinters, the Galleria comes standard in **rear-wheel drive**, with AWD sold as an option across its floor plans. Always verify the VIN build sheet before assuming any used or lot Galleria drives all four wheels."
     },
     {
       "type": "h2",
@@ -138,7 +162,7 @@ export const article_4x4VanIsItWorthIt: PostContent = {
         "Payload consumption: A front differential, transfer case, front half-shafts, heavier subframes, skid plates, and LT-rated all-terrain tires (such as the BFGoodrich KO2/KO3 `275/70 R17` setup on the [Remote Vans Aegis](/models/remote-vans-aegis)) add hundreds of pounds of curb weight inside a fixed `9,050 lb` Sprinter 2500 GVWR ceiling. Every pound spent under the floor is a pound subtracted from passengers, e-bikes, and fresh water.",
         "Exterior roof height and garage clearance: Factory AWD Sprinters sit several inches taller than 2WD cargo vans before upfitters bolt on rooftop air conditioners, Maxxair fans, solar racks, and Starlink dishes. As our [Class B garage height & shop fit test](/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth) demonstrates firsthand, high-roof AWD Sprinters routinely crowd or clip `10-foot` doors on angled aprons and realistically demand a **`12-foot` (`144-inch`) RV bay door** for indoor storage.",
         "Fuel, tires, and driveline service: Expect roughly a 1 to 3 MPG highway penalty from AWD driveline drag, higher stance aerodynamics, and heavy E-load all-terrain tires. Routine diesel Sprinter service runs `$1,200 to $2,500` per year in published maintenance guides (vs. `$1,050 to $1,500` on a gas ProMaster), plus periodic transfer-case and front-differential fluid changes and five-tire rotations.",
-        "Higher replacement value and insurance basis: Because AWD Sprinter Class B vans start between `$192,206` and `$290,400+` rather than `$140,560` to `$183,783`, collision and comprehensive premiums—and state registration excise taxes in states that tax MSRP—scale directly with the higher hull value."
+        "Higher replacement value and insurance basis: Because AWD Sprinter and Ford Transit AWD Class B vans start between `$174,900` (`$189,560` on Transit AWD and `$192,206` on Storyteller MODE) and `$290,400+` rather than `$140,560` to `$183,783`, collision and comprehensive premiums—and state registration excise taxes in states that tax MSRP—scale directly with the higher hull value."
       ]
     },
     {
@@ -186,7 +210,7 @@ export const article_4x4VanIsItWorthIt: PostContent = {
         },
         {
           "question": "Are all Mercedes-Benz Sprinter Class B vans AWD?",
-          "answer": "No. Six of the seven verified Sprinter models in our ledger include AWD as standard equipment, but the Coachmen Galleria is rear-wheel drive standard with AWD optional across all floor plans, and many used Sprinters (including 2WD Winnebago Boldts and custom Sportsmobiles) are rear-wheel drive. Always verify the drivetrain on the specific VIN."
+          "answer": "No. Eight of the nine verified Sprinter models in our ledger include AWD as standard equipment, while the Coachmen Galleria is rear-wheel drive standard with AWD optional across all floor plans, and many used Sprinters (including 2WD Winnebago Boldts and custom Sportsmobiles) are rear-wheel drive. Always verify the drivetrain on the specific VIN."
         },
         {
           "question": "Can a front-wheel-drive Ram ProMaster Class B handle winter snow?",

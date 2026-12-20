@@ -161,7 +161,8 @@
       "sourceUrl": "https://www.winnebago.com/models/product?GroupID=GROUP257&ProductID=PROD670&VariantID=44E",
       "sourceType": "manufacturer_spec_page",
       "status": "manufacturer-only",
-      "retrievedAt": "2026-10-16"
+      "retrievedAt": "2026-10-16",
+      "note": "Captured from Winnebago's Revel 44E PROD670 specification table (matching Winnebago's Solis brochure figure of 12-month/24,000-mile basic coverage). Note that newer Winnebago motorized specification pages (such as Travato and EKKO) list 12-month / 15,000-mile basic limited and 36-month / 36,000-mile structural coverage, while Mercedes-Benz covers the Sprinter chassis separately (3-yr/36,000-mi basic, 5-yr/100,000-mi powertrain); buyers should confirm the exact mileage term printed in their MY2026–2027 warranty booklet."
     },
     {
       "attribute": "exteriorHeight",
