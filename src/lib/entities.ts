@@ -324,6 +324,13 @@ export const ENTITIES: Record<string, EntityDef> = {
     name: "Cross-linked polyethylene (PEX-A) plumbing",
     sameAs: ["https://en.wikipedia.org/wiki/Cross-linked_polyethylene"],
   },
+  "topic:gvwr-payload": {
+    "@type": "Thing",
+    name: "Gross vehicle weight rating (GVWR) & axle weight distribution",
+    sameAs: [
+      "https://en.wikipedia.org/wiki/Gross_vehicle_weight_rating",
+    ],
+  },
 };
 
 export function entityId(key: string): string {

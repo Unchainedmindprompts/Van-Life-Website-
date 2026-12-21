@@ -240,7 +240,15 @@ export default function BuildersHubPage() {
                   >
                     $192,206 Storyteller MODE
                   </Link>
-                  .
+                  . Also ask every shop for its{" "}
+                  <Link
+                    href="/blog/camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale"
+                    className="text-signal-ink font-semibold underline hover:text-ink"
+                  >
+                    cabinet weight budget, left/right tank-to-battery balance
+                    &amp; CAT scale ticket
+                  </Link>{" "}
+                  so a 9,050-lb 2500 never rolls out overloaded.
                 </p>
               </div>
             </div>

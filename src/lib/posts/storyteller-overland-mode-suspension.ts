@@ -4,9 +4,10 @@ export const article_storytellerOverlandModeSuspension: PostContent = {
   "slug": "storyteller-overland-mode-suspension",
   "intro": "Test-drive an unloaded Mercedes-Benz Sprinter cargo van at a commercial dealership and it feels crisp—even stiff. Bolt 3,000 pounds of cabinets, water tanks, lithium batteries, rooftop air conditioning, and awnings high into that same shell—pushing curb weight right up against a `9,050 lb` (2500) or `11,030 lb` (3500) Gross Vehicle Weight Rating—and stock factory struts and single-stage leaf springs are suddenly overwhelmed. High-roof Class B vans rock violently entering angled gas-station aprons, get shoved sideways by interstate crosswinds, and rattle cabinet latches loose on washboard Forest Service roads. Storyteller Overland built its entire brand identity around solving that chassis problem—first with its proprietary lift on discontinued Ford Transit MODE vans, and today across its 144-inch Sprinter 2500 AWD lineup led by the [Storyteller Overland Classic MODE OG](/models/storyteller-overland-mode) (`$192,206`, `10.5 inches` of verified ground clearance). Here is the real suspension engineering behind Storyteller's setup, how it compares head to head with stock Sprinters, [Remote Vans](/models/remote-vans-aegis) Van Compass builds, and aftermarket Agile Offroad RIP vs. Van Compass stage upgrades.",
   "relatedSlugs": [
+    "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
+    "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
     "4x4-van-is-it-worth-it",
     "promaster-vs-sprinter-vs-transit-class-b",
-    "remote-vans-review",
     "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth"
   ],
   "blocks": [
@@ -104,7 +105,7 @@ export const article_storytellerOverlandModeSuspension: PostContent = {
     {
       "type": "h3",
       "heading": "Spring rate vs. damping: why rear leaf springs come first",
-      "text": "Adding stiffer shocks to a 9,000-pound camper van sitting on sagging factory two-leaf springs is putting a band-aid on the wrong part. Factory Sprinter 2500 leaf springs are undersprung for permanent Class B conversion weight, leaving barely an inch or two of uptravel before slamming the rubber bump stops. Both Agile Offroad's custom progressive multi-leaf packs (tailored to actual rear-axle scale weight, e.g., 4,800 vs. 5,400 lbs) and Van Compass's **Opti-Leaf** add-a-pack / full leaf replacements restore proper ride height and progressive wheel travel first. Look at how Remote Vans specs the [Friday Series](/models/remote-vans-friday): even without reservoir shocks, fitting the Van Compass Opti-Leaf pack keeps the tail level under 30 gallons of water and a 16.8 kWh battery."
+      "text": "Adding stiffer shocks to a 9,000-pound camper van sitting on sagging factory two-leaf springs is putting a band-aid on the wrong part. Factory Sprinter 2500 leaf springs are undersprung for permanent Class B conversion weight, leaving barely an inch or two of uptravel before slamming the rubber bump stops. Both Agile Offroad's custom progressive multi-leaf packs (tailored to actual rear-axle scale weight, e.g., 4,800 vs. 5,400 lbs) and Van Compass's **Opti-Leaf** add-a-pack / full leaf replacements restore proper ride height and progressive wheel travel first—though remember that upgraded springs never legally increase your federal door-jamb `9,050-lb` GVWR or `5,359-lb` Rear GAWR ([see our full Camper Van Weight Distribution, Sprinter Lean & $14 CAT Scale Guide](/blog/camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale)). Look at how Remote Vans specs the [Friday Series](/models/remote-vans-friday): even without reservoir shocks, fitting the Van Compass Opti-Leaf pack keeps the tail level under 30 gallons of water and a 16.8 kWh battery."
     },
     {
       "type": "h3",

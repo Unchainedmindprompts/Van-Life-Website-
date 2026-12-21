@@ -5,6 +5,8 @@ export const article_buyingA20212022UsedClassBWhatToCheck: PostContent = {
   "intro": "A 2021 or 2022 used Class B is not a yes or no question about an era. It is a checklist question about one specific van. Work in this order: run the van 17 character VIN at nhtsa.gov/recalls before you travel to see it, check for water damage before you check anything cosmetic, run every house system on every power source it can use, read the tire date codes instead of judging the tread, and read the service and recall records before you talk price. The named recall campaigns that can touch these model years are specific and checkable by VIN, and an open one is a free dealer remedy, not a dealbreaker. The vans to walk away from are the vans with water damage, old tires sold as good tires, and no records, and those exist in every model year. This article is the checklist. Our earlier article on [whether a COVID era used van is a smart buy](/blog/should-you-buy-a-covid-era-used-van) covers the era evidence itself: what actually went wrong, and why the trailer record is a poor predictor for vans.",
   "relatedSlugs": [
     "should-you-buy-a-covid-era-used-van",
+    "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
+    "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
     "class-b-van-buying-guide",
     "cost-of-owning-a-class-b-van"
   ],
@@ -99,6 +101,7 @@ export const article_buyingA20212022UsedClassBWhatToCheck: PostContent = {
         "Tire condition as well as age: sidewall cracking, uneven wear that points to alignment or suspension wear, and any mismatch of brand, size or load rating across an axle",
         "Brakes, steering and fluids: brake feel and pull on the test drive, steering play, fluid levels and condition, and fresh leaks under the van after the drive, not just before it",
         "Service evidence: oil and filter records, brake and coolant work, and any chassis recall or service campaign completion the seller can show. A diesel Sprinter and a gasoline ProMaster keep different service schedules, so judge the records against the manual for that chassis, not against a generic interval",
+        "Door-jamb GVWR, Rear GAWR & CAT scale weight: if the previous owner bolted on heavy steel bumpers, winches, roof racks, or rear tire/box swing-outs—or if you are inspecting a custom build without a yellow federal OCCC sticker—ask for a $14 truck-stop CAT scale Front/Rear Axle ticket and measure all four wheel arches for driver-side lean ([see our Camper Van Weight Distribution, GVWR & CAT Scale Guide](/blog/camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale))",
         "Test drive length: drive long enough to reach full operating temperature, at highway speed as well as in town, and listen with the radio off. Short loops around the block hide heat, vibration and shifting faults"
       ]
     },

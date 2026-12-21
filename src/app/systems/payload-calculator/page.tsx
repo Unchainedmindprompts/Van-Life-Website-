@@ -140,6 +140,12 @@ export default function PayloadCalculatorPage() {
             >
               {PAYLOAD_PROFILES.length}-Model GVWR &amp; Water Weight Table &darr;
             </a>
+            <Link
+              href="/blog/camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale"
+              className="px-5 py-3 text-xs font-display font-bold tracking-wider uppercase bg-basalt/90 hover:bg-basalt-mid border border-champagne/40 text-champagne rounded-lg transition-colors backdrop-blur-xs"
+            >
+              Rear-Axle Limits, &ldquo;Sprinter Lean&rdquo; &amp; CAT Scale Guide &rarr;
+            </Link>
           </div>
         </PageHeroBanner>
 
@@ -181,7 +187,18 @@ export default function PayloadCalculatorPage() {
                 <strong className="text-ink">AEONrv</strong> and{" "}
                 <strong className="text-ink">Supertramp Megatron</strong>), we
                 cite it directly; where brands print OCCC only on individual VIN
-                door-jamb yellow stickers, we state that transparently.
+                door-jamb yellow stickers, we state that transparently. To learn
+                why rear axles max out before total GVWR, how system builders
+                counterbalance driver-side &ldquo;Sprinter lean,&rdquo; and how
+                to run a $14 truck-stop axle weigh, read our{" "}
+                <Link
+                  href="/blog/camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale"
+                  className="text-signal-ink font-semibold underline hover:text-ink"
+                >
+                  Camper Van Weight Distribution, Rear-Axle GAWR &amp; CAT Scale
+                  Guide
+                </Link>
+                .
               </p>
             </div>
 

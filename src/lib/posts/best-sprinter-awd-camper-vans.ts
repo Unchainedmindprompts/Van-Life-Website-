@@ -6,8 +6,8 @@ export const article_bestSprinterAwdCamperVans: PostContent = {
   "relatedSlugs": [
     "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
     "premier-camper-van-system-builders-vs-mass-market-rv-quality",
+    "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
     "promaster-vs-sprinter-vs-transit-class-b",
-    "best-transit-based-class-b-vans",
     "field-van-vs-sportsmobile"
   ],
   "blocks": [
@@ -118,7 +118,7 @@ export const article_bestSprinterAwdCamperVans: PostContent = {
     {
       "type": "h2",
       "heading": "Class 2: The Three 170-Inch Sprinter 3500 DRW Luxury Touring Coaches (~$236,822 to ~$312,600)",
-      "text": "Moving from a `9,050-lb` Sprinter 2500 to an **`11,030-lb` GVWR Sprinter 3500 / 3500XD dual-rear-wheel (DRW)** chassis buys `1,980 lbs` of extra gross weight capacity, rock-solid crosswind stability, plumbed porcelain/macerator bathrooms, and full rear lounges—in exchange for four rear tires and `22' 10\"` to `24' 9\"` parking lengths:"
+      "text": "Moving from a `9,050-lb` Sprinter 2500 to an **`11,030-lb` GVWR Sprinter 3500 / 3500XD dual-rear-wheel (DRW)** chassis buys `1,980 lbs` of extra gross weight capacity, eliminates the single-rear-wheel `5,359-lb` rear-axle overload trap ([detailed in our Camper Van Weight Distribution, Sprinter Lean & CAT Scale Guide](/blog/camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale)), and delivers rock-solid crosswind stability, plumbed porcelain/macerator bathrooms, and full rear lounges—in exchange for four rear tires and `22' 10\"` to `24' 9\"` parking lengths:"
     },
     {
       "type": "ul",

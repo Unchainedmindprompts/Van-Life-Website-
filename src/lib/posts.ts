@@ -31,6 +31,100 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
+    title:
+      "Camper Van Weight Distribution, GVWR & 'Sprinter Lean': Rear-Axle Limits, CAT Scale Checks & Why System Builders Use Aluminum",
+    seoTitle: "Camper Van Weight Distribution, GVWR, Sprinter Lean & CAT Scale",
+    seoDescription:
+      "Why Sprinter 2500 rear axles overload before 9,050-lb GVWR, what causes driver-side 'Sprinter lean', water-vs-power balance, suspension myths & $14 CAT scales.",
+    excerpt:
+      "On a 9,050-lb GVWR Sprinter 2500 AWD (5,359-lb Rear GAWR), wood-heavy custom builds and armored 144-inch vans carrying full water, swing-outs, and hitch e-bikes overload the rear axle first—while stacking kitchens, batteries, and water down the solid left wall triggers 450–750+ lbs of 'Sprinter lean.' Here is how premier system builders counterbalance mass with aluminum and 3500 duallies, why suspension kits don't raise legal GVWR, and how to run a $14 CAT scale check.",
+    category: "Systems & Gear",
+    readTime: "12 min",
+    date: "2026-12-21",
+    updated: "2026-12-21",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/camper-van-weight-distribution-gvwr-cat-scale-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Chassis physics chart comparing Sprinter 3500 Dually & Transit 350HD (11,000–11,030 lbs GVWR), Aluminum & Composite System Builders (Remote Vans, Outside Van, AEONrv), Armored 144-inch Sprinter 2500 AWD Rear-Axle GAWR limits, Heavy Wood Custom Builds with Driver-Side Sprinter Lean, and Agile Offroad / Van Compass Suspension GVWR rules",
+      caption:
+        "Chassis weight & balance physics: why single-rear-wheel 9,050-lb Sprinter 2500 builds hit rear-axle limits first, how system builders counterbalance water vs. power, and why a $14 CAT scale ticket beats guessing.",
+    },
+    about: [
+      "class-b",
+      "class-c-4x4",
+      "topic:gvwr-payload",
+      "chassis:sprinter",
+      "chassis:transit",
+    ],
+    mentions: [
+      "org:sportsmobile",
+      "org:field-van",
+      "org:remote-vans",
+      "org:outside-van",
+      "org:storyteller-overland",
+      "org:winnebago",
+      "org:aeonrv",
+      "org:grech-rv",
+      "org:airstream",
+      "model:winnebago-revel",
+      "model:storyteller-overland-mode",
+      "model:remote-vans-friday",
+      "model:remote-vans-oasis",
+      "model:remote-vans-aegis",
+      "model:aeonrv",
+      "model:grech-terreno",
+      "model:airstream-interstate-24glx",
+      "model:winnebago-ekko-22a",
+      "model:winnebago-ekko-23b",
+    ],
+    citations: [
+      {
+        name: "Electronic Code of Federal Regulations — 49 CFR § 571.110 Tire Selection, Rims & Motor Home Occupant and Cargo Carrying Capacity (OCCC) Placards",
+        url: "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-571/subpart-B/section-571.110",
+      },
+      {
+        name: "Mercedes-Benz Vans USA — Sprinter 2500 (9,050 lb GVWR) & Sprinter 3500XD (11,030 lb GVWR) Technical Specifications",
+        url: "https://www.mbvans.com/en/sprinter",
+      },
+      {
+        name: "CAT Scale — Official Multi-Platform Axle Weighing Procedure (Steer Axle, Drive Axle & Gross Weight)",
+        url: "https://catscale.com/how-to-weigh/",
+      },
+      {
+        name: "Van Compass — Sprinter & Transit Suspension Engineering, Opti-Leaf Weight Ratings & Stage 4.3 Systems",
+        url: "https://vancompass.com/",
+      },
+      {
+        name: "Agile Offroad — Ride Improvement Package (RIP) Axle-Weight Spring Selection & Sprinter Suspension Systems",
+        url: "https://agileoffroad.com/",
+      },
+      {
+        name: "AEONrv — Published Curb Weight, 1,500–2,350 lb Payload & R-15 Composite Construction Specifications",
+        url: "https://www.aeonrv.com/",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Camper Van Weight Distribution, GVWR & 'Sprinter Lean': Rear-Axle Limits, CAT Scale Checks & Why System Builders Use Aluminum",
+      description:
+        "Engineering guide to camper van weight distribution, 9,050-lb Sprinter 2500 vs. 11,030-lb Sprinter 3500 dually GVWR limits, 5,359-lb rear-axle GAWR overload from water tanks and hitch e-bikes, curing driver-side 'Sprinter lean' via water-vs-power counterbalancing and extruded aluminum cabinetry (Sportsmobile, Field Van, Remote Vans, Outside Van, AEONrv), why Agile Offroad and Van Compass suspension upgrades do not raise legal door-jamb GVWR, and how to weigh a van on a $14 truck-stop CAT scale.",
+      keywords: [
+        "Sprinter camper van weight distribution",
+        "Sprinter driver side lean",
+        "camper van overweight GVWR",
+        "Sprinter 2500 vs 3500 camper van payload",
+        "does upgrading suspension increase GVWR camper van",
+        "how to weigh a camper van on a CAT scale",
+        "Sprinter rear axle GAWR limit",
+        "camper van water tank vs battery placement",
+      ],
+    },
+  },
+  {
     slug: "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
     title:
       "RVIA vs. NOAH vs. Uncertified Custom Camper Vans: Agreed-Value Insurance, Cargo VIN Traps, Financing & Resale",

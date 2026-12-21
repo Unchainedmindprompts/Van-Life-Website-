@@ -81,11 +81,11 @@ test("trust anchor pages /about, /contact, and /privacy each carry >= 500 chars 
   }
 });
 
-test("stripInlineMarkdown cleans all FAQ answers across 34 blog posts and 33 model guides", () => {
+test("stripInlineMarkdown cleans all FAQ answers across 35 blog posts and 33 model guides", () => {
   const rawMdLinkRe = /\[[^\]]+\]\([^)]+\)/;
   const rawBoldRe = /\*\*[^*\n]+\*\*/;
 
-  assert.equal(posts.length, 34);
+  assert.equal(posts.length, 35);
   for (const post of posts) {
     const content = postContent[post.slug];
     assert.ok(content, `missing postContent for ${post.slug}`);
@@ -190,8 +190,8 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    114,
-    `expected 114 prerendered HTML pages, found ${htmlFiles.length}`
+    115,
+    `expected 115 prerendered HTML pages, found ${htmlFiles.length}`
   );
   assert.ok(
     htmlFiles.some((f) => f.endsWith("4x4-class-c-rvs.html")),
@@ -202,6 +202,7 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
     "expected prerendered garage.html in .next/server/app"
   );
   for (const newGuideSlug of [
+    "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
     "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
     "premier-camper-van-system-builders-vs-mass-market-rv-quality",
     "remote-vans-vs-winnebago-revel-vs-storyteller-mode",

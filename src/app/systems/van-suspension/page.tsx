@@ -238,7 +238,15 @@ export default function VanSuspensionPage() {
                   <strong className="text-chalk">
                     no suspension upgrade ever increases legal GVWR
                   </strong>{" "}
-                  above the OEM door-jamb certification plate.
+                  above the OEM door-jamb certification plate (
+                  <Link
+                    href="/blog/camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale"
+                    className="text-champagne underline decoration-signal underline-offset-3 hover:text-chalk"
+                  >
+                    read our Rear-Axle GAWR, &ldquo;Sprinter Lean&rdquo; &amp;
+                    $14 CAT Scale Guide
+                  </Link>
+                  ).
                 </p>
               </div>
             </div>

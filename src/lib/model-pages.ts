@@ -77,6 +77,7 @@ export const modelPages: ModelPageContent[] = [
     relatedSlugs: [
       "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
       "premier-camper-van-system-builders-vs-mass-market-rv-quality",
+      "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
       "revel-vs-travato",
       "best-class-b-vans-for-winter",
       "4x4-van-is-it-worth-it",
@@ -173,6 +174,7 @@ export const modelPages: ModelPageContent[] = [
     relatedSlugs: [
       "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
       "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
+      "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
       "storyteller-overland-mode-suspension",
       "best-class-b-vans-for-winter",
       "class-b-fresh-water-capacity-compared",
@@ -510,6 +512,7 @@ export const modelPages: ModelPageContent[] = [
     relatedSlugs: [
       "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
       "premier-camper-van-system-builders-vs-mass-market-rv-quality",
+      "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
       "class-b-vans-that-sleep-four",
       "remote-vans-review",
       "best-class-b-vans-for-winter",
@@ -651,6 +654,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
       "best-class-b-vans-for-winter",
       "class-b-fresh-water-capacity-compared",
       "how-much-does-a-class-b-van-cost",
@@ -1028,6 +1032,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
       "best-compact-4x4-class-c-rvs",
       "best-sprinter-awd-camper-vans",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
