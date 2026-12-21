@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import {
   Barlow_Condensed,
   JetBrains_Mono,
@@ -75,9 +74,10 @@ export default function RootLayout({
       className={`${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
     >
       <body className="antialiased bg-basalt-deep text-chalk min-h-screen flex flex-col">
-        <Script
-          src="https://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=d450d5839112b0515da9434f0edba9ad8652ccca"
-          strategy="beforeInteractive"
+        {/* AvantLink affiliate application 1702885 ownership verification (temporary) */}
+        <script
+          type="text/javascript"
+          src="http://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=d450d5839112b0515da9434f0edba9ad8652ccca"
         />
         <WebMcpBridge />
         <Nav />
