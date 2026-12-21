@@ -111,7 +111,7 @@ export default function GaragePage() {
       <GarageBuildBoard heroImageSrc={HERO_IMG} heroImageAlt={HERO_ALT} />
 
       {/* Quiet, collapsed-by-default FAQ footer for quick answers & schema parity */}
-      <section className="bg-stone text-ink border-t border-ink/12 py-10 px-4 sm:px-6 print:hidden">
+      <section className="bg-stone-card text-ink border-t border-ink/12 py-10 px-4 sm:px-6 print:hidden">
         <div className="max-w-3xl mx-auto">
           <h2 className="font-display font-bold uppercase text-lg text-ink-muted tracking-wider mb-3">
             Quick Garage &amp; Privacy Questions

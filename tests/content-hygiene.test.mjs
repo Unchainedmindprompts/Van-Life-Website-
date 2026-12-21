@@ -791,7 +791,7 @@ test("data/facts/*.json maps 1-to-1 with active models, legacy color shims & dea
   }
 
   const legacyTokenRe =
-    /(?:--color-|\b(?:bg|text|border|from|via|to|ring|divide|fill|stroke)-)(?:charcoal|earth|forest|sand)-[0-9]+\b/;
+    /(?:--color-|\b(?:bg|text|border|from|via|to|ring|divide|fill|stroke)-)(?:(?:charcoal|earth|forest|sand)-[0-9]+\b|(?:stone|sand)(?:\/|\b(?![-a-z])))/;
   for (const file of walkSrc(path.join(ROOT, "src"))) {
     const rel = path.relative(ROOT, file);
     const text = fs.readFileSync(file, "utf8");
