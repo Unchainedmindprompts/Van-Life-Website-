@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
 
 export interface HeroMetricItem {
   value: string;
@@ -34,71 +31,12 @@ export default function PinnedCurtainHero({
   metrics,
   coordinates = "47.7180° N · 116.9516° W · POST FALLS, ID",
 }: PinnedCurtainHeroProps) {
-  const heroRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    let rafId = 0;
-    const update = () => {
-      rafId = 0;
-      const isSticky = window.innerWidth >= 768;
-      if (!isSticky) {
-        el.style.setProperty("--curtain-p", "0");
-        el.style.setProperty("--curtain-text-alpha", "1");
-        el.style.setProperty("--curtain-text-pe", "auto");
-        return;
-      }
-      const sy = Math.max(0, window.scrollY);
-      const vh = Math.max(window.innerHeight, 1);
-      const progress = reducedMotion ? 0 : Math.min(1, sy / vh);
-      // Gentle subtle parallax only — keep H1 and hero CTAs readable & 100% interactive for humans and browser agents
-      const textAlpha = reducedMotion ? 1 : Math.max(0.88, 1 - sy / 900);
-      el.style.setProperty("--curtain-p", progress.toFixed(4));
-      el.style.setProperty("--curtain-text-alpha", textAlpha.toFixed(4));
-      el.style.setProperty("--curtain-text-pe", "auto");
-    };
-
-    const onScroll = () => {
-      if (rafId === 0) {
-        rafId = window.requestAnimationFrame(update);
-      }
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (rafId !== 0) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
   return (
     <section
-      ref={heroRef}
-      style={{
-        ["--curtain-p" as string]: "0",
-        ["--curtain-text-alpha" as string]: "1",
-        ["--curtain-text-pe" as string]: "auto",
-      }}
-      className="relative md:sticky md:top-0 z-0 min-h-[92vh] md:min-h-screen w-full overflow-hidden bg-basalt-deep flex flex-col justify-end"
+      className="relative z-10 min-h-[92vh] md:min-h-screen w-full overflow-hidden bg-basalt-deep border-b border-white/14 flex flex-col justify-end"
     >
-      {/* Full-bleed daylight hero photograph with subtle GPU scroll scale */}
-      <div
-        className="absolute inset-0 will-change-transform"
-        style={{
-          transform:
-            "scale3d(calc(1 + (var(--curtain-p, 0) * 0.065)), calc(1 + (var(--curtain-p, 0) * 0.065)), 1)",
-        }}
-      >
+      {/* Full-bleed daylight hero photograph */}
+      <div className="absolute inset-0">
         <Image
           src={src}
           alt={alt}
@@ -114,33 +52,14 @@ export default function PinnedCurtainHero({
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(95deg,rgba(15,20,23,0.84)_0%,rgba(15,20,23,0.58)_42%,rgba(15,20,23,0.12)_76%,transparent_100%)]"
-        style={{
-          opacity: "calc(0.28 + (var(--curtain-text-alpha, 1) * 0.72))",
-        }}
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-basalt-deep/88 via-basalt-deep/40 to-transparent"
       />
-      {/* Curtain shadow veil as next Desert Chalk section slides over */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-basalt-deep transition-none"
-        style={{
-          opacity: "calc(var(--curtain-p, 0) * 0.42)",
-        }}
-      />
 
       {/* Foreground Stage Content */}
-      <div
-        className="relative z-10 max-w-7xl mx-auto w-full px-6 pt-28 pb-10 md:pt-36 md:pb-14 will-change-[transform,opacity]"
-        style={{
-          opacity: "var(--curtain-text-alpha, 1)",
-          pointerEvents: "var(--curtain-text-pe, auto)" as "auto" | "none",
-          transform:
-            "translate3d(0, calc(var(--curtain-p, 0) * -36px), 0)",
-        }}
-      >
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 pt-28 pb-10 md:pt-36 md:pb-14">
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-3 mb-5">
             <span className="w-8 h-[3px] bg-signal shrink-0" aria-hidden="true" />

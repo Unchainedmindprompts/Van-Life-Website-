@@ -25,15 +25,10 @@ export default function ClippedScrollWindow({
   return (
     <section
       className={`relative z-10 w-full overflow-hidden bg-basalt-deep flex items-center py-20 md:py-28 px-6 border-y border-white/15 ${minHeightClassName}`}
-      style={{
-        clipPath: "inset(0)",
-        WebkitClipPath: "inset(0)",
-      }}
     >
-      {/* Viewport-locked photograph clipped strictly to this window */}
       <div
         aria-hidden="false"
-        className="pointer-events-none fixed inset-0 z-0 w-full h-full"
+        className="pointer-events-none absolute inset-0 z-0 w-full h-full"
       >
         <Image
           src={imageSrc}

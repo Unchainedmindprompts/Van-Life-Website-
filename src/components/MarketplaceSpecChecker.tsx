@@ -337,7 +337,7 @@ export default function MarketplaceSpecChecker() {
   return (
     <section
       id="spec-checker"
-      className="relative z-10 py-18 md:py-22 px-6 bg-sand-warm/65 text-ink border-b border-ink/14 scroll-mt-20"
+      className="relative z-10 py-18 md:py-22 px-6 bg-sand-warm text-ink border-b border-ink/14 scroll-mt-20"
     >
       <div className="max-w-6xl mx-auto">
         <div className="max-w-3xl mb-10">

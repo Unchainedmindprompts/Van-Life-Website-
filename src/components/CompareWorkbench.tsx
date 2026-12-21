@@ -773,7 +773,7 @@ export default function CompareWorkbench({
       {/* ─── Section 1 (Daylight Chalk): Verified Class B Camper Vans (19) ─── */}
       <section
         id="class-b-section"
-        className="relative z-10 py-18 px-6 bg-sand-warm/55 text-ink border-b border-ink/14 scroll-mt-20 overflow-x-clip"
+        className="relative z-10 py-18 px-6 bg-sand-warm text-ink border-b border-ink/14 scroll-mt-20 overflow-x-clip"
       >
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">

@@ -1,9 +1,6 @@
-"use client";
-
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
 
 export interface PageHeroBannerProps {
   breadcrumbLabel: string;
@@ -35,53 +32,6 @@ export default function PageHeroBanner({
   size = "standard",
   children,
 }: PageHeroBannerProps) {
-  const headerRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    let rafId = 0;
-    const update = () => {
-      rafId = 0;
-      const isSticky = window.innerWidth >= 768;
-      if (!isSticky) {
-        el.style.setProperty("--hero-p", "0");
-        el.style.setProperty("--hero-text-alpha", "1");
-        el.style.setProperty("--hero-text-pe", "auto");
-        return;
-      }
-      const sy = Math.max(0, window.scrollY);
-      const h = Math.max(el.offsetHeight, 360);
-      const progress = reducedMotion ? 0 : Math.min(1, sy / h);
-      // Keep H1, breadcrumbs, and hero CTAs readable & 100% clickable for humans and browser agents
-      const textAlpha = reducedMotion ? 1 : Math.max(0.88, 1 - sy / 800);
-      el.style.setProperty("--hero-p", progress.toFixed(4));
-      el.style.setProperty("--hero-text-alpha", textAlpha.toFixed(4));
-      el.style.setProperty("--hero-text-pe", "auto");
-    };
-
-    const onScroll = () => {
-      if (rafId === 0) {
-        rafId = window.requestAnimationFrame(update);
-      }
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (rafId !== 0) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
   const sizeCls =
     size === "compact"
       ? "pt-28 pb-12 md:pt-32 md:pb-16 min-h-[360px] md:min-h-[430px]"
@@ -98,21 +48,9 @@ export default function PageHeroBanner({
 
   return (
     <header
-      ref={headerRef}
-      style={{
-        ["--hero-p" as string]: "0",
-        ["--hero-text-alpha" as string]: "1",
-        ["--hero-text-pe" as string]: "auto",
-      }}
-      className={`sv-curtain-hero relative md:sticky md:top-0 z-0 flex items-end px-6 border-b border-white/14 overflow-hidden bg-basalt-deep ${sizeCls}`}
+      className={`relative z-10 flex items-end px-6 border-b border-white/14 overflow-hidden bg-basalt-deep ${sizeCls}`}
     >
-      <div
-        className="absolute inset-0 will-change-transform"
-        style={{
-          transform:
-            "scale3d(calc(1 + (var(--hero-p, 0) * 0.055)), calc(1 + (var(--hero-p, 0) * 0.055)), 1)",
-        }}
-      >
+      <div className="absolute inset-0">
         <Image
           src={imageSrc}
           alt={imageAlt}
@@ -129,28 +67,13 @@ export default function PageHeroBanner({
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 ${directionalScrimCls}`}
-        style={{
-          opacity: "calc(0.28 + (var(--hero-text-alpha, 1) * 0.72))",
-        }}
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-basalt-deep/75 via-basalt-deep/25 to-transparent"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-basalt-deep"
-        style={{ opacity: "calc(var(--hero-p, 0) * 0.38)" }}
-      />
 
-      <div
-        className="relative z-10 w-full max-w-7xl mx-auto will-change-[transform,opacity]"
-        style={{
-          opacity: "var(--hero-text-alpha, 1)",
-          pointerEvents: "var(--hero-text-pe, auto)" as "auto" | "none",
-          transform: "translate3d(0, calc(var(--hero-p, 0) * -28px), 0)",
-        }}
-      >
+      <div className="relative z-10 w-full max-w-7xl mx-auto">
         <div className={contentAlignCls}>
           <nav
             aria-label="Breadcrumb"
