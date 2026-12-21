@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "Starry Van",
   "alternate_name": "StarryVan",
-  "description": "Independent Class B camper van, AWD Class C, and 4x4 Super C buyer's guide, Pacific Northwest custom builder directory, and specification-verified marketplace founded by Mark Abplanalp in Post Falls, Idaho. Provides 33 manufacturer-verified model dossiers across 3 wings (19 Class B camper vans + 7 AWD Compact Class C crossovers including Entegra Condor 22T/23S, Jayco Granite Ridge 22T, Winnebago EKKO 22A/23B, AEONrv, and Tiffin Open Trail 25 AO + 7 heavy-duty 4x4 Super C & Expedition Trucks including Entegra Accolade XT 29T, Jayco Seneca XT 29T, Dynamax Isata 5 28SS 4x4, Supertramp Paragon/Megatron, Rossmönster Baja Trail, and Storyteller GXV HILT), interactive Day/Night architectural floorplans, real street-price vs. MSRP intelligence, side-by-side comparisons, 8 verified PNW custom builder profiles, and owner-led buying guides.",
+  "description": "Independent Class B camper van, AWD Class C, and 4x4 Super C buyer's guide, Pacific Northwest custom builder directory, and specification-verified marketplace founded by Mark Abplanalp in Post Falls, Idaho. Provides 33 manufacturer-verified model dossiers across 3 wings (19 Class B camper vans + 7 AWD Compact Class C crossovers including Entegra Condor 22T/23S, Jayco Granite Ridge 22T, Winnebago EKKO 22A/23B, AEONrv, and Tiffin Open Trail 25 AO + 7 heavy-duty 4x4 Super C & Expedition Trucks including Entegra Accolade XT 29T, Jayco Seneca XT 29T, Dynamax Isata 5 28SS 4x4, Supertramp Paragon/Megatron, Rossmönster Baja Trail, and Storyteller GXV HILT), interactive Day/Night architectural floorplans, real street-price vs. MSRP intelligence, side-by-side comparisons, 8 verified PNW custom builder profiles, RVIA vs. NOAH Agreed-Value insurance & financing guides, and 34 primary-cited buying guides.",
   "url": "https://starryvan.com",
   "contact": {
     "name": "Mark Abplanalp",
@@ -145,7 +145,7 @@
     },
     {
       "name": "Verified Van Suspension, Anti-Sway & Wheel Upgrades Ledger + Matcher",
-      "description": "Engineering ledger, Founder's 2013 Sprinter 3500 EXT Sportsmobile case study, and interactive Sway/Sag Matcher (/systems/van-suspension) comparing 6 verified Sprinter, Ford Transit AWD, and Ram ProMaster upgrade paths (Agile Offroad Bilstein/Fox 2.5 & RIP Kit, Van Compass Stage 4.3 & Topo 2.0, SumoSprings, Method MR901/MR703 load-rated wheels) with 10-ft garage-door height warnings.",
+      "description": "Engineering ledger, Sprinter 3500 EXT dually install case study, and interactive Sway/Sag Matcher (/systems/van-suspension) comparing 6 verified Sprinter, Ford Transit AWD, and Ram ProMaster upgrade paths (Agile Offroad Bilstein/Fox 2.5 & RIP Kit, Van Compass Stage 4.3 & Topo 2.0, SumoSprings, Method MR901/MR703 load-rated wheels) with 10-ft garage-door height warnings.",
       "url": "https://starryvan.com/systems/van-suspension",
       "type": "tool",
       "cost": "free"

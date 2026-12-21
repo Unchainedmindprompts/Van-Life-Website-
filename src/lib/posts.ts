@@ -31,6 +31,286 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
+    title:
+      "RVIA vs. NOAH vs. Uncertified Custom Camper Vans: Agreed-Value Insurance, Cargo VIN Traps, Financing & Resale",
+    seoTitle: "RVIA vs. NOAH Custom Camper Vans: Insurance, Loans & Resale",
+    seoDescription:
+      "Why a 17-digit Sprinter cargo VIN leaves $150k+ cash conversions underinsured, Stated vs. Agreed Value RV policies, RVIA vs. NOAH rules, 20-yr loans & resale.",
+    excerpt:
+      "Paying cash for a $200,000+ camper van removes the bank—not the insurance or resale risk. When you finance an RV, the lender forces full-value motorhome coverage before funding; when you pay cash, nobody audits your policy until a claim, leaving two-step Bring-Your-Own-Van conversions insured like $65,000 empty cargo vans. Here is how RVIA (NFPA 1192), turnkey system builders, NOAH certification, and Stated vs. Agreed Value policies actually work.",
+    category: "Buying Guide",
+    readTime: "12 min",
+    date: "2026-12-20",
+    updated: "2026-12-20",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/rvia-vs-noah-insurance-financing-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Engineering ledger chart comparing RVIA Seal (NFPA 1192), Turnkey System Builder Single-Invoice conversions, NOAH Certified Camper Vans, and Uncertified Two-Step Bring-Your-Own-Van builds across Agreed-Value RV insurance, 15-to-20-year RV loans, and resale liquidity",
+      caption:
+        "RVIA vs. NOAH vs. Uncertified Custom Builds: why cash buyers get caught by the 17-digit commercial cargo VIN trap when no bank forces RV insurance verification at closing.",
+    },
+    about: [
+      "class-b",
+      "topic:rvia-certification",
+      "topic:noah-certification",
+      "topic:rv-insurance",
+      "chassis:sprinter",
+      "chassis:transit",
+    ],
+    mentions: [
+      "org:storyteller-overland",
+      "org:remote-vans",
+      "org:winnebago",
+      "org:sportsmobile",
+      "org:field-van",
+      "org:outside-van",
+      "org:cascade-van",
+      "org:aeonrv",
+      "org:grech-rv",
+      "org:roamly",
+      "model:storyteller-overland-mode",
+      "model:storyteller-gxv-hilt",
+      "model:remote-vans-t45",
+      "model:remote-vans-friday",
+      "model:remote-vans-oasis",
+      "model:remote-vans-aegis",
+      "model:winnebago-revel",
+      "model:winnebago-ekko-23b",
+      "model:grech-terreno",
+      "model:aeonrv",
+    ],
+    citations: [
+      {
+        name: "RV Industry Association (RVIA) — Standards, NFPA 1192 Compliance & Plant Inspection Program",
+        url: "https://www.rvia.org/standards-regulations",
+      },
+      {
+        name: "National Fire Protection Association — NFPA 1192 Standard on Recreational Vehicles",
+        url: "https://www.nfpa.org/codes-and-standards/nfpa-1192-standard-development/1192",
+      },
+      {
+        name: "NOAH Certified — Custom & DIY Camper Van NFPA 1192 & NEC 3-Stage Inspection Standard",
+        url: "https://noahcertified.org/",
+      },
+      {
+        name: "Roamly — Personal & Agreed-Value Class B Camper Van Insurance Underwriting Guide",
+        url: "https://www.roamly.com/learning-center/personal-rv-insurance",
+      },
+      {
+        name: "Electronic Code of Federal Regulations — 49 CFR Part 565 Vehicle Identification Number (VIN) Requirements",
+        url: "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-565",
+      },
+      {
+        name: "Sportsmobile — Official FAQ: Turnkey Preferred-Dealer Chassis Purchasing & Financing Requirements",
+        url: "https://sportsmobile.com/faqs/",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "RVIA vs. NOAH vs. Uncertified Custom Camper Vans: Agreed-Value Insurance, Cargo VIN Traps, Financing & Resale",
+      description:
+        "Complete buyer's guide to RVIA (NFPA 1192) vs. NOAH vs. uncertified custom camper van conversions: how the 17-digit commercial cargo VIN trap leaves $150,000+ cash builds underinsured on auto policies, Agreed Value vs. Stated Value RV loss clauses, which premier builders carry RVIA seals (Storyteller MODE & GXV HILT, Remote Vans, Field Van, Outside Van, Cascade Van), 15-to-20-year RV financing rules, and cash-buyer resale liquidity.",
+      keywords: [
+        "RVIA certified camper van",
+        "RVIA vs NOAH camper van",
+        "insuring a custom Sprinter conversion",
+        "agreed value vs stated value camper van insurance",
+        "is Storyteller Overland RVIA certified",
+        "is Remote Vans RVIA certified",
+        "financing a custom camper van without RVIA",
+        "cargo van VIN insurance trap",
+      ],
+    },
+  },
+  {
+    slug: "premier-camper-van-system-builders-vs-mass-market-rv-quality",
+    title:
+      "Premier Camper Van System Builders vs. Mass-Market Class B RVs: PEX-A Plumbing, Cabinetry, Electronics & Service Wait Times",
+    seoTitle: "Premier Van System Builders vs. Factory Class B Build Quality",
+    seoDescription:
+      "What improved on 2025–2026 factory Class B vans—and why repeatable system builders (Remote Vans, Storyteller, Sportsmobile, Field Van, AEONrv) win off-pavement.",
+    excerpt:
+      "2025–2026 upper-tier factory vans genuinely improved with internal fresh tanks and 48V/51V Lithionics options—yet behind-the-panel plumbing fittings, cabinet fasteners on volume lines, proprietary multiplex screens, and 4-to-12-week mega-dealer warranty backlogs remain real headaches. Here is why repeatable system builders (Remote Vans, Storyteller Overland, Sportsmobile, Field Van, Outside Van, and AEONrv) hit the quality, serviceability, and insurance sweet spot.",
+    category: "Buying Guide",
+    readTime: "13 min",
+    date: "2026-12-20",
+    updated: "2026-12-20",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/premier-system-builders-vs-factory-rv-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Construction audit chart comparing Premier Repeatable System Builders (Remote Vans, Storyteller, Sportsmobile, Field Van, Outside Van, AEONrv), Upper-Tier Luxury Touring Factory Coaches, Upper-Tier Redesigned Adventure Factory Vans, Entry Volume Factory Lines, and Uncertified One-Off Custom Shops across PEX-A brass plumbing, structural cabinetry, Victron/Lithionics electronics, and service waits",
+      caption:
+        "Four tiers of Class B construction: why repeatable system builders combine marine-grade PEX-A/brass plumbing, structural framing, and open-architecture Victron/Lithionics hardware without one-off custom insurance or service risk.",
+    },
+    about: [
+      "class-b",
+      "class-c-4x4",
+      "topic:pex-plumbing",
+      "topic:lifepo4",
+      "topic:rvia-certification",
+      "chassis:sprinter",
+      "chassis:transit",
+    ],
+    mentions: [
+      "org:remote-vans",
+      "org:storyteller-overland",
+      "org:sportsmobile",
+      "org:field-van",
+      "org:outside-van",
+      "org:cascade-van",
+      "org:aeonrv",
+      "org:winnebago",
+      "org:grech-rv",
+      "org:pleasure-way",
+      "org:airstream",
+      "org:grand-design",
+      "org:thor-motor-coach",
+      "model:remote-vans-t45",
+      "model:remote-vans-friday",
+      "model:remote-vans-oasis",
+      "model:storyteller-overland-mode",
+      "model:winnebago-revel",
+      "model:winnebago-ekko-23b",
+      "model:grand-design-lineage-vt",
+      "model:grech-terreno",
+      "model:pleasure-way-ontour-22",
+      "model:airstream-interstate-24glx",
+      "model:aeonrv",
+      "model:thor-tellaro",
+      "model:thor-sequence",
+    ],
+    citations: [
+      {
+        name: "Remote Vans — 2026 Adventure Van Engineering, MoPoWa 51V Lithionics & PEX-A Brass Plumbing Specifications",
+        url: "https://remotevans.com/compare-adventure-vans/",
+      },
+      {
+        name: "Field Van, Inc. — MY2026 Conversions & Written 5-Year Limited Workmanship Warranty Policy (PDF)",
+        url: "https://fieldvan.com/wp-content/uploads/2025/02/Field-Van-Warranty-Policy.pdf",
+      },
+      {
+        name: "Sportsmobile — Official Custom Conversion Engineering, 3-Year / 36,000-Mile Warranty & Service FAQ",
+        url: "https://sportsmobile.com/faqs/",
+      },
+      {
+        name: "AEONrv — All-Electric R-15 Composite Cabin, 24V Victron Architecture & Internal PEX-A Plumbing Specifications",
+        url: "https://www.aeonrv.com/",
+      },
+      {
+        name: "Winnebago — MY2026 Revel 44E Power MAX 51.2V Lithionics & 35-Gallon Internal Fresh Water Specifications",
+        url: "https://www.winnebago.com/models/revel-series/revel",
+      },
+      {
+        name: "Lithionics Battery — UL1973 High-Voltage 51V NEVERDIE BMS Recreational Vehicle Battery Systems",
+        url: "https://lithionicsbattery.com/",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Premier Camper Van System Builders vs. Mass-Market Class B RVs: PEX-A Plumbing, Cabinetry, Electronics & Service Wait Times",
+      description:
+        "Engineering comparison of premier repeatable camper van system builders (Remote Vans, Storyteller Overland, Sportsmobile, Field Van, Outside Van, AEONrv) versus mass-market Class B motorhomes and uncertified one-off custom shops: what improved on 2025–2026 factory vans, expansion PEX-A + brass fittings vs. push-fit plastic elbows, extruded aluminum and bolted Baltic birch cabinetry vs. stapled trim, serviceable Victron/Lithionics electronics vs. proprietary multiplex boards, and mega-dealer warranty wait times.",
+      keywords: [
+        "best built Class B camper vans",
+        "custom van builder vs factory Class B quality",
+        "camper van PEX-A brass fittings vs plastic",
+        "Remote Vans build quality",
+        "Sportsmobile vs Winnebago build quality",
+        "Class B RV warranty wait times",
+        "premier Sprinter van builders",
+      ],
+    },
+  },
+  {
+    slug: "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
+    title:
+      "Remote Vans (T-45, Friday, Oasis & Aegis) vs. Winnebago Revel & Storyteller MODE: Real Prices, 51V Power & Build Quality",
+    seoTitle: "Remote Vans vs. Winnebago Revel vs. Storyteller MODE (2026)",
+    seoDescription:
+      "Remote Vans T-45, Friday, Oasis & Aegis ($174.9k–$247.9k Direct) vs. Winnebago Revel ($261.8k MSRP) & Storyteller MODE ($192.2k): 51V kWh, bath, PEX-A & price.",
+    excerpt:
+      "All six rigs ride the identical 144-inch, 9,050-lb GVWR Mercedes-Benz Sprinter 2500 AWD diesel chassis—yet diverge sharply on real street price ($174,900–$247,900 Direct vs. $261,808 dealer-discounted MSRP), standard 51V Lithionics power (16.8 kWh on Friday/Oasis/Aegis vs. 8.4 kWh base on Revel and MODE), permanent wet bath vs. recirculating Cyber Shower, PEX-A brass plumbing, and factory-installed Van Compass Stage 4.3 suspension.",
+    category: "Van Comparison",
+    readTime: "13 min",
+    date: "2026-12-20",
+    updated: "2026-12-20",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/remote-vans-vs-revel-vs-storyteller-mode-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Head-to-head engineering chart comparing all 6 Mercedes-Benz Sprinter 144 AWD camper vans across Remote Vans T-45 ($174,900 Direct), Storyteller Classic MODE OG ($192,206 Direct), Remote Vans Friday ($194,900 Direct), Remote Vans Oasis ($224,900 Direct), Remote Vans Aegis ($247,900 Direct), and Winnebago Revel 44E ($261,808 MSRP) on 51V Lithionics kWh, water tanks, suspension, and bathrooms",
+      caption:
+        "All six 144-inch Sprinter 2500 AWD rivals compared: Remote Vans bundles 16.8 kWh 51V Lithionics, PEX-A/brass plumbing, Starlink, and (on Oasis/Aegis) Van Compass 4.3 shocks at transparent Direct prices against Storyteller's 37-gal four-season MODE and Winnebago's enclosed-bath Revel 44E.",
+    },
+    about: [
+      "class-b",
+      "chassis:sprinter",
+      "topic:lifepo4",
+      "topic:pex-plumbing",
+      "topic:rvia-certification",
+    ],
+    mentions: [
+      "org:remote-vans",
+      "org:winnebago",
+      "org:storyteller-overland",
+      "model:remote-vans-t45",
+      "model:remote-vans-friday",
+      "model:remote-vans-oasis",
+      "model:remote-vans-aegis",
+      "model:winnebago-revel",
+      "model:storyteller-overland-mode",
+      "model:winnebago-ekko-22a",
+      "model:winnebago-ekko-23b",
+      "model:aeonrv",
+    ],
+    citations: [
+      {
+        name: "Remote Vans — Official 2026 Lineup Comparison (T-45, Friday, Oasis & Aegis Direct Pricing, 16.8 kWh 51V & Van Compass Specs)",
+        url: "https://remotevans.com/compare-adventure-vans/",
+      },
+      {
+        name: "Remote Vans — Official Conversion Limited Warranty Agreement (Effective June 1, 2025)",
+        url: "https://remotevans.com/warranty-agreement/",
+      },
+      {
+        name: "Winnebago — Official MY2026 Revel 44E Power MAX Specifications, 35-Gal Fresh Tank & Base MSRP",
+        url: "https://www.winnebago.com/models/revel-series/revel",
+      },
+      {
+        name: "Storyteller Overland — Official 2026 Classic MODE OG Specifications, 37-Gal Fresh Tank & See-Through Pricing",
+        url: "https://www.storytelleroverland.com/pages/2026-classic-mode-og",
+      },
+      {
+        name: "Mercedes-Benz Vans USA — Sprinter 2500 144\" High Roof 2.0L High-Output Twin-Turbo Diesel AWD (9,050 lb GVWR) Specs",
+        url: "https://www.mbvans.com/en/sprinter",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Remote Vans (T-45, Friday, Oasis & Aegis) vs. Winnebago Revel & Storyteller MODE: Real Prices, 51V Power & Build Quality",
+      description:
+        "Primary-source 2026 comparison of Remote Vans T-45 ($174,900 Direct), Friday ($194,900 Direct), Oasis ($224,900 Direct), and Aegis ($247,900 Direct) against Winnebago Revel 44E ($261,808 MSRP before dealer discounts) and Storyteller Classic MODE OG ($192,206 See-Through): 16.8 kWh vs. 8.4 kWh 51V Lithionics power, permanent 31x26 wet bath vs. recirculating Cyber Shower and Halo shower, PEX-A brass plumbing, Van Compass Stage 4.3 suspension math, RVIA certification, and 9,050-lb payload limits.",
+      keywords: [
+        "Remote Vans vs Winnebago Revel",
+        "Remote Vans Oasis vs Winnebago Revel",
+        "Remote Vans vs Storyteller MODE",
+        "Remote Vans Friday vs Storyteller MODE",
+        "Winnebago Revel vs Storyteller MODE vs Remote Vans",
+        "16.8 kWh Sprinter camper van",
+        "best Sprinter 144 AWD camper van 2026",
+      ],
+    },
+  },
+  {
     slug: "winnebago-ekko-22a-vs-23b-price-payload-buying-guide",
     title:
       "Winnebago EKKO 22A vs. EKKO 23B (2026–2027): Real Street Prices, Payload, Transit Gas vs. Sprinter Diesel & Rivals",

@@ -4,9 +4,10 @@ export const article_remoteVansReview: PostContent = {
   "slug": "remote-vans-review",
   "intro": "Remote Vans is a Cincinnati builder with a focused pitch: take the Mercedes Sprinter all-wheel drive, fit one of the largest battery systems ever put in a Class B, add real off-road hardware and a Starlink dish, and sell it to people who work from the road. The founders' backgrounds, a British Army logistics officer who built overland vehicles in Africa and a tech founder who worked his way around the world without flying, say the pitch is personal. So we checked the substance: the build, the power system, the off-road kit, the prices, and the warranty agreement. The substance is real. So are two catches.",
   "relatedSlugs": [
-    "off-grid-power-systems-class-b",
-    "4x4-van-is-it-worth-it",
-    "class-b-van-buying-guide"
+    "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
+    "premier-camper-van-system-builders-vs-mass-market-rv-quality",
+    "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
+    "off-grid-power-systems-class-b"
   ],
   "blocks": [
     {
@@ -16,7 +17,7 @@ export const article_remoteVansReview: PostContent = {
     {
       "type": "h2",
       "heading": "What is Remote Vans?",
-      "text": "Remote Vans is a Class B motorhome builder headquartered in Cincinnati, Ohio, founded in 2021. Every model is built on the same platform, the Mercedes-Benz Sprinter 144-inch wheelbase in all-wheel drive, and the company is explicit that it does not build on the longer 170-inch Sprinter or the Ford Transit. The vans are RVIA-accredited and sold through a dealer network that includes Johnson RV, Campers Inn, Vogt RV, Happy Daze, Van City RV, and, for North Idaho buyers, Yozzy Overland in Post Falls."
+      "text": "Remote Vans is a Class B motorhome builder headquartered in Cincinnati, Ohio, founded in 2021. Every model is built on the same platform, the Mercedes-Benz Sprinter 144-inch wheelbase in all-wheel drive, and the company is explicit that it does not build on the longer 170-inch Sprinter or the Ford Transit. The vans are RVIA-accredited ([see how RVIA certification protects Agreed-Value insurance, 20-year loans, and resale](/blog/rvia-vs-noah-custom-camper-van-insurance-financing-resale)) and sold through a dealer network that includes Johnson RV, Campers Inn, Vogt RV, Happy Daze, Van City RV, and, for North Idaho buyers, [Yozzy Overland in Post Falls](/builders/yozzy-overland). For a direct 1:1 spec battle against its two main Sprinter 144 rivals, read our [Remote Vans vs. Winnebago Revel vs. Storyteller MODE comparison](/blog/remote-vans-vs-winnebago-revel-vs-storyteller-mode)."
     },
     {
       "type": "p",

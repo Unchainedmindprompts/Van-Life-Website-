@@ -287,6 +287,43 @@ export const ENTITIES: Record<string, EntityDef> = {
     name: "Lithium iron phosphate battery",
     sameAs: ["https://en.wikipedia.org/wiki/Lithium_iron_phosphate_battery"],
   },
+  "org:outside-van": {
+    "@type": "Brand",
+    name: "Outside Van",
+    sameAs: ["https://www.outsidevan.com"],
+  },
+  "org:cascade-van": {
+    "@type": "Brand",
+    name: "Cascade Van",
+    sameAs: ["https://www.cascadevan.com"],
+  },
+  "org:roamly": {
+    "@type": "Brand",
+    name: "Roamly",
+    sameAs: ["https://www.roamly.com"],
+  },
+  "topic:rvia-certification": {
+    "@type": "Thing",
+    name: "RVIA certification (NFPA 1192)",
+    sameAs: [
+      "https://www.rvia.org",
+      "https://en.wikipedia.org/wiki/RV_Industry_Association",
+    ],
+  },
+  "topic:noah-certification": {
+    "@type": "Thing",
+    name: "NOAH Certified Camper Van",
+    sameAs: ["https://noahcertified.org"],
+  },
+  "topic:rv-insurance": {
+    "@type": "Thing",
+    name: "Agreed-value RV & camper van insurance",
+  },
+  "topic:pex-plumbing": {
+    "@type": "Thing",
+    name: "Cross-linked polyethylene (PEX-A) plumbing",
+    sameAs: ["https://en.wikipedia.org/wiki/Cross-linked_polyethylene"],
+  },
 };
 
 export function entityId(key: string): string {

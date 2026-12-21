@@ -4,9 +4,10 @@ export const article_bestSprinterAwdCamperVans: PostContent = {
   "slug": "best-sprinter-awd-camper-vans",
   "intro": "Every new factory Mercedes-Benz Sprinter camper van sold in North America today runs the same 2.0L high-output twin-turbo four-cylinder diesel and 9G-TRONIC automatic—yet the nine verified Sprinter Class B models in our ledger split across two completely different weight and travel classes. Six sit on the nimble 144-inch-wheelbase single-rear-wheel Sprinter 2500 AWD ($174,900 to $261,808 published starting figures, capped at a tight 9,050-lb GVWR), while three stretch onto the 170-inch and 170-inch-extended dual-rear-wheel Sprinter 3500/3500XD (~$236,822 to ~$312,600, 11,030-lb GVWR). Pick the wrong wheelbase or misunderstand that 1,980-lb GVWR gap, and no interior floorplan will fix it.",
   "relatedSlugs": [
+    "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
+    "premier-camper-van-system-builders-vs-mass-market-rv-quality",
     "promaster-vs-sprinter-vs-transit-class-b",
     "best-transit-based-class-b-vans",
-    "storyteller-overland-mode-suspension",
     "field-van-vs-sportsmobile"
   ],
   "blocks": [
@@ -103,7 +104,7 @@ export const article_bestSprinterAwdCamperVans: PostContent = {
     {
       "type": "h3",
       "heading": "The 4 Remote Vans Tiers ($174,900 to $247,900 Direct): Double the 51V Lithium + Bundled Upfits",
-      "text": "Cincinnati-based Remote Vans (represented in the Inland Northwest by [Yozzy Overland in Post Falls, ID](/builders/yozzy-overland)) publishes transparent direct prices alongside higher RVIA window-sticker MSRPs across four 144\" AWD builds, all carrying `30 gal` internal fresh water, `24 gal` heated gray tanks, Rixen hydronic diesel/electric heat, Vanhalla 2-to-4-person swing seating, and a stowable recirculating **Cyber Shower**:"
+      "text": "Cincinnati-based Remote Vans (represented in the Inland Northwest by [Yozzy Overland in Post Falls, ID](/builders/yozzy-overland), and compared head-to-head against Revel and MODE in our [Remote Vans vs. Winnebago Revel vs. Storyteller MODE engineering showdown](/blog/remote-vans-vs-winnebago-revel-vs-storyteller-mode)) publishes transparent direct prices alongside higher RVIA window-sticker MSRPs across four 144\" AWD builds, all carrying expansion PEX-A + brass plumbing, `30 gal` internal fresh water, `24 gal` heated gray tanks, Rixen hydronic diesel/electric heat, Vanhalla 2-to-4-person swing seating, and a stowable recirculating **Cyber Shower**:"
     },
     {
       "type": "ul",

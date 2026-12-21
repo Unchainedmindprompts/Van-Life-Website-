@@ -1,5 +1,8 @@
 export type { FAQ, ContentBlock, PostContent } from "./post-types";
 import type { PostContent } from "./post-types";
+import { article_rviaVsNoahCustomCamperVanInsuranceFinancingResale } from "./posts/rvia-vs-noah-custom-camper-van-insurance-financing-resale";
+import { article_premierCamperVanSystemBuildersVsMassMarketRvQuality } from "./posts/premier-camper-van-system-builders-vs-mass-market-rv-quality";
+import { article_remoteVansVsWinnebagoRevelVsStorytellerMode } from "./posts/remote-vans-vs-winnebago-revel-vs-storyteller-mode";
 import { article_winnebagoEkko22aVs23bPricePayloadBuyingGuide } from "./posts/winnebago-ekko-22a-vs-23b-price-payload-buying-guide";
 import { article_entegraCondorVsAccoladeXt4x4PriceBuyingGuide } from "./posts/entegra-condor-vs-accolade-xt-4x4-price-buying-guide";
 import { article_bestCamperVansForRemoteWorkStarlinkLithiumDesks } from "./posts/best-camper-vans-for-remote-work-starlink-lithium-desks";
@@ -33,6 +36,9 @@ import { article_sportsmobileReview } from "./posts/sportsmobile-review";
 import { article_shouldYouBuyACovidEraUsedVan } from "./posts/should-you-buy-a-covid-era-used-van";
 
 export const postContent: Record<string, PostContent> = {
+  "rvia-vs-noah-custom-camper-van-insurance-financing-resale": article_rviaVsNoahCustomCamperVanInsuranceFinancingResale,
+  "premier-camper-van-system-builders-vs-mass-market-rv-quality": article_premierCamperVanSystemBuildersVsMassMarketRvQuality,
+  "remote-vans-vs-winnebago-revel-vs-storyteller-mode": article_remoteVansVsWinnebagoRevelVsStorytellerMode,
   "winnebago-ekko-22a-vs-23b-price-payload-buying-guide": article_winnebagoEkko22aVs23bPricePayloadBuyingGuide,
   "entegra-condor-vs-accolade-xt-4x4-price-buying-guide": article_entegraCondorVsAccoladeXt4x4PriceBuyingGuide,
   "best-camper-vans-for-remote-work-starlink-lithium-desks": article_bestCamperVansForRemoteWorkStarlinkLithiumDesks,

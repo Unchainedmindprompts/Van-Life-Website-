@@ -1,7 +1,7 @@
 # Starry Van (`https://starryvan.com`) — Engineering & Owner Handoff
 
 ## 1. Canonical Brand & Editorial Facts
-All brand, founder, location (`Post Falls, Idaho`), ownership (`2013 Mercedes-Benz Sprinter 170 EXT Sportsmobile`), contact (`mark@kodecite.ai`), editorial verification rules, and footer topic links live in **one** module:
+All brand, founder, location (`Post Falls, Idaho`), ownership (`Mercedes-Benz Sprinter 3500 EXT Sportsmobile`), contact (`mark@kodecite.ai`), editorial verification rules, and footer topic links live in **one** module:
 - `src/lib/business.ts`
 
 Both visible JSX components (`Nav`, `Footer`, `/about`, `/contact`, `/privacy`), unified JSON-LD (`src/lib/schema.ts`), and RFC 9110 Markdown negotiation (`src/lib/markdown.ts`) read from `src/lib/business.ts` so copy and machine data never drift.
@@ -11,7 +11,7 @@ Both visible JSX components (`Nav`, `Footer`, `/about`, `/contact`, `/privacy`),
 - **33 Verified Comparison Models (19 Class B Vans + 14 4x4 Crossovers & Super Cs):** `src/lib/vans.ts`, `src/lib/model-pages.ts`, and `src/lib/compare-data.ts`
 - **113-Model Class B & 4x4 Market Census:** `src/lib/market.ts`
 - **11-Question Buyer Matching Engine:** `src/lib/quiz.ts` + `src/components/quiz/Quiz.tsx`
-- **31 Owner-Led Guides & Comparisons + 22 Static Head-to-Head Matchup Dossiers:** `src/lib/posts.ts` + `src/lib/post-content.ts` + `src/lib/compare-matchups.ts` (rendered via `src/components/RichText.tsx` and sanitized via `src/lib/text-utils.ts` so raw `[label](url)` Markdown never leaks into HTML or JSON-LD)
+- **34 Owner-Led Guides & Comparisons + 22 Static Head-to-Head Matchup Dossiers:** `src/lib/posts.ts` + `src/lib/post-content.ts` + `src/lib/compare-matchups.ts` (rendered via `src/components/RichText.tsx` and sanitized via `src/lib/text-utils.ts` so raw `[label](url)` Markdown never leaks into HTML or JSON-LD)
 - **Verified Marketplace & 1200×1200 Facebook Spec-Card Engine:** `src/lib/listings.ts` (`activeListings` + `FOUNDER_REFERENCE_SHOWCASE` + normalizers), `/for-sale` (`src/app/for-sale/page.tsx` + `MarketplaceSpecChecker.tsx` + `ForSaleDirectory.tsx`), `/for-sale/[slug]` (`src/app/for-sale/[slug]/page.tsx`), `/sell` (`src/app/sell/page.tsx` + `SellVanForm.tsx`), `/api/spec-card/[slug]` (`1200×1200` `next/og` PNG generator), and `/v/[code]` short-link redirects in `src/proxy.ts`
 
 ### How to Add a Verified Model or Article

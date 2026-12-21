@@ -4,9 +4,10 @@ export const article_bestTransitBasedClassBVans: PostContent = {
   "slug": "best-transit-based-class-b-vans",
   "intro": "The factory Ford Transit AWD Class B lineup is no longer a side note on Starry Van: five flagship models—the Thor Palladium ($189,560+), Pleasure-Way Ontour 2.2 ($207,995+), Grand Design Lineage Series VT ($208,813+, optional 4-sleeper pop-top), Entegra Coach Expanse (~$213,713 dealer baseline), and Coachmen Beyond (~$215,000 dealer baseline)—now carry full manufacturer-verified dossiers and sit side by side in our 19-model comparison tool alongside nine Sprinters and five ProMasters. Two additional factory lines (the Thor Talavera Trail sister and the new 2027 Forest River Lucent) remain listed in our market index while full spec sheets settle, and custom Transit builders—Sportsmobile, VanDOit, ModVans, plus Pacific Northwest specialists—round out the custom field.",
   "relatedSlugs": [
+    "premier-camper-van-system-builders-vs-mass-market-rv-quality",
+    "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
     "promaster-vs-sprinter-vs-transit-class-b",
     "class-b-vans-that-sleep-four",
-    "class-b-vans-with-cassette-toilets",
     "best-class-b-vans-for-winter"
   ],
   "blocks": [
@@ -24,7 +25,7 @@ export const article_bestTransitBasedClassBVans: PostContent = {
         "[Entegra Coach Expanse](/models/entegra-expanse) (2027 — Verified): Ford Transit 350HD High Roof AWD (148\" EXT, 11,000 lbs GVWR), 22' 0\" long, 10' 0\" exterior height, 26 gal (24–26 gal) fresh / 26 gal gray / 16 gal black tank wet bath, Dual 12V AGM standard (2,800W Onan gas generator on 21B; optional 48V smart lithium package + 48V A/C on 21T) + 200W solar, sleeps 2. Dealer MSRP baseline ~$213,713 (factory omits public MSRP)",
         "[Coachmen Beyond](/models/coachmen-beyond) (2026 — Verified): Ford Transit 350HD High Roof AWD (148\" EXT DRW, 10,360 lbs GVWR), 22' 2\" long, 9' 11\" exterior height, 27 gal fresh (28 gal on 22RB) / 15 gal gray / 12 gal black (12–16 gal on 22RB), Dual AGM w/ Onan generator standard or optional Li3 640Ah Lithionics lithium (~8.2 kWh) + 3,000W Victron + 12V DC A/C + 220W–330W solar, three floor plans (22C, 22D, 22RB), sleeps 2. Dealer MSRP baseline ~$215,000 (factory omits public MSRP)",
         "Thor Talavera & Forest River Lucent (Listed in [Market Index](/market)): Thor's Transit Trail lifted sister to the Palladium and Forest River's 2027 debut Transit line (2TBA, 5RLA) remain listed pending complete published specification sheets",
-        "Custom & PNW Transit Builders: [Sportsmobile](/blog/sportsmobile-review) ($80,000–$125,000 conversion range; $180,000 pictured complete Transit), VanDOit (MOOV, LIV, DO), ModVans (CV1, MH1), plus regional Transit builders in our [PNW Builders Directory](/builders) including [Outside Van](/builders/outside-van), [Benchmark Vehicles](/builders/benchmark-vehicles), and [WanderVans](/builders/wandervans)"
+        "Custom & PNW Transit Builders: [Sportsmobile](/blog/sportsmobile-review) ($80,000–$125,000 conversion range; $180,000 pictured complete Transit), [Field Van SHYFT Transit AWD](/blog/field-van-vs-sportsmobile) ($192,950 transparent price), VanDOit (MOOV, LIV, DO), ModVans (CV1, MH1), plus regional Transit builders in our [PNW Builders Directory](/builders) including [Freedom Vans](/builders/freedom-vans) and [Wandervans](/builders/wandervans)—compare build quality and cargo-VIN insurance rules in our [Premier System Builders Quality Audit](/blog/premier-camper-van-system-builders-vs-mass-market-rv-quality) and [RVIA vs. NOAH Insurance Guide](/blog/rvia-vs-noah-custom-camper-van-insurance-financing-resale)"
       ]
     },
     {

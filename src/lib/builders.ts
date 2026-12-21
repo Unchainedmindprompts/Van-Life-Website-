@@ -102,7 +102,7 @@ export const BUILDERS: BuilderProfile[] = [
     pricingContext:
       "Authorized Inland Northwest regional dealer for Remote Vans ($174,900 T-45, $194,900 Friday, $224,900 Oasis, and $247,900 Aegis Manufacturer Direct pricing) alongside itemized off-grid electrical, solar, suspension, and four-season upfit work.",
     rviaNote:
-      "Turnkey Remote Vans series carry manufacturer specifications and Lithionics 5-year / 2,000-cycle battery coverage; custom shop upfits are quoted per vehicle.",
+      "Turnkey Remote Vans series are 100% RVIA-accredited (eligible for 15–20 year RV loans and Agreed-Value motorhome insurance) with 5-year / 2,000-cycle Lithionics battery coverage; custom Bring-Your-Own-Van shop upfits are quoted per vehicle and should be added to an Agreed-Value RV policy.",
     powerBadgeShort: "8.4–16.8 kWh 51V Lithionics",
     powerNumericKwh: 16.8,
     specs: {
@@ -195,7 +195,7 @@ export const BUILDERS: BuilderProfile[] = [
     pricingContext:
       "Fox Factory Vehicles subsidiary offering repeatable Model Series builds (Syncline, Overnight, Approach) starting at $235,000 alongside custom Sprinter commissions.",
     rviaNote:
-      "Backed by Fox Factory Vehicles manufacturing scale in Portland; confirm RVIA / motorhome financing documentation per Model Series vs. custom commission.",
+      "RVIA-certified builder backed by Fox Factory Vehicles manufacturing scale in Portland—turnkey Model Series qualify for 15–20 year RV loans and Agreed-Value motorhome insurance; confirm two-step BYOV underwriting on client-supplied chassis.",
     powerBadgeShort: "7.44–13.2 kWh Lithium",
     powerNumericKwh: 13.2,
     specs: {
@@ -272,7 +272,7 @@ export const BUILDERS: BuilderProfile[] = [
     pricingContext:
       "Base Sprinter conversion packages span $88,500+ to $136,500+ excluding the base van, with completed turnkey AWD Sprinter builds around $207,500.",
     rviaNote:
-      "RVIA-certified builder—an important distinction for buyers seeking 15-to-20-year recreational vehicle financing and RV insurance underwriting.",
+      "RVIA-certified builder—simplifies 15-to-20-year recreational vehicle loan underwriting, Agreed-Value motorhome insurance, and future resale liquidity compared with non-certified custom shops.",
     powerBadgeShort: "368–900Ah Li (~4.7–11.5 kWh @ 12.8V)",
     powerNumericKwh: 11.5,
     specs: {
@@ -350,7 +350,7 @@ export const BUILDERS: BuilderProfile[] = [
     pricingContext:
       "Ultra-custom expedition Sprinter 144\"/170\" conversions and Kasten 3500 box-truck builds, with pre-owned and Kasten examples in the $265,000–$325,000+ tier.",
     rviaNote:
-      "Bespoke low-volume expedition commissions; confirm lender appraisal requirements early when financing above $250,000.",
+      "Bespoke low-volume expedition commissions; confirm RV lender appraisal requirements early if financing above $250,000, and bind a written Agreed-Value motorhome policy (never a standard cargo-VIN auto policy) before pickup.",
     powerBadgeShort: "640Ah Lithionics (~8.2+ kWh)",
     powerNumericKwh: 8.2,
     specs: {
@@ -427,7 +427,7 @@ export const BUILDERS: BuilderProfile[] = [
     pricingContext:
       "Sprinter Wynoochee conversions run $99,995–$124,995 build-only (est. $160,000–$195,000+ including chassis), plus compact Mercedes Metris camper tiers from $14,995–$58,995.",
     rviaNote:
-      "Established Seattle SODO conversion, service, and restoration shop; confirm chassis sourcing and RV lender terms before build deposit.",
+      "Established Seattle SODO conversion and restoration shop; confirm turnkey vs. client-supplied chassis loan terms upfront, and move client-supplied Sprinter VINs from personal auto policies onto Agreed-Value motorhome coverage at completion.",
     powerBadgeShort: "5.0 kWh Lithium",
     powerNumericKwh: 5.0,
     specs: {
@@ -504,7 +504,7 @@ export const BUILDERS: BuilderProfile[] = [
     pricingContext:
       "Semi-custom short-wheelbase conversions start at $75,465 and long-wheelbase conversions start at $87,275 excluding the base Sprinter or Transit van.",
     rviaNote:
-      "Client-supplied or dealer-delivered chassis conversion model; budget $58,000–$82,000+ for a new Transit AWD or Sprinter AWD base van alongside the build quote.",
+      "Client-supplied or dealer-delivered Bring-Your-Own-Van conversion model ($58,000–$82,000+ base Transit/Sprinter + build quote); non-RVIA two-step builds typically require cash/HELOC for the conversion and a written Agreed-Value motorhome policy rather than standard cargo-VIN auto insurance.",
     powerBadgeShort: "400Ah LiFePO4 (~5.1 kWh @ 12.8V)",
     powerNumericKwh: 5.1,
     specs: {
@@ -582,7 +582,7 @@ export const BUILDERS: BuilderProfile[] = [
     pricingContext:
       "Installed modular conversion kits start from $25,000 on your Transit, Sprinter, or ProMaster, with itemized add-ons for lithium power, Webasto heating, and bathroom modules.",
     rviaNote:
-      "Modular upfit approach lets owners convert a new or pre-owned cargo van in stages without financing a $200,000 coach.",
+      "Modular stage-by-stage upfit model lets owners pay cash per module on a new or pre-owned cargo van without a 20-year RV loan; remember to document installed modules on an Agreed-Value camper policy so standard auto caps do not leave upfits uninsured.",
     powerBadgeShort: "Itemized Modular Lithium",
     powerNumericKwh: null,
     specs: {
@@ -659,7 +659,7 @@ export const BUILDERS: BuilderProfile[] = [
     pricingContext:
       "Custom conversions span $100,000–$200,000 build-only, landing in the $150,000–$250,000 complete turnkey range with chassis.",
     rviaNote:
-      "Boutique husband-and-wife Treasure Valley custom shop; verify chassis allocation lead times and construction draw schedule.",
+      "Boutique Treasure Valley custom shop; verify turnkey vs. client-chassis draw schedules early and secure itemized build invoices for Agreed-Value motorhome insurance underwriting prior to delivery.",
     powerBadgeShort: "810Ah Lithium (~10.4 kWh @ 12.8V)",
     powerNumericKwh: 10.4,
     specs: {

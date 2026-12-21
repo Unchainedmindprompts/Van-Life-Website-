@@ -148,10 +148,10 @@ export default function BuildersHubPage() {
               <span className="text-champagne">Turnkey AWD Rig?</span>
             </h2>
             <p className="text-chalk/90 text-base sm:text-lg leading-relaxed max-w-2xl mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
-              As a 13-year Sprinter 170 EXT Sportsmobile owner in Post Falls,
-              Idaho, Mark helps buyers benchmark conversion-only shop quotes,
-              48V lithium math, and 20-year RVIA financing before wiring a
-              build-slot deposit.
+              Based in Post Falls, Idaho, StarryVan helps buyers compare
+              conversion-only shop quotes, PEX-A plumbing, 48V/51V lithium math,
+              Agreed-Value cargo-VIN insurance rules, and 20-year RVIA financing
+              before wiring a build-slot deposit.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -161,10 +161,10 @@ export default function BuildersHubPage() {
                 Request Custom Build Consultation &rarr;
               </Link>
               <Link
-                href="/blog/field-van-vs-sportsmobile"
+                href="/blog/premier-camper-van-system-builders-vs-mass-market-rv-quality"
                 className="px-6 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-basalt-deep/85 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm backdrop-blur-xs transition-colors"
               >
-                Field Van vs. Sportsmobile Dossier
+                System Builders vs. Factory Quality &rarr;
               </Link>
             </div>
           </div>
@@ -287,11 +287,18 @@ export default function BuildersHubPage() {
                   Non-RVIA custom vans often require cash or shorter auto loans.
                 </h3>
                 <p className="text-sm text-ink-muted leading-relaxed">
-                  RVIA-certified builders (like Cascade Van or factory builders
-                  like Remote Vans and Storyteller) typically qualify for
-                  15-to-20-year RV financing and agreed-value RV policies.
-                  Verify lender and insurer underwriting before committing to a
-                  non-RVIA build.
+                  RVIA-certified builders (like Cascade Van, Outside Van, Remote
+                  Vans, and Storyteller) qualify for 15-to-20-year RV loans and
+                  Agreed-Value RV policies—while cash buyers on two-step custom
+                  builds must avoid the 17-digit cargo-VIN auto insurance trap.
+                  Read our{" "}
+                  <Link
+                    href="/blog/rvia-vs-noah-custom-camper-van-insurance-financing-resale"
+                    className="text-signal-ink font-semibold underline hover:text-ink"
+                  >
+                    RVIA vs. NOAH Insurance, Loans &amp; Resale Guide
+                  </Link>
+                  .
                 </p>
               </div>
             </div>

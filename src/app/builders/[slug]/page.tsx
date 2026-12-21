@@ -379,7 +379,15 @@ export default async function BuilderDossierPage({
                         Certification &amp; Financing
                       </th>
                       <td className="p-4 text-sm text-ink leading-relaxed">
-                        {builder.rviaNote}
+                        <p>{builder.rviaNote}</p>
+                        <p className="text-xs text-ink-muted mt-1.5">
+                          <Link
+                            href="/blog/rvia-vs-noah-custom-camper-van-insurance-financing-resale"
+                            className="text-signal-ink font-semibold underline hover:text-ink"
+                          >
+                            RVIA vs. NOAH Agreed-Value Insurance, Cargo-VIN Trap &amp; 20-Yr Loan Guide &rarr;
+                          </Link>
+                        </p>
                       </td>
                     </tr>
                   </tbody>

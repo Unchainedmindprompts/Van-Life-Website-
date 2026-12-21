@@ -4,9 +4,10 @@ export const article_fieldVanVsSportsmobile: PostContent = {
   "slug": "field-van-vs-sportsmobile",
   "intro": "Field Van and Sportsmobile builds look unmistakably related because Field Van operated for 31 years (1989–2020) as Sportsmobile West, the Fresno, California West Coast licensee of Sportsmobile, before concluding its license and launching independently as Field Van in July 2021. Today they are two completely separate companies with zero shared ownership, different shop footprints, different ways of quoting prices, different Ford E-350 Classic 4x4 policies, and materially different warranty contracts. Every specification, address, price, and warranty rule below was verified directly against fieldvan.com, Field Van's MY2026 SHYFT window stickers, Field Van's written Limited Warranty Policy PDF, and sportsmobile.com on December 3, 2026.",
   "relatedSlugs": [
+    "premier-camper-van-system-builders-vs-mass-market-rv-quality",
+    "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
     "sportsmobile-review",
-    "sportsmobile-vs-factory-class-b",
-    "off-grid-power-systems-class-b"
+    "sportsmobile-vs-factory-class-b"
   ],
   "blocks": [
     {
@@ -86,7 +87,7 @@ export const article_fieldVanVsSportsmobile: PostContent = {
     {
       "type": "h2",
       "heading": "Why their builds look similar—and where Field Van pushes further into modular & overland options",
-      "text": "Step inside a late-model Field Van and a classic Sportsmobile and the shared structural DNA jumps right out. Both use heavy-gauge steel roof reinforcement around pop-top cutouts rather than relying on thin cargo sheet metal. Both bolt cabinetry directly into structural wall ribs instead of stapling luan panels together, favor forward or doorway galleys paired with opposing or gaucho lounge benches, and deliberately rely on serviceable off-the-shelf marine and RV components—Victron inverters and chargers, Isotherm refrigerators, and Elwell Timberline or hydronic diesel heating—rather than locking owners into proprietary multiplex touchscreens that fail five years out."
+      "text": "Step inside a late-model Field Van and a classic Sportsmobile and the shared structural DNA jumps right out. Both use heavy-gauge steel roof reinforcement around pop-top cutouts rather than relying on thin cargo sheet metal. Both bolt cabinetry directly into structural wall ribs instead of stapling luan panels together, favor forward or doorway galleys paired with opposing or gaucho lounge benches, and deliberately rely on serviceable off-the-shelf marine and RV components—Victron inverters and chargers, Isotherm refrigerators, and Elwell Timberline or hydronic diesel heating—rather than locking owners into proprietary multiplex touchscreens that fail five years out (we compare this repeatable engineering standard against volume RV assembly lines in our [Premier System Builders vs. Mass-Market Class B Quality Audit](/blog/premier-camper-van-system-builders-vs-mass-market-rv-quality) and cover turnkey vs. client-supplied insurance rules in our [RVIA vs. NOAH Camper Van Insurance & Financing Guide](/blog/rvia-vs-noah-custom-camper-van-insurance-financing-resale))."
     },
     {
       "type": "image",

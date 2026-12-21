@@ -75,6 +75,8 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
+      "premier-camper-van-system-builders-vs-mass-market-rv-quality",
       "revel-vs-travato",
       "best-class-b-vans-for-winter",
       "4x4-van-is-it-worth-it",
@@ -169,6 +171,8 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
+      "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
       "storyteller-overland-mode-suspension",
       "best-class-b-vans-for-winter",
       "class-b-fresh-water-capacity-compared",
@@ -357,6 +361,8 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
+      "premier-camper-van-system-builders-vs-mass-market-rv-quality",
       "class-b-vans-that-sleep-four",
       "remote-vans-review",
       "best-class-b-vans-for-winter",
@@ -404,6 +410,8 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
+      "premier-camper-van-system-builders-vs-mass-market-rv-quality",
       "class-b-vans-that-sleep-four",
       "remote-vans-review",
       "best-class-b-vans-for-winter",
@@ -451,6 +459,8 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
+      "premier-camper-van-system-builders-vs-mass-market-rv-quality",
       "class-b-vans-that-sleep-four",
       "remote-vans-review",
       "best-class-b-vans-for-winter",
@@ -498,6 +508,8 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
+      "premier-camper-van-system-builders-vs-mass-market-rv-quality",
       "class-b-vans-that-sleep-four",
       "remote-vans-review",
       "best-class-b-vans-for-winter",
@@ -1065,6 +1077,8 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "premier-camper-van-system-builders-vs-mass-market-rv-quality",
+      "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
       "best-compact-4x4-class-c-rvs",
       "best-class-b-vans-for-winter",
       "off-grid-power-systems-class-b",
@@ -1306,6 +1320,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
       "best-compact-4x4-class-c-rvs",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
       "4x4-van-is-it-worth-it",
