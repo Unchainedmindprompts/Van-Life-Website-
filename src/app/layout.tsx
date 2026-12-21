@@ -74,6 +74,11 @@ export default function RootLayout({
       className={`${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
     >
       <body className="antialiased bg-basalt-deep text-chalk min-h-screen flex flex-col">
+        <meta
+          name="impact-site-verification"
+          content="668a2dbc-e404-4068-81dc-90400ea64e8a"
+          value="668a2dbc-e404-4068-81dc-90400ea64e8a"
+        />
         {/* AvantLink affiliate application 1702885 ownership verification (temporary) */}
         <script
           type="text/javascript"
