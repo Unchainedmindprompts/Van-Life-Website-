@@ -74,6 +74,19 @@ export default function RootLayout({
       className={`${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable}`}
     >
       <body className="antialiased bg-basalt-deep text-chalk min-h-screen flex flex-col">
+        <meta
+          {...({
+            name: "impact-site-verification",
+            content: "668a2dbc-e404-4068-81dc-90400ea64e8a",
+            value: "668a2dbc-e404-4068-81dc-90400ea64e8a",
+          } as Record<string, string>)}
+        />
+        {/* AvantLink affiliate application 1702885 ownership verification (temporary) */}
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script
+          type="text/javascript"
+          src="https://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=d450d5839112b0515da9434f0edba9ad8652ccca"
+        />
         <WebMcpBridge />
         <Nav />
         <main className="flex-1">{children}</main>
