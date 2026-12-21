@@ -77,7 +77,7 @@ export default function RootLayout({
         {/* AvantLink affiliate application 1702885 ownership verification (temporary) */}
         <script
           type="text/javascript"
-          src="http://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=d450d5839112b0515da9434f0edba9ad8652ccca"
+          src="https://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=d450d5839112b0515da9434f0edba9ad8652ccca"
         />
         <WebMcpBridge />
         <Nav />
