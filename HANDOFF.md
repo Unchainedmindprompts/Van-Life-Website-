@@ -1,7 +1,7 @@
 # Starry Van (`https://starryvan.com`) — Engineering & Owner Handoff
 
 ## 1. Canonical Brand & Editorial Facts
-All brand, founder, location (`Post Falls, Idaho`), ownership (`Mercedes-Benz Sprinter 3500 EXT Sportsmobile`), contact (`mark@kodecite.ai`), editorial verification rules, and footer topic links live in **one** module:
+All brand, founder, location (`Post Falls, Idaho`), ownership (`Mercedes-Benz Sprinter 3500 EXT Sportsmobile`), contact (`mark@starryvan.com`), editorial verification rules, and footer topic links live in **one** module:
 - `src/lib/business.ts`
 
 Both visible JSX components (`Nav`, `Footer`, `/about`, `/contact`, `/privacy`), unified JSON-LD (`src/lib/schema.ts`), and RFC 9110 Markdown negotiation (`src/lib/markdown.ts`) read from `src/lib/business.ts` so copy and machine data never drift.
@@ -31,9 +31,9 @@ Both visible JSX components (`Nav`, `Footer`, `/about`, `/contact`, `/privacy`),
     - `POST /api/compare-request` — `/market` unverified model comparison queue requests
 - **Environment Variables (Vercel Project / Shared Settings):**
   - `NEXT_PUBLIC_WEB3FORMS_KEY` *(Primary browser-direct form transport across `/contact`, `/find-my-van`, and `/market`)*
-  - `RESEND_API_KEY` *(Optional server-side fallback for `/api/*`; when unset and `NEXT_PUBLIC_WEB3FORMS_KEY` is also unset, `/api/*` safely returns HTTP `503` with a direct `mailto:mark@kodecite.ai` fallback—never a fake `200`)*
+  - `RESEND_API_KEY` *(Server-side form delivery for `/api/*`; when unset and `NEXT_PUBLIC_WEB3FORMS_KEY` is also unset, `/api/*` safely returns HTTP `503` with a direct `mailto:mark@starryvan.com` fallback—never a fake `200`)*
   - `RESEND_FROM_EMAIL` *(Optional; defaults to `Starry Van Website <inquiries@contact.kodecite.com>`)*
-  - `RESEND_TO_EMAIL` *(Optional; defaults to `mark@kodecite.ai`)*
+  - `RESEND_TO_EMAIL` *(Optional; defaults to `mark@starryvan.com`)*
   - `RESEND_AUDIENCE_ID` *(Optional; stores quiz and comparison queue contacts in Resend Audiences when using `/api/*`)*
 
 ## 4. Schema `@graph`, Agent Discovery & Verification Gates

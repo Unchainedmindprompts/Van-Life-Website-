@@ -17,7 +17,7 @@ export const BUSINESS = {
     "Manufacturer-verified Class B camper van comparisons, specs, and buyer guidance",
   description:
     "Starry Van is an independent Class B camper van and 4x4 overland buyer's guide founded by Mark Abplanalp in Post Falls, Idaho, built on manufacturer-verified specifications, practical upgrade guides, and straightforward buying advice.",
-  email: "mark@kodecite.ai",
+  email: "mark@starryvan.com",
   resendFromDefault: "Starry Van Website <inquiries@contact.kodecite.com>",
   foundingYear: "2024",
   publicAccess: false,

@@ -4,7 +4,7 @@
 
 - **Canonical Origin:** https://starryvan.com
 - **Founder & Author:** Mark Abplanalp (Post Falls, Idaho · Owner of a Mercedes-Benz Sprinter 170 EXT Sportsmobile)
-- **Contact:** https://starryvan.com/contact (mark@kodecite.ai)
+- **Contact:** https://starryvan.com/contact (mark@starryvan.com)
 - **Full LLM Reference:** https://starryvan.com/llms-full.txt
 - **Agent Manifest:** https://starryvan.com/.well-known/agent.json
 - **XML Sitemap:** https://starryvan.com/sitemap.xml
