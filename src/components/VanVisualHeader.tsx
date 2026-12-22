@@ -302,6 +302,14 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
     caption:
       "Scale elevation · Dynamax Isata 5 28SS Ram 5500 4x4 Cummins Super C (31' 2\" L × 12' 4\" H · 96\" W)",
   },
+  "rugged-mountain-denali-3s": {
+    lengthLabel: "12' 7\" Box (~25' Rig)",
+    roofLabel: "9' 6\" Box · 14-Ft Bay Door",
+    chassisCallout: "Ram 5500 / F-550 4x4 Flatbed · 3-Slide RVIA Camper",
+    garageRefFeet: 14,
+    caption:
+      "Scale elevation · Rugged Mountain Denali 3S / 3SC Factory-Direct Triple-Slide Flatbed Camper on Class 5 4x4 (12' 7\" Floor · 96\" W)",
+  },
   "used-winnebago-boldt": {
     silhouette: "sprinter-170-ext-awd",
     lengthLabel: "~24' 0\"",

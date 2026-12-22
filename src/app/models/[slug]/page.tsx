@@ -52,6 +52,8 @@ import PersonalFitReceiptCard from "@/components/garage/PersonalFitReceiptCard";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 import FloorplanAndScaleStudio from "@/components/FloorplanAndScaleStudio";
 import StreetPriceAndPdiCockpit from "@/components/StreetPriceAndPdiCockpit";
+import FeelFeltFoundPivotCard from "@/components/FeelFeltFoundPivotCard";
+import { getFeelFeltFoundPivotForModel } from "@/lib/partner-recommendations";
 import {
   getStreetPriceIntelligence,
   resolveModelFloorplanGeometry,
@@ -194,6 +196,7 @@ export default async function ModelPage({
   const visualSpec = resolveVanVisualSpec(slug, van.chassis);
   const floorplanGeometry = resolveModelFloorplanGeometry(van);
   const priceIntel = getStreetPriceIntelligence(slug);
+  const pivotPlan = getFeelFeltFoundPivotForModel(slug);
   const wingLabel = VEHICLE_WING_LABELS[getVehicleWing(van)];
   const pageUrl = `${ORIGIN}/models/${slug}`;
   const modelKey = `model:${slug}`;
@@ -814,6 +817,13 @@ export default async function ModelPage({
           </div>
 
           {priceIntel && <StreetPriceAndPdiCockpit intel={priceIntel} />}
+
+          {pivotPlan && (
+            <FeelFeltFoundPivotCard
+              plan={pivotPlan}
+              campaign={`model-${slug}`}
+            />
+          )}
 
           {/* Primary-Source Specification Ledger + Progressive <details> Cockpit Drawer */}
           <div>

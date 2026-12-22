@@ -51,6 +51,12 @@ import {
   SUSPENSION_KITS,
 } from "./suspension-kits";
 import { getVerifiedGarageKitCatalog } from "./buyer-garage";
+import {
+  buildTrackedBuilderUrl,
+  getFeelFeltFoundPivotForArticle,
+  getFeelFeltFoundPivotForModel,
+  renderFeelFeltFoundMarkdown,
+} from "./partner-recommendations";
 
 function toUrlSearchParams(
   rawSearch?:
@@ -695,6 +701,7 @@ export function renderMarkdownForPath(
 
       const displayName = formatVanName(van.maker, van.name);
       const seoMeta = buildModelSeoMeta(slug);
+      const modelPivot = getFeelFeltFoundPivotForModel(slug);
 
       return {
         status: 200,
@@ -741,6 +748,9 @@ export function renderMarkdownForPath(
             "## Honest Trade-Offs",
             ...van.considerations.map((c) => `- ${c}`),
             "",
+            ...(modelPivot
+              ? renderFeelFeltFoundMarkdown(modelPivot, ORIGIN, `md-model-${slug}`)
+              : []),
             `## Availability & Builder Connections (${displayName})`,
             `- **1-Click Prefilled Human Handoff URL (\`requiresHumanSubmit: true\`):** \`${ORIGIN}/models/${slug}?concierge=1&intent={vetted-fulfillment-match|quote-sanity-check}&timeline={0-90-days|3-6-months|6-12-plus-months}&path={new-in-stock|custom-build-slot|vetted-pre-owned|have-quote-to-audit}&state={stateOrZip}&via=agent#buyer-concierge\``,
             `- **Follow-Up:** Direct email reply from StarryVan connecting shoppers with matching regional inventory or custom build spots.`,
@@ -765,6 +775,7 @@ export function renderMarkdownForPath(
     const post = posts.find((p) => p.slug === slug);
     const content = postContent[slug];
     if (post && content) {
+      const articlePivot = getFeelFeltFoundPivotForArticle(slug);
       return {
         status: 200,
         body: frontmatter(
@@ -785,6 +796,9 @@ export function renderMarkdownForPath(
             absolutizeInternalLinks(content.intro),
             "",
             ...content.blocks.flatMap(renderBlockMarkdown),
+            ...(articlePivot
+              ? renderFeelFeltFoundMarkdown(articlePivot, ORIGIN, `md-blog-${slug}`)
+              : []),
             ...(post.citations.length > 0
               ? [
                   "## Primary Sources & Citations",
@@ -833,8 +847,7 @@ export function renderMarkdownForPath(
         {
           title:
             "Camper Van Factory Price & Spec Lookup + Vans For Sale | Starry Van",
-          description:
-            "Look up real factory MSRP, lithium battery kWh, water tank sizes, roof height, and four-season plumbing across 33 Class B and 4x4 camper vans.",
+          description: `Look up real factory MSRP, lithium battery kWh, water tank sizes, roof height, and four-season plumbing across ${vans.length} Class B and 4x4 camper vans.`,
           canonical: `${ORIGIN}/for-sale`,
         },
         [
@@ -942,8 +955,7 @@ export function renderMarkdownForPath(
         {
           title:
             "Pacific Northwest Custom Camper Van Builders & Outfitters (ID, WA, OR) | Starry Van",
-          description:
-            "8 verified Pacific Northwest & Inland West custom camper van builders and specialty outfitters across Idaho, Washington, and Oregon with normalized lithium kWh and build-vs-turnkey pricing.",
+          description: `${BUILDERS.length} verified Pacific Northwest & Inland West custom camper van builders and specialty outfitters across Idaho, Washington, and Oregon with normalized lithium kWh and build-vs-turnkey pricing.`,
           canonical: `${ORIGIN}/builders`,
         },
         [
@@ -982,7 +994,7 @@ export function renderMarkdownForPath(
           [
             `# ${builder.name} (${builder.cityDisplay})`,
             "",
-            `*${builder.role} · States Served: ${builder.statesServed.join(", ")} · Official Site: [${builder.websiteUrl}](${builder.websiteUrl})*`,
+            `*${builder.role} · States Served: ${builder.statesServed.join(", ")} · Official Site: [${builder.websiteUrl}](${buildTrackedBuilderUrl(builder.websiteUrl, `md-builder-${builder.slug}`)})*`,
             "",
             builder.overview,
             "",
@@ -1293,8 +1305,7 @@ export function renderMarkdownForPath(
         {
           title:
             "4x4 Class C & Super C RVs (2026–2027): Entegra, Winnebago EKKO, Jayco & Dynamax Compared | Starry Van",
-          description:
-            "Compare 14 manufacturer-verified AWD Compact Class C crossovers and heavy-duty 4x4 Super C motorhomes & expedition trucks across chassis, 2-speed 4-Low transfer cases, water capacity, towing, and shop door clearance.",
+          description: `Compare ${awdClassC.length + superC.length} manufacturer-verified AWD Compact Class C crossovers and heavy-duty 4x4 Super C motorhomes & expedition trucks across chassis, 2-speed 4-Low transfer cases, water capacity, towing, and shop door clearance.`,
           canonical: `${ORIGIN}/4x4-class-c-rvs`,
         },
         [

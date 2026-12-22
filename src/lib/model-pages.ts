@@ -1623,6 +1623,54 @@ export const modelPages: ModelPageContent[] = [
     ledger: FACT_LEDGERS_BY_SLUG["dynamax-isata-5-28ss-4x4"],
     verifiedDate: "2026-12-12",
   },
+  {
+    slug: "rugged-mountain-denali-3s",
+    tagline: "2026 · Factory-Direct RVIA Triple-Slide Class 5 Flatbed Camper · 3S & 3SC Composite",
+    intro:
+      "The Rugged Mountain Denali 3S (and its zero-wood 1.5-inch full-composite sibling, the Denali 3SC) is the quiet Idaho alternative to a $300,000+ 4x4 Super C motorhome: an RVIA-certified, triple-slide four-season flatbed truck camper built 100% factory-direct in Emmett, Idaho for Class 5 Ram 5500 and Ford F-550 4x4 chassis-cab flatbeds. Rugged Mountain publishes transparent direct base prices starting at $99,400 for the Denali 3S ($92,150 single-slide 1S; $102,900 extended recliner 3S XL; $117,000 composite 3SC at 4,950 lbs dry)—landing around $195,000 to $245,000 complete with a Class 5 4x4 truck while delivering 80 gallons of heated fresh water, 206+ square feet of open living space, and a residential dry bath.",
+    whoFor: [
+      "The Denali 3S and 3SC fit travelers who love the 19,500-lb GVWR payload freedom and 4WD low-range traction of a Ram 5500 or Ford F-550 Super C, yet hate inflated mega-dealer MSRPs and RV-dealership service bottlenecks. Because Rugged Mountain dropped third-party RV dealers to sell direct out of Emmett, Idaho—and maintains full RVIA certification—buyers get real RV loan and Agreed-Value insurance eligibility alongside direct access to the people building their rig.",
+      "Be realistic about the physical trade-offs versus a Class B van or cutaway crossover: there is no walk-through from the truck cab into the camper, a loaded Denali strictly demands a dual-rear-wheel Class 5 (19,500-lb GVWR) flatbed rather than a 3/4-ton pickup, and mounted roof clearance (~13' 0\" to 13' 6\") requires a 14-foot commercial shop door.",
+    ],
+    priceStory:
+      "Rugged Mountain publishes transparent factory-direct camper pricing on ruggedmountaincustomrv.com: $92,150 for the single-slide Denali 1S, $99,400 for the triple-slide Denali 3S (5,538 lbs dry), $102,900 for the extended theater-recliner Denali 3S XL, and $117,000 for the zero-wood 1.5-inch full-composite Denali 3SC (4,950 lbs dry, including a 314Ah lithium base). Because the buyer supplies or orders the Class 5 Ram 5500 or Ford F-550 4x4 flatbed truck separately (~$90,000–$110,000), a complete trail-ready rig typically totals ~$195,000 to $245,000—undercutting sticker prices on the [Entegra Accolade XT 29T](/models/entegra-accolade-xt-29t) ($331,410+) and [Dynamax Isata 5 28SS 4x4](/models/dynamax-isata-5-28ss-4x4) ($284,518+) while cross-shopping cleanly against turnkey 4x4 builds like the [Supertramp Paragon](/models/supertramp-paragon) ($199,000) and [AEONrv](/models/aeonrv) ($229,500).",
+    faqs: [
+      {
+        question: "Is the Rugged Mountain Denali 3S RVIA certified?",
+        answer:
+          "Yes. Rugged Mountain Custom RV in Emmett, Idaho is an active RVIA member manufacturer, and every Denali 1S, 3S, 3S XL, and 3SC carries an official RVIA seal meeting NFPA 1192 safety, electrical, and plumbing codes—qualifying for RV truck-camper financing and written Agreed-Value insurance.",
+      },
+      {
+        question: "How much does a Rugged Mountain Denali 3S or 3SC cost with a truck?",
+        answer:
+          "Factory-direct camper base prices start at $99,400 for the Denali 3S ($92,150 Denali 1S; $102,900 Denali 3S XL; $117,000 full-composite Denali 3SC) before expanded lithium, inverter, and solar options. Paired with a buyer-sourced Class 5 Ram 5500 or Ford F-550 4x4 flatbed (~$90,000–$110,000), complete rigs typically total ~$195,000 to $245,000.",
+      },
+      {
+        question: "What is the difference between the Denali 3S and Denali 3SC?",
+        answer:
+          "The $99,400 Denali 3S uses engineered wood-framed construction (5,538 lbs dry weight), whereas the $117,000 Denali 3SC builds the shell from 1.5-inch full-composite panels and aluminum extrusions—eliminating structural wood, dropping dry weight by 588 lbs to 4,950 lbs, and including a 314Ah lithium battery base.",
+      },
+      {
+        question: "How much water does the Rugged Mountain Denali 3S hold?",
+        answer:
+          "The Denali 3S and 3SC carry 80 gallons of fresh water, 78 gallons of gray water, and 36 gallons of black water enclosed inside a return-air-conditioned four-season heated basement.",
+      },
+      {
+        question: "What truck is required to carry a Rugged Mountain Denali 3S?",
+        answer:
+          "A Class 5 dual-rear-wheel 4x4 flatbed chassis cab—typically a Ram 5500 (6.7L Cummins) or Ford F-550 (6.7L Power Stroke or 7.3L V8) with a 19,500-lb GVWR and 9-foot to 11-foot flatbed. At 4,950 to 5,538 lbs dry before 667 lbs of fresh water and gear, it exceeds 3/4-ton and SRW 1-ton pickup payload ratings.",
+      },
+    ],
+    relatedSlugs: [
+      "rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper",
+      "best-compact-4x4-class-c-rvs",
+      "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
+      "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
+      "entegra-condor-vs-accolade-xt-4x4-price-buying-guide",
+    ],
+    ledger: FACT_LEDGERS_BY_SLUG["rugged-mountain-denali-3s"],
+    verifiedDate: "2026-12-21",
+  },
 ];
 
 export const MODEL_PAGE_SLUGS = modelPages.map((m) => m.slug);

@@ -38,11 +38,11 @@ const ALL_INDEXABLE_ROUTES = [
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 115 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 119 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    115,
-    "expected 115 indexable routes (17 core/showroom/garage/marketplace/systems/builders/trust + 22 compare matchups + 33 models + 8 builders + 35 blog posts)"
+    119,
+    "expected 119 indexable routes (17 core/showroom/garage/marketplace/systems/builders/trust + 22 compare matchups + 34 models + 10 builders + 36 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -79,6 +79,8 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/systems/payload-calculator.md",
     "/builders.md",
     "/builders/yozzy-overland.md",
+    "/builders/zephyr-van.md",
+    "/builders/rugged-mountain-rv.md",
     "/market.md",
     "/about.md",
     "/contact.md",
@@ -96,7 +98,9 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/models/entegra-condor-22t.md",
     "/models/entegra-accolade-xt-29t.md",
     "/models/dynamax-isata-5-28ss-4x4.md",
+    "/models/rugged-mountain-denali-3s.md",
     "/compare/entegra-condor-22t-vs-winnebago-ekko-22a.md",
+    "/blog/rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper.md",
     "/blog/camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale.md",
     "/blog/rvia-vs-noah-custom-camper-van-insurance-financing-resale.md",
     "/blog/premier-camper-van-system-builders-vs-mass-market-rv-quality.md",

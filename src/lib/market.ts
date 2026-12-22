@@ -373,6 +373,17 @@ export const MARKET: MarketBrand[] = [
     ],
   },
   {
+    brand: "Rugged Mountain RV",
+    url: "https://ruggedmountaincustomrv.com",
+    type: "builder",
+    note: "Emmett, Idaho factory-direct RVIA four-season flatbed and slide-in truck camper manufacturer (wood & 1.5\" full-composite).",
+    models: [
+      { id: "rugged-mountain-denali-3s", name: "Denali 3S / 3SC", chassis: "Ram 5500 / Ford F-550 4x4 Flatbed", verified: true, vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+      { id: "rugged-mountain-denali-1s", name: "Denali 1S", chassis: "Class 4 / Class 5 4x4 Flatbed", vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+      { id: "rugged-mountain-granite-11rl", name: "Granite 11RL", chassis: "1-Ton DRW 4x4 Pickup", vehicleType: "crossover-truck", vehicleWing: "awd-class-c" },
+    ],
+  },
+  {
     brand: "EarthRoamer",
     url: "https://earthroamer.com",
     type: "builder",

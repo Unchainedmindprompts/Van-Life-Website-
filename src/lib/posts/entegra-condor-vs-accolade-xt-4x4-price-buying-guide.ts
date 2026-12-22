@@ -5,6 +5,7 @@ export const article_entegraCondorVsAccoladeXt4x4PriceBuyingGuide: PostContent =
   intro:
     "Shoppers searching for an Entegra Condor or Entegra Accolade XT immediately hit two frustrations on entegracoach.com: Entegra withholds public retail MSRPs online, and dealer listings blur \"AWD\" and \"4x4\" across fundamentally different truck platforms. Across verified 2026–2027 window-sticker baselines, the zero-slide Ford Transit 350HD AWD Condor 22T starts around ~$246,443+, the zero-slide Mercedes-Benz Sprinter 3500 AWD Condor 23S starts around ~$284,850+, and the 19,500-lb GVWR Ford F-550 6.7L Power Stroke 4x4 Super C Accolade XT 29T starts around ~$331,410+—with competitively negotiated dealer street prices routinely landing 20% to 28% below MSRP (~$185,000–$260,000+ depending on model and options). Even more important, corporate sister brand Jayco builds mechanical twins of both Ford-chassis coaches—the Granite Ridge 22T ($226,493+ published MSRP) and Seneca XT 29T ($306,300+ published MSRP)—for ~$19,950 to ~$25,110 less at base sticker.",
   relatedSlugs: [
+    "rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper",
     "best-compact-4x4-class-c-rvs",
     "winnebago-ekko-22a-vs-23b-price-payload-buying-guide",
     "best-transit-based-class-b-vans",

@@ -168,6 +168,87 @@ export const BUILDERS: BuilderProfile[] = [
     verifiedDate: "2026-12-02",
   },
   {
+    slug: "zephyr-van",
+    name: "Zephyr Van",
+    role: "Welded-Aluminum Custom Sprinter Builder",
+    primaryState: "Idaho",
+    statesServed: ["Idaho", "Washington"],
+    cityDisplay: "Coeur d'Alene, ID",
+    address: {
+      streetAddress: "3896 N Schreiber Way",
+      addressLocality: "Coeur d'Alene",
+      addressRegion: "ID",
+      postalCode: "83815",
+      addressCountry: "US",
+    },
+    telephone: "(406) 851-9229",
+    websiteUrl: "https://zephyrvan.com",
+    serviceModels: ["Turnkey & Model Series", "Bring-Your-Own-Van Conversion"],
+    visualModelId: "remote-vans-oasis",
+    fallbackChassis: "Mercedes-Benz Sprinter 144\" & 170\" AWD",
+    chassisPlatforms: [
+      "Mercedes-Benz Sprinter 144\" AWD",
+      "Mercedes-Benz Sprinter 170\" AWD",
+    ],
+    startingPriceHeadline: "Turnkey Custom AWD Sprinters from $189,000",
+    priceRangeSchema: "$189,000+",
+    pricingContext:
+      "Published starting turnkey price from $189,000 for off-grid Mercedes-Benz Sprinter 144\" and 170\" AWD builds constructed in Coeur d'Alene, Idaho, with personalized framing powder-coat, alder/maple hardwood, quartz, and exterior armor options.",
+    rviaNote:
+      "Boutique Coeur d'Alene custom Sprinter builder; if paying cash or financing a two-step build, ensure your finished conversion carries an itemized build sheet bound onto a written Agreed-Value motorhome insurance policy (never a standard cargo-VIN personal auto policy) prior to Coeur d'Alene pickup.",
+    powerBadgeShort: "400–660Ah Victron Li (~5.1–8.4 kWh)",
+    powerNumericKwh: 8.4,
+    specs: {
+      housePower:
+        "400Ah to 660Ah Victron Smart Lithium battery systems (~5.1 kWh to ~8.4 kWh at 12.8V nominal) + 3,000VA Victron inverter/charger + Cerbo GX Touch + 200W–600W solar & secondary alternator charging",
+      powerNormalizationNote:
+        "Zephyr Van publishes battery banks in amp-hours (400Ah–660Ah Victron Smart Lithium); confirm 12.8V vs. 24V/48V nominal bus voltage on your build sheet.",
+      waterAndBath:
+        "24–30 gal internal fresh water w/ filtration & Isotemp marine hot water + 10 gal gray water tank, indoor/outdoor shower options & Laveo dry-flush toilet",
+      heatingAndInsulation:
+        "Espar D2 fuel-fired diesel heater + Mercedes factory Acoustic Package + sound-deadening mats + 3M Thinsulate cabin insulation & off-grid Nomadic Cooling A/C",
+      exteriorRoofHeight:
+        "Not published on web spec sheets (high-roof Sprinter 144\" / 170\" AWD w/ Nomadic Cooling A/C, roof rack & Van Compass Stage 3 lift — plan for a 12-ft RV shop door)",
+    },
+    overview:
+      "Headquartered on North Schreiber Way in Coeur d'Alene, Idaho—minutes off I-90 in the Spokane / North Idaho corridor—Zephyr Van builds welded structural aluminum tube-frame Mercedes-Benz Sprinter 144\" and 170\" AWD conversions starting at $189,000. Pairing powder-coated aluminum cabinetry skeletons with handcrafted alder and maple woodwork, engineered quartz countertops, Lonseal marine vinyl floors, Victron Smart Lithium power, Flarespace body flares, and Van Compass suspension, Zephyr offers boutique North Idaho craftsmanship without stapled RV-grade particleboard.",
+    whyBuyersCrossShop: [
+      "Welded structural aluminum tube-frame cabinetry eliminates squeaks, staples, and dead lumber weight while keeping warm alder/maple hardwood faces.",
+      "Turnkey AWD Sprinter builds starting at $189,000 compete head-on with discounted Winnebago Revel stickers and Storyteller MODE.",
+      "In-person Coeur d'Alene, Idaho design consultation, physical finish sample packets, and face-to-face delivery walkthrough.",
+    ],
+    tiers: [
+      {
+        name: "Turnkey Custom Off-Grid AWD Sprinter (144\" & 170\")",
+        pricing: "From $189,000 turnkey",
+        includesChassis: "Turnkey (AWD Sprinter included)",
+        summary:
+          "Welded aluminum cabinetry framing, alder/maple hardwood, quartz counters, Victron Smart Lithium (400Ah–660Ah) + 3,000VA inverter, Nomadic A/C, Espar D2 diesel heat, and 24–30 gal filtered water.",
+      },
+      {
+        name: "Overland Suspension, Flarespace & Exterior Armor Options",
+        pricing: "Configured per build",
+        includesChassis: "Integrated during Coeur d'Alene build",
+        summary:
+          "Van Compass suspension packages, Flarespace sleeping flares, Owl Vans / Backwoods Adventure Mods carriers & bumpers, Baja Designs lighting, and all-terrain wheel/tire packages.",
+      },
+    ],
+    linkedVerifiedModelIds: [
+      "remote-vans-friday",
+      "remote-vans-oasis",
+      "winnebago-revel",
+      "storyteller-overland-mode",
+    ],
+    compareMatchups: [
+      {
+        title: "Friday ($194.9k) vs. MODE ($192.2k) vs. Revel ($261.8k MSRP)",
+        subtitle: "Benchmark $189k+ CDA Custom Sprinter Against Factory AWD Rivals",
+        href: "/compare?vans=remote-vans-friday,storyteller-overland-mode,winnebago-revel",
+      },
+    ],
+    verifiedDate: "2026-12-21",
+  },
+  {
     slug: "outside-van",
     name: "Outside Van",
     role: "Semi-Custom & Custom Sprinter Builder",
@@ -710,6 +791,92 @@ export const BUILDERS: BuilderProfile[] = [
       },
     ],
     verifiedDate: "2026-12-02",
+  },
+  {
+    slug: "rugged-mountain-rv",
+    name: "Rugged Mountain Custom RV",
+    role: "Factory-Direct RVIA 4-Season Flatbed & Truck Camper Builder",
+    primaryState: "Idaho",
+    statesServed: ["Idaho", "Washington", "Oregon"],
+    cityDisplay: "Emmett, ID",
+    address: {
+      streetAddress: "1050 Cascade Rd., Bldg. #4",
+      addressLocality: "Emmett",
+      addressRegion: "ID",
+      postalCode: "83617",
+      addressCountry: "US",
+    },
+    telephone: "(208) 602-9004",
+    websiteUrl: "https://ruggedmountaincustomrv.com",
+    serviceModels: ["Turnkey & Model Series"],
+    visualModelId: "rugged-mountain-denali-3s",
+    fallbackChassis: "Class 5 Ram 5500 / Ford F-550 4x4 Flatbed",
+    chassisPlatforms: [
+      "Class 5 Ram 5500 & Ford F-550 4x4 Flatbeds (Denali 1S, 3S, 3S XL & 3SC Composite)",
+      "1-Ton DRW 4x4 Pickup Beds & Flatbeds (Granite Series & X-Series)",
+    ],
+    startingPriceHeadline: "Denali Flatbed Campers $92,150–$117,000+ Direct",
+    priceRangeSchema: "$92,150–$117,000+ factory-direct camper (~$195k–$245k w/ Class 5 4x4 truck)",
+    pricingContext:
+      "100% factory-direct Emmett, Idaho manufacturer pricing (zero RV dealer middlemen): Denali 1S $92,150, triple-slide Denali 3S $99,400, extended recliner Denali 3S XL $102,900, and zero-wood 1.5\" full-composite Denali 3SC $117,000 (excludes buyer-sourced Class 5 4x4 flatbed truck).",
+    rviaNote:
+      "Official RVIA-certified manufacturer in Emmett, Idaho—every Denali, Granite, and X-Series unit carries an RVIA seal complying with NFPA 1192 standards, simplifying truck-camper RV loan financing and Agreed-Value recreational insurance policies.",
+    powerBadgeShort: "314Ah–1,570Ah Li (~4.0–20.1 kWh)",
+    powerNumericKwh: 16.1,
+    specs: {
+      housePower:
+        "314Ah 12V (~4.02 kWh) SOK lithium base on Denali 3SC, expandable factory-direct up to 1,256Ah–1,570Ah (~16.1–20.1 kWh) lithium + optional 3,000W inverter & pre-wired for up to 1,200W solar",
+      powerNormalizationNote:
+        "Rugged Mountain quotes battery tiers in amp-hours (314Ah base up to 1,570Ah custom off-grid banks; ~4.0 kWh to ~20.1 kWh at 12.8V nominal).",
+      waterAndBath:
+        "80 gal fresh / 78 gal gray / 36 gal black water tanks on Denali 3S & 3SC + full enclosed residential dry bath w/ separate walk-in shower & porcelain toilet",
+      heatingAndInsulation:
+        "Return-air-conditioned four-season basement warming tanks and plumbing naturally without forced-air hot spots, available 1.5\" full-composite zero-wood shell (3SC), and dual-pane windows",
+      exteriorRoofHeight:
+        "Combined mounted truck-plus-camper roof height not published on web spec sheets (unmounted Denali 3S box is 9' 6\" H; mounted on a Class 5 4x4 flatbed deck, plan for a 14-ft commercial bay door)",
+    },
+    overview:
+      "Located in Emmett, Idaho just northwest of Boise, family-owned Rugged Mountain Custom RV dropped third-party RV dealerships to build four-season, RVIA-certified truck campers 100% factory-direct. Its flagship triple-slide Denali 3S ($99,400) and zero-wood 1.5-inch full-composite Denali 3SC ($117,000, 4,950 lbs dry) pair with a Class 5 Ram 5500 or Ford F-550 4x4 flatbed (~$195k–$245k all-in) to deliver 206+ sq. ft. of open living space, 80 gallons of heated fresh water, and decoupled commercial-truck serviceability.",
+    whyBuyersCrossShop: [
+      "Factory-direct Idaho pricing ($99.4k Denali 3S / $117k composite 3SC) + Class 5 4x4 flatbed (~$195k–$245k total) undercuts $285k–$335k+ Super C motorhomes.",
+      "Official RVIA certification unlocks RV financing and straightforward Agreed-Value camper insurance without mega-dealer markups.",
+      "80 gal fresh / 78 gal gray / 36 gal black heated tanks, 206+ sq. ft. triple-slide comfort, and any Ram or Ford truck center can service the unmodified truck.",
+    ],
+    tiers: [
+      {
+        name: "Denali 1S, 3S & 3S XL Flatbed Series (Engineered Wood Frame)",
+        pricing: "$92,150 (1S) · $99,400 (3S) · $102,900 (3S XL) Direct",
+        includesChassis: "Camper only (mounts on Class 5 4x4 flatbed)",
+        summary:
+          "RVIA four-season flatbed campers (5,538 lbs dry on 3S) featuring 80 gal fresh / 78 gal gray / 36 gal black conditioned-basement tanks, dry bath, and single or triple slide-outs.",
+      },
+      {
+        name: "Denali 3SC Full-Composite Triple-Slide Flatbed Camper",
+        pricing: "$117,000 Direct",
+        includesChassis: "Camper only (mounts on Class 5 4x4 flatbed)",
+        summary:
+          "1.5-inch full-composite panel + aluminum extrusion zero-wood construction cutting dry weight by 588 lbs to 4,950 lbs, standard 314Ah lithium (expandable to 1,570Ah), and 1,200W solar pre-wire.",
+      },
+    ],
+    linkedVerifiedModelIds: [
+      "rugged-mountain-denali-3s",
+      "supertramp-paragon",
+      "dynamax-isata-5-28ss-4x4",
+      "entegra-accolade-xt-29t",
+    ],
+    compareMatchups: [
+      {
+        title: "Denali 3S ($99.4k Camper) vs. Isata 5 ($284.5k) vs. Accolade XT ($331.4k)",
+        subtitle: "Compare Class 5 Flatbed Camper + Truck Total Against 4x4 Super Cs",
+        href: "/compare?vans=rugged-mountain-denali-3s,dynamax-isata-5-28ss-4x4,entegra-accolade-xt-29t",
+      },
+      {
+        title: "Denali 3S vs. Supertramp Paragon ($199k) vs. AEONrv ($229.5k)",
+        subtitle: "Compare Factory-Direct Western 4x4 Alternatives",
+        href: "/compare?vans=rugged-mountain-denali-3s,supertramp-paragon,aeonrv",
+      },
+    ],
+    verifiedDate: "2026-12-21",
   },
 ];
 

@@ -52,7 +52,8 @@ type ModelId =
   | "jayco-granite-ridge-22t"
   | "entegra-accolade-xt-29t"
   | "jayco-seneca-xt-29t"
-  | "dynamax-isata-5-28ss-4x4";
+  | "dynamax-isata-5-28ss-4x4"
+  | "rugged-mountain-denali-3s";
 
 export interface Option {
   id: string;
@@ -78,6 +79,7 @@ export function getChassisFamily(van: VanModel): ChassisFamily {
 }
 
 export function getFuelProfile(van: VanModel): FuelProfile {
+  if (van.id === "rugged-mountain-denali-3s") return "gas-or-diesel";
   const family = getChassisFamily(van);
   if (family === "sprinter" || family === "ram-truck") return "diesel-only";
   if (
@@ -104,7 +106,11 @@ export function matchesChassisConstraint(
     case "no-sprinter":
       return family !== "sprinter";
     case "ford-only":
-      return family === "transit" || family === "ford-truck";
+      return (
+        family === "transit" ||
+        family === "ford-truck" ||
+        van.id === "rugged-mountain-denali-3s"
+      );
     case "promaster-only":
       return family === "promaster";
     default:
@@ -143,13 +149,13 @@ export const steps: Step[] = [
         id: "multiweek",
         label: "Multi-week adventures",
         sub: "Extended trips, a mix of campgrounds and boondocking",
-        scores: { "winnebago-revel": 3, "storyteller-overland-mode": 3, "winnebago-travato": 3, "remote-vans-t45": 3, "remote-vans-friday": 3, "remote-vans-oasis": 3, "remote-vans-aegis": 3, "grand-design-lineage-vt": 3, "pleasure-way-ontour-22": 3, "thor-palladium": 3, "entegra-expanse": 3, "coachmen-beyond": 3, "winnebago-ekko-22a": 3, "winnebago-ekko-23b": 3, "aeonrv": 3, "tiffin-open-trail-25ao": 3, "supertramp-paragon": 3, "rossmonster-baja": 3, "storyteller-gxv-hilt": 3, "supertramp-megatron": 3, "winnebago-solis": 2, "coachmen-nova": 2, "coachmen-galleria": 2, "grech-terreno": 2, "airstream-interstate-24glx": 2, "thor-tellaro": 1, "thor-sequence": 1 },
+        scores: { "winnebago-revel": 3, "storyteller-overland-mode": 3, "winnebago-travato": 3, "remote-vans-t45": 3, "remote-vans-friday": 3, "remote-vans-oasis": 3, "remote-vans-aegis": 3, "grand-design-lineage-vt": 3, "pleasure-way-ontour-22": 3, "thor-palladium": 3, "entegra-expanse": 3, "coachmen-beyond": 3, "winnebago-ekko-22a": 3, "winnebago-ekko-23b": 3, "aeonrv": 3, "tiffin-open-trail-25ao": 3, "supertramp-paragon": 3, "rossmonster-baja": 3, "storyteller-gxv-hilt": 3, "supertramp-megatron": 3, "rugged-mountain-denali-3s": 3, "winnebago-solis": 2, "coachmen-nova": 2, "coachmen-galleria": 2, "grech-terreno": 2, "airstream-interstate-24glx": 2, "thor-tellaro": 1, "thor-sequence": 1 },
       },
       {
         id: "fulltime",
         label: "Full-time van life",
         sub: "This is my home. It has to work every day",
-        scores: { "grech-terreno": 3, "coachmen-galleria": 3, "airstream-interstate-24glx": 3, "remote-vans-friday": 3, "remote-vans-oasis": 3, "remote-vans-aegis": 3, "pleasure-way-ontour-22": 3, "grand-design-lineage-vt": 3, "coachmen-beyond": 3, "winnebago-ekko-22a": 3, "winnebago-ekko-23b": 3, "aeonrv": 3, "tiffin-open-trail-25ao": 3, "rossmonster-baja": 3, "storyteller-gxv-hilt": 3, "supertramp-megatron": 3, "entegra-expanse": 2, "winnebago-revel": 2, "storyteller-overland-mode": 2, "winnebago-travato": 2, "coachmen-nova": 2, "thor-palladium": 2, "supertramp-paragon": 2, "remote-vans-t45": 1, "winnebago-solis": 1 },
+        scores: { "grech-terreno": 3, "coachmen-galleria": 3, "airstream-interstate-24glx": 3, "remote-vans-friday": 3, "remote-vans-oasis": 3, "remote-vans-aegis": 3, "pleasure-way-ontour-22": 3, "grand-design-lineage-vt": 3, "coachmen-beyond": 3, "winnebago-ekko-22a": 3, "winnebago-ekko-23b": 3, "aeonrv": 3, "tiffin-open-trail-25ao": 3, "rossmonster-baja": 3, "storyteller-gxv-hilt": 3, "supertramp-megatron": 3, "rugged-mountain-denali-3s": 4, "entegra-expanse": 2, "winnebago-revel": 2, "storyteller-overland-mode": 2, "winnebago-travato": 2, "coachmen-nova": 2, "thor-palladium": 2, "supertramp-paragon": 2, "remote-vans-t45": 1, "winnebago-solis": 1 },
       },
     ],
   },
@@ -342,7 +348,7 @@ export const steps: Step[] = [
         id: "group",
         label: "3 or more",
         sub: "Family or group. Real sleeping capacity matters",
-        scores: { "winnebago-solis": 5, "grand-design-lineage-vt": 4, "winnebago-ekko-23b": 5, "winnebago-ekko-22a": 4, "supertramp-paragon": 4, "rossmonster-baja": 4, "aeonrv": 3, "tiffin-open-trail-25ao": 3, "storyteller-gxv-hilt": 3, "thor-tellaro": 3, "storyteller-overland-mode": 2, "remote-vans-t45": 2, "remote-vans-friday": 2, "remote-vans-oasis": 2, "remote-vans-aegis": 2 },
+        scores: { "winnebago-solis": 5, "grand-design-lineage-vt": 4, "winnebago-ekko-23b": 5, "winnebago-ekko-22a": 4, "supertramp-paragon": 4, "rossmonster-baja": 4, "rugged-mountain-denali-3s": 4, "aeonrv": 3, "tiffin-open-trail-25ao": 3, "storyteller-gxv-hilt": 3, "thor-tellaro": 3, "storyteller-overland-mode": 2, "remote-vans-t45": 2, "remote-vans-friday": 2, "remote-vans-oasis": 2, "remote-vans-aegis": 2 },
       },
     ],
   },
@@ -464,7 +470,7 @@ export const steps: Step[] = [
         id: "serious",
         label: "Serious four-season use",
         sub: "Sustained freezing temps are part of the plan",
-        scores: { "grech-terreno": 5, "aeonrv": 5, "rossmonster-baja": 5, "storyteller-gxv-hilt": 5, "supertramp-paragon": 5, "supertramp-megatron": 5, "storyteller-overland-mode": 4, "grand-design-lineage-vt": 4, "coachmen-galleria": 4, "coachmen-nova": 4, "winnebago-ekko-22a": 4, "winnebago-ekko-23b": 4, "tiffin-open-trail-25ao": 3, "airstream-interstate-24glx": 3, "winnebago-revel": 3, "remote-vans-oasis": 3, "remote-vans-aegis": 3, "pleasure-way-ontour-22": 3, "thor-palladium": 3, "entegra-expanse": 2, "coachmen-beyond": 2, "winnebago-travato": 2, "thor-tellaro": 2, "remote-vans-t45": 2, "remote-vans-friday": 2, "winnebago-solis": 1 },
+        scores: { "grech-terreno": 5, "aeonrv": 5, "rossmonster-baja": 5, "storyteller-gxv-hilt": 5, "supertramp-paragon": 5, "supertramp-megatron": 5, "rugged-mountain-denali-3s": 5, "storyteller-overland-mode": 4, "grand-design-lineage-vt": 4, "coachmen-galleria": 4, "coachmen-nova": 4, "winnebago-ekko-22a": 4, "winnebago-ekko-23b": 4, "tiffin-open-trail-25ao": 3, "airstream-interstate-24glx": 3, "winnebago-revel": 3, "remote-vans-oasis": 3, "remote-vans-aegis": 3, "pleasure-way-ontour-22": 3, "thor-palladium": 3, "entegra-expanse": 2, "coachmen-beyond": 2, "winnebago-travato": 2, "thor-tellaro": 2, "remote-vans-t45": 2, "remote-vans-friday": 2, "winnebago-solis": 1 },
       },
     ],
   },
@@ -513,8 +519,8 @@ export const steps: Step[] = [
       {
         id: "200to275",
         label: "$200,000 to $275,000",
-        sub: "Premium AWD vans & composite crossovers (EKKO, AEONrv, Open Trail)",
-        scores: { "winnebago-revel": 4, "remote-vans-oasis": 4, "remote-vans-aegis": 4, "coachmen-galleria": 4, "pleasure-way-ontour-22": 4, "grand-design-lineage-vt": 4, "entegra-expanse": 4, "coachmen-beyond": 4, "winnebago-ekko-22a": 4, "winnebago-ekko-23b": 4, "aeonrv": 4, "tiffin-open-trail-25ao": 4, "supertramp-paragon": 2, "thor-palladium": 1, "airstream-interstate-24glx": 1, "storyteller-overland-mode": 1, "remote-vans-friday": 1, "remote-vans-t45": 1 },
+        sub: "Premium AWD vans & composite crossovers (EKKO, AEONrv, Open Trail, Denali + truck)",
+        scores: { "winnebago-revel": 4, "remote-vans-oasis": 4, "remote-vans-aegis": 4, "coachmen-galleria": 4, "pleasure-way-ontour-22": 4, "grand-design-lineage-vt": 4, "entegra-expanse": 4, "coachmen-beyond": 4, "winnebago-ekko-22a": 4, "winnebago-ekko-23b": 4, "aeonrv": 4, "tiffin-open-trail-25ao": 4, "rugged-mountain-denali-3s": 4, "supertramp-paragon": 2, "thor-palladium": 1, "airstream-interstate-24glx": 1, "storyteller-overland-mode": 1, "remote-vans-friday": 1, "remote-vans-t45": 1 },
       },
       {
         id: "275plus",
@@ -628,6 +634,7 @@ const HIGH_STEP_EXPEDITION_IDS = new Set<string>([
   "entegra-accolade-xt-29t",
   "jayco-seneca-xt-29t",
   "dynamax-isata-5-28ss-4x4",
+  "rugged-mountain-denali-3s",
 ]);
 
 export function rankVans(
@@ -687,7 +694,12 @@ export function rankVans(
   const stretch = Number.isFinite(ceiling) ? Math.round(ceiling * 1.1) : Number.POSITIVE_INFINITY;
 
   const evaluated = scopedVans.map((van) => {
-    const tier = van.priceFrom <= ceiling ? 0 : van.priceFrom <= stretch ? 1 : 2;
+    const effectivePrice =
+      van.id === "rugged-mountain-denali-3s"
+        ? van.priceFrom + 105000
+        : van.priceFrom;
+    const tier =
+      effectivePrice <= ceiling ? 0 : effectivePrice <= stretch ? 1 : 2;
     const chassisOk = matchesChassisConstraint(van, answers["chassis"]);
     const fuelOk = matchesFuelConstraint(van, answers["fuel"]);
     const bathOk =
@@ -702,7 +714,7 @@ export function rankVans(
       total: totals[van.id].total,
       byStep: totals[van.id].byStep,
       tier,
-      overBy: Number.isFinite(ceiling) ? Math.max(0, van.priceFrom - ceiling) : 0,
+      overBy: Number.isFinite(ceiling) ? Math.max(0, effectivePrice - ceiling) : 0,
       chassisOk,
       fuelOk,
       bathOk,

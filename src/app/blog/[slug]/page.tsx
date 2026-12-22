@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import FreeAppInviteCard from "@/components/garage/FreeAppInviteCard";
 import BuyerConciergeCard from "@/components/BuyerConciergeCard";
+import FeelFeltFoundPivotCard from "@/components/FeelFeltFoundPivotCard";
+import { getFeelFeltFoundPivotForArticle } from "@/lib/partner-recommendations";
 import { notFound } from "next/navigation";
 import { posts } from "@/lib/posts";
 import { postContent, type ContentBlock } from "@/lib/post-content";
@@ -623,6 +625,17 @@ export default async function BlogPostPage({
               </ul>
             </section>
           )}
+
+          {/* Direct & System Builder Feel-Felt-Found Alternatives on Mass-Market Guides */}
+          {(() => {
+            const articlePivot = getFeelFeltFoundPivotForArticle(post.slug);
+            return articlePivot ? (
+              <FeelFeltFoundPivotCard
+                plan={articlePivot}
+                campaign={`blog-${post.slug}`}
+              />
+            ) : null;
+          })()}
 
           {/* Slim Availability & Builder Connection Strip */}
           <div className="my-12">

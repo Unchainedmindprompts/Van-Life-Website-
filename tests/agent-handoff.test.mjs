@@ -65,21 +65,21 @@ test("parseContactPrefill and buildStarryHandoffUrl generate permission-aware PN
   assert.equal(parsedContact.name, "Sam");
 });
 
-test("matchStarryVans and evaluateStarryPayload expose deterministic 33-model matching and 49 CFR payload math for WebMCP", () => {
+test("matchStarryVans and evaluateStarryPayload expose deterministic 34-model matching and 49 CFR payload math for WebMCP", () => {
   const matchRes = matchStarryVans({
     vehicleScope: "class-b-van",
     chassis: "ford-only",
     fuel: "gas-only",
     pets: "unplugged-ac-safety",
   });
-  assert.equal(matchRes.evaluatedPoolCount, 33);
+  assert.equal(matchRes.evaluatedPoolCount, 34);
   assert.equal(matchRes.topMatches.length, 3);
   for (const m of matchRes.topMatches) {
     assert.match(m.chassis, /Ford Transit/i);
     assert.ok(m.dossierUrl.startsWith("https://starryvan.com/models/"));
   }
   assert.match(matchRes.compareUrl, /^https:\/\/starryvan\.com\/compare\?vans=/);
-  assert.equal(matchRes.verifiedBuilders.length, 8);
+  assert.equal(matchRes.verifiedBuilders.length, 10);
 
   const payloadSafe = evaluateStarryPayload({
     modelId: "aeonrv",
@@ -107,7 +107,7 @@ test("agent.json and llms.txt stay synchronized on builder handoffs, honeypot sa
   );
   assert.equal(
     agentJson.agent_interaction.human_handoff_urls.builder_intro.builder_slugs.length,
-    8
+    10
   );
   assert.deepEqual(agentJson.agent_interaction.webmcp_browser_tools.tools, [
     "starryvan_match_vans",

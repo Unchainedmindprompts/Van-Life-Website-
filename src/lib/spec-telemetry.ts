@@ -211,6 +211,11 @@ const TELEMETRY_DISPLAY_OVERRIDES: Record<string, TelemetryDisplayOverride> = {
     batteryShort: "AGM / 400Ah+ Xplorer Li",
     garageShort: "31' 2\" L × 12' 4\" H · 14-ft Door",
   },
+  "rugged-mountain-denali-3s": {
+    batteryKwh: 4.02,
+    batteryShort: "314Ah Li (1,570 Opt)",
+    garageShort: "9' 6\" Box · 14-ft Mounted Door",
+  },
   "used-winnebago-boldt": {
     batteryKwh: null,
     batteryShort: "Pure3 58V Li",

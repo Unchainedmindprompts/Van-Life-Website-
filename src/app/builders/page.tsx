@@ -16,7 +16,7 @@ import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
 const PAGE_TITLE =
   "Pacific Northwest Custom Camper Van Builders & Outfitters (ID, WA, OR) | Starry Van";
 const PAGE_DESCRIPTION =
-  "Compare 8 verified Pacific Northwest and Inland West custom Sprinter, Transit, and ProMaster van builders and specialty outfitters across Idaho, Washington, and Oregon—with normalized kWh lithium math, build-only vs. turnkey pricing, and factory Class B benchmarks.";
+  "Compare 10 verified Pacific Northwest and Inland West custom Sprinter, Transit, ProMaster, and RVIA 4x4 flatbed builders and specialty outfitters across Idaho, Washington, and Oregon—with normalized kWh lithium math, build-only vs. turnkey pricing, and factory benchmarks.";
 const HERO_ALT =
   "Modern Pacific Northwest timber-and-concrete custom camper van upfitting workshop bay opening onto misty evergreen mountains with an AWD high-roof adventure van inside";
 

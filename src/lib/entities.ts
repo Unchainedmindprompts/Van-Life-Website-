@@ -331,6 +331,30 @@ export const ENTITIES: Record<string, EntityDef> = {
       "https://en.wikipedia.org/wiki/Gross_vehicle_weight_rating",
     ],
   },
+  "org:rugged-mountain-rv": {
+    "@type": "Brand",
+    name: "Rugged Mountain Custom RV",
+    sameAs: ["https://ruggedmountaincustomrv.com"],
+  },
+  "model:rugged-mountain-denali-3s": {
+    "@type": "Product",
+    name: "Rugged Mountain Denali 3S",
+  },
+  "org:zephyr-van": {
+    "@type": "Brand",
+    name: "Zephyr Van",
+    sameAs: ["https://zephyrvan.com"],
+  },
+  "org:yozzy-overland": {
+    "@type": "Brand",
+    name: "Yozzy Overland",
+    sameAs: ["https://www.yozzyoverland.com"],
+  },
+  "topic:flatbed-truck-camper": {
+    "@type": "Thing",
+    name: "Flatbed truck camper",
+    sameAs: ["https://en.wikipedia.org/wiki/Truck_camper"],
+  },
 };
 
 export function entityId(key: string): string {

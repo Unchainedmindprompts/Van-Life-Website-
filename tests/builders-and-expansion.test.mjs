@@ -32,14 +32,21 @@ import {
   buildModelSpecReceipt,
   getModelSchemaImageUrl,
 } from "../src/lib/spec-receipt.ts";
+import {
+  PARTNER_ROSTER,
+  buildTrackedBuilderUrl,
+  getFeelFeltFoundPivotForArticle,
+  getFeelFeltFoundPivotForModel,
+  renderFeelFeltFoundMarkdown,
+} from "../src/lib/partner-recommendations.ts";
 
 const ROOT = process.cwd();
 
-test("Remote Vans T-45 ($174,900), Oasis ($224,900), 5 Ford Transit AWD flagships, and 14 AWD Class C & 4x4 Super C/Expedition rigs expand verified pool cleanly to 33 models", () => {
-  assert.equal(vans.length, 33);
-  assert.equal(modelPages.length, 33);
-  assert.equal(COMPARE_PROFILES.length, 33);
-  assert.equal(VERIFIED_COUNT, 33);
+test("Remote Vans T-45 ($174,900), Oasis ($224,900), 5 Ford Transit AWD flagships, and 15 AWD Class C, Flatbed & 4x4 Super C/Expedition rigs expand verified pool cleanly to 34 models", () => {
+  assert.equal(vans.length, 34);
+  assert.equal(modelPages.length, 34);
+  assert.equal(COMPARE_PROFILES.length, 34);
+  assert.equal(VERIFIED_COUNT, 34);
 
   const t45 = vans.find((v) => v.id === "remote-vans-t45");
   const oasis = vans.find((v) => v.id === "remote-vans-oasis");
@@ -91,11 +98,12 @@ test("Remote Vans T-45 ($174,900), Oasis ($224,900), 5 Ford Transit AWD flagship
   assert.equal(t45Rank.tier, 0, "T-45 ($174,900) must sit in tier 0 inside $150k–$200k");
 });
 
-test("all 8 PNW builder profiles carry verified specs, Yozzy links all 4 Remote Vans, and AutomotiveBusiness avoids Organization collision", () => {
-  assert.equal(BUILDERS.length, 8);
+test("all 10 PNW & Idaho builder profiles carry verified specs, Yozzy links all 4 Remote Vans, and AutomotiveBusiness avoids Organization collision", () => {
+  assert.equal(BUILDERS.length, 10);
 
   const expectedSlugs = [
     "yozzy-overland",
+    "zephyr-van",
     "outside-van",
     "cascade-van",
     "benchmark-vehicles",
@@ -103,6 +111,7 @@ test("all 8 PNW builder profiles carry verified specs, Yozzy links all 4 Remote 
     "freedom-vans",
     "wandervans",
     "custom-crafted-vans",
+    "rugged-mountain-rv",
   ];
   assert.deepEqual(
     BUILDERS.map((b) => b.slug),
@@ -153,12 +162,12 @@ test("all 8 PNW builder profiles carry verified specs, Yozzy links all 4 Remote 
     assert.equal(orgNodes[0]["@id"], ORGANIZATION_ID);
   }
 
-  // agent.json reflects 33 models and 8 builders
+  // agent.json reflects 34 models and 10 builders
   const agentJson = JSON.parse(
     fs.readFileSync(path.join(ROOT, "public/agent.json"), "utf8")
   );
-  assert.equal(agentJson.verified_models.length, 33);
-  assert.equal(agentJson.verified_builders.length, 8);
+  assert.equal(agentJson.verified_models.length, 34);
+  assert.equal(agentJson.verified_builders.length, 10);
 });
 
 test("all 5 Ford Transit AWD dossiers wire presets, quiz constraints, and valid Brand/Product schema", () => {
@@ -210,15 +219,15 @@ test("all 5 Ford Transit AWD dossiers wire presets, quiz constraints, and valid 
   );
 });
 
-test("all 14 AWD Class C, 4x4 Super C & Expedition Truck dossiers enforce 3-wing counts, hiatus exclusion, vehicleScope filtering, street-price intelligence, and presets", () => {
+test("all 15 AWD Class C, Flatbed, 4x4 Super C & Expedition Truck dossiers enforce 3-wing counts, hiatus exclusion, vehicleScope filtering, street-price intelligence, and presets", () => {
   const classBVans = vans.filter((v) => v.vehicleType === "class-b-van");
   const crossoverTrucks = vans.filter((v) => v.vehicleType === "crossover-truck");
   const awdClassCWing = vans.filter((v) => getVehicleWing(v) === "awd-class-c");
   const superCWing = vans.filter((v) => getVehicleWing(v) === "super-c-4x4");
   assert.equal(classBVans.length, 19, "expected 19 Class B vans");
-  assert.equal(crossoverTrucks.length, 14, "expected 14 4x4 Class C, Super C & expedition rigs");
+  assert.equal(crossoverTrucks.length, 15, "expected 15 4x4 Class C, Flatbed, Super C & expedition rigs");
   assert.equal(awdClassCWing.length, 7, "expected 7 AWD Compact Class C crossovers");
-  assert.equal(superCWing.length, 7, "expected 7 4x4 Super C & Expedition Trucks");
+  assert.equal(superCWing.length, 8, "expected 8 4x4 Super C, Flatbed & Expedition Trucks");
 
   const expectedCrossoverIds = [
     "winnebago-ekko-22a",
@@ -235,6 +244,7 @@ test("all 14 AWD Class C, 4x4 Super C & Expedition Truck dossiers enforce 3-wing
     "entegra-accolade-xt-29t",
     "jayco-seneca-xt-29t",
     "dynamax-isata-5-28ss-4x4",
+    "rugged-mountain-denali-3s",
   ];
   assert.deepEqual(
     crossoverTrucks.map((v) => v.id),
@@ -294,7 +304,7 @@ test("all 14 AWD Class C, 4x4 Super C & Expedition Truck dossiers enforce 3-wing
   );
 
   const trucksOnly = rankVans(truckAnswers, "crossover-truck");
-  assert.equal(trucksOnly.length, 13, "expected 13 active crossover-truck rigs in quiz");
+  assert.equal(trucksOnly.length, 14, "expected 14 active crossover-truck rigs in quiz");
   assert.ok(
     trucksOnly.every((r) => r.van.vehicleType === "crossover-truck"),
     "crossover-truck scope must return only crossover-truck models"
@@ -558,7 +568,7 @@ test("5-option chassis preference enforces Sprinter-only, No-Sprinter, Ford-only
     },
     "all"
   );
-  assert.equal(fordOnly.length, 13, "expected 5 Transit Class B + 4 Transit crossovers + 4 active F-350/F-550 trucks");
+  assert.equal(fordOnly.length, 14, "expected 5 Transit Class B + 4 Transit crossovers + 5 active F-350/F-550 trucks");
   assert.ok(
     fordOnly.every((r) => {
       const f = getChassisFamily(r.van);
@@ -713,4 +723,57 @@ test("5-option Diesel vs. Gas duty-cycle step enforces gas/diesel locks, short-t
       `Quiz step "${s.id}" leaked insider acronym into beginner prompt: ${promptText}`
     );
   }
+});
+
+test("Feel-Felt-Found partner roster & UTM referral tracking generate balanced editorial pivots across mass-market models and guides", () => {
+  assert.equal(Object.keys(PARTNER_ROSTER).length, 7);
+
+  const tracked = buildTrackedBuilderUrl(
+    "https://zephyrvan.com",
+    "model-winnebago-revel"
+  );
+  assert.equal(
+    tracked,
+    "https://zephyrvan.com/?utm_source=starryvan.com&utm_medium=referral&utm_campaign=model-winnebago-revel"
+  );
+
+  // Revel pivots cleanly to Remote Vans/Yozzy, Cascade Van, and Zephyr Van while direct models omit self-pivots
+  const revelPivot = getFeelFeltFoundPivotForModel("winnebago-revel");
+  assert.ok(revelPivot);
+  assert.equal(revelPivot.recommendations.length, 3);
+  assert.deepEqual(
+    revelPivot.recommendations.map((r) => r.id),
+    ["remote-vans-yozzy", "cascade-van", "zephyr-van"]
+  );
+  assert.match(revelPivot.fairCreditNote, /Fair credit first/i);
+
+  // EKKO & Accolade XT surface AEONrv and Rugged Mountain Denali
+  const ekkoPivot = getFeelFeltFoundPivotForModel("winnebago-ekko-22a");
+  assert.ok(ekkoPivot);
+  assert.ok(ekkoPivot.recommendations.some((r) => r.id === "aeonrv"));
+  assert.ok(ekkoPivot.recommendations.some((r) => r.id === "rugged-mountain"));
+
+  const accoladePivot = getFeelFeltFoundPivotForModel(
+    "entegra-accolade-xt-29t"
+  );
+  assert.ok(accoladePivot);
+  assert.equal(accoladePivot.recommendations[0].id, "rugged-mountain");
+
+  // Direct roster models do not clutter their own page with an alternative pivot
+  assert.equal(getFeelFeltFoundPivotForModel("remote-vans-oasis"), null);
+  assert.equal(getFeelFeltFoundPivotForModel("aeonrv"), null);
+  assert.equal(
+    getFeelFeltFoundPivotForModel("rugged-mountain-denali-3s"),
+    null
+  );
+
+  // Article mapping & Markdown serialization carry utm_source=starryvan.com
+  const articlePivot = getFeelFeltFoundPivotForArticle("revel-vs-travato");
+  assert.ok(articlePivot);
+  const mdLines = renderFeelFeltFoundMarkdown(
+    articlePivot,
+    ORIGIN,
+    "md-blog-revel-vs-travato"
+  ).join("\n");
+  assert.match(mdLines, /utm_source=starryvan\.com/);
 });

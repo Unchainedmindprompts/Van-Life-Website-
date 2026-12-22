@@ -34,6 +34,7 @@ const DIRECT_NET_MAKERS = new Set([
   "AEONrv",
   "Supertramp Campers",
   "Rossmönster",
+  "Rugged Mountain RV",
 ]);
 
 const TIGHT_ALLOCATION_MAKERS = new Set([
@@ -125,10 +126,12 @@ export function resolveModelFloorplanGeometry(van: VanModel): FloorplanGeometry 
 
   const hasSlideOut =
     slideRaw.includes("1 ") ||
+    slideRaw.includes("3 slide") ||
     slideRaw.includes("full-wall") ||
     van.id === "entegra-accolade-xt-29t" ||
     van.id === "jayco-seneca-xt-29t" ||
-    van.id === "dynamax-isata-5-28ss-4x4";
+    van.id === "dynamax-isata-5-28ss-4x4" ||
+    van.id === "rugged-mountain-denali-3s";
 
   const hasCabOverBunk =
     sleepsRaw.includes("cab-over") ||

@@ -5,6 +5,7 @@ export const article_premierCamperVanSystemBuildersVsMassMarketRvQuality: PostCo
   intro:
     "Spend two years crawling underneath camper vans before writing a $190,000 to $260,000 check and an uncomfortable industry secret becomes impossible to unsee: many high-volume motorhomes still hide stapled lightweight trim, push-fit plastic plumbing elbows, exposed water lines, and proprietary multiplex touchscreens behind glossy showroom lighting—then leave owners waiting four to twelve weeks at backed-up mega-dealer service bays while making monthly payments. At the same time, commissioning a one-off custom build from an uncertified boutique shop creates the opposite headache: undocumented wiring that road technicians refuse to touch and cargo-VIN insurance traps. Between those two extremes sits the sweet spot of the modern overland market—Premier Repeatable System Builders like Remote Vans, Storyteller Overland, Sportsmobile, Field Van, Outside Van, and AEONrv. Here is a fair 2026 engineering audit of what improved on newer factory Class Bs, what still separates repeatable system builders behind the wall panels, and how to inspect any van in five minutes.",
   relatedSlugs: [
+    "rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper",
     "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
     "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
     "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
@@ -14,7 +15,7 @@ export const article_premierCamperVanSystemBuildersVsMassMarketRvQuality: PostCo
   blocks: [
     {
       type: "callout",
-      text: "**The System-Builder Sweet Spot in One Sentence:** Premier repeatable system builders ([Remote Vans](/blog/remote-vans-review), [Storyteller Overland](/models/storyteller-overland-mode), [Sportsmobile](/blog/sportsmobile-review), [Field Van](/blog/field-van-vs-sportsmobile), [Outside Van](/builders/outside-van), and [AEONrv](/models/aeonrv)) give you **repeatable CAD schematics, RVIA or turnkey insurability, expansion PEX-A + brass plumbing, structural aluminum or bolted cabinetry, and serviceable off-the-shelf Victron/Lithionics hardware**—often for the **exact same $192k–$248k real outlay** as a discounted mass-market Sprinter.",
+      text: "**The System-Builder Sweet Spot in One Sentence:** Premier repeatable system builders ([Remote Vans](/blog/remote-vans-review), [Storyteller Overland](/models/storyteller-overland-mode), [Sportsmobile](/blog/sportsmobile-review), [Field Van](/blog/field-van-vs-sportsmobile), [Outside Van](/builders/outside-van), [Cascade Van](/builders/cascade-van), [AEONrv](/models/aeonrv), and Idaho factory-direct RVIA flatbed maker [Rugged Mountain RV](/builders/rugged-mountain-rv))—alongside welded-aluminum regional specialists like Coeur d'Alene's [Zephyr Van](/builders/zephyr-van)—give you **repeatable schematics, RVIA or turnkey insurability, expansion PEX-A + brass plumbing, structural aluminum or bolted cabinetry, and serviceable off-the-shelf Victron/Lithionics hardware**—often for the **exact same $189k–$248k real outlay** as a discounted mass-market Sprinter.",
     },
     {
       type: "h2",

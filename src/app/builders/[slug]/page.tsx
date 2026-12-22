@@ -18,6 +18,10 @@ import BuilderInquiryForm from "@/components/BuilderInquiryForm";
 import ShowroomRigCard from "@/components/ShowroomRigCard";
 import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
 import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
+import {
+  buildTrackedBuilderUrl,
+  getDeclinedBuilderRedirect,
+} from "@/lib/partner-recommendations";
 
 export function generateStaticParams() {
   return BUILDERS.map((b) => ({ slug: b.slug }));
@@ -52,6 +56,11 @@ export default async function BuilderDossierPage({
 
   const pageUrl = `${ORIGIN}/builders/${builder.slug}`;
   const businessId = `${pageUrl}#automotive-business`;
+  const trackedWebsiteUrl = buildTrackedBuilderUrl(
+    builder.websiteUrl,
+    `builder-${builder.slug}`
+  );
+  const redirectPartner = getDeclinedBuilderRedirect(builder.slug);
 
   const linkedVans = builder.linkedVerifiedModelIds
     .map((id) => {
@@ -212,7 +221,7 @@ export default async function BuilderDossierPage({
                   Request Build Slot / Local Intro &darr;
                 </a>
                 <a
-                  href={builder.websiteUrl}
+                  href={trackedWebsiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-5 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-basalt hover:bg-basalt-mid border border-white/20 hover:border-champagne text-chalk rounded-sm transition-colors"
@@ -264,6 +273,27 @@ export default async function BuilderDossierPage({
       {/* ─── Band 2: Daylight Desert Chalk Build Tiers & Specification Transparency Ledger ─── */}
       <section className="relative z-10 py-16 md:py-22 px-6 bg-chalk text-ink border-b border-ink/14">
         <div className="max-w-6xl mx-auto space-y-14">
+          {redirectPartner && (
+            <div className="bg-basalt text-chalk border border-signal rounded-sm p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+              <div className="space-y-1">
+                <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne">
+                  Open Build Slots &amp; Verified Alternative
+                </p>
+                <p className="text-sm sm:text-base text-chalk/90 leading-relaxed">
+                  Cross-shopping {builder.name}? Compare{" "}
+                  <strong className="text-chalk">{redirectPartner.name}</strong>{" "}
+                  ({redirectPartner.locationBadge} · {redirectPartner.priceBand} ·{" "}
+                  {redirectPartner.rviaBadge}).
+                </p>
+              </div>
+              <Link
+                href={redirectPartner.internalHref}
+                className="px-5 py-3 font-display font-bold text-xs tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-xs transition-colors shrink-0"
+              >
+                {redirectPartner.internalCtaLabel} &rarr;
+              </Link>
+            </div>
+          )}
           <div>
             <div className="inline-flex items-center gap-3 mb-3">
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />

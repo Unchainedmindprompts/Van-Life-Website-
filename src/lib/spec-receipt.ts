@@ -44,13 +44,15 @@ export function shortSerpModelName(van: VanModel): string {
     .replace(/^Storyteller Overland$/, "Storyteller")
     .replace(/^Entegra Coach$/, "Entegra")
     .replace(/^Supertramp Campers$/, "Supertramp")
-    .replace(/^Grech RV$/, "Grech");
+    .replace(/^Grech RV$/, "Grech")
+    .replace(/^Rugged Mountain RV$/, "Rugged Mountain");
 
   const shortModel = van.name
     .replace(/^Classic MODE OG$/, "MODE")
     .replace(/\s+Series$/, "")
     .replace(/^Lineage Series VT$/, "Lineage VT")
-    .replace(/^Isata 5 28SS 4x4$/, "Isata 5 28SS");
+    .replace(/^Isata 5 28SS 4x4$/, "Isata 5 28SS")
+    .replace(/^Denali 3S \/ 3SC$/, "Denali 3S");
 
   return formatVanName(shortMaker, shortModel);
 }
@@ -79,11 +81,13 @@ export function buildModelSeoMeta(slug: string): ModelSeoMeta | null {
   const displayName = formatVanName(van.maker, van.name);
   const serpName = shortSerpModelName(van);
   const year = content.ledger.modelYear;
-  const driveTag = van.drive.toUpperCase().includes("4WD")
-    ? "4x4"
-    : van.has4x4
-      ? "AWD"
-      : "";
+  const driveUpper = van.drive.toUpperCase();
+  const driveTag =
+    driveUpper.includes("4WD") || driveUpper.includes("4X4")
+      ? "4x4"
+      : van.has4x4
+        ? "AWD"
+        : "";
 
   const coreTitle =
     van.orderStatus === "production-hiatus"

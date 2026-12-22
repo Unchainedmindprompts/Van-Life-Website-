@@ -1,0 +1,196 @@
+{
+  "model": "rugged-mountain-denali-3s",
+  "name": "Denali 3S",
+  "builder": "Rugged Mountain RV",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-21",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Class 5 Ram 5500 or Ford F-550 4x4 Flatbed Chassis Cab (9-ft–11-ft flatbed, 60\"–84\" CA · truck sourced separately) · RVIA Triple-Slide Flatbed Camper",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "4x4 w/ 2-speed low-range transfer case (paired w/ buyer's Class 5 Ram 5500 6.7L Cummins diesel or Ford F-550 6.7L Power Stroke / 7.3L V8 flatbed)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "transferCase",
+      "value": "Mechanical 2-speed 4WD low-range transfer case on buyer's Class 5 Ram 5500 / Ford F-550 4x4 flatbed truck",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 99400,
+      "unit": "USD",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21",
+      "note": "Factory-direct Denali 3S camper base price ($99,400 in Emmett, ID; single-slide Denali 1S $92,150; extended recliner Denali 3S XL $102,900; full-composite Denali 3SC $117,000). Paired with a Class 5 Ram 5500 or Ford F-550 4x4 flatbed (~$90k–$110k), complete turnkey rigs typically land around ~$195,000–$245,000."
+    },
+    {
+      "attribute": "gvwr",
+      "value": 19500,
+      "unit": "lbs",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21",
+      "note": "Engineered for Class 5 19,500-lb GVWR 4x4 flatbed trucks (Ram 5500 / Ford F-550). Published camper dry weight is 5,538 lbs on the wood-framed Denali 3S and 4,950 lbs on the full-composite Denali 3SC, with forward-of-rear-axle center of gravity."
+    },
+    {
+      "attribute": "shellConstruction",
+      "value": "RVIA-certified four-season flatbed camper in engineered wood-framed construction ($99,400 Denali 3S, 5,538 lbs dry) or 1.5\" full-composite panel & aluminum-extrusion zero-wood construction ($117,000 Denali 3SC, 4,950 lbs dry)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "slideOuts",
+      "value": "3 slide-outs (kitchen island slide, dinette slide & rear lounge/bunk slide — 206 to 250 sq. ft. open; Denali 3S XL extends rear slide 6\" for dual theater recliners)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "~25' 0\" mounted on Class 5 Crew Cab 4x4 flatbed (12' 7\" camper floor length)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "96\" (8' 0\" closed travel width; triple slides expand when parked)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "9' 6\" unmounted camper height (~13' 0\"–13' 6\" mounted on Class 5 4x4 flatbed — plan for 14-ft bay door)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 8\" (80\")",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "sleeps",
+      "value": "4–6",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21",
+      "note": "North-south walk-around queen cabover suite + convertible dinette slide + rear sofa/bunk slide (up to 6–7 depending on rear slide seating/recliner configuration)."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Full enclosed residential dry bath w/ separate walk-in shower & porcelain flush toilet",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 80,
+      "unit": "gal",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21",
+      "note": "80 gal internal fresh water tank housed inside the return-air-conditioned heated basement."
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 78,
+      "unit": "gal",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "blackWaterGal",
+      "value": 36,
+      "unit": "gal",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "battery",
+      "value": "314Ah 12V (~4.02 kWh) SOK lithium base on 3SC; custom factory lithium tiers expandable up to 1,256Ah–1,570Ah (~16.1–20.1 kWh)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "inverter",
+      "value": "Optional 3,000W pure-sine inverter/charger",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "solar",
+      "value": "Pre-wired for up to 1,200W rooftop solar array",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "High-efficiency low-profile rooftop A/C (Houghton quiet A/C compatible w/ upgraded lithium banks)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "winter",
+      "value": "RVIA-certified four-season build w/ return-air-conditioned heated basement protecting 80 gal fresh / 78 gal gray / 36 gal black tanks, dual-pane window options, and forward-of-axle weight balance",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    },
+    {
+      "attribute": "warranty",
+      "value": "Factory-direct Rugged Mountain RVIA warranty & Emmett, Idaho factory support",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-21"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Rugged Mountain Custom RV (Emmett, Idaho) sells the RVIA-certified Denali flatbed truck camper series 100% factory-direct ($92,150 Denali 1S; $99,400 Denali 3S; $102,900 Denali 3S XL; $117,000 full-composite Denali 3SC). Camper dry weight is 5,538 lbs (3S) or 4,950 lbs (3SC), engineered specifically for Class 5 19,500-lb GVWR Ram 5500 or Ford F-550 4x4 flatbed trucks (sourced separately by the buyer, yielding ~$195,000–$245,000 all-in turnkey rig cost)."
+}

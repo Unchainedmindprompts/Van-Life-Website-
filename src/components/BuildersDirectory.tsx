@@ -10,6 +10,7 @@ import type {
 import VanVisualHeader from "@/components/VanVisualHeader";
 import { SpecMeterBar } from "@/components/SpecTelemetry";
 import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
+import { buildTrackedBuilderUrl } from "@/lib/partner-recommendations";
 
 const STATE_OPTIONS: ("All" | BuilderState)[] = [
   "All",
@@ -251,7 +252,10 @@ export default function BuildersDirectory({
                         Atelier Dossier &rarr;
                       </Link>
                       <a
-                        href={b.websiteUrl}
+                        href={buildTrackedBuilderUrl(
+                          b.websiteUrl,
+                          `directory-${b.slug}`
+                        )}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="font-mono text-xs font-semibold text-signal-ink hover:text-ink underline"

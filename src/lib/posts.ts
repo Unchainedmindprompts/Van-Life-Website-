@@ -31,6 +31,85 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper",
+    title:
+      "Rugged Mountain Denali 3S & 3SC vs. 4x4 Super Cs: Why $225k Buyers Choose an Idaho RVIA Flatbed Camper",
+    seoTitle: "Rugged Mountain Denali 3S & 3SC Review: Price, RVIA & Super C Specs",
+    seoDescription:
+      "Factory-direct Rugged Mountain Denali 3S ($99,400) & composite 3SC ($117,000) review: RVIA certification, 80-gal water, Class 5 4x4 truck math vs. Super Cs.",
+    excerpt:
+      "Built 100% factory-direct in Emmett, Idaho with full RVIA certification, the Rugged Mountain Denali 3S ($99,400) and zero-wood 1.5-inch composite Denali 3SC ($117,000, 4,950 lbs dry) pair with a Class 5 Ram 5500 or Ford F-550 4x4 flatbed (~$195,000–$245,000 all-in) to deliver 206+ sq. ft. of triple-slide space, 80 gallons of heated water, and decoupled commercial-truck serviceability.",
+    category: "Reviews",
+    readTime: "10 min",
+    date: "2026-12-21",
+    updated: "2026-12-21",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/rugged-mountain-denali-3s-flatbed-vs-super-c-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Specification comparison chart stacking the factory-direct Idaho RVIA Rugged Mountain Denali 3S and composite 3SC ($99.4k–$117k camper, ~$195k–$245k all-in with Class 5 4x4 truck, 80 gal heated fresh water, 3 slides) against Supertramp Paragon, AEONrv, Dynamax Isata 5 28SS 4x4, and Entegra Accolade XT 29T",
+      caption:
+        "Idaho factory-direct math: how a Rugged Mountain Denali 3S / 3SC on a Class 5 Ram 5500 or Ford F-550 4x4 flatbed compares on total price, heated water, and living space against $285k–$335k+ Super Cs.",
+    },
+    about: [
+      "super-c-4x4",
+      "class-c-4x4",
+      "topic:flatbed-truck-camper",
+      "org:rugged-mountain-rv",
+      "model:rugged-mountain-denali-3s",
+    ],
+    mentions: [
+      "topic:rvia-certification",
+      "topic:gvwr-payload",
+      "chassis:ram-5500",
+      "chassis:ford-super-duty",
+      "org:aeonrv",
+      "org:supertramp-campers",
+      "org:dynamax",
+      "org:entegra-coach",
+      "org:storyteller-overland",
+      "model:aeonrv",
+      "model:supertramp-paragon",
+      "model:dynamax-isata-5-28ss-4x4",
+      "model:entegra-accolade-xt-29t",
+      "model:storyteller-gxv-hilt",
+    ],
+    citations: [
+      {
+        name: "Rugged Mountain Custom RV — Official Factory-Direct Denali 1S, 3S, 3S XL & 3SC Specifications, Pricing & Emmett, Idaho Build Standards",
+        url: "https://ruggedmountaincustomrv.com/",
+      },
+      {
+        name: "RV Industry Association (RVIA) — NFPA 1192 Recreational Vehicle & Truck Camper Safety Standards",
+        url: "https://www.rvia.org/",
+      },
+      {
+        name: "AEONrv — Official Factory-Direct 2026 AWD Transit Composite Crossover Specifications",
+        url: "https://www.aeonrv.com/",
+      },
+      {
+        name: "Supertramp Campers — Official Paragon Ford F-350 4x4 Bed-Delete Composite Specifications",
+        url: "https://supertrampcampers.com/paragon/",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Rugged Mountain Denali 3S & 3SC vs. 4x4 Super Cs: Why $225k Buyers Choose an Idaho RVIA Flatbed Camper",
+      description:
+        "Primary-source engineering comparison of the factory-direct, RVIA-certified Rugged Mountain Denali 3S ($99,400) and 1.5-inch full-composite Denali 3SC ($117,000, 4,950 lbs dry) built in Emmett, Idaho on Class 5 Ram 5500 and Ford F-550 4x4 flatbeds (~$195k–$245k all-in) against Entegra Accolade XT 29T, Dynamax Isata 5 28SS 4x4, AEONrv, and Supertramp Paragon.",
+      keywords: [
+        "Rugged Mountain Denali 3S review",
+        "Rugged Mountain Denali 3SC price",
+        "is Rugged Mountain RV RVIA certified",
+        "flatbed truck camper vs Super C 4x4",
+        "Ram 5500 flatbed truck camper",
+        "Idaho truck camper manufacturer",
+      ],
+    },
+  },
+  {
     slug: "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
     title:
       "Camper Van Weight Distribution, GVWR & 'Sprinter Lean': Rear-Axle Limits, CAT Scale Checks & Why System Builders Use Aluminum",

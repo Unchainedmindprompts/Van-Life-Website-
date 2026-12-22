@@ -6,8 +6,8 @@ import { COMPARE_PROFILES } from "../src/lib/compare-data.ts";
 
 const ROOT = process.cwd();
 
-test("all 19 Class B COMPARE_PROFILES explicitly state tonnage and roof configuration in both van.chassis and specs.chassis.text (out of 33 total)", () => {
-  assert.equal(COMPARE_PROFILES.length, 33);
+test("all 19 Class B COMPARE_PROFILES explicitly state tonnage and roof configuration in both van.chassis and specs.chassis.text (out of 34 total)", () => {
+  assert.equal(COMPARE_PROFILES.length, 34);
   const classBProfiles = COMPARE_PROFILES.filter(
     (p) => p.van.vehicleType === "class-b-van"
   );
@@ -187,11 +187,11 @@ test("exteriorHeight is populated on all 15 OEM-published models and core platfo
   }
 });
 
-test("all 14 crossover-truck profiles populate published exteriorWidth/exteriorHeight and honor unpublished omissions on Supertramp", () => {
+test("all 15 crossover-truck profiles populate published exteriorWidth/exteriorHeight and honor unpublished omissions on Supertramp", () => {
   const crossoverProfiles = COMPARE_PROFILES.filter(
     (p) => p.van.vehicleType === "crossover-truck"
   );
-  assert.equal(crossoverProfiles.length, 14);
+  assert.equal(crossoverProfiles.length, 15);
 
   const publishedDimsIds = [
     "winnebago-ekko-22a",
@@ -206,6 +206,7 @@ test("all 14 crossover-truck profiles populate published exteriorWidth/exteriorH
     "entegra-accolade-xt-29t",
     "jayco-seneca-xt-29t",
     "dynamax-isata-5-28ss-4x4",
+    "rugged-mountain-denali-3s",
   ];
   for (const id of publishedDimsIds) {
     const p = crossoverProfiles.find((x) => x.van.id === id);

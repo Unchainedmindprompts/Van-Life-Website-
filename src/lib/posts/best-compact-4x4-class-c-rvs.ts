@@ -4,6 +4,7 @@ export const article_bestCompact4x4ClassCRvs: PostContent = {
   "slug": "best-compact-4x4-class-c-rvs",
   "intro": "A zero-slide 4x4 Class C crossover exists to solve three hard physical ceilings of a ~79-inch-wide steel Class B cargo van—18-to-37-gallon water tanks, cramped single-room wet baths, and stamped-steel thermal bridges—without taking on the heavy mechanisms and leaky seals of a slide-out campground Class C. Across all eleven zero-slide composite models in our primary-source-verified 33-model ledger, the market splits straight down the frame rails: seven build onto 9,950-to-11,030-lb AWD cutaway van chassis with no low-range transfer case ($215,551 to ~$284,850), and four bolt torsion-isolated composite habitats onto true two-speed 4x4 heavy-duty pickup truck frames ($199,000 to $505,222, including one currently on production hiatus).",
   "relatedSlugs": [
+    "rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper",
     "best-sprinter-awd-camper-vans",
     "best-transit-based-class-b-vans",
     "best-class-b-vans-for-winter",
@@ -12,7 +13,7 @@ export const article_bestCompact4x4ClassCRvs: PostContent = {
   "blocks": [
     {
       "type": "callout",
-      "text": "**Editorial scope & verification standard:** This comparison covers only **zero-slide AWD composite crossovers and 4x4 bed-delete expedition trucks** (`11` verified models out of the `14` crossover/truck rigs in our `33-model` verified ledger). Full-wall slide-out 4x4 Super C coaches—the [Dynamax Isata 5 28SS 4x4](/models/dynamax-isata-5-28ss-4x4), [Jayco Seneca XT 29T](/models/jayco-seneca-xt-29t), and [Entegra Coach Accolade XT 29T](/models/entegra-accolade-xt-29t)—are covered separately in our [4x4 Class C & Super C Showroom](/4x4-class-c-rvs) rather than this zero-slide engineering audit. Every dimension, tank volume, kWh figure, price conflict, and omitted spec traces directly to each builder's published datasheets, brochures, and window stickers."
+      "text": "**Editorial scope & verification standard:** This comparison covers only **zero-slide AWD composite crossovers and 4x4 bed-delete expedition trucks** (`11` verified zero-slide models out of the `15` crossover/truck rigs in our `34-model` verified ledger). Full-wall and triple-slide heavy 4x4 rigs—the [Dynamax Isata 5 28SS 4x4](/models/dynamax-isata-5-28ss-4x4), [Jayco Seneca XT 29T](/models/jayco-seneca-xt-29t), [Entegra Coach Accolade XT 29T](/models/entegra-accolade-xt-29t), and factory-direct Idaho RVIA [Rugged Mountain Denali 3S / 3SC](/models/rugged-mountain-denali-3s) ([reviewed in our Denali Flatbed vs. Super C Guide](/blog/rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper))—are covered separately in our [4x4 Class C & Super C Showroom](/4x4-class-c-rvs) rather than this zero-slide engineering audit. Every dimension, tank volume, kWh figure, price conflict, and omitted spec traces directly to each builder's published datasheets, brochures, and window stickers."
     },
     {
       "type": "h2",
