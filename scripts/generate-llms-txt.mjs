@@ -6,6 +6,7 @@ import { formatVanName, vans, VEHICLE_TYPE_LABELS } from "../src/lib/vans.ts";
 import { COMPARE_MATCHUPS } from "../src/lib/compare-matchups.ts";
 import { modelPages } from "../src/lib/model-pages.ts";
 import { BUILDERS } from "../src/lib/builders.ts";
+import { BRAND_HUBS } from "../src/lib/brands.ts";
 import { POWER_KITS } from "../src/lib/power-kits.ts";
 import {
   FOUNDER_SUSPENSION_CASE_STUDY,
@@ -106,6 +107,12 @@ const llmsTxt = [
       `- [${b.name} (${b.cityDisplay})](${ORIGIN}/builders/${b.slug}): ${b.role} · ${b.startingPriceHeadline} · ${b.powerBadgeShort}`
   ),
   "",
+  `## ${BRAND_HUBS.length} RV Manufacturer & Premier System Builder Brand Hubs`,
+  ...BRAND_HUBS.map(
+    (b) =>
+      `- [${b.name}](${ORIGIN}/brands/${b.slug}) *(${b.channelType} · ${b.headquarters})*: ${b.priceBandHeadline} · ${b.rviaStatus} · ${b.chassisPlatforms}`
+  ),
+  "",
   `## ${posts.length} Class B Buying Guides, Comparisons & Reviews`,
   ...posts.map(
     (p) =>
@@ -192,6 +199,16 @@ const llmsFullTxt = [
     `- **Water & Bathroom:** ${b.specs.waterAndBath}`,
     `- **Heating & Insulation:** ${b.specs.heatingAndInsulation}`,
     `- **Exterior Roof Height:** ${b.specs.exteriorRoofHeight}`,
+    "",
+  ]),
+  `## Complete ${BRAND_HUBS.length}-Brand Manufacturer & Premier System Builder Ledger`,
+  ...BRAND_HUBS.flatMap((b) => [
+    `### ${b.name} (${b.headquarters}) — ${ORIGIN}/brands/${b.slug}`,
+    `- **Channel & Certification:** ${b.channelType} · ${b.rviaStatus}`,
+    `- **Published Price Band:** ${b.priceBandHeadline}`,
+    `- **Chassis Platforms:** ${b.chassisPlatforms}`,
+    `- **Overview:** ${b.overview}`,
+    `- **Real-World Buying Note:** ${b.buyingPosture}`,
     "",
   ]),
   `## Complete Index of ${posts.length} Guides, Comparisons & Reviews`,

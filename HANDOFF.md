@@ -9,7 +9,7 @@ Both visible JSX components (`Nav`, `Footer`, `/about`, `/contact`, `/privacy`),
 ## 2. Specification Ledgers, Models & Articles
 - **Primary Manufacturer Fact Ledgers:** `data/facts/<slug>.json` (34 active verified model ledgers + `data/facts/reference/` research provenance ledgers)
 - **34 Verified Comparison Models (19 Class B Vans + 15 4x4 Crossovers, Flatbeds & Super Cs):** `src/lib/vans.ts`, `src/lib/model-pages.ts`, and `src/lib/compare-data.ts`
-- **10 Verified PNW & Idaho Custom Builders + Single-Config Partner Pivot Roster:** `src/lib/builders.ts` + `src/lib/partner-recommendations.ts` (`PARTNER_ROSTER` controls `enabled`, `"editorial" | "affiliate-partner"` FTC status, `DECLINED_BUILDER_REDIRECTS`, and `?utm_source=starryvan.com` referral tags)
+- **10 Verified PNW & Idaho Custom Builders + 20 Manufacturer Brand Hubs + Single-Config Partner Pivot Roster:** `src/lib/builders.ts` (`/builders/[slug]`), `src/lib/brands.ts` (`/brands/[slug]`), and `src/lib/partner-recommendations.ts` (`PARTNER_ROSTER` controls `enabled`, `"editorial" | "affiliate-partner"` FTC status, `DECLINED_BUILDER_REDIRECTS`, and `?utm_source=starryvan.com` referral tags)
 - **116-Model Class B & 4x4 Market Census:** `src/lib/market.ts`
 - **11-Question Buyer Matching Engine:** `src/lib/quiz.ts` + `src/components/quiz/Quiz.tsx`
 - **36 Owner-Led Guides & Comparisons + 22 Static Head-to-Head Matchup Dossiers:** `src/lib/posts.ts` + `src/lib/post-content.ts` + `src/lib/compare-matchups.ts` (rendered via `src/components/RichText.tsx` and sanitized via `src/lib/text-utils.ts` so raw `[label](url)` Markdown never leaks into HTML or JSON-LD)

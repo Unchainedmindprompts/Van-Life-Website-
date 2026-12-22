@@ -39,6 +39,7 @@ import {
   getListingBySlug,
 } from "./listings";
 import { BUILDERS, getBuilderBySlug } from "./builders";
+import { resolveBrandHubData } from "./brands";
 import {
   POWER_KITS,
   POWER_KIT_CITATIONS,
@@ -1343,6 +1344,123 @@ export function renderMarkdownForPath(
         ].join("\n")
       ),
     };
+  }
+
+  // 22. /brands/[slug] — Dedicated RV & Premier System Builder Brand Hubs
+  if (pathname.startsWith("/brands/")) {
+    const slug = pathname.slice("/brands/".length).trim();
+    const resolved = slug ? resolveBrandHubData(slug) : null;
+    if (resolved) {
+      const {
+        brand,
+        verifiedModels,
+        unverifiedMarketModels,
+        matchups,
+        relatedPosts,
+      } = resolved;
+      const pivotPlan = brand.pivotModelSlug
+        ? getFeelFeltFoundPivotForModel(brand.pivotModelSlug)
+        : null;
+      const trackedOfficialUrl = buildTrackedBuilderUrl(
+        brand.websiteUrl,
+        `brand-${brand.slug}-md`
+      );
+
+      return {
+        status: 200,
+        body: frontmatter(
+          {
+            title: `${brand.name} Camper Vans & 4x4 RVs: Verified Specs, Pricing & Comparisons | Starry Van`,
+            description: `${brand.name} (${brand.headquarters}): ${brand.priceBandHeadline}, ${brand.rviaStatus}, ${brand.chassisPlatforms}, verified specs & buyer alternatives.`,
+            canonical: `${ORIGIN}/brands/${brand.slug}`,
+            headquarters: brand.headquarters,
+            channel_type: brand.channelType,
+            rvia_status: brand.rviaStatus,
+            price_band: brand.priceBandHeadline,
+          },
+          [
+            `# ${brand.name} Camper Vans & 4x4 RVs`,
+            "",
+            brand.overview,
+            "",
+            `- **Headquarters:** ${brand.headquarters}`,
+            `- **Sales Channel:** ${brand.channelType}`,
+            `- **Certification & Financing:** ${brand.rviaStatus}`,
+            `- **Published Price Band:** ${brand.priceBandHeadline}`,
+            `- **Chassis Platforms:** ${brand.chassisPlatforms}`,
+            `- **Official Manufacturer Site:** [${brand.websiteUrl}](${trackedOfficialUrl})`,
+            ...(brand.linkedBuilderSlug
+              ? [
+                  `- **Local PNW Partner:** [${brand.linkedBuilderLabel ?? brand.linkedBuilderSlug}](${ORIGIN}/builders/${brand.linkedBuilderSlug})`,
+                ]
+              : []),
+            "",
+            `> **Real-World Buying Note:** ${brand.buyingPosture}`,
+            "",
+            ...(verifiedModels.length > 0
+              ? [
+                  `## Verified ${brand.name} Models on Starry Van (${verifiedModels.length})`,
+                  "",
+                  "| Model | Starting Price | Chassis & Drive | Sleeps | Bathroom | Winter Rating |",
+                  "| --- | --- | --- | --- | --- | --- |",
+                  ...verifiedModels.map(
+                    ({ van }) =>
+                      `| [${formatVanName(van.maker, van.name)}](${ORIGIN}/models/${van.id}) | ${van.priceRange} | ${van.chassis} · ${van.drive} | ${van.sleepsDisplay} | ${van.bathroom} | ${van.winterRating} |`
+                  ),
+                  "",
+                ]
+              : []),
+            ...(unverifiedMarketModels.length > 0
+              ? [
+                  `## Additional ${brand.name} Models in Our Market Census`,
+                  "",
+                  ...unverifiedMarketModels.map(
+                    (m) =>
+                      `- **${brand.name} ${m.name}**${m.chassis ? ` (${m.chassis} chassis)` : ""}`
+                  ),
+                  "",
+                ]
+              : []),
+            ...(matchups.length > 0
+              ? [
+                  `## ${brand.name} Head-to-Head Comparisons`,
+                  "",
+                  ...matchups.map(
+                    (m) => `- [${m.shortLabel}](${ORIGIN}/compare/${m.slug})`
+                  ),
+                  "",
+                ]
+              : []),
+            ...(relatedPosts.length > 0
+              ? [
+                  `## ${brand.name} Buying Guides & Reviews`,
+                  "",
+                  ...relatedPosts.map(
+                    (p) =>
+                      `- [${p.title}](${ORIGIN}/blog/${p.slug}) (*${p.category} · ${p.readTime}*)`
+                  ),
+                  "",
+                ]
+              : []),
+            ...(pivotPlan
+              ? renderFeelFeltFoundMarkdown(
+                  pivotPlan,
+                  ORIGIN,
+                  `brand-${brand.slug}-md`
+                )
+              : []),
+            `## ${brand.name} Frequently Asked Questions`,
+            "",
+            ...brand.faqs.flatMap((faq) => [
+              `### ${faq.question}`,
+              faq.answer,
+              "",
+            ]),
+            nextStepFooter(),
+          ].join("\n")
+        ),
+      };
+    }
   }
 
   return renderNotFoundMarkdown(rawPathname);

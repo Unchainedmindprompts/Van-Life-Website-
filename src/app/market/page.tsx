@@ -6,6 +6,8 @@ import {
   BRAND_COUNT,
   VERIFIED_COUNT,
 } from "@/lib/market";
+import { BUILDERS } from "@/lib/builders";
+import { BRAND_HUBS } from "@/lib/brands";
 import { MODEL_PAGE_SLUGS } from "@/lib/model-pages";
 import { formatVanName, vans } from "@/lib/vans";
 import { ORIGIN } from "@/lib/business";
@@ -145,6 +147,38 @@ export default function MarketPage() {
             verifiedIds={MODEL_PAGE_SLUGS}
             awdVerifiedIds={awdVerifiedIds}
           />
+
+          {/* SSR-Crawlable Brand & Regional Builder Hub Directory */}
+          <div className="mt-12 pt-10 border-t border-ink/14 space-y-4">
+            <div>
+              <p className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-signal">
+                Manufacturer &amp; Builder Hubs
+              </p>
+              <h2 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-ink mt-1">
+                Browse by RV Manufacturer or Custom System Builder
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {BRAND_HUBS.map((b) => (
+                <Link
+                  key={b.slug}
+                  href={`/brands/${b.slug}`}
+                  className="px-3.5 py-2 bg-stone-card hover:bg-basalt-deep hover:text-chalk border border-ink/14 rounded-xs font-mono text-xs font-semibold tracking-[0.1em] uppercase transition-colors"
+                >
+                  {b.name}
+                </Link>
+              ))}
+              {BUILDERS.map((b) => (
+                <Link
+                  key={b.slug}
+                  href={`/builders/${b.slug}`}
+                  className="px-3.5 py-2 bg-white hover:bg-alpine hover:text-chalk border border-ink/14 rounded-xs font-mono text-xs font-semibold tracking-[0.1em] uppercase transition-colors"
+                >
+                  {b.name} ({b.address.addressRegion})
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

@@ -191,8 +191,8 @@
       "cost": "free"
     },
     {
-      "name": "116-Model Class B, AWD Class C & 4x4 Super C Market Index",
-      "description": "Complete census of 116 current Class B camper vans, AWD Class C crossovers, and 4x4 Super C / expedition trucks across 34 factory brands and custom upfitters, filterable by vehicle wing, chassis (Sprinter, Transit, ProMaster, Truck), drivetrain, and verification status.",
+      "name": "116-Model Class B, AWD Class C & 4x4 Super C Market Index & 20 Brand Hubs",
+      "description": "Complete census of 116 current Class B camper vans, AWD Class C crossovers, and 4x4 Super C / expedition trucks across 34 factory brands and custom upfitters (/market), plus 20 dedicated manufacturer and premier system-builder Brand Hubs (/brands/[slug]), filterable by vehicle wing, chassis (Sprinter, Transit, ProMaster, Truck), drivetrain, and verification status.",
       "url": "https://starryvan.com/market",
       "type": "directory",
       "cost": "free"

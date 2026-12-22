@@ -9,6 +9,8 @@ import {
 } from "../src/lib/markdown.ts";
 import { MODEL_PAGE_SLUGS } from "../src/lib/model-pages.ts";
 import { BUILDER_SLUGS } from "../src/lib/builders.ts";
+import { BRAND_HUB_SLUGS } from "../src/lib/brands.ts";
+import { ENTITIES, entityId } from "../src/lib/entities.ts";
 import { COMPARE_MATCHUP_SLUGS } from "../src/lib/compare-matchups.ts";
 import { posts } from "../src/lib/posts.ts";
 
@@ -35,14 +37,15 @@ const ALL_INDEXABLE_ROUTES = [
   ...COMPARE_MATCHUP_SLUGS.map((s) => `/compare/${s}`),
   ...MODEL_PAGE_SLUGS.map((s) => `/models/${s}`),
   ...BUILDER_SLUGS.map((s) => `/builders/${s}`),
+  ...BRAND_HUB_SLUGS.map((s) => `/brands/${s}`),
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 119 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 139 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    119,
-    "expected 119 indexable routes (17 core/showroom/garage/marketplace/systems/builders/trust + 22 compare matchups + 34 models + 10 builders + 36 blog posts)"
+    139,
+    "expected 139 indexable routes (17 core/showroom/garage/marketplace/systems/builders/trust + 22 compare matchups + 34 models + 10 builders + 20 brand hubs + 36 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -81,6 +84,11 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/builders/yozzy-overland.md",
     "/builders/zephyr-van.md",
     "/builders/rugged-mountain-rv.md",
+    "/brands/winnebago.md",
+    "/brands/remote-vans.md",
+    "/brands/sportsmobile.md",
+    "/brands/field-van.md",
+    "/brands/aeonrv.md",
     "/market.md",
     "/about.md",
     "/contact.md",
@@ -216,4 +224,25 @@ test("query-aware Markdown negotiation renders tailored /compare?vans= matrices 
   assert.equal(blogCatMd.status, 200);
   assert.match(blogCatMd.body, /filtered_category: "Van Comparison"/);
   assert.match(blogCatMd.body, /# Starry Van Field Guides — Van Comparison/);
+});
+
+test("every JSON-LD ENTITIES @id resolves to a live 200 indexable base route and IndexNow key exists", () => {
+  const validRoutes = new Set(ALL_INDEXABLE_ROUTES);
+  for (const key of Object.keys(ENTITIES)) {
+    const uri = entityId(key);
+    assert.ok(
+      uri.startsWith("https://starryvan.com"),
+      `${key} resolved outside origin: ${uri}`
+    );
+    const basePath = new URL(uri).pathname;
+    assert.ok(
+      validRoutes.has(basePath),
+      `Entity "${key}" -> "${uri}" points to non-existent base route "${basePath}" (causes bot 404s!)`
+    );
+  }
+
+  const indexNowKey = "c84f92a71d6e4b3085f1e2d90a74c6b3";
+  const keyFile = path.join(ROOT, "public", `${indexNowKey}.txt`);
+  assert.ok(fs.existsSync(keyFile), "missing IndexNow verification key file in public/");
+  assert.equal(fs.readFileSync(keyFile, "utf8").trim(), indexNowKey);
 });

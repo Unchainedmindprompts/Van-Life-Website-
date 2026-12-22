@@ -4,6 +4,7 @@ import { posts } from "@/lib/posts";
 import { modelPages } from "@/lib/model-pages";
 import { activeListings } from "@/lib/listings";
 import { BUILDERS } from "@/lib/builders";
+import { BRAND_HUBS } from "@/lib/brands";
 import { COMPARE_MATCHUP_SLUGS } from "@/lib/compare-matchups";
 
 /**
@@ -160,11 +161,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
+  const brandHubPages: MetadataRoute.Sitemap = BRAND_HUBS.map((b) => ({
+    url: `${ORIGIN}/brands/${b.slug}`,
+    lastModified: new Date(`${b.verifiedDate}T12:00:00Z`),
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
   return [
     ...staticPages,
     ...compareMatchupPages,
     ...listingPages,
     ...builderPagesList,
+    ...brandHubPages,
     ...modelPagesList,
     ...postPages,
   ];

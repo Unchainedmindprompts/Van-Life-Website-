@@ -357,12 +357,71 @@ export const ENTITIES: Record<string, EntityDef> = {
   },
 };
 
+const UNVERIFIED_MODEL_ENTITY_URLS: Record<string, string> = {
+  "sportsmobile-penthouse": `${SITE_URL}/brands/sportsmobile#sportsmobile-penthouse`,
+  "sportsmobile-classic": `${SITE_URL}/brands/sportsmobile#sportsmobile-classic`,
+  "field-van-shyft": `${SITE_URL}/brands/field-van#field-van-shyft`,
+  "field-van-classic-4x4": `${SITE_URL}/brands/field-van#field-van-classic-4x4`,
+  "winnebago-boldt": `${SITE_URL}/blog/winnebago-boldt-review#winnebago-boldt`,
+  "thor-talavera": `${SITE_URL}/brands/thor-motor-coach#thor-talavera`,
+  "forest-river-lucent": `${SITE_URL}/market#forest-river-lucent`,
+  "vandoit-moov": `${SITE_URL}/market#vandoit-moov`,
+  "modvans-cv1": `${SITE_URL}/market#modvans-cv1`,
+};
+
+const BUILDER_BACKED_ORG_SLUGS = new Set([
+  "outside-van",
+  "cascade-van",
+  "rugged-mountain-rv",
+  "zephyr-van",
+  "yozzy-overland",
+]);
+
+const CHASSIS_ENTITY_URLS: Record<string, string> = {
+  sprinter: `${SITE_URL}/blog/best-sprinter-awd-camper-vans#chassis-sprinter`,
+  transit: `${SITE_URL}/blog/best-transit-based-class-b-vans#chassis-transit`,
+  promaster: `${SITE_URL}/blog/best-ram-promaster-class-b-vans#chassis-promaster`,
+  "ford-super-duty": `${SITE_URL}/4x4-class-c-rvs#chassis-ford-super-duty`,
+  "ram-5500": `${SITE_URL}/blog/rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper#chassis-ram-5500`,
+};
+
+const TOPIC_ENTITY_URLS: Record<string, string> = {
+  "class-b": `${SITE_URL}/blog/class-b-van-buying-guide#topic-class-b`,
+  "class-c-4x4": `${SITE_URL}/4x4-class-c-rvs#topic-class-c-4x4`,
+  "super-c-4x4": `${SITE_URL}/4x4-class-c-rvs#topic-super-c-4x4`,
+  lifepo4: `${SITE_URL}/systems/off-grid-power-kits#topic-lifepo4`,
+  "rvia-certification": `${SITE_URL}/blog/rvia-vs-noah-custom-camper-van-insurance-financing-resale#topic-rvia-certification`,
+  "noah-certification": `${SITE_URL}/blog/rvia-vs-noah-custom-camper-van-insurance-financing-resale#topic-noah-certification`,
+  "rv-insurance": `${SITE_URL}/blog/rvia-vs-noah-custom-camper-van-insurance-financing-resale#topic-rv-insurance`,
+  "pex-plumbing": `${SITE_URL}/blog/premier-camper-van-system-builders-vs-mass-market-rv-quality#topic-pex-plumbing`,
+  "gvwr-payload": `${SITE_URL}/systems/payload-calculator#topic-gvwr-payload`,
+  "flatbed-truck-camper": `${SITE_URL}/blog/rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper#topic-flatbed-truck-camper`,
+};
+
 export function entityId(key: string): string {
   const [kind, slug] = key.includes(":") ? key.split(":", 2) : ["topic", key];
-  if (kind === "model") return `${SITE_URL}/models/${slug}`;
-  if (kind === "chassis") return `${SITE_URL}/chassis/${slug}`;
-  if (kind === "org") return `${SITE_URL}/brands/${slug}`;
-  return `${SITE_URL}/topics/${slug ?? key}`;
+  if (kind === "model") {
+    return UNVERIFIED_MODEL_ENTITY_URLS[slug] ?? `${SITE_URL}/models/${slug}`;
+  }
+  if (kind === "chassis") {
+    return (
+      CHASSIS_ENTITY_URLS[slug] ??
+      `${SITE_URL}/blog/promaster-vs-sprinter-vs-transit-class-b#chassis-${slug}`
+    );
+  }
+  if (kind === "org") {
+    if (slug === "roamly") {
+      return `${SITE_URL}/blog/rvia-vs-noah-custom-camper-van-insurance-financing-resale#brand-roamly`;
+    }
+    if (BUILDER_BACKED_ORG_SLUGS.has(slug)) {
+      return `${SITE_URL}/builders/${slug}#brand`;
+    }
+    return `${SITE_URL}/brands/${slug}`;
+  }
+  const topicKey = slug ?? key;
+  return (
+    TOPIC_ENTITY_URLS[topicKey] ?? `${SITE_URL}/blog#topic-${topicKey}`
+  );
 }
 
 export function resolveEntity(key: string) {

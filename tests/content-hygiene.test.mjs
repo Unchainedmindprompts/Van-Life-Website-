@@ -190,8 +190,8 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    119,
-    `expected 119 prerendered HTML pages, found ${htmlFiles.length}`
+    139,
+    `expected 139 prerendered HTML pages, found ${htmlFiles.length}`
   );
   assert.ok(
     htmlFiles.some((f) => f.endsWith("4x4-class-c-rvs.html")),

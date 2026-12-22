@@ -6,6 +6,7 @@ import { vans } from "@/lib/vans";
 import { getModelPage } from "@/lib/model-pages";
 import { activeListings } from "@/lib/listings";
 import { ORIGIN } from "@/lib/business";
+import { ENTITIES, entityId, resolveEntity } from "@/lib/entities";
 import {
   buildPageGraph,
   buildPageMetadata,
@@ -119,7 +120,13 @@ export default async function BuilderDossierPage({
         "@type": "AdministrativeArea",
         name: st,
       })),
+      ...(`org:${builder.slug}` in ENTITIES
+        ? { brand: { "@id": entityId(`org:${builder.slug}`) } }
+        : {}),
     },
+    ...(`org:${builder.slug}` in ENTITIES
+      ? [resolveEntity(`org:${builder.slug}`)]
+      : []),
     {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
