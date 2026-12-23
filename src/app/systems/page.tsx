@@ -400,9 +400,9 @@ export default function SystemsHubPage() {
                       },
                       {
                         modelId: "aeonrv",
-                        badge: "1,450–1,650 lb Pub. OCCC",
-                        title: "AEONrv Composite AWD",
-                        sub: "492 lbs full water (59 gal)",
+                        badge: "1,600 lb OCCC · 2,350 lb EXT",
+                        title: "AEONrv & EXT Composite AWD",
+                        sub: "492–584 lbs full water (59–70 gal)",
                       },
                       {
                         modelId: "storyteller-gxv-hilt",

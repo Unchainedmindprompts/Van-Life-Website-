@@ -41,11 +41,11 @@ const ALL_INDEXABLE_ROUTES = [
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 139 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 142 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    139,
-    "expected 139 indexable routes (17 core/showroom/garage/marketplace/systems/builders/trust + 22 compare matchups + 34 models + 10 builders + 20 brand hubs + 36 blog posts)"
+    142,
+    "expected 142 indexable routes (17 core/showroom/garage/marketplace/systems/builders/trust + 24 compare matchups + 35 models + 10 builders + 20 brand hubs + 36 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -78,6 +78,8 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/compare.md",
     "/compare/winnebago-revel-vs-storyteller-mode.md",
     "/compare/winnebago-ekko-22a-vs-aeonrv.md",
+    "/compare/winnebago-ekko-22a-vs-aeonrv-ext.md",
+    "/compare/aeonrv-vs-aeonrv-ext.md",
     "/systems/van-suspension.md",
     "/systems/payload-calculator.md",
     "/builders.md",
@@ -100,6 +102,7 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/models/pleasure-way-ontour-22.md",
     "/models/winnebago-ekko-22a.md",
     "/models/aeonrv.md",
+    "/models/aeonrv-ext.md",
     "/models/supertramp-paragon.md",
     "/models/rossmonster-baja.md",
     "/models/storyteller-gxv-hilt.md",

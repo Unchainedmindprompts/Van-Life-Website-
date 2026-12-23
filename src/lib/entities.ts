@@ -210,6 +210,10 @@ export const ENTITIES: Record<string, EntityDef> = {
     "@type": "Product",
     name: "AEONrv",
   },
+  "model:aeonrv-ext": {
+    "@type": "Product",
+    name: "AEONrv EXT",
+  },
   "model:tiffin-open-trail-25ao": {
     "@type": "Product",
     name: "Tiffin Open Trail 25 AO",

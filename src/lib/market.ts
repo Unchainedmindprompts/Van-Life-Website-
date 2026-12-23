@@ -358,8 +358,8 @@ export const MARKET: MarketBrand[] = [
     type: "builder",
     note: "Reno, Nevada builder of all-electric R-15 composite AWD Transit crossovers.",
     models: [
-      { id: "aeonrv", name: "AEONrv", chassis: "Ford Transit AWD Cutaway", verified: true, vehicleType: "crossover-truck" },
-      { id: "aeonrv-ext", name: "AEONrv EXT", chassis: "Ford Transit DRW AWD Cutaway", vehicleType: "crossover-truck" },
+      { id: "aeonrv", name: "AEONrv", chassis: "Ford Transit AWD SRW Cutaway", verified: true, vehicleType: "crossover-truck" },
+      { id: "aeonrv-ext", name: "AEONrv EXT", chassis: "Ford Transit AWD DRW Cutaway", verified: true, vehicleType: "crossover-truck" },
     ],
   },
   {

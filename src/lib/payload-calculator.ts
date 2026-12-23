@@ -91,11 +91,18 @@ const PUBLISHED_OCCC_BY_ID: Record<
   { lbs: number; publishedNote: string; bandNote: string }
 > = {
   aeonrv: {
-    lbs: 1550,
+    lbs: 1600,
     publishedNote:
-      "1,450–1,650 lbs published by AEONrv (SRW); up to 2,350 lbs on EXT",
+      "1,600 lbs OCCC before options published on AEONrv 12/16/2026 Data Sheet (9,950 lbs GVWR)",
     bandNote:
-      "Manufacturer-published payload: 1,450–1,650 lbs on SRW (up to 2,350 lbs on EXT).",
+      "Manufacturer-published OCCC: 1,600 lbs before options on 22' SRW AEONrv (2,350 lbs before options on 23' 6\" DRW AEONrv EXT).",
+  },
+  "aeonrv-ext": {
+    lbs: 2350,
+    publishedNote:
+      "2,350 lbs OCCC before options published on AEONrv EXT 12/16/2026 Data Sheet (11,000 lbs GVWR)",
+    bandNote:
+      "Manufacturer-published OCCC: 2,350 lbs before options on 23' 6\" DRW AEONrv EXT (leaves 1,766 lbs net payload even with all 70 gal of fresh water full).",
   },
   "supertramp-megatron": {
     lbs: 5000,
@@ -375,7 +382,7 @@ export const PAYLOAD_FAQS: { question: string; answer: string }[] = [
     question:
       "Which Class B vans and 4x4 crossovers offer the highest real-world payload margins?",
     answer:
-      "Dual-rear-wheel (DRW) 11,000-pound GVWR Ford Transit 350HD coaches (Grand Design Lineage VT, Pleasure-Way Ontour 2.2, Winnebago EKKO 22A), 11,030-pound GVWR Mercedes-Benz Sprinter 3500XD / 3500 AWD builds (Grech Terreno, Winnebago EKKO 23B, Tiffin Open Trail 25 AO), single-rear-wheel AEONrv (1,450 to 1,650 pounds published payload, up to 2,350 pounds on EXT), and 1-ton F-350 or Class 5 19,500-pound GVWR expedition trucks (Supertramp Paragon, Rossmönster Baja Trail, Storyteller GXV HILT) carry substantially higher payload reserves than 9,050-pound Sprinter 2500 vans.",
+      "Dual-rear-wheel (DRW) 11,000-pound GVWR Ford Transit 350HD / 1-Ton coaches (Grand Design Lineage VT, Pleasure-Way Ontour 2.2, Winnebago EKKO 22A, and AEONrv EXT at 2,350 pounds published OCCC before options), 11,030-pound GVWR Mercedes-Benz Sprinter 3500XD / 3500 AWD builds (Grech Terreno, Winnebago EKKO 23B, Tiffin Open Trail 25 AO), single-rear-wheel AEONrv (9,950-pound GVWR with 1,600 pounds published OCCC before options), and 1-ton F-350 or Class 5 19,500-pound GVWR expedition trucks (Supertramp Paragon, Rossmönster Baja Trail, Storyteller GXV HILT) carry substantially higher payload reserves than 9,050-pound Sprinter 2500 vans.",
   },
   {
     question:
@@ -403,7 +410,7 @@ export const PAYLOAD_CITATIONS: { name: string; url: string }[] = [
     url: "https://www.ramtrucks.com/ram-promaster.html",
   },
   {
-    name: "AEONrv — Published 2026 Payload (1,450–1,650 lbs SRW / 2,350 lbs EXT), 59-Gal Water & GVWR Specs",
-    url: "https://www.aeonrv.com/specs",
+    name: "AEONrv — Official 2026 Data Sheets (12/16/2026): Published OCCC (1,600 lbs AEONrv SRW / 2,350 lbs AEONrv EXT), 59–70 Gal Water & GVWR",
+    url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
   },
 ];

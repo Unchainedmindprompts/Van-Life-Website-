@@ -375,6 +375,7 @@ const MODEL_ROOF_HEIGHT_INCHES: Record<string, number | null> = {
   "winnebago-ekko-22a": 126, // 10' 6"
   "winnebago-ekko-23b": 131, // 10' 11"
   aeonrv: 120, // ~10' 0"
+  "aeonrv-ext": 120, // ~10' 0"
   "tiffin-open-trail-25ao": 134, // 11' 2"
   "supertramp-paragon": null, // Ext. height not published (F-350 4x4 on 35" tires -> 12-ft bay class)
   "supertramp-megatron": null, // Production hiatus (F-550 on 41" tires -> 14-ft bay class)

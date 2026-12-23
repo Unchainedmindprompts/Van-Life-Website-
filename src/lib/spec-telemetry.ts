@@ -154,6 +154,11 @@ const TELEMETRY_DISPLAY_OVERRIDES: Record<string, TelemetryDisplayOverride> = {
     batteryShort: "5.12 kWh 24V (15.4 Opt)",
     garageShort: "22' 0\" L × ~10' H · R-15",
   },
+  "aeonrv-ext": {
+    batteryKwh: 10.24,
+    batteryShort: "10.24 kWh 24V (15.4 Opt)",
+    garageShort: "23' 6\" L × ~10' H · R-15",
+  },
   "tiffin-open-trail-25ao": {
     batteryKwh: 4.0,
     batteryShort: "310Ah Li + 4kW Gen",

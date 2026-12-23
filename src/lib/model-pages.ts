@@ -1045,53 +1045,103 @@ export const modelPages: ModelPageContent[] = [
   },
   {
     slug: "aeonrv",
-    tagline: "2026 · Ford Transit 350 AWD SRW Cutaway · R-15 all-electric cabin & Van Compass 2\" lift",
+    tagline: "2026 · Ford Transit AWD 1-Ton SRW (156\" WB) · R-15 all-electric cabin, 1,600 lb OCCC & 2\" lift",
     intro:
-      "Built direct-to-consumer in Reno, Nevada, the AEONrv is an all-electric, 100% propane-free Ford Transit 350 AWD single-rear-wheel composite crossover engineered from the ground up for four-season off-grid travel. Starting at $229,500 factory direct, every 22-foot AEONrv ships standard with a thermal-bridge-free R-15 composite cabin, Van Compass 2-inch lift with Falcon shocks, BFG KO3 tires, 59 gallons of internal fresh water, 800W of solar, a 24V Victron system expandable to 15.36 kWh, and a 65+ cubic-foot heated bike garage.",
+      "Built factory-direct in Reno, Nevada, the AEONrv is an all-electric, 100% propane-free Ford Transit AWD 1-Ton single-rear-wheel (156\" wheelbase) composite crossover engineered from the ground up for four-season off-grid travel. Priced at $229,500 plus options and taxes (4 to 8 week lead time), every 22-foot AEONrv ships standard with a thermal-transfer-free R-15 composite cabin, 1,600 lbs of OCCC payload before options (9,950 lbs GVWR), Van Compass Stage 3 Topo 2.0 2-inch lift with Falcon 2.1 shocks, BFG KO3 tires, 59 gallons of internal fresh water, 800W of rigid solar, a 5.12 kWh 24V Victron Energy NG battery mounted inside the heated R-15 cabin envelope (expandable to 10.24 or 15.36 kWh), and a 65+ cubic-foot heated bike garage.",
     whoFor: [
-      "The AEONrv is tailor-made for ski-town boondockers, remote workers, and cyclists who want genuine R-15 composite thermal integrity without propane tanks or noisy generators. Its insulated lockable cab bulkhead door separates the glass windshield from the heated cabin in sub-zero snowstorms, while a 26–37 dB 24V mini-split heat pump handles cooling and shoulder-season heating down to -13°F alongside a high-altitude Espar gas heater.",
-      "Shoppers must weigh direct-to-consumer logistics and crossover dimensions. At 84 inches wide and roughly 10 feet tall, the composite box is wider than a steel cargo van and needs a 12-foot RV shop door for comfortable clearance. House warranty and specialty composite work run through AEONrv's Reno factory and mobile partners rather than a nationwide RV dealer chain, though the Transit EcoBoost drivetrain is serviced at Ford dealers everywhere.",
+      "The AEONrv is tailor-made for ski-town boondockers, remote workers, and cyclists who want genuine R-15 composite thermal integrity on nimble single rear wheels without propane tanks or noisy generators. Because its Victron Energy NG lithium bank and PEX-A plumbing sit inside the R-15 insulated thermal envelope—separated from the cab glass by a lockable insulated sliding door—the batteries stay warm with the living space without wasting parasitic pad energy, while a quiet 26–37 dB 9,000 BTU mini-split heat pump (to -13°F) and Espar S3 B2L gas heater (to 13,000 ft) manage four-season climate.",
+      "Shoppers should weigh direct-to-consumer logistics, towing, and bed layout against its extended dually sibling. At 22' 0\" long, 84\" (7' 0\") wide, and ~10' 0\" tall, the SRW AEONrv sleeps 2–3 (60\" × 80\" queen + dinette), tows up to 3,500 lbs (350-lb tongue), and needs a 12-foot RV shop door. Buyers wanting 4 belted seats, north-south twin/king beds, 70 gallons of fresh water, 2,350 lbs OCCC, and 10.24 kWh / 1,200W solar standard should step up to the separate [AEONrv EXT](/models/aeonrv-ext) ($239,500).",
     ],
     priceStory:
-      "AEONrv sells factory-direct at $229,500 base for the 22-foot single-rear-wheel model, with extra 5.12 kWh Victron NG lithium packs priced at $3,000 each (up to 15.36 kWh total). Buyers needing four full adult berths, 70 gallons of fresh water, 1,200W solar, and 2,350 lbs of payload can step up to the 23' 6\" dual-rear-wheel AEONrv EXT at $239,500. Compare the AEONrv against the dealer-sold [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551) and [Winnebago Revel](/models/winnebago-revel) ($261,808 MSRP) in our [Crossover vs. Van benchmark](/compare?vans=winnebago-ekko-22a,aeonrv,winnebago-revel) or audit the full datasheet in our [fact ledger](/about).",
+      "AEONrv sells factory-direct at $229,500 plus options and taxes for the 22-foot single-rear-wheel AEONrv (4 to 8 week lead time), with additional 5.12 kWh Victron Energy NG lithium modules priced at $3,000 each (up to 15.36 kWh). Stepping up $10,000 to the separate 23' 6\" dual-rear-wheel [AEONrv EXT](/models/aeonrv-ext) ($239,500) doubles standard lithium to 10.24 kWh, boosts solar to 1,200W, expands fresh water to 70 gallons, and raises OCCC payload to 2,350 lbs before options ([compare AEONrv vs. AEONrv EXT](/compare/aeonrv-vs-aeonrv-ext) or [Winnebago EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv)).",
     faqs: [
       {
-        question: "How much does a 2026 AEONrv cost?",
+        question: "How much does a 2026 AEONrv cost and what is the lead time?",
         answer:
-          "AEONrv publishes a $229,500 direct factory base price for the 22' 0\" single-rear-wheel model, and $239,500 for the 23' 6\" 4-sleeper dual-rear-wheel AEONrv EXT. Optional 5.12 kWh Victron NG lithium expansion packs add $3,000 each.",
+          "AEONrv publishes a $229,500 factory-direct base price (plus options and taxes) for the 22' 0\" single-rear-wheel AEONrv, with a 4 to 8 week factory lead time. The separate 23' 6\" dual-rear-wheel AEONrv EXT starts at $239,500. Optional 5.12 kWh Victron Energy NG battery expansions add $3,000 each.",
       },
       {
-        question: "How much fresh water and battery capacity does the AEONrv have?",
+        question: "What are the GVWR, OCCC payload, and towing capacity of the AEONrv?",
         answer:
-          "The 22-foot AEONrv holds 59 gallons of internal fresh water (70 gallons on the EXT) with Clearsource dual-stage filtration and a 25-gallon freeze-protected gray tank. Electrical starts at 5.12 kWh (24V 200Ah Victron NG) with 800W of rigid rooftop solar and up to 1,400W of dual Victron Orion XS alternator charging, expandable to 10.24 kWh or 15.36 kWh.",
+          "Per AEONrv's December 16, 2026 Data Sheet, the 22-foot single-rear-wheel AEONrv carries a 9,950-lb GVWR, 1,600 lbs of OCCC payload before options, and a 3,500-lb max towing rating (350 lbs tongue weight) with an integrated 7-pin harness and Class 3 hitch.",
       },
       {
-        question: "What off-road suspension comes standard on the AEONrv?",
+        question: "How much fresh water, battery capacity, and solar does the AEONrv include?",
         answer:
-          "Every AEONrv ships standard with a Van Compass 2-inch lift kit, custom heavy-duty front coil springs, upgraded rear leaf springs, custom-tuned Falcon rear shocks, a 1/4-inch steel differential skid plate, and BFGoodrich KO3 LT245/75R16 all-terrain tires. AEONrv does not publish an official ground clearance figure.",
+          "The AEONrv holds 59 gallons of internal fresh water with Clearsource two-stage filtration and a 25-gallon freeze-protected gray tank. Electrical starts at 5.12 kWh (25.6V 200Ah Victron Energy NG) mounted in-cabin within the R-15 thermal envelope, paired with a 3,000VA 24V Victron inverter/charger, 800W rigid solar, and up to 1,400W of dual Victron Orion XS alternator charging (upgradeable to 10.24 or 15.36 kWh).",
       },
       {
-        question: "What warranty covers the AEONrv and its lithium batteries?",
+        question: "Are the AEONrv's lithium batteries heated for winter camping?",
         answer:
-          "AEONrv publishes a 2-year / 24,000-mile bumper-to-bumper coach warranty plus a 10-year structural box integrity warranty. Note a live discrepancy logged in our ledger: AEONrv's /features and /ext pages list a 3-year lithium battery warranty, whereas /features/warranty lists a 10-year battery warranty—confirm the written Victron battery term on your purchase agreement.",
+          "Rather than strapping exposed batteries underneath the chassis, AEONrv mounts its Victron Energy NG batteries and electrical system inside the conditioned R-15 insulated cabin thermal envelope, keeping them warm alongside the living space without requiring separate battery heating pads.",
       },
       {
-        question: "Does the AEONrv use propane?",
+        question: "How does the AEONrv differ from the AEONrv EXT?",
         answer:
-          "No. The AEONrv cabin is 100% propane-free, pairing induction cooking, an 8-gallon Isotemp coolant/115V marine water heater, a 9,000 BTU 24V mini-split A/C heat pump, and an Espar Airtronic S3 B2L 2kW heater plumbed directly to the 31-gallon Ford Transit gasoline tank.",
+          "The AEONrv EXT ($239,500) is a separate model built on the longer 178\" wheelbase Ford Transit AWD 1-Ton dual-rear-wheel cutaway (23' 6\" × 7' 2\", 11,000 lbs GVWR, 2,350 lbs OCCC, 4,500-lb towing), adding 70 gal fresh / 35 gal gray water, 10.24 kWh Victron NG lithium and 1,200W solar standard, 4 belted travel seats, and rear twin/king beds sleeping 3–4.",
       },
     ],
     relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
       "premier-camper-van-system-builders-vs-mass-market-rv-quality",
       "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
-      "best-compact-4x4-class-c-rvs",
       "best-class-b-vans-for-winter",
       "off-grid-power-systems-class-b",
-      "class-b-fresh-water-capacity-compared",
+      "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
       "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     ],
     ledger: FACT_LEDGERS_BY_SLUG["aeonrv"],
-    verifiedDate: "2026-12-04",
+    verifiedDate: "2026-12-23",
+  },
+  {
+    slug: "aeonrv-ext",
+    tagline: "2026 · Ford Transit AWD 1-Ton DRW (178\" WB) · 2,350 lb OCCC, 70 gal water & 10.24 kWh / 1,200W solar",
+    intro:
+      "A standalone extended model rather than a trim package on the 22-foot SRW rig, the AEONrv EXT builds AEONrv's wood-free, thermal-transfer-free R-15 composite cabin onto the 178-inch-wheelbase Ford Transit AWD 1-Ton dual-rear-wheel cutaway (11,000 lbs GVWR). Priced at $239,500 factory direct plus options and taxes (4 to 8 week lead time), it delivers 2,350 lbs of OCCC payload before options, 70 gallons of internal fresh water, 35 gallons of freeze-protected gray water, 10.24 kWh (2 × 5.12 kWh) of in-cabin 24V Victron Energy NG lithium, 1,200W of rigid solar, 4 belted travel seats with child LATCH, and north-south rear twin beds sleeping 3 to 4.",
+    whoFor: [
+      "The AEONrv EXT is engineered for families of three or four, couples wanting twin-to-king beds without giving up four-season off-grid autonomy, and heavy-gear travelers who run out of payload in mass-market cutaway crossovers. Even with all 70 gallons of fresh water filled (584 lbs), 1,766 lbs of net OCCC payload remain for four travelers, e-bikes inside the 70+ cu. ft. heated garage, and a 450-lb tongue load (4,500-lb towing, 15,000-lb GCWR).",
+      "Shoppers cross-shopping the Winnebago EKKO 22A or Entegra Condor 22T should weigh layout details and factory-direct service. At 23' 6\" long, 7' 2\" (86\") wide, and ~10' 0\" tall (over a foot lower than the 11' 1\" Condor/Granite Ridge), the EXT requires a 12-foot RV shop door and uses a single-room private bath with flip-up sink (offering a Separett Tiny, 4.75-gal Thetford cassette, or no toilet for custom owner installs) rather than a pivoting dry-wall partition. Ford dealers nationwide service the 3.5L EcoBoost AWD chassis, while AEONrv supports the coach directly from Reno.",
+    ],
+    priceStory:
+      "At $239,500 factory direct (plus options and taxes, 4–8 week lead time), the AEONrv EXT costs only $10,000 more than the 22-foot [AEONrv](/models/aeonrv) ($229,500) while including a second 5.12 kWh Victron NG battery ($3,000 value on SRW), +400W extra rigid solar (1,200W total), Torque 16\" satin black aluminum dually wheels with Toyo Open Country A/T III tires, +750 lbs more OCCC (2,350 lbs), and +11 gallons more fresh water (70 gal). Stack it directly against the [Winnebago EKKO 22A](/compare/winnebago-ekko-22a-vs-aeonrv-ext) ($215,551+ base before lithium/solar options) and [22-ft SRW AEONrv](/compare/aeonrv-vs-aeonrv-ext).",
+    faqs: [
+      {
+        question: "Is the AEONrv EXT a separate model or an option on the AEONrv?",
+        answer:
+          "The AEONrv EXT is a separate standalone model built on the 178-inch-wheelbase Ford Transit AWD 1-Ton dual-rear-wheel cutaway (23' 6\" L × 7' 2\" W, 11,000 lbs GVWR), distinct from the 22' 0\" 156-inch-wheelbase single-rear-wheel AEONrv (9,950 lbs GVWR).",
+      },
+      {
+        question: "How much payload (OCCC) and towing capacity does the AEONrv EXT have?",
+        answer:
+          "Per AEONrv's December 16, 2026 EXT Data Sheet, the AEONrv EXT carries an 11,000-lb GVWR with 2,350 lbs of OCCC payload before options—leaving 1,766 lbs of net capacity even with a full 70-gallon (584-lb) fresh-water tank—plus a 4,500-lb max tow rating (450 lbs tongue weight, 15,000 lbs GCWR).",
+      },
+      {
+        question: "What battery, solar, and heating systems come standard on the AEONrv EXT?",
+        answer:
+          "Every $239,500 AEONrv EXT includes 10.24 kWh (2 × 5.12 kWh 25.6V-200Ah Victron Energy NG batteries) mounted in-cabin within the R-15 insulated thermal envelope (upgradeable to 15.36 kWh for +$3,000), a 3,000VA 24V Victron inverter/charger, 1,200W rigid rooftop solar (Victron 150/45 MPPT), up to 1,400W dual Victron Orion XS alternator charging, a quiet 9K BTU mini-split heat pump (to -13°F), and an Espar S3 B2L 2kW gas heater.",
+      },
+      {
+        question: "How many people can ride and sleep in the AEONrv EXT?",
+        answer:
+          "The AEONrv EXT provides seatbelts for 4 travelers (including two 3-point dinette belts with child safety seat LATCH) and sleeps 3 to 4 across two rear north-south twins (78\" × 32\" and 76\" × 32\", which join via a cuddle cushion, combine into an 82\" × 40\" east-west bed, or convert to an 82\" × 74\" King bed with the optional $650 kit) plus a 36\" × 71\" convertible dinette bed.",
+      },
+      {
+        question: "How does the AEONrv EXT compare to the Winnebago EKKO 22A?",
+        answer:
+          "Both ride the 11,000-lb GVWR Ford Transit AWD dually cutaway with twin-bed layouts and heated rear bike garages, and real optioned street prices overlap closely around $239,500. The AEONrv EXT delivers more than double the standard lithium (10.24 kWh vs. ~4.1 kWh), 5.4× the base solar (1,200W vs. 220W), 20 extra gallons of fresh water (70 gal vs. 50 gal), wood-free R-15 walls, a standard 2\" Van Compass lift, and 2,350 lbs published OCCC, whereas the EKKO 22A offers Winnebago's pivoting dry-wall bath and nationwide RV dealer network.",
+      },
+    ],
+    relatedSlugs: [
+      "best-compact-4x4-class-c-rvs",
+      "winnebago-ekko-22a-vs-23b-price-payload-buying-guide",
+      "premier-camper-van-system-builders-vs-mass-market-rv-quality",
+      "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
+      "best-class-b-vans-for-winter",
+      "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+    ],
+    ledger: FACT_LEDGERS_BY_SLUG["aeonrv-ext"],
+    verifiedDate: "2026-12-23",
   },
   {
     slug: "tiffin-open-trail-25ao",

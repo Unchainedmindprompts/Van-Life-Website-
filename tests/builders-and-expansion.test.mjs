@@ -42,11 +42,11 @@ import {
 
 const ROOT = process.cwd();
 
-test("Remote Vans T-45 ($174,900), Oasis ($224,900), 5 Ford Transit AWD flagships, and 15 AWD Class C, Flatbed & 4x4 Super C/Expedition rigs expand verified pool cleanly to 34 models", () => {
-  assert.equal(vans.length, 34);
-  assert.equal(modelPages.length, 34);
-  assert.equal(COMPARE_PROFILES.length, 34);
-  assert.equal(VERIFIED_COUNT, 34);
+test("Remote Vans T-45 ($174,900), Oasis ($224,900), 5 Ford Transit AWD flagships, and 16 AWD Class C, Flatbed & 4x4 Super C/Expedition rigs expand verified pool cleanly to 35 models", () => {
+  assert.equal(vans.length, 35);
+  assert.equal(modelPages.length, 35);
+  assert.equal(COMPARE_PROFILES.length, 35);
+  assert.equal(VERIFIED_COUNT, 35);
 
   const t45 = vans.find((v) => v.id === "remote-vans-t45");
   const oasis = vans.find((v) => v.id === "remote-vans-oasis");
@@ -162,11 +162,11 @@ test("all 10 PNW & Idaho builder profiles carry verified specs, Yozzy links all 
     assert.equal(orgNodes[0]["@id"], ORGANIZATION_ID);
   }
 
-  // agent.json reflects 34 models and 10 builders
+  // agent.json reflects 35 models and 10 builders
   const agentJson = JSON.parse(
     fs.readFileSync(path.join(ROOT, "public/agent.json"), "utf8")
   );
-  assert.equal(agentJson.verified_models.length, 34);
+  assert.equal(agentJson.verified_models.length, 35);
   assert.equal(agentJson.verified_builders.length, 10);
 });
 
@@ -219,20 +219,21 @@ test("all 5 Ford Transit AWD dossiers wire presets, quiz constraints, and valid 
   );
 });
 
-test("all 15 AWD Class C, Flatbed, 4x4 Super C & Expedition Truck dossiers enforce 3-wing counts, hiatus exclusion, vehicleScope filtering, street-price intelligence, and presets", () => {
+test("all 16 AWD Class C, Flatbed, 4x4 Super C & Expedition Truck dossiers enforce 3-wing counts, hiatus exclusion, vehicleScope filtering, street-price intelligence, and presets", () => {
   const classBVans = vans.filter((v) => v.vehicleType === "class-b-van");
   const crossoverTrucks = vans.filter((v) => v.vehicleType === "crossover-truck");
   const awdClassCWing = vans.filter((v) => getVehicleWing(v) === "awd-class-c");
   const superCWing = vans.filter((v) => getVehicleWing(v) === "super-c-4x4");
   assert.equal(classBVans.length, 19, "expected 19 Class B vans");
-  assert.equal(crossoverTrucks.length, 15, "expected 15 4x4 Class C, Flatbed, Super C & expedition rigs");
-  assert.equal(awdClassCWing.length, 7, "expected 7 AWD Compact Class C crossovers");
+  assert.equal(crossoverTrucks.length, 16, "expected 16 4x4 Class C, Flatbed, Super C & expedition rigs");
+  assert.equal(awdClassCWing.length, 8, "expected 8 AWD Compact Class C crossovers");
   assert.equal(superCWing.length, 8, "expected 8 4x4 Super C, Flatbed & Expedition Trucks");
 
   const expectedCrossoverIds = [
     "winnebago-ekko-22a",
     "winnebago-ekko-23b",
     "aeonrv",
+    "aeonrv-ext",
     "tiffin-open-trail-25ao",
     "supertramp-paragon",
     "supertramp-megatron",
@@ -304,7 +305,7 @@ test("all 15 AWD Class C, Flatbed, 4x4 Super C & Expedition Truck dossiers enfor
   );
 
   const trucksOnly = rankVans(truckAnswers, "crossover-truck");
-  assert.equal(trucksOnly.length, 14, "expected 14 active crossover-truck rigs in quiz");
+  assert.equal(trucksOnly.length, 15, "expected 15 active crossover-truck rigs in quiz");
   assert.ok(
     trucksOnly.every((r) => r.van.vehicleType === "crossover-truck"),
     "crossover-truck scope must return only crossover-truck models"
@@ -329,8 +330,8 @@ test("all 15 AWD Class C, Flatbed, 4x4 Super C & Expedition Truck dossiers enfor
   );
 });
 
-test("all 22 static /compare/[matchup] dossiers and 33 model SERP titles / 5-line spec receipts generate verified, concise, duplicate-free output", () => {
-  assert.equal(COMPARE_MATCHUPS.length, 22);
+test("all 24 static /compare/[matchup] dossiers and 35 model SERP titles / 5-line spec receipts generate verified, concise, duplicate-free output", () => {
+  assert.equal(COMPARE_MATCHUPS.length, 24);
   const seenSlugs = new Set();
 
   for (const m of COMPARE_MATCHUPS) {
@@ -568,7 +569,7 @@ test("5-option chassis preference enforces Sprinter-only, No-Sprinter, Ford-only
     },
     "all"
   );
-  assert.equal(fordOnly.length, 14, "expected 5 Transit Class B + 4 Transit crossovers + 5 active F-350/F-550 trucks");
+  assert.equal(fordOnly.length, 15, "expected 5 Transit Class B + 5 Transit crossovers + 5 active F-350/F-550 trucks");
   assert.ok(
     fordOnly.every((r) => {
       const f = getChassisFamily(r.van);

@@ -20,7 +20,7 @@ import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 const PAGE_TITLE =
   "4x4 Class C & Super C RVs (2026–2027): Entegra, Winnebago EKKO, Jayco & Dynamax Compared | Starry Van";
 const PAGE_DESCRIPTION =
-  "Shop and compare 14 manufacturer-verified AWD Compact Class C crossovers and heavy-duty 4x4 Super C motorhomes & expedition trucks—including Entegra Condor & Accolade XT, Winnebago EKKO, Jayco Granite Ridge & Seneca XT, Dynamax Isata 5 4x4, AEONrv, and Storyteller GXV HILT.";
+  "Shop and compare 16 manufacturer-verified AWD Compact Class C crossovers and heavy-duty 4x4 Super C motorhomes & expedition trucks—including Entegra Condor & Accolade XT, Winnebago EKKO, Jayco Granite Ridge & Seneca XT, Dynamax Isata 5 4x4, AEONrv & AEONrv EXT, and Storyteller GXV HILT.";
 const HERO_ALT =
   "Lifted 4x4 Super C overland motorhome with molded cab-over cap, steel off-road bumper, and all-terrain tires parked on a Western backcountry canyon overlook at golden hour";
 

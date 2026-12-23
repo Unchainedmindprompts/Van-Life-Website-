@@ -20,6 +20,7 @@ import beyondFacts from "../../data/facts/coachmen-beyond.json" with { type: "js
 import ekko22aFacts from "../../data/facts/winnebago-ekko-22a.json" with { type: "json" };
 import ekko23bFacts from "../../data/facts/winnebago-ekko-23b.json" with { type: "json" };
 import aeonrvFacts from "../../data/facts/aeonrv.json" with { type: "json" };
+import aeonrvExtFacts from "../../data/facts/aeonrv-ext.json" with { type: "json" };
 import openTrail25aoFacts from "../../data/facts/tiffin-open-trail-25ao.json" with { type: "json" };
 import paragonFacts from "../../data/facts/supertramp-paragon.json" with { type: "json" };
 import megatronFacts from "../../data/facts/supertramp-megatron.json" with { type: "json" };
@@ -81,6 +82,7 @@ export const FACT_LEDGERS_BY_SLUG: Record<string, FactLedger> = {
   "winnebago-ekko-22a": ekko22aFacts as unknown as FactLedger,
   "winnebago-ekko-23b": ekko23bFacts as unknown as FactLedger,
   aeonrv: aeonrvFacts as unknown as FactLedger,
+  "aeonrv-ext": aeonrvExtFacts as unknown as FactLedger,
   "tiffin-open-trail-25ao": openTrail25aoFacts as unknown as FactLedger,
   "supertramp-paragon": paragonFacts as unknown as FactLedger,
   "supertramp-megatron": megatronFacts as unknown as FactLedger,

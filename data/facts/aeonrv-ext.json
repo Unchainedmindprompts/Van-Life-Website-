@@ -1,0 +1,250 @@
+{
+  "model": "aeonrv-ext",
+  "name": "AEONrv EXT",
+  "builder": "AEONrv",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-23",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Ford Transit AWD 1-Ton DRW Cutaway, 178\" wheelbase, R-15 Composite Cabin",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "AWD · 3.5L EcoBoost V6 twin-turbo gas (306 hp / 400 lb-ft per AEONrv datasheet), 10-speed SelectShift, 3.73 limited-slip, DRW",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 239500,
+      "unit": "USD",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23",
+      "note": "Factory-direct base price ($239,500 plus options and taxes) including 10.24 kWh Victron NG lithium and 1,200W solar standard; 4 to 8 week lead time."
+    },
+    {
+      "attribute": "towingCapacity",
+      "value": "4,500 lbs max towing (450 lbs tongue weight, 15,000 lbs GCWR) w/ integrated 7-pin harness & Class 3 rear receiver",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "suspension",
+      "value": "Standard Van Compass Stage 1 Topo 2.0 System 2\" lift kit w/ heavy-duty front coil springs, Falcon 2.1 custom-tuned rear monotube shocks & 1/4\" steel differential skid plate",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "tires",
+      "value": "Dual rear wheels w/ Toyo Open Country A/T III LT215/85R16 on Torque Wheels 16\" satin black aluminum rims",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "23' 6\"",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "7' 2\" (86\")",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "~10' 0\"",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 8\" (80\" H × 82\" W × 178\" L)",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 11000,
+      "unit": "lbs",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23",
+      "note": "11,000 lbs GVWR w/ 2,350 lbs OCCC before options, 4,500-lb towing (450-lb tongue) & 15,000 lbs GCWR."
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 31,
+      "unit": "gal",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23",
+      "note": "31 gal gasoline (~350-mile range at 65 mph) · 100% propane-free all-electric cabin."
+    },
+    {
+      "attribute": "sleeps",
+      "value": "3–4 (4 belted seats w/ LATCH)",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23",
+      "note": "North-south rear twins (78\" × 32\" & 76\" × 32\") w/ cuddle cushion or 82\" × 40\" east-west combine (optional $650 82\" × 74\" King conversion) + 36\" × 71\" dinette bed."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Private enclosed bath w/ inside/outside shower, flip-up sink & choice of Separett Tiny, 4.75-gal Thetford C223-CS cassette, or no toilet (owner-installed)",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 70,
+      "unit": "gal",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23",
+      "note": "70 gal internal fresh water w/ Clearsource dual-stage filtration & 8-gal Isotemp coolant/115V marine hot water."
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 35,
+      "unit": "gal",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23",
+      "note": "35 gal freeze-protected exterior gray tank w/ tank level sensor."
+    },
+    {
+      "attribute": "cassetteToiletGal",
+      "value": 4.75,
+      "unit": "gal",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "battery",
+      "value": "10.24 kWh (2 × 5.12 kWh 25.6V-200Ah Victron Energy NG) standard in-cabin within R-15 thermal envelope, upgradeable to 15.36 kWh (+$3,000)",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "batteryWarranty",
+      "value": "3-year lithium battery warranty on /ext; 10-year listed on /features/warranty",
+      "sourceUrl": "https://www.aeonrv.com/features/warranty",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "inverter",
+      "value": "3,000VA 24V DC / 70A 120V Victron Energy inverter/charger w/ Cerbo GX 5\" touchscreen",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "solar",
+      "value": "1,200W rigid rooftop solar w/ Victron 150/45 MPPT controller",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "alternatorCharging",
+      "value": "Up to 1,400W via dual Victron Orion XS 1400 DC-DC chargers off 250A Transit alternator",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "starlink",
+      "value": "Roof access wire port standard; optional flat-mount Starlink Mini prewire ($500)",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "9,000 BTU quiet (26–37 dB) mini-split A/C w/ heat pump rated down to -13°F",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "winter",
+      "value": "Thermal-transfer-free R-15 composite cabin (batteries & PEX-A plumbing inside heated thermal envelope), dual-pane acrylic windows, lockable insulated cab door, Espar Airtronic S3 B2L 2kW gas heater (to 13,000 ft), freeze-protected 35-gal gray tank, and 70+ cu. ft. heated bike garage",
+      "sourceUrl": "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      "sourceType": "manufacturer_brochure_pdf",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    },
+    {
+      "attribute": "warranty",
+      "value": "2-year / 24,000-mile AEONrv bumper-to-bumper + 10-year structural box integrity warranty (4–8 week factory lead time)",
+      "sourceUrl": "https://www.aeonrv.com/features/warranty",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-23"
+    }
+  ],
+  "conflicts": [
+    {
+      "attribute": "batteryWarranty",
+      "values": [
+        {
+          "value": "3-year",
+          "sourceUrl": "https://www.aeonrv.com/ext"
+        },
+        {
+          "value": "10-year",
+          "sourceUrl": "https://www.aeonrv.com/features/warranty"
+        }
+      ],
+      "note": "AEONrv's /ext page lists a 3-year lithium battery warranty while /features/warranty lists a 10-year battery warranty. Buyers should confirm the current Victron NG lithium warranty term in writing on their build order.",
+      "chosen": {
+        "value": "3-year (10-year on warranty page)",
+        "source": "aeonrv.com/ext & aeonrv.com/features/warranty"
+      }
+    }
+  ],
+  "notes": "Separate dual-rear-wheel extended AEONrv model built in Reno, NV on the 178\" wheelbase Ford Transit AWD 1-Ton DRW cutaway (23' 6\" L × 86\" W × ~10' 0\" H, 11,000 lbs GVWR, 2,350 lbs OCCC before options, 70 gal fresh / 35 gal freeze-protected gray water, 10.24 kWh 24V Victron NG lithium in-cabin within R-15 thermal envelope, 1,200W solar, 4 belted seats w/ LATCH, rear twins + dinette sleeping 3–4, 4,500-lb towing, 4–8 week lead time)."
+}

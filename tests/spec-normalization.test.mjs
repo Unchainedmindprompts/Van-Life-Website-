@@ -6,8 +6,8 @@ import { COMPARE_PROFILES } from "../src/lib/compare-data.ts";
 
 const ROOT = process.cwd();
 
-test("all 19 Class B COMPARE_PROFILES explicitly state tonnage and roof configuration in both van.chassis and specs.chassis.text (out of 34 total)", () => {
-  assert.equal(COMPARE_PROFILES.length, 34);
+test("all 19 Class B COMPARE_PROFILES explicitly state tonnage and roof configuration in both van.chassis and specs.chassis.text (out of 35 total)", () => {
+  assert.equal(COMPARE_PROFILES.length, 35);
   const classBProfiles = COMPARE_PROFILES.filter(
     (p) => p.van.vehicleType === "class-b-van"
   );
@@ -187,16 +187,17 @@ test("exteriorHeight is populated on all 15 OEM-published models and core platfo
   }
 });
 
-test("all 15 crossover-truck profiles populate published exteriorWidth/exteriorHeight and honor unpublished omissions on Supertramp", () => {
+test("all 16 crossover-truck profiles populate published exteriorWidth/exteriorHeight and honor unpublished omissions on Supertramp", () => {
   const crossoverProfiles = COMPARE_PROFILES.filter(
     (p) => p.van.vehicleType === "crossover-truck"
   );
-  assert.equal(crossoverProfiles.length, 15);
+  assert.equal(crossoverProfiles.length, 16);
 
   const publishedDimsIds = [
     "winnebago-ekko-22a",
     "winnebago-ekko-23b",
     "aeonrv",
+    "aeonrv-ext",
     "tiffin-open-trail-25ao",
     "rossmonster-baja",
     "storyteller-gxv-hilt",

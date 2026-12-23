@@ -132,8 +132,8 @@ export const article_winnebagoEkko22aVs23bPricePayloadBuyingGuide: PostContent =
     },
     {
       type: "h2",
-      heading: "4. Real 2026–2027 Street Prices & How EKKO Stacks Up Against All 5 Direct AWD Rivals",
-      text: "When the EKKO 22A launched during pandemic shortages, buyers paid near-MSRP stickers. In 2026–2027, Winnebago no longer owns the zero-slide AWD cutaway niche alone—five direct competitors from Jayco, AEONrv, Entegra Coach, and Tiffin now fight for the same buyer, and traditional RV dealer lots routinely discount Winnebago, Jayco, Entegra, and Tiffin window stickers by **`17% to 26%`** depending on options and model-year changeover.",
+      heading: "4. Real 2026–2027 Street Prices & How EKKO Stacks Up Against All 6 Direct AWD Rivals",
+      text: "When the EKKO 22A launched during pandemic shortages, buyers paid near-MSRP stickers. In 2026–2027, Winnebago no longer owns the zero-slide AWD cutaway niche alone—six direct cutaway models from Jayco, AEONrv (standard SRW and dually EXT), Entegra Coach, and Tiffin now compete for the same buyer, and traditional RV dealer lots routinely discount Winnebago, Jayco, Entegra, and Tiffin window stickers by **`17% to 26%`** depending on options and model-year changeover.",
     },
     {
       type: "table",
@@ -163,10 +163,17 @@ export const article_winnebagoEkko22aVs23bPricePayloadBuyingGuide: PostContent =
         ],
         [
           "[AEONrv](/models/aeonrv) (22' SRW)",
-          "Transit 350 SRW AWD · 84\" W",
+          "Transit AWD 1-Ton SRW · 84\" W",
           "$229,500+ (Factory Direct Net)",
           "0% fake-MSRP markup (net direct)",
-          "Single rear wheels, Van Compass 2\" lift, R-15 all-electric 24V shell, 59 gal fresh",
+          "Single rear wheels, 1,600 lb OCCC, Van Compass 2\" lift, R-15 24V shell, 59 gal fresh",
+        ],
+        [
+          "[AEONrv EXT](/models/aeonrv-ext) (23' 6\" DRW)",
+          "Transit AWD 1-Ton DRW · 86\" W",
+          "$239,500+ (Factory Direct Net)",
+          "0% fake-MSRP markup (net direct)",
+          "2,350 lb OCCC, 70 gal fresh / 35 gal gray, 10.24 kWh Victron NG + 1,200W solar, 4 seats",
         ],
         [
           "[Entegra Condor 22T](/models/entegra-condor-22t)",
@@ -200,7 +207,7 @@ export const article_winnebagoEkko22aVs23bPricePayloadBuyingGuide: PostContent =
     },
     {
       type: "p",
-      text: "Before putting down a deposit on either EKKO, open our dedicated head-to-head comparisons to check exact line-item trade-offs: [Winnebago EKKO 22A vs. EKKO 23B](/compare/winnebago-ekko-22a-vs-winnebago-ekko-23b), [Winnebago EKKO 23B vs. Winnebago Revel](/compare/winnebago-ekko-23b-vs-winnebago-revel), [Entegra Condor 22T vs. Winnebago EKKO 22A](/compare/entegra-condor-22t-vs-winnebago-ekko-22a), [Entegra Condor 23S vs. Winnebago EKKO 23B](/compare/entegra-condor-23s-vs-winnebago-ekko-23b), [Winnebago EKKO 23B vs. Tiffin Open Trail 25 AO](/compare/winnebago-ekko-23b-vs-tiffin-open-trail-25ao), and [Winnebago EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv)—or compare all 14 crossovers and 4x4 Super Cs inside our [4x4 Class C & Super C Showroom](/4x4-class-c-rvs).",
+      text: "Before putting down a deposit on either EKKO, open our dedicated head-to-head comparisons to check exact line-item trade-offs: [Winnebago EKKO 22A vs. EKKO 23B](/compare/winnebago-ekko-22a-vs-winnebago-ekko-23b), [Winnebago EKKO 23B vs. Winnebago Revel](/compare/winnebago-ekko-23b-vs-winnebago-revel), [Entegra Condor 22T vs. Winnebago EKKO 22A](/compare/entegra-condor-22t-vs-winnebago-ekko-22a), [Entegra Condor 23S vs. Winnebago EKKO 23B](/compare/entegra-condor-23s-vs-winnebago-ekko-23b), [Winnebago EKKO 23B vs. Tiffin Open Trail 25 AO](/compare/winnebago-ekko-23b-vs-tiffin-open-trail-25ao), [Winnebago EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv), [Winnebago EKKO 22A vs. AEONrv EXT](/compare/winnebago-ekko-22a-vs-aeonrv-ext), and [AEONrv vs. AEONrv EXT](/compare/aeonrv-vs-aeonrv-ext)—or compare all 16 crossovers and 4x4 Super Cs inside our [4x4 Class C & Super C Showroom](/4x4-class-c-rvs).",
     },
     {
       type: "faq-group",

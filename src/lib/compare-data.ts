@@ -80,12 +80,12 @@ export const COMPARE_PRESETS: ComparePreset[] = [
   },
   {
     id: "crossover-vs-van-benchmark",
-    label: "Crossover vs. Van: EKKO 22A ($215.6k) vs. AEONrv ($229.5k) vs. Revel ($261.8k)",
-    shortLabel: "EKKO 22A vs. AEONrv vs. Revel",
-    sub: "AWD Class C Crossovers vs. Class B Benchmark",
+    label: "Transit AWD Dually Showdown: EKKO 22A ($215.6k) vs. AEONrv EXT ($239.5k) vs. Condor 22T (~$246.4k)",
+    shortLabel: "EKKO 22A vs. AEONrv EXT vs. Condor 22T",
+    sub: "11,000-Lb Transit AWD Composite Crossovers",
     category: "crossover-truck",
     featured: true,
-    vans: ["winnebago-ekko-22a", "aeonrv", "winnebago-revel"],
+    vans: ["winnebago-ekko-22a", "aeonrv-ext", "entegra-condor-22t"],
   },
   {
     id: "sprinter-crossover-showdown",

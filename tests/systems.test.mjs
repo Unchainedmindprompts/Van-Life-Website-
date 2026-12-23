@@ -355,15 +355,20 @@ test("/systems/van-suspension renders 200 Markdown mirror and prerendered HTML p
   }
 });
 
-test("Payload & Wet-Weight Calculator verifies 34 models, 8.34 lbs/gal water math, published OCCC, and safe vs overweight plans", (t) => {
-  assert.equal(PAYLOAD_PROFILES.length, 34);
+test("Payload & Wet-Weight Calculator verifies 35 models, 8.34 lbs/gal water math, published OCCC, and safe vs overweight plans", (t) => {
+  assert.equal(PAYLOAD_PROFILES.length, 35);
   assert.equal(PAYLOAD_FAQS.length, 6);
   assert.ok(PAYLOAD_CITATIONS.length >= 5);
 
   const aeon = PAYLOAD_PROFILES.find((p) => p.id === "aeonrv");
   assert.ok(aeon);
-  assert.equal(aeon.publishedOcccLbs, 1550);
+  assert.equal(aeon.publishedOcccLbs, 1600);
   assert.equal(aeon.fullFreshWaterLbs, 492); // 59 * 8.34 = 492.06 -> 492
+
+  const aeonExt = PAYLOAD_PROFILES.find((p) => p.id === "aeonrv-ext");
+  assert.ok(aeonExt);
+  assert.equal(aeonExt.publishedOcccLbs, 2350);
+  assert.equal(aeonExt.fullFreshWaterLbs, 584); // 70 * 8.34 = 583.8 -> 584
 
   const hilt = PAYLOAD_PROFILES.find((p) => p.id === "storyteller-gxv-hilt");
   assert.ok(hilt);

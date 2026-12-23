@@ -99,16 +99,56 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
     shortLabel: "Winnebago EKKO 22A vs. AEONrv",
     eyebrow: "Ford Transit AWD Composite Crossover Showdown",
     verdictSummary:
-      "Both build zero-slide composite habitats onto the Ford Transit 3.5L EcoBoost AWD cutaway chassis, eliminating steel cargo-van thermal bridges. Winnebago's EKKO 22A starts $13,949 lower ($215,551+ vs. $229,500+) with dual-rear-wheel 11,000-lb GVWR stability and a pivoting-wall dry bath, while AEONrv builds an all-electric, propane-free R-15 vacuum-bonded shell on a single-rear-wheel lifted Transit AWD with 59 gallons of fresh water and published 1,450–1,650 lb payload.",
+      "Both build zero-slide composite habitats onto the Ford Transit 3.5L EcoBoost AWD cutaway chassis, eliminating steel cargo-van thermal bridges. Winnebago's EKKO 22A starts $13,949 lower ($215,551+ vs. $229,500+) with dual-rear-wheel 11,000-lb GVWR stability and a pivoting-wall dry bath, while AEONrv builds an all-electric, propane-free R-15 shell on a single-rear-wheel lifted Transit AWD with 59 gallons of fresh water, 800W solar, in-cabin 24V Victron NG lithium, and 1,600 lbs of published OCCC payload (4–8 week lead time).",
     chooseLeftWhen: [
       "You want Winnebago's pivoting-wall dry bath, twin-to-king rear beds, and nationwide dealer warranty network at a $13,949 lower base price.",
-      "You prefer dual-rear-wheel (DRW) highway crosswind stability and an 11,000-lb GVWR cutaway platform.",
+      "You prefer dual-rear-wheel (DRW) 11,000-lb GVWR stability (or compare the separate $239,500 DRW AEONrv EXT).",
       "You want propane heating autonomy alongside 320Ah of lithium.",
     ],
     chooseRightWhen: [
-      "You want a true single-rear-wheel (SRW) off-road footprint with lifted suspension, 59 gallons of fresh water (+9 gal), and R-15 closed-cell composite walls.",
-      "You want a 100% propane-free 24V electrical architecture (5.12 kWh base, expandable to 15.4 kWh) and transparent manufacturer-published payload (1,450–1,650 lbs).",
-      "You want a shorter 22-foot overall length for backcountry switchbacks.",
+      "You want a nimble 22' 0\" × 84\" single-rear-wheel (SRW) off-road footprint with standard Van Compass 2\" lift, 59 gallons of fresh water (+9 gal), and wood-free R-15 composite walls.",
+      "You want a 100% propane-free 24V Victron NG electrical system inside the heated R-15 cabin envelope (5.12–15.36 kWh, 800W solar) and transparent 1,600 lb OCCC payload before options.",
+      "You want transparent factory-direct pricing with a 4 to 8 week lead time.",
+    ],
+  },
+  {
+    slug: "winnebago-ekko-22a-vs-aeonrv-ext",
+    leftId: "winnebago-ekko-22a",
+    rightId: "aeonrv-ext",
+    category: "crossover-truck",
+    shortLabel: "Winnebago EKKO 22A vs. AEONrv EXT",
+    eyebrow: "11,000-Lb Ford Transit AWD Dually Rivalry",
+    verdictSummary:
+      "An apples-to-apples showdown on the 11,000-lb GVWR dual-rear-wheel Ford Transit 3.5L EcoBoost AWD cutaway: both sleep 3–4 with rear twin-to-king beds, 4 belted travel seats, and heated rear bike garages. Winnebago's EKKO 22A ($215,551+ base MSRP) features a pivoting-wall dry bath and nationwide RV dealers, while the factory-direct AEONrv EXT ($239,500, 4–8 week lead time) delivers 2,350 lbs OCCC before options, 70 gallons of fresh water (+20 gal), 10.24 kWh in-cabin 24V Victron NG lithium (+2.5× base kWh), 1,200W solar, a 2\" Van Compass lift, and wood-free R-15 composite walls.",
+    chooseLeftWhen: [
+      "You want Winnebago's pivoting-wall dry bath that keeps the cassette toilet and sink completely dry while showering.",
+      "You prioritize walk-in RV dealership warranty coverage across all 50 states and dealer lot MSRP negotiations.",
+      "You want a 51-gallon heated gray tank (vs. 35 gal freeze-protected gray on the AEONrv EXT) and dual 20-lb propane tanks.",
+    ],
+    chooseRightWhen: [
+      "You want 2,350 lbs of published OCCC payload, 70 gallons of internal fresh water (+20 gal), and 100% wood-free R-15 composite construction.",
+      "You want 10.24 kWh of 24V Victron NG lithium (inside the heated R-15 cabin envelope) + 1,200W solar + quiet 26–37 dB mini-split A/C included standard at $239,500.",
+      "You want a standard 2\" Van Compass lift, ~10' 0\" roof height (6\" lower than EKKO 22A), choice of Separett Tiny or cassette toilet, and a 4–8 week factory lead time.",
+    ],
+  },
+  {
+    slug: "aeonrv-vs-aeonrv-ext",
+    leftId: "aeonrv",
+    rightId: "aeonrv-ext",
+    category: "crossover-truck",
+    shortLabel: "AEONrv vs. AEONrv EXT",
+    eyebrow: "22' SRW ($229.5k) vs. 23' 6\" DRW ($239.5k)",
+    verdictSummary:
+      "AEONrv builds two distinct wood-free R-15 composite Ford Transit AWD models in Reno, Nevada (both 4–8 week lead time). The 22' 0\" × 84\" AEONrv ($229,500) rides a 156\" single-rear-wheel cutaway (9,950 lbs GVWR, 1,600 lbs OCCC, 59 gal fresh, 5.12 kWh Victron NG, 800W solar, private queen sleeping 2–3). For $10,000 more, the separate 23' 6\" × 86\" AEONrv EXT ($239,500) steps up to the 178\" dual-rear-wheel cutaway (11,000 lbs GVWR, 2,350 lbs OCCC, 70 gal fresh, 10.24 kWh Victron NG & 1,200W solar standard, 4 belted seats w/ LATCH, and rear twins/king sleeping 3–4).",
+    chooseLeftWhen: [
+      "You want single-rear-wheel (SRW) backcountry trail tracking (BFG KO3 tires + Van Compass Stage 3 lift), a 18-inch shorter 22' 0\" length, and trimmer 84\" width.",
+      "You travel solo or as a couple preferring a dedicated 60\" × 80\" queen mattress with 6\" cool-gel foam.",
+      "1,600 lbs OCCC, 59 gallons of water, and 3,500 lbs towing cover your load and you want to save $10,000.",
+    ],
+    chooseRightWhen: [
+      "You want +750 lbs more OCCC payload (2,350 lbs before options), +11 gal more fresh water (70 gal), +10 gal gray (35 gal), and 4,500-lb towing on dual rear wheels.",
+      "You want double the standard Victron NG lithium (10.24 kWh — a $3,000 option on SRW) plus 1,200W solar and Torque aluminum dually wheels included in the $10,000 step-up.",
+      "You need 4 belted travel seats (w/ child LATCH) and flexible north-south twin beds (with optional $650 82\" × 74\" King conversion).",
     ],
   },
   {

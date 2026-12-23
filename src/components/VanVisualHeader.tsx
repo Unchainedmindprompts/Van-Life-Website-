@@ -230,9 +230,15 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
   },
   aeonrv: {
     roofLabel: "~10' 0\" H · 84\" W · R-15",
-    chassisCallout: "Transit 350 AWD SRW · R-15 Composite Cabin",
+    chassisCallout: "Transit AWD 1-Ton SRW · R-15 Composite Cabin",
     caption:
-      "Scale elevation · AEONrv Ford Transit 350 AWD SRW Composite Crossover w/ Van Compass 2\" Lift (22' 0\" L × 84\" W)",
+      "Scale elevation · AEONrv Ford Transit AWD 1-Ton SRW Composite Crossover w/ Van Compass 2\" Lift (22' 0\" L × 84\" W)",
+  },
+  "aeonrv-ext": {
+    roofLabel: "~10' 0\" H · 86\" W · R-15",
+    chassisCallout: "Transit AWD 1-Ton DRW · 70 Gal · 10.24 kWh",
+    caption:
+      "Scale elevation · AEONrv EXT Ford Transit AWD 1-Ton DRW Composite Crossover w/ 2\" Lift, 70 Gal Water & 1,200W Solar (23' 6\" L × 86\" W)",
   },
   "tiffin-open-trail-25ao": {
     roofLabel: "11' 2\" H · 84\" W",

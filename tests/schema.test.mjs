@@ -266,10 +266,10 @@ test("every built HTML @type Product node carries absolute https:// image, descr
     inspect(graph);
   }
 
-  // 34 /models/* + 44 across 22 /compare/* + 6 power kits + 6 suspension kits = 90 Product nodes
+  // 35 /models/* + 48 across 24 /compare/* + 6 power kits + 6 suspension kits = 95 Product nodes
   assert.equal(
     productCount,
-    90,
-    `expected 90 validated Product nodes across built HTML, found ${productCount}`
+    95,
+    `expected 95 validated Product nodes across built HTML, found ${productCount}`
   );
 });

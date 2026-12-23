@@ -121,7 +121,7 @@ export const posts: BlogPost[] = [
     category: "Systems & Gear",
     readTime: "12 min",
     date: "2026-12-21",
-    updated: "2026-12-21",
+    updated: "2026-12-23",
     featured: true,
     image: {
       src: "/images/blog-covers/camper-van-weight-distribution-gvwr-cat-scale-chart.png",
@@ -154,6 +154,7 @@ export const posts: BlogPost[] = [
       "model:remote-vans-oasis",
       "model:remote-vans-aegis",
       "model:aeonrv",
+      "model:aeonrv-ext",
       "model:grech-terreno",
       "model:airstream-interstate-24glx",
       "model:winnebago-ekko-22a",
@@ -181,8 +182,8 @@ export const posts: BlogPost[] = [
         url: "https://agileoffroad.com/",
       },
       {
-        name: "AEONrv — Published Curb Weight, 1,500–2,350 lb Payload & R-15 Composite Construction Specifications",
-        url: "https://www.aeonrv.com/",
+        name: "AEONrv — Official 2026 Data Sheets (12/16/2026): 1,600 lb SRW & 2,350 lb EXT Published OCCC & R-15 Composite Construction",
+        url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dd391ad0ee3bdd280b05_2026%20AEONrv%20Data%20Sheet%20-%2012-16-26.pdf",
       },
     ],
     schema: {
@@ -495,7 +496,7 @@ export const posts: BlogPost[] = [
     category: "Van Comparison",
     readTime: "13 min",
     date: "2026-12-19",
-    updated: "2026-12-19",
+    updated: "2026-12-23",
     featured: true,
     image: {
       src: "/images/blog-covers/editorial-mountain-pass-camp-banner.jpg",
@@ -519,6 +520,7 @@ export const posts: BlogPost[] = [
       "model:winnebago-revel",
       "model:jayco-granite-ridge-22t",
       "model:aeonrv",
+      "model:aeonrv-ext",
       "model:entegra-condor-22t",
       "model:entegra-condor-23s",
       "model:tiffin-open-trail-25ao",
@@ -550,7 +552,7 @@ export const posts: BlogPost[] = [
       headline:
         "Winnebago EKKO 22A vs. EKKO 23B (2026–2027): Real Street Prices, Payload, Transit Gas vs. Sprinter Diesel & Rivals",
       description:
-        "Engineering and street-price comparison of the 2026 Winnebago EKKO 22A ($215,551+ Ford Transit 350HD AWD) vs. Winnebago EKKO 23B ($250,014+ Sprinter 3500 AWD): 417-lb fresh-water OCCC payload math inside 11,000 vs. 11,030 lbs GVWR, 65.3 vs. 54.6 cu. ft. heated garages, 4-mode lounge, generator-delete 640Ah/630Ah Lithionics upgrades, 17%–25% dealer discount bands, and all 5 direct zero-slide AWD cutaway rivals.",
+        "Engineering and street-price comparison of the 2026 Winnebago EKKO 22A ($215,551+ Ford Transit 350HD AWD) vs. Winnebago EKKO 23B ($250,014+ Sprinter 3500 AWD): 417-lb fresh-water OCCC payload math inside 11,000 vs. 11,030 lbs GVWR, 65.3 vs. 54.6 cu. ft. heated garages, 4-mode lounge, generator-delete 640Ah/630Ah Lithionics upgrades, 17%–25% dealer discount bands, and all 6 direct zero-slide AWD cutaway rivals.",
       keywords: [
         "Winnebago EKKO 22A vs 23B",
         "Winnebago Echo 22A vs 23B",
@@ -817,21 +819,21 @@ export const posts: BlogPost[] = [
       "Best Compact 4x4 & AWD Class C Motorhomes & Expedition Trucks (No Slide-Outs, 2026–2027)",
     seoTitle: "Best Compact 4x4 & AWD Class C RVs (No Slides, 2026)",
     seoDescription:
-      "11 verified zero-slide 4x4 & AWD Class C crossovers and expedition trucks ($199k–$505k): EKKO, Condor, Granite Ridge, AEONrv, Open Trail, Paragon, Baja & HILT.",
+      "12 verified zero-slide 4x4 & AWD Class C crossovers and expedition trucks ($199k–$505k): EKKO, Condor, Granite Ridge, AEONrv & EXT, Open Trail, Paragon, Baja & HILT.",
     excerpt:
-      "A zero-slide 4x4 Class C crossover exists to break three hard physical limits of a 79-inch-wide steel Class B van—18-to-37-gallon water tanks, single-room wet baths, and stamped-steel thermal bridges—without adding leaky campground slide-outs. Across all 11 verified zero-slide models in our 33-model ledger, seven ride 9,950-to-11,030-lb AWD cutaway van chassis ($215,551 to ~$284,850) and four ride two-speed 4x4 heavy-duty pickup frames ($199,000 to $505,222, including one currently on production hiatus).",
+      "A zero-slide 4x4 Class C crossover exists to break three hard physical limits of a 79-inch-wide steel Class B van—18-to-37-gallon water tanks, single-room wet baths, and stamped-steel thermal bridges—without adding leaky campground slide-outs. Across all 12 verified zero-slide models in our 35-model ledger, eight ride 9,950-to-11,030-lb AWD cutaway van chassis ($215,551 to ~$284,850) and four ride two-speed 4x4 heavy-duty pickup frames ($199,000 to $505,222, including one currently on production hiatus).",
     category: "Buying Guide",
     readTime: "15 min",
     date: "2026-12-09",
-    updated: "2026-12-19",
+    updated: "2026-12-23",
     featured: true,
     image: {
       src: "/images/blog-covers/best-compact-4x4-class-c-chart.png",
       width: 1600,
       height: 900,
-      alt: "Engineering comparison chart of zero-slide 4x4 and AWD Class C crossovers and bed-delete expedition trucks comparing AWD cutaways (Winnebago EKKO 22A, Jayco Granite Ridge 22T, AEONrv, Entegra Condor 22T, Winnebago EKKO 23B, Tiffin Open Trail 25 AO, Entegra Condor 23S) against 2-speed 4x4 truck frames (Supertramp Paragon, Rossmönster Baja Trail, Supertramp Megatron, Storyteller GXV HILT)",
+      alt: "Engineering comparison chart of zero-slide 4x4 and AWD Class C crossovers and bed-delete expedition trucks comparing AWD cutaways (Winnebago EKKO 22A, Jayco Granite Ridge 22T, AEONrv, AEONrv EXT, Entegra Condor 22T, Winnebago EKKO 23B, Tiffin Open Trail 25 AO, Entegra Condor 23S) against 2-speed 4x4 truck frames (Supertramp Paragon, Rossmönster Baja Trail, Supertramp Megatron, Storyteller GXV HILT)",
       caption:
-        "Zero-slide composite adventure rigs split cleanly between 7 AWD cutaway van chassis (no 4-Low transfer case, $215.6k–~$284.9k) and 4 true 2-speed 4x4 heavy-duty truck frames ($199k–$505.2k).",
+        "Zero-slide composite adventure rigs split cleanly between 8 AWD cutaway van chassis (no 4-Low transfer case, $215.6k–~$284.9k) and 4 true 2-speed 4x4 heavy-duty truck frames ($199k–$505.2k).",
     },
     about: [
       "class-b",
@@ -844,6 +846,7 @@ export const posts: BlogPost[] = [
       "model:winnebago-ekko-22a",
       "model:jayco-granite-ridge-22t",
       "model:aeonrv",
+      "model:aeonrv-ext",
       "model:entegra-condor-22t",
       "model:winnebago-ekko-23b",
       "model:tiffin-open-trail-25ao",
@@ -873,8 +876,12 @@ export const posts: BlogPost[] = [
         url: "https://www.jayco.com/rvs/class-c-motorhomes/2026-granite-ridge/",
       },
       {
-        name: "AEONrv — Official 2026 All-Electric R-15 Composite AWD Specifications & Published Payload",
-        url: "https://www.aeonrv.com/",
+        name: "AEONrv — Official 2026 AEONrv Data Sheet (Updated 12/16/2026 · 1,600 lb OCCC, 59 Gal Water & 24V Victron NG)",
+        url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dd391ad0ee3bdd280b05_2026%20AEONrv%20Data%20Sheet%20-%2012-16-26.pdf",
+      },
+      {
+        name: "AEONrv — Official 2026 AEONrv EXT Data Sheet (Updated 12/16/2026 · 2,350 lb OCCC, 70 Gal Water & 10.24 kWh / 1,200W Solar)",
+        url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
       },
       {
         name: "Entegra Coach — Condor 22T (Transit 350HD AWD) & Condor 23S (Sprinter 3500 AWD) Official Specifications",
@@ -902,7 +909,7 @@ export const posts: BlogPost[] = [
       headline:
         "Best Compact 4x4 & AWD Class C Motorhomes & Expedition Trucks (No Slide-Outs, 2026–2027)",
       description:
-        "Primary-source engineering comparison of all 11 verified zero-slide 4x4 and AWD Class C adventure crossovers and expedition trucks across our 33-model ledger: Winnebago EKKO 22A ($215,551+), Jayco Granite Ridge 22T ($226,493+), AEONrv ($229,500+), Entegra Coach Condor 22T (~$246,443+), Winnebago EKKO 23B ($250,014+), Tiffin Open Trail 25 AO (~$260,379+), Entegra Coach Condor 23S (~$284,850+), Supertramp Paragon ($199,000+), Rossmönster Baja Trail ($384,979+), Supertramp Megatron ($495,975+, hiatus), and Storyteller GXV HILT ($505,222)—with normalized lithium kWh, 40–120 gal water weight, body width, and 12-ft vs. 14-ft shop door rules.",
+        "Primary-source engineering comparison of all 12 verified zero-slide 4x4 and AWD Class C adventure crossovers and expedition trucks across our 35-model ledger: Winnebago EKKO 22A ($215,551+), Jayco Granite Ridge 22T ($226,493+), AEONrv ($229,500+), AEONrv EXT ($239,500+), Entegra Coach Condor 22T (~$246,443+), Winnebago EKKO 23B ($250,014+), Tiffin Open Trail 25 AO (~$260,379+), Entegra Coach Condor 23S (~$284,850+), Supertramp Paragon ($199,000+), Rossmönster Baja Trail ($384,979+), Supertramp Megatron ($495,975+, hiatus), and Storyteller GXV HILT ($505,222)—with normalized lithium kWh, 40–120 gal water weight, body width, and 12-ft vs. 14-ft shop door rules.",
       keywords: [
         "best 4x4 Class C RV",
         "compact AWD Class C motorhome no slides",

@@ -164,19 +164,24 @@ export const BRAND_HUBS: BrandHubProfile[] = [
     headquarters: "Reno, Nevada",
     channelType: "Factory-Direct System Builder",
     rviaStatus: "RVIA Certified (NFPA 1192)",
-    priceBandHeadline: "$229,500+ Factory-Direct Transparent Pricing",
-    chassisPlatforms: "Ford Transit 350HD AWD Twin-Turbo EcoBoost Cutaway",
+    priceBandHeadline: "$229,500 (AEONrv) – $239,500 (AEONrv EXT) Factory Direct",
+    chassisPlatforms: "Ford Transit AWD 1-Ton SRW (156\" WB) & DRW (178\" WB) Cutaways",
     overview:
-      "Built in Reno, Nevada, AEONrv pairs a Ford Transit 350HD AWD twin-turbo V6 cutaway chassis with a wood-free R-15 vacuum-bonded composite cabin, marine-grade electrical architecture, up to 13.2 kWh of heated 24V lithium, and true sub-zero four-season plumbing.",
+      "Built in Reno, Nevada, AEONrv builds two distinct all-electric, wood-free R-15 composite AWD Ford Transit crossovers: the 22' 0\" single-rear-wheel AEONrv ($229,500 · 9,950 lbs GVWR · 1,600 lbs OCCC · 59 gal fresh · 5.12 kWh Victron NG / 800W solar) and the 23' 6\" dual-rear-wheel AEONrv EXT ($239,500 · 11,000 lbs GVWR · 2,350 lbs OCCC · 70 gal fresh · 10.24 kWh Victron NG / 1,200W solar · 4 belted seats), both upgradeable to 15.36 kWh inside the heated R-15 cabin envelope with a 4–8 week lead time.",
     buyingPosture:
-      "AEONrv sells 100% factory-direct with transparent online configurator pricing—eliminating regional RV dealership markups while out-insulating mass-market cutaway crossovers like the Winnebago EKKO and Entegra Condor.",
-    verifiedDate: "2026-12-22",
+      "AEONrv sells 100% factory-direct with transparent online configurator pricing and a 4 to 8 week build lead time—eliminating regional RV dealership markups while out-insulating and out-carrying mass-market cutaway crossovers like the Winnebago EKKO and Entegra Condor.",
+    verifiedDate: "2026-12-23",
     websiteUrl: "https://www.aeonrv.com",
     faqs: [
       {
+        question: "What is the difference between the AEONrv and AEONrv EXT?",
+        answer:
+          "They are two separate models: the $229,500 AEONrv rides a 156\" single-rear-wheel Transit AWD (22' 0\" × 84\", 9,950 lbs GVWR, 1,600 lbs OCCC, 59 gal fresh, 5.12 kWh lithium, 800W solar, queen bed sleeping 2–3), while the $239,500 AEONrv EXT rides a 178\" dual-rear-wheel Transit AWD (23' 6\" × 86\", 11,000 lbs GVWR, 2,350 lbs OCCC, 70 gal fresh, 10.24 kWh lithium & 1,200W solar standard, 4 belted seats, and rear twins/king sleeping 3–4).",
+      },
+      {
         question: "How does AEONrv compare to the Winnebago EKKO 22A?",
         answer:
-          "Both ride on the Ford Transit 350HD AWD cutaway, but AEONrv uses a 100% wood-free R-15 structural composite box, factory-upgraded suspension, and factory-direct pricing starting at $229,500 versus Winnebago's dealer-distributed laminated construction.",
+          "Both use the Ford Transit AWD EcoBoost cutaway, but AEONrv builds a 100% wood-free, propane-free R-15 structural composite box with standard 2-inch Van Compass lift, in-cabin 24V Victron NG lithium (5.12 kWh on AEONrv; 10.24 kWh + 1,200W solar + 70 gal water + 2,350 lbs OCCC on the $239,500 AEONrv EXT), and factory-direct pricing with a 4–8 week lead time.",
       },
       {
         question: "Does AEONrv carry an RVIA seal?",
