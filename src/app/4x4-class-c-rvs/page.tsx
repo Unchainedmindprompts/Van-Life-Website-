@@ -159,7 +159,7 @@ export default function FourByFourClassCShowroomPage() {
 
       <PageHeroBanner
         breadcrumbLabel="4x4 Class C & Super C"
-        eyebrow={`01 // ${allFourByFourRigs.length} Manufacturer-Verified AWD & 4x4 Dossiers`}
+        eyebrow={`01 // ${allFourByFourRigs.length} Manufacturer-Verified AWD & 4x4 Spec Sheets`}
         title="4x4 Class C & Super C Showroom."
         subtitle={`Compare ${awdClassCRigs.length} nimble AWD Compact Class C crossovers (Entegra Condor, Winnebago EKKO, Jayco Granite Ridge, AEONrv, Tiffin Open Trail) alongside ${superCRigs.length} heavy-duty 2-speed 4x4 Super Cs & Expedition Trucks (Entegra Accolade XT, Jayco Seneca XT, Dynamax Isata 5, Storyteller GXV HILT, Rossmönster, Supertramp).`}
         imageSrc="/images/heroes/class-c-4x4-super-c-canyon-hero.jpg"
@@ -385,7 +385,7 @@ export default function FourByFourClassCShowroomPage() {
             <div className="inline-flex items-center gap-3 mb-2">
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
               <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-                05 // Verified Head-to-Head Dossiers
+                05 // Verified Head-to-Head Comparisons
               </span>
             </div>
             <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-ink mb-6">

@@ -586,7 +586,7 @@ export default function PayloadCalculator() {
                 href={`/models/${activeProfile.id}`}
                 className="px-4 py-2.5 rounded-lg bg-signal hover:bg-signal-hover text-white font-display text-xs font-bold uppercase tracking-wider transition-colors"
               >
-                {activeProfile.name} Dossier &rarr;
+                {activeProfile.name} Specs &rarr;
               </Link>
               <Link
                 href="/systems/van-suspension"

@@ -311,7 +311,7 @@ export default function MarketDirectory({
                   { id: "all", label: `All (${counts.total})` },
                   {
                     id: "verified",
-                    label: `Full Dossier (${verifiedIds.length})`,
+                    label: `Full Specs (${verifiedIds.length})`,
                   },
                   { id: "awd", label: "AWD / 4x4 Verified" },
                   { id: "factory", label: "Factory" },
@@ -374,7 +374,7 @@ export default function MarketDirectory({
 
             <label className="flex items-center gap-2 text-xs font-mono text-champagne">
               <span className="uppercase tracking-wider text-[10px]">
-                Sort Dossiers:
+                Sort Verified:
               </span>
               <select
                 value={sortMode}
@@ -483,7 +483,7 @@ export default function MarketDirectory({
                           href={`/models/${v.id}`}
                           className="font-mono text-xs font-bold text-signal-ink hover:text-ink underline"
                         >
-                          Dossier &rarr;
+                          Specs &rarr;
                         </Link>
                       </div>
                     </div>

@@ -104,7 +104,7 @@ export const article_bestCamperVansForRemoteWorkStarlinkLithiumDesks: PostConten
     {
       type: "h2",
       heading: "3. Top 6 Verified Camper Vans & AWD Crossovers for Remote Work (2026–2027)",
-      text: "Every specification in Table 2 is audited 1:1 from our `data/facts/` manufacturer ledgers across our 33 verified dossiers—spanning sub-$200,000 direct-priced Sprinter 144s, Ford Transit 350HD AWD gas coaches, and two-zone Sprinter 3500 builds.",
+      text: "Every specification in Table 2 is audited 1:1 from our `data/facts/` manufacturer ledgers across our 33 verified models—spanning sub-$200,000 direct-priced Sprinter 144s, Ford Transit 350HD AWD gas coaches, and two-zone Sprinter 3500 builds.",
     },
     {
       type: "table",

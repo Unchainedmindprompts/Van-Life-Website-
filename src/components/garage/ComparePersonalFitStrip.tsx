@@ -302,7 +302,7 @@ export default function ComparePersonalFitStrip({
                     href={`/models/${id}`}
                     className="font-mono text-[11px] text-champagne hover:text-chalk underline"
                   >
-                    Full Dossier &rarr;
+                    Full Specs &rarr;
                   </Link>
                 </div>
               </div>

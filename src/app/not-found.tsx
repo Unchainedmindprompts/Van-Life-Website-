@@ -20,7 +20,7 @@ export default function NotFound() {
           <p className="text-chalk/80 text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
             We couldn&apos;t find the page you requested on {BUSINESS.name}. Jump
             straight into our {vans.length} manufacturer-verified Class B &amp; 4x4
-            rig dossiers, run side-by-side comparisons, or browse our machine-readable
+            spec sheets, run side-by-side comparisons, or browse our machine-readable
             indexes below.
           </p>
 

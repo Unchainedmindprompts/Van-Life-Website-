@@ -206,14 +206,14 @@ export default function CompareRequest() {
                       href={`/models/${a.id}`}
                       className="text-champagne underline"
                     >
-                      read the {a.brand} {a.name} dossier here
+                      view the {a.brand} {a.name} specs here
                     </Link>
                   ) : b.verified ? (
                     <Link
                       href={`/models/${b.id}`}
                       className="text-champagne underline"
                     >
-                      read the {b.brand} {b.name} dossier here
+                      view the {b.brand} {b.name} specs here
                     </Link>
                   ) : null}
                   ). Enter your email to put{" "}

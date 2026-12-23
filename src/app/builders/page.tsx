@@ -88,7 +88,7 @@ export default function BuildersHubPage() {
 
       <PageHeroBanner
         breadcrumbLabel="PNW Builders & Outfitters"
-        eyebrow="01 // Idaho · Washington · Oregon Atelier Directory"
+        eyebrow="01 // Idaho · Washington · Oregon Builder Directory"
         title="Custom Van & Overland Builders—Audited Side By Side."
         subtitle={
           <p>

@@ -200,7 +200,7 @@ export default async function ListingDetailPage({
                 </span>
               </div>
               <h2 className="font-display font-extrabold uppercase text-3xl text-ink mb-2">
-                30-Point Verified Build Sheet Dossier
+                30-Point Verified Build Sheet
               </h2>
               <p className="text-sm text-ink-muted mb-6">
                 Standardized across all six engineering systems buyers ask about
@@ -311,7 +311,7 @@ export default async function ListingDetailPage({
                       href={ledgerRef.modelUrl}
                       className="px-5 py-2.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-white/20 text-chalk rounded-sm transition-colors"
                     >
-                      Read Full {ledgerRef.van.name} Dossier
+                      View Full {ledgerRef.van.name} Specs
                     </Link>
                   </div>
                 </div>

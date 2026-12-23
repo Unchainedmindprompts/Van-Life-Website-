@@ -2,7 +2,7 @@ import type { PostContent } from "../post-types";
 
 export const article_promasterVsSprinterVsTransitClassB: PostContent = {
   "slug": "promaster-vs-sprinter-vs-transit-class-b",
-  "intro": "Pick a chassis first and the Class B market sorts itself into three distinct short lists. Across the nineteen factory models in our verified ledger, nine sit on the Mercedes-Benz Sprinter, five sit on the Ford Transit AWD, and five sit on the Ram ProMaster. Every verified Sprinter is diesel. Every verified Transit is an all-wheel-drive 3.5L EcoBoost V6 gasoline van. Every verified ProMaster is a front-wheel-drive 3.6L Pentastar V6 gasoline van on a 159-inch wheelbase. This guide is our canonical chassis breakdown and model finder: it pairs cargo-shell interior dimensions, drivetrain physics, and service-network realities with exact model-by-model placement across all nineteen verified dossiers.",
+  "intro": "Pick a chassis first and the Class B market sorts itself into three distinct short lists. Across the nineteen factory models in our verified ledger, nine sit on the Mercedes-Benz Sprinter, five sit on the Ford Transit AWD, and five sit on the Ram ProMaster. Every verified Sprinter is diesel. Every verified Transit is an all-wheel-drive 3.5L EcoBoost V6 gasoline van. Every verified ProMaster is a front-wheel-drive 3.6L Pentastar V6 gasoline van on a 159-inch wheelbase. This guide is our canonical chassis breakdown and model finder: it pairs cargo-shell interior dimensions, drivetrain physics, and service-network realities with exact model-by-model placement across all nineteen verified spec sheets.",
   "relatedSlugs": [
     "best-sprinter-awd-camper-vans",
     "best-transit-based-class-b-vans",
@@ -151,7 +151,7 @@ export const article_promasterVsSprinterVsTransitClassB: PostContent = {
     {
       "type": "h2",
       "heading": "Transit: five verified AWD models, plus listed & custom options",
-      "text": "All five flagship factory Ford Transit AWD Class B vans now live inside our 19-model verified ledger with full specification dossiers and direct placement in our [comparison workbench](/compare?vans=grand-design-lineage-vt,pleasure-way-ontour-22,coachmen-beyond). Every one pairs Ford's 3.5L EcoBoost V6 twin-turbo gasoline engine (310 hp / 400 lb-ft) and 10-speed SelectShift automatic with Intelligent AWD—delivering snow and gravel traction without diesel DEF/DPF emissions hardware, though without a two-speed low-range transfer case."
+      "text": "All five flagship factory Ford Transit AWD Class B vans now live inside our 19-model verified ledger with full specification sheets and direct placement in our [comparison workbench](/compare?vans=grand-design-lineage-vt,pleasure-way-ontour-22,coachmen-beyond). Every one pairs Ford's 3.5L EcoBoost V6 twin-turbo gasoline engine (310 hp / 400 lb-ft) and 10-speed SelectShift automatic with Intelligent AWD—delivering snow and gravel traction without diesel DEF/DPF emissions hardware, though without a two-speed low-range transfer case."
     },
     {
       "type": "ul",
@@ -207,7 +207,7 @@ export const article_promasterVsSprinterVsTransitClassB: PostContent = {
     {
       "type": "h2",
       "heading": "Start with the chassis, then work your short list",
-      "text": "Nine Sprinters, five Ford Transit AWDs, and five Ram ProMasters: that 19-model verified map tells you exactly which short list to work once you pick your chassis. Open any dossier linked above, compare models across all three platforms in the [comparison workbench](/compare?vans=winnebago-revel,grand-design-lineage-vt,winnebago-travato), take the [match quiz](/find-my-van) to score all 19 verified vans against sleeping, bathroom, and winter constraints, and browse the [full 113-model market index](/market) for wider listed models."
+      "text": "Nine Sprinters, five Ford Transit AWDs, and five Ram ProMasters: that 19-model verified map tells you exactly which short list to work once you pick your chassis. Open any model spec sheet linked above, compare models across all three platforms in the [comparison workbench](/compare?vans=winnebago-revel,grand-design-lineage-vt,winnebago-travato), take the [match quiz](/find-my-van) to score all 19 verified vans against sleeping, bathroom, and winter constraints, and browse the [full 113-model market index](/market) for wider listed models."
     },
     {
       "type": "faq-group",

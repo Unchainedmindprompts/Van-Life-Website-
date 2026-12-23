@@ -402,7 +402,7 @@ export default async function CompareMatchupPage({
                           href={`/models/${profile.van.id}`}
                           className="font-display font-bold uppercase tracking-[0.15em] text-champagne hover:text-chalk"
                         >
-                          Full {profile.van.name} Dossier &rarr;
+                          Full {profile.van.name} Specs &rarr;
                         </Link>
                         <SaveToGarageButton
                           modelId={profile.van.id}
@@ -692,7 +692,7 @@ export default async function CompareMatchupPage({
 
           <div>
             <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink mb-4">
-              More Verified Head-to-Head Dossiers
+              More Verified Head-to-Head Comparisons
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               {siblingMatchups.map((m) => (

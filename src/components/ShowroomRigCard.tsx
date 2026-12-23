@@ -124,7 +124,7 @@ export default function ShowroomRigCard({
       {/* Visual Photo / Scale Blueprint Stage */}
       <Link
         href={`/models/${van.id}`}
-        aria-label={`View verified engineering dossier for ${displayName}`}
+        aria-label={`View verified spec sheet for ${displayName}`}
         className="block relative overflow-hidden border-b border-black/15"
       >
         <VanVisualHeader
@@ -274,7 +274,7 @@ export default function ShowroomRigCard({
               <div>
                 <dt className={labelMutedCls}>GVWR Ceiling</dt>
                 <dd className={`font-semibold ${numeralCls}`}>
-                  {payload?.gvwrDisplay ?? "See dossier"}
+                  {payload?.gvwrDisplay ?? "See spec sheet"}
                 </dd>
               </div>
               <div>
@@ -360,7 +360,7 @@ export default function ShowroomRigCard({
                 : "text-champagne hover:text-chalk"
             }`}
           >
-            <span>Explore Dossier</span>
+            <span>View Full Specs</span>
             <span aria-hidden="true">&rarr;</span>
           </Link>
         </div>

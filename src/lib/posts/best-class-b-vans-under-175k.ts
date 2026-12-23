@@ -149,10 +149,10 @@ export const article_bestClassBVansUnder175k: PostContent = {
       "type": "ul",
       "heading": "Near misses above $175,000",
       "items": [
-        "Coachmen Nova (~$178,801 dealer MSRP): $3,801 above the line, and a dealer MSRP baseline for the 2026 20RB because Coachmen publishes no web MSRP. See the [Coachmen Nova](/models/coachmen-nova) dossier",
+        "Coachmen Nova (~$178,801 dealer MSRP): $3,801 above the line, and a dealer MSRP baseline for the 2026 20RB because Coachmen publishes no web MSRP. See the [Coachmen Nova](/models/coachmen-nova) spec sheet",
         "Winnebago Solis 59PX ($180,487 manufacturer starting price): $5,487 above the line on Winnebago's Solis page (longer gear-garage sibling to the qualifying $156,254 Solis 59P)",
-        "Winnebago Travato (~$183,783 dealer base): $8,783 above the line on Lichtsinn RV's verified dealer base (Winnebago publishes no Travato MSRP online). See the [Winnebago Travato](/models/winnebago-travato) dossier",
-        "Thor Palladium ($189,560 manufacturer MSRP): lowest-priced verified Ford Transit AWD Class B in our 19-model ledger, sitting $14,560 above the ceiling. See the [Thor Palladium](/models/thor-palladium) dossier",
+        "Winnebago Travato (~$183,783 dealer base): $8,783 above the line on Lichtsinn RV's verified dealer base (Winnebago publishes no Travato MSRP online). See the [Winnebago Travato](/models/winnebago-travato) spec sheet",
+        "Thor Palladium ($189,560 manufacturer MSRP): lowest-priced verified Ford Transit AWD Class B in our 19-model ledger, sitting $14,560 above the ceiling. See the [Thor Palladium](/models/thor-palladium) spec sheet",
         "Sportsmobile conversions ($50,000–$125,000 conversion-only ranges): published conversion figures exclude the base cargo van; Sportsmobile's worked complete AWD Sprinter example totals $164,400 + TT&L as a custom per-client build rather than a factory dealer floor plan ([full custom vs. factory math](/blog/sportsmobile-vs-factory-class-b))"
       ]
     },

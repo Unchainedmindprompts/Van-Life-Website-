@@ -935,7 +935,7 @@ export const posts: BlogPost[] = [
       height: 900,
       alt: "Horizontal bar chart comparing usable lithium battery kWh, fresh water gallons, wheelbase tonnage, and verified starting prices across all 9 Mercedes-Benz Sprinter Class B camper vans from Remote Vans T-45 ($174,900) to Airstream Interstate 24GLX (~$312,600)",
       caption:
-        "Our 9 verified Sprinter Class B dossiers span $174,900 direct (Remote Vans T-45) to ~$312,600 (Airstream Interstate 24GLX), splitting cleanly between 144-inch 2500 SRW overland vans and 170-inch 3500 DRW coaches.",
+        "Our 9 verified Sprinter Class B spec sheets span $174,900 direct (Remote Vans T-45) to ~$312,600 (Airstream Interstate 24GLX), splitting cleanly between 144-inch 2500 SRW overland vans and 170-inch 3500 DRW coaches.",
     },
     about: ["class-b", "chassis:sprinter"],
     mentions: [
@@ -1688,7 +1688,7 @@ export const posts: BlogPost[] = [
     seoDescription:
       "Compare all 5 verified Ford Transit AWD Class B camper vans ($189k–$215k)—Lineage VT, Ontour 2.2, Palladium, Expanse & Beyond—plus custom Transit builders.",
     excerpt:
-      "Five flagship Ford Transit AWD Class B vans now carry full manufacturer-verified dossiers on Starry Van: Thor Palladium ($189,560+), Pleasure-Way Ontour 2.2 ($207,995+), Grand Design Lineage Series VT ($208,813+, optional 4-sleeper pop-top), Entegra Coach Expanse (~$213,713 dealer baseline), and Coachmen Beyond (~$215,000 dealer baseline)—plus listed siblings (Thor Talavera, Forest River Lucent) and custom Transit builders (Sportsmobile, VanDOit, ModVans, PNW outfitters).",
+      "Five flagship Ford Transit AWD Class B vans now carry full manufacturer-verified spec sheets on Starry Van: Thor Palladium ($189,560+), Pleasure-Way Ontour 2.2 ($207,995+), Grand Design Lineage Series VT ($208,813+, optional 4-sleeper pop-top), Entegra Coach Expanse (~$213,713 dealer baseline), and Coachmen Beyond (~$215,000 dealer baseline)—plus listed siblings (Thor Talavera, Forest River Lucent) and custom Transit builders (Sportsmobile, VanDOit, ModVans, PNW outfitters).",
     category: "Buying Guide",
     readTime: "10 min",
     date: "2026-10-20",

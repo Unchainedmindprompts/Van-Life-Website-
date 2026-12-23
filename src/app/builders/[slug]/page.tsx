@@ -86,7 +86,7 @@ export default async function BuilderDossierPage({
       "@type": "ProfilePage",
       "@id": `${pageUrl}#webpage`,
       url: pageUrl,
-      name: `${builder.name} (${builder.cityDisplay}) — Custom Van Builder & Outfitter Dossier`,
+      name: `${builder.name} (${builder.cityDisplay}) — Custom Van Builder & Outfitter Profile`,
       description: builder.overview,
       isPartOf: websiteRef,
       primaryImageOfPage: {
@@ -259,7 +259,7 @@ export default async function BuilderDossierPage({
 
                 <div className="mt-4 pt-4 border-t border-white/12 text-xs space-y-2">
                   <p className="font-mono font-semibold uppercase tracking-[0.18em] text-champagne text-[10px]">
-                    Atelier Footprint &amp; Service Corridor
+                    Shop Location &amp; Service Area
                   </p>
                   <p className="text-chalk font-semibold text-sm">
                     {builder.address.streetAddress
@@ -535,7 +535,7 @@ export default async function BuilderDossierPage({
               </p>
               <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-ink">
                 {builder.slug === "yozzy-overland"
-                  ? "Explore All 4 Verified Remote Vans Dossiers"
+                  ? "Explore All 4 Verified Remote Vans Models"
                   : `Factory Rigs Cross-Shopped Against ${builder.name}`}
               </h2>
             </div>

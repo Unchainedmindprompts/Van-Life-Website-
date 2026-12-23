@@ -100,7 +100,7 @@ export default function MarketPage() {
         breadcrumbLabel="Market Index"
         eyebrow="01 // North American Overland Census"
         title="Every Class B, AWD Class C & 4x4 Super C On Sale."
-        subtitle={`${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and production upfitters in one master index. ${VERIFIED_COUNT} carry our full manufacturer-verified spec dossier and side-by-side comparison across Class B vans, AWD Class Cs, and 4x4 Super Cs.`}
+        subtitle={`${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and production upfitters in one master index. ${VERIFIED_COUNT} carry our full manufacturer-verified spec sheet and side-by-side comparison across Class B vans, AWD Class Cs, and 4x4 Super Cs.`}
         imageSrc="/images/heroes/sprinter-sunset-pines-camp-hero.webp"
         imageAlt={HERO_ALT}
         objectPosition="center 52%"
@@ -113,7 +113,7 @@ export default function MarketPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-ink-muted border border-ink/14 rounded-sm p-5 mb-8 bg-stone-card shadow-2xs">
             <p className="leading-relaxed">
               <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase px-2.5 py-1 bg-alpine text-chalk mr-2.5">
-                Full Dossier
+                Full Specs
               </span>
               Fact-checked against primary manufacturer sources. Ready inside
               our{" "}
@@ -229,7 +229,7 @@ export default function MarketPage() {
                 {VERIFIED_COUNT}
               </span>
               <span className="block font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne mt-2">
-                Full Fact-Ledger Dossiers
+                Verified Spec Sheets
               </span>
               <span className="block text-xs text-chalk/75 mt-1">
                 Primary-source audited with water, OCCC &amp; lithium math

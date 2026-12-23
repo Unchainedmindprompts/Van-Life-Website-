@@ -278,7 +278,7 @@ export default function HomePage() {
           href: "/compare",
         }}
         metrics={[
-          { value: `${vans.length}`, label: "Audited Rig Dossiers" },
+          { value: `${vans.length}`, label: "Verified Rig Spec Sheets" },
           { value: `${MODEL_COUNT}`, label: `${BRAND_COUNT}-Brand Market Index` },
           { value: `${classBCount}`, label: "Class B Camper Vans" },
           { value: `${classCCount}`, label: "4x4 Crossovers & Trucks" },
@@ -371,7 +371,7 @@ export default function HomePage() {
         stats={[
           {
             value: `${vans.length}`,
-            label: "Fact-Ledger Dossiers",
+            label: "Verified Spec Sheets",
             detail: `${classBCount} Class B vans + ${classCCount} 4x4 expedition rigs`,
           },
           {
@@ -403,7 +403,7 @@ export default function HomePage() {
               <div className="inline-flex items-center gap-3 mb-3">
                 <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
                 <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
-                  04 // 4x4 Class C &amp; Super C Wing · {classCCount} Verified Dossiers
+                  04 // 4x4 Class C &amp; Super C Wing · {classCCount} Verified Rigs
                 </span>
               </div>
               <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl md:text-6xl text-chalk leading-[0.95] tracking-tight">
@@ -560,7 +560,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-3 mb-3">
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
               <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-                06 // Interactive Engineering Cockpits &amp; Field Dossiers
+                06 // Interactive Sizing Calculators &amp; Buying Guides
               </span>
             </div>
             <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl md:text-6xl text-ink leading-[0.95] tracking-tight mb-4">

@@ -448,7 +448,7 @@ export default function PowerSystemSizer({
                       </span>
                     </div>
                     <span className="text-xs font-display font-bold uppercase tracking-wider text-signal-ink shrink-0">
-                      Dossier &rarr;
+                      Specs &rarr;
                     </span>
                   </Link>
                 ))}

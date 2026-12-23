@@ -59,7 +59,7 @@ export default function BuildersDirectory({
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-5 border-b border-white/12">
               <div>
                 <p className="font-mono text-[11px] font-semibold tracking-[0.22em] uppercase text-champagne mb-1">
-                  Filter Pacific Northwest &amp; Inland West Ateliers
+                  Filter Pacific Northwest &amp; Inland West Builders
                 </p>
                 <h2 className="font-display font-extrabold uppercase text-2xl md:text-3xl text-chalk">
                   {filtered.length} of {builders.length} Verified Custom Builders
@@ -192,7 +192,7 @@ export default function BuildersDirectory({
 
                   <Link
                     href={`/builders/${b.slug}`}
-                    aria-label={`View custom builder dossier for ${b.name}`}
+                    aria-label={`View custom builder profile for ${b.name}`}
                     className="block border-b border-ink/12"
                   >
                     <VanVisualHeader
@@ -249,7 +249,7 @@ export default function BuildersDirectory({
                         href={`/builders/${b.slug}`}
                         className="px-4 py-2.5 rounded-sm font-display font-bold text-xs tracking-[0.16em] uppercase bg-basalt hover:bg-signal text-chalk transition-colors"
                       >
-                        Atelier Dossier &rarr;
+                        Builder Profile &rarr;
                       </Link>
                       <a
                         href={buildTrackedBuilderUrl(

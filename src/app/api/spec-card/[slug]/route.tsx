@@ -288,7 +288,7 @@ export async function GET(
                 }}
               >
                 {subject.status === "reference-preview"
-                  ? "SAMPLE DOSSIER STATUS"
+                  ? "SAMPLE BUILD SHEET"
                   : subject.listingMode === "build-slot"
                     ? "BASE BUILD PRICING"
                     : "VERIFIED ASKING PRICE"}

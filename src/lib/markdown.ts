@@ -358,7 +358,7 @@ export function renderMarkdownForPath(
             `*Interactive Workbench URL: [${ORIGIN}/compare?vans=${slugList}](${ORIGIN}/compare?vans=${slugList})*`,
             ...(directMatchup
               ? [
-                  `*Dedicated Head-to-Head Dossier: [${ORIGIN}/compare/${directMatchup.slug}](${ORIGIN}/compare/${directMatchup.slug})*`,
+                  `*Dedicated Head-to-Head Comparison: [${ORIGIN}/compare/${directMatchup.slug}](${ORIGIN}/compare/${directMatchup.slug})*`,
                 ]
               : []),
             "",
@@ -371,7 +371,7 @@ export function renderMarkdownForPath(
             `| Chassis & Drive | ${requestedProfiles.map((p) => escapeCell(`${p.van.chassis} · ${p.van.drive}`)).join(" | ")} |`,
             `| Sleeps & Bathroom | ${requestedProfiles.map((p) => escapeCell(`Sleeps ${p.van.sleepsDisplay} · ${p.van.bathroom}`)).join(" | ")} |`,
             `| Cold-Weather Rating | ${requestedProfiles.map((p) => escapeCell(p.van.winterRating)).join(" | ")} |`,
-            `| Full Model Dossier | ${requestedProfiles.map((p) => `[View Dossier](${ORIGIN}/models/${p.van.id})`).join(" | ")} |`,
+            `| Full Model Specs | ${requestedProfiles.map((p) => `[View Specs](${ORIGIN}/models/${p.van.id})`).join(" | ")} |`,
             "",
             "## Complete Verified Specification Matrix",
             "",
@@ -396,7 +396,7 @@ export function renderMarkdownForPath(
           "",
           `Interactive & Markdown URL format: \`${ORIGIN}/compare?vans=winnebago-revel,storyteller-overland-mode\` (supports 2 or 3 model slugs separated by commas, plus an interactive 20-year RV payment and aftermarket upfit-tax calculator).`,
           "",
-          `## ${COMPARE_MATCHUPS.length} Dedicated Head-to-Head Matchup Dossiers`,
+          `## ${COMPARE_MATCHUPS.length} Dedicated Head-to-Head Comparisons`,
           ...COMPARE_MATCHUPS.map(
             (m) =>
               `- **[${m.shortLabel}](${ORIGIN}/compare/${m.slug})** (*${m.eyebrow}*)`
@@ -448,7 +448,7 @@ export function renderMarkdownForPath(
           [
             `# ${leftName} vs. ${rightName}`,
             "",
-            `*${def.eyebrow} · Primary-Source Verified Head-to-Head Dossier*`,
+            `*${def.eyebrow} · Primary-Source Verified Head-to-Head Comparison*`,
             "",
             def.verdictSummary,
             "",
@@ -468,9 +468,9 @@ export function renderMarkdownForPath(
             ...tableBlocks,
             "## Frequently Asked Questions",
             ...faqs.flatMap((f) => [`### ${f.question}`, "", f.answer, ""]),
-            "## Primary Manufacturer Dossiers",
-            `- **[${leftName} Full Dossier](${ORIGIN}/models/${leftProfile.van.id})** ([Official ${leftProfile.van.maker} Source](${leftProfile.van.sourceUrl}))`,
-            `- **[${rightName} Full Dossier](${ORIGIN}/models/${rightProfile.van.id})** ([Official ${rightProfile.van.maker} Source](${rightProfile.van.sourceUrl}))`,
+            "## Full Model Spec Sheets & Official Sources",
+            `- **[${leftName} Full Specs](${ORIGIN}/models/${leftProfile.van.id})** ([Official ${leftProfile.van.maker} Source](${leftProfile.van.sourceUrl}))`,
+            `- **[${rightName} Full Specs](${ORIGIN}/models/${rightProfile.van.id})** ([Official ${rightProfile.van.maker} Source](${rightProfile.van.sourceUrl}))`,
             `- **[Payload & Water Weight Calculator](${ORIGIN}/systems/payload-calculator?model=${leftProfile.van.id})**`,
             "",
             nextStepFooter(),
@@ -487,13 +487,13 @@ export function renderMarkdownForPath(
       body: frontmatter(
         {
           title: `Class B Vans & 4x4 Expedition Crossovers (${MODEL_COUNT}-Model Market Index) | Starry Van`,
-          description: `${MODEL_COUNT} current Class B vans and zero-slide 4x4 crossovers & expedition trucks across ${BRAND_COUNT} factory brands and custom builders, including ${VERIFIED_COUNT} full fact-checked model dossiers.`,
+          description: `${MODEL_COUNT} current Class B vans and zero-slide 4x4 crossovers & expedition trucks across ${BRAND_COUNT} factory brands and custom builders, including ${VERIFIED_COUNT} full fact-checked model spec sheets.`,
           canonical: `${ORIGIN}/market`,
         },
         [
           "# Every Class B Van & 4x4 Crossover You Can Buy — Full Market Index",
           "",
-          `${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and builders. ${VERIFIED_COUNT} carry full manufacturer-verified dossiers on Starry Van (${classBCount} Class B vans + ${crossoverCount} zero-slide 4x4 crossovers & expedition trucks); listed-only models link directly to the manufacturer.`,
+          `${MODEL_COUNT} current models from ${BRAND_COUNT} factory brands and builders. ${VERIFIED_COUNT} carry full manufacturer-verified spec sheets on Starry Van (${classBCount} Class B vans + ${crossoverCount} zero-slide 4x4 crossovers & expedition trucks); listed-only models link directly to the manufacturer.`,
           "",
           ...MARKET.flatMap((b) => [
             `## ${b.brand} (${b.type === "factory" ? "Factory Brand" : "Builder / Upfitter"}) — [Official Site](${b.url})`,
@@ -501,7 +501,7 @@ export function renderMarkdownForPath(
             ...b.models.map((m) => {
               const hasGuide = MODEL_PAGE_SLUGS.includes(m.id);
               const label = hasGuide
-                ? `[${m.name}](${ORIGIN}/models/${m.id}) *(Full verified dossier)*`
+                ? `[${m.name}](${ORIGIN}/models/${m.id}) *(Full verified specs)*`
                 : `${m.name} *(Listed)*`;
               return `- ${label} — ${m.chassis ? `${m.chassis} chassis` : "Chassis: see manufacturer"}`;
             }),
@@ -890,7 +890,7 @@ export function renderMarkdownForPath(
             "",
             listing.summary,
             "",
-            "## 30-Point Verified Build Sheet Dossier",
+            "## 30-Point Verified Build Sheet",
             ...buildListingSpecSections(listing).flatMap((sec) => [
               `### ${sec.code} · ${sec.title}`,
               ...sec.rows.map((r) => `- **${r.label}:** ${r.value}`),
@@ -989,7 +989,7 @@ export function renderMarkdownForPath(
         body: frontmatter(
           {
             title: `${builder.name} (${builder.cityDisplay}): Pricing, Lithium Specs & Class B Alternatives | Starry Van`,
-            description: `${builder.name} (${builder.cityDisplay}) verified dossier: ${builder.startingPriceHeadline}, ${builder.powerBadgeShort}, water/winter specs, and factory Class B benchmarks.`,
+            description: `${builder.name} (${builder.cityDisplay}) verified builder profile: ${builder.startingPriceHeadline}, ${builder.powerBadgeShort}, water/winter specs, and factory Class B benchmarks.`,
             canonical: `${ORIGIN}/builders/${builder.slug}`,
           },
           [
@@ -1320,7 +1320,7 @@ export function renderMarkdownForPath(
           "| --- | --- | --- | --- | --- | --- |",
           ...awdClassC.map(
             (v) =>
-              `| [${formatVanName(v.maker, v.name)}](${ORIGIN}/models/${v.id}) | ${v.priceRange} | ${v.chassis} · ${v.drive} | ${v.bodyWidth ?? "See dossier"} | ${v.bathroom} | ${v.winterRating} |`
+              `| [${formatVanName(v.maker, v.name)}](${ORIGIN}/models/${v.id}) | ${v.priceRange} | ${v.chassis} · ${v.drive} | ${v.bodyWidth ?? "See spec sheet"} | ${v.bathroom} | ${v.winterRating} |`
           ),
           "",
           `## Wing B — ${superC.length} Verified 4x4 Super C Motorhomes & Expedition Trucks`,
@@ -1329,7 +1329,7 @@ export function renderMarkdownForPath(
           "| --- | --- | --- | --- | --- | --- |",
           ...superC.map(
             (v) =>
-              `| [${formatVanName(v.maker, v.name)}](${ORIGIN}/models/${v.id}) | ${v.priceRange} | ${v.chassis} · ${v.drive} | ${v.bodyWidth ?? "See dossier"} | ${v.bathroom} | ${v.winterRating} |`
+              `| [${formatVanName(v.maker, v.name)}](${ORIGIN}/models/${v.id}) | ${v.priceRange} | ${v.chassis} · ${v.drive} | ${v.bodyWidth ?? "See spec sheet"} | ${v.bathroom} | ${v.winterRating} |`
           ),
           "",
           "## Frequently Asked Questions",

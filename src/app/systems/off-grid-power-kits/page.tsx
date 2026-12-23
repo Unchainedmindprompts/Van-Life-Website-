@@ -332,7 +332,7 @@ export default function OffGridPowerKitsPage() {
             <div className="max-w-3xl mb-12">
               <div className="w-13 h-[3px] bg-signal mb-4" />
               <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne mb-2">
-                Kit-by-Kit Engineering Dossiers
+                Kit-by-Kit Engineering Breakdowns
               </p>
               <h2 className="font-display font-black text-3xl md:text-5xl uppercase tracking-tight text-chalk leading-none mb-3">
                 Strengths, Limits &amp; Honest Tradeoffs for Every Architecture

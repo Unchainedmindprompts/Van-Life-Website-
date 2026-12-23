@@ -130,7 +130,7 @@ export const PARTNER_ROSTER: Record<PartnerRosterId, PartnerRosterEntry> = {
     priceBand: "~$207,500 Turnkey ($88.5k+ Build-Only)",
     rviaBadge: "RVIA Certified · 20-Yr Loan Eligible",
     internalHref: "/builders/cascade-van",
-    internalCtaLabel: "View Cascade Van Dossier",
+    internalCtaLabel: "View Cascade Van Profile",
     externalUrl: "https://www.cascadevan.com",
     externalLabel: "CascadeVan.com",
     whyBetterSummary:
@@ -146,7 +146,7 @@ export const PARTNER_ROSTER: Record<PartnerRosterId, PartnerRosterEntry> = {
     priceBand: "From $189,000 Turnkey AWD",
     rviaBadge: "Direct North Idaho Craftsmanship",
     internalHref: "/builders/zephyr-van",
-    internalCtaLabel: "View Zephyr Van Dossier",
+    internalCtaLabel: "View Zephyr Van Profile",
     externalUrl: "https://zephyrvan.com",
     externalLabel: "ZephyrVan.com",
     whyBetterSummary:

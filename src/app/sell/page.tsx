@@ -89,7 +89,7 @@ export default function SellPage() {
       url: pageUrl,
       name: "List a Class B Camper Van or Custom Builder Slot | Starry Van",
       description:
-        "Founding partner onboarding for RV dealers, custom van builders, and private Class B & 4x4 owners with factory-benchmarked spec dossiers.",
+        "Founding partner onboarding for RV dealers, custom van builders, and private Class B & 4x4 owners with factory-benchmarked spec sheets.",
       isPartOf: websiteRef,
       primaryImageOfPage: {
         "@type": "ImageObject",

@@ -1064,7 +1064,7 @@ export default async function ModelPage({
               <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
               <div className="p-6">
                 <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne mb-4">
-                  Direct Head-to-Head Dossiers
+                  Direct Head-to-Head Comparisons
                 </p>
                 <div className="space-y-2.5">
                   {modelMatchups.map((m) => (

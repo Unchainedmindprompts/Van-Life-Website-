@@ -74,7 +74,7 @@ test("formatBuyerDossierMessage produces deterministic 1-Page Buyer Dossier pass
     timestampIso: "2026-12-13T17:00:00.000Z",
   });
 
-  assert.match(dossier, /STARRYVAN 1-PAGE BUYER DOSSIER/);
+  assert.match(dossier, /STARRYVAN 1-PAGE BUYER SPEC SUMMARY/);
   assert.match(dossier, /Readiness Tier: Tier A \(Ready 0–90d\)/);
   assert.match(
     dossier,

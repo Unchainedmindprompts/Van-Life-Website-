@@ -303,7 +303,7 @@ export const article_bestClassBVansForWinter: PostContent = {
       "faqs": [
         {
           "question": "Which Class B van is best for winter camping?",
-          "answer": "On verified standard equipment across our 19 Class B dossiers, four AWD models stand out: the Grech Terreno (all three holding tanks 12V heated standard plus Timberline diesel hydronic heat), the Airstream Interstate 24GLX (12V heated fresh and gray tanks, Timberline diesel hydronic heat, and a 10.3 kWh heated lithium bank), the Storyteller Overland MODE (37-gallon fresh tank mounted inside the heated cabin plus diesel hydronic heat and a gray-tank heating loop), and the Ford Transit AWD-based Grand Design Lineage Series VT (diesel hydronic heat, internal water lines, cassette toilet, and heated 8.4 kWh 51V Lithionics lithium)."
+          "answer": "On verified standard equipment across our 19 Class B spec sheets, four AWD models stand out: the Grech Terreno (all three holding tanks 12V heated standard plus Timberline diesel hydronic heat), the Airstream Interstate 24GLX (12V heated fresh and gray tanks, Timberline diesel hydronic heat, and a 10.3 kWh heated lithium bank), the Storyteller Overland MODE (37-gallon fresh tank mounted inside the heated cabin plus diesel hydronic heat and a gray-tank heating loop), and the Ford Transit AWD-based Grand Design Lineage Series VT (diesel hydronic heat, internal water lines, cassette toilet, and heated 8.4 kWh 51V Lithionics lithium)."
         },
         {
           "question": "Which Class B vans are four-season rated?",

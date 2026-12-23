@@ -11,7 +11,7 @@ export const article_howMuchDoesAClassBVanCost: PostContent = {
   "blocks": [
     {
       "type": "p",
-      "text": "The short answer is the $140,560-to-$290,400 starting-price range above, and the basis label on each figure matters as much as the dollar amount. Across our 19 verified Class B dossiers, nine figures are manufacturer-published base MSRPs, four are transparent Manufacturer Direct prices (Remote Vans' T-45, Friday, Oasis, and Aegis), five are labeled dealer MSRP baselines for lines whose builders publish no MSRP online (Coachmen Nova, Winnebago Travato, Entegra Coach Expanse, Coachmen Beyond, and Coachmen Galleria), and one is an optioned dealer sticker (Airstream Interstate 24GLX). Keeping those four price types distinct prevents apples-to-oranges budgeting mistakes."
+      "text": "The short answer is the $140,560-to-$290,400 starting-price range above, and the basis label on each figure matters as much as the dollar amount. Across our 19 verified Class B models, nine figures are manufacturer-published base MSRPs, four are transparent Manufacturer Direct prices (Remote Vans' T-45, Friday, Oasis, and Aegis), five are labeled dealer MSRP baselines for lines whose builders publish no MSRP online (Coachmen Nova, Winnebago Travato, Entegra Coach Expanse, Coachmen Beyond, and Coachmen Galleria), and one is an optioned dealer sticker (Airstream Interstate 24GLX). Keeping those four price types distinct prevents apples-to-oranges budgeting mistakes."
     },
     {
       "type": "ul",

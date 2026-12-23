@@ -2,7 +2,7 @@ import type { PostContent } from "../post-types";
 
 export const article_bestTransitBasedClassBVans: PostContent = {
   "slug": "best-transit-based-class-b-vans",
-  "intro": "The factory Ford Transit AWD Class B lineup is no longer a side note on Starry Van: five flagship models—the Thor Palladium ($189,560+), Pleasure-Way Ontour 2.2 ($207,995+), Grand Design Lineage Series VT ($208,813+, optional 4-sleeper pop-top), Entegra Coach Expanse (~$213,713 dealer baseline), and Coachmen Beyond (~$215,000 dealer baseline)—now carry full manufacturer-verified dossiers and sit side by side in our 19-model comparison tool alongside nine Sprinters and five ProMasters. Two additional factory lines (the Thor Talavera Trail sister and the new 2027 Forest River Lucent) remain listed in our market index while full spec sheets settle, and custom Transit builders—Sportsmobile, VanDOit, ModVans, plus Pacific Northwest specialists—round out the custom field.",
+  "intro": "The factory Ford Transit AWD Class B lineup is no longer a side note on Starry Van: five flagship models—the Thor Palladium ($189,560+), Pleasure-Way Ontour 2.2 ($207,995+), Grand Design Lineage Series VT ($208,813+, optional 4-sleeper pop-top), Entegra Coach Expanse (~$213,713 dealer baseline), and Coachmen Beyond (~$215,000 dealer baseline)—now carry full manufacturer-verified spec sheets and sit side by side in our 19-model comparison tool alongside nine Sprinters and five ProMasters. Two additional factory lines (the Thor Talavera Trail sister and the new 2027 Forest River Lucent) remain listed in our market index while full spec sheets settle, and custom Transit builders—Sportsmobile, VanDOit, ModVans, plus Pacific Northwest specialists—round out the custom field.",
   "relatedSlugs": [
     "premier-camper-van-system-builders-vs-mass-market-rv-quality",
     "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
@@ -13,7 +13,7 @@ export const article_bestTransitBasedClassBVans: PostContent = {
   "blocks": [
     {
       "type": "p",
-      "text": "The short answer is the five verified Ford Transit AWD models below, plus two listed factory siblings and a deep bench of custom builders. Big factory converters still put more volume on the Mercedes-Benz Sprinter and Ram ProMaster, so buyers who want the Transit's 81.5-inch bare standing height, 310 hp twin-turbo EcoBoost V6, gasoline AWD traction, and nationwide Ford dealer service used to struggle to compare Transit rigs apples-to-apples. Every specification below traces directly to our verified Transit fact ledgers—with dealer MSRP baselines clearly labeled on Entegra and Coachmen where the factory withholds public retail pricing. Jump straight into our [Ford Transit AWD 5-model showdown](/compare?vans=grand-design-lineage-vt,pleasure-way-ontour-22,coachmen-beyond) or work through each verified dossier below."
+      "text": "The short answer is the five verified Ford Transit AWD models below, plus two listed factory siblings and a deep bench of custom builders. Big factory converters still put more volume on the Mercedes-Benz Sprinter and Ram ProMaster, so buyers who want the Transit's 81.5-inch bare standing height, 310 hp twin-turbo EcoBoost V6, gasoline AWD traction, and nationwide Ford dealer service used to struggle to compare Transit rigs apples-to-apples. Every specification below traces directly to our verified Transit fact ledgers—with dealer MSRP baselines clearly labeled on Entegra and Coachmen where the factory withholds public retail pricing. Jump straight into our [Ford Transit AWD 5-model showdown](/compare?vans=grand-design-lineage-vt,pleasure-way-ontour-22,coachmen-beyond) or work through each verified model below."
     },
     {
       "type": "ul",
@@ -30,7 +30,7 @@ export const article_bestTransitBasedClassBVans: PostContent = {
     },
     {
       "type": "table",
-      "caption": "Verified & Listed Ford Transit AWD Class B Comparison (5 Verified Dossiers + Custom Builders)",
+      "caption": "Verified & Listed Ford Transit AWD Class B Comparison (5 Verified Models + Custom Builders)",
       "headers": [
         "Model / Builder",
         "Length & Ext. Height",
@@ -97,8 +97,8 @@ export const article_bestTransitBasedClassBVans: PostContent = {
     },
     {
       "type": "h2",
-      "heading": "The 5 verified factory Transit AWD dossiers, model by model",
-      "text": "All five flagship factory Transit AWD models now have dedicated spec dossiers on Starry Van, complete with verified tank capacities, lithium architecture, exterior heights, and side-by-side comparison metrics."
+      "heading": "The 5 verified factory Transit AWD models, model by model",
+      "text": "All five flagship factory Transit AWD models now have dedicated spec sheets on Starry Van, complete with verified tank capacities, lithium architecture, exterior heights, and side-by-side comparison metrics."
     },
     {
       "type": "h3",
@@ -128,7 +128,7 @@ export const article_bestTransitBasedClassBVans: PostContent = {
     {
       "type": "h2",
       "heading": "Listed factory Transit siblings & the custom builder field",
-      "text": "Beyond the five verified dossiers above, two factory Transit lines remain listed in our [market index](/market) pending full specification sheets: the Thor Talavera (the Transit Trail lifted sister introduced alongside the Palladium) and the 2027 Forest River Lucent (2TBA and 5RLA launch layouts featuring Timberline heat, a 2,800W generator, 170W solar, and fiberglass wet bath). On the custom side, the Transit is a mainstay platform: [Sportsmobile](/blog/sportsmobile-review) publishes $80,000–$125,000 Transit conversion pricing ($180,000 pictured complete build), VanDOit (MOOV, LIV, DO) and ModVans (CV1, MH1) specialize in modular multi-berth Transit interiors, and our [Pacific Northwest Builders Directory](/builders) tracks regional custom Transit shops including [Outside Van](/builders/outside-van), [Benchmark Vehicles](/builders/benchmark-vehicles), and [WanderVans](/builders/wandervans)."
+      "text": "Beyond the five verified models above, two factory Transit lines remain listed in our [market index](/market) pending full specification sheets: the Thor Talavera (the Transit Trail lifted sister introduced alongside the Palladium) and the 2027 Forest River Lucent (2TBA and 5RLA launch layouts featuring Timberline heat, a 2,800W generator, 170W solar, and fiberglass wet bath). On the custom side, the Transit is a mainstay platform: [Sportsmobile](/blog/sportsmobile-review) publishes $80,000–$125,000 Transit conversion pricing ($180,000 pictured complete build), VanDOit (MOOV, LIV, DO) and ModVans (CV1, MH1) specialize in modular multi-berth Transit interiors, and our [Pacific Northwest Builders Directory](/builders) tracks regional custom Transit shops including [Outside Van](/builders/outside-van), [Benchmark Vehicles](/builders/benchmark-vehicles), and [WanderVans](/builders/wandervans)."
     },
     {
       "type": "h2",

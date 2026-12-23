@@ -257,7 +257,7 @@ export default function Quiz() {
         runner_up: `${runnerUpFull} (${runnerUp.priceRange})`,
         used_class_b_van_alert: alerts
           ? "Yes — notify me when vetted used matches or open build slots go live"
-          : "No — dossier review only",
+          : "No — match summary & quote check only",
         comparison_link: compareUrl,
         message: dossierText,
       },
@@ -839,7 +839,7 @@ export default function Quiz() {
                 href={`/models/${winner.id}`}
                 className="w-full sm:flex-1 text-center px-5 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
               >
-                Read Full {winner.name} Dossier &rarr;
+                View Full {winner.name} Specs &rarr;
               </Link>
               <Link
                 href={`/compare?vans=${winner.id},${runnerUp.id}`}
@@ -991,8 +991,8 @@ export default function Quiz() {
                             className="px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wider bg-alpine hover:bg-alpine/85 border border-alpine-bright text-chalk rounded-xs cursor-pointer"
                           >
                             {receiptCopied
-                              ? "Dossier Copied ✓"
-                              : "Copy My Buyer Dossier Receipt"}
+                              ? "Summary Copied ✓"
+                              : "Copy My Match Summary"}
                           </button>
                         )}
                       </div>
@@ -1189,7 +1189,7 @@ export default function Quiz() {
                         className="w-full px-6 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors disabled:opacity-50 cursor-pointer"
                       >
                         {subState === "sending"
-                          ? "Sending Dossier…"
+                          ? "Sending Request…"
                           : submitLabel}
                       </button>
 
@@ -1198,7 +1198,7 @@ export default function Quiz() {
                           {subError}{" "}
                           <a
                             href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent(
-                              `Starry Van Buyer Dossier: ${winner.maker} ${winner.name}`
+                              `Starry Van Buyer Inquiry: ${winner.maker} ${winner.name}`
                             )}`}
                             className="underline text-chalk hover:text-champagne"
                           >

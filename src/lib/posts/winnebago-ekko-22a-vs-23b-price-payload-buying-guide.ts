@@ -200,7 +200,7 @@ export const article_winnebagoEkko22aVs23bPricePayloadBuyingGuide: PostContent =
     },
     {
       type: "p",
-      text: "Before putting down a deposit on either EKKO, open our dedicated head-to-head dossiers to check exact line-item trade-offs: [Winnebago EKKO 22A vs. EKKO 23B](/compare/winnebago-ekko-22a-vs-winnebago-ekko-23b), [Winnebago EKKO 23B vs. Winnebago Revel](/compare/winnebago-ekko-23b-vs-winnebago-revel), [Entegra Condor 22T vs. Winnebago EKKO 22A](/compare/entegra-condor-22t-vs-winnebago-ekko-22a), [Entegra Condor 23S vs. Winnebago EKKO 23B](/compare/entegra-condor-23s-vs-winnebago-ekko-23b), [Winnebago EKKO 23B vs. Tiffin Open Trail 25 AO](/compare/winnebago-ekko-23b-vs-tiffin-open-trail-25ao), and [Winnebago EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv)—or compare all 14 crossovers and 4x4 Super Cs inside our [4x4 Class C & Super C Showroom](/4x4-class-c-rvs).",
+      text: "Before putting down a deposit on either EKKO, open our dedicated head-to-head comparisons to check exact line-item trade-offs: [Winnebago EKKO 22A vs. EKKO 23B](/compare/winnebago-ekko-22a-vs-winnebago-ekko-23b), [Winnebago EKKO 23B vs. Winnebago Revel](/compare/winnebago-ekko-23b-vs-winnebago-revel), [Entegra Condor 22T vs. Winnebago EKKO 22A](/compare/entegra-condor-22t-vs-winnebago-ekko-22a), [Entegra Condor 23S vs. Winnebago EKKO 23B](/compare/entegra-condor-23s-vs-winnebago-ekko-23b), [Winnebago EKKO 23B vs. Tiffin Open Trail 25 AO](/compare/winnebago-ekko-23b-vs-tiffin-open-trail-25ao), and [Winnebago EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv)—or compare all 14 crossovers and 4x4 Super Cs inside our [4x4 Class C & Super C Showroom](/4x4-class-c-rvs).",
     },
     {
       type: "faq-group",

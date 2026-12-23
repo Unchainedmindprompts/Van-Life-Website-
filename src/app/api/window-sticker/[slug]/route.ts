@@ -398,7 +398,7 @@ export async function GET(
       <strong>8.5×11" Printable Lot &amp; Overland-Show Window Sticker</strong> — Fits 1 US Letter page cleanly (enable "Background graphics" in print dialog).
     </div>
     <div class="toolbar-actions">
-      <a class="btn-back" href="${escapeHtml(backHref)}">&larr; Back to Dossier</a>
+      <a class="btn-back" href="${escapeHtml(backHref)}">&larr; Back to Listing</a>
       <button class="btn-print" type="button" onclick="window.print()">Print / Save 8.5×11" PDF</button>
     </div>
   </div>
@@ -431,7 +431,7 @@ export async function GET(
       <div class="price-box">
         <span class="price-kicker">${
           subject.status === "reference-preview"
-            ? "SAMPLE DOSSIER STATUS"
+            ? "SAMPLE BUILD SHEET"
             : subject.listingMode === "build-slot"
               ? "BASE BUILD PRICING"
               : "VERIFIED ASKING PRICE"

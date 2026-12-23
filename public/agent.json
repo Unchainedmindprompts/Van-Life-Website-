@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "Starry Van",
   "alternate_name": "StarryVan",
-  "description": "Independent Class B camper van, AWD Class C, and 4x4 Super C buyer's guide, Pacific Northwest custom builder directory, and specification-verified marketplace founded by Mark Abplanalp in Post Falls, Idaho. Provides 34 manufacturer-verified model dossiers across 3 wings (19 Class B camper vans + 7 AWD Compact Class C crossovers including Entegra Condor 22T/23S, Jayco Granite Ridge 22T, Winnebago EKKO 22A/23B, AEONrv, and Tiffin Open Trail 25 AO + 8 heavy-duty 4x4 Super C, Flatbed & Expedition Trucks including Rugged Mountain Denali 3S/3SC, Entegra Accolade XT 29T, Jayco Seneca XT 29T, Dynamax Isata 5 28SS 4x4, Supertramp Paragon/Megatron, Rossmönster Baja Trail, and Storyteller GXV HILT), interactive Day/Night architectural floorplans, real street-price vs. MSRP intelligence, side-by-side comparisons, 10 verified PNW & Idaho custom builder profiles, RVIA vs. NOAH Agreed-Value insurance & financing guides, and 36 primary-cited buying guides.",
+  "description": "Independent Class B camper van, AWD Class C, and 4x4 Super C buyer's guide, Pacific Northwest custom builder directory, and specification-verified marketplace founded by Mark Abplanalp in Post Falls, Idaho. Provides 34 manufacturer-verified model spec sheets across 3 wings (19 Class B camper vans + 7 AWD Compact Class C crossovers including Entegra Condor 22T/23S, Jayco Granite Ridge 22T, Winnebago EKKO 22A/23B, AEONrv, and Tiffin Open Trail 25 AO + 8 heavy-duty 4x4 Super C, Flatbed & Expedition Trucks including Rugged Mountain Denali 3S/3SC, Entegra Accolade XT 29T, Jayco Seneca XT 29T, Dynamax Isata 5 28SS 4x4, Supertramp Paragon/Megatron, Rossmönster Baja Trail, and Storyteller GXV HILT), interactive Day/Night architectural floorplans, real street-price vs. MSRP intelligence, side-by-side comparisons, 10 verified PNW & Idaho custom builder profiles, RVIA vs. NOAH Agreed-Value insurance & financing guides, and 36 primary-cited buying guides.",
   "url": "https://starryvan.com",
   "contact": {
     "name": "Mark Abplanalp",
@@ -161,7 +161,7 @@
     },
     {
       "name": "Pacific Northwest Custom Van Builders & Outfitters Hub",
-      "description": "Filterable directory and verified dossiers for 10 custom Sprinter, Transit, ProMaster, and RVIA 4x4 flatbed builders and specialty outfitters across Idaho, Washington, and Oregon—with normalized Ah-to-kWh lithium specs, build-only vs. turnkey pricing, and factory Class B comparisons.",
+      "description": "Filterable directory and verified builder profiles for 10 custom Sprinter, Transit, ProMaster, and RVIA 4x4 flatbed builders and specialty outfitters across Idaho, Washington, and Oregon—with normalized Ah-to-kWh lithium specs, build-only vs. turnkey pricing, and factory Class B comparisons.",
       "url": "https://starryvan.com/builders",
       "type": "directory",
       "cost": "free"
@@ -178,7 +178,7 @@
     },
     {
       "name": "Compare Class B Vans & 4x4 Crossovers Side-by-Side & 20-Year RV Payment Calculator",
-      "description": "Interactive 2-or-3 rig specification matrix (/compare?vans=slugA,slugB[,slugC]) plus 22 dedicated static head-to-head comparison dossiers (/compare/[matchup]) comparing 34 manufacturer-verified models (19 Class B vans + 15 AWD Class C, 4x4 Super C, Flatbed & Expedition Trucks) on starting price, vehicle type, chassis, drivetrain, body width, garage door clearance, water capacities, toilet setup, lithium battery capacity, cold-weather hardware, and 20-year RV loan payments.",
+      "description": "Interactive 2-or-3 rig specification matrix (/compare?vans=slugA,slugB[,slugC]) plus 22 dedicated static head-to-head comparisons (/compare/[matchup]) comparing 34 manufacturer-verified models (19 Class B vans + 15 AWD Class C, 4x4 Super C, Flatbed & Expedition Trucks) on starting price, vehicle type, chassis, drivetrain, body width, garage door clearance, water capacities, toilet setup, lithium battery capacity, cold-weather hardware, and 20-year RV loan payments.",
       "url": "https://starryvan.com/compare",
       "type": "tool",
       "cost": "free"

@@ -170,8 +170,8 @@ export default function BlogBrowser({
                 <span className="inline-block h-[3px] w-10 bg-signal" />
                 <p className="font-mono font-semibold text-xs tracking-[0.24em] uppercase text-signal-ink">
                   {activeCategory === "All"
-                    ? "Featured Cover Dossier"
-                    : `${activeCategory} — Lead Dossier`}
+                    ? "Featured Guide"
+                    : `${activeCategory} — Featured Guide`}
                 </p>
               </div>
               <article className="group relative bg-stone-card border border-ink/14 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:border-signal transition-all grid grid-cols-1 lg:grid-cols-12">
@@ -246,7 +246,7 @@ export default function BlogBrowser({
                       href={`/blog/${heroPost.slug}`}
                       className="text-xs font-display font-bold tracking-wider uppercase text-signal-ink group-hover:text-signal transition-colors"
                     >
-                      Read Full Dossier &rarr;
+                      Read Full Guide &rarr;
                     </Link>
                   </div>
                 </div>

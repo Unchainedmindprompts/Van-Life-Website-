@@ -645,7 +645,7 @@ export default function VanSuspensionPage() {
                     </p>
                   </div>
                   <span className="font-display text-xs font-bold uppercase tracking-wider text-champagne group-hover:text-signal mt-4">
-                    Read Verified Dossier &rarr;
+                    View Full Specs &rarr;
                   </span>
                 </Link>
               ))}

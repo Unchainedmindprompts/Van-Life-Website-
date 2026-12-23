@@ -329,7 +329,7 @@ export default function ComparePage() {
                 <div className="inline-flex items-center gap-3 mb-2">
                   <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
                   <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-                    Dedicated Head-to-Head Dossiers
+                    Dedicated Head-to-Head Comparisons
                   </p>
                 </div>
                 <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-ink leading-none">

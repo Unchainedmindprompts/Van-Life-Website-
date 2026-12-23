@@ -686,7 +686,7 @@ export function buildFacebookMarketplaceCopy(subject: VanListing): string {
 
   const lines = [
     isPreview
-      ? `[SAMPLE BUILD DOSSIER PREVIEW — NOT FOR SALE] ${subject.title}`
+      ? `[SAMPLE BUILD SHEET PREVIEW — NOT FOR SALE] ${subject.title}`
       : `${subject.title} — ${subject.priceLabel}`,
     `Location: ${subject.location.city}, ${subject.location.state} (${subject.seller.type})`,
     "",

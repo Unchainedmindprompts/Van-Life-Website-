@@ -545,7 +545,7 @@ export default function CompareWorkbench({
                             href={`/models/${profile.van.id}`}
                             className="font-display font-bold tracking-[0.14em] uppercase text-chalk hover:text-champagne"
                           >
-                            Dossier &rarr;
+                            Full Specs &rarr;
                           </Link>
                         </div>
                       </div>
@@ -726,7 +726,7 @@ export default function CompareWorkbench({
                 </tr>
                 <tr className="bg-chalk/55">
                   <th className="p-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted align-top sticky left-0 bg-chalk z-10 border-r border-ink/12">
-                    Full Dossier &amp; Source
+                    Full Specs &amp; Source
                   </th>
                   {activeProfiles.map((p) => (
                     <td
@@ -738,7 +738,7 @@ export default function CompareWorkbench({
                           href={`/models/${p.van.id}`}
                           className="inline-block w-fit px-4 py-2 font-display font-bold text-xs tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
                         >
-                          Read {p.van.name} Dossier &rarr;
+                          View {p.van.name} Specs &rarr;
                         </Link>
                         <a
                           href={p.van.sourceUrl}
@@ -935,7 +935,7 @@ export default function CompareWorkbench({
                           href={`/models/${van.id}`}
                           className="text-xs font-display font-bold tracking-[0.15em] uppercase text-signal-ink hover:text-ink transition-colors"
                         >
-                          Dossier &rarr;
+                          Full Specs &rarr;
                         </Link>
                       </div>
                     </div>
@@ -1121,7 +1121,7 @@ export default function CompareWorkbench({
                           href={`/models/${van.id}`}
                           className="text-xs font-display font-bold tracking-[0.15em] uppercase text-champagne hover:text-chalk transition-colors"
                         >
-                          Dossier &rarr;
+                          Full Specs &rarr;
                         </Link>
                       </div>
                     </div>

@@ -25,7 +25,7 @@ export async function GET(
 
   if (!van || !content) {
     return NextResponse.json(
-      { ok: false, error: `No verified model dossier found for "${slug}".` },
+      { ok: false, error: `No verified model spec sheet found for "${slug}".` },
       { status: 404 }
     );
   }
