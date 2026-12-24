@@ -17,6 +17,7 @@ export interface VanVisualSpec {
   secondaryPhotoSrc?: string;
   photoAlt?: string;
   photoFit?: "cover" | "contain";
+  photoCredit?: string;
   caption: string;
   silhouette: BlueprintSilhouette;
   lengthLabel: string;
@@ -33,6 +34,7 @@ interface VanVisualOverride {
   secondaryPhotoSrc?: string;
   photoAlt?: string;
   photoFit?: "cover" | "contain";
+  photoCredit?: string;
   caption: string;
   roofLabel: string;
   silhouette?: BlueprintSilhouette;
@@ -141,6 +143,7 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
     photoAlt:
       "Storyteller Overland Classic MODE OG Mercedes-Benz Sprinter 2500 AWD camper van crossing a shallow forest creek",
     photoFit: "cover",
+    photoCredit: "Storyteller Overland",
     roofLabel: "10' 0\" H · 10.5\" Clr",
     caption:
       "Storyteller Overland Classic MODE OG · Sprinter 2500 144\" High Roof AWD (Photo: Storyteller Overland)",
@@ -161,6 +164,7 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
     photoAlt:
       "Remote Vans Aegis Series Mercedes-Benz Sprinter 2500 144 AWD camper van with front bumper, roof rack, side ladder, and all-terrain tires",
     photoFit: "cover",
+    photoCredit: "Remote Vans",
     roofLabel: "High Roof · 16.8 kWh",
     caption:
       "Remote Vans Aegis Series · Sprinter 2500 144\" High Roof AWD w/ Van Compass 4.3 (Photo: Remote Vans)",
@@ -229,16 +233,28 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
       "Scale elevation · Winnebago EKKO 23B Sprinter 3500 AWD Composite Crossover (24' 6\" L × 10' 11\" H · 86.5\" W)",
   },
   aeonrv: {
+    kind: "photo",
+    photoSrc: "/images/aeonrv-hero.jpg",
+    photoAlt:
+      "Grey AEONrv Ford Transit AWD 1-Ton SRW all-electric R-15 composite crossover parked among mountain pine trees at sunset",
+    photoFit: "cover",
+    photoCredit: "AEONrv",
     roofLabel: "~10' 0\" H · 84\" W · R-15",
     chassisCallout: "Transit AWD 1-Ton SRW · R-15 Composite Cabin",
     caption:
-      "Scale elevation · AEONrv Ford Transit AWD 1-Ton SRW Composite Crossover w/ Van Compass 2\" Lift (22' 0\" L × 84\" W)",
+      "AEONrv · Ford Transit AWD 1-Ton SRW Composite Crossover w/ Van Compass 2\" Lift (22' 0\" L × 84\" W · Photo: AEONrv)",
   },
   "aeonrv-ext": {
+    kind: "photo",
+    photoSrc: "/images/aeonrv-ext-hero.jpg",
+    photoAlt:
+      "Tan AEONrv EXT Ford Transit AWD 1-Ton DRW extended 23 ft 6 in all-electric R-15 composite crossover parked in desert hills",
+    photoFit: "cover",
+    photoCredit: "AEONrv",
     roofLabel: "~10' 0\" H · 86\" W · R-15",
     chassisCallout: "Transit AWD 1-Ton DRW · 70 Gal · 10.24 kWh",
     caption:
-      "Scale elevation · AEONrv EXT Ford Transit AWD 1-Ton DRW Composite Crossover w/ 2\" Lift, 70 Gal Water & 1,200W Solar (23' 6\" L × 86\" W)",
+      "AEONrv EXT · Ford Transit AWD 1-Ton DRW Composite Crossover w/ 2\" Lift, 70 Gal Water & 1,200W Solar (23' 6\" L × 86\" W · Photo: AEONrv)",
   },
   "tiffin-open-trail-25ao": {
     roofLabel: "11' 2\" H · 84\" W",
@@ -388,6 +404,7 @@ const VAN_VISUAL_MAP: Record<string, VanVisualSpec> = Object.fromEntries(
           : {}),
         ...(override.photoAlt ? { photoAlt: override.photoAlt } : {}),
         ...(override.photoFit ? { photoFit: override.photoFit } : {}),
+        ...(override.photoCredit ? { photoCredit: override.photoCredit } : {}),
         caption: override.caption,
         silhouette,
         lengthLabel,
@@ -566,14 +583,21 @@ export default function VanVisualHeader({
 
             {/* Bottom Overlay Pills on Photo Mode */}
             {spec.kind === "photo" && (
-              <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
-                <span className="rounded bg-basalt-deep/85 border border-white/20 px-2 py-0.5 font-display text-[10px] font-bold tracking-wider text-chalk">
-                  Length: {spec.lengthLabel}
-                </span>
-                <span className="rounded bg-basalt-deep/85 border border-champagne/45 px-2 py-0.5 font-display text-[10px] font-bold tracking-wider text-champagne">
-                  {spec.roofLabel}
-                </span>
-              </div>
+              <>
+                {spec.photoCredit && !showCaption && (
+                  <span className="pointer-events-none absolute bottom-9 right-2.5 rounded bg-basalt-deep/80 border border-white/15 px-1.5 py-0.5 font-mono text-[9px] tracking-wide text-chalk/85">
+                    Photo: {spec.photoCredit}
+                  </span>
+                )}
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+                  <span className="rounded bg-basalt-deep/85 border border-white/20 px-2 py-0.5 font-display text-[10px] font-bold tracking-wider text-chalk">
+                    Length: {spec.lengthLabel}
+                  </span>
+                  <span className="rounded bg-basalt-deep/85 border border-champagne/45 px-2 py-0.5 font-display text-[10px] font-bold tracking-wider text-champagne">
+                    {spec.roofLabel}
+                  </span>
+                </div>
+              </>
             )}
           </>
         )}

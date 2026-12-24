@@ -11,6 +11,14 @@ export const MODEL_CLEARED_PHOTOS: Record<
   string,
   { src: string; alt: string }
 > = {
+  aeonrv: {
+    src: "/images/aeonrv-hero.jpg",
+    alt: "Grey AEONrv Ford Transit AWD 1-Ton SRW all-electric R-15 composite crossover parked among mountain pine trees at sunset (Photo: AEONrv)",
+  },
+  "aeonrv-ext": {
+    src: "/images/aeonrv-ext-hero.jpg",
+    alt: "Tan AEONrv EXT Ford Transit AWD 1-Ton DRW extended 23 ft 6 in all-electric R-15 composite crossover parked in desert hills (Photo: AEONrv)",
+  },
   "remote-vans-aegis": {
     src: "/images/remote-vans-aegis-hero.jpg",
     alt: "Gray Remote Vans Aegis Series Mercedes-Benz Sprinter 144 AWD camper van with front bumper, roof rack, side ladder, and all-terrain tires",
