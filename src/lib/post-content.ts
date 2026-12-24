@@ -1,5 +1,6 @@
 export type { FAQ, ContentBlock, PostContent } from "./post-types";
 import type { PostContent } from "./post-types";
+import { article_factoryDirectCamperVanBuildersVsRvDealersVsCustomArtVans } from "./posts/factory-direct-camper-van-builders-vs-rv-dealers-vs-custom-art-vans";
 import { article_ruggedMountainDenali3sVs4x4SuperCFlatbedTruckCamper } from "./posts/rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper";
 import { article_camperVanWeightDistributionGvwrDriverSideLeanCatScale } from "./posts/camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale";
 import { article_rviaVsNoahCustomCamperVanInsuranceFinancingResale } from "./posts/rvia-vs-noah-custom-camper-van-insurance-financing-resale";
@@ -38,6 +39,7 @@ import { article_sportsmobileReview } from "./posts/sportsmobile-review";
 import { article_shouldYouBuyACovidEraUsedVan } from "./posts/should-you-buy-a-covid-era-used-van";
 
 export const postContent: Record<string, PostContent> = {
+  "factory-direct-camper-van-builders-vs-rv-dealers-vs-custom-art-vans": article_factoryDirectCamperVanBuildersVsRvDealersVsCustomArtVans,
   "rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper": article_ruggedMountainDenali3sVs4x4SuperCFlatbedTruckCamper,
   "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale": article_camperVanWeightDistributionGvwrDriverSideLeanCatScale,
   "rvia-vs-noah-custom-camper-van-insurance-financing-resale": article_rviaVsNoahCustomCamperVanInsuranceFinancingResale,

@@ -7,6 +7,7 @@ import { postContent } from "../src/lib/post-content.ts";
 import { vans } from "../src/lib/vans.ts";
 import { modelPages, MODEL_PAGE_SLUGS } from "../src/lib/model-pages.ts";
 import { BUILDER_SLUGS } from "../src/lib/builders.ts";
+import { BRAND_HUB_SLUGS } from "../src/lib/brands.ts";
 import { COMPARE_MATCHUP_SLUGS } from "../src/lib/compare-matchups.ts";
 import { ENTITIES } from "../src/lib/entities.ts";
 import { stripInlineMarkdown } from "../src/lib/text-utils.ts";
@@ -81,11 +82,11 @@ test("trust anchor pages /about, /contact, and /privacy each carry >= 500 chars 
   }
 });
 
-test("stripInlineMarkdown cleans all FAQ answers across 36 blog posts and 35 model guides", () => {
+test("stripInlineMarkdown cleans all FAQ answers across 37 blog posts and 35 model guides", () => {
   const rawMdLinkRe = /\[[^\]]+\]\([^)]+\)/;
   const rawBoldRe = /\*\*[^*\n]+\*\*/;
 
-  assert.equal(posts.length, 36);
+  assert.equal(posts.length, 37);
   for (const post of posts) {
     const content = postContent[post.slug];
     assert.ok(content, `missing postContent for ${post.slug}`);
@@ -190,8 +191,8 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    142,
-    `expected 142 prerendered HTML pages, found ${htmlFiles.length}`
+    143,
+    `expected 143 prerendered HTML pages, found ${htmlFiles.length}`
   );
   assert.ok(
     htmlFiles.some((f) => f.endsWith("4x4-class-c-rvs.html")),
@@ -202,6 +203,7 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
     "expected prerendered garage.html in .next/server/app"
   );
   for (const newGuideSlug of [
+    "factory-direct-camper-van-builders-vs-rv-dealers-vs-custom-art-vans",
     "rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper",
     "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
     "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
@@ -438,6 +440,7 @@ test("every article internal link, relatedSlugs entry, entity reference, and pub
     ...COMPARE_MATCHUP_SLUGS.map((s) => `/compare/${s}`),
     ...MODEL_PAGE_SLUGS.map((s) => `/models/${s}`),
     ...BUILDER_SLUGS.map((s) => `/builders/${s}`),
+    ...BRAND_HUB_SLUGS.map((s) => `/brands/${s}`),
     ...posts.map((p) => `/blog/${p.slug}`),
   ]);
   const postSlugs = new Set(posts.map((p) => p.slug));

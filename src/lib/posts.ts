@@ -31,6 +31,118 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "factory-direct-camper-van-builders-vs-rv-dealers-vs-custom-art-vans",
+    title:
+      "Why I Walked Off RV Dealer Lots: Big-3 Conglomerates, Factory-Direct Builders, and the \"Art Van\" Trap",
+    seoTitle: "Big-3 RV Dealers vs. Factory-Direct Camper Vans & Art Vans",
+    seoDescription:
+      "Why six-figure camper van shoppers get burned by Big-3 RV mega-dealers and fragile YouTube art vans—and how factory-direct builders deliver real value.",
+    excerpt:
+      "Six-figure camper van and compact 4x4 RV buyers face three completely different worlds—Big-3 publicly traded dealer lots (THOR, Winnebago, Forest River), Instagram-famous one-off 'art vans' loaded with fragile plaster and tile, and a newer wave of focused factory-direct builders like AEONrv, Remote Vans, Cascade Van, Supertramp, Rugged Mountain, Field Van, and Sportsmobile. Here is why two of those worlds burn travelers and how to vet the middle ground.",
+    category: "Buying Guide",
+    readTime: "13 min",
+    date: "2026-12-24",
+    updated: "2026-12-24",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/factory-direct-vs-big-3-dealers-vs-art-vans-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Three-world comparison ledger contrasting Big-3 RV conglomerate dealer lots (THOR, Winnebago, Forest River), Factory-Direct and focused independent builders (AEONrv, Remote Vans, Field Van, Sportsmobile, Cascade Van, Supertramp, Rugged Mountain), and one-off YouTube art vans across pricing margins, lineup focus, and backcountry durability",
+      caption:
+        "The three worlds of $175k–$260k camper vans and compact 4x4 RVs: why focused factory-direct builders put more of your dollar into repeatable backcountry hardware than Big-3 dealer lots or fragile rolling art vans.",
+    },
+    about: [
+      "class-b",
+      "class-c-4x4",
+      "topic:rvia-certification",
+      "topic:gvwr-payload",
+    ],
+    mentions: [
+      "org:sportsmobile",
+      "org:field-van",
+      "org:aeonrv",
+      "org:remote-vans",
+      "org:cascade-van",
+      "org:supertramp-campers",
+      "org:rugged-mountain-rv",
+      "org:yozzy-overland",
+      "org:winnebago",
+      "org:thor-motor-coach",
+      "org:jayco",
+      "org:entegra-coach",
+      "org:airstream",
+      "org:tiffin",
+      "org:grand-design",
+      "org:coachmen",
+      "org:dynamax",
+      "model:aeonrv",
+      "model:aeonrv-ext",
+      "model:winnebago-ekko-22a",
+      "model:remote-vans-t45",
+      "model:remote-vans-friday",
+      "model:remote-vans-oasis",
+      "model:remote-vans-aegis",
+      "model:winnebago-revel",
+      "model:supertramp-paragon",
+      "model:rugged-mountain-denali-3s",
+    ],
+    citations: [
+      {
+        name: "THOR Industries — Official Family of Companies (Thor Motor Coach, Jayco, Entegra Coach, Airstream & Tiffin)",
+        url: "https://www.thorindustries.com/",
+      },
+      {
+        name: "Winnebago Industries — Official Corporate Portfolio (Winnebago, Grand Design & Newmar)",
+        url: "https://www.winnebagoind.com/",
+      },
+      {
+        name: "Forest River, Inc. (Berkshire Hathaway) — Official Motorhome & Coachmen / Dynamax Lineup",
+        url: "https://www.forestriverinc.com/",
+      },
+      {
+        name: "AEONrv — Official 2026 AEONrv & AEONrv EXT Factory-Direct Data Sheets (12/16/2026)",
+        url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      },
+      {
+        name: "Remote Vans — Official 2026 Adventure Van Lineup & Manufacturer Direct Pricing",
+        url: "https://remotevans.com/compare-adventure-vans/",
+      },
+      {
+        name: "Winnebago — Official EKKO 22A & Revel 44E Specifications",
+        url: "https://www.winnebago.com/models/product/motorhomes/class-c/ekko",
+      },
+      {
+        name: "Supertramp Campers — Official Paragon Ford F-350 4x4 Composite Specifications",
+        url: "https://supertrampcampers.com/paragon/",
+      },
+      {
+        name: "Rugged Mountain Custom RV — Official Factory-Direct Denali 3S & 3SC Specifications",
+        url: "https://ruggedmountaincustomrv.com/",
+      },
+      {
+        name: "Field Van, Inc. — Official MY2026 SHYFT Transparent Pricing & 5-Year Limited Workmanship Warranty Policy (PDF)",
+        url: "https://fieldvan.com/wp-content/uploads/2025/02/Field-Van-Warranty-Policy.pdf",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Why I Walked Off RV Dealer Lots: Big-3 Conglomerates, Factory-Direct Builders, and the \"Art Van\" Trap",
+      description:
+        "First-person buyer's guide explaining how the six-figure camper van and compact 4x4 RV market split into Big-3 publicly traded dealer lots (THOR Industries, Winnebago Industries, Forest River), fragile one-off YouTube 'art vans,' and focused factory-direct builders (AEONrv, Remote Vans, Cascade Van, Supertramp, Rugged Mountain, Field Van, and Sportsmobile)—plus verified 2026 pricing and a 5-point vetting checklist.",
+      keywords: [
+        "factory direct camper van builders",
+        "Big 3 RV conglomerates THOR Winnebago Forest River",
+        "RV dealer lot quality vs custom camper van",
+        "AEONrv vs Winnebago EKKO 22A",
+        "Remote Vans vs Winnebago Revel",
+        "custom art van vs expedition camper van",
+        "how to vet a camper van builder",
+      ],
+    },
+  },
+  {
     slug: "rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper",
     title:
       "Rugged Mountain Denali 3S & 3SC vs. 4x4 Super Cs: Why $225k Buyers Choose an Idaho RVIA Flatbed Camper",
