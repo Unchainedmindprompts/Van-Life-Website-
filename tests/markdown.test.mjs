@@ -41,11 +41,11 @@ const ALL_INDEXABLE_ROUTES = [
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 143 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 144 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    143,
-    "expected 143 indexable routes (17 core/showroom/garage/marketplace/systems/builders/trust + 24 compare matchups + 35 models + 10 builders + 20 brand hubs + 37 blog posts)"
+    144,
+    "expected 144 indexable routes (17 core/showroom/garage/marketplace/systems/builders/trust + 24 compare matchups + 35 models + 10 builders + 20 brand hubs + 38 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -111,6 +111,7 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/models/dynamax-isata-5-28ss-4x4.md",
     "/models/rugged-mountain-denali-3s.md",
     "/compare/entegra-condor-22t-vs-winnebago-ekko-22a.md",
+    "/blog/why-composite-box-rvs-are-outgrowing-steel-camper-vans.md",
     "/blog/factory-direct-camper-van-builders-vs-rv-dealers-vs-custom-art-vans.md",
     "/blog/rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper.md",
     "/blog/camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale.md",
@@ -179,6 +180,7 @@ test("llms.txt and llms-full.txt publish When to use and When NOT to use section
 
 test("Markdown serializer emits valid GFM pipe tables across upgraded articles", () => {
   for (const slug of [
+    "why-composite-box-rvs-are-outgrowing-steel-camper-vans",
     "factory-direct-camper-van-builders-vs-rv-dealers-vs-custom-art-vans",
     "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
     "rvia-vs-noah-custom-camper-van-insurance-financing-resale",

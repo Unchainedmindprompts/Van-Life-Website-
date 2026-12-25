@@ -139,8 +139,8 @@ test("toUtcIso8601 produces consistent UTC ISO 8601 timestamps", () => {
   );
 });
 
-test("all 37 blog posts carry >= 2 verified https:// primary citations", () => {
-  assert.equal(posts.length, 37);
+test("all 38 blog posts carry >= 2 verified https:// primary citations", () => {
+  assert.equal(posts.length, 38);
   for (const post of posts) {
     assert.ok(
       Array.isArray(post.citations) && post.citations.length >= 2,

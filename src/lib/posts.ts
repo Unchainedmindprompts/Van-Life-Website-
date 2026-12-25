@@ -31,6 +31,99 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "why-composite-box-rvs-are-outgrowing-steel-camper-vans",
+    title:
+      "Why I'm Not Buying Another Steel Camper Van: The 2013 Mountain-Bike Lesson and the Rise of Composite Box Rigs",
+    seoTitle: "Steel Camper Vans vs. Composite Box RVs: Why Physics Wins",
+    seoDescription:
+      "After seven seasons in a Sprinter Sportsmobile across Bend, Mesa, and Coeur d'Alene, here is why $180k–$250k steel vans hit a wall—and composite rigs win.",
+    excerpt:
+      "Just like mountain bikes spent decades perfecting bolt-on suspension and brakes while stuck on pre-2013 road-bike frame geometry, $180,000 to $250,000 camper vans have pushed bolt-on hardware to the edge inside stamped-steel parcel shells riddled with thermal bridges and curved tumblehome walls. Now that factory-direct composite habitats like AEONrv ($229,500) and AEONrv EXT ($239,500) cost virtually the same as top-tier steel Class B vans, fighting a metal cargo box has become optional.",
+    category: "Buying Guide",
+    readTime: "10 min",
+    date: "2026-12-25",
+    updated: "2026-12-25",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/steel-camper-vans-vs-composite-box-rvs-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Physics and buyer comparison ledger contrasting stamped-steel Class B cargo shells (Winnebago Revel 44E, Remote Vans Oasis and Aegis) against purpose-built thermal-bridge-free R-15 composite habitats (AEONrv and AEONrv EXT) and 4x4 composite truck platforms (Supertramp Paragon, Rugged Mountain Denali 3S and 3SC)",
+      caption:
+        "Stamped-steel Class B vans vs. purpose-built composite boxes at $180k–$250k: why thermal bridging, curved tumblehome walls, and straight-walled R-15 composite construction are reshaping what buyers get for the exact same money.",
+    },
+    about: [
+      "class-b",
+      "class-c-4x4",
+      "chassis:sprinter",
+      "chassis:transit",
+      "topic:gvwr-payload",
+    ],
+    mentions: [
+      "org:aeonrv",
+      "org:sportsmobile",
+      "org:winnebago",
+      "org:remote-vans",
+      "org:supertramp-campers",
+      "org:rugged-mountain-rv",
+      "org:storyteller-overland",
+      "model:aeonrv",
+      "model:aeonrv-ext",
+      "model:winnebago-revel",
+      "model:winnebago-ekko-22a",
+      "model:remote-vans-oasis",
+      "model:remote-vans-aegis",
+      "model:supertramp-paragon",
+      "model:rugged-mountain-denali-3s",
+      "model:storyteller-overland-mode",
+      "topic:flatbed-truck-camper",
+      "chassis:ford-super-duty",
+      "chassis:ram-5500",
+    ],
+    citations: [
+      {
+        name: "AEONrv — Official 2026 AEONrv Factory-Direct Data Sheet (12/16/2026)",
+        url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dd391ad0ee3bdd280b05_2026%20AEONrv%20Data%20Sheet%20-%2012-16-26.pdf",
+      },
+      {
+        name: "AEONrv — Official 2026 AEONrv EXT Factory-Direct Data Sheet (12/16/2026)",
+        url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      },
+      {
+        name: "Winnebago — Official MY2026 Revel 44E Specifications & Base MSRP",
+        url: "https://www.winnebago.com/models/revel-series/revel",
+      },
+      {
+        name: "Remote Vans — Official 2026 Adventure Van Lineup & Manufacturer Direct Pricing",
+        url: "https://remotevans.com/compare-adventure-vans/",
+      },
+      {
+        name: "Supertramp Campers — Official Paragon Ford F-350 4x4 Composite Specifications",
+        url: "https://supertrampcampers.com/paragon/",
+      },
+      {
+        name: "Rugged Mountain Custom RV — Official Factory-Direct Denali 3S & Composite 3SC Specifications",
+        url: "https://ruggedmountaincustomrv.com/",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Why I'm Not Buying Another Steel Camper Van: The 2013 Mountain-Bike Lesson and the Rise of Composite Box Rigs",
+      description:
+        "First-person editorial comparing $180,000–$250,000 stamped-steel Class B camper vans (Winnebago Revel 44E, Remote Vans Oasis and Aegis) against purpose-built thermal-bridge-free R-15 composite box rigs (AEONrv, AEONrv EXT, Supertramp Paragon, and Rugged Mountain Denali 3S / 3SC): thermal bridging, winter ski-trip condensation, curved tumblehome walls, straight-wall interior volume, CAD composite payload math, and where a steel van still wins.",
+      keywords: [
+        "steel camper van vs composite RV",
+        "AEONrv vs Sprinter camper van",
+        "AEONrv EXT review",
+        "camper van thermal bridging winter condensation",
+        "tumblehome camper van interior space",
+        "composite box RV vs Class B van",
+        "Rugged Mountain Denali 3SC composite",
+      ],
+    },
+  },
+  {
     slug: "factory-direct-camper-van-builders-vs-rv-dealers-vs-custom-art-vans",
     title:
       "Why I Walked Off RV Dealer Lots: Big-3 Conglomerates, Factory-Direct Builders, and the \"Art Van\" Trap",
