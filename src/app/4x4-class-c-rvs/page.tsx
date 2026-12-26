@@ -441,16 +441,15 @@ export default function FourByFourClassCShowroomPage() {
             </div>
           </div>
 
-          {/* ─── Band 7: Compact Availability & Builder Connection Strip ─── */}
+          {/* ─── Band 7: First-Person Buyer Questions & Builder Intros Strip ─── */}
           <div>
             <BuyerConciergeCard
               comparedModels={[
-                "AWD Compact Class C (Condor / EKKO / Granite Ridge / AEONrv)",
-                "4x4 Super C & Expedition (Accolade XT / Seneca XT / Isata 5 / HILT)",
+                "AWD Compact Class C",
+                "4x4 Super C & Composite Trucks",
               ]}
               sourceRoute="/4x4-class-c-rvs"
               defaultExpanded={false}
-              headline="Interested in One of These 4x4 Rigs? Check Availability."
             />
           </div>
         </div>

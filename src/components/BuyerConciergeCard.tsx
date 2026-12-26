@@ -59,6 +59,7 @@ const PATH_OPTIONS: { id: PurchasePath; label: string }[] = [
   { id: "new-in-stock", label: "New" },
   { id: "vetted-pre-owned", label: "Used" },
   { id: "custom-build-slot", label: "Custom Build" },
+  { id: "have-quote-to-audit", label: "Have a Quote" },
 ];
 
 export interface BuyerConciergeCardProps {
@@ -84,9 +85,9 @@ export default function BuyerConciergeCard({
   sourceRoute,
   defaultExpanded = false,
   defaultIntent = "vetted-fulfillment-match",
-  eyebrow = "In-Stock Vans & Builder Connections",
-  headline = "Interested in This Rig? Check Availability.",
-  subheadline = "Tell us where you're located and whether you're looking for new, used, or a custom build. When a matching rig or build spot is available through a dealer or builder partner, we'll connect you.",
+  eyebrow = "Questions & Builder Intros",
+  headline = "Have a Question Before You Buy?",
+  subheadline = "Tell me how you plan to travel (winter trips, dogs, garage height, or a quote you're looking at). Your note comes straight to my inbox—never a dealer call list—and if a builder or shop is a great fit, I'm happy to connect you directly.",
 }: BuyerConciergeCardProps) {
   const urlSearch = useUrlSearch();
   const urlHash = useUrlHash();
@@ -107,6 +108,20 @@ export default function BuyerConciergeCard({
     if (modelDisplayName) return [modelDisplayName];
     if (comparedModels && comparedModels.length > 0) return comparedModels;
     return ["Verified Class B / 4x4 Class C Shortlist"];
+  }, [modelDisplayName, comparedModels]);
+
+  const collapsedLead = useMemo(() => {
+    if (modelDisplayName) return `Looking at ${modelDisplayName}?`;
+    if (comparedModels && comparedModels.length === 1) {
+      return `Looking at ${comparedModels[0]}?`;
+    }
+    if (comparedModels && comparedModels.length === 2) {
+      return `Comparing ${comparedModels[0]} vs. ${comparedModels[1]}?`;
+    }
+    if (comparedModels && comparedModels.length > 2) {
+      return `Comparing ${comparedModels.slice(0, 2).join(" vs. ")} + ${comparedModels.length - 2} more?`;
+    }
+    return "Have a Question Before You Buy?";
   }, [modelDisplayName, comparedModels]);
 
   const [manualExpanded, setManualExpanded] = useState<boolean | null>(null);
@@ -156,7 +171,7 @@ export default function BuyerConciergeCard({
     return registerWebMcpTools([
       {
         name: "starryvan_fill_buyer_concierge_draft",
-        description: `Populate the visible StarryVan Availability & Pricing inquiry draft (${targetModels.join(" vs. ")}) for human review without submitting.`,
+        description: `Populate the visible StarryVan buyer question & builder intro draft (${targetModels.join(" vs. ")}) for human review without submitting.`,
         annotations: {
           readOnlyHint: false,
           destructiveHint: false,
@@ -292,7 +307,7 @@ export default function BuyerConciergeCard({
 
     if (!stateOrZip.trim()) {
       fail(
-        "Please enter your home State or ZIP so we can check regional availability, taxes, and elevation/winter fit."
+        "Please enter your State or ZIP so I can factor in winter climate, elevation, and nearby builder or service options."
       );
       return;
     }
@@ -323,10 +338,10 @@ export default function BuyerConciergeCard({
         website: botcheck,
         via: viaChannel,
       },
-      web3Subject: `StarryVan Availability Request: ${targetModels[0]}`,
+      web3Subject: `StarryVan Buyer Question: ${targetModels[0]}`,
       web3Fields: {
         topic: "buyer-concierge",
-        inquiry_type: "StarryVan Availability & Builder Inquiry",
+        inquiry_type: "StarryVan Buyer Question & Builder Intro",
         readiness_tier: readinessTier,
         concierge_intent: CONCIERGE_INTENT_LABELS[intent],
         buying_window: BUYING_TIMELINE_LABELS[timeline],
@@ -369,10 +384,11 @@ export default function BuyerConciergeCard({
           </p>
           <p className="text-xs sm:text-sm text-chalk/85 leading-relaxed">
             <strong className="text-chalk font-display uppercase tracking-wide mr-1.5">
-              Interested in {targetModels[0]}?
+              {collapsedLead}
             </strong>
-            Ask about regional availability, custom build timing, or current
-            options.
+            Ask me about payload, winter trips, garage height, or a quote
+            you&apos;re looking at&mdash;straight to my inbox, never a dealer
+            call list.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5 shrink-0">
@@ -384,7 +400,7 @@ export default function BuyerConciergeCard({
             }}
             className="px-5 py-3 text-xs font-display font-bold tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
           >
-            Check Availability &rarr;
+            Ask a Question &rarr;
           </button>
         </div>
       </div>
@@ -455,10 +471,10 @@ export default function BuyerConciergeCard({
         {status === "sent" ? (
           <div className="bg-basalt-deep border border-alpine-bright/50 rounded-sm p-6 space-y-3">
             <h4 className="font-display font-extrabold uppercase text-2xl text-chalk">
-              Request Sent ✓
+              Note Sent ✓
             </h4>
             <p className="text-sm text-chalk/85 leading-relaxed">
-              Thanks, {name.trim()}. We received your inquiry and will reply to{" "}
+              Thanks, {name.trim()}. I got your note and will reply to{" "}
               <strong className="text-champagne">{email.trim()}</strong> within
               1&ndash;2 business days.
             </p>
@@ -488,11 +504,11 @@ export default function BuyerConciergeCard({
 
             {/* Condition + Timeline */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-7">
                 <span className="block font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne mb-2">
-                  New, Used, or Custom Build
+                  What You&apos;re Looking At
                 </span>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {PATH_OPTIONS.map((opt) => {
                     const active = path === opt.id;
                     return (
@@ -501,7 +517,11 @@ export default function BuyerConciergeCard({
                         type="button"
                         onClick={() => {
                           setPathEdit(opt.id);
-                          setIntentEdit("vetted-fulfillment-match");
+                          setIntentEdit(
+                            opt.id === "have-quote-to-audit"
+                              ? "quote-sanity-check"
+                              : "vetted-fulfillment-match"
+                          );
                         }}
                         aria-pressed={active}
                         className={`px-2.5 py-2.5 rounded-xs font-mono text-xs font-bold uppercase border transition-colors cursor-pointer leading-tight ${
@@ -517,7 +537,7 @@ export default function BuyerConciergeCard({
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-5">
                 <span className="block font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne mb-2">
                   Timeline
                 </span>
@@ -610,14 +630,14 @@ export default function BuyerConciergeCard({
 
             <label className="block">
               <span className="block font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1.5">
-                Questions or Notes (Optional)
+                Your Question or Travel Plans (Optional)
               </span>
               <textarea
                 rows={2}
                 maxLength={1400}
                 value={notes}
                 onChange={(e) => setNotesEdit(e.target.value)}
-                placeholder="e.g. Looking for an AWD floor plan with 4-season plumbing or an upcoming custom build spot..."
+                placeholder="e.g. Winter ski trips with dogs, 10-ft garage door, payload math, or a quote / listing you're looking at..."
                 className={fieldCls}
               />
             </label>
@@ -630,7 +650,7 @@ export default function BuyerConciergeCard({
 
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-2 border-t border-white/12">
               <p className="font-mono text-[11px] text-chalk/65">
-                Direct email follow-up &middot;{" "}
+                Straight to my inbox &mdash; never a dealer call list &middot;{" "}
                 <Link
                   href="/privacy"
                   className="underline hover:text-champagne"
@@ -643,7 +663,7 @@ export default function BuyerConciergeCard({
                 disabled={status === "sending"}
                 className="px-6 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover disabled:opacity-60 text-chalk rounded-sm transition-colors shrink-0 cursor-pointer"
               >
-                {status === "sending" ? "Sending…" : "Send Request →"}
+                {status === "sending" ? "Sending…" : "Send Note →"}
               </button>
             </div>
           </form>

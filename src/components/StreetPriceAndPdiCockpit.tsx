@@ -176,7 +176,7 @@ export default function StreetPriceAndPdiCockpit({
             </div>
           </div>
 
-          {/* Inline Availability & Builder Connection Strip */}
+          {/* Inline Buyer Questions & Builder Intros Strip */}
           <div className="mt-6">
             <BuyerConciergeCard
               modelSlug={intel.modelId}
@@ -186,7 +186,6 @@ export default function StreetPriceAndPdiCockpit({
               sourceRoute={`/models/${intel.modelId}`}
               defaultExpanded={false}
               defaultIntent="vetted-fulfillment-match"
-              headline={`Interested in the ${intel.displayName}? Check Availability.`}
             />
           </div>
         </div>

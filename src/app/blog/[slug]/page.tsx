@@ -637,7 +637,7 @@ export default async function BlogPostPage({
             ) : null;
           })()}
 
-          {/* Slim Availability & Builder Connection Strip */}
+          {/* First-Person Buyer Questions & Builder Intros Strip */}
           <div className="my-12">
             <BuyerConciergeCard
               comparedModels={
@@ -645,9 +645,6 @@ export default async function BlogPostPage({
               }
               sourceRoute={`/blog/${post.slug}`}
               defaultExpanded={false}
-              eyebrow="In-Stock Vans & Builder Connections"
-              headline="Interested in One of These Vans? Check Regional Availability."
-              subheadline="Let us know which model you're researching and where you're located—we'll help connect you when a matching unit or build spot is available."
             />
           </div>
 

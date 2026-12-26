@@ -226,7 +226,7 @@ test("conversion UI, concierge forms, and discovery files contain zero founder b
   ];
 
   const bannedRe =
-    /buyer's[- ]side|buyer&apos;s[- ]side|13-year Sprinter|Sportsmobile owner|Founder Mark Abplanalp|Reviewed personally by Mark|Have Mark|Send to Mark|Send Mark a Note|Tell Mark|Mark reads|How Mark Works|Mark reviews|Only if you want Mark to|no-games|5-point|Your Logical Next Step/i;
+    /buyer's[- ]side|buyer&apos;s[- ]side|13-year Sprinter|Sportsmobile owner|Founder Mark Abplanalp|Reviewed personally by Mark|Have Mark|Send to Mark|Send Mark a Note|Tell Mark|Mark reads|How Mark Works|Mark reviews|Only if you want Mark to|no-games|5-point|Your Logical Next Step|gut[- ]check/i;
 
   for (const rel of auditedFiles) {
     const content = fs.readFileSync(path.join(root, rel), "utf8");
@@ -237,4 +237,15 @@ test("conversion UI, concierge forms, and discovery files contain zero founder b
       `Found banned phrase "${match?.[0] ?? ""}" in ${rel}`
     );
   }
+
+  const conciergeSource = fs.readFileSync(
+    path.join(root, "src/components/BuyerConciergeCard.tsx"),
+    "utf8"
+  );
+  assert.match(conciergeSource, /Have a Question Before You Buy\?/);
+  assert.match(
+    conciergeSource,
+    /Your note comes straight to my inbox—never a dealer call list/
+  );
+  assert.equal(conciergeSource.includes("Check Availability"), false);
 });

@@ -475,8 +475,8 @@ export default async function BrandHubPage({
             />
           )}
 
-          {/* Live Buyer Concierge & Quote Check Form (mark@starryvan.com) */}
-          <section id="buyer-concierge" className="scroll-mt-24">
+          {/* Direct First-Person Buyer Questions & Builder Intros */}
+          <section className="scroll-mt-24">
             <BuyerConciergeCard
               modelSlug={verifiedModels[0]?.van.id}
               modelDisplayName={
