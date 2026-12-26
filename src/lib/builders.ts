@@ -812,13 +812,13 @@ export const BUILDERS: BuilderProfile[] = [
     visualModelId: "rugged-mountain-denali-3s",
     fallbackChassis: "Class 5 Ram 5500 / Ford F-550 4x4 Flatbed",
     chassisPlatforms: [
-      "Class 5 Ram 5500 & Ford F-550 4x4 Flatbeds (Denali 1S, 3S, 3S XL & 3SC Composite)",
-      "1-Ton DRW 4x4 Pickup Beds & Flatbeds (Granite Series & X-Series)",
+      "Any Class 5+ (550/5500 & above) 4x4 Flatbed — Ram 5500, Ford F-550, 22,000-lb Ford F-600 & Chevy 5500HD / 6500HD w/ 9-ft or 11-ft Flatbed (Denali 3S / 3SC & Zero-Slide X12 / X14 / X12C / X14C)",
+      "1-Ton DRW 4x4 Pickup Beds & Flatbeds (Granite Series & Denali 1S)",
     ],
-    startingPriceHeadline: "Denali Flatbed Campers $92,150–$117,000+ Direct",
-    priceRangeSchema: "$92,150–$117,000+ factory-direct camper (~$195k–$245k w/ Class 5 4x4 truck)",
+    startingPriceHeadline: "X12/X14 & Denali Flatbed Campers $92,150–$118,000 Direct",
+    priceRangeSchema: "$92,150–$118,000 factory-direct camper (~$125k–$160k used flatbed / ~$195k–$245k new truck)",
     pricingContext:
-      "100% factory-direct Emmett, Idaho manufacturer pricing (zero RV dealer middlemen): Denali 1S $92,150, triple-slide Denali 3S $99,400, extended recliner Denali 3S XL $102,900, and zero-wood 1.5\" full-composite Denali 3SC $117,000 (excludes buyer-sourced Class 5 4x4 flatbed truck).",
+      "100% factory-direct Emmett, Idaho manufacturer pricing (zero RV dealer middlemen): zero-slide X12 ~$95,000, X14 $101,000, composite X14C $118,000; triple-slide Denali 3S $99,400, 3S XL $102,900, and composite 3SC $117,000. Smart-Entry used commercial flatbed rigs start ~$125,000–$160,000 all-in; brand-new Class 5+ trucks total ~$195,000–$245,000.",
     rviaNote:
       "Official RVIA-certified manufacturer in Emmett, Idaho—every Denali, Granite, and X-Series unit carries an RVIA seal complying with NFPA 1192 standards, simplifying truck-camper RV loan financing and Agreed-Value recreational insurance policies.",
     powerBadgeShort: "314Ah–1,570Ah Li (~4.0–20.1 kWh)",
@@ -860,23 +860,30 @@ export const BUILDERS: BuilderProfile[] = [
     ],
     linkedVerifiedModelIds: [
       "rugged-mountain-denali-3s",
+      "rugged-mountain-x12-x14",
+      "winnebago-arka-20z",
       "supertramp-paragon",
       "dynamax-isata-5-28ss-4x4",
       "entegra-accolade-xt-29t",
     ],
     compareMatchups: [
       {
+        title: "Winnebago ARKA 20Z vs. Rugged Mountain X12 / X14",
+        subtitle: "Zero-Slide Ram 5500 Expedition Truck vs. Decoupled Class 5+ Flatbed",
+        href: "/compare/winnebago-arka-20z-vs-rugged-mountain-x12-x14",
+      },
+      {
+        title: "Rugged Mountain X12 / X14 vs. Denali 3S / 3SC",
+        subtitle: "Zero-Slide Victron & Timberline vs. Triple-Slide 250 Sq. Ft.",
+        href: "/compare/rugged-mountain-x12-x14-vs-rugged-mountain-denali-3s",
+      },
+      {
         title: "Denali 3S ($99.4k Camper) vs. Isata 5 ($284.5k) vs. Accolade XT ($331.4k)",
         subtitle: "Compare Class 5 Flatbed Camper + Truck Total Against 4x4 Super Cs",
         href: "/compare?vans=rugged-mountain-denali-3s,dynamax-isata-5-28ss-4x4,entegra-accolade-xt-29t",
       },
-      {
-        title: "Denali 3S vs. Supertramp Paragon ($199k) vs. AEONrv ($229.5k)",
-        subtitle: "Compare Factory-Direct Western 4x4 Alternatives",
-        href: "/compare?vans=rugged-mountain-denali-3s,supertramp-paragon,aeonrv",
-      },
     ],
-    verifiedDate: "2026-12-21",
+    verifiedDate: "2026-12-26",
   },
 ];
 

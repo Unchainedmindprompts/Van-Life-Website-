@@ -60,7 +60,8 @@ export function shortSerpModelName(van: VanModel): string {
     .replace(/\s+Series$/, "")
     .replace(/^Lineage Series VT$/, "Lineage VT")
     .replace(/^Isata 5 28SS 4x4$/, "Isata 5 28SS")
-    .replace(/^Denali 3S \/ 3SC$/, "Denali 3S");
+    .replace(/^Denali 3S \/ 3SC$/, "Denali 3S")
+    .replace(/^X12 \/ X14 & Composite X12C \/ X14C$/, "X12 / X14");
 
   return formatVanName(shortMaker, shortModel);
 }

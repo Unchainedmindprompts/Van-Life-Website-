@@ -2,8 +2,9 @@ import type { PostContent } from "../post-types";
 
 export const article_bestCompact4x4ClassCRvs: PostContent = {
   "slug": "best-compact-4x4-class-c-rvs",
-  "intro": "A zero-slide 4x4 Class C crossover exists to solve three hard physical ceilings of a ~79-inch-wide steel Class B cargo van—18-to-37-gallon water tanks, cramped single-room wet baths, and stamped-steel thermal bridges—without taking on the heavy mechanisms and leaky seals of a slide-out campground Class C. Across all twelve zero-slide composite models in our primary-source-verified 35-model ledger, the market splits straight down the frame rails: eight build onto 9,950-to-11,030-lb AWD cutaway van chassis with no low-range transfer case ($215,551 to ~$284,850), and four bolt torsion-isolated composite habitats onto true two-speed 4x4 heavy-duty pickup truck frames ($199,000 to $505,222, including one currently on production hiatus).",
+  "intro": "A zero-slide 4x4 Class C crossover exists to solve three hard physical ceilings of a ~79-inch-wide steel Class B cargo van—18-to-37-gallon water tanks, cramped single-room wet baths, and stamped-steel thermal bridges—without taking on the heavy mechanisms and leaky seals of a slide-out campground Class C. Across all fourteen zero-slide composite models in our primary-source-verified 37-model ledger, the market splits straight down the frame rails: eight build onto 9,950-to-11,030-lb AWD cutaway van chassis with no low-range transfer case ($215,551 to ~$284,850), and six bolt composite habitats onto true two-speed 4x4 heavy-duty truck frames ($95,000+ camper-only flatbeds and $199,000 to $505,222 turnkey builds, including one currently on production hiatus).",
   "relatedSlugs": [
+    "winnebago-arka-20z-vs-rugged-mountain-x12-x14-denali-3s-class-5-4x4",
     "rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper",
     "best-sprinter-awd-camper-vans",
     "best-transit-based-class-b-vans",
@@ -13,16 +14,16 @@ export const article_bestCompact4x4ClassCRvs: PostContent = {
   "blocks": [
     {
       "type": "callout",
-      "text": "**Editorial scope & verification standard:** This comparison covers only **zero-slide AWD composite crossovers and 4x4 bed-delete expedition trucks** (`12` verified zero-slide models out of the `16` crossover/truck rigs in our `35-model` verified ledger). Full-wall and triple-slide heavy 4x4 rigs—the [Dynamax Isata 5 28SS 4x4](/models/dynamax-isata-5-28ss-4x4), [Jayco Seneca XT 29T](/models/jayco-seneca-xt-29t), [Entegra Coach Accolade XT 29T](/models/entegra-accolade-xt-29t), and factory-direct Idaho RVIA [Rugged Mountain Denali 3S / 3SC](/models/rugged-mountain-denali-3s) ([reviewed in our Denali Flatbed vs. Super C Guide](/blog/rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper))—are covered separately in our [4x4 Class C & Super C Showroom](/4x4-class-c-rvs) rather than this zero-slide engineering audit. Every dimension, tank volume, kWh figure, price conflict, and omitted spec traces directly to each builder's published datasheets, brochures, and window stickers."
+      "text": "**Editorial scope & verification standard:** This comparison covers only **zero-slide AWD composite crossovers and 4x4 bed-delete / flatbed expedition trucks** (`14` verified zero-slide models out of the `18` crossover/truck rigs in our `37-model` verified ledger). Full-wall and triple-slide heavy 4x4 rigs—the [Dynamax Isata 5 28SS 4x4](/models/dynamax-isata-5-28ss-4x4), [Jayco Seneca XT 29T](/models/jayco-seneca-xt-29t), [Entegra Coach Accolade XT 29T](/models/entegra-accolade-xt-29t), and factory-direct Idaho RVIA [Rugged Mountain Denali 3S / 3SC](/models/rugged-mountain-denali-3s) ([reviewed in our Denali Flatbed vs. Super C Guide](/blog/rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper))—are covered separately in our [4x4 Class C & Super C Showroom](/4x4-class-c-rvs) rather than this zero-slide engineering audit. Every dimension, tank volume, kWh figure, price conflict, and omitted spec traces directly to each builder's published datasheets, brochures, and window stickers."
     },
     {
       "type": "h2",
       "heading": "The Core Engineering Split: AWD Van Cutaways vs. 2-Speed 4x4 Truck Frames",
-      "text": "Marketing departments blur the words *AWD*, *4x4*, *B+*, and *Expedition RV* together, so separate the drivetrain physics first. **Group 1 (The 8 AWD Cutaway Crossovers)**—the [Winnebago EKKO 22A](/models/winnebago-ekko-22a), [Jayco Granite Ridge 22T](/models/jayco-granite-ridge-22t), [AEONrv](/models/aeonrv), [AEONrv EXT](/models/aeonrv-ext), [Entegra Coach Condor 22T](/models/entegra-condor-22t), [Winnebago EKKO 23B](/models/winnebago-ekko-23b), [Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao), and [Entegra Coach Condor 23S](/models/entegra-condor-23s)—start as commercial Ford Transit or Mercedes-Benz Sprinter cab-chassis cutaways. They drive like refined modern vans on 80-mph interstates and walk confidently up snowy ski-area passes and washboard BLM gravel, **but none of the eight has a two-speed low-range transfer case (`4-Low`)**. **Group 2 (The 4 4x4 Bed-Delete Expedition Trucks)**—the [Supertramp Paragon](/models/supertramp-paragon), [Rossmönster Baja Trail](/models/rossmonster-baja), [Supertramp Megatron](/models/supertramp-megatron), and [Storyteller GXV HILT](/models/storyteller-gxv-hilt)—sit on heavy-duty Ford F-350, Ford F-550, or Class 5 Ram 5500 frames with true mechanical low-range gearing, solid front axles, and frame-flex isolation."
+      "text": "Marketing departments blur the words *AWD*, *4x4*, *B+*, and *Expedition RV* together, so separate the drivetrain physics first. **Group 1 (The 8 AWD Cutaway Crossovers)**—the [Winnebago EKKO 22A](/models/winnebago-ekko-22a), [Jayco Granite Ridge 22T](/models/jayco-granite-ridge-22t), [AEONrv](/models/aeonrv), [AEONrv EXT](/models/aeonrv-ext), [Entegra Coach Condor 22T](/models/entegra-condor-22t), [Winnebago EKKO 23B](/models/winnebago-ekko-23b), [Tiffin Open Trail 25 AO](/models/tiffin-open-trail-25ao), and [Entegra Coach Condor 23S](/models/entegra-condor-23s)—start as commercial Ford Transit or Mercedes-Benz Sprinter cab-chassis cutaways. They drive like refined modern vans on 80-mph interstates and walk confidently up snowy ski-area passes and washboard BLM gravel, **but none of the eight has a two-speed low-range transfer case (`4-Low`)**. **Group 2 (The 6 True 4x4 Truck-Frame Expedition & Flatbed Rigs)**—the [Rugged Mountain X12 / X14 & Composite X12C / X14C](/models/rugged-mountain-x12-x14), [Supertramp Paragon](/models/supertramp-paragon), [2027 Winnebago ARKA 20Z](/models/winnebago-arka-20z), [Rossmönster Baja Trail](/models/rossmonster-baja), [Supertramp Megatron](/models/supertramp-megatron), and [Storyteller GXV HILT](/models/storyteller-gxv-hilt)—sit on heavy-duty Ford F-350, Ford F-550/F-600, Chevy 5500HD/6500HD, or Class 5 Ram 5500 truck frames with true mechanical low-range gearing and solid front axles."
     },
     {
       "type": "table",
-      "caption": "All 12 Verified Zero-Slide 4x4 & AWD Composite Crossovers and Expedition Trucks (Normalized Specs)",
+      "caption": "All 14 Verified Zero-Slide 4x4 & AWD Composite Crossovers and Expedition Trucks (Normalized Specs)",
       "headers": [
         "Model & Drivetrain Class",
         "Verified Footprint (L × W × H) & GVWR",
@@ -88,11 +89,25 @@ export const article_bestCompact4x4ClassCRvs: PostContent = {
           "~$284,850+ (Dealer MSRP; no web MSRP)"
         ],
         [
+          "[Rugged Mountain X12 / X14 & X12C / X14C](/models/rugged-mountain-x12-x14) · Class 5+ 4x4 Flatbed (4-Low)",
+          "~24' 6\"–27' 0\" × 96\" × ~12' 0\"–13' 0\" mounted · 19,500–22,000 lbs GVWR (14-ft door)",
+          "80 gal fresh (667 lbs) / 77–78 gal gray / 35–36 gal black",
+          "Split residential dry bath · 314Ah Li (~4.02 kWh base) + Victron 3,000W + 1,200W–1,600W solar",
+          "$95k–$118k camper (~$125k–$160k used flatbed / ~$195k–$245k new)"
+        ],
+        [
           "[Supertramp Paragon](/models/supertramp-paragon) · Ford F-350 7.3L V8 4x4 (4-Low)",
           "Ext. dims & GVWR not published · 7' 0\" int. height",
           "40 gal fresh (334 lbs) / up to 20 gal gray",
           "Wet bath + garage shower (portable cassette) · 300Ah (~3.84 kWh; 900Ah opt)",
           "$199,000+ (Turnkey truck + habitat)"
+        ],
+        [
+          "[2027 Winnebago ARKA 20Z](/models/winnebago-arka-20z) · Ram 5500 Cummins 4x4 (4-Low)",
+          "26' 7\" × 96\" × 11' 9\" · 19,500 lbs GVWR (Clears 12-ft shop door!)",
+          "60 gal fresh (500 lbs) / 40 gal gray",
+          "Hidden 24\"×38\" shower + cassette · 8.4 kWh 51V (up to 16.8 kWh) + EcoFlow 48V hub + 800W–1,200W solar",
+          "$331,863+ MSRP (~$298k–$345k street)"
         ],
         [
           "[Rossmönster Baja Trail](/models/rossmonster-baja) · Ford F-350 Lariat 4x4 (4-Low)",
@@ -154,8 +169,8 @@ export const article_bestCompact4x4ClassCRvs: PostContent = {
     },
     {
       "type": "h2",
-      "heading": "Group 2: The 4 True 4x4 Bed-Delete Expedition Trucks ($199,000 to $505,222)",
-      "text": "When graded gravel turns into deeply rutted two-track ledges, diagonal washouts, and 12,000-foot Colorado shelf roads, unibody van front subframes and cutaway rear overhangs run out of articulation and departure angle. True bed-delete composite trucks solve both—at radically different price tiers."
+      "heading": "Group 2: The 6 True 4x4 Truck-Frame Expedition & Flatbed Rigs ($95k+ Campers & $199k–$505k Turnkey)",
+      "text": "When graded gravel turns into deeply rutted two-track ledges, diagonal washouts, and 12,000-foot Colorado shelf roads, unibody van front subframes and cutaway rear overhangs run out of articulation and departure angle. True 4x4 truck-frame builds solve both—now spanning everything from factory-direct Class 5+ zero-slide flatbeds ([Rugged Mountain X12 / X14](/models/rugged-mountain-x12-x14)) and Winnebago's torsion-isolated Ram 5500 ([2027 Winnebago ARKA 20Z](/models/winnebago-arka-20z)) up to the $505,222 [Storyteller GXV HILT](/models/storyteller-gxv-hilt). Read our full [Class 5 4x4 ARKA 20Z vs. Rugged Mountain X12/X14 & Denali 3S ledger](/blog/winnebago-arka-20z-vs-rugged-mountain-x12-x14-denali-3s-class-5-4x4) for the deep chassis, pricing, and slide-out breakdown."
     },
     {
       "type": "h3",

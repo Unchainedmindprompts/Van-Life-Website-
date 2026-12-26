@@ -43,6 +43,7 @@ export const MARKET: MarketBrand[] = [
       { id: "winnebago-solis-pocket", name: "Solis Pocket", chassis: "ProMaster" },
       { id: "winnebago-ekko-22a", name: "EKKO 22A", chassis: "Transit AWD Cutaway", verified: true, vehicleType: "crossover-truck" },
       { id: "winnebago-ekko-23b", name: "EKKO 23B", chassis: "Sprinter AWD Cutaway", verified: true, vehicleType: "crossover-truck" },
+      { id: "winnebago-arka-20z", name: "ARKA 20Z", chassis: "Ram 5500 4x4 Expedition", verified: true, vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
     ],
   },
   {
@@ -378,7 +379,8 @@ export const MARKET: MarketBrand[] = [
     type: "builder",
     note: "Emmett, Idaho factory-direct RVIA four-season flatbed and slide-in truck camper manufacturer (wood & 1.5\" full-composite).",
     models: [
-      { id: "rugged-mountain-denali-3s", name: "Denali 3S / 3SC", chassis: "Ram 5500 / Ford F-550 4x4 Flatbed", verified: true, vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+      { id: "rugged-mountain-denali-3s", name: "Denali 3S / 3SC", chassis: "Class 5+ 4x4 Flatbed (550/5500+)", verified: true, vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
+      { id: "rugged-mountain-x12-x14", name: "X12 / X14 & Composite X12C / X14C", chassis: "Class 5+ 4x4 Flatbed (550/5500+)", verified: true, vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
       { id: "rugged-mountain-denali-1s", name: "Denali 1S", chassis: "Class 4 / Class 5 4x4 Flatbed", vehicleType: "crossover-truck", vehicleWing: "super-c-4x4" },
       { id: "rugged-mountain-granite-11rl", name: "Granite 11RL", chassis: "1-Ton DRW 4x4 Pickup", vehicleType: "crossover-truck", vehicleWing: "awd-class-c" },
     ],

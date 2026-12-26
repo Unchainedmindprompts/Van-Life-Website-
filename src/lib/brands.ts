@@ -45,13 +45,13 @@ export const BRAND_HUBS: BrandHubProfile[] = [
     headquarters: "Forest City, Iowa",
     channelType: "National RV Dealer Network",
     rviaStatus: "RVIA Certified (NFPA 1192)",
-    priceBandHeadline: "$147,668 – $266,929+ Factory MSRP",
-    chassisPlatforms: "Mercedes-Benz Sprinter AWD · Ford Transit AWD Cutaway · Ram ProMaster",
+    priceBandHeadline: "$147,668 – $331,901+ Factory MSRP",
+    chassisPlatforms: "Mercedes-Benz Sprinter AWD · Ford Transit AWD Cutaway · Ram ProMaster · Ram 5500 4x4 (ARKA 20Z)",
     overview:
-      "Winnebago Industries builds the highest-volume Class B camper van and compact AWD Class C lineup in North America—spanning the Ram ProMaster Solis and Travato, the AWD Sprinter 144 Revel, and the AWD cutaway EKKO 22A and EKKO 23B.",
+      "Winnebago Industries builds the highest-volume Class B camper van, compact AWD Class C, and Class 5 4x4 expedition lineup in North America—spanning the Ram ProMaster Solis and Travato, the AWD Sprinter 144 Revel, the AWD cutaway EKKO 22A and EKKO 23B, and the Ram 5500 4x4 torsion-isolated ARKA 20Z.",
     buyingPosture:
-      "High factory MSRPs are routinely discounted 18%–26% on regional RV dealer lots, so buyers should always benchmark net out-the-door quotes against transparent see-through builders like Remote Vans, AEONrv, and Storyteller Overland.",
-    verifiedDate: "2026-12-22",
+      "High factory MSRPs are routinely discounted on regional RV dealer lots, so buyers should always benchmark net out-the-door quotes against transparent factory-direct builders like Remote Vans, AEONrv, Rugged Mountain Custom RV, and Storyteller Overland.",
+    verifiedDate: "2026-12-26",
     websiteUrl: "https://www.winnebago.com",
     pivotModelSlug: "winnebago-revel",
     faqs: [

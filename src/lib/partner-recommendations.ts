@@ -252,6 +252,7 @@ const SUPER_C_AND_EXPEDITION_SLUGS = new Set([
   "dynamax-isata-5-28ss-4x4",
   "rossmonster-baja",
   "storyteller-gxv-hilt",
+  "winnebago-arka-20z",
 ]);
 
 export function getFeelFeltFoundPivotForModel(

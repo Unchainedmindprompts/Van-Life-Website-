@@ -82,11 +82,11 @@ test("trust anchor pages /about, /contact, and /privacy each carry >= 500 chars 
   }
 });
 
-test("stripInlineMarkdown cleans all FAQ answers across 38 blog posts and 35 model guides", () => {
+test("stripInlineMarkdown cleans all FAQ answers across 39 blog posts and 37 model guides", () => {
   const rawMdLinkRe = /\[[^\]]+\]\([^)]+\)/;
   const rawBoldRe = /\*\*[^*\n]+\*\*/;
 
-  assert.equal(posts.length, 38);
+  assert.equal(posts.length, 39);
   for (const post of posts) {
     const content = postContent[post.slug];
     assert.ok(content, `missing postContent for ${post.slug}`);
@@ -150,7 +150,7 @@ test("stripInlineMarkdown cleans all FAQ answers across 38 blog posts and 35 mod
     }
   }
 
-  assert.equal(modelPages.length, 35);
+  assert.equal(modelPages.length, 37);
   for (const model of modelPages) {
     for (const faq of model.faqs) {
       const cleanedQ = stripInlineMarkdown(faq.question);
@@ -191,8 +191,8 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    144,
-    `expected 144 prerendered HTML pages, found ${htmlFiles.length}`
+    151,
+    `expected 151 prerendered HTML pages, found ${htmlFiles.length}`
   );
   assert.ok(
     htmlFiles.some((f) => f.endsWith("4x4-class-c-rvs.html")),
@@ -203,6 +203,7 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
     "expected prerendered garage.html in .next/server/app"
   );
   for (const newGuideSlug of [
+    "winnebago-arka-20z-vs-rugged-mountain-x12-x14-denali-3s-class-5-4x4",
     "why-composite-box-rvs-are-outgrowing-steel-camper-vans",
     "factory-direct-camper-van-builders-vs-rv-dealers-vs-custom-art-vans",
     "rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper",
@@ -245,6 +246,8 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
     "rossmonster-baja",
     "storyteller-gxv-hilt",
     "rugged-mountain-denali-3s",
+    "winnebago-arka-20z",
+    "rugged-mountain-x12-x14",
   ]) {
     assert.ok(
       htmlFiles.some((f) => f.endsWith(`${crossoverSlug}.html`)),
@@ -631,7 +634,7 @@ test("modelPages hub-to-spoke internal linking covers core sleeping & comparison
   const validSlugs = new Set(posts.map((p) => p.slug));
   const inboundCounts = new Map();
 
-  assert.equal(modelPages.length, 35);
+  assert.equal(modelPages.length, 37);
   for (const model of modelPages) {
     assert.ok(
       Array.isArray(model.relatedSlugs) && model.relatedSlugs.length >= 4,

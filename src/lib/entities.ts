@@ -344,6 +344,14 @@ export const ENTITIES: Record<string, EntityDef> = {
     "@type": "Product",
     name: "Rugged Mountain Denali 3S",
   },
+  "model:rugged-mountain-x12-x14": {
+    "@type": "Product",
+    name: "Rugged Mountain X12 / X14",
+  },
+  "model:winnebago-arka-20z": {
+    "@type": "Product",
+    name: "Winnebago ARKA 20Z",
+  },
   "org:zephyr-van": {
     "@type": "Brand",
     name: "Zephyr Van",

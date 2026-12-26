@@ -33,6 +33,8 @@ import accoladeXt29tFacts from "../../data/facts/entegra-accolade-xt-29t.json" w
 import senecaXt29tFacts from "../../data/facts/jayco-seneca-xt-29t.json" with { type: "json" };
 import isata528ssFacts from "../../data/facts/dynamax-isata-5-28ss-4x4.json" with { type: "json" };
 import denali3sFacts from "../../data/facts/rugged-mountain-denali-3s.json" with { type: "json" };
+import arka20zFacts from "../../data/facts/winnebago-arka-20z.json" with { type: "json" };
+import x12x14Facts from "../../data/facts/rugged-mountain-x12-x14.json" with { type: "json" };
 
 export interface FactAttribute {
   attribute: string;
@@ -95,6 +97,8 @@ export const FACT_LEDGERS_BY_SLUG: Record<string, FactLedger> = {
   "jayco-seneca-xt-29t": senecaXt29tFacts as unknown as FactLedger,
   "dynamax-isata-5-28ss-4x4": isata528ssFacts as unknown as FactLedger,
   "rugged-mountain-denali-3s": denali3sFacts as unknown as FactLedger,
+  "winnebago-arka-20z": arka20zFacts as unknown as FactLedger,
+  "rugged-mountain-x12-x14": x12x14Facts as unknown as FactLedger,
 };
 
 export function getFactLedger(slug: string): FactLedger | undefined {

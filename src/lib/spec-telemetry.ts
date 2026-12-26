@@ -221,6 +221,16 @@ const TELEMETRY_DISPLAY_OVERRIDES: Record<string, TelemetryDisplayOverride> = {
     batteryShort: "314Ah Li (1,570 Opt)",
     garageShort: "9' 6\" Box · 14-ft Mounted Door",
   },
+  "winnebago-arka-20z": {
+    batteryKwh: 8.4,
+    batteryShort: "8.4 kWh 51V (16.8 Opt)",
+    garageShort: "26' 7\" L × 11' 9\" H · 12-ft Door",
+  },
+  "rugged-mountain-x12-x14": {
+    batteryKwh: 4.02,
+    batteryShort: "314Ah Li + 1.2–1.6kW Solar",
+    garageShort: "8' 6\" Box · 14-ft Mounted Door",
+  },
   "used-winnebago-boldt": {
     batteryKwh: null,
     batteryShort: "Pure3 58V Li",

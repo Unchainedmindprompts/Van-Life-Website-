@@ -327,10 +327,26 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
   "rugged-mountain-denali-3s": {
     lengthLabel: "12' 7\" Box (~25' Rig)",
     roofLabel: "9' 6\" Box · 14-Ft Bay Door",
-    chassisCallout: "Ram 5500 / F-550 4x4 Flatbed · 3-Slide RVIA Camper",
+    chassisCallout: "Class 5+ 4x4 Flatbed · 3-Slide RVIA Camper",
     garageRefFeet: 14,
     caption:
-      "Scale elevation · Rugged Mountain Denali 3S / 3SC Factory-Direct Triple-Slide Flatbed Camper on Class 5 4x4 (12' 7\" Floor · 96\" W)",
+      "Scale elevation · Rugged Mountain Denali 3S / 3SC Factory-Direct Triple-Slide Flatbed Camper on Class 5+ 4x4 (12' 7\" Floor · 96\" W)",
+  },
+  "winnebago-arka-20z": {
+    lengthLabel: "26' 7\"",
+    roofLabel: "11' 9\" H · Clears 12-Ft Door",
+    chassisCallout: "Ram 5500 4x4 · Torsion-Free Composite",
+    garageRefFeet: 12,
+    caption:
+      "Scale elevation · 2027 Winnebago ARKA 20Z Ram 5500 4x4 Torsion-Free Expedition Truck (26' 7\" L × 11' 9\" H · 96\" W)",
+  },
+  "rugged-mountain-x12-x14": {
+    lengthLabel: "11' 9\" / 14' 0\" Floor",
+    roofLabel: "8' 6\" Box · 14-Ft Bay Door",
+    chassisCallout: "Class 5+ 4x4 Flatbed · Zero-Slide RVIA Camper",
+    garageRefFeet: 14,
+    caption:
+      "Scale elevation · Rugged Mountain X12 / X14 & Composite X12C / X14C Zero-Slide Flatbed Camper on Class 5+ 4x4 (96\" W)",
   },
   "used-winnebago-boldt": {
     silhouette: "sprinter-170-ext-awd",

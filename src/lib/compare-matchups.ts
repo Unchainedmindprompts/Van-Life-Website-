@@ -531,6 +531,86 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
       "You want Storyteller's GrooveLounge second-row seating/bed versatility and a broad nationwide Storyteller Overland dealer service network.",
     ],
   },
+  {
+    slug: "winnebago-arka-20z-vs-storyteller-gxv-hilt",
+    leftId: "winnebago-arka-20z",
+    rightId: "storyteller-gxv-hilt",
+    category: "crossover-truck",
+    shortLabel: "Winnebago ARKA 20Z vs. Storyteller GXV HILT",
+    eyebrow: "Ram 5500 4x4 Torsion-Free Expedition Showdown",
+    verdictSummary:
+      "Both build zero-slide composite expedition habitats onto the identical 19,500-lb GVWR Ram 5500 4x4 6.7L Cummins chassis with torsion-isolated subframes and 41-inch tires (standard on HILT, Overland Package on ARKA), yet they sit roughly $173,000 apart at base price ($331,863–$331,901 base MSRP on Winnebago ARKA 20Z vs. $505,222 See-Through on Storyteller GXV HILT). The ARKA 20Z keeps length trimmer at 26' 7\" and drops exterior height to 11' 9\" so it clears a 12-foot RV shop door, adds a 15,000-lb hitch and a full-height rear L-track barn-door bike garage, and uses an EcoFlow 48V hub with 60 gallons of fresh water. Paying $173k+ more for the GXV HILT buys standard LiquidSpring active hydraulic suspension, double the fresh water (120 gal vs. 60 gal), 74 gallons of dual-tank diesel range (vs. 52 gal), 16.8 kWh M-Power lithium with 6,000W dual inverters, a 20,000-lb front winch, and a Carbon/Kevlar vacuum-infused capsule—at the cost of a 29' 0\" footprint and 12' 7\" height requiring a 14-foot bay door.",
+    chooseLeftWhen: [
+      "You want Ram 5500 4x4 torsion-free articulation, 15,000-lb towing, and optional 41-inch Buckstop super singles for ~$160k–$175k less than a GXV HILT.",
+      "Your storage bay has a 12-foot RV shop door (11' 9\" clears cleanly, whereas HILT's 12' 7\" requires a 14-foot commercial door).",
+      "You want full-height rear barn doors with 500-lb L-track to roll muddy bikes and skis straight inside.",
+    ],
+    chooseRightWhen: [
+      "You plan multi-week remote runs where 120 gallons of internal fresh water (+60 gal) and 74 gallons of dual-tank diesel (+22 gal) replace town resupply stops.",
+      "You want LiquidSpring active hydraulic suspension, Carbon/Kevlar walls, 16.8 kWh lithium, 6,000W dual inverters, and a 20,000-lb winch included turnkey out of the box.",
+      "You have 14-foot bay door clearance (or outdoor storage) for its 29' 0\" length and 12' 7\" roof height.",
+    ],
+  },
+  {
+    slug: "winnebago-arka-20z-vs-rugged-mountain-x12-x14",
+    leftId: "winnebago-arka-20z",
+    rightId: "rugged-mountain-x12-x14",
+    category: "crossover-truck",
+    shortLabel: "Winnebago ARKA 20Z vs. Rugged Mountain X12/X14",
+    eyebrow: "Turnkey Ram 5500 Expedition Truck vs. Zero-Slide Class 5 Flatbed",
+    verdictSummary:
+      "Both deliver true zero-slide, four-season living on a 19,500-lb+ Class 5 4x4 truck—you pull in during a snowstorm, put it in Park, and 100% of the cabin works with zero slide motors or seals—yet they solve completely different buyer priorities. The 2027 Winnebago ARKA 20Z ($331,863–$331,901 base MSRP; ~$320k–$345k Overland street) wins on turnkey off-road physics with its factory 4-point pillow-block torsion-free mount, optional 41-inch Buckstop super singles, rear L-track barn-door bike garage, and 11' 9\" height that fits a 12-foot RV shop door. Rugged Mountain's factory-direct X12 / X14 ($95,000–$118,000 camper; ~$125k–$160k on a clean used flatbed or ~$195k–$245k on a new Class 5 truck) counters with 80 gallons of heated fresh water (+20 gal), a split residential dry bath with a 35–36 gal black tank, open Victron MultiPlus 3,000W electronics with 1,200W–1,600W solar, and the freedom to bolt onto any gas or diesel 550/5500+ flatbed—though adding 41-inch super singles and a torsion-free flatbed aftermarket would erase most of the price gap.",
+    chooseLeftWhen: [
+      "You want a single-invoice, factory-warrantied rig with 4-point torsion-free articulation and 41-inch Buckstop super singles ready for rugged off-camber trails on Day 1.",
+      "You need an 11' 9\" exterior height to clear a 12-foot RV shop door and a heated rear barn-door garage for bikes and skis.",
+      "You prefer walk-through cab-to-coach convenience and nationwide Winnebago dealership financing and support.",
+    ],
+    chooseRightWhen: [
+      "You want to save $90,000 to $190,000+ (including the $125k–$160k clean used-flatbed entry path) for Forest Service roads, ski passes, and heavy towing rather than 41-inch rock crawling.",
+      "You want 80 gallons of heated fresh water, a real split dry bath, open Victron 3,000W + 1,200W–1,600W solar hardware, and a Timberline diesel heater with its own 5-gallon tank.",
+      "You want to choose your own Class 5+ truck (Ram 5500, Ford F-550/F-600 including the 7.3L gas V8, or Chevy 5500HD/6500HD) and keep your camper when you swap trucks years later.",
+    ],
+  },
+  {
+    slug: "winnebago-arka-20z-vs-rugged-mountain-denali-3s",
+    leftId: "winnebago-arka-20z",
+    rightId: "rugged-mountain-denali-3s",
+    category: "crossover-truck",
+    shortLabel: "Winnebago ARKA 20Z vs. Rugged Mountain Denali 3S",
+    eyebrow: "Zero-Slide Off-Road Capsule vs. Triple-Slide Class 5 Flatbed",
+    verdictSummary:
+      "This matchup pits two opposite philosophies on the same 19,500-lb Class 5 4x4 weight class: trail articulation and 12-foot-door agility versus residential apartment-sized basecamp comfort. The 2027 Winnebago ARKA 20Z ($331,863–$331,901 base MSRP; ~$298k–$345k street) uses a 4-point torsion-free mount, zero slides, an 11' 9\" height, optional 41-inch Buckstop super singles, and a rear L-track bike bay to travel hard backcountry roads and park inside a 12-foot shop—trading away interior sprawl for a compact wet bath and narrow aisle. The factory-direct Rugged Mountain Denali 3S / 3SC ($99,400 wood / $117,000 composite camper; ~$125k–$160k on a clean used flatbed or ~$195k–$245k on a new Class 5 truck) trades off-camber trail articulation and quick zero-setup stops for three Lippert Schwintek slides opening into 206–250 sq. ft., a kitchen island, theater recliners, a walk-in dry bath, 80 gallons of heated fresh water, and decoupled truck ownership on any 550/5500+ flatbed.",
+    chooseLeftWhen: [
+      "You move camps frequently, arrive late in winter weather, and refuse to level a truck or clear snow off slide-out roofs before bed.",
+      "You want genuine 4-point torsion-free articulation, 41-inch Overland tires, a rear L-track bike garage, and 12-foot RV shop door clearance.",
+      "You want a single turnkey Ram 5500 diesel RV invoice with 15,000-lb towing and nationwide Winnebago dealers.",
+    ],
+    chooseRightWhen: [
+      "You spend multi-day stretches parked in camp—especially with family or dogs—and want 206–250 sq. ft. of open floor space, a kitchen island, and a residential dry bath.",
+      "You want 80 gallons of heated fresh / 78 gallons gray water and decoupled truck serviceability on any Ram 5500, Ford F-550/F-600 (gas or diesel), or Chevy 5500HD/6500HD flatbed.",
+      "You want the $125k–$160k clean used-flatbed entry path (or ~$205k–$245k new-truck composite 3SC path) while keeping $85k–$180k in the bank.",
+    ],
+  },
+  {
+    slug: "rugged-mountain-x12-x14-vs-rugged-mountain-denali-3s",
+    leftId: "rugged-mountain-x12-x14",
+    rightId: "rugged-mountain-denali-3s",
+    category: "crossover-truck",
+    shortLabel: "Rugged Mountain X12/X14 vs. Denali 3S",
+    eyebrow: "Emmett, Idaho Flatbed Civil War: Zero-Slide vs. Triple-Slide",
+    verdictSummary:
+      "Built side by side in Emmett, Idaho with full RVIA certification, factory-direct pricing, 80 gallons of heated fresh water, residential dry baths, and compatibility with any Class 5+ (550/5500 and above) 9-ft or 11-ft flatbed truck, the Rugged Mountain X12 / X14 ($95,000–$118,000) and Denali 3S / 3SC ($99,400–$117,000) cost virtually identical money—making this purely a travel-style choice. Pick the zero-slide X12C or X14C for run-and-gun backcountry trips where zero slide motors, zero wiper seals, standard Victron MultiPlus 3,000W + 1,200W–1,600W solar, and Timberline diesel hydronic heat shine the moment you put the truck in Park. Pick the triple-slide composite Denali 3SC when multi-day camp livability—206 to 250 square feet, a kitchen island, dual recliners, and elbow room during three-day storms—matters more than sweeping slide roofs and leveling before opening up.",
+    chooseLeftWhen: [
+      "You move camps often, pull into dark trailheads in snow or wind, and want 100% cabin access immediately with zero slide-out motors or seals to maintain.",
+      "You want open Victron MultiPlus 3,000W electrical, 1,200W–1,600W rooftop solar, and a dedicated 5-gallon-tank Timberline diesel hydronic system engineered straight into the X-Series layout.",
+      "You prefer the trimmer 11' 9\" floor overhang of the X12 / X12C for maneuverability and heavy towing (or the 14' 0\" X14 / X14C for max zero-slide space).",
+    ],
+    chooseRightWhen: [
+      "You post up for several days at a time and want 206–250 sq. ft. of wide-open living space with a kitchen island and optional dual theater recliners.",
+      "You travel with family or large dogs and want genuine walk-around storm-day comfort rather than a single hard-walled aisle.",
+      "You are ordering the zero-wood 1.5-inch composite Denali 3SC ($117,000, 4,950 lbs dry) to keep the three Lippert Schwintek slide walls stiff and rot-free, and don't mind disciplined leveling and seal upkeep.",
+    ],
+  },
 ];
 
 export const COMPARE_MATCHUP_SLUGS: string[] = COMPARE_MATCHUPS.map(

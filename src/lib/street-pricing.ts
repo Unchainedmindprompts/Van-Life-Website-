@@ -155,6 +155,7 @@ export function resolveModelFloorplanGeometry(van: VanModel): FloorplanGeometry 
       "remote-vans-aegis",
       "grand-design-lineage-vt",
       "storyteller-gxv-hilt",
+      "winnebago-arka-20z",
     ].includes(van.id);
 
   let bathKind: FloorplanGeometry["bathKind"] = "wet-bath";
@@ -191,10 +192,18 @@ export function resolveModelFloorplanGeometry(van: VanModel): FloorplanGeometry 
     bedLayout = "twin-to-king";
     bedDayLabel = "Twin Loungers Over Gear Garage";
     bedNightLabel = "Twin-to-King Flex Bed Deployed";
-  } else if (van.id === "rossmonster-baja" || van.id === "supertramp-paragon") {
+  } else if (
+    van.id === "rossmonster-baja" ||
+    van.id === "supertramp-paragon" ||
+    van.id === "winnebago-arka-20z" ||
+    van.id === "rugged-mountain-x12-x14"
+  ) {
     bedLayout = "cabover-plus-dinette";
-    bedDayLabel = "Rear Dinette + Cab-Over Loft";
-    bedNightLabel = "Cab-Over Queen + Dinette Berth";
+    bedDayLabel =
+      van.id === "winnebago-arka-20z"
+        ? "Rear Dinette / Barn-Door L-Track Bike Garage"
+        : "Rear Dinette + Cab-Over Loft";
+    bedNightLabel = "Cab-Over Queen/King + Dinette Berth";
   } else if (hasRearGearGarage) {
     bedLayout = "rear-lift-garage";
     bedDayLabel = "Raised Lift Bed / L-Track Bike Garage";
@@ -243,7 +252,20 @@ export function getStreetPriceIntelligence(modelId: string): StreetPriceIntellig
   let discountLabel = "0% Fake-MSRP Markup (Net Direct / See-Through)";
   let guidance = `${van.maker} prices on a transparent factory-direct or See-Through nationwide model rather than an inflated dealer MSRP. Budget primarily for freight, destination, and state tax rather than expecting 25% lot markdowns.`;
 
-  if (!isDirect) {
+  if (van.id === "winnebago-arka-20z") {
+    low = 298000;
+    high = 315000;
+    discountLabel = "Typical ~$298k–$315k Std Street (~$320k–$345k Overland)";
+    guidance =
+      "Winnebago publishes a $331,863–$331,901 base MSRP/MAP for the 2027 ARKA 20Z (with Overland Package stickers running $345,000–$376,000). Realistic dealer street bands settle around $298,000–$315,000 standard and $320,000–$345,000 equipped with the Buckstop 41-inch Overland Package.";
+  } else if (
+    van.id === "rugged-mountain-denali-3s" ||
+    van.id === "rugged-mountain-x12-x14"
+  ) {
+    discountLabel = "Factory-Direct Camper · ~$125k–$160k Used Flatbed / ~$195k–$245k New Truck";
+    guidance =
+      "Rugged Mountain prices 100% factory-direct out of Emmett, Idaho with zero dealer markup. Buyers have two real-world truck paths on any 550/5500+ 9-ft or 11-ft flatbed: ~$125,000–$160,000 all-in starting with a clean $20,000–$40,000 pre-owned commercial 4x4 flatbed (unbolt and upgrade chassis years later), or ~$195,000–$245,000 paired with a brand-new Class 5+ truck.";
+  } else if (!isDirect) {
     if (isTightAllocation) {
       low = roundToHundred(base * 0.86);
       high = roundToHundred(base * 0.93);
@@ -263,7 +285,8 @@ export function getStreetPriceIntelligence(modelId: string): StreetPriceIntellig
     suspText.includes("bds") ||
     suspText.includes("carli") ||
     suspText.includes("agile") ||
-    suspText.includes("fox");
+    suspText.includes("fox") ||
+    suspText.includes("torsion-free");
 
   const kwh = tel.batteryKwh ?? 0;
   const hasHighLithium = kwh >= 8;

@@ -387,6 +387,9 @@ const MODEL_ROOF_HEIGHT_INCHES: Record<string, number | null> = {
   "entegra-accolade-xt-29t": 150, // 12' 6" (requires 14-ft bay)
   "jayco-seneca-xt-29t": 150, // 12' 6" (requires 14-ft bay)
   "dynamax-isata-5-28ss-4x4": 148, // 12' 4" (requires 14-ft bay)
+  "rugged-mountain-denali-3s": 156, // ~13' 0" mounted on Class 5 4x4 flatbed (requires 14-ft bay)
+  "winnebago-arka-20z": 141, // 11' 9" (clears 12-ft RV shop door!)
+  "rugged-mountain-x12-x14": 150, // ~12' 6" mounted on Class 5 4x4 flatbed (requires 14-ft bay)
 };
 
 const BUDGET_LIMIT_MAP: Record<string, { max: number; label: string }> = {
@@ -544,7 +547,7 @@ function evaluateGarageDoorFit(
   }
 
   // 12-ft RV shop door
-  if (fallbackNeeds14Ft || (roofHeightInches !== null && roofHeightInches > 140)) {
+  if (fallbackNeeds14Ft || (roofHeightInches !== null && roofHeightInches > 142)) {
     return {
       watchOut: {
         severity: "conflict",

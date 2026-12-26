@@ -3,31 +3,31 @@
   "name": "Denali 3S",
   "builder": "Rugged Mountain RV",
   "modelYear": 2026,
-  "retrievedAt": "2026-12-21",
+  "retrievedAt": "2026-12-26",
   "attributes": [
     {
       "attribute": "chassis",
-      "value": "Class 5 Ram 5500 or Ford F-550 4x4 Flatbed Chassis Cab (9-ft–11-ft flatbed, 60\"–84\" CA · truck sourced separately) · RVIA Triple-Slide Flatbed Camper",
+      "value": "Any Class 5+ (550/5500 & above) 4x4 Flatbed Truck — Ram 5500, Ford F-550, 22,000-lb Ford F-600, or Chevy 5500HD / 6500HD w/ 9-ft (60\" CA) or 11-ft (84\" CA) flatbed · RVIA Triple-Slide Flatbed Camper",
       "sourceUrl": "https://ruggedmountaincustomrv.com/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-21"
+      "retrievedAt": "2026-12-26"
     },
     {
       "attribute": "drivetrain",
-      "value": "4x4 w/ 2-speed low-range transfer case (paired w/ buyer's Class 5 Ram 5500 6.7L Cummins diesel or Ford F-550 6.7L Power Stroke / 7.3L V8 flatbed)",
+      "value": "4x4 w/ 2-speed low-range transfer case (buyer's Ram 5500 6.7L Cummins, Ford F-550/F-600 6.7L Power Stroke or 7.3L Godzilla gas V8, or Chevy 5500HD/6500HD flatbed)",
       "sourceUrl": "https://ruggedmountaincustomrv.com/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-21"
+      "retrievedAt": "2026-12-26"
     },
     {
       "attribute": "transferCase",
-      "value": "Mechanical 2-speed 4WD low-range transfer case on buyer's Class 5 Ram 5500 / Ford F-550 4x4 flatbed truck",
+      "value": "Mechanical 2-speed 4WD low-range transfer case on buyer's Class 5+ 4x4 flatbed truck",
       "sourceUrl": "https://ruggedmountaincustomrv.com/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-21"
+      "retrievedAt": "2026-12-26"
     },
     {
       "attribute": "startingPrice",
@@ -36,8 +36,8 @@
       "sourceUrl": "https://ruggedmountaincustomrv.com/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-21",
-      "note": "Factory-direct Denali 3S camper base price ($99,400 in Emmett, ID; single-slide Denali 1S $92,150; extended recliner Denali 3S XL $102,900; full-composite Denali 3SC $117,000). Paired with a Class 5 Ram 5500 or Ford F-550 4x4 flatbed (~$90k–$110k), complete turnkey rigs typically land around ~$195,000–$245,000."
+      "retrievedAt": "2026-12-26",
+      "note": "Factory-direct Denali 3S camper base price ($99,400 in Emmett, ID; single-slide Denali 1S $92,150; extended recliner Denali 3S XL $102,900; full-composite Denali 3SC $117,000). Smart-Entry Pre-Owned Flatbed Path: ~$125,000–$160,000 all-in w/ a clean $20,000–$40,000 used commercial 4x4 flatbed (unbolt & upgrade chassis years later); brand-new Class 5+ 4x4 flatbed path runs ~$195,000–$245,000."
     },
     {
       "attribute": "gvwr",
@@ -46,8 +46,8 @@
       "sourceUrl": "https://ruggedmountaincustomrv.com/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-21",
-      "note": "Engineered for Class 5 19,500-lb GVWR 4x4 flatbed trucks (Ram 5500 / Ford F-550). Published camper dry weight is 5,538 lbs on the wood-framed Denali 3S and 4,950 lbs on the full-composite Denali 3SC, with forward-of-rear-axle center of gravity."
+      "retrievedAt": "2026-12-26",
+      "note": "Engineered for any 19,500–22,000-lb GVWR Class 5+ 4x4 flatbed truck (Ram 5500, Ford F-550, 22,000-lb Ford F-600, Chevy 5500HD/6500HD w/ 9-ft or 11-ft flatbed). Published camper dry weight is 5,538 lbs on the wood-framed Denali 3S and 4,950 lbs on the full-composite Denali 3SC, with forward-of-rear-axle center of gravity."
     },
     {
       "attribute": "shellConstruction",
@@ -192,5 +192,5 @@
     }
   ],
   "conflicts": [],
-  "notes": "Rugged Mountain Custom RV (Emmett, Idaho) sells the RVIA-certified Denali flatbed truck camper series 100% factory-direct ($92,150 Denali 1S; $99,400 Denali 3S; $102,900 Denali 3S XL; $117,000 full-composite Denali 3SC). Camper dry weight is 5,538 lbs (3S) or 4,950 lbs (3SC), engineered specifically for Class 5 19,500-lb GVWR Ram 5500 or Ford F-550 4x4 flatbed trucks (sourced separately by the buyer, yielding ~$195,000–$245,000 all-in turnkey rig cost)."
+  "notes": "Rugged Mountain Custom RV (Emmett, Idaho) sells the RVIA-certified Denali flatbed truck camper series 100% factory-direct ($92,150 Denali 1S; $99,400 Denali 3S; $102,900 Denali 3S XL; $117,000 full-composite Denali 3SC). Camper dry weight is 5,538 lbs (3S) or 4,950 lbs (3SC), engineered for any Class 5+ (550/5500 & above) 4x4 flatbed truck (Ram 5500, Ford F-550, 22,000-lb Ford F-600, Chevy 5500HD/6500HD w/ 9-ft or 11-ft flatbed)—yielding ~$125,000–$160,000 all-in via the clean pre-owned commercial flatbed path or ~$195,000–$245,000 paired with a brand-new truck."
 }

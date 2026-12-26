@@ -97,6 +97,15 @@ export const COMPARE_PRESETS: ComparePreset[] = [
     vans: ["winnebago-ekko-23b", "tiffin-open-trail-25ao"],
   },
   {
+    id: "class-5-arka-vs-rugged-mountain",
+    label: "Class 5 4x4 Showdown: ARKA 20Z ($331.9k) vs. Rugged Mountain X12/X14 ($95k+) vs. Denali 3S ($99.4k+)",
+    shortLabel: "ARKA 20Z vs. X12/X14 vs. Denali 3S",
+    sub: "Ram 5500 Torsion-Free vs. Idaho Flatbed Campers",
+    category: "crossover-truck",
+    featured: true,
+    vans: ["winnebago-arka-20z", "rugged-mountain-x12-x14", "rugged-mountain-denali-3s"],
+  },
+  {
     id: "expedition-truck-trio",
     label: "4x4 Expedition Trucks: Paragon ($199k) vs. Baja Trail ($385k) vs. GXV HILT ($505.2k)",
     shortLabel: "Paragon vs. Baja Trail vs. GXV HILT",
@@ -369,11 +378,15 @@ export const COMPARE_PROFILES: CompareVanProfile[] = vans.map((van) => {
             subtext:
               van.id === "storyteller-gxv-hilt"
                 ? "12' 7\" exceeds 12-ft RV shop doors — requires a 14-ft commercial/ag bay door"
-                : van.id === "rossmonster-baja"
-                  ? "9' 11\" lowered hard pop-top (1\" margin under 10-ft door); requires 12-ft RV shop door raised/loaded"
-                  : van.vehicleType === "crossover-truck"
-                    ? "Requires a 12-ft RV shop door — never fits a 7–8 ft home garage or 10-ft door"
-                    : "Exceeds standard 7–8 ft residential garage doors",
+                : van.id === "winnebago-arka-20z"
+                  ? "11' 9\" clears a standard 12-ft RV shop door (rare for a 19,500-lb Class 5 4x4)"
+                  : van.id === "rugged-mountain-denali-3s" || van.id === "rugged-mountain-x12-x14"
+                    ? "Mounted on a Class 5+ 4x4 flatbed — plan for a 14-ft commercial bay door"
+                    : van.id === "rossmonster-baja"
+                      ? "9' 11\" lowered hard pop-top (1\" margin under 10-ft door); requires 12-ft RV shop door raised/loaded"
+                      : van.vehicleType === "crossover-truck"
+                        ? "Requires a 12-ft RV shop door — never fits a 7–8 ft home garage or 10-ft door"
+                        : "Exceeds standard 7–8 ft residential garage doors",
           }
         : notPublished(
             van.maker,

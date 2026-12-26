@@ -1,0 +1,197 @@
+{
+  "model": "rugged-mountain-x12-x14",
+  "name": "X12 / X14 & Composite X12C / X14C",
+  "builder": "Rugged Mountain RV",
+  "modelYear": 2026,
+  "retrievedAt": "2026-12-26",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Any Class 5+ (550/5500 & above) 4x4 Flatbed Truck — Ram 5500, Ford F-550, 22,000-lb Ford F-600, or Chevy 5500HD / 6500HD w/ 9-ft (60\" CA) or 11-ft (84\" CA) flatbed · RVIA Zero-Slide Flatbed Camper",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "4x4 w/ 2-speed low-range transfer case (buyer's Ram 5500 Cummins, Ford F-550/F-600 6.7L Power Stroke or 7.3L Godzilla gas V8, or Chevy 5500HD/6500HD flatbed)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "transferCase",
+      "value": "Mechanical 2-speed 4WD low-range transfer case on buyer's Class 5+ 4x4 flatbed truck",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 95000,
+      "unit": "USD",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26",
+      "note": "Factory-direct Emmett, ID base pricing: X12 ~$95,000, X14 $101,000, and zero-wood 1.5\" composite X12C / X14C up to $118,000. Smart-Entry Pre-Owned Flatbed Path lands ~$125,000–$160,000 all-in w/ a clean $20k–$40k used commercial 4x4 flatbed; brand-new Class 5 truck path lands ~$195,000–$245,000."
+    },
+    {
+      "attribute": "gvwr",
+      "value": 19500,
+      "unit": "lbs",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26",
+      "note": "Engineered for any 19,500–22,000-lb GVWR Class 5+ 4x4 flatbed (Ram 5500, Ford F-550/F-600, Chevy 5500HD/6500HD). Dry camper weight is ~4,935 lbs on the X12 and ~5,325 lbs on the X14."
+    },
+    {
+      "attribute": "shellConstruction",
+      "value": "RVIA-certified four-season zero-slide flatbed camper in wood framing (X12 / X14) or zero-wood 1.5\" structural composite panels & aluminum extrusions (X12C / X14C)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "slideOuts",
+      "value": "0 slide-outs",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "~24' 6\"–27' 0\" mounted on Class 5+ 4x4 flatbed (11' 9\" floor X12 / 14' 0\" floor X14)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "96\" (8' 0\")",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "8' 6\" unmounted camper (~12' 0\"–13' 0\" mounted on Class 5 4x4 flatbed — plan for 14-ft bay door)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 7\"–6' 8\" (79\"–80\")",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "sleeps",
+      "value": "3–4 (north-south queen cabover + convertible dinette lounge)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Split residential dry bath w/ separate walk-in shower & porcelain flush toilet",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 80,
+      "unit": "gal",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26",
+      "note": "80 gal heated internal fresh water tank (667 lbs full) inside conditioned four-season basement."
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 77,
+      "unit": "gal",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26",
+      "note": "77–78 gal heated gray water capacity."
+    },
+    {
+      "attribute": "blackWaterGal",
+      "value": 35,
+      "unit": "gal",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26",
+      "note": "35–36 gal heated black water capacity."
+    },
+    {
+      "attribute": "battery",
+      "value": "314Ah 12V (~4.02 kWh) SOK / Expion lithium base (expandable up to 1,350Ah+ off-grid banks)",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "inverter",
+      "value": "3,000W Victron MultiPlus pure-sine inverter/charger w/ Victron GX Touch",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "solar",
+      "value": "1,200W–1,600W rooftop solar array w/ Victron Smart MPPT controllers",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "High-efficiency low-profile rooftop A/C",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "winter",
+      "value": "RVIA four-season zero-slide build w/ Elwell Timberline 2.0 diesel hydronic cabin & water heat fed by a dedicated 5-gal onboard diesel tank, heated basement protecting 80 gal fresh / 77–78 gal gray / 35–36 gal black tanks, and zero slide-out seals",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "warranty",
+      "value": "Factory-direct Rugged Mountain RVIA warranty & Emmett, Idaho factory support",
+      "sourceUrl": "https://ruggedmountaincustomrv.com/",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    }
+  ],
+  "conflicts": [],
+  "notes": "Rugged Mountain Custom RV (Emmett, Idaho) builds the zero-slide, RVIA-certified X12 / X12C (11' 9\" floor, ~4,935 lbs dry, from ~$95,000) and X14 / X14C (14' 0\" floor, ~5,325 lbs dry, $101,000 wood / $118,000 composite) 100% factory-direct. Mounts on any Class 5+ (550/5500 & above) 4x4 truck—Ram 5500, Ford F-550, 22,000-lb Ford F-600 (including 7.3L gas V8), or Chevy 5500HD / 6500HD—with a 9-ft (X12) or 11-ft (X12/X14) flatbed (~$125k–$160k all-in w/ clean used commercial flatbed or ~$195k–$245k w/ new truck)."
+}

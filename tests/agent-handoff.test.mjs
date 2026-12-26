@@ -72,7 +72,7 @@ test("matchStarryVans and evaluateStarryPayload expose deterministic 34-model ma
     fuel: "gas-only",
     pets: "unplugged-ac-safety",
   });
-  assert.equal(matchRes.evaluatedPoolCount, 35);
+  assert.equal(matchRes.evaluatedPoolCount, 37);
   assert.equal(matchRes.topMatches.length, 3);
   for (const m of matchRes.topMatches) {
     assert.match(m.chassis, /Ford Transit/i);

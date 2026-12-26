@@ -1675,15 +1675,15 @@ export const modelPages: ModelPageContent[] = [
   },
   {
     slug: "rugged-mountain-denali-3s",
-    tagline: "2026 · Factory-Direct RVIA Triple-Slide Class 5 Flatbed Camper · 3S & 3SC Composite",
+    tagline: "2026 · Factory-Direct RVIA Triple-Slide Class 5+ Flatbed Camper · 3S & 3SC Composite",
     intro:
-      "The Rugged Mountain Denali 3S (and its zero-wood 1.5-inch full-composite sibling, the Denali 3SC) is the quiet Idaho alternative to a $300,000+ 4x4 Super C motorhome: an RVIA-certified, triple-slide four-season flatbed truck camper built 100% factory-direct in Emmett, Idaho for Class 5 Ram 5500 and Ford F-550 4x4 chassis-cab flatbeds. Rugged Mountain publishes transparent direct base prices starting at $99,400 for the Denali 3S ($92,150 single-slide 1S; $102,900 extended recliner 3S XL; $117,000 composite 3SC at 4,950 lbs dry)—landing around $195,000 to $245,000 complete with a Class 5 4x4 truck while delivering 80 gallons of heated fresh water, 206+ square feet of open living space, and a residential dry bath.",
+      "The Rugged Mountain Denali 3S (and its zero-wood 1.5-inch full-composite sibling, the Denali 3SC) is Emmett, Idaho's factory-direct, RVIA-certified alternative to a $300,000+ 4x4 Super C motorhome: a triple-slide four-season flatbed truck camper that bolts onto any Class 5+ (550/5500-series and above) 4x4 truck—Ram 5500, Ford F-550, 22,000-lb Ford F-600 (including the 7.3L Godzilla gas V8), or Chevy 5500HD / 6500HD—fitted with a 9-foot or 11-foot flatbed. Rugged Mountain publishes transparent direct base prices starting at $99,400 for the Denali 3S ($92,150 single-slide 1S; $102,900 extended recliner 3S XL; $117,000 composite 3SC at 4,950 lbs dry), enabling either a Smart-Entry ~$125,000 to $160,000 rig on a clean $20,000–$40,000 pre-owned commercial 4x4 flatbed or a ~$195,000 to $245,000 rig on a brand-new Class 5 truck—both delivering 80 gallons of heated fresh water, 206–250 square feet of open living space, and a residential dry bath.",
     whoFor: [
-      "The Denali 3S and 3SC fit travelers who love the 19,500-lb GVWR payload freedom and 4WD low-range traction of a Ram 5500 or Ford F-550 Super C, yet hate inflated mega-dealer MSRPs and RV-dealership service bottlenecks. Because Rugged Mountain dropped third-party RV dealers to sell direct out of Emmett, Idaho—and maintains full RVIA certification—buyers get real RV loan and Agreed-Value insurance eligibility alongside direct access to the people building their rig.",
-      "Be realistic about the physical trade-offs versus a Class B van or cutaway crossover: there is no walk-through from the truck cab into the camper, a loaded Denali strictly demands a dual-rear-wheel Class 5 (19,500-lb GVWR) flatbed rather than a 3/4-ton pickup, and mounted roof clearance (~13' 0\" to 13' 6\") requires a 14-foot commercial shop door.",
+      "The Denali 3S and 3SC fit travelers who stay parked for multi-day stretches—especially with family or dogs—and want 206–250 square feet of open floor space, a kitchen island, and 80 gallons of heated fresh water without inflated mega-dealer MSRPs or RV-dealership service queues. Because you can start on a clean $20,000–$40,000 used commercial flatbed today, unbolt four mounts years later, and slide a newer truck underneath, you never weld your living cabin's depreciation to one chassis VIN.",
+      "Be realistic about three trade-offs: step up to the rigid zero-wood 1.5-inch composite Denali 3SC ($117,000) so wall flex never racks the three Lippert Schwintek in-wall slides; stay disciplined about leveling before cycling switches, keeping tracks bone dry, and sweeping snow off three slide roofs; and remember that stock commercial 19.5-inch duals are built for Forest Service gravel, winter passes, and towing—not ARKA Overland 41-inch rock-crawling—without $60,000–$90,000 in aftermarket chassis upfitting. Prefer zero slide-outs? Cross-shop Rugged Mountain's own [X12 / X14 & Composite X12C / X14C](/models/rugged-mountain-x12-x14).",
     ],
     priceStory:
-      "Rugged Mountain publishes transparent factory-direct camper pricing on ruggedmountaincustomrv.com: $92,150 for the single-slide Denali 1S, $99,400 for the triple-slide Denali 3S (5,538 lbs dry), $102,900 for the extended theater-recliner Denali 3S XL, and $117,000 for the zero-wood 1.5-inch full-composite Denali 3SC (4,950 lbs dry, including a 314Ah lithium base). Because the buyer supplies or orders the Class 5 Ram 5500 or Ford F-550 4x4 flatbed truck separately (~$90,000–$110,000), a complete trail-ready rig typically totals ~$195,000 to $245,000—undercutting sticker prices on the [Entegra Accolade XT 29T](/models/entegra-accolade-xt-29t) ($331,410+) and [Dynamax Isata 5 28SS 4x4](/models/dynamax-isata-5-28ss-4x4) ($284,518+) while cross-shopping cleanly against turnkey 4x4 builds like the [Supertramp Paragon](/models/supertramp-paragon) ($199,000) and [AEONrv](/models/aeonrv) ($229,500).",
+      "Rugged Mountain publishes transparent factory-direct camper pricing on ruggedmountaincustomrv.com: $92,150 for the single-slide Denali 1S, $99,400 for the triple-slide Denali 3S (5,538 lbs dry), $102,900 for the extended theater-recliner Denali 3S XL, and $117,000 for the zero-wood 1.5-inch full-composite Denali 3SC (4,950 lbs dry, including a 314Ah lithium base). Because any 550/5500-series and heavier 9-ft or 11-ft flatbed truck works, buyers have two real-world budgets: the Smart-Entry Pre-Owned Flatbed Path (~$125,000–$160,000 all-in using a clean $20,000–$40,000 used commercial 4x4 flatbed you can upgrade years later) or the Brand-New Class 5 Truck Path (~$195,000–$245,000 all-in)—both well below the [2027 Winnebago ARKA 20Z](/models/winnebago-arka-20z) ($331,863+ MSRP), [Entegra Accolade XT 29T](/models/entegra-accolade-xt-29t) ($331,410+), and [Dynamax Isata 5 28SS 4x4](/models/dynamax-isata-5-28ss-4x4) ($284,518+).",
     faqs: [
       {
         question: "Is the Rugged Mountain Denali 3S RVIA certified?",
@@ -1693,33 +1693,129 @@ export const modelPages: ModelPageContent[] = [
       {
         question: "How much does a Rugged Mountain Denali 3S or 3SC cost with a truck?",
         answer:
-          "Factory-direct camper base prices start at $99,400 for the Denali 3S ($92,150 Denali 1S; $102,900 Denali 3S XL; $117,000 full-composite Denali 3SC) before expanded lithium, inverter, and solar options. Paired with a buyer-sourced Class 5 Ram 5500 or Ford F-550 4x4 flatbed (~$90,000–$110,000), complete rigs typically total ~$195,000 to $245,000.",
+          "Factory-direct camper base prices start at $99,400 for the Denali 3S ($92,150 Denali 1S; $102,900 Denali 3S XL; $117,000 full-composite Denali 3SC) before expanded lithium and solar options. Pairing the camper with a clean $20,000 to $40,000 pre-owned commercial 4x4 flatbed puts you on the road for ~$125,000 to $160,000 all-in, while pairing with a brand-new Class 5 4x4 flatbed typically totals ~$195,000 to $245,000.",
       },
       {
         question: "What is the difference between the Denali 3S and Denali 3SC?",
         answer:
-          "The $99,400 Denali 3S uses engineered wood-framed construction (5,538 lbs dry weight), whereas the $117,000 Denali 3SC builds the shell from 1.5-inch full-composite panels and aluminum extrusions—eliminating structural wood, dropping dry weight by 588 lbs to 4,950 lbs, and including a 314Ah lithium battery base.",
+          "The $99,400 Denali 3S uses engineered wood-framed construction (5,538 lbs dry weight), whereas the $117,000 Denali 3SC builds the shell from 1.5-inch full-composite panels and aluminum extrusions—eliminating structural wood, dropping dry weight by 588 lbs to 4,950 lbs, keeping walls stiffer around the three Lippert Schwintek slides, and including a 314Ah lithium battery base.",
       },
       {
         question: "How much water does the Rugged Mountain Denali 3S hold?",
         answer:
-          "The Denali 3S and 3SC carry 80 gallons of fresh water, 78 gallons of gray water, and 36 gallons of black water enclosed inside a return-air-conditioned four-season heated basement.",
+          "The Denali 3S and 3SC carry 80 gallons of fresh water (667 lbs full), 78 gallons of gray water, and 36 gallons of black water enclosed inside a return-air-conditioned four-season heated basement.",
       },
       {
         question: "What truck is required to carry a Rugged Mountain Denali 3S?",
         answer:
-          "A Class 5 dual-rear-wheel 4x4 flatbed chassis cab—typically a Ram 5500 (6.7L Cummins) or Ford F-550 (6.7L Power Stroke or 7.3L V8) with a 19,500-lb GVWR and 9-foot to 11-foot flatbed. At 4,950 to 5,538 lbs dry before 667 lbs of fresh water and gear, it exceeds 3/4-ton and SRW 1-ton pickup payload ratings.",
+          "Any Class 5 (550 or 5500 series) and heavier dual-rear-wheel 4x4 flatbed truck—including a Ram 5500, Ford F-550, 22,000-lb Ford F-600 (6.7L Power Stroke diesel or 7.3L Godzilla gas V8), or Chevy 5500HD or 6500HD—equipped with a 9-foot or 11-foot flatbed.",
       },
     ],
     relatedSlugs: [
+      "winnebago-arka-20z-vs-rugged-mountain-x12-x14-denali-3s-class-5-4x4",
       "rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper",
       "best-compact-4x4-class-c-rvs",
       "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
       "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
-      "entegra-condor-vs-accolade-xt-4x4-price-buying-guide",
     ],
     ledger: FACT_LEDGERS_BY_SLUG["rugged-mountain-denali-3s"],
-    verifiedDate: "2026-12-21",
+    verifiedDate: "2026-12-26",
+  },
+  {
+    slug: "winnebago-arka-20z",
+    tagline: "2027 · Ram 5500 4x4 Expedition Truck · Torsion-Free Mount, 11' 9\" Height & Overland 41\" Option",
+    intro:
+      "The 2027 Winnebago ARKA 20Z brings genuine torsion-free Class 5 expedition engineering down to the $331,863 to $331,901 base MSRP tier—roughly $173,000 below the Storyteller GXV HILT on the exact same 19,500-lb GVWR Ram 5500 4x4 Cummins chassis. Winnebago mounts its zero-slide composite cabin on a 4-point pillow-block torsion-free isolation mount so the Ram ladder frame can articulate over deep off-camber ruts without twisting the living box, packs a full-height heated rear barn-door L-track gear garage, carries a 15,000-lb tow rating, and keeps overall roof height at 11 feet 9 inches so it clears a standard 12-foot RV shop door.",
+    whoFor: [
+      "The ARKA 20Z is built for buyers who want real off-camber Class 5 4x4 trail physics, 15,000-lb towing, and turnkey factory warranty backing—without spending half a million dollars or building a 14-foot commercial shop bay. Adding the Overland Package brings a Buckstop 41-inch super-single wheel and tire conversion, heavy-duty steel bumper, and onboard air under one invoice, which costs essentially the same as upfitting a brand-new Class 5 truck and composite flatbed camper yourself at specialty shops.",
+      "Be honest about its three compromises: like every integrated Super C, it comes strictly with the Ram 5500 6.7L Cummins diesel serviced through Winnebago RV dealerships; its house electrical runs on a proprietary EcoFlow 48V Power Hub Pro + WinnebagoConnect ecosystem rather than open modular Victron hardware; and inside, a zero-slide aisle with a hidden 24-by-38-inch shower and sliding-tray cassette wet bath feels tighter during multi-day storms than a dry-bath flatbed camper like the [Rugged Mountain X12 / X14](/models/rugged-mountain-x12-x14) or [Denali 3S / 3SC](/models/rugged-mountain-denali-3s).",
+    ],
+    priceStory:
+      "Winnebago publishes a 2027 ARKA 20Z base MSRP / MAP of $331,863 to $331,901 before freight, taxes, and options, with optioned Overland Package stickers landing around $345,000 to $376,000. Realistic dealer street bands settle around $298,000 to $315,000 for standard trims and $320,000 to $345,000 equipped with the Buckstop 41-inch Overland Package—undercutting the [Storyteller GXV HILT](/models/storyteller-gxv-hilt) ($505,222 See-Through) by roughly $160,000 to $175,000 on the same Ram 5500 4x4 foundation. Compare it directly against [Storyteller GXV HILT](/compare/winnebago-arka-20z-vs-storyteller-gxv-hilt), [Rugged Mountain X12 / X14](/compare/winnebago-arka-20z-vs-rugged-mountain-x12-x14), or [Rugged Mountain Denali 3S](/compare/winnebago-arka-20z-vs-rugged-mountain-denali-3s).",
+    faqs: [
+      {
+        question: "How much does the 2027 Winnebago ARKA 20Z cost?",
+        answer:
+          "The 2027 Winnebago ARKA 20Z carries a published base MSRP / MAP of $331,863 to $331,901 before freight and options, with optioned Overland Package stickers running $345,000 to $376,000. Realistic dealer street transactions land around $298,000 to $315,000 standard and $320,000 to $345,000 with the Overland Package.",
+      },
+      {
+        question: "Will the 2027 Winnebago ARKA 20Z fit through a 12-foot RV shop door?",
+        answer:
+          "Yes. At 11 feet 9 inches tall overall, the ARKA 20Z clears a standard 12-foot RV shop door with three inches of margin—unlike 12-foot-7-inch to 13-foot-6-inch Class 5 rivals that require a 14-foot commercial bay door.",
+      },
+      {
+        question: "What makes the Winnebago ARKA 20Z off-road capable?",
+        answer:
+          "Winnebago pairs the 19,500-lb Ram 5500 4x4 (6.7L Cummins, 800 lb-ft, 2-speed 4-Low transfer case) with a 4-point pillow-block torsion-free cabin mount that lets the chassis frame flex over deep ruts without twisting the composite box, plus an optional Overland Package adding 41-inch Buckstop super-single tires, a steel bumper, and onboard air.",
+      },
+      {
+        question: "What water, heating, and battery systems come in the ARKA 20Z?",
+        answer:
+          "The ARKA 20Z is engineered for -10°F to 120°F with R-15 roof and floor insulation, R-12 walls, Elwell Timberline hydronic heat with heated floors, 60 gallons of heated fresh water (500 lbs full) with Guzzle H2O UV purification, 40 gallons of heated gray water, a sliding-tray cassette toilet, 800W to 1,200W solar, a 3,600W inverter, and 8.4 kWh (expandable up to ~15–16.8 kWh) of 51V Lithionics power through an EcoFlow 48V Power Hub Pro.",
+      },
+      {
+        question: "How much can the Winnebago ARKA 20Z tow?",
+        answer:
+          "The ARKA 20Z carries a 15,000-lb rear receiver hitch rating within a 43,000-lb Gross Combined Weight Rating (GCWR) on its Ram 5500 6.7L Cummins 4x4 chassis.",
+      },
+    ],
+    relatedSlugs: [
+      "winnebago-arka-20z-vs-rugged-mountain-x12-x14-denali-3s-class-5-4x4",
+      "best-compact-4x4-class-c-rvs",
+      "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
+      "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
+      "diesel-vs-gas-camper-van-dpf-def-mountain-passes",
+    ],
+    ledger: FACT_LEDGERS_BY_SLUG["winnebago-arka-20z"],
+    verifiedDate: "2026-12-26",
+  },
+  {
+    slug: "rugged-mountain-x12-x14",
+    tagline: "2026 · Factory-Direct RVIA Zero-Slide Class 5+ Flatbed Camper · X12 / X14 & Composite X12C / X14C",
+    intro:
+      "The Rugged Mountain X12 / X14 (and zero-wood 1.5-inch composite X12C / X14C) is Emmett, Idaho's zero-slide, run-and-gun four-season flatbed camper built 100% factory-direct with full RVIA certification. Designed to bolt onto any Class 5+ (550/5500-series and above) 4x4 truck—Ram 5500, Ford F-550, 22,000-lb Ford F-600 (including the 7.3L Godzilla gas V8), or Chevy 5500HD / 6500HD—with a 9-foot (X12) or 11-foot (X12 / X14) flatbed, it packs 80 gallons of heated fresh water, a split residential dry bath, open Victron MultiPlus 3,000W electrical with 1,200W to 1,600W of rooftop solar, and an Elwell Timberline diesel hydronic heater running off its own 5-gallon tank, starting at ~$95,000 to $118,000 for the camper (~$125k–$160k all-in on a clean used flatbed or ~$195k–$245k on a brand-new truck).",
+    whoFor: [
+      "The X12 / X14 is built for backcountry travelers who pull into dark trailheads at 11 p.m. in a snowstorm, put the truck in Park, and want 100% of the cabin working immediately—with zero leveling required, zero slide motors to jam, and zero slide wiper seals to maintain. Choose the shorter X12 / X12C (11' 9\" floor, ~4,935 lbs dry) for tighter maneuverability and heavy trailer towing, or the X14 / X14C (14' 0\" floor, ~5,325 lbs dry) on an 11-foot flatbed for maximum zero-slide living room.",
+      "Just like its triple-slide sibling [Denali 3S / 3SC](/models/rugged-mountain-denali-3s), stay honest about chassis physics: a stock commercial dually flatbed handles Forest Service roads, snowy ski highways, and heavy towing easily, but matching a [2027 Winnebago ARKA 20Z](/models/winnebago-arka-20z) Overland on technical off-camber rock trails requires $60,000 to $90,000 in aftermarket Buckstop 41-inch super-single, suspension, and kinetic torsion-free flatbed work. Mounted height (~12' 0\"–13' 0\") also requires a 14-foot bay door.",
+    ],
+    priceStory:
+      "Rugged Mountain sells the X-Series 100% factory-direct from Emmett, Idaho starting around $95,000 for the X12, $101,000 for the X14, and up to $118,000 for the zero-wood 1.5-inch full-composite X14C (with X12C composite positioned right below). Because any 550/5500+ 9-ft or 11-ft flatbed truck works, buyers choose between two real-world totals: ~$125,000 to $160,000 all-in on a clean $20,000–$40,000 pre-owned commercial 4x4 flatbed (unbolt and upgrade the truck years later while keeping your paid-off camper) or ~$195,000 to $245,000 paired with a brand-new Class 5 truck. Compare it head-to-head against [Winnebago ARKA 20Z](/compare/winnebago-arka-20z-vs-rugged-mountain-x12-x14) or [Rugged Mountain Denali 3S / 3SC](/compare/rugged-mountain-x12-x14-vs-rugged-mountain-denali-3s).",
+    faqs: [
+      {
+        question: "What is the difference between the Rugged Mountain X12 and X14?",
+        answer:
+          "Both are zero-slide, RVIA-certified four-season flatbed campers carrying 80 gallons of heated fresh water, a split residential dry bath, Victron MultiPlus 3,000W electrical, 1,200W to 1,600W solar, and Elwell Timberline diesel hydronic heat. The X12 (~4,935 lbs dry, 11' 9\" floor, from ~$95,000) trims two feet of rear overhang for tighter handling and towing on a 9-ft or 11-ft flatbed, while the X14 (~5,325 lbs dry, 14' 0\" floor, $101,000 wood / $118,000 composite X14C) maximizes interior lounge room on an 11-ft flatbed.",
+      },
+      {
+        question: "What does the C mean on the Rugged Mountain X12C and X14C?",
+        answer:
+          "The C stands for full zero-wood 1.5-inch composite construction, replacing traditional wood framing with structural composite panels and aluminum extrusions to cut moisture risk and boost long-term backcountry rigidity.",
+      },
+      {
+        question: "Can you mount a Rugged Mountain X12 or X14 on a gas-powered Ford F-550 or F-600?",
+        answer:
+          "Yes. Because the X12 and X14 carry a dedicated 5-gallon onboard diesel tank for the Elwell Timberline hydronic furnace and water heater, you can mount the camper on a Ford F-550 or 22,000-lb F-600 with the 7.3L Godzilla gas V8—skipping winter diesel DEF and DPF maintenance on the truck while keeping silent diesel cabin heat.",
+      },
+      {
+        question: "How much does a complete Rugged Mountain X12 or X14 rig cost with a truck?",
+        answer:
+          "Pairing a new $95,000 to $118,000 factory-direct camper with a clean $20,000 to $40,000 used commercial 4x4 flatbed truck lands around $125,000 to $160,000 all-in, while pairing with a brand-new Class 5 4x4 flatbed truck typically runs $195,000 to $245,000.",
+      },
+      {
+        question: "Should I pick the zero-slide X12 / X14 or the triple-slide Denali 3S / 3SC?",
+        answer:
+          "Pick the zero-slide X12C or X14C if you move camps frequently, arrive late in winter weather, and want zero slide-out motors or seals to maintain. Pick the composite Denali 3SC if you stay parked for multi-day stretches and want 206 to 250 square feet of open living space with a kitchen island and optional theater recliners.",
+      },
+    ],
+    relatedSlugs: [
+      "winnebago-arka-20z-vs-rugged-mountain-x12-x14-denali-3s-class-5-4x4",
+      "rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper",
+      "best-compact-4x4-class-c-rvs",
+      "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
+      "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
+    ],
+    ledger: FACT_LEDGERS_BY_SLUG["rugged-mountain-x12-x14"],
+    verifiedDate: "2026-12-26",
   },
 ];
 

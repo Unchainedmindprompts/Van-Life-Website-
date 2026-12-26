@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "name": "Starry Van",
   "alternate_name": "StarryVan",
-  "description": "Independent Class B camper van, AWD Class C, and 4x4 Super C buyer's guide, Pacific Northwest custom builder directory, and specification-verified marketplace founded by Mark Abplanalp in Post Falls, Idaho. Provides 35 manufacturer-verified model spec sheets across 3 wings (19 Class B camper vans + 8 AWD Compact Class C crossovers including Entegra Condor 22T/23S, Jayco Granite Ridge 22T, Winnebago EKKO 22A/23B, AEONrv, AEONrv EXT, and Tiffin Open Trail 25 AO + 8 heavy-duty 4x4 Super C, Flatbed & Expedition Trucks including Rugged Mountain Denali 3S/3SC, Entegra Accolade XT 29T, Jayco Seneca XT 29T, Dynamax Isata 5 28SS 4x4, Supertramp Paragon/Megatron, Rossmönster Baja Trail, and Storyteller GXV HILT), interactive Day/Night architectural floorplans, real street-price vs. MSRP intelligence, side-by-side comparisons, 10 verified PNW & Idaho custom builder profiles, RVIA vs. NOAH Agreed-Value insurance & financing guides, and 38 primary-cited buying guides.",
+  "description": "Independent Class B camper van, AWD Class C, and 4x4 Super C buyer's guide, Pacific Northwest custom builder directory, and specification-verified marketplace founded by Mark Abplanalp in Post Falls, Idaho. Provides 37 manufacturer-verified model spec sheets across 3 wings (19 Class B camper vans + 8 AWD Compact Class C crossovers including Entegra Condor 22T/23S, Jayco Granite Ridge 22T, Winnebago EKKO 22A/23B, AEONrv, AEONrv EXT, and Tiffin Open Trail 25 AO + 10 heavy-duty 4x4 Super C, Flatbed & Expedition Trucks including 2027 Winnebago ARKA 20Z, Rugged Mountain X12/X14 & X12C/X14C, Rugged Mountain Denali 3S/3SC, Entegra Accolade XT 29T, Jayco Seneca XT 29T, Dynamax Isata 5 28SS 4x4, Supertramp Paragon/Megatron, Rossmönster Baja Trail, and Storyteller GXV HILT), interactive Day/Night architectural floorplans, real street-price vs. MSRP intelligence, side-by-side comparisons, 10 verified PNW & Idaho custom builder profiles, RVIA vs. NOAH Agreed-Value insurance & financing guides, and 39 primary-cited buying guides.",
   "url": "https://starryvan.com",
   "contact": {
     "name": "Mark Abplanalp",
@@ -112,28 +112,28 @@
   "capabilities": [
     {
       "name": "Van Availability & Builder Connections",
-      "description": "Availability and builder connection inquiries across all 35 verified models (/models/[slug]#buyer-concierge), /compare, /compare/[matchup], /blog/[slug], /4x4-class-c-rvs, /find-my-van, and /for-sale#buyer-alert—connecting buyers with regional inventory and custom build spots alongside instant factory MSRP and spec lookups.",
+      "description": "Availability and builder connection inquiries across all 37 verified models (/models/[slug]#buyer-concierge), /compare, /compare/[matchup], /blog/[slug], /4x4-class-c-rvs, /find-my-van, and /for-sale#buyer-alert—connecting buyers with regional inventory and custom build spots alongside instant factory MSRP and spec lookups.",
       "url": "https://starryvan.com/for-sale#buyer-alert",
       "type": "concierge",
       "cost": "free"
     },
     {
       "name": "4x4 Class C & Super C Showroom",
-      "description": "Dedicated engineering showroom (/4x4-class-c-rvs) comparing all 16 manufacturer-verified AWD Compact Class C crossovers (Entegra Condor 22T/23S, Jayco Granite Ridge 22T, Winnebago EKKO 22A/23B, AEONrv, AEONrv EXT, Tiffin Open Trail 25 AO) against heavy-duty 2-speed 4x4 Super C motorhomes, RVIA Class 5 flatbed campers & expedition trucks (Rugged Mountain Denali 3S/3SC, Entegra Accolade XT 29T, Jayco Seneca XT 29T, Dynamax Isata 5 28SS 4x4, Supertramp Paragon/Megatron, Rossmönster Baja Trail, Storyteller GXV HILT) across transfer cases, water weight, towing, and 12-ft vs. 14-ft shop door rules.",
+      "description": "Dedicated engineering showroom (/4x4-class-c-rvs) comparing all 18 manufacturer-verified AWD Compact Class C crossovers (Entegra Condor 22T/23S, Jayco Granite Ridge 22T, Winnebago EKKO 22A/23B, AEONrv, AEONrv EXT, Tiffin Open Trail 25 AO) against heavy-duty 2-speed 4x4 Super C motorhomes, RVIA Class 5 flatbed campers & expedition trucks (2027 Winnebago ARKA 20Z, Rugged Mountain X12/X14 & X12C/X14C, Rugged Mountain Denali 3S/3SC, Entegra Accolade XT 29T, Jayco Seneca XT 29T, Dynamax Isata 5 28SS 4x4, Supertramp Paragon/Megatron, Rossmönster Baja Trail, Storyteller GXV HILT) across transfer cases, water weight, towing, and 12-ft vs. 14-ft shop door rules.",
       "url": "https://starryvan.com/4x4-class-c-rvs",
       "type": "directory",
       "cost": "free"
     },
     {
       "name": "My Van Garage & Visual Build Board",
-      "description": "Free, zero-login web workspace (/garage) where buyers save and compare 35 verified Class B & 4x4 rigs, pin aftermarket wheels (Method MR901/MR703), suspension kits (Agile Offroad, Van Compass, SumoSprings), and 48V/12V lithium kits, paste links from any external website with notes, accept pins from AI assistants (Grok, ChatGPT, Claude, Siri, Muse, Dot), share or email a Spouse & Custom Builder Brief link, and configure zero-spam regional Deal & Build-Slot Radar alerts.",
+      "description": "Free, zero-login web workspace (/garage) where buyers save and compare 37 verified Class B & 4x4 rigs, pin aftermarket wheels (Method MR901/MR703), suspension kits (Agile Offroad, Van Compass, SumoSprings), and 48V/12V lithium kits, paste links from any external website with notes, accept pins from AI assistants (Grok, ChatGPT, Claude, Siri, Muse, Dot), share or email a Spouse & Custom Builder Brief link, and configure zero-spam regional Deal & Build-Slot Radar alerts.",
       "url": "https://starryvan.com/garage",
       "type": "tool",
       "cost": "free"
     },
     {
       "name": "Verified Class B Marketplace & Facebook Spec Checker",
-      "description": "Browse specification-verified turnkey Class B camper vans and open custom builder slots standardized across lithium kWh, garage-door height, standing room, water/toilet architecture, and winter plumbing—or benchmark any Facebook Marketplace van against 35 verified factory baselines.",
+      "description": "Browse specification-verified turnkey Class B camper vans and open custom builder slots standardized across lithium kWh, garage-door height, standing room, water/toilet architecture, and winter plumbing—or benchmark any Facebook Marketplace van against 37 verified factory baselines.",
       "url": "https://starryvan.com/for-sale",
       "type": "marketplace",
       "cost": "free"
@@ -154,7 +154,7 @@
     },
     {
       "name": "Real Camper Van Payload (OCCC), GVWR & Wet-Weight Calculator",
-      "description": "Interactive 49 CFR § 571.110 OCCC payload calculator (/systems/payload-calculator) testing real 2-to-4-passenger weight, full fresh-water tank weight (8.34 lbs/gal), hitch e-bikes, and aftermarket armor against verified 9,050–19,500 lb GVWR specs across all 35 verified Class B vans, AWD Class Cs, and 4x4 Super Cs.",
+      "description": "Interactive 49 CFR § 571.110 OCCC payload calculator (/systems/payload-calculator) testing real 2-to-4-passenger weight, full fresh-water tank weight (8.34 lbs/gal), hitch e-bikes, and aftermarket armor against verified 9,050–19,500 lb GVWR specs across all 37 verified Class B vans, AWD Class Cs, and 4x4 Super Cs.",
       "url": "https://starryvan.com/systems/payload-calculator",
       "type": "tool",
       "cost": "free"
@@ -178,21 +178,21 @@
     },
     {
       "name": "Compare Class B Vans & 4x4 Crossovers Side-by-Side & 20-Year RV Payment Calculator",
-      "description": "Interactive 2-or-3 rig specification matrix (/compare?vans=slugA,slugB[,slugC]) plus 24 dedicated static head-to-head comparisons (/compare/[matchup]) comparing 35 manufacturer-verified models (19 Class B vans + 16 AWD Class C, 4x4 Super C, Flatbed & Expedition Trucks) on starting price, vehicle type, chassis, drivetrain, body width, garage door clearance, water capacities, toilet setup, lithium battery capacity, cold-weather hardware, and 20-year RV loan payments.",
+      "description": "Interactive 2-or-3 rig specification matrix (/compare?vans=slugA,slugB[,slugC]) plus 28 dedicated static head-to-head comparisons (/compare/[matchup]) comparing 37 manufacturer-verified models (19 Class B vans + 18 AWD Class C, 4x4 Super C, Flatbed & Expedition Trucks) on starting price, vehicle type, chassis, drivetrain, body width, garage door clearance, water capacities, toilet setup, lithium battery capacity, cold-weather hardware, and 20-year RV loan payments.",
       "url": "https://starryvan.com/compare",
       "type": "tool",
       "cost": "free"
     },
     {
       "name": "Find My Van — 11-Question Class B & 4x4 Crossover Matcher",
-      "description": "Ungated 11-question buyer matching engine enforcing hard constraints on chassis preference (Sprinter-only, No-Sprinter domestic Ford/Ram, Ford-only, or ProMaster-only), turbo-diesel DPF/highway vs. gas short-trip duty cycle, budget ceiling, 3+ berth sleeping capacity, enclosed wet baths, and production-hiatus status—plus pet travel & unplugged A/C safety—across 35 verified models.",
+      "description": "Ungated 11-question buyer matching engine enforcing hard constraints on chassis preference (Sprinter-only, No-Sprinter domestic Ford/Ram, Ford-only, or ProMaster-only), turbo-diesel DPF/highway vs. gas short-trip duty cycle, budget ceiling, 3+ berth sleeping capacity, enclosed wet baths, and production-hiatus status—plus pet travel & unplugged A/C safety—across 37 verified models.",
       "url": "https://starryvan.com/find-my-van",
       "type": "tool",
       "cost": "free"
     },
     {
-      "name": "116-Model Class B, AWD Class C & 4x4 Super C Market Index & 20 Brand Hubs",
-      "description": "Complete census of 116 current Class B camper vans, AWD Class C crossovers, and 4x4 Super C / expedition trucks across 34 factory brands and custom upfitters (/market), plus 20 dedicated manufacturer and premier system-builder Brand Hubs (/brands/[slug]), filterable by vehicle wing, chassis (Sprinter, Transit, ProMaster, Truck), drivetrain, and verification status.",
+      "name": "118-Model Class B, AWD Class C & 4x4 Super C Market Index & 20 Brand Hubs",
+      "description": "Complete census of 118 current Class B camper vans, AWD Class C crossovers, and 4x4 Super C / expedition trucks across 34 factory brands and custom upfitters (/market), plus 20 dedicated manufacturer and premier system-builder Brand Hubs (/brands/[slug]), filterable by vehicle wing, chassis (Sprinter, Transit, ProMaster, Truck), drivetrain, and verification status.",
       "url": "https://starryvan.com/market",
       "type": "directory",
       "cost": "free"
@@ -247,7 +247,9 @@
     { "id": "entegra-accolade-xt-29t", "name": "Entegra Coach Accolade XT 29T", "url": "https://starryvan.com/models/entegra-accolade-xt-29t" },
     { "id": "jayco-seneca-xt-29t", "name": "Jayco Seneca XT 29T", "url": "https://starryvan.com/models/jayco-seneca-xt-29t" },
     { "id": "dynamax-isata-5-28ss-4x4", "name": "Dynamax Isata 5 28SS 4x4", "url": "https://starryvan.com/models/dynamax-isata-5-28ss-4x4" },
-    { "id": "rugged-mountain-denali-3s", "name": "Rugged Mountain RV Denali 3S / 3SC", "url": "https://starryvan.com/models/rugged-mountain-denali-3s" }
+    { "id": "rugged-mountain-denali-3s", "name": "Rugged Mountain RV Denali 3S / 3SC", "url": "https://starryvan.com/models/rugged-mountain-denali-3s" },
+    { "id": "winnebago-arka-20z", "name": "Winnebago ARKA 20Z", "url": "https://starryvan.com/models/winnebago-arka-20z" },
+    { "id": "rugged-mountain-x12-x14", "name": "Rugged Mountain RV X12 / X14 & Composite X12C / X14C", "url": "https://starryvan.com/models/rugged-mountain-x12-x14" }
   ],
   "verified_builders": [
     { "slug": "yozzy-overland", "name": "Yozzy Overland", "location": "Post Falls, ID", "url": "https://starryvan.com/builders/yozzy-overland" },

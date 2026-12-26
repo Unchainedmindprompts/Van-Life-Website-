@@ -1,0 +1,245 @@
+{
+  "model": "winnebago-arka-20z",
+  "name": "ARKA 20Z",
+  "builder": "Winnebago",
+  "modelYear": 2027,
+  "retrievedAt": "2026-12-26",
+  "attributes": [
+    {
+      "attribute": "chassis",
+      "value": "Ram 5500 Crew Cab 4x4 (197.4\" wheelbase) · 4-Point Pillow-Block Torsion-Free Mount & Zero-Slide Composite Habitat",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "drivetrain",
+      "value": "4x4 · 6.7L Cummins I6 turbo diesel (360 hp / 800 lb-ft), 8-speed automatic w/ grade braking",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "transferCase",
+      "value": "Mechanical 2-speed 4WD low-range transfer case (4-High / 4-Low) on Ram 5500 4x4 chassis",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "towingCapacity",
+      "value": "15,000 lbs (43,000 lbs GCWR)",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "startingPrice",
+      "value": 331863,
+      "unit": "USD",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26",
+      "note": "Published 2027 Winnebago ARKA 20Z base MSRP / MAP ($331,863–$331,901 before freight, taxes, and options). Typical dealer street bands run ~$298,000–$315,000 standard and ~$320,000–$345,000 with the Overland Package vs. $345,000–$376,000 optioned stickers."
+    },
+    {
+      "attribute": "suspension",
+      "value": "4-point pillow-block torsion-free cabin isolation mount; Overland Package adds Buckstop 41\" Super Single conversion, steel front bumper & onboard air compressor w/ tank",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "tires",
+      "value": "Heavy-duty all-terrain tires standard; Overland Package upgrades to 41\" Buckstop 335/80R20 Super Single tires on 20\" HD wheels w/ rear-mounted spare",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "shellConstruction",
+      "value": "Zero-slide all-season composite cabin (R-15 roof & floor, R-12 walls, one-piece fiberglass roof) on 4-point pillow-block torsion-free isolation mount",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "slideOuts",
+      "value": "0 slide-outs",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "exteriorLength",
+      "value": "26' 7\"",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "value": "96\" (8' 0\")",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "exteriorHeight",
+      "value": "11' 9\"",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26",
+      "note": "At 11' 9\" overall height, ARKA 20Z clears a standard 12-ft RV shop door—rare among 19,500-lb Class 5 4x4 expedition trucks."
+    },
+    {
+      "attribute": "interiorHeight",
+      "value": "6' 8\" (80\")",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "gvwr",
+      "value": 19500,
+      "unit": "lbs",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "fuelGal",
+      "value": 52,
+      "unit": "gal",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "sleeps",
+      "value": "4 (modular front bunk + convertible rear dinette)",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26",
+      "note": "Modular front overhead bunk configures as king, queen, or twins plus a convertible rear dinette sleeping up to 4; rear dinette also serves as a full-height barn-door L-track gear garage."
+    },
+    {
+      "attribute": "bathroom",
+      "value": "Hidden 24\" × 38\" shower w/ bamboo mat & sliding-tray cassette toilet (wet bath)",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "wetBath",
+      "value": "24\" × 38\" hidden shower w/ sliding cassette toilet",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "freshWaterGal",
+      "value": 60,
+      "unit": "gal",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26",
+      "note": "60 gal heated internal fresh water tank (500 lbs full) w/ Guzzle H2O UV water purification."
+    },
+    {
+      "attribute": "grayWaterGal",
+      "value": 40,
+      "unit": "gal",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "cassetteToiletGal",
+      "value": 4.75,
+      "unit": "gal",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "battery",
+      "value": "8.4 kWh 51V Lithionics lithium standard (expandable up to ~15–16.8 kWh) via EcoFlow 48V Power Hub Pro & WinnebagoConnect",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "inverter",
+      "value": "3,600W pure sine inverter (7,200W surge)",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "solar",
+      "value": "800W rooftop solar standard (expandable to 1,200W)",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "alternatorCharging",
+      "value": "High-output 51V auxiliary alternator + dual chassis alternators w/ smart high-idle fast charging",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "airConditioner",
+      "value": "48V off-grid rooftop air conditioner",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "winter",
+      "value": "Engineered -10°F to 120°F w/ R-15 roof/floor & R-12 wall insulation, Elwell Timberline hydronic heat & heated floors, heat-recovery ventilation, heated 60 gal fresh / 40 gal gray tanks, Guzzle H2O UV filtration & heated rear barn-door L-track gear garage",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    },
+    {
+      "attribute": "warranty",
+      "value": "1-year / 15,000-mile Winnebago limited basic; 3-year / 36,000-mile structural",
+      "sourceUrl": "https://www.winnebago.com/models/arka",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified",
+      "retrievedAt": "2026-12-26"
+    }
+  ],
+  "conflicts": [],
+  "notes": "2027 Winnebago ARKA 20Z built on the 19,500-lb GVWR Ram 5500 4x4 (6.7L Cummins, 15,000-lb hitch) with a 4-point pillow-block torsion-free cabin mount, zero-slide composite cabin, EcoFlow 48V Power Hub Pro + WinnebagoConnect, heated rear barn-door L-track gear garage, and 11' 9\" exterior height clearing a 12-ft RV shop door. Optional Overland Package adds Buckstop 41\" Super Single tires, heavy-duty steel bumper, and onboard air."
+}
