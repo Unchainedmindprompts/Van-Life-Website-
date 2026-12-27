@@ -314,6 +314,12 @@ export default async function BlogPostPage({
       primaryImageOfPage: { "@id": `${pageUrl}#image` },
       breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       mainEntity: { "@id": `${pageUrl}#article` },
+      ...(content.relatedSlugs.length > 0
+        ? {
+            significantLink: `${ORIGIN}/blog/${content.relatedSlugs[0]}`,
+            relatedLink: content.relatedSlugs.map((s) => `${ORIGIN}/blog/${s}`),
+          }
+        : {}),
     },
     {
       "@type": "BlogPosting",

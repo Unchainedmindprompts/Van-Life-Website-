@@ -5,6 +5,7 @@ export const article_bestCamperVansForRemoteWorkStarlinkLithiumDesks: PostConten
   intro:
     "Most remote-work camper van buyers shop the wrong feature first—falling for a staged brochure photo of a laptop on a tiny swivel table while ignoring the electrical and acoustic realities of a 40-hour workweek off the grid. Surviving back-to-back video calls away from campground pedestals requires three hard engineering specs: (1) two independent seated workstations so two adults can take overlapping calls without hunching on a bed, (2) 8.4 to 16.8 kWh of high-voltage 48V/51V lithium paired with a dedicated second alternator so Starlink, dual laptops, an external monitor, and daytime DC air conditioning run silently without firing up an 80-decibel generator mid-meeting, and (3) a private bathroom setup you can use between meetings. Here is the exact 8-hour workday watt-hour math and the top six verified remote-work rigs across our 33-model ledger.",
   relatedSlugs: [
+    "aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper",
     "off-grid-power-systems-class-b",
     "remote-vans-review",
     "winnebago-ekko-22a-vs-23b-price-payload-buying-guide",

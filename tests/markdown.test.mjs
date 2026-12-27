@@ -41,11 +41,11 @@ const ALL_INDEXABLE_ROUTES = [
   ...posts.map((p) => `/blog/${p.slug}`),
 ];
 
-test("all 152 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
+test("all 153 indexable routes render 200 Markdown with YAML frontmatter and H1", () => {
   assert.equal(
     ALL_INDEXABLE_ROUTES.length,
-    152,
-    "expected 152 indexable routes (17 core/showroom/garage/marketplace/systems/builders/trust + 28 compare matchups + 37 models + 10 builders + 20 brand hubs + 40 blog posts)"
+    153,
+    "expected 153 indexable routes (17 core/showroom/garage/marketplace/systems/builders/trust + 28 compare matchups + 37 models + 10 builders + 20 brand hubs + 41 blog posts)"
   );
 
   for (const route of ALL_INDEXABLE_ROUTES) {
@@ -117,6 +117,7 @@ test(".md URL mirrors resolve cleanly to 200 Markdown", () => {
     "/compare/winnebago-arka-20z-vs-rugged-mountain-x12-x14.md",
     "/compare/winnebago-arka-20z-vs-rugged-mountain-denali-3s.md",
     "/compare/rugged-mountain-x12-x14-vs-rugged-mountain-denali-3s.md",
+    "/blog/aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper.md",
     "/blog/why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers.md",
     "/blog/winnebago-arka-20z-vs-rugged-mountain-x12-x14-denali-3s-class-5-4x4.md",
     "/blog/why-composite-box-rvs-are-outgrowing-steel-camper-vans.md",
@@ -188,6 +189,7 @@ test("llms.txt and llms-full.txt publish When to use and When NOT to use section
 
 test("Markdown serializer emits valid GFM pipe tables across upgraded articles", () => {
   for (const slug of [
+    "aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper",
     "why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers",
     "winnebago-arka-20z-vs-rugged-mountain-x12-x14-denali-3s-class-5-4x4",
     "why-composite-box-rvs-are-outgrowing-steel-camper-vans",

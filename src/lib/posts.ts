@@ -31,6 +31,91 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper",
+    title:
+      'The "Yeti Cooler on Wheels": Why AEONrv Beats Every Steel Class B Van in Extreme Cold and Desert Heat',
+    seoTitle:
+      "Best Camper Van for Winter & Extreme Heat? Why AEONrv Beats Steel Vans",
+    seoDescription:
+      "Searching for the best camper van for winter ski trips, wet PNW mountain biking, or 105°F desert heat? Here is why van-sized R-15 composite AEONrv rigs beat steel Class B vans on thermal physics and off-grid energy efficiency.",
+    excerpt:
+      'Shoppers typing "best Class B van for winter" rarely see AEONrv—even though it is two feet shorter than a Sprinter 170 EXT. From a 20-year window-treatment owner\'s thermal lens, here is who should skip AEONrv for a traditional van, and why nothing built inside a bare stamped-steel cargo shell comes close in sub-zero snow or triple-digit desert heat.',
+    category: "Buying Guide",
+    readTime: "10 min",
+    date: "2026-12-27",
+    updated: "2026-12-27",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/aeonrv-yeti-cooler-vs-steel-van-extreme-weather-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Extreme-weather physics comparison ledger contrasting a bare sweating stamped-steel Class B cargo van shell (40%–60% U.S. DOE thermal-bridge R-value loss) against AEONrv and AEONrv EXT wood-free R-15 composite Yeti-cooler cabins with -13°F heat-pump mini-split, in-cabin 24V Victron lithium, and 59–70 gallons of internal fresh water",
+      caption:
+        'Extreme-weather physics ledger: Stamped-steel Class B cargo shells (40%–60% U.S. DOE thermal-bridge loss) vs. van-sized 22\' 0" AEONrv ($229,500) and 23\' 6" AEONrv EXT ($239,500) R-15 composite habitats.',
+    },
+    about: [
+      "class-b",
+      "class-c-4x4",
+      "org:aeonrv",
+      "model:aeonrv",
+      "model:aeonrv-ext",
+      "topic:thermal-bridging",
+      "topic:heat-pump-efficiency",
+    ],
+    mentions: [
+      "chassis:transit",
+      "chassis:sprinter",
+      "topic:lifepo4",
+      "topic:rvia-certification",
+      "topic:gvwr-payload",
+      "model:winnebago-ekko-22a",
+      "model:winnebago-revel",
+      "model:storyteller-overland-mode",
+      "model:grech-terreno",
+      "org:winnebago",
+      "org:storyteller-overland",
+    ],
+    citations: [
+      {
+        name: "U.S. Department of Energy (Energy Saver) — Insulation, R-Values & Thermal Bridging Physics",
+        url: "https://www.energy.gov/energysaver/insulation",
+      },
+      {
+        name: "U.S. Department of Energy (Energy Saver) — Ductless Mini-Split Heat Pump Efficiency & Zero-Duct-Loss Transfer",
+        url: "https://www.energy.gov/energysaver/ductless-mini-split-heat-pumps",
+      },
+      {
+        name: "AEONrv — Official 2026 AEONrv Data Sheet (Updated 12/16/2026)",
+        url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dd391ad0ee3bdd280b05_2026%20AEONrv%20Data%20Sheet%20-%2012-16-26.pdf",
+      },
+      {
+        name: "AEONrv — Official 2026 AEONrv EXT Data Sheet (Updated 12/16/2026)",
+        url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+      },
+      {
+        name: "RV Industry Association (RVIA) — Motorhome Classifications & NFPA 1192 Standards",
+        url: "https://www.rvia.org/standards-regulations",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        'The "Yeti Cooler on Wheels": Why AEONrv Beats Every Steel Class B Van in Extreme Cold and Desert Heat',
+      description:
+        "First-person buyer's guide explaining why shoppers searching for the best camper van for winter ski trips, wet Pacific Northwest winter mountain biking, or 105°F+ desert heat miss AEONrv due to RVIA's Class B vs. Class C cutaway rule—and how U.S. DOE thermal-bridging physics (40%–60% metal-rib loss), -13°F inverter mini-split efficiency, and in-cabin 24V Victron lithium separate 22' 0\" AEONrv ($229,500) and 23' 6\" AEONrv EXT ($239,500) from stamped-steel cargo vans.",
+      keywords: [
+        "best camper van for winter",
+        "best van for extreme cold weather",
+        "AEONrv Yeti cooler on wheels",
+        "best camper van for ski trips",
+        "4-season camper van winter mountain biking",
+        "best camper van extreme desert heat off-grid AC",
+        "AEONrv vs Class B van thermal bridging",
+        "AEONrv R-15 composite mini-split heat pump",
+      ],
+    },
+  },
+  {
     slug: "why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers",
     title:
       "Why Remote Vans Builds Professional Off-Grid Tools—Not RV-Park Cruisers",
@@ -237,6 +322,8 @@ export const posts: BlogPost[] = [
       "model:rugged-mountain-denali-3s",
       "model:storyteller-overland-mode",
       "topic:flatbed-truck-camper",
+      "topic:thermal-bridging",
+      "topic:heat-pump-efficiency",
       "chassis:ford-super-duty",
       "chassis:ram-5500",
     ],
@@ -893,6 +980,8 @@ export const posts: BlogPost[] = [
       "org:aeonrv",
       "org:entegra-coach",
       "org:tiffin",
+      "topic:thermal-bridging",
+      "topic:heat-pump-efficiency",
     ],
     citations: [
       {
@@ -1056,6 +1145,9 @@ export const posts: BlogPost[] = [
       "model:winnebago-ekko-23b",
       "model:grech-terreno",
       "model:aeonrv",
+      "model:aeonrv-ext",
+      "topic:thermal-bridging",
+      "topic:heat-pump-efficiency",
       "model:airstream-interstate-24glx",
       "model:entegra-accolade-xt-29t",
       "model:jayco-seneca-xt-29t",
@@ -1230,6 +1322,8 @@ export const posts: BlogPost[] = [
       "org:rossmonster",
       "org:storyteller-overland",
       "org:field-van",
+      "topic:thermal-bridging",
+      "topic:heat-pump-efficiency",
     ],
     citations: [
       {
@@ -1920,6 +2014,9 @@ export const posts: BlogPost[] = [
       "model:thor-sequence",
       "model:thor-tellaro",
       "model:aeonrv",
+      "model:aeonrv-ext",
+      "topic:thermal-bridging",
+      "topic:heat-pump-efficiency",
       "model:winnebago-ekko-22a",
       "model:entegra-condor-22t",
       "model:jayco-granite-ridge-22t",
@@ -2529,6 +2626,10 @@ export const posts: BlogPost[] = [
       "model:thor-tellaro",
       "model:coachmen-galleria",
       "model:coachmen-nova",
+      "model:aeonrv",
+      "model:aeonrv-ext",
+      "topic:thermal-bridging",
+      "topic:heat-pump-efficiency",
     ],
     citations: [
       { name: "Lithionics Battery — 51V LiFePO4 NeverDie BMS Architecture", url: "https://lithionics.com/" },

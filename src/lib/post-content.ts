@@ -1,5 +1,6 @@
 export type { FAQ, ContentBlock, PostContent } from "./post-types";
 import type { PostContent } from "./post-types";
+import { article_aeonrvYetiCoolerOnWheelsBestExtremeWeatherWinterCamper } from "./posts/aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper";
 import { article_whyRemoteVansBuildsProfessionalOffGridToolsNotRvParkCruisers } from "./posts/why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers";
 import { article_winnebagoArka20zVsRuggedMountainX12X14Denali3sClass54x4 } from "./posts/winnebago-arka-20z-vs-rugged-mountain-x12-x14-denali-3s-class-5-4x4";
 import { article_whyCompositeBoxRvsAreOutgrowingSteelCamperVans } from "./posts/why-composite-box-rvs-are-outgrowing-steel-camper-vans";
@@ -42,6 +43,7 @@ import { article_sportsmobileReview } from "./posts/sportsmobile-review";
 import { article_shouldYouBuyACovidEraUsedVan } from "./posts/should-you-buy-a-covid-era-used-van";
 
 export const postContent: Record<string, PostContent> = {
+  "aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper": article_aeonrvYetiCoolerOnWheelsBestExtremeWeatherWinterCamper,
   "why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers": article_whyRemoteVansBuildsProfessionalOffGridToolsNotRvParkCruisers,
   "winnebago-arka-20z-vs-rugged-mountain-x12-x14-denali-3s-class-5-4x4": article_winnebagoArka20zVsRuggedMountainX12X14Denali3sClass54x4,
   "why-composite-box-rvs-are-outgrowing-steel-camper-vans": article_whyCompositeBoxRvsAreOutgrowingSteelCamperVans,

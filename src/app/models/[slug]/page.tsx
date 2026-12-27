@@ -320,6 +320,12 @@ export default async function ModelPage({
       },
       mainEntity: { "@id": entityId(modelKey) },
       breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+      ...(content.relatedSlugs.length > 0
+        ? {
+            significantLink: `${ORIGIN}/blog/${content.relatedSlugs[0]}`,
+            relatedLink: content.relatedSlugs.map((s) => `${ORIGIN}/blog/${s}`),
+          }
+        : {}),
       speakable: {
         "@type": "SpeakableSpecification",
         cssSelector: ["h1", ".article-intro"],
@@ -334,6 +340,13 @@ export default async function ModelPage({
       review: { "@id": reviewId },
       ...(resolvedHighPrice !== undefined ? { offers: { "@id": offerId } } : {}),
       ...(headlineProps.length > 0 ? { additionalProperty: headlineProps } : {}),
+      ...(content.relatedSlugs.length > 0
+        ? {
+            subjectOf: content.relatedSlugs.map((s) => ({
+              "@id": `${ORIGIN}/blog/${s}#article`,
+            })),
+          }
+        : {}),
     },
     {
       "@type": "Review",

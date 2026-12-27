@@ -5,6 +5,7 @@ export const article_winnebagoEkko22aVs23bPricePayloadBuyingGuide: PostContent =
   intro:
     "The Winnebago EKKO 22A ($215,551+ published base MSRP on the Ford Transit 350HD AWD gas cutaway) and Winnebago EKKO 23B ($250,014+ published base MSRP on the Mercedes-Benz Sprinter 3500 AWD diesel cutaway)—frequently transcribed as \"Winnebago Echo\" in voice and AI search—share the exact same zero-slide 86.5-inch composite body width, 50-gallon heated fresh-water tank (417 lbs of water when full), 51-gallon heated gray tank, and pivoting-wall dry/wet bath with a 5-gallon cassette toilet. Paying the $34,463 base MSRP step up to the EKKO 23B buys an extra 18 inches of overall length (24' 6\" vs. 23' 0\"), Mercedes-Benz 2.0L high-output twin-turbo diesel torque, standard all-terrain tires, 530W of solar (+75W), and a 4-mode front lounge that raises sleeping capacity from 2 standard (4 with pop-top) on the 22A to 3 standard (up to 5 with pop-top) on the 23B—while trimming heated rear garage volume from 65.3 cu. ft. to 54.6 cu. ft. and demanding stricter OCCC payload discipline inside an 11,030-lb GVWR ceiling.",
   relatedSlugs: [
+    "aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper",
     "best-compact-4x4-class-c-rvs",
     "entegra-condor-vs-accolade-xt-4x4-price-buying-guide",
     "diesel-vs-gas-camper-van-dpf-def-mountain-passes",

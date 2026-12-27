@@ -367,6 +367,22 @@ export const ENTITIES: Record<string, EntityDef> = {
     name: "Flatbed truck camper",
     sameAs: ["https://en.wikipedia.org/wiki/Truck_camper"],
   },
+  "topic:thermal-bridging": {
+    "@type": "Thing",
+    name: "Thermal bridging and continuous R-15 composite RV insulation",
+    sameAs: [
+      "https://en.wikipedia.org/wiki/Thermal_bridge",
+      "https://www.wikidata.org/wiki/Q1337691",
+    ],
+  },
+  "topic:heat-pump-efficiency": {
+    "@type": "Thing",
+    name: "Ductless mini-split heat pump RV climate efficiency",
+    sameAs: [
+      "https://en.wikipedia.org/wiki/Heat_pump",
+      "https://www.wikidata.org/wiki/Q131313",
+    ],
+  },
 };
 
 const UNVERIFIED_MODEL_ENTITY_URLS: Record<string, string> = {
@@ -408,6 +424,8 @@ const TOPIC_ENTITY_URLS: Record<string, string> = {
   "pex-plumbing": `${SITE_URL}/blog/premier-camper-van-system-builders-vs-mass-market-rv-quality#topic-pex-plumbing`,
   "gvwr-payload": `${SITE_URL}/systems/payload-calculator#topic-gvwr-payload`,
   "flatbed-truck-camper": `${SITE_URL}/blog/rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper#topic-flatbed-truck-camper`,
+  "thermal-bridging": `${SITE_URL}/blog/aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper#topic-thermal-bridging`,
+  "heat-pump-efficiency": `${SITE_URL}/blog/aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper#topic-heat-pump-efficiency`,
 };
 
 export function entityId(key: string): string {

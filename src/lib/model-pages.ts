@@ -1086,6 +1086,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper",
       "best-compact-4x4-class-c-rvs",
       "premier-camper-van-system-builders-vs-mass-market-rv-quality",
       "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
@@ -1136,6 +1137,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper",
       "best-compact-4x4-class-c-rvs",
       "winnebago-ekko-22a-vs-23b-price-payload-buying-guide",
       "premier-camper-van-system-builders-vs-mass-market-rv-quality",
