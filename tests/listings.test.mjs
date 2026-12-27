@@ -99,6 +99,23 @@ test("activeListings starts empty with zero fake vehicles in sitemap or Offer JS
     "sitemap must not contain fake /for-sale/[slug] URLs when activeListings is empty"
   );
 
+  const byUrl = new Map(entries.map((e) => [e.url, e.lastModified]));
+  for (const freshUrl of [
+    "https://starryvan.com",
+    "https://starryvan.com/blog",
+    "https://starryvan.com/compare",
+    "https://starryvan.com/builders",
+    "https://starryvan.com/compare/winnebago-arka-20z-vs-rugged-mountain-x12-x14",
+    "https://starryvan.com/compare/remote-vans-t45-vs-storyteller-mode",
+  ]) {
+    const lm = byUrl.get(freshUrl);
+    assert.ok(lm instanceof Date, `Expected Date lastModified for ${freshUrl}`);
+    assert.ok(
+      lm.toISOString() >= "2026-12-26T00:00:00.000Z",
+      `Expected dynamic non-stale lastModified on ${freshUrl}, got ${lm.toISOString()}`
+    );
+  }
+
   // Reference showcase resolves for Spec Card preview only, with zero Offer JSON-LD
   const demo = getSpecCardSubject("demo");
   assert.ok(demo);
