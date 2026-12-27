@@ -132,9 +132,15 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
       "Scale elevation · Ram ProMaster 2500/3500 159\" High Roof w/ fiberglass pop-top (9' 0\"–9' 5\" H)",
   },
   "winnebago-revel": {
+    kind: "photo",
+    photoSrc: "/images/models/winnebago-revel.jpg",
+    photoAlt:
+      "Winnebago Revel Mercedes-Benz Sprinter 2500 144 AWD camper van driving on a backcountry dirt trail with roof light bar illuminated",
+    photoFit: "cover",
+    photoCredit: "Winnebago Industries",
     roofLabel: "10' 0\" High Roof + Rack",
     caption:
-      "Scale elevation · Mercedes-Benz Sprinter 2500 144\" High Roof AWD (19' 7\" L × 10' 0\" H)",
+      "Winnebago Revel · Mercedes-Benz Sprinter 2500 144\" High Roof AWD (19' 7\" L × 10' 0\" H · Photo: Winnebago Industries)",
   },
   "storyteller-overland-mode": {
     kind: "photo",
@@ -149,14 +155,26 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
       "Storyteller Overland Classic MODE OG · Sprinter 2500 144\" High Roof AWD (Photo: Storyteller Overland)",
   },
   "remote-vans-t45": {
+    kind: "photo",
+    photoSrc: "/images/models/remote-vans-t45.webp",
+    photoAlt:
+      "Remote Vans T-45 Series Mercedes-Benz Sprinter 2500 144 AWD camper van side profile with teal T-45 graphics, side ladder, and all-terrain tires",
+    photoFit: "contain",
+    photoCredit: "Remote Vans",
     roofLabel: "High Roof · 8.4 kWh",
     caption:
-      "Scale elevation · Remote Vans T-45 Series ($174,900 Direct · Sprinter 2500 144\" High Roof AWD)",
+      "Remote Vans T-45 Series · Sprinter 2500 144\" High Roof AWD w/ 8.4 kWh 51V Lithionics (Photo: Remote Vans)",
   },
   "remote-vans-oasis": {
+    kind: "photo",
+    photoSrc: "/images/models/remote-vans-oasis.webp",
+    photoAlt:
+      "Remote Vans Oasis Series Mercedes-Benz Sprinter 2500 144 AWD camper van side profile with blue Oasis graphics, side ladder, and rear spare tire carrier",
+    photoFit: "contain",
+    photoCredit: "Remote Vans",
     roofLabel: "High Roof · 16.8 kWh",
     caption:
-      "Scale elevation · Remote Vans Oasis Series ($224,900 Direct · Sprinter 2500 144\" High Roof AWD)",
+      "Remote Vans Oasis Series · Sprinter 2500 144\" High Roof AWD w/ 16.8 kWh 51V & Van Compass 4.3 (Photo: Remote Vans)",
   },
   "remote-vans-aegis": {
     kind: "photo",
@@ -170,10 +188,15 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
       "Remote Vans Aegis Series · Sprinter 2500 144\" High Roof AWD w/ Van Compass 4.3 (Photo: Remote Vans)",
   },
   "remote-vans-friday": {
-    kind: "blueprint",
+    kind: "photo",
+    photoSrc: "/images/models/remote-vans-friday.jpg",
+    photoAlt:
+      "Tan Remote Vans Friday Series Mercedes-Benz Sprinter 2500 144 AWD camper van with orange Friday graphics, 17-inch Codsworth wheels, and awning",
+    photoFit: "cover",
+    photoCredit: "Remote Vans",
     roofLabel: "High Roof · 16.8 kWh",
     caption:
-      "Scale elevation · Remote Vans Friday Series ($194,900 Direct · Sprinter 2500 144\" High Roof AWD)",
+      "Remote Vans Friday Series · Sprinter 2500 144\" High Roof AWD w/ 16.8 kWh 51V & Starlink Mini (Photo: Remote Vans)",
   },
   "coachmen-galleria": {
     roofLabel: "9' 6\" High Roof",
@@ -221,16 +244,28 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
       "Scale elevation · Ford Transit 350HD 148\" EXT DRW High Roof AWD (22' 2\" L × 9' 11\" H)",
   },
   "winnebago-ekko-22a": {
+    kind: "photo",
+    photoSrc: "/images/models/winnebago-ekko-22a.jpg",
+    photoAlt:
+      "Winnebago EKKO 22A Ford Transit AWD dually composite crossover motorhome parked among Joshua Tree desert rocks",
+    photoFit: "cover",
+    photoCredit: "Winnebago Industries",
     roofLabel: "10' 6\" H · 86.5\" W",
     chassisCallout: "Transit AWD Cutaway · Composite Crossover",
     caption:
-      "Scale elevation · Winnebago EKKO 22A Ford Transit AWD Composite Crossover (23' 0\" L × 10' 6\" H · 86.5\" W)",
+      "Winnebago EKKO 22A · Ford Transit AWD Composite Crossover (23' 0\" L × 10' 6\" H · 86.5\" W · Photo: Winnebago Industries)",
   },
   "winnebago-ekko-23b": {
+    kind: "photo",
+    photoSrc: "/images/models/winnebago-ekko-23b.jpg",
+    photoAlt:
+      "Winnebago EKKO 23B Mercedes-Benz Sprinter 3500 AWD composite crossover motorhome parked at a canyon lake overlook",
+    photoFit: "cover",
+    photoCredit: "Winnebago Industries",
     roofLabel: "10' 11\" H · 86.5\" W",
     chassisCallout: "Sprinter 3500 AWD Cutaway · Composite Crossover",
     caption:
-      "Scale elevation · Winnebago EKKO 23B Sprinter 3500 AWD Composite Crossover (24' 6\" L × 10' 11\" H · 86.5\" W)",
+      "Winnebago EKKO 23B · Sprinter 3500 AWD Composite Crossover (24' 6\" L × 10' 11\" H · 86.5\" W · Photo: Winnebago Industries)",
   },
   aeonrv: {
     kind: "photo",
@@ -257,10 +292,16 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
       "AEONrv EXT · Ford Transit AWD 1-Ton DRW Composite Crossover w/ 2\" Lift, 70 Gal Water & 1,200W Solar (23' 6\" L × 86\" W · Photo: AEONrv)",
   },
   "tiffin-open-trail-25ao": {
+    kind: "photo",
+    photoSrc: "/images/models/tiffin-open-trail-25ao.webp",
+    photoAlt:
+      "Tiffin Open Trail 25 AO Mercedes-Benz Sprinter 3500XD AWD compact Class C motorhome with front bumper and all-terrain tires",
+    photoFit: "contain",
+    photoCredit: "Tiffin Motorhomes",
     roofLabel: "11' 2\" H · 84\" W",
     chassisCallout: "Sprinter 3500XD AWD · 93 cu. ft. Basement",
     caption:
-      "Scale elevation · Tiffin Open Trail 25 AO Sprinter 3500XD AWD Composite Coach (25' 6\" L × 11' 2\" H · 84\" W)",
+      "Tiffin Open Trail 25 AO · Sprinter 3500XD AWD Composite Coach (25' 6\" L × 11' 2\" H · 84\" W · Photo: Tiffin Motorhomes)",
   },
   "supertramp-paragon": {
     lengthLabel: "Ext. L Not Pub.",
@@ -283,10 +324,16 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
       "Scale elevation · Rossmönster Baja Trail Ford F-350 4x4 Hard-Sided Pop-Top Truck (23' 6\" L × 9' 11\" Lowered · 85\" W)",
   },
   "storyteller-gxv-hilt": {
+    kind: "photo",
+    photoSrc: "/images/models/storyteller-gxv-hilt.jpg",
+    photoAlt:
+      "Storyteller Overland GXV HILT Ram 5500 4x4 carbon-Kevlar expedition truck driving down an off-road desert trail",
+    photoFit: "cover",
+    photoCredit: "Storyteller Overland",
     roofLabel: "12' 7\" H · 14-Ft Bay Door",
     chassisCallout: "Ram 5500 4x4 · Carbon/Kevlar Capsule",
     caption:
-      "Scale elevation · Storyteller Overland GXV HILT Ram 5500 4x4 Expedition Truck (29' 0\" L × 12' 7\" H · 96\" W)",
+      "Storyteller Overland GXV HILT · Ram 5500 4x4 Expedition Truck (29' 0\" L × 12' 7\" H · 96\" W · Photo: Storyteller Overland)",
   },
   "entegra-condor-22t": {
     roofLabel: "11' 1\" H · 85\" W · VC Lift",
@@ -295,10 +342,16 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
       "Scale elevation · Entegra Coach Condor 22T Ford Transit 350HD AWD Class C w/ Van Compass Lift (23' 5\" L × 11' 1\" H · 85\" W)",
   },
   "entegra-condor-23s": {
+    kind: "photo",
+    photoSrc: "/images/models/entegra-condor-23s.jpg",
+    photoAlt:
+      "Entegra Coach Condor 23S Mercedes-Benz Sprinter 3500 AWD diesel Class C motorhome in dark studio three-quarter view",
+    photoFit: "cover",
+    photoCredit: "Entegra Coach",
     roofLabel: "11' 3\" H · 85\" W",
     chassisCallout: "Sprinter 3500 AWD · Zero-Slide Class C",
     caption:
-      "Scale elevation · Entegra Coach Condor 23S Sprinter 3500 AWD Diesel Class C (25' 2\" L × 11' 3\" H · 85\" W)",
+      "Entegra Coach Condor 23S · Sprinter 3500 AWD Diesel Class C (25' 2\" L × 11' 3\" H · 85\" W · Photo: Entegra Coach)",
   },
   "jayco-granite-ridge-22t": {
     roofLabel: "11' 1\" H · 85\" W · VC Lift",
@@ -307,16 +360,28 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
       "Scale elevation · Jayco Granite Ridge 22T Ford Transit 350HD AWD Class C (23' 5\" L × 11' 1\" H · 85\" W)",
   },
   "entegra-accolade-xt-29t": {
+    kind: "photo",
+    photoSrc: "/images/models/entegra-accolade-xt-29t.jpg",
+    photoAlt:
+      "Entegra Coach Accolade XT 29T Ford F-550 4x4 Super C diesel motorhome in dark studio three-quarter view",
+    photoFit: "cover",
+    photoCredit: "Entegra Coach",
     roofLabel: "12' 6\" H · 14-Ft Bay Door",
     chassisCallout: "Ford F-550 4x4 · 6.7L Power Stroke Super C",
     caption:
-      "Scale elevation · Entegra Coach Accolade XT 29T Ford F-550 4x4 Super C w/ 2\" BDS Lift (29' 10\" L × 12' 6\" H · 101\" W)",
+      "Entegra Coach Accolade XT 29T · Ford F-550 4x4 Super C w/ 2\" BDS Lift (29' 10\" L × 12' 6\" H · 101\" W · Photo: Entegra Coach)",
   },
   "jayco-seneca-xt-29t": {
+    kind: "photo",
+    photoSrc: "/images/models/jayco-seneca-xt-29t.png",
+    photoAlt:
+      "Jayco Seneca XT 29T Ford F-550 4x4 Super C diesel motorhome exterior three-quarter view",
+    photoFit: "contain",
+    photoCredit: "Jayco",
     roofLabel: "12' 6\" H · 14-Ft Bay Door",
     chassisCallout: "Ford F-550 4x4 · 6.7L Power Stroke Super C",
     caption:
-      "Scale elevation · Jayco Seneca XT 29T Ford F-550 4x4 Super C w/ 2\" BDS Lift (29' 10\" L × 12' 6\" H · 101\" W)",
+      "Jayco Seneca XT 29T · Ford F-550 4x4 Super C w/ 2\" BDS Lift (29' 10\" L × 12' 6\" H · 101\" W · Photo: Jayco)",
   },
   "dynamax-isata-5-28ss-4x4": {
     roofLabel: "12' 4\" H · 14-Ft Bay Door",
@@ -325,28 +390,46 @@ const VAN_VISUAL_OVERRIDES: Record<string, VanVisualOverride> = {
       "Scale elevation · Dynamax Isata 5 28SS Ram 5500 4x4 Cummins Super C (31' 2\" L × 12' 4\" H · 96\" W)",
   },
   "rugged-mountain-denali-3s": {
+    kind: "photo",
+    photoSrc: "/images/models/rugged-mountain-denali-3s.jpg",
+    photoAlt:
+      "Rugged Mountain Denali 3S triple-slide four-season flatbed truck camper mounted on a red Class 5 Ram 5500 4x4 chassis",
+    photoFit: "cover",
+    photoCredit: "Rugged Mountain Custom RV",
     lengthLabel: "12' 7\" Box (~25' Rig)",
     roofLabel: "9' 6\" Box · 14-Ft Bay Door",
     chassisCallout: "Class 5+ 4x4 Flatbed · 3-Slide RVIA Camper",
     garageRefFeet: 14,
     caption:
-      "Scale elevation · Rugged Mountain Denali 3S / 3SC Factory-Direct Triple-Slide Flatbed Camper on Class 5+ 4x4 (12' 7\" Floor · 96\" W)",
+      "Rugged Mountain Denali 3S / 3SC · Factory-Direct Triple-Slide Flatbed Camper on Class 5+ 4x4 (12' 7\" Floor · 96\" W · Photo: Rugged Mountain Custom RV)",
   },
   "winnebago-arka-20z": {
+    kind: "photo",
+    photoSrc: "/images/models/winnebago-arka-20z.jpg",
+    photoAlt:
+      "2027 Winnebago ARKA 20Z Ram 5500 4x4 torsion-free composite expedition motorhome with Buckstop super-single tires overlooking a red-rock canyon",
+    photoFit: "cover",
+    photoCredit: "Winnebago Industries",
     lengthLabel: "26' 7\"",
     roofLabel: "11' 9\" H · Clears 12-Ft Door",
     chassisCallout: "Ram 5500 4x4 · Torsion-Free Composite",
     garageRefFeet: 12,
     caption:
-      "Scale elevation · 2027 Winnebago ARKA 20Z Ram 5500 4x4 Torsion-Free Expedition Truck (26' 7\" L × 11' 9\" H · 96\" W)",
+      "2027 Winnebago ARKA 20Z · Ram 5500 4x4 Torsion-Free Expedition Truck (26' 7\" L × 11' 9\" H · 96\" W · Photo: Winnebago Industries)",
   },
   "rugged-mountain-x12-x14": {
+    kind: "photo",
+    photoSrc: "/images/models/rugged-mountain-x12-x14.jpg",
+    photoAlt:
+      "Rugged Mountain X14 zero-slide four-season flatbed truck camper mounted on an Elevation Off Grid Ford F-550 4x4 chassis in winter snow",
+    photoFit: "cover",
+    photoCredit: "Rugged Mountain Custom RV",
     lengthLabel: "11' 9\" / 14' 0\" Floor",
     roofLabel: "8' 6\" Box · 14-Ft Bay Door",
     chassisCallout: "Class 5+ 4x4 Flatbed · Zero-Slide RVIA Camper",
     garageRefFeet: 14,
     caption:
-      "Scale elevation · Rugged Mountain X12 / X14 & Composite X12C / X14C Zero-Slide Flatbed Camper on Class 5+ 4x4 (96\" W)",
+      "Rugged Mountain X12 / X14 & Composite X12C / X14C · Zero-Slide Flatbed Camper on Class 5+ 4x4 (96\" W · Photo: Rugged Mountain Custom RV)",
   },
   "used-winnebago-boldt": {
     silhouette: "sprinter-170-ext-awd",
@@ -442,14 +525,25 @@ export function resolveVanVisualSpec(
   if (direct) return direct;
 
   const ch = (fallbackChassis ?? "").toLowerCase();
+  let fallback = VAN_VISUAL_MAP["winnebago-revel"];
   if (ch.includes("5500") || ch.includes("f-350") || ch.includes("f-550")) {
-    return VAN_VISUAL_MAP["rossmonster-baja"];
+    fallback = VAN_VISUAL_MAP["rossmonster-baja"];
+  } else if (ch.includes("cutaway")) {
+    fallback = VAN_VISUAL_MAP["winnebago-ekko-22a"];
+  } else if (ch.includes("transit")) {
+    fallback = VAN_VISUAL_MAP["transit-awd"];
+  } else if (ch.includes("promaster")) {
+    fallback = VAN_VISUAL_MAP["winnebago-travato"];
+  } else if (ch.includes("170")) {
+    fallback = VAN_VISUAL_MAP["coachmen-galleria"];
   }
-  if (ch.includes("cutaway")) return VAN_VISUAL_MAP["winnebago-ekko-22a"];
-  if (ch.includes("transit")) return VAN_VISUAL_MAP["transit-awd"];
-  if (ch.includes("promaster")) return VAN_VISUAL_MAP["winnebago-travato"];
-  if (ch.includes("170")) return VAN_VISUAL_MAP["coachmen-galleria"];
-  return VAN_VISUAL_MAP["winnebago-revel"];
+  return {
+    ...fallback,
+    kind: "blueprint",
+    photoSrc: undefined,
+    secondaryPhotoSrc: undefined,
+    photoCredit: undefined,
+  };
 }
 
 export function VanBlueprintSvg({
