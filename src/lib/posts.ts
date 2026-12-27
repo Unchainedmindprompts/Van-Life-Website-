@@ -31,6 +31,83 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers",
+    title:
+      "Why Remote Vans Builds Professional Off-Grid Tools—Not RV-Park Cruisers",
+    seoTitle:
+      "Why Remote Vans Builds Off-Grid Tools, Not RV Cruisers | StarryVan",
+    seoDescription:
+      "A 170 EXT Sprinter driver explains why Remote Vans' founder DNA and 144\" AWD discipline create a true off-grid workhorse—and who should buy something else.",
+    excerpt:
+      "I wouldn't buy a Remote Van for how my wife and I camp, and that is exactly why I respect what they build. Here is how founder DNA, strict 144\" AWD engineering discipline, and real off-grid hardware separate a professional field tool from a highway RV cruiser.",
+    category: "Buying Guide",
+    readTime: "10 min",
+    date: "2026-12-26",
+    updated: "2026-12-26",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/remote-vans-professional-tool-vs-rv-cruiser-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Buyer mission ledger comparing highway and glamping 170 EXT touring vans against Remote Vans' 2026 Sprinter 144 AWD off-grid lineup: entry T-45 ($174,900 direct, 8.4 kWh 51V) and full-time off-grid workhorses Friday ($194,900), Oasis ($224,900), and Aegis ($247,900) with 16.8 kWh 51V Lithionics power, factory Starlink, and Van Compass Stage 4.3 suspension",
+      caption:
+        "Buyer mission ledger: Highway and fire-road 170 EXT glamping cruisers vs. Remote Vans' single-chassis 2026 Sprinter 144 AWD off-grid lineup (T-45, Friday, Oasis, and Aegis).",
+    },
+    about: ["class-b", "chassis:sprinter", "org:remote-vans", "topic:lifepo4"],
+    mentions: [
+      "model:remote-vans-t45",
+      "model:remote-vans-friday",
+      "model:remote-vans-oasis",
+      "model:remote-vans-aegis",
+      "org:yozzy-overland",
+      "org:sportsmobile",
+      "model:winnebago-revel",
+      "model:storyteller-overland-mode",
+      "org:storyteller-overland",
+      "topic:rvia-certification",
+      "topic:pex-plumbing",
+      "topic:gvwr-payload",
+    ],
+    citations: [
+      {
+        name: "Remote Vans — Founders & Team (Daryn Hillhouse & Tony Alexander)",
+        url: "https://remotevans.com/remote-vans-founders-and-team/",
+      },
+      {
+        name: "Remote Vans — Discover Your Dream 2026 Class B Camper Van (100+ Rolling Nomads Improvements)",
+        url: "https://remotevans.com/discover-your-dream-2026-class-b-camper-van/",
+      },
+      {
+        name: "Remote Vans — Frequently Asked Questions (Single-Chassis Sprinter 144 AWD Production)",
+        url: "https://remotevans.com/faq/",
+      },
+      {
+        name: "Remote Vans — Compare Adventure Vans (2026 T-45, Friday, Oasis & Aegis Specifications & Direct Pricing)",
+        url: "https://remotevans.com/compare-adventure-vans/",
+      },
+      {
+        name: "RV Industry Association (RVIA) — NFPA 1192 Recreational Vehicle Safety Standards",
+        url: "https://www.rvia.org/standards-regulations",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Why Remote Vans Builds Professional Off-Grid Tools—Not RV-Park Cruisers",
+      description:
+        "First-person editorial from a 2013 Mercedes-Benz Sprinter 170 EXT driver examining why Remote Vans co-founders Daryn Hillhouse and Tony Alexander standardized 100% on the Sprinter 144 AWD, how 51V Lithionics power (8.4–16.8 kWh), 48V 100A alternator refill, PEX-A brass plumbing, and Van Compass Stage 4.3 hardware create a true off-grid tool across the 2026 T-45 ($174,900), Friday ($194,900), Oasis ($224,900), and Aegis ($247,900), and which buyers are happier in a longer 170 EXT or fixed-bath touring van.",
+      keywords: [
+        "Remote Vans philosophy",
+        "Remote Vans 144 AWD only",
+        "Remote Vans T-45 Friday Oasis Aegis",
+        "Daryn Hillhouse Tony Alexander Remote Vans",
+        "Remote Vans vs RV park Class B",
+        "Sprinter 144 AWD vs 170 EXT",
+        "Yozzy Overland Post Falls Remote Vans",
+      ],
+    },
+  },
+  {
     slug: "winnebago-arka-20z-vs-rugged-mountain-x12-x14-denali-3s-class-5-4x4",
     title:
       "2027 Winnebago ARKA 20Z vs. Rugged Mountain X12/X14 & Denali 3S: The Honest Class 5 4x4 Buyer's Ledger",

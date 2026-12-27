@@ -4,6 +4,7 @@ export const article_remoteVansReview: PostContent = {
   "slug": "remote-vans-review",
   "intro": "Remote Vans is a Cincinnati builder with a focused pitch: take the Mercedes Sprinter all-wheel drive, fit one of the largest battery systems ever put in a Class B, add real off-road hardware and a Starlink dish, and sell it to people who work from the road. The founders' backgrounds, a British Army logistics officer who built overland vehicles in Africa and a tech founder who worked his way around the world without flying, say the pitch is personal. So we checked the substance: the build, the power system, the off-road kit, the prices, and the warranty agreement. The substance is real. So are two catches.",
   "relatedSlugs": [
+    "why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers",
     "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
     "premier-camper-van-system-builders-vs-mass-market-rv-quality",
     "rvia-vs-noah-custom-camper-van-insurance-financing-resale",

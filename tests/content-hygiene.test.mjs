@@ -82,11 +82,11 @@ test("trust anchor pages /about, /contact, and /privacy each carry >= 500 chars 
   }
 });
 
-test("stripInlineMarkdown cleans all FAQ answers across 39 blog posts and 37 model guides", () => {
+test("stripInlineMarkdown cleans all FAQ answers across 40 blog posts and 37 model guides", () => {
   const rawMdLinkRe = /\[[^\]]+\]\([^)]+\)/;
   const rawBoldRe = /\*\*[^*\n]+\*\*/;
 
-  assert.equal(posts.length, 39);
+  assert.equal(posts.length, 40);
   for (const post of posts) {
     const content = postContent[post.slug];
     assert.ok(content, `missing postContent for ${post.slug}`);
@@ -191,8 +191,8 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
   );
   assert.equal(
     htmlFiles.length,
-    151,
-    `expected 151 prerendered HTML pages, found ${htmlFiles.length}`
+    152,
+    `expected 152 prerendered HTML pages, found ${htmlFiles.length}`
   );
   assert.ok(
     htmlFiles.some((f) => f.endsWith("4x4-class-c-rvs.html")),
@@ -203,6 +203,7 @@ test("prerendered HTML routes contain 0 raw markdown leaks, 1 JSON-LD block, and
     "expected prerendered garage.html in .next/server/app"
   );
   for (const newGuideSlug of [
+    "why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers",
     "winnebago-arka-20z-vs-rugged-mountain-x12-x14-denali-3s-class-5-4x4",
     "why-composite-box-rvs-are-outgrowing-steel-camper-vans",
     "factory-direct-camper-van-builders-vs-rv-dealers-vs-custom-art-vans",

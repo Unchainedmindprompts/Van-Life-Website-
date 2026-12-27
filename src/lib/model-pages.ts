@@ -363,6 +363,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers",
       "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
       "premier-camper-van-system-builders-vs-mass-market-rv-quality",
       "class-b-vans-that-sleep-four",
@@ -412,6 +413,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers",
       "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
       "premier-camper-van-system-builders-vs-mass-market-rv-quality",
       "class-b-vans-that-sleep-four",
@@ -461,6 +463,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers",
       "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
       "premier-camper-van-system-builders-vs-mass-market-rv-quality",
       "class-b-vans-that-sleep-four",
@@ -510,6 +513,7 @@ export const modelPages: ModelPageContent[] = [
       },
     ],
     relatedSlugs: [
+      "why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers",
       "remote-vans-vs-winnebago-revel-vs-storyteller-mode",
       "premier-camper-van-system-builders-vs-mass-market-rv-quality",
       "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",

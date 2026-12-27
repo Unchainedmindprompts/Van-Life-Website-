@@ -5,6 +5,7 @@ export const article_remoteVansVsWinnebagoRevelVsStorytellerMode: PostContent = 
   intro:
     "Every single van in this three-brand showdown rolls out of Mercedes-Benz's Charleston plant on the exact same foundation: a 144-inch-wheelbase, 9,050-lb GVWR Sprinter 2500 powered by the 211-hp / 332-lb-ft 2.0L high-output twin-turbo diesel, 9G-TRONIC 9-speed automatic, and active Torque-on-Demand AWD. Once that bare steel shell enters conversion, however, Winnebago, Storyteller Overland, and Cincinnati challenger Remote Vans split into three starkly different engineering philosophies—spanning transparent $174,900 to $247,900 Direct pricing vs. $261,808 dealer-discounted MSRP, 8.4 kWh vs. 16.8 kWh of 51V Lithionics power, permanent 31\" × 26\" enclosed wet baths vs. open-sightline recirculating showers, and stock dampers vs. factory-installed Van Compass Stage 4.3 rally suspension. Here is the complete 1:1 ledger comparison across all six verified Sprinter 144 AWD models.",
   relatedSlugs: [
+    "why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers",
     "premier-camper-van-system-builders-vs-mass-market-rv-quality",
     "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
     "rvia-vs-noah-custom-camper-van-insurance-financing-resale",

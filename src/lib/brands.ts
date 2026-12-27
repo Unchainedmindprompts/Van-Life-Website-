@@ -75,7 +75,7 @@ export const BRAND_HUBS: BrandHubProfile[] = [
     headquarters: "Cincinnati, Ohio (PNW Fulfillment: Post Falls, Idaho)",
     channelType: "Boutique Dealer & Direct System Builder",
     rviaStatus: "RVIA Certified (NFPA 1192)",
-    priceBandHeadline: "$174,900 – $237,900 Transparent See-Through Pricing",
+    priceBandHeadline: "$174,900 – $247,900 Transparent See-Through Pricing",
     chassisPlatforms: "Mercedes-Benz Sprinter 2500 144\" High Roof AWD",
     overview:
       "Remote Vans engineers repeatable AWD Mercedes-Benz Sprinter 144 system vans—the T-45, Friday, Oasis, and Aegis—standardizing 51.2V Lithionics UL-listed lithium banks (up to 16.8 kWh), 48V Nomadic rooftop A/C, Starlink hardware, and Van Compass suspension.",
