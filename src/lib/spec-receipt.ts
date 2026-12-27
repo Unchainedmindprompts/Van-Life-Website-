@@ -19,69 +19,17 @@ export const MODEL_CLEARED_PHOTOS: Record<
     src: "/images/aeonrv-ext-hero.jpg",
     alt: "Tan AEONrv EXT Ford Transit AWD 1-Ton DRW extended 23 ft 6 in all-electric R-15 composite crossover parked in desert hills (Photo: AEONrv)",
   },
-  "entegra-accolade-xt-29t": {
-    src: "/images/models/entegra-accolade-xt-29t.jpg",
-    alt: "Entegra Coach Accolade XT 29T Ford F-550 4x4 Super C diesel motorhome in dark studio three-quarter view (Photo: Entegra Coach)",
-  },
-  "entegra-condor-23s": {
-    src: "/images/models/entegra-condor-23s.jpg",
-    alt: "Entegra Coach Condor 23S Mercedes-Benz Sprinter 3500 AWD diesel Class C motorhome in studio three-quarter view (Photo: Entegra Coach)",
-  },
-  "jayco-seneca-xt-29t": {
-    src: "/images/models/jayco-seneca-xt-29t.png",
-    alt: "Jayco Seneca XT 29T Ford F-550 4x4 Super C diesel motorhome exterior three-quarter view (Photo: Jayco)",
-  },
   "remote-vans-aegis": {
     src: "/images/remote-vans-aegis-hero.jpg",
-    alt: "Gray Remote Vans Aegis Series Mercedes-Benz Sprinter 144 AWD camper van with front bumper, roof rack, side ladder, and all-terrain tires (Photo: Remote Vans)",
+    alt: "Gray Remote Vans Aegis Series Mercedes-Benz Sprinter 144 AWD camper van with front bumper, roof rack, side ladder, and all-terrain tires",
   },
   "remote-vans-friday": {
-    src: "/images/models/remote-vans-friday.jpg",
-    alt: "Tan Remote Vans Friday Series Mercedes-Benz Sprinter 2500 144 AWD camper van with orange Friday graphics, 17-inch Codsworth wheels, and awning (Photo: Remote Vans)",
-  },
-  "remote-vans-oasis": {
-    src: "/images/models/remote-vans-oasis.webp",
-    alt: "Gray Remote Vans Oasis Series Mercedes-Benz Sprinter 2500 144 AWD camper van profile with blue Oasis graphics, side ladder, and rear spare tire carrier (Photo: Remote Vans)",
-  },
-  "remote-vans-t45": {
-    src: "/images/models/remote-vans-t45.webp",
-    alt: "Silver Remote Vans T-45 Series Mercedes-Benz Sprinter 2500 144 AWD camper van profile with teal T-45 graphics, side ladder, and all-terrain tires (Photo: Remote Vans)",
-  },
-  "rugged-mountain-denali-3s": {
-    src: "/images/models/rugged-mountain-denali-3s.jpg",
-    alt: "Rugged Mountain Denali 3S triple-slide four-season flatbed truck camper mounted on a red Class 5 Ram 5500 4x4 chassis (Photo: Rugged Mountain Custom RV)",
-  },
-  "rugged-mountain-x12-x14": {
-    src: "/images/models/rugged-mountain-x12-x14.jpg",
-    alt: "Rugged Mountain X14 zero-slide four-season flatbed truck camper mounted on an Elevation Off Grid Ford F-550 4x4 chassis in winter snow (Photo: Rugged Mountain Custom RV)",
-  },
-  "storyteller-gxv-hilt": {
-    src: "/images/models/storyteller-gxv-hilt.jpg",
-    alt: "Storyteller Overland GXV HILT Ram 5500 4x4 carbon-Kevlar expedition truck driving down an off-road desert trail (Photo: Storyteller Overland)",
+    src: "/images/remote-vans-lineup.png",
+    alt: "Remote Vans 2026 Sprinter AWD lineup showing the Friday Series direct price and 16.8 kWh 51V battery",
   },
   "storyteller-overland-mode": {
     src: "/hero-storyteller-profile.jpg",
-    alt: "Storyteller Overland MODE Mercedes-Benz Sprinter 2500 AWD camper van crossing a shallow forest creek (Photo: Storyteller Overland)",
-  },
-  "tiffin-open-trail-25ao": {
-    src: "/images/models/tiffin-open-trail-25ao.webp",
-    alt: "Tiffin Open Trail 25 AO Mercedes-Benz Sprinter 3500XD AWD compact Class C motorhome with front bumper and all-terrain tires (Photo: Tiffin Motorhomes)",
-  },
-  "winnebago-arka-20z": {
-    src: "/images/models/winnebago-arka-20z.jpg",
-    alt: "2027 Winnebago ARKA 20Z Ram 5500 4x4 torsion-free composite expedition motorhome with Buckstop super-single tires overlooking a red-rock canyon (Photo: Winnebago Industries)",
-  },
-  "winnebago-ekko-22a": {
-    src: "/images/models/winnebago-ekko-22a.jpg",
-    alt: "Winnebago EKKO 22A Ford Transit AWD dually composite crossover motorhome parked in Joshua Tree desert rocks (Photo: Winnebago Industries)",
-  },
-  "winnebago-ekko-23b": {
-    src: "/images/models/winnebago-ekko-23b.jpg",
-    alt: "Winnebago EKKO 23B Mercedes-Benz Sprinter 3500 AWD composite crossover motorhome parked at a canyon lake overlook (Photo: Winnebago Industries)",
-  },
-  "winnebago-revel": {
-    src: "/images/models/winnebago-revel.jpg",
-    alt: "Winnebago Revel Mercedes-Benz Sprinter 2500 144 AWD camper van driving on a backcountry dirt trail with roof light bar illuminated (Photo: Winnebago Industries)",
+    alt: "Storyteller Overland MODE Mercedes-Benz Sprinter 2500 AWD camper van crossing a shallow forest creek",
   },
 };
 

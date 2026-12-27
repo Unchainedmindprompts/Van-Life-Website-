@@ -262,7 +262,7 @@ test("all 18 crossover-truck profiles populate published exteriorWidth/exteriorH
   assert.equal(megatron.specs.inverter.unpublished, true);
 });
 
-test("VanVisualHeader renders remote-vans-friday with credited OEM photo and uses Verified Photo for photo cards", () => {
+test("VanVisualHeader renders remote-vans-friday as a blueprint and uses Verified Photo for photo cards", () => {
   const src = fs.readFileSync(
     path.join(ROOT, "src/components/VanVisualHeader.tsx"),
     "utf8"
@@ -271,8 +271,7 @@ test("VanVisualHeader renders remote-vans-friday with credited OEM photo and use
     /"remote-vans-friday":\s*\{[\s\S]*?\},/
   );
   assert.ok(fridayBlock, "missing remote-vans-friday entry in VanVisualHeader.tsx");
-  assert.match(fridayBlock[0], /kind:\s*"photo"/);
-  assert.match(fridayBlock[0], /photoCredit:\s*"Remote Vans"/);
+  assert.match(fridayBlock[0], /kind:\s*"blueprint"/);
   assert.equal(
     fridayBlock[0].includes("remote-vans-lineup.png"),
     false,
