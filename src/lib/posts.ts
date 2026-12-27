@@ -1111,7 +1111,7 @@ export const posts: BlogPost[] = [
     category: "Buying Guide",
     readTime: "12 min",
     date: "2026-12-19",
-    updated: "2026-12-19",
+    updated: "2026-12-27",
     featured: true,
     image: {
       src: "/images/heroes/van-48v-power-system-hero.webp",
@@ -1131,6 +1131,7 @@ export const posts: BlogPost[] = [
     ],
     mentions: [
       "org:remote-vans",
+      "org:aeonrv",
       "org:storyteller-overland",
       "org:grand-design",
       "org:winnebago",
@@ -1157,6 +1158,10 @@ export const posts: BlogPost[] = [
       {
         name: "Remote Vans — Official Adventure Van Lineup (16.8 kWh 51V Lithionics, Starlink & Swingarm Desk Specs)",
         url: "https://remotevans.com/compare-adventure-vans/",
+      },
+      {
+        name: "AEONrv — Official 2026 AEONrv EXT Data Sheet (Updated 12/16/2026 · 10.24–15.36 kWh 24V Victron NG, 1,200W Solar & 26–37 dB Mini-Split)",
+        url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
       },
       {
         name: "Grand Design RV — Lineage Series VT 8.4 kWh 51V Lithionics & Under-Chassis Split A/C Specifications",
@@ -1282,7 +1287,7 @@ export const posts: BlogPost[] = [
     category: "Buying Guide",
     readTime: "15 min",
     date: "2026-12-09",
-    updated: "2026-12-23",
+    updated: "2026-12-27",
     featured: true,
     image: {
       src: "/images/blog-covers/best-compact-4x4-class-c-chart.png",
@@ -1985,7 +1990,7 @@ export const posts: BlogPost[] = [
     category: "Buying Guide",
     readTime: "13 min",
     date: "2026-10-23",
-    updated: "2026-12-19",
+    updated: "2026-12-27",
     featured: true,
     image: {
       src: "/hero-storyteller-mode.jpg",
@@ -2015,6 +2020,7 @@ export const posts: BlogPost[] = [
       "model:thor-tellaro",
       "model:aeonrv",
       "model:aeonrv-ext",
+      "org:aeonrv",
       "topic:thermal-bridging",
       "topic:heat-pump-efficiency",
       "model:winnebago-ekko-22a",
@@ -2028,6 +2034,8 @@ export const posts: BlogPost[] = [
       { name: "Grand Design RV — Lineage Series VT Ford Transit AWD Specifications", url: "https://www.granddesignrv.com/motorized/lineage-series-vt" },
       { name: "Winnebago — Revel Hydronic Heating & Cold-Weather Specs", url: "https://www.winnebago.com/models/revel-series/revel" },
       { name: "Truma North America — RV Combi & AquaGo Heating Systems", url: "https://www.truma.com/us/" },
+      { name: "AEONrv — Official 2026 AEONrv & AEONrv EXT Data Sheet (Updated 12/16/2026 · R-15 Composite Cabin & -13°F Heat Pump)", url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf" },
+      { name: "U.S. Department of Energy (Energy Saver) — Insulation Materials & Metal Thermal Bridging", url: "https://www.energy.gov/energysaver/insulation-materials" },
     ],
     schema: {
       "@type": "Article",
@@ -2599,7 +2607,7 @@ export const posts: BlogPost[] = [
     readTime: "13 min",
     date: "2024-11-02",
     featured: true,
-    updated: "2026-12-19",
+    updated: "2026-12-27",
     image: {
       src: "/images/power-comparison.png",
       alt: "Bar charts comparing usable capacity and cycle life of lithium LiFePO4 and AGM house batteries in Class B camper vans",
@@ -2628,6 +2636,7 @@ export const posts: BlogPost[] = [
       "model:coachmen-nova",
       "model:aeonrv",
       "model:aeonrv-ext",
+      "org:aeonrv",
       "topic:thermal-bridging",
       "topic:heat-pump-efficiency",
     ],
@@ -2639,6 +2648,8 @@ export const posts: BlogPost[] = [
       { name: "Remote Vans — 16.8 kWh 51V Lithionics Power System Specs", url: "https://remotevans.com/compare-adventure-vans/" },
       { name: "Storyteller Overland — M-Power 48V Lithium System Specifications", url: "https://www.storytelleroverland.com/" },
       { name: "Winnebago — Revel 44E Power MAX Lithium & Alternator Specs", url: "https://www.winnebago.com/models/revel-series/revel" },
+      { name: "AEONrv — Official 2026 AEONrv EXT Data Sheet (Updated 12/16/2026 · 10.24–15.36 kWh 24V Victron NG & 1,200W Solar)", url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf" },
+      { name: "U.S. Department of Energy (Energy Saver) — Ductless Mini-Split Heat Pumps", url: "https://www.energy.gov/energysaver/ductless-mini-split-heat-pumps" },
     ],
     schema: {
       "@type": "Article",

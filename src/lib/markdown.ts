@@ -1410,6 +1410,43 @@ export function renderMarkdownForPath(
                   "",
                 ]
               : []),
+            ...(brand.factLedger
+              ? [
+                  `## ${brand.factLedger.sectionHeading} (Verified ${brand.verifiedDate})`,
+                  "",
+                  brand.factLedger.sectionIntro,
+                  "",
+                  ...brand.factLedger.corporateFacts.map(
+                    (f) => `- **${f.label}:** ${f.value}`
+                  ),
+                  "",
+                  `| Engineering Attribute | ${brand.factLedger.comparisonColumns.brandHeader} | ${brand.factLedger.comparisonColumns.benchmarkHeader} |`,
+                  "| --- | --- | --- |",
+                  ...brand.factLedger.physicsRows.map(
+                    (r) =>
+                      `| **${r.attribute}** | ${r.brandSpec} | ${r.benchmarkComparison} |`
+                  ),
+                  "",
+                  `## ${brand.factLedger.useCaseMatrixHeading}`,
+                  "",
+                  brand.factLedger.useCaseMatrixIntro,
+                  "",
+                  "| Buyer Goal / General Search | Why It Fits | When to Look Elsewhere | Full Engineering Guide |",
+                  "| --- | --- | --- | --- |",
+                  ...brand.factLedger.useCaseRoutes.map(
+                    (r) =>
+                      `| **${r.searchIntent}** | ${r.whyBrandFits} | ${r.whenToLookElsewhere} | [${r.guideTitle}](${ORIGIN}${r.guideHref}) |`
+                  ),
+                  "",
+                  "### Sources & Verification Scope",
+                  "",
+                  ...brand.factLedger.primarySources.map(
+                    (s) =>
+                      `- [${s.label}](${s.url}) *(Verified ${s.verifiedDate})*: ${s.scopeNote}`
+                  ),
+                  "",
+                ]
+              : []),
             ...(unverifiedMarketModels.length > 0
               ? [
                   `## Additional ${brand.name} Models in Our Market Census`,

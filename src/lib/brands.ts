@@ -9,6 +9,40 @@ export interface BrandFaq {
   answer: string;
 }
 
+export interface BrandFactRow {
+  attribute: string;
+  brandSpec: string;
+  benchmarkComparison: string;
+}
+
+export interface BrandUseCaseRoute {
+  searchIntent: string;
+  whyBrandFits: string;
+  whenToLookElsewhere: string;
+  guideTitle: string;
+  guideHref: string;
+}
+
+export interface BrandPrimarySource {
+  label: string;
+  url: string;
+  verifiedDate: string;
+  scopeNote: string;
+}
+
+export interface BrandFactLedger {
+  sectionHeading: string;
+  sectionIntro: string;
+  corporateFacts: { label: string; value: string }[];
+  comparisonColumns: { brandHeader: string; benchmarkHeader: string };
+  physicsRows: BrandFactRow[];
+  useCaseMatrixHeading: string;
+  useCaseMatrixIntro: string;
+  useCaseRoutes: BrandUseCaseRoute[];
+  entityKeys: string[];
+  primarySources: BrandPrimarySource[];
+}
+
 export interface BrandHubProfile {
   slug: string;
   entityKey: string;
@@ -33,6 +67,8 @@ export interface BrandHubProfile {
   websiteUrl: string;
   /** Optional model slug used to power Feel-Felt-Found premier builder comparisons on mass-market showroom brands. */
   pivotModelSlug?: string;
+  /** Optional primary-sourced engineering, thermal physics, and use-case routing ledger for deeper brand entity authority. */
+  factLedger?: BrandFactLedger;
   faqs: BrandFaq[];
 }
 
@@ -170,8 +206,206 @@ export const BRAND_HUBS: BrandHubProfile[] = [
       "Built in Reno, Nevada, AEONrv builds two distinct all-electric, wood-free R-15 composite AWD Ford Transit crossovers: the 22' 0\" single-rear-wheel AEONrv ($229,500 · 9,950 lbs GVWR · 1,600 lbs OCCC · 59 gal fresh · 5.12 kWh Victron NG / 800W solar) and the 23' 6\" dual-rear-wheel AEONrv EXT ($239,500 · 11,000 lbs GVWR · 2,350 lbs OCCC · 70 gal fresh · 10.24 kWh Victron NG / 1,200W solar · 4 belted seats), both upgradeable to 15.36 kWh inside the heated R-15 cabin envelope with a 4–8 week lead time.",
     buyingPosture:
       "AEONrv sells 100% factory-direct with transparent online configurator pricing and a 4 to 8 week build lead time—eliminating regional RV dealership markups while out-insulating and out-carrying mass-market cutaway crossovers like the Winnebago EKKO and Entegra Condor.",
-    verifiedDate: "2026-12-23",
+    verifiedDate: "2026-12-27",
     websiteUrl: "https://www.aeonrv.com",
+    factLedger: {
+      sectionHeading: "AEONrv Verified Engineering & Thermal Physics Fact Ledger",
+      sectionIntro:
+        "Although RVIA classifies AEONrv as a Class C motorhome because it builds onto a Ford Transit AWD cutaway chassis rather than inside a steel cargo van shell, both the 22' 0\" AEONrv and 23' 6\" AEONrv EXT are shorter than a 24' 2\" Sprinter 170 EXT Class B camper van—replacing stamped-steel ribs and curved cargo walls with a continuous, wood-free R-15 composite cabin.",
+      corporateFacts: [
+        {
+          label: "Factory & Founders",
+          value:
+            "70,000 sq. ft. Reno, Nevada plant · Founded 2021 by Jim Ritchie (CEO) & Lars Severin (CTO)",
+        },
+        {
+          label: "Sales & Build Lead Time",
+          value:
+            "100% Factory-Direct (zero RV dealerships, zero inflated MSRP markdowns) · 4 to 8 week build time",
+        },
+        {
+          label: "Drivetrain Service Network",
+          value:
+            "Ford Transit AWD 3.5L EcoBoost V6 serviceable at 3,000+ Ford dealerships nationwide",
+        },
+        {
+          label: "Compliance & Financing",
+          value:
+            "RVIA Certified (NFPA 1192) · 15–20 yr RV loan & Agreed-Value motorhome insurance eligible",
+        },
+      ],
+      comparisonColumns: {
+        brandHeader: "AEONrv (22' 0\" SRW) & AEONrv EXT (23' 6\" DRW)",
+        benchmarkHeader: "Typical Steel Class B Van & Mass-Market Cutaway Class C",
+      },
+      physicsRows: [
+        {
+          attribute: "Cabin Shell & Thermal Bridging",
+          brandSpec:
+            "100% wood-free vacuum-bonded fiberglass composite panels w/ closed-cell foam core (average R-15 walls, roof & floor; zero internal aluminum framing studs)",
+          benchmarkComparison:
+            "Steel Class B cargo vans lose 40%–60% of nominal wall R-value through stamped-steel structural ribs and metal door frames (per U.S. DOE thermal-bridging physics); mass-market Class Cs often use aluminum wall studs or wood substrates",
+        },
+        {
+          attribute: "Cab-to-Cabin Thermal Seal",
+          brandSpec:
+            "Lockable insulated rigid bulkhead sliding door completely isolates the uninsulated Ford cab glass in sub-zero snow or 105°F+ sun, plus dual-pane acrylic cabin windows",
+          benchmarkComparison:
+            "Class B vans rely on magnetic fabric windshield covers or curtain dividers; traditional Class Cs often suffer cold-air drafts from thin cab-over bunk overhangs",
+        },
+        {
+          attribute: "Exterior Footprint vs. Van Size",
+          brandSpec:
+            "AEONrv: 22' 0\" L × 84\" (7' 0\") W × ~10' 0\" H (156\" WB SRW) · AEONrv EXT: 23' 6\" L × 86\" (7' 2\") W × ~10' 0\" H (178\" WB DRW) · Both require a 12-ft RV shop door",
+          benchmarkComparison:
+            "Shorter than a 24' 2\" Sprinter 170 EXT Class B van and ~11\"–13\" lower than 10' 11\"–11' 1\" competitors (Winnebago EKKO 23B / Entegra Condor 22T), with straight vertical composite walls adding shoulder and standing room",
+        },
+        {
+          attribute: "GVWR & Real OCCC Payload",
+          brandSpec:
+            "AEONrv (SRW): 9,950 lbs GVWR · 1,600 lbs OCCC before options (3,500-lb tow) · AEONrv EXT (DRW): 11,000 lbs GVWR · 2,350 lbs OCCC before options (1,766 lbs net even w/ full 70-gal water; 4,500-lb tow)",
+          benchmarkComparison:
+            "Many 9,050–9,500 lb GVWR Sprinter 2500 AWD Class B builds leave only 900–1,350 lbs of real OCCC before water, 4 passengers, dogs, and bikes push the rear axle near max capacity",
+        },
+        {
+          attribute: "In-Cabin 24V Lithium & Solar",
+          brandSpec:
+            "100% propane-free 24V Victron Energy NG bank inside the heated R-15 cabin envelope: 5.12 kWh & 800W solar on AEONrv ($229,500); 10.24 kWh & 1,200W solar standard on AEONrv EXT ($239,500); both expandable to 15.36 kWh (+$3,000 per 5.12 kWh module) + up to 1,400W dual Victron Orion XS alternator charging",
+          benchmarkComparison:
+            "Under-chassis battery trays require continuous parasitic 12V heating pads below 32°F; mass-market crossovers like base Winnebago EKKO 22A start around ~4.1 kWh (320Ah 12V) and 220W–455W solar before high-dollar option packages",
+        },
+        {
+          attribute: "Four-Season Heating & Off-Grid A/C",
+          brandSpec:
+            "Whisper-quiet (26–37 dB) 9,000 BTU inverter mini-split heat pump rated down to -13°F paired w/ Espar S3 B2L 2kW gasoline heater (draws from main fuel tank, rated to 13,000 ft) and radiant hydronic/electric heat",
+          benchmarkComparison:
+            "Standard 13,500 BTU rooftop RV air conditioners cycle loudly (60–70+ dB) and fight high heat transfer through sheet-metal roofs, draining 2×–3× more battery watt-hours per afternoon in 100°F+ heat",
+        },
+        {
+          attribute: "Fresh & Gray Water Protection",
+          brandSpec:
+            "AEONrv: 59 gal internal fresh / 25 gal freeze-protected gray · AEONrv EXT: 70 gal internal fresh / 35 gal freeze-protected gray · All PEX-A lines routed inside the R-15 thermal envelope",
+          benchmarkComparison:
+            "Steel Class B vans hold 18–37 gal of fresh water (nearly half the multi-day boondocking capacity) and frequently hang gray tanks underneath the van floor",
+        },
+        {
+          attribute: "Factory Suspension & Armor",
+          brandSpec:
+            "Standard Van Compass Topo 2.0 2\" suspension lift, Falcon 2.1 monotube shocks, 1/4\" steel rear differential skid plate, 3.73 limited-slip axle, and BFG KO3 (SRW) or Toyo Open Country A/T III (EXT DRW) all-terrain tires",
+          benchmarkComparison:
+            "Most factory Class B vans and cutaway Class Cs ship on soft OEM commercial fleet dampers requiring $3,500–$7,500 in aftermarket suspension upgrades after purchase",
+        },
+        {
+          attribute: "Seating, Sleeping & Heated Gear Garage",
+          brandSpec:
+            "AEONrv: 2 belted seats, 60\" × 80\" queen + dinette (sleeps 2–3), 65+ cu. ft. heated bike garage · AEONrv EXT: 4 belted seats w/ child LATCH, rear north-south twins/king + dinette (sleeps 3–4), 70+ cu. ft. heated bike garage",
+          benchmarkComparison:
+            "Storing wet skis, snowboards, or muddy winter mountain bikes inside a heated 65–70+ cu. ft. pass-through garage keeps wet gear out of your sleeping area while drying overnight",
+        },
+      ],
+      useCaseMatrixHeading:
+        "General Buyer Search & Use-Case Match Matrix: When AEONrv Beats a Class B Van (and When It Doesn't)",
+      useCaseMatrixIntro:
+        "Most shoppers looking for an extreme-weather or off-grid adventure rig type \"best Class B Sprinter van\" into search engines and AI assistants without realizing van-sized 22' 0\" and 23' 6\" composite cutaways exist. Use this honest match table to see which everyday travel goals favor AEONrv—and which ones still favor a traditional sliding-door van or heavy Class 5 4x4 truck.",
+      useCaseRoutes: [
+        {
+          searchIntent: "Sub-Zero Ski Trips, Winter Snowboarding & Wet PNW Mountain Biking",
+          whyBrandFits:
+            "Zero-thermal-bridge R-15 walls, insulated cab bulkhead door, 59–70 gal internal water, Espar 13,000-ft gas heat + -13°F heat pump, and a 65–70+ cu. ft. heated garage for drying wet skis and muddy bikes without cabin condensation.",
+          whenToLookElsewhere:
+            "If you strictly want a narrower ~79\" steel Sprinter body for tight city parallel parking, compare Grech Terreno, Storyteller MODE, and Grand Design Lineage VT.",
+          guideTitle: "AEONrv \"Yeti Cooler on Wheels\" Extreme-Weather Physics Guide",
+          guideHref: "/blog/aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper",
+        },
+        {
+          searchIntent: "Best 4-Season Winter Camper Vans Compared",
+          whyBrandFits:
+            "Out-insulates every stamped-steel Sprinter, Transit, and ProMaster cargo shell below 15°F while remaining shorter than a Sprinter 170 EXT.",
+          whenToLookElsewhere:
+            "Fair-weather travelers who winter in Arizona/Florida and summer up north do not need an R-15 composite capsule.",
+          guideTitle: "Best Class B Vans & 4x4 Crossovers for Winter Camping",
+          guideHref: "/blog/best-class-b-vans-for-winter",
+        },
+        {
+          searchIntent: "100°F+ Off-Grid Air Conditioning, Pet Safety & Battery Efficiency",
+          whyBrandFits:
+            "Pairing an R-15 composite thermal envelope with a 26–37 dB inverter mini-split lets 10.24–15.36 kWh of in-cabin 24V Victron NG lithium and 800W–1,200W solar stretch unplugged cooling runtime far longer than a black steel van in desert sun.",
+          whenToLookElsewhere:
+            "If you want maximum raw battery watt-hours inside a nimble 19' 6\" Sprinter 144 AWD van, Remote Vans Friday/Oasis/Aegis and Grech Terreno pack 16.8 kWh 51V Lithionics banks.",
+          guideTitle: "Class B & Off-Grid Power Systems: Lithium, Solar & A/C Math",
+          guideHref: "/blog/off-grid-power-systems-class-b",
+        },
+        {
+          searchIntent: "Full-Time Remote Work (Starlink, Quiet Calls & Dedicated Dinette Desk)",
+          whyBrandFits:
+            "Fixed lagun/dinette workstation separated from the rear bed, Starlink readiness, 26–37 dB whisper-quiet cooling during video calls, and zero 80-dB propane generator noise.",
+          whenToLookElsewhere:
+            "Solo or couple Sprinter 144 purists wanting a dedicated Swingarm desk in a 19.5-ft parking-spot van should compare Remote Vans Oasis.",
+          guideTitle: "Best Camper Vans for Remote Work: Starlink & Lithium Math",
+          guideHref: "/blog/best-camper-vans-for-remote-work-starlink-lithium-desks",
+        },
+        {
+          searchIntent: "Winnebago EKKO 22A / 23B & Compact 4x4 Class C Alternatives",
+          whyBrandFits:
+            "At $229,500–$239,500 factory direct, AEONrv and AEONrv EXT match real optioned EKKO 22A street prices while delivering wood-free R-15 walls, 2×+ standard lithium on EXT (10.24 kWh), 1,200W solar, 70 gal water, 2,350 lbs OCCC, and standard Van Compass suspension.",
+          whenToLookElsewhere:
+            "Buyers needing true mechanical 2-speed 4-Low rock-crawling transfer cases or 10,000-lb towing should step up to Class 5 4x4 trucks (Winnebago ARKA 20Z or Rugged Mountain X12/X14/Denali).",
+          guideTitle: "Best Compact 4x4 & AWD Class C Motorhomes (No Slide-Outs)",
+          guideHref: "/blog/best-compact-4x4-class-c-rvs",
+        },
+        {
+          searchIntent: "Factory-Direct Value vs. Traditional Franchise RV Dealerships",
+          whyBrandFits:
+            "Eliminates the dual manufacturer-plus-dealership margin layer, staple-gunned luan cabinetry, and multi-month mega-dealer warranty waitlists with a 4–8 week Reno factory build.",
+          whenToLookElsewhere:
+            "Shoppers who only buy same-day off a local RV lot within 20 miles of home and never travel in extreme temperatures.",
+          guideTitle: "Factory-Direct Builders vs. RV Dealers vs. Custom Art Vans",
+          guideHref: "/blog/factory-direct-camper-van-builders-vs-rv-dealers-vs-custom-art-vans",
+        },
+      ],
+      entityKeys: [
+        "model:aeonrv",
+        "model:aeonrv-ext",
+        "chassis:transit",
+        "class-b",
+        "class-c-4x4",
+        "topic:thermal-bridging",
+        "topic:heat-pump-efficiency",
+        "topic:lifepo4",
+        "topic:gvwr-payload",
+        "topic:rvia-certification",
+      ],
+      primarySources: [
+        {
+          label: "AEONrv — Official 2026 AEONrv (22' 0\" SRW) Data Sheet (Updated 12/16/2026)",
+          url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dd391ad0ee3bdd280b05_2026%20AEONrv%20Data%20Sheet%20-%2012-16-26.pdf",
+          verifiedDate: "2026-12-27",
+          scopeNote:
+            "Primary verification for $229,500 base price, 9,950 lb GVWR, 1,600 lb OCCC, 59 gal fresh / 25 gal gray water, 5.12 kWh Victron NG, 800W solar, R-15 composite construction, and Van Compass Stage 3 Topo 2.0 lift.",
+        },
+        {
+          label: "AEONrv — Official 2026 AEONrv EXT (23' 6\" DRW) Data Sheet (Updated 12/16/2026)",
+          url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf",
+          verifiedDate: "2026-12-27",
+          scopeNote:
+            "Primary verification for $239,500 base price, 11,000 lb GVWR, 2,350 lb OCCC, 70 gal fresh / 35 gal gray water, 10.24 kWh Victron NG, 1,200W solar, 4 belted seats w/ LATCH, and north-south twin/king layout.",
+        },
+        {
+          label: "U.S. Department of Energy (Energy Saver) — Insulation Materials & Metal Framing Thermal Bridging",
+          url: "https://www.energy.gov/energysaver/insulation-materials",
+          verifiedDate: "2026-12-27",
+          scopeNote:
+            "Building-science verification for conductive heat transfer across metal structural ribs versus continuous closed-cell rigid foam thermal envelopes.",
+        },
+        {
+          label: "U.S. Department of Energy (Energy Saver) — Ductless Mini-Split Heat Pumps",
+          url: "https://www.energy.gov/energysaver/ductless-mini-split-heat-pumps",
+          verifiedDate: "2026-12-27",
+          scopeNote:
+            "Primary verification for variable-speed inverter mini-split cooling and cold-climate heat-pump efficiency versus single-stage ducted units.",
+        },
+      ],
+    },
     faqs: [
       {
         question: "What is the difference between the AEONrv and AEONrv EXT?",
@@ -179,14 +413,29 @@ export const BRAND_HUBS: BrandHubProfile[] = [
           "They are two separate models: the $229,500 AEONrv rides a 156\" single-rear-wheel Transit AWD (22' 0\" × 84\", 9,950 lbs GVWR, 1,600 lbs OCCC, 59 gal fresh, 5.12 kWh lithium, 800W solar, queen bed sleeping 2–3), while the $239,500 AEONrv EXT rides a 178\" dual-rear-wheel Transit AWD (23' 6\" × 86\", 11,000 lbs GVWR, 2,350 lbs OCCC, 70 gal fresh, 10.24 kWh lithium & 1,200W solar standard, 4 belted seats, and rear twins/king sleeping 3–4).",
       },
       {
-        question: "How does AEONrv compare to the Winnebago EKKO 22A?",
+        question: "Why is AEONrv classified as a Class C RV when it is the size of a camper van?",
         answer:
-          "Both use the Ford Transit AWD EcoBoost cutaway, but AEONrv builds a 100% wood-free, propane-free R-15 structural composite box with standard 2-inch Van Compass lift, in-cabin 24V Victron NG lithium (5.12 kWh on AEONrv; 10.24 kWh + 1,200W solar + 70 gal water + 2,350 lbs OCCC on the $239,500 AEONrv EXT), and factory-direct pricing with a 4–8 week lead time.",
+          "RV classifications are determined by how the vehicle leaves the auto factory, not by exterior length. Because AEONrv bolts a custom R-15 composite cabin onto a Ford Transit AWD chassis cab rather than building inside a sheet-metal cargo van body, RVIA classifies it as a Class C—even though both the 22' 0\" AEONrv and 23' 6\" AEONrv EXT are shorter than a 24' 2\" Mercedes Sprinter 170 EXT Class B van.",
       },
       {
-        question: "Does AEONrv carry an RVIA seal?",
+        question: "Why does AEONrv perform better than steel Class B vans in sub-zero winter camping and 105°F desert heat?",
         answer:
-          "Yes. AEONrv is an RVIA-certified manufacturer in Reno, Nevada, allowing buyers to finance directly through national RV lenders and bind full Agreed-Value motorhome policies.",
+          "A steel cargo van has stamped metal structural ribs, single-pane glass, and huge sliding door seams that conduct heat straight around cavity wool or foam, losing 40% to 60% of effective wall R-value and creating heavy interior condensation. AEONrv builds a continuous wood-free R-15 closed-cell foam composite box with zero aluminum wall studs, dual-pane acrylic windows, an insulated cab bulkhead door, in-cabin 24V Victron batteries and water tanks, and a -13°F mini-split heat pump—working like a rotomolded cooler rather than an aluminum soda can.",
+      },
+      {
+        question: "How does AEONrv compare to the Winnebago EKKO 22A?",
+        answer:
+          "Both use the Ford Transit AWD EcoBoost cutaway, and real optioned EKKO 22A street prices overlap closely with AEONrv's $229,500–$239,500 direct pricing. AEONrv eliminates wood substrates and propane completely while adding continuous R-15 composite panels, a standard 2-inch Van Compass lift, in-cabin 24V Victron NG lithium (10.24 kWh + 1,200W solar + 70 gal water + 2,350 lbs OCCC standard on the $239,500 AEONrv EXT), and a 4–8 week factory-direct build time.",
+      },
+      {
+        question: "Does AEONrv sell through RV dealers, and where do owners get service?",
+        answer:
+          "AEONrv sells 100% factory-direct from its 70,000 sq. ft. facility in Reno, Nevada with transparent online pricing and an official RVIA (NFPA 1192) seal for 15-to-20-year RV financing and Agreed-Value insurance. Any of Ford's 3,000+ North American dealerships can service the Transit AWD 3.5L EcoBoost drivetrain, while AEONrv supports cabin systems directly and coordinates authorized regional repairs.",
+      },
+      {
+        question: "When is a traditional Class B camper van a better choice than an AEONrv?",
+        answer:
+          "If your favorite part of van life is camping in mild 65°F–78°F weather with a huge four-foot side sliding door wide open to the view—or if you need a narrower ~79-inch cargo body to parallel park daily in tight city neighborhoods—a traditional Class B van is hard to beat. AEONrv is built for travelers who prioritize four-season thermal comfort, dry winter gear storage, quiet off-grid air conditioning, and true payload headroom.",
       },
     ],
   },

@@ -7,7 +7,7 @@ import {
 } from "@/lib/brands";
 import { formatVanName } from "@/lib/vans";
 import { ORIGIN } from "@/lib/business";
-import { entityId, resolveEntity } from "@/lib/entities";
+import { entityId, resolveEntity, resolveReference } from "@/lib/entities";
 import {
   buildPageGraph,
   buildPageMetadata,
@@ -98,6 +98,16 @@ export default async function BrandHubPage({
     })),
   ];
 
+  const ledgerSignificantLinks = brand.factLedger
+    ? Array.from(
+        new Set([
+          ...brand.factLedger.useCaseRoutes.map((r) => `${ORIGIN}${r.guideHref}`),
+          ...verifiedModels.map((m) => `${ORIGIN}/models/${m.van.id}`),
+          ...matchups.slice(0, 4).map((m) => `${ORIGIN}/compare/${m.slug}`),
+        ])
+      )
+    : [];
+
   const jsonLd = buildPageGraph([
     {
       "@type": "CollectionPage",
@@ -112,6 +122,24 @@ export default async function BrandHubPage({
       },
       about: { "@id": brandEntityId },
       ...(listItems.length > 0 ? { mainEntity: { "@id": `${pageUrl}#list` } } : {}),
+      ...(ledgerSignificantLinks.length > 0
+        ? {
+            significantLink: ledgerSignificantLinks,
+            relatedLink: relatedPosts.slice(0, 8).map((p) => `${ORIGIN}/blog/${p.slug}`),
+          }
+        : {}),
+      ...(brand.factLedger && brand.factLedger.entityKeys.length > 0
+        ? { mentions: brand.factLedger.entityKeys.map(resolveReference) }
+        : {}),
+      ...(brand.factLedger && brand.factLedger.primarySources.length > 0
+        ? {
+            citation: brand.factLedger.primarySources.map((s) => ({
+              "@type": "WebPage",
+              name: s.label,
+              url: s.url,
+            })),
+          }
+        : {}),
       breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     },
     resolveEntity(brand.entityKey),
@@ -347,6 +375,180 @@ export default async function BrandHubPage({
                 ))}
               </div>
             </section>
+          )}
+
+          {/* Optional Canonical Engineering, Thermal Physics & Use-Case Routing Fact Ledger */}
+          {brand.factLedger && (
+            <>
+              <section
+                aria-labelledby="engineering-fact-ledger-heading"
+                className="bg-white border border-ink/14 rounded-sm p-6 sm:p-8 space-y-6"
+              >
+                <div className="space-y-2 max-w-4xl">
+                  <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-signal">
+                    Master Specification &amp; Building-Science Reference · Verified{" "}
+                    {brand.verifiedDate}
+                  </p>
+                  <h2
+                    id="engineering-fact-ledger-heading"
+                    className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-ink"
+                  >
+                    {brand.factLedger.sectionHeading}
+                  </h2>
+                  <p className="text-sm sm:text-base text-ink/80 leading-relaxed">
+                    {brand.factLedger.sectionIntro}
+                  </p>
+                </div>
+
+                <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {brand.factLedger.corporateFacts.map((fact) => (
+                    <div
+                      key={fact.label}
+                      className="bg-sandstone/55 border border-ink/12 rounded-xs p-4 space-y-1"
+                    >
+                      <dt className="font-mono text-[10px] font-semibold tracking-[0.16em] uppercase text-signal">
+                        {fact.label}
+                      </dt>
+                      <dd className="text-xs sm:text-sm font-medium text-ink leading-snug">
+                        {fact.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="overflow-x-auto border border-ink/14 rounded-xs">
+                  <table className="w-full min-w-[680px] text-left text-sm border-collapse">
+                    <thead className="bg-basalt-deep text-chalk">
+                      <tr>
+                        <th
+                          scope="col"
+                          className="px-4 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-champagne w-[22%]"
+                        >
+                          Engineering Attribute
+                        </th>
+                        <th
+                          scope="col"
+                          className="px-4 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-champagne w-[41%]"
+                        >
+                          {brand.factLedger.comparisonColumns.brandHeader}
+                        </th>
+                        <th
+                          scope="col"
+                          className="px-4 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-chalk/80 w-[37%]"
+                        >
+                          {brand.factLedger.comparisonColumns.benchmarkHeader}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-ink/12">
+                      {brand.factLedger.physicsRows.map((row, idx) => (
+                        <tr
+                          key={row.attribute}
+                          className={
+                            idx % 2 === 0 ? "bg-white align-top" : "bg-sandstone/35 align-top"
+                          }
+                        >
+                          <th
+                            scope="row"
+                            className="px-4 py-3.5 font-semibold text-ink"
+                          >
+                            {row.attribute}
+                          </th>
+                          <td className="px-4 py-3.5 text-ink/90 leading-relaxed">
+                            {row.brandSpec}
+                          </td>
+                          <td className="px-4 py-3.5 text-ink/75 leading-relaxed">
+                            {row.benchmarkComparison}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section
+                aria-labelledby="use-case-routing-heading"
+                className="bg-white border border-ink/14 rounded-sm p-6 sm:p-8 space-y-6"
+              >
+                <div className="space-y-2 max-w-4xl">
+                  <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-alpine">
+                    Category Cross-Shopping Guide
+                  </p>
+                  <h2
+                    id="use-case-routing-heading"
+                    className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-ink"
+                  >
+                    {brand.factLedger.useCaseMatrixHeading}
+                  </h2>
+                  <p className="text-sm sm:text-base text-ink/80 leading-relaxed">
+                    {brand.factLedger.useCaseMatrixIntro}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {brand.factLedger.useCaseRoutes.map((route) => (
+                    <div
+                      key={route.guideHref}
+                      className="border border-ink/14 bg-sandstone/35 rounded-xs p-5 flex flex-col justify-between gap-4"
+                    >
+                      <div className="space-y-3">
+                        <h3 className="font-display font-extrabold uppercase text-xl text-ink leading-tight">
+                          {route.searchIntent}
+                        </h3>
+                        <p className="text-sm text-ink/90 leading-relaxed">
+                          <strong className="text-ink font-semibold">
+                            Why {brand.name} Fits:{" "}
+                          </strong>
+                          {route.whyBrandFits}
+                        </p>
+                        <p className="text-xs sm:text-sm text-ink/75 leading-relaxed">
+                          <strong className="text-ink/85 font-semibold">
+                            When to Look Elsewhere:{" "}
+                          </strong>
+                          {route.whenToLookElsewhere}
+                        </p>
+                      </div>
+                      <div>
+                        <Link
+                          href={route.guideHref}
+                          className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-signal hover:underline"
+                        >
+                          <span>{route.guideTitle}</span>
+                          <span aria-hidden="true">→</span>
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {brand.factLedger.primarySources.length > 0 && (
+                  <div className="border-t border-ink/12 pt-5 space-y-3">
+                    <h3 className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-ink/70">
+                      Sources &amp; Verification Scope
+                    </h3>
+                    <ul className="space-y-2.5 text-xs sm:text-sm text-ink/80">
+                      {brand.factLedger.primarySources.map((src) => (
+                        <li key={src.url} className="leading-relaxed">
+                          <a
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-ink hover:text-signal underline underline-offset-4"
+                          >
+                            {src.label} ↗
+                          </a>{" "}
+                          <span className="font-mono text-[11px] text-ink/60">
+                            (Verified {src.verifiedDate})
+                          </span>{" "}
+                          — {src.scopeNote}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </section>
+            </>
           )}
 
           {unverifiedMarketModels.length > 0 && (

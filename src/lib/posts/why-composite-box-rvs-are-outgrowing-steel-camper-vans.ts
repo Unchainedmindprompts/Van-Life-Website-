@@ -16,7 +16,7 @@ export const article_whyCompositeBoxRvsAreOutgrowingSteelCamperVans: PostContent
   blocks: [
     {
       type: "callout",
-      text: "**The Short Version:** Modern camper vans spent twenty years perfecting bolt-on hardware—51V lithium banks, tuned suspension, CNC aluminum cabinetry—while staying trapped inside a curved, stamped-steel parcel shell full of thermal bridges. Now that factory-direct, wood-free composite habitats like [AEONrv](/models/aeonrv) ($229,500) and [AEONrv EXT](/models/aeonrv-ext) ($239,500) cost virtually the same as a high-end steel Class B van, fighting a metal cargo box has become optional.",
+      text: "**The Short Version:** Modern camper vans spent twenty years perfecting bolt-on hardware—51V lithium banks, tuned suspension, CNC aluminum cabinetry—while staying trapped inside a curved, stamped-steel parcel shell full of thermal bridges. Now that factory-direct, wood-free composite habitats like [AEONrv](/models/aeonrv) ($229,500) and [AEONrv EXT](/models/aeonrv-ext) ($239,500; full specs in our [AEONrv engineering fact ledger](/brands/aeonrv)) cost virtually the same as a high-end steel Class B van, fighting a metal cargo box has become optional.",
     },
     {
       type: "h2",

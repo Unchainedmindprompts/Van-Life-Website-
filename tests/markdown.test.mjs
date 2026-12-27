@@ -265,3 +265,29 @@ test("every JSON-LD ENTITIES @id resolves to a live 200 indexable base route and
   assert.ok(fs.existsSync(keyFile), "missing IndexNow verification key file in public/");
   assert.equal(fs.readFileSync(keyFile, "utf8").trim(), indexNowKey);
 });
+
+test("AEONrv brand hub Markdown mirror renders full engineering fact ledger, use-case routing links, and primary citations", () => {
+  const aeonMd = renderMarkdownForPath("/brands/aeonrv");
+  assert.equal(aeonMd.status, 200);
+  assert.match(
+    aeonMd.body,
+    /## AEONrv Verified Engineering & Thermal Physics Fact Ledger/
+  );
+  assert.match(aeonMd.body, /70,000 sq\. ft\. Reno, Nevada plant/);
+  assert.match(aeonMd.body, /1,766 lbs net even w\/ full 70-gal water/);
+  for (const requiredLink of [
+    "/blog/aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper",
+    "/blog/best-class-b-vans-for-winter",
+    "/blog/off-grid-power-systems-class-b",
+    "/blog/best-camper-vans-for-remote-work-starlink-lithium-desks",
+    "/blog/best-compact-4x4-class-c-rvs",
+    "/blog/factory-direct-camper-van-builders-vs-rv-dealers-vs-custom-art-vans",
+    "https://www.energy.gov/energysaver/insulation-materials",
+    "https://www.energy.gov/energysaver/ductless-mini-split-heat-pumps",
+  ]) {
+    assert.ok(
+      aeonMd.body.includes(requiredLink),
+      `/brands/aeonrv Markdown mirror missing ${requiredLink}`
+    );
+  }
+});
