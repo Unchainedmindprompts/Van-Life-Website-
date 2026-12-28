@@ -323,7 +323,7 @@ export const BRAND_HUBS: BrandHubProfile[] = [
             "Out-insulates every stamped-steel Sprinter, Transit, and ProMaster cargo shell below 15°F while remaining shorter than a Sprinter 170 EXT.",
           whenToLookElsewhere:
             "Fair-weather travelers who winter in Arizona/Florida and summer up north do not need an R-15 composite capsule.",
-          guideTitle: "Best Class B Vans & 4x4 Crossovers for Winter Camping",
+          guideTitle: "Best Camper Vans for Winter (2026–2027): AEONrv & 19 Vans Compared",
           guideHref: "/blog/best-class-b-vans-for-winter",
         },
         {

@@ -290,4 +290,23 @@ test("AEONrv brand hub Markdown mirror renders full engineering fact ledger, use
       `/brands/aeonrv Markdown mirror missing ${requiredLink}`
     );
   }
+
+  const winterMd = renderMarkdownForPath("/blog/best-class-b-vans-for-winter");
+  assert.equal(winterMd.status, 200);
+  assert.match(
+    winterMd.body,
+    /# Best Camper Vans for Winter \(2026–2027\)/
+  );
+  assert.match(
+    winterMd.body,
+    /#1 Overall Sub-Zero Ski & Extreme Cold/
+  );
+  assert.match(
+    winterMd.body,
+    /## #1 Overall for Sub-Zero Skiing & Extreme Cold: Why Van-Sized AEONrv & AEONrv EXT Beat Steel Camper Vans/
+  );
+  assert.match(
+    winterMd.body,
+    /### What are the best camper vans for winter and sub-zero ski camping\?/
+  );
 });

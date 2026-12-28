@@ -1057,7 +1057,7 @@ export function renderMarkdownForPath(
           `- **[Real Camper Van Payload (OCCC), GVWR & Fresh Water Weight Calculator](${ORIGIN}/systems/payload-calculator):** Interactive 49 CFR § 571.110 OCCC payload audit across all ${PAYLOAD_PROFILES.length} verified Class B vans and 4x4 crossovers—calculating passenger loads, full fresh water at ${FRESH_WATER_LBS_PER_GAL} lbs/gal, e-bikes, and aftermarket armor.`,
           "",
           "## Core Subsystem Engineering Guides",
-          `- **[Winter & Hydronic Heating Systems](${ORIGIN}/blog/best-class-b-vans-for-winter):** Timberline & Rixen hydronic heat, heated tanks, and four-season hardware across 19 verified Class B vans.`,
+          `- **[Best Camper Vans for Winter & Hydronic Heating Systems](${ORIGIN}/blog/best-class-b-vans-for-winter):** Wood-free R-15 composite AEONrv & AEONrv EXT crossovers plus Timberline & Rixen hydronic heat, heated tanks, and four-season hardware across all 19 verified Class B vans.`,
           `- **[Garage Roof-Clearance & DC A/C Heights](${ORIGIN}/blog/will-a-class-b-van-fit-in-a-garage-door-height-shop-depth):** Verified 9' 0" to 10' 4" exterior heights and 12-ft RV shop depth math.`,
           `- **[Sprinter Suspension, Sway & Stage Kits](${ORIGIN}/blog/storyteller-overland-mode-suspension):** Stock Sprinter dampers vs. Van Compass 4.3, Agile Offroad RIP, and Storyteller MODE.`,
           `- **[Fresh, Gray & Cassette Water Math](${ORIGIN}/blog/class-b-fresh-water-capacity-compared):** Verified tank sizes from 18 gal to 37 gal across 19 factory models.`,

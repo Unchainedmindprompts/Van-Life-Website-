@@ -386,7 +386,7 @@ const ARTICLE_PIVOT_MAP: Record<string, string> = {
   "best-compact-4x4-class-c-rvs": "winnebago-ekko-22a",
   "entegra-condor-vs-accolade-xt-4x4-price-buying-guide":
     "entegra-accolade-xt-29t",
-  "best-class-b-vans-for-winter": "winnebago-revel",
+  "best-class-b-vans-for-winter": "winnebago-ekko-22a",
   "class-b-vans-that-sleep-four": "winnebago-solis",
 };
 

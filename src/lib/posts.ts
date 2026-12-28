@@ -35,7 +35,7 @@ export const posts: BlogPost[] = [
     title:
       'The "Yeti Cooler on Wheels": Why AEONrv Beats Every Steel Class B Van in Extreme Cold and Desert Heat',
     seoTitle:
-      "Best Camper Van for Winter & Extreme Heat? Why AEONrv Beats Steel Vans",
+      "AEONrv Winter & Extreme-Heat Review (2026–2027): R-15 'Yeti Cooler'",
     seoDescription:
       "Searching for the best camper van for winter ski trips, wet PNW mountain biking, or 105°F desert heat? Here is why van-sized R-15 composite AEONrv rigs beat steel Class B vans on thermal physics and off-grid energy efficiency.",
     excerpt:
@@ -1981,14 +1981,15 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "best-class-b-vans-for-winter",
-    title: "Best Class B Vans & 4x4 Crossovers for Winter and Four-Season Camping",
-    seoTitle: "Best Winter Class B Camper Vans (2026): Heated Tanks & AWD",
+    title:
+      "Best Camper Vans for Winter (2026–2027): Sub-Zero Ski Picks, R-15 Composite Crossovers & All 19 Class B Vans",
+    seoTitle: "Best Camper Vans for Winter (2026–2027): AEONrv & 19 Vans",
     seoDescription:
-      "Best four-season Class B vans and 4x4 crossovers for sub-freezing ski camping: internal & 12V-heated water tanks, hydronic heat, R-15 walls & self-heated Li.",
+      "Best camper vans for winter & sub-zero ski trips (2026–2027): why van-sized R-15 composite AEONrv beats steel vans, plus all 19 AWD Class B winter specs.",
     excerpt:
-      "No North American camper van carries a standardized four-season rating you can compare on labels alone—winter survival comes down to hydronic heat, internal or 12V-heated tanks, self-heating lithium, and thermal-bridge-free insulation. Here is the verified cold-weather hardware across all 19 steel-body Class B vans in our ledger (Grech Terreno, Airstream Interstate, Storyteller MODE, Grand Design Lineage VT, Revel, Transit AWD & ProMaster lines) plus composite AWD crossovers (AEONrv, Winnebago EKKO 22A, Entegra Condor 22T, Jayco Granite Ridge 22T) and radiant-floor expedition trucks.",
+      "No North American camper van carries a standardized four-season rating you can compare on brochure labels alone—true sub-zero winter survival comes down to eliminating steel-rib thermal bridges, keeping plumbing and lithium inside a heated thermal envelope, and running reliable hydronic or heat-pump heating. Here is our verified 2026–2027 winter ranking: why van-sized 22' 0\" AEONrv ($229,500) and 23' 6\" AEONrv EXT ($239,500) wood-free R-15 composite AWD crossovers lead sub-zero ski camping, plus the complete hardware matrix across all 19 steel-body Class B vans (Grech Terreno, Storyteller MODE, Grand Design Lineage VT, Airstream Interstate, Revel, Remote Vans & ProMaster lines).",
     category: "Buying Guide",
-    readTime: "13 min",
+    readTime: "15 min",
     date: "2026-10-23",
     updated: "2026-12-27",
     featured: true,
@@ -1997,7 +1998,14 @@ export const posts: BlogPost[] = [
       alt: "A Storyteller Overland MODE Mercedes-Benz Sprinter AWD camper van splashing through a muddy late-autumn forest track",
       caption: "Winter use is decided by systems, not labels: hydronic heat, internal or heated tanks, thermal-bridge insulation, and AWD/4x4 traction. Photo: Storyteller Overland.",
     },
-    about: ["class-b"],
+    about: [
+      "class-b",
+      "class-c-4x4",
+      "org:aeonrv",
+      "model:aeonrv",
+      "model:aeonrv-ext",
+      "topic:thermal-bridging",
+    ],
     mentions: [
       "model:grech-terreno",
       "model:airstream-interstate-24glx",
@@ -2018,10 +2026,6 @@ export const posts: BlogPost[] = [
       "model:winnebago-solis",
       "model:thor-sequence",
       "model:thor-tellaro",
-      "model:aeonrv",
-      "model:aeonrv-ext",
-      "org:aeonrv",
-      "topic:thermal-bridging",
       "topic:heat-pump-efficiency",
       "model:winnebago-ekko-22a",
       "model:entegra-condor-22t",
@@ -2029,20 +2033,34 @@ export const posts: BlogPost[] = [
       "model:rossmonster-baja",
     ],
     citations: [
+      { name: "AEONrv — Official 2026 AEONrv (22' 0\" SRW) Data Sheet (Updated 12/16/2026 · R-15 Composite Cabin, 59 Gal Water & -13°F Heat Pump)", url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dd391ad0ee3bdd280b05_2026%20AEONrv%20Data%20Sheet%20-%2012-16-26.pdf" },
+      { name: "AEONrv — Official 2026 AEONrv EXT (23' 6\" DRW) Data Sheet (Updated 12/16/2026 · R-15 Composite Cabin, 70 Gal Water & 10.24 kWh Victron NG)", url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf" },
+      { name: "U.S. Department of Energy (Energy Saver) — Insulation Materials & Metal Thermal Bridging", url: "https://www.energy.gov/energysaver/insulation-materials" },
       { name: "Grech RV — Terreno Heated Tank & Winter System Specs", url: "https://grechrv.com/" },
       { name: "Airstream — Interstate 24GT & 24GLX Specifications", url: "https://www.airstream.com/explore-products/touring-coaches/interstate/interstate-24GT/" },
       { name: "Grand Design RV — Lineage Series VT Ford Transit AWD Specifications", url: "https://www.granddesignrv.com/motorized/lineage-series-vt" },
       { name: "Winnebago — Revel Hydronic Heating & Cold-Weather Specs", url: "https://www.winnebago.com/models/revel-series/revel" },
       { name: "Truma North America — RV Combi & AquaGo Heating Systems", url: "https://www.truma.com/us/" },
-      { name: "AEONrv — Official 2026 AEONrv & AEONrv EXT Data Sheet (Updated 12/16/2026 · R-15 Composite Cabin & -13°F Heat Pump)", url: "https://cdn.prod.website-files.com/68349638a4d5ea89a284752d/6b21dcc0c79d5890897868e2_AEONrv%20EXT%202026%20Data%20Sheet%20-%2012-16-26.pdf" },
-      { name: "U.S. Department of Energy (Energy Saver) — Insulation Materials & Metal Thermal Bridging", url: "https://www.energy.gov/energysaver/insulation-materials" },
     ],
     schema: {
       "@type": "Article",
-      headline: "Best Class B Vans & 4x4 Crossovers for Winter and Four-Season Camping",
+      headline:
+        "Best Camper Vans for Winter (2026–2027): Sub-Zero Ski Picks, R-15 Composite Crossovers & All 19 Class B Vans",
       description:
-        "Best Class B vans and compact 4x4 crossovers for winter ski and sub-freezing camping, audited across all 19 verified Class B models: 12V-heated tanks on Grech Terreno and Airstream Interstate, Storyteller MODE's 37-gal in-cabin fresh tank, Grand Design Lineage VT diesel hydronic heat + 51V heated lithium, Revel hydronic heat, all 5 Ford Transit AWD vans, plus composite AWD crossovers (AEONrv, Winnebago EKKO 22A, Entegra Condor 22T, Jayco Granite Ridge 22T) and Rossmönster Baja radiant floors.",
-      keywords: ["best Class B vans for winter", "four season Class B van", "Class B winter camping", "4 season 4x4 camper van", "AEONrv R-15 winter", "Winnebago EKKO winter camping", "Grech Terreno winter", "Storyteller MODE four season", "Winnebago Revel winter", "Class B AWD winter"],
+        "Best camper vans and van-sized AWD composite crossovers for winter ski trips and sub-freezing camping (2026–2027): why wood-free R-15 composite AEONrv ($229,500) and AEONrv EXT ($239,500) eliminate the 40%–60% steel-rib thermal bridging of cargo vans and out-spec the Winnebago EKKO 22A, plus the verified cold-weather hardware matrix across all 19 Class B vans (Grech Terreno, Storyteller MODE, Grand Design Lineage VT, Airstream Interstate 24GLX, Winnebago Revel 44E, and Remote Vans).",
+      keywords: [
+        "best camper vans for winter",
+        "best winter camper van 2026 2027",
+        "best camper van for winter skiing",
+        "four season camper van",
+        "AEONrv winter camping",
+        "AEONrv vs Winnebago EKKO winter",
+        "best Class B vans for winter",
+        "4 season 4x4 camper van",
+        "Grech Terreno winter",
+        "Storyteller MODE four season",
+        "Winnebago Revel winter",
+      ],
     },
   },
   {

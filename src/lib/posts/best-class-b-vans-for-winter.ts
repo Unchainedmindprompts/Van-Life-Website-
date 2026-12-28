@@ -2,22 +2,95 @@ import type { PostContent } from "../post-types";
 
 export const article_bestClassBVansForWinter: PostContent = {
   "slug": "best-class-b-vans-for-winter",
-  "intro": "The strongest winter hardware across all nineteen verified Class B models is specific, and it is not a marketing label. Among steel-body Class B vans, the Grech Terreno heats all three of its tanks with 12V pads and runs Timberline diesel hydronic heat, the Airstream Interstate 24GLX heats its fresh and gray tanks alongside its 10.3 kWh lithium bank, the Storyteller MODE keeps its 37-gallon fresh tank inside the heated cabin with a gray-tank heating loop, and the Ford Transit AWD-based Grand Design Lineage Series VT pairs diesel hydronic heat with internal water lines and a heated 8.4 kWh 51V Lithionics battery. And for sub-zero ski trips where stamped-steel cargo ribs still lose 40%–60% of wall R-value to thermal bridging, van-sized 22' 0\" and 23' 6\" wood-free R-15 composite AWD cutaways from [AEONrv](/brands/aeonrv) ($229,500–$239,500 factory direct; see our [AEONrv extreme-weather physics breakdown](/blog/aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper)) keep 59–70 gallons of water and 24V Victron lithium inside a continuous insulated thermal envelope. At the other end of the steel-van ledger, Coachmen sells tank heating as a paid option on the Galleria and Nova, Remote Vans fits Rixen hydronic heat and heated gray tanks across all four tiers without claiming a four-season label, and Thor fits tank heat pads on the Sequence and Tellaro without publishing an insulation rating. Every claim below comes directly from our verified ledger.",
+  "intro": "If you are shopping for the best camper vans for winter and sub-zero ski trips in 2026–2027, the biggest engineering divide is not a brochure 'four-season' sticker—it is **whether your cabin is built inside a stamped-steel delivery van or a continuous R-15 composite shell**. For serious below-zero ski parking and multi-day winter boondocking in a van-sized footprint, our **#1 overall winter pick** is not a steel cargo van at all: it is the factory-direct `22' 0\"` **[AEONrv](/models/aeonrv)** (`$229,500`) and `23' 6\"` **[AEONrv EXT](/models/aeonrv-ext)** (`$239,500`), both shorter than a `24' 2\"` Sprinter 170 EXT yet built with wood-free **R-15 closed-cell composite panels** (zero steel-rib thermal bridges), an insulated cab bulkhead door, `59–70 gallons` of internal water, `5.12–15.36 kWh` of in-cabin `24V` Victron lithium, Espar `13,000-ft` gas heat + a `-13°F` inverter heat pump, and a `65–70+ cu. ft.` heated ski/bike garage ([full engineering ledger](/brands/aeonrv) · [Yeti-cooler physics breakdown](/blog/aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper)). If you strictly want a traditional ~79-inch-wide steel Class B cargo van with a four-foot side sliding door, four verified AWD models lead our 19-van steel ledger: the **[Grech Terreno](/models/grech-terreno)** (all three tanks 12V heated + Timberline diesel hydronic), **[Storyteller Overland MODE](/models/storyteller-overland-mode)** (`37-gal` in-cabin fresh tank + diesel heat + gray loop), **[Grand Design Lineage Series VT](/models/grand-design-lineage-vt)** (Ford Transit AWD + diesel hydronic + internal lines + heated `8.4 kWh` `51V` Lithionics), and **[Airstream Interstate 24GLX](/models/airstream-interstate-24glx)** (`12V` heated fresh/gray + heated `10.3 kWh` lithium), ahead of extended-season benchmarks **[Winnebago Revel](/models/winnebago-revel)** and **[Remote Vans](/brands/remote-vans)**.",
   "relatedSlugs": [
     "aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper",
+    "why-composite-box-rvs-are-outgrowing-steel-camper-vans",
     "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth",
     "off-grid-power-systems-class-b",
-    "class-b-fresh-water-capacity-compared",
-    "how-much-does-a-class-b-van-cost"
+    "class-b-fresh-water-capacity-compared"
   ],
   "blocks": [
     {
-      "type": "p",
-      "text": "The short answer is to buy the features, not the phrase four-season. No North American standard governs what 'four-season' means on a camper van brochure: Storyteller markets the Classic MODE OG as a four-season design based on diesel-fired heat, a gray tank heating loop, and an in-cabin fresh tank, while Winnebago attaches winter-use guidelines to the Solis and markets the Travato specifically for extended-season camping, and most builders publish hardware specs without a season rating at all. So the audit that actually protects your plumbing below 20°F is four checks per van: how the cabin and water are heated, whether holding tanks sit inside heated space or carry 12V/hydronic heat, whether the lithium battery bank is self-heated above its 32°F BMS charge cutoff, and which wheels drive the van."
+      "type": "table",
+      "caption": "2026–2027 Best Winter Camper Vans & Van-Sized R-15 Crossovers: Top 7 Sub-Zero Shortlist",
+      "headers": [
+        "Winter Category Winner",
+        "Model & Starting Price",
+        "Length & Drivetrain",
+        "Shell & Thermal-Bridge Design",
+        "Heating, Plumbing & Battery Protection"
+      ],
+      "rows": [
+        [
+          "**#1 Overall Sub-Zero Ski & Extreme Cold**",
+          "**[AEONrv](/models/aeonrv)** (`$229,500`) & **[AEONrv EXT](/models/aeonrv-ext)** (`$239,500` Direct)",
+          "`22' 0\"` SRW / `23' 6\"` DRW · Ford Transit AWD + 2\" Van Compass lift",
+          "**Wood-free R-15 closed-cell composite** (`0%` metal-stud thermal bridging) + rigid insulated cab bulkhead door & dual-pane acrylic windows",
+          "Espar 2kW gas (`13,000 ft`) + `-13°F` heat pump · `59–70 gal` internal fresh & freeze-protected gray · In-cabin `5.12–15.36 kWh` 24V Victron NG + `65–70+ cu. ft.` heated garage"
+        ],
+        [
+          "**Best Luxury Steel Class B Van**",
+          "**[Grech Terreno-ion AWD](/models/grech-terreno)** (`$290,400+`)",
+          "`22' 10\"` · Mercedes Sprinter 3500XD 170\" AWD",
+          "Stamped-steel Sprinter shell w/ full fiberglass cavity insulation & insulated subfloor",
+          "Timberline diesel hydronic · **All 3 tanks (26/27/13 gal) 12V heated standard** · `16.8 kWh` 51V Lithionics"
+        ],
+        [
+          "**Best Nimble 19.5-Ft Sprinter 144 Ski Van**",
+          "**[Storyteller Overland MODE](/models/storyteller-overland-mode)** (`$192,206`)",
+          "`19' 6\"` · Mercedes Sprinter 2500 144\" AWD",
+          "Stamped-steel Sprinter 144 shell w/ polymer wool cavity insulation",
+          "Diesel-fired cabin/water heat · **37 gal fresh tank inside heated cabin** + gray heating loop · `8.4 kWh` M-Power lithium"
+        ],
+        [
+          "**Best Ford Transit AWD Steel Class B**",
+          "**[Grand Design Lineage Series VT](/models/grand-design-lineage-vt)** (`$208,813+`)",
+          "`20' 0\"` · Ford Transit 350HD 148\" AWD",
+          "Stamped-steel Transit shell (avoid optional fabric pop-top in deep arctic blasts)",
+          "Diesel hydronic heat (aux tank) · **Internal water lines** (`34 gal` fresh / cassette toilet) · **Heated `8.4 kWh` 51V Lithionics**"
+        ],
+        [
+          "**Best Touring Sprinter 170 EXT Class B**",
+          "**[Airstream Interstate 24GLX](/models/airstream-interstate-24glx)** (`~$312,600`)",
+          "`24' 6\"` · Mercedes Sprinter 3500 170\" EXT AWD",
+          "Stamped-steel Sprinter 170 EXT shell w/ touring thermal/acoustic batt insulation",
+          "Timberline diesel hydronic · **12V heated fresh (23 gal) & gray (24 gal)** · **Heated `10.3 kWh` lithium bank**"
+        ],
+        [
+          "**Best Dealer-Lot AWD Cutaway Crossover**",
+          "**[Winnebago EKKO 22A](/models/winnebago-ekko-22a)** (`$215,551+` Base MSRP)",
+          "`23' 0\"` · Ford Transit 350HD DRW AWD",
+          "Laminated block-foam composite coach w/ dual-pane acrylic windows & cab curtain",
+          "Truma VarioHeat LP + AquaGo · **50 gal fresh & 51 gal gray inside heated double-floor** + heated rear gear garage · `320Ah` (`~4.1 kWh`) heated lithium base"
+        ],
+        [
+          "**Best High-Power / Mainstream Sprinter 144s**",
+          "**[Remote Vans Oasis](/models/remote-vans-oasis)** (`$224,900` Direct) & **[Winnebago Revel](/models/winnebago-revel)** (`$261,808+`)",
+          "`19' 6\"`–`19' 7\"` · Mercedes Sprinter 2500 144\" AWD",
+          "Stamped-steel Sprinter 144 shells (Solarcore + Havelock wool on Remote Vans; dual-pane windows on Revel)",
+          "Rixen dual-blower hydronic + `30 gal` internal fresh + `16.8 kWh` 51V on Oasis; Hydronic + `35 gal` internal fresh + `8.4 kWh` 51V on Revel (extended-season ratings)"
+        ]
+      ]
     },
     {
-      "type": "callout",
-      "text": "**Sub-Zero Ski Resort Reality — Steel Van Ribs vs. Composite 4x4 Crossovers:** Even the best-insulated steel Sprinter or Transit cargo shell still has stamped-steel structural ribs and uninsulated sliding/rear door seams that cut effective wall R-value by 40%–60% via thermal bridging below 15°F. Buyers who camp multi-day at ski areas in single-digit weather—or need quiet off-grid A/C in 105°F+ desert heat—increasingly cross-shop zero-slide **composite-body AWD crossovers and 4x4 expedition trucks**: the [AEONrv](/models/aeonrv) ($229,500 factory direct, 22' 0\" long) and [AEONrv EXT](/models/aeonrv-ext) ($239,500, 23' 6\" long) build a thermal-bridge-free vacuum-bonded **R-15 closed-cell foam** \"Yeti cooler\" habitat with 59–70 gallons of internal fresh water, in-cabin 24V Victron lithium, and a -13°F mini-split heat pump ([read our full AEONrv vs. steel Class B thermal physics breakdown](/blog/aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper)), the [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551+) places 50-gallon fresh and 51-gallon gray tanks inside a heated double-floor basement, corporate siblings [Jayco Granite Ridge 22T](/models/jayco-granite-ridge-22t) ($226,493+) and [Entegra Coach Condor 22T](/models/entegra-condor-22t) (~$246,443+) pair 53-gallon interior heated tanks with dual-pane acrylic windows and a heated rear gear garage, and the [Rossmönster Baja Trail](/models/rossmonster-baja) ($384,979+) runs **hydronic radiant-floor heating** with 1,000Ah of lithium. Compare them side by side in [Winnebago EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv) and [Entegra Condor 22T vs. Winnebago EKKO 22A](/compare/entegra-condor-22t-vs-winnebago-ekko-22a)."
+      "type": "p",
+      "text": "The short answer is to buy the thermal physics and plumbing architecture, not the phrase 'four-season.' No North American standard governs what four-season means on an RV brochure: Storyteller markets the Classic MODE OG as a four-season design based on diesel-fired heat, a gray tank heating loop, and an in-cabin fresh tank, while Winnebago attaches winter-use guidelines to the Revel and Solis and markets the Travato for extended-season camping, and builders like Remote Vans fit heavy-duty Rixen hydronic loops without claiming a season label at all. Protecting a six-figure rig below `20°F` comes down to five checks: **(1) shell thermal bridging**, **(2) cabin and water heating fuel**, **(3) internal vs. under-floor water tanks**, **(4) lithium battery warmth above its `32°F` BMS charge cutoff**, and **(5) AWD traction**."
+    },
+    {
+      "type": "h2",
+      "heading": "#1 Overall for Sub-Zero Skiing & Extreme Cold: Why Van-Sized AEONrv & AEONrv EXT Beat Steel Camper Vans (and the Winnebago EKKO)",
+      "text": "Almost every buyer searching for the best camper van for winter starts exclusively inside the Class B category—without realizing that RVIA classifies vehicles by how they leave the auto plant rather than how big they are. Because [AEONrv](/brands/aeonrv) bolts a custom composite habitat onto a Ford Transit AWD chassis cab instead of building inside a hollow sheet-metal cargo van, it is legally titled as a Class C—even though the `22' 0\"` **[AEONrv](/models/aeonrv)** (`84\"` wide) and `23' 6\"` **[AEONrv EXT](/models/aeonrv-ext)** (`86\"` wide) are both **shorter than a `24' 2\"` Sprinter 170 EXT Class B camper van**."
+    },
+    {
+      "type": "h3",
+      "heading": "Continuous R-15 Composite Physics vs. Sweating Steel Cargo Ribs",
+      "text": "Even when a custom builder packs Havelock wool or 3M Thinsulate into every hollow cavity of a Sprinter, Transit, or ProMaster cargo van, stamped-steel structural ribs, metal wheel wells, and huge sliding and rear door seams still connect the freezing outside skin directly to the interior wall panels. Per [U.S. Department of Energy thermal-bridging guidance](https://www.energy.gov/energysaver/insulation-materials), conductive metal framing cuts effective wall R-value by **40% to 60%**—which is why steel vans sweat heavy condensation when two skiers dry wet jackets inside at `5°F`. AEONrv eliminates that metal shell completely: its walls, roof, and floor are vacuum-bonded fiberglass composite panels around a continuous **average R-15 closed-cell foam core** with **zero wood and zero internal aluminum wall studs**, sealed off from the front Ford cab glass by a **lockable insulated rigid bulkhead door**. Both the `59-to-70-gallon` PEX-A fresh-water supply and the `24V` Victron Energy NG lithium bank (`5.12 kWh` standard on AEONrv; `10.24 kWh` and `1,200W` solar standard on AEONrv EXT, expandable to `15.36 kWh`) live right inside that warm R-15 envelope, heated by an altitude-rated (`13,000 ft`) Espar S3 B2L gasoline heater plus a whisper-quiet (`26–37 dB`) `-13°F` inverter mini-split heat pump—with a `65-to-70+ cu. ft.` heated rear garage for drying skis, boots, and winter mountain bikes ([read our full 'Yeti Cooler on Wheels' thermal breakdown](/blog/aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper))."
+    },
+    {
+      "type": "h3",
+      "heading": "Why AEONrv Edges Out the Winnebago EKKO 22A for Winter Boondocking",
+      "text": "Winter shoppers often treat the **[Winnebago EKKO 22A](/models/winnebago-ekko-22a)** (`$215,551+` base MSRP) as the default cold-weather crossover benchmark—and for good reason, since Winnebago's heated double-floor basement (`50 gal` fresh / `51 gal` gray) and pivoting dry-wall bath work well below freezing, along with corporate siblings **[Jayco Granite Ridge 22T](/models/jayco-granite-ridge-22t)** (`$226,493+`) and **[Entegra Coach Condor 22T](/models/entegra-condor-22t)** (`~$246,443+`). Once you option an EKKO 22A to real off-grid street pricing, however, it overlaps right onto AEONrv's transparent `$229,500–$239,500` factory-direct Reno build price—while the `$239,500` **[AEONrv EXT](/models/aeonrv-ext)** gives you **more than double the standard lithium (`10.24 kWh` vs. `~4.1 kWh`)**, **`1,200W` of rigid solar**, **`70 gallons` of fresh water**, **`2,350 lbs` of published OCCC payload** (`1,766 lbs` net even with full water), **100% propane-free all-electric cooking and climate**, and a **standard `2-inch` Van Compass lift with skid plates** ([compare Winnebago EKKO 22A vs. AEONrv](/compare/winnebago-ekko-22a-vs-aeonrv) and [EKKO 22A vs. AEONrv EXT](/compare/winnebago-ekko-22a-vs-aeonrv-ext), or step up to `1,000Ah` radiant-floor Class 3 4x4 trucks like the [Rossmönster Baja Trail](/models/rossmonster-baja)). Only skip AEONrv if your top priority is camping in `70°F` fair weather with a four-foot Class B side sliding door wide open, or parallel parking a narrower `~79-inch` Sprinter daily in tight city streets—which brings us to all 19 verified steel Class B camper vans below."
     },
     {
       "type": "ul",
@@ -303,12 +376,12 @@ export const article_bestClassBVansForWinter: PostContent = {
       "type": "faq-group",
       "faqs": [
         {
-          "question": "Which Class B van is best for winter camping?",
-          "answer": "On verified standard equipment across our 19 Class B spec sheets, four AWD models stand out: the Grech Terreno (all three holding tanks 12V heated standard plus Timberline diesel hydronic heat), the Airstream Interstate 24GLX (12V heated fresh and gray tanks, Timberline diesel hydronic heat, and a 10.3 kWh heated lithium bank), the Storyteller Overland MODE (37-gallon fresh tank mounted inside the heated cabin plus diesel hydronic heat and a gray-tank heating loop), and the Ford Transit AWD-based Grand Design Lineage Series VT (diesel hydronic heat, internal water lines, cassette toilet, and heated 8.4 kWh 51V Lithionics lithium)."
+          "question": "What are the best camper vans for winter and sub-zero ski camping?",
+          "answer": "For regular below-zero ski parking and multi-day winter boondocking in a van-sized footprint, our #1 overall pick is the wood-free R-15 composite AEONrv (22' 0\" SRW, $229,500) and AEONrv EXT (23' 6\" DRW, $239,500)—both shorter than a 24' 2\" Sprinter 170 EXT while eliminating steel-rib thermal bridging and keeping 59–70 gallons of water and 5.12–15.36 kWh of 24V Victron lithium inside a heated thermal envelope with an insulated cab bulkhead door, Espar 13,000-ft gas heat, and a -13°F heat pump. Among traditional steel-body AWD Class B cargo vans, four models lead on verified standard hardware: Grech Terreno (all three tanks 12V heated + Timberline diesel hydronic), Storyteller Overland MODE (37-gallon in-cabin fresh tank + diesel heat + gray heating loop), Grand Design Lineage Series VT (Ford Transit AWD + diesel hydronic + internal lines + heated 8.4 kWh 51V Lithionics), and Airstream Interstate 24GLX (12V heated fresh/gray + heated 10.3 kWh lithium)."
         },
         {
-          "question": "Which Class B vans are four-season rated?",
-          "answer": "None of the nineteen verified Class B models carries a standardized industry-wide four-season certification that can be compared on labels alone. In our comparison engine, three models earn our highest Four-Season hardware tier based on published equipment: the Grech Terreno (all three tanks 12V heated + Timberline hydronic), Storyteller Overland MODE (marketed as a four-season design with in-cabin 37-gallon fresh tank + diesel heat + gray heating loop), and Grand Design Lineage Series VT (diesel hydronic heat + internal water lines + heated 51V lithium). Remote Vans publishes no four-season rating across its four Rixen-heated models, and Winnebago explicitly markets the Travato for extended-season use and attaches winter-use guidelines to the Solis."
+          "question": "Which camper vans are truly four-season rated below zero?",
+          "answer": "No North American industry standard governs the phrase 'four-season' on a camper van brochure. Purpose-built composite AWD crossovers—led by AEONrv and AEONrv EXT (continuous wood-free R-15 closed-cell foam panels with zero aluminum framing studs) alongside heated-basement models like the Winnebago EKKO 22A—deliver true sub-zero thermal retention without severe metal-wall condensation. Inside our 19-model steel Class B ledger, three AWD vans earn our highest Four-Season hardware tier based on published equipment: Grech Terreno, Storyteller Overland MODE, and Grand Design Lineage Series VT, while Remote Vans publishes heavy-duty Rixen hydronic heat without claiming a four-season label and Winnebago attaches winterization guidelines to the Revel, Travato, and Solis."
         },
         {
           "question": "Does the Winnebago Revel work in winter?",

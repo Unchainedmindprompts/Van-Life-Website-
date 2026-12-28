@@ -1187,7 +1187,7 @@ export default function CompareWorkbench({
               {
                 href: "/blog/best-class-b-vans-for-winter",
                 tag: "4-Season Hardware",
-                title: "Best Class B Vans & Crossovers for Winter Camping",
+                title: "Best Camper Vans for Winter (2026–2027)",
               },
               {
                 href: "/blog/class-b-van-bathrooms-wet-bath-dry-bath",

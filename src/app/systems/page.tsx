@@ -40,11 +40,11 @@ export const metadata: Metadata = buildPageMetadata({
 const SUBSYSTEM_GUIDES = [
   {
     eyebrow: "Thermal & Four-Season Plumbing",
-    title: "Winter & Hydronic Heating Systems",
+    title: "Best Camper Vans for Winter & Hydronic Heat",
     summary:
-      "Compare Timberline and Rixen diesel hydronic systems, Truma Combi LP/gas units, 12V heated tanks, and in-cabin fresh water placement across all 19 verified Class B models.",
+      "Compare wood-free R-15 composite AWD crossovers (AEONrv & AEONrv EXT) alongside Timberline and Rixen diesel hydronic systems, 12V heated tanks, and in-cabin fresh water across all 19 verified Class B models.",
     href: "/blog/best-class-b-vans-for-winter",
-    cta: "Read Winter Hardware Ledger",
+    cta: "Read Best Winter Camper Vans Guide",
   },
   {
     eyebrow: "Roof Hardware & Shop Clearance",

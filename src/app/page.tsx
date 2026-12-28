@@ -139,11 +139,12 @@ const TERRAIN_PILLARS: TerrainPillarItem[] = [
       "Storyteller Overland Classic MODE Mercedes-Benz Sprinter 2500 AWD camper van crossing a shallow mountain forest creek",
     objectPosition: "center 55%",
     rigs: [
+      { label: "AEONrv R-15 AWD", href: "/models/aeonrv" },
       { label: "Storyteller MODE AWD", href: "/models/storyteller-overland-mode" },
+      { label: "Grech Terreno AWD", href: "/models/grech-terreno" },
       { label: "Winnebago Revel AWD", href: "/models/winnebago-revel" },
-      { label: "Pleasure-Way Ontour 2.2", href: "/models/pleasure-way-ontour-22" },
     ],
-    ctaLabel: "Read Winter Class B Engineering Guide",
+    ctaLabel: "Best Camper Vans for Winter Guide",
     ctaHref: "/blog/best-class-b-vans-for-winter",
   },
   {
