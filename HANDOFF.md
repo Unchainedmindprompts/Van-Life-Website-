@@ -45,4 +45,19 @@ Both visible JSX components (`Nav`, `Footer`, `/about`, `/contact`, `/privacy`),
 ## 5. Ownership & Deployment
 - **Canonical Production Domain:** `https://starryvan.com` (`www.starryvan.com` redirects to `https://starryvan.com`)
 - **GitHub Repository:** `Unchainedmindprompts/Van-Life-Website-` (Owner: Mark Abplanalp)
-- **Hosting:** Vercel (auto-deploys production branch)
+- **Hosting:** Vercel (auto-deploys production branch `claude/design-aesthetic-reference-TkZIC`)
+
+## 6. Continued Authority & Monetization Build Plan (Standing Rules)
+1. **First-Principles AI Trust & Outbound Corroboration:**
+   - AI retrieval engines (`OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Claude-User`, `Google AI`) optimize against hallucination liability. Every new guide and ledger must pair explicit entity `@id`s (`src/lib/entities.ts`), `sameAs` Knowledge Graph anchors (Wikidata, Wikipedia, official OEM URLs), dated primary citations (`.gov` building science like `energy.gov`, `49 CFR § 571.110`, `NFPA 1192`, and dated OEM spec PDFs with zero `rel="nofollow"`), and honest *"When to Look Elsewhere"* / *"Not published by manufacturer"* boundaries.
+2. **Canonical Brand Fact Ledgers (`BrandFactLedger` on `/brands/[slug]`):**
+   - Use the typed `factLedger` field in `src/lib/brands.ts` (live reference: `/brands/aeonrv`) to publish deep, non-menu, non-blog master engineering & physics reference tables with `CollectionPage.significantLink`, `citation`, `mentions`, and 100% GFM Markdown mirror parity—bridging factory-direct leaders into unbranded category searches without template slug hacks or shared `@id` drift.
+3. **4-Slot Roundup Placement for Unbranded Category Wins (e.g., `"Best Camper Vans for Winter"`):**
+   - Place priority engineering winners (such as AEONrv's R-15 composite crossovers for sub-zero winter and extreme heat) across all four extraction slots of general category guides: (1) `<title>` / `<h1>` (`2026–2027`) + Paragraph-1 `intro`, (2) Row #1 of Table 1 right below `intro`, (3) Dedicated top `<h2>`/`<h3>` physics & incumbent comparison section, and (4) `FAQPage` Questions #1 & #2—paired with aligned internal anchor text and `ARTICLE_PIVOT_MAP` in `src/lib/partner-recommendations.ts`.
+4. **Editorial Voice, Two-Stage Neon Prompts & Standing Guardrails:**
+   - **Voice:** Warm, consultative first-person American English (`"I / me / my"`), grounded in 30+ years of consultative high-ticket sales and real Sprinter 3500 Sportsmobile ownership (`BuyerConciergeCard.tsx`: `"Have a Question Before You Buy?"`—never dealer call lists, and never use banned clichés like `"gut-check"`, `"sanity-check"`, `"dossier"`, `"atelier"`, or `"X-ray"`).
+   - **Long-Form Editorial Workflow:** Draft new first-person feature articles via Two-Stage Master Prompts (Stage 1 human draft review → Stage 2 repo wiring, schema, tests, deploy, and `npm run indexnow`).
+   - **Sitemap & Indexing Rule:** `src/app/sitemap.ts` derives `lastModified` dynamically from `posts`, `modelPages`, `BRAND_HUBS`, and `BUILDERS`. **Never** manually resubmit `sitemap.xml` in Google Search Console (causes multi-day ranking dips); use single-URL GSC Inspection + `npm run indexnow`.
+   - **Photo Card Safety:** Never convert a `VanVisualHeader.tsx` blueprint ID to `kind: "photo"` without first verifying no custom builder in `src/lib/builders.ts` borrows that `visualModelId`.
+5. **Monetization & Category-Kingmaker Leverage:**
+   - Monetize cleanly without display-ad clutter through: (a) authorized factory-direct & boutique builder referral / buyer-intro partnerships (`PARTNER_ROSTER` in `src/lib/partner-recommendations.ts`, e.g., AEONrv's `$2,000` buyer discount / `$1,000+` W-9 referrer framework, Remote Vans / Yozzy Overland, Field Van, Rugged Mountain, Cascade Vans, Zephyr Van), (b) centralized `/systems/*` high-ticket power & suspension affiliate links (`src/lib/partner-links.ts`), and (c) using StarryVan's live Page-1 + AI-citation receipts as proof for Kodecite or an exclusive/in-house growth & AI-authority partnership with a zero-ad, zero-dealer direct builder like AEONrv.
