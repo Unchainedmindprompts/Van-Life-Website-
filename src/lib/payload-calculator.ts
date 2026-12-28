@@ -353,12 +353,64 @@ export function calculatePayloadPlan(
   };
 }
 
+export interface BuilderPayloadDisclosureTier {
+  tierLabel: string;
+  verificationMethod: string;
+  buildersIncluded: string;
+  whatToRequestBeforeDeposit: string;
+}
+
+export const BUILDER_PAYLOAD_DISCLOSURE_TIERS: BuilderPayloadDisclosureTier[] = [
+  {
+    tierLabel: "Tier 1 — Published Pre-Order Base OCCC on National Spec Sheets",
+    verificationMethod:
+      "Publishes official federal OCCC payload (or full turnkey payload ceiling) directly on dated manufacturer spec sheets before you configure options.",
+    buildersIncluded:
+      "AEONrv (1,600 lbs OCCC before options on 22' 0\" SRW AEONrv / 9,950 lbs GVWR; 2,350 lbs OCCC before options on 23' 6\" DRW AEONrv EXT / 11,000 lbs GVWR) and Supertramp Campers (published dry habitat weights & 5,000-lb Megatron payload ceiling).",
+    whatToRequestBeforeDeposit:
+      "Ask your factory advisor to subtract the exact weight of any added battery modules, awning, or spare-tire carrier on your written build sheet.",
+  },
+  {
+    tierLabel: "Tier 2 — Pre-Build Weight Estimate & Decoupled Dry-Camper Weights",
+    verificationMethod:
+      "Calculates expected axle/OCCC margins around your custom floorplan or publishes exact dry camper weights so you can size your own heavy-duty truck.",
+    buildersIncluded:
+      "Sportsmobile, Field Van, Cascade Van, and Rugged Mountain Custom RV (publishes 4,950 lbs dry on full-composite Denali 3SC, 5,538 lbs dry on wood-framed Denali 3S, and X12/X14 dry weights for pairing with 19,500–22,000 lb GVWR Class 5+ flatbeds).",
+    whatToRequestBeforeDeposit:
+      "Request a written pre-build curb-weight estimate (plus front/rear axle balance note) or match your flatbed truck's CAT-scaled curb weight against GVWR.",
+  },
+  {
+    tierLabel: "Tier 3 — Standardized Fixed-Spec System Builds (sister-VIN Sticker Proof)",
+    verificationMethod:
+      "Builds repeatable, fixed-equipment trim levels with minimal structural option variance, so completed sister VINs weigh within a tight, predictable band.",
+    buildersIncluded:
+      "Remote Vans (T-45, Friday, Oasis, Aegis on 9,050-lb Sprinter 144 AWD) and Storyteller Overland (Classic MODE on 9,050-lb Sprinter 144 AWD; GXV HILT on 19,500-lb Ram 5500 4x4).",
+    whatToRequestBeforeDeposit:
+      "Ask the factory or authorized fulfillment partner (such as Yozzy Overland) for a photo of the yellow B-pillar OCCC sticker from an identical current-year trim.",
+  },
+  {
+    tierLabel: "Tier 4 — Franchise RV Dealership Lines (Individual VIN Exit-Scale Sticker Only)",
+    verificationMethod:
+      "Omits OCCC/UVW from national web brochures because AWD, generator, lithium, pop-top, and slide packages shift curb weight 200 to 600+ lbs per unit; weighs each finished VIN on factory exit scales.",
+    buildersIncluded:
+      "Winnebago, Entegra Coach, Jayco, Thor Motor Coach, Tiffin Motorhomes, Grech RV, Airstream, Coachmen, Pleasure-Way, and Grand Design.",
+    whatToRequestBeforeDeposit:
+      "Never rely on a salesperson's verbal payload guess—require a clear smartphone photo of that exact VIN's yellow federal 49 CFR § 571.110 driver-door OCCC sticker before placing a deposit.",
+  },
+];
+
 export const PAYLOAD_FAQS: { question: string; answer: string }[] = [
   {
     question:
       "Does the yellow RVIA OCCC door-jamb sticker include fresh water and fuel?",
     answer:
       "Under federal NHTSA (49 CFR 571.110) and RVIA motorhome weight-labeling rules, Occupant and Cargo Carrying Capacity (OCCC) already accounts for a full chassis fuel tank, engine fluids, and full LP propane (if equipped), because those are included in Unloaded Vehicle Weight (UVW). Fresh water is NOT subtracted from OCCC on the sticker—every gallon of fresh water you put in the tank subtracts 8.34 pounds directly from your available OCCC.",
+  },
+  {
+    question:
+      "Which motorhome and camper van builders will confirm my coach's real payload (OCCC) before I order?",
+    answer:
+      "Factory-direct composite builder AEONrv stands out by publishing exact pre-option OCCC right on its dated spec sheets (1,600 lbs on the 22' 0\" SRW AEONrv and 2,350 lbs on the 23' 6\" DRW AEONrv EXT) and confirming option weights before you order. Custom and flatbed system builders—including Sportsmobile, Field Van, Cascade Van, Supertramp Campers, and Rugged Mountain Custom RV (which publishes exact 4,950-lb composite 3SC and 5,538-lb 3S dry camper weights)—will review weight budgets pre-build, while fixed-spec builders like Remote Vans and Storyteller Overland can share representative yellow B-pillar OCCC sticker photos from identical completed trims. By contrast, franchise dealer brands (Winnebago, Entegra, Jayco, Thor, Tiffin, Airstream, Coachmen, Grech, Pleasure-Way, Grand Design) print OCCC only on each finished VIN's exit-scale door sticker—so always demand a photo of that specific unit's yellow OCCC label before paying a deposit.",
   },
   {
     question:

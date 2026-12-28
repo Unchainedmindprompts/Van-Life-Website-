@@ -41,19 +41,21 @@
     },
     {
       "attribute": "suspension",
-      "value": "JRide Plus w/ factory 2-inch BDS suspension lift, Koni shocks, heavy-duty stabilizer bars & computer-balanced driveshaft",
+      "value": "JRide Plus w/ factory 2-inch BDS suspension lift, Hellwig helper springs (29T), Koni shocks, heavy-duty stabilizer bars & computer-balanced driveshaft",
       "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-12"
+      "retrievedAt": "2026-12-12",
+      "reverifiedAt": "2026-12-28"
     },
     {
       "attribute": "tires",
-      "value": "Heavy-duty 19.5\" commercial all-terrain tires on dual rear wheels",
+      "value": "225/70R19.5 commercial all-terrain tires on dual rear wheels (245/70R19.5 on F-600 32U & 35L)",
       "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-12"
+      "retrievedAt": "2026-12-12",
+      "reverifiedAt": "2026-12-28"
     },
     {
       "attribute": "shellConstruction",
@@ -65,11 +67,12 @@
     },
     {
       "attribute": "slideOuts",
-      "value": "1 full-wall / living slide-out w/ slide topper",
+      "value": "0 slide-outs on 29T (dual rear 50\" power sofas converting to 80\" × 96\" bed; 2 slides on F-600 32U, 3 slides on F-600 35L)",
       "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-12"
+      "retrievedAt": "2026-12-12",
+      "reverifiedAt": "2026-12-28"
     },
     {
       "attribute": "exteriorLength",
@@ -132,11 +135,12 @@
     },
     {
       "attribute": "sleeps",
-      "value": "5–6 (rear bedroom suite + cab-over bunk + dinette)",
+      "value": "5–6 (dual rear 50\" power sofas converting to 80\" × 96\" bed + 750-lb cab-over bunk + dinette)",
       "sourceUrl": "https://www.jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-12"
+      "retrievedAt": "2026-12-12",
+      "reverifiedAt": "2026-12-28"
     },
     {
       "attribute": "bathroom",
@@ -239,5 +243,5 @@
     }
   ],
   "conflicts": [],
-  "notes": "Jayco's Ford F-550 4x4 Super C diesel motorhome (sister platform to Entegra Accolade XT 29T), starting ~$25k lower in base MSRP while sharing the 6.7L Power Stroke V8 (950 lb-ft), 2-inch BDS lift, 12,000-lb hitch, 72-gal fresh water tank, and standard Starlink. At 12' 6\" tall and 101\" wide, it requires a 14-ft shop door."
+  "notes": "Re-verified December 28, 2026 against jayco.com/rvs/class-c-motorhomes/2026-seneca-xt/. Jayco's zero-slide 29' 10\" Ford F-550 4x4 Super C diesel motorhome (corporate sister to the MY2026 Entegra Accolade XT 29T), starting ~$25k lower in base MSRP ($306,300+) while sharing the 6.7L Power Stroke V8 (950 lb-ft), 2-inch BDS lift, Hellwig helper springs, 0 slide-outs (dual rear 50\" power sofas converting to an 80\" × 96\" bed + 750-lb cab-over bunk), 12,000-lb hitch, 72-gal fresh tank, and standard Starlink. Larger 32U (2 slides) and 35L (3 slides) step up to the 22,000-lb Ford F-600 4x4. At 12' 6\" tall and 101\" wide, all Seneca XT floorplans require a 14-ft shop door."
 }

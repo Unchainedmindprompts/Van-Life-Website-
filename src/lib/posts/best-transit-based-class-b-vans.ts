@@ -132,6 +132,11 @@ export const article_bestTransitBasedClassBVans: PostContent = {
     },
     {
       "type": "h2",
+      "heading": "Which Ford Transit AWD camper van charges its lithium batteries the fastest?",
+      "text": "When buyers compare the five verified Ford Transit AWD vans for unplugged remote work or summer air conditioning, battery size is only half the equation—how fast the van refills that bank between campsites matters just as much. The [Grand Design Lineage Series VT](/models/grand-design-lineage-vt) (`8.4 kWh` `51V` Lithionics + dedicated `51V` alternator charging + Merlin rooftop solar) and the **`Li3`-optioned [Coachmen Beyond](/models/coachmen-beyond)** (`640Ah` / `~8.2 kWh` Lithionics, which bundles a dedicated **second alternator** alongside `330W` rooftop solar) lead the Transit Class B group in under-hood recharge speed, refilling multi-kilowatt-hour deficits on a one-to-two-hour drive. Standard `12V` chassis-alternator setups on the [Pleasure-Way Ontour 2.2](/models/pleasure-way-ontour-22) (`460Ah` / `~5.9 kWh` Eco-Ion + `300W` solar) and [Thor Palladium](/models/thor-palladium) (`400Ah` / `~5.1 kWh` Re(Li)able + `200W` solar) replenish steadily on highway travel days without an auxiliary belt-driven alternator, while Transit AWD composite crossovers like the [AEONrv and AEONrv EXT](/brands/aeonrv) combine `800W–1,200W` of flat rooftop solar with up to `1,400W` of dual `24V` Victron Orion XS alternator charging."
+    },
+    {
+      "type": "h2",
       "heading": "Two Transit naming traps to avoid",
       "text": "Search engines still trip buyers up on two outdated claims. First, the current [Storyteller Overland MODE](/models/storyteller-overland-mode) is NOT a Ford Transit van—older generations used the Transit, which our [MODE suspension guide](/blog/storyteller-overland-mode-suspension) documents, but every current MODE rides on the Mercedes-Benz Sprinter 2500 AWD diesel chassis ($192,206 starting MSRP). Second, Winnebago sells no current Ford Transit Class B in our market index: the Revel is Sprinter AWD, and the Travato and Solis are Ram ProMaster FWD. Likewise, brand badges split across chassis—only the Beyond (Coachmen) and Palladium/Talavera (Thor) are Transits, while Galleria/Sanctuary are Sprinters and Nova/Sequence/Tellaro are ProMasters."
     },
@@ -189,6 +194,10 @@ export const article_bestTransitBasedClassBVans: PostContent = {
         {
           "question": "Why choose a Transit over a Sprinter for a Class B van?",
           "answer": "Three reasons: interior headroom (81.5 inches bare high-roof height, 4+ inches taller than a high-roof Sprinter), gasoline simplicity (310 hp / 400 lb-ft 3.5L EcoBoost V6 with no diesel DEF or DPF emissions hardware), and nationwide Ford dealer serviceability with domestic parts pricing."
+        },
+        {
+          "question": "Which Ford Transit Class B camper van charges the fastest off-grid?",
+          "answer": "Among factory Ford Transit AWD Class B vans, the Grand Design Lineage Series VT (dedicated 51V alternator charging paired with its 8.4 kWh 51V Lithionics bank and Merlin solar) and the Coachmen Beyond optioned with the Li3 640Ah (~8.2 kWh) Lithionics package (which adds a dedicated second alternator plus 330W solar) charge fastest while driving. Buyers open to a van-sized Ford Transit AWD composite crossover also get 800W to 1,200W of rooftop solar plus up to 1,400W of dual 24V Victron Orion XS alternator charging on the AEONrv and AEONrv EXT."
         }
       ]
     }

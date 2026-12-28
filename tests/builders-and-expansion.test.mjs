@@ -344,7 +344,7 @@ test("all 28 static /compare/[matchup] dossiers and 37 model SERP titles / 5-lin
     const analysis = buildMatchupAnalysis(m);
     assert.ok(analysis, `failed to build analysis for ${m.slug}`);
     assert.equal(analysis.deltas.length, 4);
-    assert.equal(analysis.faqs.length, 5);
+    assert.equal(analysis.faqs.length, 5 + (m.customFaqs?.length ?? 0));
     assert.ok(
       analysis.seoTitle.length <= 82,
       `${m.slug} seoTitle too long (${analysis.seoTitle.length}): ${analysis.seoTitle}`

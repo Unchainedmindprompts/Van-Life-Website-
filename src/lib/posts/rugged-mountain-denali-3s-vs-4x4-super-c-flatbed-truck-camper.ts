@@ -81,7 +81,7 @@ export const article_ruggedMountainDenali3sVs4x4SuperCFlatbedTruckCamper: PostCo
           "$331,410+ MSRP (~$245k–$268k street)",
           "Ford F-550 4x4 · 6.7L Power Stroke · 19,500 lbs GVWR",
           "72 gal fresh / 43 gal gray / 43 gal black",
-          "29' 10\" integrated Super C · 1 full-wall slide · Dry bath · Starlink std",
+          "29' 10\" integrated Super C · 0 slides on 29T (2–3 on F-600 32U/35L) · Dry bath · Starlink std",
         ],
         [
           "[Storyteller GXV HILT](/models/storyteller-gxv-hilt) (Dealer / Direct Expedition)",

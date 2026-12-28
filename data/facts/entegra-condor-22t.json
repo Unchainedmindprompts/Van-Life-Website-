@@ -41,11 +41,12 @@
     },
     {
       "attribute": "suspension",
-      "value": "EZ-Drive / JRide package w/ factory Van Compass lift kit, Koni shocks & heavy-duty rear stabilizer bar",
+      "value": "EZ-Drive / JRide package w/ factory Van Compass lift kit, Hellwig helper springs (22T), Koni shocks & heavy-duty rear stabilizer bar",
       "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-12"
+      "retrievedAt": "2026-12-12",
+      "reverifiedAt": "2026-12-28"
     },
     {
       "attribute": "tires",
@@ -176,11 +177,12 @@
     },
     {
       "attribute": "battery",
-      "value": "3.9 kWh (310Ah 12V) heated lithium house battery system (expandable)",
+      "value": "3.9 kWh Lithionics heated lithium house battery system (12V, 310Ah; expandable)",
       "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-12"
+      "retrievedAt": "2026-12-12",
+      "reverifiedAt": "2026-12-28"
     },
     {
       "attribute": "inverter",
@@ -188,15 +190,17 @@
       "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-12"
+      "retrievedAt": "2026-12-12",
+      "reverifiedAt": "2026-12-28"
     },
     {
       "attribute": "solar",
-      "value": "360W rooftop solar array w/ dual controller + exterior portable solar expansion port",
+      "value": "360W (MY2026) / 400W (MY2027) rooftop solar array w/ dual controller + exterior portable solar expansion port",
       "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-12"
+      "retrievedAt": "2026-12-12",
+      "reverifiedAt": "2026-12-28"
     },
     {
       "attribute": "alternatorCharging",
@@ -224,11 +228,12 @@
     },
     {
       "attribute": "winter",
-      "value": "Interior heated holding tanks, hydronic/furnace cabin & water heat, dual-pane acrylic windows w/ cassette shades, and heated rear pass-through gear garage",
+      "value": "Interior heated holding tanks, hydronic/furnace cabin & water heat, dual-pane acrylic windows w/ cassette shades, and 28\" × 81\" × 43\" heated rear pass-through gear garage",
       "sourceUrl": "https://www.entegracoach.com/models/class-c/condor/",
       "sourceType": "manufacturer_spec_page",
       "status": "verified",
-      "retrievedAt": "2026-12-12"
+      "retrievedAt": "2026-12-12",
+      "reverifiedAt": "2026-12-28"
     },
     {
       "attribute": "warranty",
@@ -240,5 +245,5 @@
     }
   ],
   "conflicts": [],
-  "notes": "Entegra Coach's luxury Ford Transit 350HD AWD compact Class C crossover (sister platform to Jayco Granite Ridge 22T and direct rival to Winnebago EKKO 22A). Ships standard with a factory Van Compass suspension lift, 53 gal fresh / 51 gal gray tanks, 85\" body width (1.5\" narrower than EKKO 22A), and double Winnebago's basic coach warranty (2 years / 24,000 miles). Ground clearance is not published by Entegra Coach."
+  "notes": "Re-verified December 28, 2026 against entegracoach.com/models/class-c/condor/. Entegra Coach's luxury Ford Transit 350HD AWD compact Class C crossover (sister platform to Jayco Granite Ridge 22T and direct rival to Winnebago EKKO 22A, alongside Sprinter 3500 AWD siblings Condor 23S and new-for-MY2027 60/40-rear-access Condor 23A). Ships standard with a factory Van Compass suspension lift, Hellwig helper springs, 3.9 kWh Lithionics battery (12V, 310Ah), 360W (MY2026) / 400W (MY2027) solar, 28\" × 81\" × 43\" heated gear garage, 53 gal fresh / 51 gal gray tanks, 85\" body width (1.5\" narrower than EKKO 22A), and double Winnebago's basic coach warranty (2 years / 24,000 miles). Ground clearance is not published by Entegra Coach."
 }

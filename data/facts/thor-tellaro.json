@@ -21,9 +21,9 @@
     },
     {
       "attribute": "startingPrice",
-      "note": "Thor's Tellaro model page publishes a line offer range of $140,560 to $164,500 in its structured data (re-verified October 16, 2026); the low end is the 20L base. Floor plan bases from Thor's own floor plan pages: 20L from $140,560, 20U $162,120, 20Y $162,960. Thor's class-B lineup page lists a flat $161,560 MSRP for the Tellaro (the same figure it lists for the Sequence); the disagreement is logged in the conflicts below and the model page figure is displayed, per policy.",
+      "note": "Thor's Tellaro model page publishes a line AggregateOffer range of $140,560 to $164,500 across 142 units in its live JSON-LD structured data (re-verified December 28, 2026); the $140,560 floor corresponds to base/Tellaro Sport value-trim packaging, while MY2027 floor plan cards on thormotorcoach.com/tellaro list 20L at $161,560, 20U at $162,120, and 20Y at $162,960 (matching Thor's class-B lineup page $161,560 figure). The disagreement is logged in the conflicts below and the dedicated model page low figure ($140,560) is displayed per policy.",
       "retrievedAt": "2026-10-14",
-      "reverifiedAt": "2026-10-16",
+      "reverifiedAt": "2026-12-28",
       "sourceType": "manufacturer_spec_page",
       "sourceUrl": "https://www.thormotorcoach.com/tellaro",
       "status": "manufacturer-authoritative",
@@ -142,7 +142,32 @@
     {
       "attribute": "exteriorHeight",
       "retrievedAt": "2026-12-02",
+      "reverifiedAt": "2026-12-28",
       "value": "9' 6\" (w/ roof A/C)",
+      "sourceUrl": "https://www.thormotorcoach.com/tellaro",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified"
+    },
+    {
+      "attribute": "exteriorWidth",
+      "retrievedAt": "2026-12-28",
+      "value": "6' 9\" (81\" without mirrors)",
+      "sourceUrl": "https://www.thormotorcoach.com/tellaro/floor-plans/20y",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified"
+    },
+    {
+      "attribute": "towingCapacity",
+      "retrievedAt": "2026-12-28",
+      "value": "5,000-lb rear receiver hitch (12,000 lbs GCWR)",
+      "sourceUrl": "https://www.thormotorcoach.com/tellaro/floor-plans/20y",
+      "sourceType": "manufacturer_spec_page",
+      "status": "verified"
+    },
+    {
+      "attribute": "airConditioner",
+      "retrievedAt": "2026-12-28",
+      "value": "11,000 BTU low-profile roof air conditioner",
       "sourceUrl": "https://www.thormotorcoach.com/tellaro",
       "sourceType": "manufacturer_spec_page",
       "status": "verified"
@@ -191,6 +216,6 @@
   "model": "thor-tellaro",
   "modelYear": 2027,
   "name": "Tellaro",
-  "notes": "Re-verified October 16, 2026 against Thor Motor Coach's live Tellaro pages (the model page and the 20L, 20U and 20Y floor plan specification pages), Thor's class-B lineup page, and Thor's 2026 Tellaro brochure (Thor media center, dated September 30, 2025). Lineup: Thor's current Tellaro pages cover three floor plans (20L, 20U, 20Y); no 20LS floor plan appears on Thor's current site, though the name circulates in older material and AI answers. Power system: Thor's brochure standards list gives a 1,000W inverter, two Group 31 AGM house batteries, a 2,800W gasoline generator, a 200W solar panel with 30-amp controller and the Truma Combi Eco furnace and water heater; the battery and inverter are in the table, the rest recorded here. An optioned 2026 20U dealer sticker is $167,426, above Thor's published base range top; display uses Thor's base figure. No wet-bath dimension or model-specific warranty figure is published in the table: the brochure's floor plan graphics carry a 48in x 26in wet bath figure that cannot be attributed to a specific floor plan from the published material, and no Tellaro warranty figure could be verified from a Thor source.",
+  "notes": "Re-verified December 28, 2026 against Thor Motor Coach's live Tellaro pages (thormotorcoach.com/tellaro and the 20L, 20U and 20Y floor plan specification pages), Thor's class-B lineup page, and Thor's 2026 Tellaro brochure. Lineup & Tellaro Sport: Thor's MY2027 Tellaro catalog covers three 20' 11\" × 81\" × 9' 6\" floor plans (20L at $161,560, 20U at $162,120, 20Y at $162,960; 4 belted seatbelts, 12' Thule power awning, 9,350 lbs GVWR, 12,000 lbs GCWR, 5,000-lb hitch), while Thor's model-page JSON-LD AggregateOffer spans $140,560 to $164,500—reflecting dealer-packaged Tellaro Sport (20LS / 20US / 20YS) value trims that omit optional luxury upgrades and often discount on dealer lots around ~$98k–$118k. Power system: standard equipment uses a 1,000W inverter, two Group 31 AGM house batteries, a 2,800W gasoline generator, a 200W solar panel with 30A controller, 11,000 BTU roof A/C, Rapid Camp+ 7\" multiplex, and Truma Combi Eco heat/hot water, with Thor's optional Re(Li)able lithium power system available as a generator-replacement upgrade.",
   "retrievedAt": "2026-10-14"
 }

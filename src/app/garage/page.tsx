@@ -19,7 +19,7 @@ const HERO_OG =
 const HERO_ALT =
   "Mercedes-Benz Sprinter 170 EXT Sportsmobile backed up to a 12-foot residential RV shop garage door";
 
-export const GARAGE_FAQS = [
+const GARAGE_FAQS = [
   {
     question: "How do I find my saved Van Garage again or open it on another device?",
     answer:

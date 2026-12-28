@@ -32,7 +32,7 @@ export const metadata: Metadata = buildPageMetadata({
   imageAlt: HERO_ALT,
 });
 
-export const CLASS_C_SHOWROOM_FAQS = [
+const CLASS_C_SHOWROOM_FAQS = [
   {
     question: "What is the difference between an AWD Class C and a 4x4 Super C motorhome?",
     answer:
@@ -41,7 +41,7 @@ export const CLASS_C_SHOWROOM_FAQS = [
   {
     question: "Are Entegra Coach motorhomes classified as Class Cs or Super Cs?",
     answer:
-      "Entegra Coach builds both. The Entegra Condor (22T on Ford Transit 350HD AWD and 23S on Mercedes Sprinter 3500 AWD) is a compact, zero-slide AWD Class C adventure crossover. The Entegra Accolade XT (29T on Ford F-550 4x4 and 32U/35L on Ford F-600 4x4) is a heavy-duty 4x4 Super C diesel motorhome.",
+      "Entegra Coach builds both. The Entegra Condor (22T on Ford Transit 350HD AWD and 23S / MY2027 23A on Mercedes Sprinter 3500 AWD) is a compact, zero-slide AWD Class C adventure crossover. The Entegra Accolade XT (MY2026 zero-slide 29T on Ford F-550 4x4 and multi-slide 32U/35L on Ford F-600 4x4) is a heavy-duty 4x4 Super C diesel motorhome.",
   },
   {
     question: "How do modern 4x4 Class C crossovers avoid cab-over water leaks?",

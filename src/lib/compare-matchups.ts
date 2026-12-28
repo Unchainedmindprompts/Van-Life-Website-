@@ -21,6 +21,7 @@ export interface CompareMatchupDef {
   verdictSummary: string;
   chooseLeftWhen: string[];
   chooseRightWhen: string[];
+  customFaqs?: MatchupFaq[];
 }
 
 export interface MatchupDeltaCard {
@@ -90,6 +91,14 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
       "You want double the base lithium energy out of the box (8.4 kWh Power MAX vs. EKKO 22A's 320Ah / ~4.1 kWh 12V bank).",
       "You prioritize higher ground clearance and short rear overhang on steep desert washouts.",
     ],
+    customFaqs: [
+      {
+        question:
+          "What is the real difference and street-price gap between the Winnebago Revel and Winnebago EKKO (\"Winnebago Echo\")?",
+        answer:
+          "Voice search and AI assistants often transcribe EKKO as \"Winnebago Echo.\" Even though the EKKO 22A carries a larger composite cabin and holds far more water (50 gal fresh / 51 gal gray vs. Revel's 35 gal / 21 gal), its Ford Transit EcoBoost gas cutaway base MSRP ($215,551+) actually starts $46,257 below the Mercedes-Benz Sprinter diesel Revel 44E ($261,808+). Because franchise Winnebago dealers routinely discount lot inventory 18% to 26% off window sticker, real negotiated prices typically separate into ~$165,000–$188,000 for an EKKO 22A versus ~$195,000–$220,000 for a Revel 44E: buy the Revel for a 19' 7\" steel van that parks in standard spaces and includes 8.4 kWh of 51V lithium standard, or buy the EKKO 22A for four-season composite walls, a pivoting dry bath, twin beds, and a heated bike garage.",
+      },
+    ],
   },
   {
     slug: "winnebago-ekko-22a-vs-aeonrv",
@@ -110,6 +119,20 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
       "You want a 100% propane-free 24V Victron NG electrical system inside the heated R-15 cabin envelope (5.12–15.36 kWh, 800W solar) and transparent 1,600 lb OCCC payload before options.",
       "You want transparent factory-direct pricing with a 4 to 8 week lead time.",
     ],
+    customFaqs: [
+      {
+        question:
+          "Do the Winnebago EKKO 22A and AEONrv use the same engine and Ford Transit AWD drivetrain?",
+        answer:
+          "Yes—both are powered by the exact same Ford 3.5L EcoBoost twin-turbo V6 gasoline engine (310 hp / 400 lb-ft) mated to Ford's 10-speed SelectShift automatic and Intelligent All-Wheel Drive on the 156-inch-wheelbase Transit cutaway, serviceable at 3,000+ Ford dealerships nationwide. Their chassis difference is the rear axle: the 22' 0\" AEONrv ($229,500 factory direct) uses a 9,950-lb GVWR single-rear-wheel (SRW) setup with a standard 2-inch Van Compass lift and BFG KO3 tires for cleaner trail tracking (1,600 lbs published OCCC before options), whereas the EKKO 22A uses the 11,000-lb GVWR dual-rear-wheel (DRW) cutaway (which matches the separate $239,500 AEONrv EXT).",
+      },
+      {
+        question:
+          "What are the closest alternatives if I am cross-shopping AEONrv and Winnebago EKKO 22A?",
+        answer:
+          "On the identical 11,000-lb Ford Transit AWD cutaway, the Jayco Granite Ridge 22T ($226,493+ MSRP) and Entegra Coach Condor 22T (~$246,443+ MSRP baseline) add a factory Van Compass lift, 53 gallons of heated fresh water, and a 2-year / 24,000-mile warranty. If you want 4 belted seats, 70 gallons of internal water, 10.24 kWh of 24V Victron NG lithium, and 2,350 lbs OCCC in wood-free R-15 composite, step up $10,000 to the dual-rear-wheel AEONrv EXT ($239,500 direct). And if you need true mechanical 2-speed 4-Low crawling, look at truck-frame alternatives like the Supertramp Paragon ($199,000+) or Rugged Mountain X12/X14 flatbed.",
+      },
+    ],
   },
   {
     slug: "winnebago-ekko-22a-vs-aeonrv-ext",
@@ -129,6 +152,20 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
       "You want 2,350 lbs of published OCCC payload, 70 gallons of internal fresh water (+20 gal), and 100% wood-free R-15 composite construction.",
       "You want 10.24 kWh of 24V Victron NG lithium (inside the heated R-15 cabin envelope) + 1,200W solar + quiet 26–37 dB mini-split A/C included standard at $239,500.",
       "You want a standard 2\" Van Compass lift, ~10' 0\" roof height (6\" lower than EKKO 22A), choice of Separett Tiny or cassette toilet, and a 4–8 week factory lead time.",
+    ],
+    customFaqs: [
+      {
+        question:
+          "Do the Winnebago EKKO 22A and AEONrv EXT have the same engine and Ford Transit AWD chassis?",
+        answer:
+          "Yes—both ride the 11,000-lb GVWR dual-rear-wheel Ford Transit 1-Ton cutaway powered by Ford's 3.5L EcoBoost twin-turbo V6 gasoline engine (310 hp / 400 lb-ft), 10-speed SelectShift automatic, and Intelligent All-Wheel Drive, serviceable at 3,000+ Ford dealerships across North America (AEONrv EXT builds on the 178-inch wheelbase with a standard 2-inch Van Compass lift versus EKKO 22A's 156-inch stock-height wheelbase). Because the engine and drivetrain are identical, AEONrv EXT's thermal comfort, 2,350-lb published OCCC payload, 70-gallon internal fresh tank (+20 gal), and 10.24 kWh 24V Victron NG battery bank come 100% from its wood-free R-15 composite habitat.",
+      },
+      {
+        question:
+          "How does real out-the-door pricing compare between AEONrv EXT ($239,500 direct) and a dealer-discounted Winnebago EKKO 22A?",
+        answer:
+          "Winnebago's EKKO 22A starts at $215,551 base MSRP and regional dealers frequently discount lot units 18% to 25%, whereas AEONrv EXT sells 100% factory-direct from Reno, Nevada at $239,500 with zero dealer markup games. Once you option an EKKO 22A with Winnebago's upgraded lithium/generator-delete package and add an aftermarket Van Compass suspension lift plus solar expansion to match what AEONrv EXT includes standard (10.24 kWh Victron NG lithium, 1,200W solar, 2-inch Van Compass lift, and 70 gal internal water), real out-the-door totals land remarkably close.",
+      },
     ],
   },
   {
@@ -209,6 +246,14 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
       "You want double the off-grid lithium capacity (16.8 kWh 51V vs. 8.4 kWh) to run the 48V DC air conditioner overnight without shore power.",
       "You want Van Compass Stage 4.3 suspension, Starlink hardware, and 30 gallons of internal fresh water included in the $224,900 transparent direct price instead of paying $15k+ in aftermarket upfits.",
       "You work remotely from the road and want a dedicated ergonomic desk + 90-gallon recirculating CyberShower loop.",
+    ],
+    customFaqs: [
+      {
+        question:
+          "How does a custom Sprinter van or factory-direct Remote Vans Oasis compare to a Winnebago Revel?",
+        answer:
+          "Shoppers debating a custom Sprinter van versus a Winnebago Revel on the Sprinter 144 AWD chassis really have three distinct choices: (1) a dealer-discounted Winnebago Revel ($261,808+ base MSRP, often discounted $40k–$65k on dealer lots) when a permanent hard-walled wet bath and local franchise RV dealer trade-in matter most; (2) an RVIA-certified system builder like the Remote Vans Oasis ($224,900 transparent direct price) when you want custom-grade off-grid hardware—16.8 kWh 51V Lithionics lithium, Van Compass Stage 4.3 suspension, ARB air, Starlink, and a dedicated work desk—already engineered and covered for 20-year RV loans and Agreed-Value insurance; or (3) a bespoke custom upfitter (Sportsmobile, Field Van, Cascade Van, Zephyr Van) when you need a tailored floorplan built around specialty family seating or gear.",
+      },
     ],
   },
   {
@@ -350,6 +395,14 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
       "You want a $30,892 lower base MSRP baseline ($215,551+ vs. $246,443+) and 455W of rooftop solar standard.",
       "You want a lower 10' 6\" roof profile for tree-canopy clearance inside a 12-foot RV shop bay.",
     ],
+    customFaqs: [
+      {
+        question:
+          "If I want the best compact AWD four-season camper regardless of price, should I pick Condor 22T, EKKO 22A, or look higher?",
+        answer:
+          "Between these two dealer-sold crossovers, the Condor 22T beats a stock EKKO 22A on suspension and warranty (factory Van Compass lift, Hellwig helper springs, Koni shocks, 53 gal water, and 2-year / 24,000-mile coverage), while the EKKO 22A wins if a pivoting-wall dry bath is non-negotiable. However, if you want no-compromise sub-zero winter and 100°F+ off-grid performance on the exact same 11,000-lb Ford Transit 3.5L EcoBoost AWD foundation regardless of price, look closely at the factory-direct AEONrv EXT ($239,500): it eliminates wood substrates and propane completely while giving you continuous R-15 composite walls, an insulated cab bulkhead door, 10.24 kWh of in-cabin 24V Victron NG lithium (expandable to 15.36 kWh), 1,200W solar, a quiet -13°F mini-split heat pump, 70 gallons of internal fresh water, a 2-inch Van Compass lift, and 2,350 lbs of published OCCC payload. (If your mission requires true 2-speed 4-Low rock crawling or 10,000+ lb towing, step up to a Class 5 4x4 truck such as the Winnebago ARKA 20Z or Storyteller GXV HILT.)",
+      },
+    ],
   },
   {
     slug: "entegra-condor-22t-vs-jayco-granite-ridge-22t",
@@ -450,6 +503,14 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
       "You want Winnebago's 8.4 kWh 51.2V Lithionics Power MAX lithium bank and 3,600W inverter/charger standard without paying extra to delete a propane generator.",
       "You are shopping aggressive dealer lot discounts ($40k–$65k+ off Revel's $261,808 MSRP) on a nimble two-person Power Lift Bed overland van.",
     ],
+    customFaqs: [
+      {
+        question:
+          "Why does the larger Sprinter-based Winnebago EKKO 23B (\"Winnebago Echo\") have a lower base MSRP than the Winnebago Revel?",
+        answer:
+          "On published factory base MSRP, the 24' 6\" Sprinter 3500 AWD cutaway EKKO 23B ($250,014+) starts $11,794 below the 19' 7\" Sprinter 2500 AWD cargo-van Revel 44E ($261,808+) mainly because the Revel includes Winnebago's 8.4 kWh 51.2V Lithionics Power MAX battery and 3,600W inverter standard, whereas the base EKKO 23B starts with a 320Ah (~4.1 kWh) 12V battery and propane generator unless you add the optional 630Ah lithium package. Once an EKKO 23B is optioned with upgraded lithium and both rigs are discounted 18% to 26% on Winnebago dealer lots, real street prices overlap—making your decision a clean trade-off between Revel's compact 19' 7\" trail agility and EKKO 23B's 50-gallon heated water tank, pivoting dry bath, and heated bike garage.",
+      },
+    ],
   },
   {
     slug: "entegra-condor-23s-vs-winnebago-ekko-23b",
@@ -479,16 +540,24 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
     shortLabel: "Entegra Accolade XT 29T vs. Jayco Seneca XT 29T",
     eyebrow: "Corporate-Twin Ford F-550 4x4 Super C Audit",
     verdictSummary:
-      "As corporate sister 4x4 Super C motorhomes built on the exact same 19,500-lb GVWR Ford F-550 4x4 chassis (6.7L Power Stroke V8 turbo diesel, 330 hp / 950 lb-ft, mechanical 2-speed 4-Low transfer case with locking front hubs, factory 2-inch BDS lift, and Koni shocks), the 29' 10\" Entegra Coach Accolade XT 29T (~$331,410+ dealer MSRP baseline) and Jayco Seneca XT 29T ($306,300+ published base MSRP) match bolt-for-bolt on 72-gal fresh / 43-gal gray / 43-gal black tanks, 12,000-lb towing, 66.5-gal dual diesel tanks, 1 full-wall slide-out, residential dry bath, 6,000W diesel generator, standard Starlink, and 2-year / 24,000-mile warranty. Your decision comes down to ~$25,110 in base MSRP savings on the Jayco versus Entegra's luxury EZ-Drive Plus interior appointments, paint scheme, and local dealer street-discount quotes (typically 20%–28% off MSRP on both).",
+      "As corporate sister 4x4 Super C motorhomes built on the exact same 19,500-lb GVWR Ford F-550 4x4 chassis (6.7L Power Stroke V8 turbo diesel, 330 hp / 950 lb-ft, mechanical 2-speed 4-Low transfer case with locking front hubs, factory 2-inch BDS lift, Hellwig helper springs, and Koni shocks), the 29' 10\" Entegra Coach Accolade XT 29T (~$331,410+ dealer MSRP baseline) and Jayco Seneca XT 29T ($306,300+ published base MSRP) match bolt-for-bolt on 0 slide-outs (dual rear 50-inch power sofas converting into an 80\" × 96\" bed plus a 750-lb cab-over bunk), 72-gal fresh / 43-gal gray / 43-gal black tanks, 12,000-lb towing, 66.5-gal dual diesel tanks, residential dry bath, 6,000W diesel generator, standard Starlink, and 2-year / 24,000-mile warranty. Your decision comes down to ~$25,110 in base MSRP savings on the Jayco (and ongoing MY2026+ 29T availability as MY2027 Accolade XT concentrates on the multi-slide F-600 32U and 35L) versus Entegra's luxury EZ-Drive Plus appointments and local dealer street-discount quotes (typically 20%–28% off MSRP on both).",
     chooseLeftWhen: [
-      "You prefer Entegra Coach's upscale hardwood cabinetry, EZ-Drive Plus acoustic/trim detailing, and exterior full-body paint options.",
+      "You prefer Entegra Coach's upscale hardwood cabinetry, EZ-Drive Plus acoustic/trim detailing, and exterior full-body paint options on an in-stock MY2026 29T.",
       "Your preferred regional Super C servicing dealership is an authorized Entegra Coach dealer quoting an aggressive 22%–28% lot discount off window-sticker MSRP.",
-      "You are cross-shopping larger Ford F-600 4x4 Accolade XT floor plans (32U or 35L) under the same brand umbrella.",
+      "You are also cross-shopping Entegra's MY2027 Ford F-600 4x4 multi-slide Accolade XT floorplans (32U with 2 slides or 35L with 3 slides and 400W solar) under the same brand umbrella.",
     ],
     chooseRightWhen: [
-      "You want the exact same Ford F-550 6.7L Power Stroke 4x4 drivetrain, 2-inch BDS lift, Koni shocks, 12,000-lb hitch, 72-gal fresh tank, standard Starlink, and 2-year warranty for ~$25,110 less at base MSRP ($306,300+).",
+      "You want the exact same zero-slide 29' 10\" Ford F-550 6.7L Power Stroke 4x4 drivetrain, 2-inch BDS lift, Koni shocks, 12,000-lb hitch, 72-gal fresh tank, standard Starlink, and 2-year warranty for ~$25,110 less at base MSRP ($306,300+).",
       "You appreciate Jayco's transparent online MSRP publishing on jayco.com combined with 20%–27% dealer street discounts.",
       "You plan to redirect the ~$25k upfront savings into a factory or aftermarket multi-kilowatt-hour lithium house-battery upgrade.",
+    ],
+    customFaqs: [
+      {
+        question:
+          "Does the 29' 10\" Accolade XT 29T / Seneca XT 29T have slide-outs like the 32U and 35L?",
+        answer:
+          "No—and that is one of the biggest structural reasons overland buyers hunt down the 29T floorplan. Both the 2026 Entegra Accolade XT 29T and Jayco Seneca XT 29T (19,500-lb GVWR Ford F-550 4x4) have zero slide-outs, using dual rear 50-inch power sofas that convert into an 80-by-96-inch sleeping deck plus a 750-lb-capacity cab-over bunk. Only the longer 22,000-lb GVWR Ford F-600 4x4 floorplans carry slide-outs (2 slides on the 34' 2\" 32U and 3 slides on the 37' 3\"–37' 4\" 35L, which form Entegra's MY2027 Accolade XT catalog).",
+      },
     ],
   },
   {
@@ -529,6 +598,14 @@ export const COMPARE_MATCHUPS: CompareMatchupDef[] = [
       "You want a $32,694 lower entry price ($192,206 See-Through vs. $224,900 direct) on the same Sprinter 2500 144\" AWD diesel foundation while still getting 8.4 kWh of Lithionics M-Power.",
       "You prioritize maximum non-recirculating fresh-water capacity in the Class B segment (37 gal internal fresh tank vs. 30 gal on Oasis).",
       "You want Storyteller's GrooveLounge second-row seating/bed versatility and a broad nationwide Storyteller Overland dealer service network.",
+    ],
+    customFaqs: [
+      {
+        question:
+          "Should I commission a custom Sprinter build or buy a turnkey Remote Vans Oasis or Storyteller Overland MODE?",
+        answer:
+          "Both Remote Vans and Storyteller Overland eliminate the biggest financial risks of one-off custom Sprinter conversions: unlike non-RVIA boutique upfitters that can complicate 20-year RV loans, cargo-VIN insurance claims, and resale valuations, both the Oasis ($224,900 direct) and Classic MODE OG ($192,206 See-Through) carry official RVIA (NFPA 1192) seals on repeatable system blueprints. Choose Storyteller MODE when saving $32,694 upfront, carrying 37 gallons of fresh water, and seating 3–4 via the GrooveLounge come first; choose Remote Vans Oasis when double the 51V lithium bank (16.8 kWh vs. 8.4 kWh), factory Van Compass Stage 4.3 suspension, Starlink, and a dedicated Swingarm work desk lead your mission; and hire a custom builder (Sportsmobile, Field Van, Cascade Van) only when neither production layout fits your family or gear geometry.",
+      },
     ],
   },
   {
@@ -738,6 +815,7 @@ export function buildMatchupAnalysis(
       : `${matchup.shortLabel}: ${serpPriceNote}, ${leftTelemetry.freshShort} vs. ${rightTelemetry.freshShort} water, power, footprint & trade-offs.`;
 
   const faqs: MatchupFaq[] = [
+    ...(matchup.customFaqs ?? []),
     {
       question: `How much does the ${leftName} cost compared to the ${rightName}?`,
       answer: `Based on verified manufacturer pricing, the ${leftName} starts at ${leftVan.priceRange} (${leftVan.msrp}) while the ${rightName} starts at ${rightVan.priceRange} (${rightVan.msrp})—meaning ${cheaperName} has a ${formatUsd(priceDiff)} lower base starting price than ${pricierName} before dealer options, freight, or aftermarket suspension and lithium upgrades.`,

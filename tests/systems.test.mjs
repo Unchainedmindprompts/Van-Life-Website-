@@ -357,7 +357,7 @@ test("/systems/van-suspension renders 200 Markdown mirror and prerendered HTML p
 
 test("Payload & Wet-Weight Calculator verifies 37 models, 8.34 lbs/gal water math, published OCCC, and safe vs overweight plans", (t) => {
   assert.equal(PAYLOAD_PROFILES.length, 37);
-  assert.equal(PAYLOAD_FAQS.length, 6);
+  assert.equal(PAYLOAD_FAQS.length, 7);
   assert.ok(PAYLOAD_CITATIONS.length >= 5);
 
   const aeon = PAYLOAD_PROFILES.find((p) => p.id === "aeonrv");

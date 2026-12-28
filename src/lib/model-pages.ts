@@ -279,20 +279,30 @@ export const modelPages: ModelPageContent[] = [
   },
   {
     slug: "thor-tellaro",
-    tagline: "2027 · Ram ProMaster value van · 20L, 20U and 20Y floor plans",
+    tagline: "2027 · Ram ProMaster 3500 value Class B · 20L, 20U, 20Y & Tellaro Sport trims",
     intro:
-      "The Thor Tellaro is the lowest-priced factory Class B in our comparison pool: a Ram ProMaster camper built by Thor Motor Coach in three floor plans, with an enclosed wet bath in every one. Thor prices the line from $140,560 on its own Tellaro page, for the 20L. Fresh water runs 22, 27 or 35 gallons depending on floor plan, the manufacturer's figures; the toilet is a cassette on the 20U and a gravity flush into a black tank on the 20L and 20Y; and every floor plan sleeps two, with Thor's optional Sky Bunk pop-top on the 20L and 20U raising that to four. It is the sister line to Thor's Sequence: same chassis, same floor plans, same toilet split, a lower starting price.",
+      "The Thor Tellaro is the lowest-priced factory Class B in our comparison pool: a 20-foot 11-inch × 81-inch Ram ProMaster 3500 XT camper (9,350 lbs GVWR, 5,000-lb hitch / 12,000 lbs GCWR, 4 belted seats) built by Thor Motor Coach in three floor plans—20L, 20U, and 20Y—with an enclosed wet bath in every one. Thor's Tellaro model-page structured data spans $140,560 to $164,500 (anchored at $140,560 by base and dealer-packaged Tellaro Sport value trims, while MY2027 floor plan cards list 20L at $161,560, 20U at $162,120, and 20Y at $162,960). Fresh water runs 22, 27, or 35 gallons depending on floor plan; the toilet is a 4.75-gallon cassette on the 20U and a gravity flush into a 13.5–14 gallon black tank on the 20L and 20Y; and every floor plan sleeps two, with Thor's optional Sky Bunk pop-top on the 20L and 20U raising sleeping capacity to four.",
     whoFor: [
-      "The Tellaro is the factory answer for buyers who want a real enclosed bathroom and a real bed at the lowest published price in the segment. It drives like the cargo van it is based on, parks in a normal space, runs on gasoline, and comes with the campground kit fitted: power awning, Thule roof rack, a generator, solar on the roof and a Truma system for heat and hot water. If your travel is weekends, state parks and long paved trips for two, and the budget leads the decision, this is where the value end of the segment starts.",
-      "The compromises are the price of the price. There is no all-wheel drive at any price and no factory winter package: Thor fits heat pads to the holding tanks but publishes no insulation rating, so we rate it extended season. Only the 20U gets a cassette toilet; the 20L and 20Y use black tanks. The base interior is simpler than the Winnebago competition's, and buyers who need four berths as standard should look at the Winnebago Solis, which sleeps four in every floor plan, before falling for the lower sticker.",
+      "The Tellaro is the factory answer for buyers who want a real enclosed bathroom and a real bed at the lowest published price in the segment. It drives like the cargo van it is based on, parks in a normal space, runs on gasoline, and comes with the campground kit fitted: 12-foot Thule power awning, 11,000 BTU low-profile roof A/C, Rapid Camp+ 7-inch multiplex touchscreen, a 2,800W gas generator (or optional Re(Li)able lithium pack), 200W solar on the roof, and a Truma Combi Eco system for heat and hot water. If your travel is weekends, state parks, and long paved trips for two, and the budget leads the decision, this is where the value end of the segment starts.",
+      "The compromises are the price of the price. There is no all-wheel drive at any price and no factory winter package: Thor fits heat pads to the holding tanks but publishes no insulation rating, so we rate it extended season. Only the 20U gets a cassette toilet; the 20L and 20Y use black tanks. The base interior (especially on cost-reduced Tellaro Sport dealer trims) is simpler than the Winnebago competition's, and buyers who need four berths as standard should look at the Winnebago Solis, which sleeps four in every floor plan, before falling for the lower sticker.",
     ],
     priceStory:
-      "Thor publishes Tellaro pricing in the structured data on its own model page: the line runs from $140,560 for the 20L to $164,500 at the top of the published range, with the 20U at $162,120 and the 20Y at $162,960 on Thor's floor plan pages. One wrinkle, documented in our [fact ledger](/about): Thor's class-B lineup page lists a flat $161,560 MSRP for the Tellaro, the same figure it lists for the Sequence. Where the manufacturer's pages disagree, this site displays the dedicated model page figure, $140,560. Optioned dealer stickers run higher; a 2026 20U has been stickered at $167,426. Against its sister line, the [Thor Sequence](/models/thor-sequence), which shares the Tellaro's chassis, floor plans and toilet split and starts at $151,060, the Tellaro undercuts it by about $10,500 in base form, and Thor's Tellaro brochure lists a Sky Bunk option on the 20U that Thor advertises only on the Sequence 20L. Against the [Winnebago Solis](/models/winnebago-solis) at $156,254, the Tellaro starts about $15,700 lower and gives up the Solis's four-berth layout and standard pop-top to do it.",
+      "Thor publishes Tellaro pricing in the structured data on its own model page: the AggregateOffer across 142 units runs from $140,560 to $164,500, while Thor's MY2027 floor plan cards list the 20L at $161,560, the 20U at $162,120, and the 20Y at $162,960 (matching Thor's class-B lineup page $161,560 figure). Where the manufacturer's pages disagree, this site displays the dedicated model page low figure, $140,560, and logs the disagreement openly in our [fact ledger](/about)—with dealer-packaged Tellaro Sport (20LS / 20US / 20YS) value trims frequently clearing on dealer lots around ~$98,000 to $118,000, while optioned Re(Li)able lithium or Sky Bunk builds sticker higher (such as $167,426 on an optioned 20U). Against its sister line, the [Thor Sequence](/models/thor-sequence) ($151,060+), the Tellaro undercuts it by $10,500 at published base floor, and against the [Winnebago Solis](/models/winnebago-solis) ($156,254+), it starts $15,694 lower while giving up the Solis's standard four-berth pop-top.",
     faqs: [
       {
         question: "How much does the Thor Tellaro cost?",
         answer:
-          "Thor publishes the Tellaro line from $140,560 (the 20L) in the structured data on its own model page, re-verified on October 16, 2026, in a published range running to $164,500; the 20U is $162,120 and the 20Y is $162,960 on Thor's floor plan pages. Thor's class-B lineup page lists a flat $161,560 for the line; that disagreement is logged in our fact ledger, and this site displays the model page figure. Optioned dealer stickers run higher.",
+          "Thor publishes the Tellaro line from $140,560 to $164,500 in the structured data on its own model page (re-verified December 28, 2026), while MY2027 floor plan cards list the 20L at $161,560, the 20U at $162,120, and the 20Y at $162,960. Because Thor dealerships routinely discount 22% to 30% off MSRP, actual lot transaction prices on standard and Tellaro Sport trims commonly land between ~$98,000 and $128,000 depending on lithium and Sky Bunk options.",
+      },
+      {
+        question: "What is the Thor Tellaro Sport (20LS, 20US, 20YS), and how does it differ from a standard Tellaro?",
+        answer:
+          "Shoppers frequently see dealer listings for a \"Thor Tellaro Sport\" (20LS, 20US, or 20YS) even though Thor's main website only displays the standard 20L, 20U, and 20Y floorplans. Tellaro Sport is Thor's dealer-packaged value trim built on the exact same 20' 11\" Ram ProMaster 3500 XT chassis (9,350 lbs GVWR, 276 hp 3.6L Pentastar V6, identical tank capacities, and 5,000-lb hitch) that hits the $140,560 MSRP floor—and ~$98k–$118k dealer clearance pricing—by pairing simplified flat-panel cabinetry and pressed countertops with the base dual-AGM + 2.8 kW gas generator setup instead of Thor's optional Re(Li)able lithium or Sky Bunk packages.",
+      },
+      {
+        question: "Can you get a lithium battery system instead of the gas generator on the Thor Tellaro?",
+        answer:
+          "Yes. While standard Tellaro and Tellaro Sport units ship with two Group 31 AGM house batteries, a 1,000W inverter, 200W rooftop solar, and an under-mounted 2,800W Onan gasoline generator, Thor offers its optional Re(Li)able lithium power system on factory orders and select dealer stock to run the 11,000 BTU roof air conditioner and outlets silently without generator noise or maintenance.",
       },
       {
         question: "How much fresh water does the Thor Tellaro hold?",
@@ -322,7 +332,7 @@ export const modelPages: ModelPageContent[] = [
       "promaster-vs-sprinter-vs-transit-class-b",
     ],
     ledger: FACT_LEDGERS_BY_SLUG["thor-tellaro"],
-    verifiedDate: "2026-10-16",
+    verifiedDate: "2026-12-28",
   },
   {
     slug: "remote-vans-t45",
@@ -1393,30 +1403,30 @@ export const modelPages: ModelPageContent[] = [
   },
   {
     slug: "entegra-condor-22t",
-    tagline: "2026 · Ford Transit 350HD AWD Class C · Factory Van Compass lift, 53 gal water & 2-yr warranty",
+    tagline: "2026–2027 · Ford Transit 350HD AWD Class C · Factory Van Compass lift, 53 gal water & 2-yr warranty",
     intro:
-      "The Entegra Coach Condor 22T is Entegra's luxury answer to the Winnebago EKKO 22A: a zero-slide, 23-foot 5-inch compact AWD Class C built on the Ford Transit 350HD dual-rear-wheel cutaway (3.5L EcoBoost V6, 310 hp / 400 lb-ft, 11,000 lbs GVWR). Unlike the stock-height EKKO, the Condor 22T ships standard from the factory with a Van Compass suspension lift, Koni shocks, JRide stabilizer hardware, all-terrain tires, 53 gallons of heated fresh water, 3.9 kWh of heated lithium, and Entegra's 2-year / 24,000-mile limited coach warranty.",
+      "The Entegra Coach Condor 22T is Entegra's luxury answer to the Winnebago EKKO 22A: a zero-slide, 23-foot 5-inch compact AWD Class C built on the Ford Transit 350HD dual-rear-wheel cutaway (3.5L EcoBoost V6, 310 hp / 400 lb-ft, 11,000 lbs GVWR). Unlike the stock-height EKKO, the Condor 22T ships standard from the factory with a Van Compass suspension lift, Hellwig helper springs, Koni shocks, JRide stabilizer hardware, all-terrain tires, 53 gallons of heated fresh water, a 28\" × 81\" × 43\" heated rear gear garage, 3.9 kWh of Lithionics heated lithium, and Entegra's 2-year / 24,000-mile limited coach warranty.",
     whoFor: [
       "The Condor 22T targets couples and small families who love the compact Ford Transit AWD adventure-crossover formula—twin-to-king beds over a heated pass-through bike and ski garage, seamless fiberglass cap with zero cab-over bunk leak seams, and domestic Ford dealership serviceability—but want factory-installed Van Compass suspension hardware and double Winnebago's 1-year basic warranty.",
       "Weigh three real trade-offs before signing: first, the factory lift and roof equipment push exterior height to 11 feet 1 inch (7 inches taller than an EKKO 22A, strictly requiring a 12-foot RV shop door). Second, Entegra uses an all-in-one wet bath with a Showermiser and 4.75-gallon swiveling cassette toilet rather than Winnebago's pivoting dry-wall partition. Third, carrying 53 gallons of fresh water (442 lbs) on an 11,000-lb GVWR Transit cutaway demands disciplined gear loading.",
     ],
     priceStory:
-      "Entegra Coach does not publish MSRPs on entegracoach.com; 2026 dealer window stickers for the Condor 22T start around a verified $246,443 baseline before options such as the rooftop pop-top. Because Entegra prices on traditional RV dealer MSRP margins, actual lot transaction prices routinely negotiate 20% to 26% below sticker—putting real street prices right alongside its mechanical twin, the [Jayco Granite Ridge 22T](/models/jayco-granite-ridge-22t) ($226,493 base MSRP), and the [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551 base MSRP). Shoppers preferring Mercedes diesel torque can step up to its sibling [Entegra Condor 23S](/models/entegra-condor-23s).",
+      "Entegra Coach does not publish MSRPs on entegracoach.com; dealer window stickers for the Condor 22T start around a verified $246,443 baseline before options such as the rooftop pop-top. Because Entegra prices on traditional RV dealer MSRP margins, actual lot transaction prices routinely negotiate 20% to 26% below sticker—putting real street prices right alongside its mechanical twin, the [Jayco Granite Ridge 22T](/models/jayco-granite-ridge-22t) ($226,493 base MSRP), and the [Winnebago EKKO 22A](/models/winnebago-ekko-22a) ($215,551 base MSRP). Shoppers preferring Mercedes Sprinter 3500 AWD diesel torque can step up to its sibling [Entegra Condor 23S](/models/entegra-condor-23s) (or Entegra's new MY2027 60/40-rear-access Condor 23A floorplan).",
     faqs: [
       {
         question: "Is the Entegra Condor 22T a Class C or a Super C?",
         answer:
-          "The Entegra Condor 22T is a compact All-Wheel Drive (AWD) Class C adventure crossover built on the 11,000-lb GVWR Ford Transit 350HD van cutaway chassis—not a Super C. Entegra's heavy-duty Super C is the Accolade XT, which rides on a 19,500-lb GVWR Ford F-550 or F-600 4x4 commercial diesel truck chassis with a 2-speed low-range transfer case.",
+          "The Entegra Condor 22T is a compact All-Wheel Drive (AWD) Class C adventure crossover built on the 11,000-lb GVWR Ford Transit 350HD van cutaway chassis—not a Super C. Entegra's heavy-duty Super C is the Accolade XT, which rides on a 19,500-lb GVWR Ford F-550 or 22,000-lb F-600 4x4 commercial diesel truck chassis with a 2-speed low-range transfer case.",
       },
       {
         question: "How does the Entegra Condor 22T differ from the Winnebago EKKO 22A?",
         answer:
-          "Both use the 156-inch-wheelbase Ford Transit 350HD AWD cutaway with zero slide-outs and twin rear beds over a heated gear garage. The Condor 22T adds a standard factory Van Compass suspension lift, Koni shocks, all-terrain tires, 53 gallons of fresh water (vs. 50 gal), a 1.5-inch narrower 85-inch body, and a 2-year / 24,000-mile warranty (vs. Winnebago's 1-year / 15,000-mile basic warranty), while the EKKO 22A sits 7 inches lower (10 ft 6 in vs. 11 ft 1 in) and offers a pivoting dry-wall bathroom partition.",
+          "Both use the 156-inch-wheelbase Ford Transit 350HD AWD cutaway with zero slide-outs and twin rear beds over a heated gear garage. The Condor 22T adds a standard factory Van Compass suspension lift, Hellwig helper springs, Koni shocks, all-terrain tires, 53 gallons of fresh water (vs. 50 gal), a 1.5-inch narrower 85-inch body, and a 2-year / 24,000-mile warranty (vs. Winnebago's 1-year / 15,000-mile basic warranty), while the EKKO 22A sits 7 inches lower (10 ft 6 in vs. 11 ft 1 in) and offers a pivoting dry-wall bathroom partition.",
       },
       {
         question: "How does the Entegra Condor 22T compare to the Jayco Granite Ridge 22T?",
         answer:
-          "Jayco and Entegra Coach are sister divisions that share the same 23-foot 5-inch chassis, Van Compass lift, 53-gallon fresh / 51-gallon gray tank split, 3.9 kWh lithium bank, and 2-year / 24,000-mile warranty. Entegra positions the Condor 22T as the luxury-trimmed sibling with upgraded exterior graphics, upscale cabinetry finishes, and EZ-Drive sound/ride detailing at a roughly $20,000 higher base MSRP.",
+          "Jayco and Entegra Coach are sister divisions that share the same 23-foot 5-inch chassis, Van Compass lift, 53-gallon fresh / 51-gallon gray tank split, 3.9 kWh Lithionics lithium bank, and 2-year / 24,000-mile warranty. Entegra positions the Condor 22T as the luxury-trimmed sibling with upgraded exterior graphics, upscale cabinetry finishes, and EZ-Drive sound/ride detailing at a roughly $20,000 higher base MSRP.",
       },
       {
         question: "Will the Entegra Condor 22T fit in a 10-foot garage door?",
@@ -1426,7 +1436,7 @@ export const modelPages: ModelPageContent[] = [
       {
         question: "What battery, solar, and bathroom setup come standard on the Condor 22T?",
         answer:
-          "The Condor 22T includes a 3.9 kWh (310Ah 12V) heated lithium battery bank, a 2,000W pure sine wave inverter, 360W of rooftop solar with a dual controller and portable solar port, Firefly Multiplex controls, Starlink prep, and an enclosed wet bath with an Aqua View Showermiser and 4.75-gallon swiveling cassette toilet.",
+          "The Condor 22T includes a 3.9 kWh (310Ah 12V) Lithionics heated lithium battery bank, a 2,000W pure sine wave inverter, 360W (MY2026) to 400W (MY2027) of rooftop solar with a dual controller and portable solar port, Firefly Multiplex controls, Starlink prep, and an enclosed wet bath with an Aqua View Showermiser and 4.75-gallon swiveling cassette toilet.",
       },
     ],
     relatedSlugs: [
@@ -1437,7 +1447,7 @@ export const modelPages: ModelPageContent[] = [
       "off-grid-power-systems-class-b",
     ],
     ledger: FACT_LEDGERS_BY_SLUG["entegra-condor-22t"],
-    verifiedDate: "2026-12-12",
+    verifiedDate: "2026-12-28",
   },
   {
     slug: "entegra-condor-23s",
@@ -1537,20 +1547,25 @@ export const modelPages: ModelPageContent[] = [
   },
   {
     slug: "entegra-accolade-xt-29t",
-    tagline: "2026 · Ford F-550 4x4 Super C · 6.7L Power Stroke (950 lb-ft), 4WD Low-Range & 12,000-lb Hitch",
+    tagline: "2026 · Zero-Slide Ford F-550 4x4 Super C · 6.7L Power Stroke (950 lb-ft), 4WD Low-Range & 12,000-lb Hitch",
     intro:
-      "The Entegra Coach Accolade XT 29T is Entegra's shortest heavy-duty 4x4 Super C diesel motorhome: a 29-foot 10-inch coach built on the 19,500-lb GVWR Ford F-550 4x4 commercial truck chassis powered by the 6.7L Power Stroke V8 turbo diesel (330 hp / 950 lb-ft). Unlike van-based AWD crossovers, the Accolade XT gives you a true mechanical 2-speed 4WD transfer case (4-High and 4-Low), locking front hubs, a factory 2-inch BDS suspension lift with Koni shocks, a 12,000-lb towing hitch, 72 gallons of fresh water, a residential walk-in dry bath, standard factory Starlink, and Entegra's 2-year / 24,000-mile limited warranty.",
+      "The Entegra Coach Accolade XT 29T is Entegra's shortest, zero-slide heavy-duty 4x4 Super C diesel motorhome: a 29-foot 10-inch coach built on the 19,500-lb GVWR Ford F-550 4x4 commercial truck chassis powered by the 6.7L Power Stroke V8 turbo diesel (330 hp / 950 lb-ft). Unlike van-based AWD crossovers, the Accolade XT 29T gives you a true mechanical 2-speed 4WD transfer case (4-High and 4-Low), locking front hubs, a factory 2-inch BDS suspension lift with Hellwig helper springs and Koni shocks, zero slide-outs (dual rear 50-inch power sofas converting to an 80\" × 96\" bed plus a 750-lb cab-over bunk), a 12,000-lb towing hitch, 72 gallons of fresh water, a residential walk-in dry bath, standard factory Starlink, and Entegra's 2-year / 24,000-mile limited warranty.",
     whoFor: [
-      "The Accolade XT 29T is the natural step-up for buyers who start shopping Sprinter Class B vans or Transit AWD crossovers and hit a hard physics wall: they need to tow an enclosed trailer, Jeep Wrangler, or 24-foot boat (12,000-lb hitch / 31,500-lb GCWR), carry 4 to 6 people without exceeding GVWR, and enjoy a true walk-in dry shower and porcelain macerating toilet.",
-      "Be honest about physical scale and electrical architecture. At 12 feet 6 inches tall and 101 inches (8 feet 5 inches) wide, the Accolade XT will not clear a 12-foot RV shop door (it requires a 14-foot commercial bay) and is built for wide forest roads, desert washes, and snow passes rather than tight Jeep two-tracks. And because the standard electrical spec pairs dual 6V AGM house batteries with a 6,000W diesel generator, buyers wanting silent generator-free overnight A/C should budget for a lithium bank upgrade.",
+      "The Accolade XT 29T is the natural step-up for buyers who start shopping Sprinter Class B vans or Transit AWD crossovers and hit a hard physics wall: they need to tow an enclosed trailer, Jeep Wrangler, or 24-foot boat (12,000-lb hitch / 31,500-lb GCWR), carry 4 to 6 people without exceeding GVWR or dealing with slide-out seals, and enjoy a true walk-in dry shower and porcelain macerating toilet.",
+      "Be honest about physical scale, model-year availability, and electrical architecture. At 12 feet 6 inches tall and 101 inches (8 feet 5 inches) wide, the Accolade XT will not clear a 12-foot RV shop door (it requires a 14-foot commercial bay). Note also that for MY2027, Entegra moved its Accolade XT catalog exclusively to the 22,000-lb Ford F-600 4x4 multi-slide 32U (2 slides) and 35L (3 slides) floorplans with 400W solar—meaning zero-slide 29T shoppers either buy remaining MY2026 Entegra 29T inventory or cross-shop its identical zero-slide twin, the [Jayco Seneca XT 29T](/models/jayco-seneca-xt-29t). And because base units pair dual 6V AGM batteries with a 6,000W diesel generator, budget for a lithium upgrade if you want silent overnight A/C.",
     ],
     priceStory:
-      "Verified 2026 dealer MSRP baselines for the Entegra Accolade XT 29T start around $331,410 (larger F-600 4x4 32U and 35L floorplans sticker between $350,000 and $395,000+), with typical dealer street negotiations landing 22% to 28% below MSRP. Compare it directly against its corporate twin, the [Jayco Seneca XT 29T](/models/jayco-seneca-xt-29t) ($306,300+ base MSRP), the Ram 5500 Cummins-powered [Dynamax Isata 5 28SS 4x4](/models/dynamax-isata-5-28ss-4x4) ($284,518+ base MSRP), or the zero-slide expedition [Storyteller GXV HILT](/models/storyteller-gxv-hilt) ($505,222 See-Through).",
+      "Verified MY2026 dealer MSRP baselines for the zero-slide Entegra Accolade XT 29T start around $331,410 (while MY2027 F-600 4x4 multi-slide 32U and 35L floorplans sticker between $350,000 and $395,000+), with typical dealer street negotiations landing 22% to 28% below MSRP. Compare it directly against its corporate zero-slide twin, the [Jayco Seneca XT 29T](/models/jayco-seneca-xt-29t) ($306,300+ base MSRP), the full-wall-slide Ram 5500 Cummins-powered [Dynamax Isata 5 28SS 4x4](/models/dynamax-isata-5-28ss-4x4) ($284,518+ base MSRP), or the zero-slide expedition [Storyteller GXV HILT](/models/storyteller-gxv-hilt) ($505,222 See-Through).",
     faqs: [
+      {
+        question: "Does the Entegra Accolade XT 29T have slide-outs, and is it still offered for 2027?",
+        answer:
+          "No slide-outs—the 29' 10\" Accolade XT 29T (19,500-lb GVWR Ford F-550 4x4) is a zero-slide Super C floorplan using dual rear 50-inch power sofas that convert into an 80-by-96-inch bed alongside a 750-lb-capacity cab-over bunk. For MY2027, Entegra focused its Accolade XT catalog on the longer 22,000-lb GVWR Ford F-600 4x4 multi-slide 32U (34' 2\", 2 slides) and 35L (37' 3\", 3 slides) with 400W solar, while remaining MY2026 Accolade XT 29T units and corporate twin Jayco's Seneca XT 29T continue serving zero-slide F-550 buyers.",
+      },
       {
         question: "Is the Entegra Accolade XT classified as a Super C?",
         answer:
-          "Yes. Because the Accolade XT is built on a medium-duty Ford F-550 or F-600 4x4 commercial diesel truck cab and frame (19,500+ lbs GVWR, 6.7L Power Stroke V8 with 950 lb-ft of torque, and 31,500+ lbs GCWR) rather than a light-duty Sprinter or Transit van cutaway, it is a true 4x4 Super C motorhome.",
+          "Yes. Because the Accolade XT is built on a medium-duty Ford F-550 or F-600 4x4 commercial diesel truck cab and frame (19,500–22,000 lbs GVWR, 6.7L Power Stroke V8 with 950 lb-ft of torque, and 31,500–34,000 lbs GCWR) rather than a light-duty Sprinter or Transit van cutaway, it is a true 4x4 Super C motorhome.",
       },
       {
         question: "Does the Entegra Accolade XT 29T have true 4x4 with low-range gearing?",
@@ -1581,29 +1596,29 @@ export const modelPages: ModelPageContent[] = [
       "class-b-van-bathrooms-wet-bath-dry-bath",
     ],
     ledger: FACT_LEDGERS_BY_SLUG["entegra-accolade-xt-29t"],
-    verifiedDate: "2026-12-12",
+    verifiedDate: "2026-12-28",
   },
   {
     slug: "jayco-seneca-xt-29t",
-    tagline: "2026 · Ford F-550 4x4 Super C · 950 lb-ft Power Stroke, 12,000-lb Hitch & $306.3k Base MSRP",
+    tagline: "2026 · Zero-Slide Ford F-550 4x4 Super C · 950 lb-ft Power Stroke, 12,000-lb Hitch & $306.3k Base MSRP",
     intro:
-      "The Jayco Seneca XT 29T delivers the exact heavy-duty Ford F-550 4x4 commercial diesel foundation as the Entegra Accolade XT 29T—6.7L Power Stroke V8 (330 hp / 950 lb-ft), mechanical 2-speed 4WD low-range transfer case, 2-inch BDS suspension lift, Koni shocks, 19,500-lb GVWR, 12,000-lb towing hitch, 72-gallon fresh tank, standard Starlink, and 2-year / 24,000-mile warranty—at a roughly $25,000 lower published base MSRP of $306,300.",
+      "The Jayco Seneca XT 29T delivers the exact zero-slide heavy-duty Ford F-550 4x4 commercial diesel foundation as the Entegra Accolade XT 29T—6.7L Power Stroke V8 (330 hp / 950 lb-ft), mechanical 2-speed 4WD low-range transfer case, 2-inch BDS suspension lift, Hellwig helper springs, Koni shocks, 19,500-lb GVWR, 12,000-lb towing hitch, 72-gallon fresh tank, standard Starlink, and 2-year / 24,000-mile warranty—at a roughly $25,000 lower published base MSRP of $306,300.",
     whoFor: [
-      "For families, racers, snowmobilers, and anglers who need legitimate medium-duty truck towing and true 4WD low-range traction without paying $450,000+ for a boutique expedition rig, the sub-30-foot Seneca XT 29T is one of the highest-capability per-dollar Super Cs in North America.",
-      "Just like its Entegra twin, plan your storage and trail routes around its commercial footprint: 29 feet 10 inches long, 101 inches wide, and 12 feet 6 inches tall (14-foot shop door required), with a single full-wall slide-out and a 6,000W diesel generator electrical baseline that benefits from a lithium upgrade if you camp unplugged without generator hours.",
+      "For families, racers, snowmobilers, and anglers who need legitimate medium-duty truck towing and true 4WD low-range traction without slide-out seals or paying $450,000+ for a boutique expedition rig, the zero-slide sub-30-foot Seneca XT 29T is one of the highest-capability per-dollar Super Cs in North America.",
+      "Just like its Entegra twin, plan your storage and trail routes around its commercial footprint: 29 feet 10 inches long, 101 inches wide, and 12 feet 6 inches tall (14-foot shop door required), with zero slide-outs (dual rear 50-inch power sofas converting into an 80\" × 96\" bed plus a 750-lb cab-over bunk; 2–3 slides live on the F-600 32U and 35L) and a 6,000W diesel generator electrical baseline that benefits from a lithium upgrade if you camp unplugged without generator hours.",
     ],
     priceStory:
-      "Jayco publishes a $306,300 base MSRP for the 2026 Seneca XT 29T (larger F-600 4x4 32U and 35L floorplans climb into the $345,000–$375,000+ range). With typical dealer lot discounts of 20% to 27%, street transaction prices often dip into the mid-$230,000s—overlapping heavily with Sprinter 170 Class B vans while offering 3× the payload and towing. Compare it directly against its luxury twin [Entegra Accolade XT 29T](/models/entegra-accolade-xt-29t) ($331,410+) and the Ram 5500-based [Dynamax Isata 5 28SS 4x4](/models/dynamax-isata-5-28ss-4x4) ($284,518+).",
+      "Jayco publishes a $306,300 base MSRP for the zero-slide 2026 Seneca XT 29T (larger multi-slide F-600 4x4 32U and 35L floorplans climb into the $345,000–$375,000+ range). With typical dealer lot discounts of 20% to 27%, street transaction prices often dip into the mid-$230,000s—overlapping heavily with Sprinter 170 Class B vans while offering 3× the payload and towing. Compare it directly against its luxury twin [Entegra Accolade XT 29T](/models/entegra-accolade-xt-29t) ($331,410+) and the full-wall-slide Ram 5500-based [Dynamax Isata 5 28SS 4x4](/models/dynamax-isata-5-28ss-4x4) ($284,518+).",
     faqs: [
       {
-        question: "How much does the 2026 Jayco Seneca XT 29T cost?",
+        question: "How much does the 2026 Jayco Seneca XT 29T cost, and does it have slide-outs?",
         answer:
-          "Jayco lists the 2026 Seneca XT 29T starting at $306,300 base MSRP before freight and options, while larger Ford F-600 4x4 floorplans (32U and 35L) sticker higher. Actual dealer selling prices routinely negotiate 20% to 27% below MSRP.",
+          "Jayco lists the 2026 Seneca XT 29T starting at $306,300 base MSRP before freight and options, with zero slide-outs (dual rear 50-inch power sofas convert to an 80-by-96-inch bed alongside a 750-lb cab-over bunk). Larger Ford F-600 4x4 floorplans (32U with 2 slides and 35L with 3 slides) sticker higher, and actual dealer selling prices routinely negotiate 20% to 27% below MSRP.",
       },
       {
         question: "What is the difference between the Jayco Seneca XT 29T and Entegra Accolade XT 29T?",
         answer:
-          "Both share the identical 29-foot 10-inch floorplan, Ford F-550 4x4 6.7L Power Stroke powertrain, 2-inch BDS lift, 72-gallon fresh / 43-gallon gray / 43-gallon black tank capacities, standard Starlink, and 2-year / 24,000-mile warranty. The Seneca XT 29T carries Jayco exterior graphics and interior trim at roughly $25,000 less in base MSRP than the luxury-appointed Entegra Accolade XT 29T.",
+          "Both share the identical zero-slide 29-foot 10-inch floorplan, Ford F-550 4x4 6.7L Power Stroke powertrain, 2-inch BDS lift, Hellwig helper springs, 72-gallon fresh / 43-gallon gray / 43-gallon black tank capacities, standard Starlink, and 2-year / 24,000-mile warranty. The Seneca XT 29T carries Jayco exterior graphics and interior trim at roughly $25,000 less in base MSRP than the luxury-appointed Entegra Accolade XT 29T.",
       },
       {
         question: "Does the Jayco Seneca XT include Starlink standard?",
@@ -1629,7 +1644,7 @@ export const modelPages: ModelPageContent[] = [
       "how-much-does-a-class-b-van-cost",
     ],
     ledger: FACT_LEDGERS_BY_SLUG["jayco-seneca-xt-29t"],
-    verifiedDate: "2026-12-12",
+    verifiedDate: "2026-12-28",
   },
   {
     slug: "dynamax-isata-5-28ss-4x4",

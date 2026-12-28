@@ -206,7 +206,7 @@ export const BRAND_HUBS: BrandHubProfile[] = [
       "Built in Reno, Nevada, AEONrv builds two distinct all-electric, wood-free R-15 composite AWD Ford Transit crossovers: the 22' 0\" single-rear-wheel AEONrv ($229,500 · 9,950 lbs GVWR · 1,600 lbs OCCC · 59 gal fresh · 5.12 kWh Victron NG / 800W solar) and the 23' 6\" dual-rear-wheel AEONrv EXT ($239,500 · 11,000 lbs GVWR · 2,350 lbs OCCC · 70 gal fresh · 10.24 kWh Victron NG / 1,200W solar · 4 belted seats), both upgradeable to 15.36 kWh inside the heated R-15 cabin envelope with a 4–8 week lead time.",
     buyingPosture:
       "AEONrv sells 100% factory-direct with transparent online configurator pricing and a 4 to 8 week build lead time—eliminating regional RV dealership markups while out-insulating and out-carrying mass-market cutaway crossovers like the Winnebago EKKO and Entegra Condor.",
-    verifiedDate: "2026-12-27",
+    verifiedDate: "2026-12-28",
     websiteUrl: "https://www.aeonrv.com",
     factLedger: {
       sectionHeading: "AEONrv Verified Engineering & Thermal Physics Fact Ledger",
@@ -413,6 +413,11 @@ export const BRAND_HUBS: BrandHubProfile[] = [
           "They are two separate models: the $229,500 AEONrv rides a 156\" single-rear-wheel Transit AWD (22' 0\" × 84\", 9,950 lbs GVWR, 1,600 lbs OCCC, 59 gal fresh, 5.12 kWh lithium, 800W solar, queen bed sleeping 2–3), while the $239,500 AEONrv EXT rides a 178\" dual-rear-wheel Transit AWD (23' 6\" × 86\", 11,000 lbs GVWR, 2,350 lbs OCCC, 70 gal fresh, 10.24 kWh lithium & 1,200W solar standard, 4 belted seats, and rear twins/king sleeping 3–4).",
       },
       {
+        question: "How much does an AEONrv cost in 2026–2027, and what are the closest AEONrv alternatives?",
+        answer:
+          "AEONrv sells 100% factory-direct from Reno, Nevada at $229,500 for the 22' 0\" single-rear-wheel AEONrv and $239,500 for the 23' 6\" dual-rear-wheel AEONrv EXT, with transparent online option pricing such as +$3,000 per additional 5.12 kWh 24V Victron NG battery module (up to 15.36 kWh) and +$650 for the EXT King bed conversion (4 to 8 week build lead time). On the same Ford Transit AWD or Sprinter 3500 AWD cutaway footprint, the closest alternatives are the Winnebago EKKO 22A ($215,551+ MSRP), Jayco Granite Ridge 22T ($226,493+ MSRP), Entegra Coach Condor 22T (~$246,443+ MSRP), Winnebago EKKO 23B ($250,014+ MSRP), and Tiffin Open Trail 25 AO (~$260,379+ MSRP). Buyers wanting a narrower ~79\" steel Sprinter 144 AWD van with 16.8 kWh 51V lithium often compare the Remote Vans Oasis ($224,900 direct), while buyers needing true mechanical 2-speed 4-Low rock crawling compare the Ford F-350 Supertramp Paragon ($199,000+) or Class 5 Rugged Mountain X12/X14 flatbeds.",
+      },
+      {
         question: "Why is AEONrv classified as a Class C RV when it is the size of a camper van?",
         answer:
           "RV classifications are determined by how the vehicle leaves the auto factory, not by exterior length. Because AEONrv bolts a custom R-15 composite cabin onto a Ford Transit AWD chassis cab rather than building inside a sheet-metal cargo van body, RVIA classifies it as a Class C—even though both the 22' 0\" AEONrv and 23' 6\" AEONrv EXT are shorter than a 24' 2\" Mercedes Sprinter 170 EXT Class B van.",
@@ -510,22 +515,22 @@ export const BRAND_HUBS: BrandHubProfile[] = [
     priceBandHeadline: "$188,895 – $307,443 Factory MSRP",
     chassisPlatforms: "Ford Transit AWD · Mercedes-Benz Sprinter AWD · Ford F-550/F-600 4x4 Super Duty",
     overview:
-      "Jayco's luxury division, Entegra Coach builds across all three StarryVan wings: the Ford Transit AWD Expanse Class B van, the zero-slide AWD Condor 22T (Transit) and 23S (Sprinter) compact Class C crossovers, and the Ford F-550 4x4 Accolade XT Super C.",
+      "Jayco's luxury division, Entegra Coach builds across all three StarryVan wings: the Ford Transit AWD Expanse Class B van, the zero-slide AWD Condor 22T (Transit) and 23S / MY2027 23A (Sprinter) compact Class C crossovers, and the Ford F-550/F-600 4x4 Accolade XT Super C.",
     buyingPosture:
       "Entegra pairs a 2-year/24,000-mile limited coach warranty with aggressive dealer discounting off MSRP—making real street-price checks essential when cross-shopping against Winnebago EKKO, AEONrv, or Rugged Mountain flatbed builds.",
-    verifiedDate: "2026-12-22",
+    verifiedDate: "2026-12-28",
     websiteUrl: "https://www.entegracoach.com",
     pivotModelSlug: "entegra-condor-22t",
     faqs: [
       {
-        question: "What is the difference between the Entegra Condor 22T and Condor 23S?",
+        question: "What is the difference between the Entegra Condor 22T, 23S, and MY2027 23A?",
         answer:
-          "The Condor 22T rides on the gas twin-turbo Ford Transit 350HD AWD cutaway with a 12V 360Ah lithium package, whereas the Condor 23S moves onto the turbo-diesel Mercedes-Benz Sprinter 3500 AWD cutaway with a 48V 210Ah (~10.75 kWh) smart lithium system.",
+          "The 23' 5\" Condor 22T rides on the gas twin-turbo Ford Transit 350HD AWD cutaway (11,000 lbs GVWR) with a factory Van Compass lift and Hellwig helper springs, whereas the 25' 2\" Condor 23S and new MY2027 60/40-rear-access Condor 23A ride on the turbo-diesel Mercedes-Benz Sprinter 3500 AWD cutaway (11,030 lbs GVWR). All three zero-slide floorplans standardize a 3.9 kWh (310Ah 12V) Lithionics heated lithium battery, 2,000W inverter, 360W (MY2026) to 400W (MY2027) rooftop solar, and 53-gallon heated fresh water capacity.",
       },
       {
-        question: "Is the Entegra Accolade XT a true 4x4 Super C?",
+        question: "Is the Entegra Accolade XT a true 4x4 Super C, and does the 29T have slide-outs?",
         answer:
-          "Yes. The Accolade XT 29T rides on a heavy-duty Ford F-550 4x4 6.7L Power Stroke turbo-diesel chassis with a mechanical 2-speed transfer case and 12,000-lb towing rating.",
+          "Yes. The MY2026 Accolade XT 29T rides on a 19,500-lb GVWR Ford F-550 4x4 6.7L Power Stroke turbo-diesel chassis with a mechanical 2-speed transfer case, 12,000-lb hitch, and zero slide-outs (dual rear 50-inch power sofas converting to an 80\" × 96\" bed), while Entegra's longer 22,000-lb GVWR Ford F-600 4x4 floorplans (32U with 2 slides and 35L with 3 slides, which anchor the MY2027 Accolade XT catalog) add multi-slide residential living.",
       },
     ],
   },

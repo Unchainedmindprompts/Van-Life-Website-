@@ -23,6 +23,7 @@ import {
 } from "./compare-matchups";
 import { buildModelSeoMeta } from "./spec-receipt";
 import {
+  BUILDER_PAYLOAD_DISCLOSURE_TIERS,
   FRESH_WATER_LBS_PER_GAL,
   PAYLOAD_CITATIONS,
   PAYLOAD_FAQS,
@@ -1216,6 +1217,15 @@ export function renderMarkdownForPath(
           ...PAYLOAD_PROFILES.map(
             (p) =>
               `| [${p.displayName}](${ORIGIN}/models/${p.id}) | ${p.chassis} · ${p.drive} | ${p.gvwrDisplay} | ${p.freshWaterGal !== null ? `${p.fullFreshWaterLbs} lbs (${p.freshWaterDisplay})` : "Not published"} | ${p.publishedOcccNote ?? `VIN yellow sticker only (calc baseline ~${p.defaultStickerOcccLbs.toLocaleString("en-US")} lbs)`} |`
+          ),
+          "",
+          "## Which Builders Confirm Coach Payload (OCCC) Before You Order?",
+          "",
+          "| Disclosure Tier | Builders & Verified Examples | How Payload Is Verified | What to Request Before Deposit |",
+          "| --- | --- | --- | --- |",
+          ...BUILDER_PAYLOAD_DISCLOSURE_TIERS.map(
+            (t) =>
+              `| **${t.tierLabel}** | ${t.buildersIncluded} | ${t.verificationMethod} | ${t.whatToRequestBeforeDeposit} |`
           ),
           "",
           "## Frequently Asked Questions",

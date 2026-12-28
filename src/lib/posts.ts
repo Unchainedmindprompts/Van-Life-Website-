@@ -494,7 +494,7 @@ export const posts: BlogPost[] = [
     category: "Reviews",
     readTime: "10 min",
     date: "2026-12-21",
-    updated: "2026-12-21",
+    updated: "2026-12-28",
     featured: true,
     image: {
       src: "/images/blog-covers/rugged-mountain-denali-3s-flatbed-vs-super-c-chart.png",
@@ -1021,16 +1021,16 @@ export const posts: BlogPost[] = [
   {
     slug: "entegra-condor-vs-accolade-xt-4x4-price-buying-guide",
     title:
-      "Entegra Condor (22T & 23S) & Accolade XT (29T): 2026 Real Dealer Prices, Specs & AWD vs. F-550 4x4 Buyer's Guide",
-    seoTitle: "Entegra Condor & Accolade XT (2026): Real Prices & 4x4 Specs",
+      "Entegra Condor (22T, 23S & 23A) & Accolade XT (29T): 2026–2027 Real Dealer Prices, Specs & AWD vs. F-550 4x4 Guide",
+    seoTitle: "Entegra Condor & Accolade XT (2026–2027): Prices & 4x4 Specs",
     seoDescription:
-      "2026 Entegra Condor 22T/23S AWD vs. Accolade XT 29T F-550 4x4: why Entegra hides MSRP online, real 20%–28% lot discounts, specs & Jayco twin savings.",
+      "2026–2027 Entegra Condor 22T/23S/23A AWD vs. zero-slide Accolade XT 29T F-550 4x4: hidden MSRPs, 20%–28% lot discounts, specs & Jayco twin savings.",
     excerpt:
-      "Entegra Coach hides public retail MSRPs on entegracoach.com while spanning two completely different 4-wheel-traction architectures: zero-slide AWD cutaway crossovers (Condor 22T at ~$246,443+ dealer MSRP on Ford Transit 350HD AWD and Condor 23S at ~$284,850+ on Sprinter 3500 AWD) versus the 19,500-lb GVWR Ford F-550 6.7L Power Stroke Super C with a mechanical 2-speed 4-Low transfer case and 12,000-lb hitch (Accolade XT 29T at ~$331,410+). Here are the verified specs, 20%–28% dealer lot discount math, and corporate-twin savings against Jayco's Granite Ridge 22T and Seneca XT 29T.",
+      "Entegra Coach hides public retail MSRPs on entegracoach.com while spanning two completely different 4-wheel-traction architectures: zero-slide AWD cutaway crossovers (Condor 22T at ~$246,443+ dealer MSRP on Ford Transit 350HD AWD and Condor 23S / MY2027 23A at ~$284,850+ on Sprinter 3500 AWD) versus the zero-slide 19,500-lb GVWR Ford F-550 6.7L Power Stroke Super C with a mechanical 2-speed 4-Low transfer case and 12,000-lb hitch (MY2026 Accolade XT 29T at ~$331,410+, alongside MY2027 F-600 multi-slide 32U/35L). Here are the verified specs, 20%–28% dealer lot discount math, and corporate-twin savings against Jayco's Granite Ridge 22T and Seneca XT 29T.",
     category: "Buying Guide",
     readTime: "13 min",
     date: "2026-12-19",
-    updated: "2026-12-19",
+    updated: "2026-12-28",
     featured: true,
     image: {
       src: "/images/heroes/class-c-4x4-super-c-canyon-hero.jpg",
@@ -1070,8 +1070,8 @@ export const posts: BlogPost[] = [
         url: "https://www.entegracoach.com/models/class-c/condor/",
       },
       {
-        name: "Entegra Coach — Official Accolade XT 29T Ford F-550 4x4 Super C Specifications",
-        url: "https://www.entegracoach.com/models/class-c/accolade-xt/",
+        name: "Entegra Coach — Official Accolade XT Super C Specifications (2026 29T & 2027 Lineup)",
+        url: "https://www.entegracoach.com/models/super-c/accolade-xt/",
       },
       {
         name: "Jayco — 2026 Granite Ridge 22T & Seneca XT 29T Official Published MSRPs & Specifications",
@@ -1279,15 +1279,15 @@ export const posts: BlogPost[] = [
     slug: "best-compact-4x4-class-c-rvs",
     title:
       "Best Compact 4x4 & AWD Class C Motorhomes & Expedition Trucks (No Slide-Outs, 2026–2027)",
-    seoTitle: "Best Compact 4x4 & AWD Class C RVs (No Slides, 2026)",
+    seoTitle: "Best Compact 4x4 & AWD Class C RVs (No Slides, 2026–2027)",
     seoDescription:
-      "12 verified zero-slide 4x4 & AWD Class C crossovers and expedition trucks ($199k–$505k): EKKO, Condor, Granite Ridge, AEONrv & EXT, Open Trail, Paragon, Baja & HILT.",
+      "14 verified zero-slide 4x4 & AWD Class C crossovers and expedition trucks ($95k+ flatbeds & $199k–$505k turnkey): AEONrv & EXT, EKKO, Condor, ARKA & HILT.",
     excerpt:
-      "A zero-slide 4x4 Class C crossover exists to break three hard physical limits of a 79-inch-wide steel Class B van—18-to-37-gallon water tanks, single-room wet baths, and stamped-steel thermal bridges—without adding leaky campground slide-outs. Across all 12 verified zero-slide models in our 35-model ledger, eight ride 9,950-to-11,030-lb AWD cutaway van chassis ($215,551 to ~$284,850) and four ride two-speed 4x4 heavy-duty pickup frames ($199,000 to $505,222, including one currently on production hiatus).",
+      "A zero-slide 4x4 Class C crossover exists to break three hard physical limits of a 79-inch-wide steel Class B van—18-to-37-gallon water tanks, single-room wet baths, and stamped-steel thermal bridges—without adding leaky campground slide-outs. Across all 14 verified compact zero-slide models in our 37-model ledger, eight ride 9,950-to-11,030-lb AWD cutaway van chassis ($215,551 to ~$284,850) and six ride two-speed 4x4 heavy-duty truck frames ($95,000+ flatbeds and $199,000 to $505,222 turnkey, including one currently on production hiatus).",
     category: "Buying Guide",
     readTime: "15 min",
     date: "2026-12-09",
-    updated: "2026-12-27",
+    updated: "2026-12-28",
     featured: true,
     image: {
       src: "/images/blog-covers/best-compact-4x4-class-c-chart.png",
@@ -1838,16 +1838,16 @@ export const posts: BlogPost[] = [
   },
   {
     slug: "promaster-vs-sprinter-vs-transit-class-b",
-    title: "Sprinter vs. Transit vs. ProMaster: Which Chassis Fits Your 2026–2027 Camper Van?",
-    seoTitle: "Sprinter vs. Transit vs. ProMaster Camper Vans (2026)",
+    title: "Sprinter vs. Transit vs. ProMaster (2026–2027): Reliability, AWD & All 19 Camper Vans",
+    seoTitle: "Sprinter vs. Transit vs. ProMaster (2026–2027): Reliability & Specs",
     seoDescription:
-      "Sprinter vs. Ford Transit AWD vs. Ram ProMaster compared across 33 verified rigs: standing height, AWD vs. FWD, diesel vs. gas, payload & starting prices.",
+      "Sprinter vs. Ford Transit AWD vs. Ram ProMaster compared: long-term reliability, DPF/DEF vs. gas service, alternator charging speed, height & all 19 vans.",
     excerpt:
-      "Pick a chassis first and the camper van market sorts itself into three distinct short lists. Across our verified factory Class B models, nine sit on the Mercedes-Benz Sprinter (diesel), five sit on the Ford Transit AWD (3.5L EcoBoost V6 gas), and five sit on the Ram ProMaster (3.6L Pentastar V6 FWD)—while Sprinter 3500 AWD and Transit AWD cutaways also divide zero-slide 4x4 Class C crossovers.",
+      "Pick a chassis first and the camper van market sorts itself into three distinct short lists. Across our verified factory Class B models, nine sit on the Mercedes-Benz Sprinter (2.0L twin-turbo diesel), five sit on the Ford Transit AWD (3.5L EcoBoost V6 gas), and five sit on the Ram ProMaster (3.6L Pentastar V6 FWD)—splitting cleanly on long-term reliability, diesel emissions vs. domestic gas service, alternator charging speed, and interior dimensions.",
     category: "Buying Guide",
-    readTime: "12 min",
+    readTime: "14 min",
     date: "2026-10-27",
-    updated: "2026-12-19",
+    updated: "2026-12-28",
     featured: true,
     image: {
       src: "/images/chassis-comparison.png",
@@ -1868,7 +1868,7 @@ export const posts: BlogPost[] = [
       headline: "Sprinter vs. Transit vs. ProMaster: Which Chassis Fits Your 2026–2027 Camper Van?",
       description:
         "Sprinter vs. Transit vs. ProMaster compared across Starry Van's 33-model verified ledger: nine Mercedes-Benz Sprinter diesel Class B models, five Ford Transit AWD 3.5L EcoBoost V6 Class B models, five Ram ProMaster FWD Class B models, plus how Sprinter 3500 AWD and Transit AWD cutaways split zero-slide 4x4 Class C crossovers (Condor, Granite Ridge, EKKO 22A, EKKO 23B, AEONrv, Open Trail 25 AO).",
-      keywords: ["Sprinter vs Transit vs ProMaster", "Sprinter vs Transit vs ProMaster camper van", "ProMaster vs Sprinter vs Transit", "which chassis Class B van", "Sprinter Class B vans list", "Transit Class B vans list", "ProMaster Class B vans list", "Sprinter vs Transit AWD crossover", "Ford Transit Class B models", "Mercedes Sprinter camper van models"],
+      keywords: ["Sprinter vs Transit vs ProMaster", "Sprinter vs Ram ProMaster reliability", "ProMaster vs Transit reliability", "Sprinter vs Transit van", "Mercedes Sprinter competitors", "which camper van charges fastest", "Sprinter Class B vans list", "Transit Class B vans list", "ProMaster Class B vans list", "Ford Transit Class B models"],
     },
   },
   {
@@ -2179,15 +2179,15 @@ export const posts: BlogPost[] = [
   {
     slug: "best-transit-based-class-b-vans",
     title: "Best Ford Transit AWD Class B Camper Vans (2026–2027): 5 Verified Models",
-    seoTitle: "Best Ford Transit AWD Class B Vans (2026): 5 Models Compared",
+    seoTitle: "Best Ford Transit AWD Class B Vans (2026–2027): 5 Models",
     seoDescription:
-      "Compare all 5 verified Ford Transit AWD Class B camper vans ($189k–$215k)—Lineage VT, Ontour 2.2, Palladium, Expanse & Beyond—plus custom Transit builders.",
+      "Compare all 5 verified Ford Transit AWD Class B camper vans ($189k–$215k)—Lineage VT, Ontour 2.2, Palladium, Expanse & Beyond—plus alternator charging speed.",
     excerpt:
       "Five flagship Ford Transit AWD Class B vans now carry full manufacturer-verified spec sheets on Starry Van: Thor Palladium ($189,560+), Pleasure-Way Ontour 2.2 ($207,995+), Grand Design Lineage Series VT ($208,813+, optional 4-sleeper pop-top), Entegra Coach Expanse (~$213,713 dealer baseline), and Coachmen Beyond (~$215,000 dealer baseline)—plus listed siblings (Thor Talavera, Forest River Lucent) and custom Transit builders (Sportsmobile, VanDOit, ModVans, PNW outfitters).",
     category: "Buying Guide",
-    readTime: "10 min",
+    readTime: "11 min",
     date: "2026-10-20",
-    updated: "2026-12-19",
+    updated: "2026-12-28",
     featured: true,
     image: {
       src: "/images/blog-covers/transit-class-b-blueprint.png",

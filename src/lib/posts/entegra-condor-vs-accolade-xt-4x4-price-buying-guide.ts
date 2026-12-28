@@ -14,7 +14,7 @@ export const article_entegraCondorVsAccoladeXt4x4PriceBuyingGuide: PostContent =
   blocks: [
     {
       type: "callout",
-      text: "**Two completely different mechanical machines under one brand:** The **[Entegra Condor 22T](/models/entegra-condor-22t)** and **[Condor 23S](/models/entegra-condor-23s)** are **zero-slide, `85-inch-wide` AWD cutaway crossovers** (`11,000–11,030 lbs` GVWR, no `4-Low` transfer case, `5,000-lb` hitch, fits a `12-foot` RV shop door) built to rival the [Winnebago EKKO](/blog/winnebago-ekko-22a-vs-23b-price-payload-buying-guide). The **[Entegra Accolade XT 29T](/models/entegra-accolade-xt-29t)** is a **heavyweight `101-inch-wide` Ford F-550 4x4 Super C diesel motorhome** (`19,500 lbs` GVWR, `330 hp / 950 lb-ft` 6.7L Power Stroke V8, true mechanical 2-speed `4-Low` transfer case with locking front hubs, `1` full-wall slide-out, `12,000-lb` hitch, requires a `14-foot` shop bay door).",
+      text: "**Two completely different mechanical machines under one brand:** The **[Entegra Condor 22T](/models/entegra-condor-22t)** and **[Condor 23S](/models/entegra-condor-23s)** (joined for MY2027 by the 60/40-rear-access Sprinter `Condor 23A`) are **zero-slide, `85-inch-wide` AWD cutaway crossovers** (`11,000–11,030 lbs` GVWR, no `4-Low` transfer case, `5,000-lb` hitch, fits a `12-foot` RV shop door) built to rival the [Winnebago EKKO](/blog/winnebago-ekko-22a-vs-23b-price-payload-buying-guide). The **[Entegra Accolade XT 29T](/models/entegra-accolade-xt-29t)** is a **heavyweight `101-inch-wide` Ford F-550 4x4 Super C diesel motorhome** (`19,500 lbs` GVWR, `330 hp / 950 lb-ft` 6.7L Power Stroke V8, true mechanical 2-speed `4-Low` transfer case with locking front hubs, `0` slide-outs on the `29' 10\"` MY2026 `29T` vs. `2–3` slides on the `22,000-lb` F-600 `32U`/`35L`, `12,000-lb` hitch, requires a `14-foot` shop bay door).",
     },
     {
       type: "h2",
@@ -73,7 +73,7 @@ export const article_entegraCondorVsAccoladeXt4x4PriceBuyingGuide: PostContent =
           "0 slides · 12' door recommended",
           "0 slides · 12' RV shop door",
           "0 slides · 12' RV shop door",
-          "1 full-wall slide · Requires 14' commercial bay door",
+          "0 slides on 29T (2–3 on F-600 32U/35L) · Requires 14' bay door",
         ],
         [
           "GVWR / Hitch Towing",
@@ -94,13 +94,13 @@ export const article_entegraCondorVsAccoladeXt4x4PriceBuyingGuide: PostContent =
           "Enclosed wet bath · Sleeps 2",
           "Enclosed wet bath · Twin-to-king (2–4 w/ opt. pop-top)",
           "Enclosed wet/pivoting bath · Twin-to-king (2–4 w/ opt. pop-top)",
-          "Walk-in residential dry bath · Sleeps 5–6 (rear suite + cab-over)",
+          "Walk-in residential dry bath · Sleeps 5–6 (dual 50\" sofas/80\"×96\" bed + 750-lb cab-over)",
         ],
         [
           "House Power, Solar & Starlink",
           "Dual AGM std (opt. 48V Li on 21T) · 200W solar",
-          "3.9 kWh (310Ah) heated Li · 2,000W inv · 360W solar · Starlink prep",
-          "3.9 kWh (310Ah) heated Li · 2,000W inv · 360W solar · Starlink prep",
+          "3.9 kWh (310Ah) Lithionics Li · 2,000W inv · 360W–400W solar · Starlink prep",
+          "3.9 kWh (310Ah) Lithionics Li · 2,000W inv · 360W–400W solar · Starlink std/prep",
           "Dual 6V AGM std (Li upgrade opt.) + 6kW diesel gen · Standard Starlink",
         ],
         [
@@ -123,8 +123,8 @@ export const article_entegraCondorVsAccoladeXt4x4PriceBuyingGuide: PostContent =
     },
     {
       type: "h2",
-      heading: "3. Entegra Accolade XT 29T: True F-550 2-Speed 4x4 Low-Range & 12,000-Lb Towing",
-      text: "If you plan to tow an enclosed car hauler, side-by-side UTV trailer, or heavy center-console boat—or if you want a walk-around rear bedroom suite, separate residential dry shower, and `5 to 6` sleeping berths without worrying about `11,000-lb` cutaway payload ceilings—no Transit or Sprinter crossover is built for that mission. The [Entegra Accolade XT 29T](/models/entegra-accolade-xt-29t) (`29' 10\"` shortest floor plan; larger `32U` and `35L` layouts step up to the Ford F-600 4x4 up to `37' 3\"`) moves onto a commercial **`19,500-lb` GVWR Ford F-550 4x4 chassis** powered by the `6.7L Power Stroke V8 turbo-diesel` (`330 hp / 950 lb-ft`, 10-speed TorqShift HD automatic).",
+      heading: "3. Entegra Accolade XT 29T: Zero-Slide F-550 2-Speed 4x4 Low-Range & 12,000-Lb Towing",
+      text: "If you plan to tow an enclosed car hauler, side-by-side UTV trailer, or heavy center-console boat—or if you want a separate residential dry shower, `72 gallons` of fresh water, and `5 to 6` sleeping berths without worrying about `11,000-lb` cutaway payload ceilings or fragile slide-out mechanisms—no Transit or Sprinter crossover is built for that mission. The MY2026 [Entegra Accolade XT 29T](/models/entegra-accolade-xt-29t) (`29' 10\"` shortest, **zero-slide** floor plan w/ dual rear `50-inch` power sofas converting to an `80\" × 96\"` bed + `750-lb` cab-over bunk; for MY2027, Entegra shifted `Accolade XT` exclusively to the larger `22,000-lb` Ford F-600 4x4 multi-slide `32U` and `35L` up to `37' 4\"`, while sister brand Jayco still lists the zero-slide `Seneca XT 29T`) moves onto a commercial **`19,500-lb` GVWR Ford F-550 4x4 chassis** powered by the `6.7L Power Stroke V8 turbo-diesel` (`330 hp / 950 lb-ft`, 10-speed TorqShift HD automatic).",
     },
     {
       type: "p",

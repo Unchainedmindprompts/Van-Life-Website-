@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ORIGIN } from "@/lib/business";
 import {
+  BUILDER_PAYLOAD_DISCLOSURE_TIERS,
   FRESH_WATER_LBS_PER_GAL,
   PAYLOAD_CITATIONS,
   PAYLOAD_FAQS,
@@ -323,6 +324,61 @@ export default function PayloadCalculatorPage() {
                 </div>
               </details>
             ))}
+
+            <div
+              id="builder-payload-disclosure"
+              className="mt-12 rounded-2xl border border-ink/14 bg-chalk overflow-hidden shadow-sm"
+            >
+              <div className="px-5 py-4 bg-basalt text-chalk">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne mb-1">
+                  Pre-Order Buyer Verification Guide
+                </p>
+                <h3 className="font-display font-bold text-xl uppercase tracking-wide text-chalk">
+                  Which Builders Confirm Real Coach Payload (OCCC) Before You Order?
+                </h3>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[760px] text-left border-collapse text-sm">
+                  <thead>
+                    <tr className="bg-basalt-deep text-champagne font-mono text-[11px] uppercase tracking-wider border-b border-white/12">
+                      <th scope="col" className="px-4 py-3.5">
+                        Disclosure Tier
+                      </th>
+                      <th scope="col" className="px-3.5 py-3.5">
+                        Builders &amp; Verified Examples
+                      </th>
+                      <th scope="col" className="px-3.5 py-3.5">
+                        How Payload Is Verified
+                      </th>
+                      <th scope="col" className="px-3.5 py-3.5">
+                        What to Request Before Deposit
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-ink/10">
+                    {BUILDER_PAYLOAD_DISCLOSURE_TIERS.map((tier, idx) => (
+                      <tr
+                        key={tier.tierLabel}
+                        className={idx % 2 === 0 ? "bg-stone-card" : "bg-chalk"}
+                      >
+                        <td className="px-4 py-3.5 font-display font-bold text-sm uppercase tracking-wide text-ink align-top">
+                          {tier.tierLabel}
+                        </td>
+                        <td className="px-3.5 py-3.5 text-xs text-ink align-top leading-relaxed">
+                          {tier.buildersIncluded}
+                        </td>
+                        <td className="px-3.5 py-3.5 text-xs text-ink-muted align-top leading-relaxed">
+                          {tier.verificationMethod}
+                        </td>
+                        <td className="px-3.5 py-3.5 text-xs text-ink align-top leading-relaxed font-medium">
+                          {tier.whatToRequestBeforeDeposit}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </section>
 
