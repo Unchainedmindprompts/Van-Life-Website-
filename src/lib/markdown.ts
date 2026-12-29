@@ -59,6 +59,15 @@ import {
   getFeelFeltFoundPivotForModel,
   renderFeelFeltFoundMarkdown,
 } from "./partner-recommendations";
+import {
+  OWNERSHIP_PARTNER_DISCLOSURE,
+  buildOutdoorsyAffiliateUrl,
+  buildRoamlyAffiliateUrl,
+  renderArticleOwnershipMarkdown,
+  renderBuilderOwnershipMarkdown,
+  renderCompareOwnershipMarkdown,
+  renderModelOwnershipMarkdown,
+} from "./ownership-partners";
 
 function toUrlSearchParams(
   rawSearch?:
@@ -464,6 +473,11 @@ export function renderMarkdownForPath(
             `## Choose ${rightName} (${rightProfile.van.priceRange}) When`,
             ...def.chooseRightWhen.map((item) => `- ${item}`),
             "",
+            ...renderCompareOwnershipMarkdown(
+              leftProfile.van,
+              rightProfile.van,
+              matchupSlug
+            ),
             "## Full Side-by-Side Specification Table",
             "",
             ...tableBlocks,
@@ -753,6 +767,7 @@ export function renderMarkdownForPath(
             ...(modelPivot
               ? renderFeelFeltFoundMarkdown(modelPivot, ORIGIN, `md-model-${slug}`)
               : []),
+            ...renderModelOwnershipMarkdown(slug),
             `## Availability & Builder Connections (${displayName})`,
             `- **1-Click Prefilled Human Handoff URL (\`requiresHumanSubmit: true\`):** \`${ORIGIN}/models/${slug}?concierge=1&intent={vetted-fulfillment-match|quote-sanity-check}&timeline={0-90-days|3-6-months|6-12-plus-months}&path={new-in-stock|custom-build-slot|vetted-pre-owned|have-quote-to-audit}&state={stateOrZip}&via=agent#buyer-concierge\``,
             `- **Follow-Up:** Direct email reply from StarryVan connecting shoppers with matching regional inventory or custom build spots.`,
@@ -801,6 +816,7 @@ export function renderMarkdownForPath(
             ...(articlePivot
               ? renderFeelFeltFoundMarkdown(articlePivot, ORIGIN, `md-blog-${slug}`)
               : []),
+            ...renderArticleOwnershipMarkdown(slug),
             ...(post.citations.length > 0
               ? [
                   "## Primary Sources & Citations",
@@ -858,6 +874,12 @@ export function renderMarkdownForPath(
           "Every turnkey Class B van and open custom-builder slot on StarryVan is standardized across six camper-van fundamentals generic classifieds omit: normalized lithium kWh, garage-door height & bumper length, interior standing room, fresh/gray/toilet architecture, 4-season plumbing, and drivetrain.",
           "",
           ...inventoryLines,
+          "## Pre-Purchase Insurance, Extended Warranty & Weekend Test-Drive Checks",
+          `- **Agreed-Value RV Insurance Quote (Roamly):** Standard passenger-auto policies often decode a 17-digit Sprinter/Transit/ProMaster VIN as a bare cargo van. [Request a free 2-minute Agreed-Value RV quote](${buildRoamlyAffiliateUrl("rv-insurance", "md-forsale-ins")}) *(sponsored)* before closing.`,
+          `- **Used-Van Extended Warranty (VSC) & ADAS Windshield Protection (Roamly):** Most 2021–2024 Class B house warranties expire at 12–24 months. [Compare RV Extended Warranty plans](${buildRoamlyAffiliateUrl("extended-warranty", "md-forsale-vsc")}) *(sponsored)* · [Check ADAS Windshield cover](${buildRoamlyAffiliateUrl("windshield", "md-forsale-glass")}) *(sponsored)*.`,
+          `- **Weekend Floorplan Test or Host Offset (Outdoorsy):** [Rent a comparable Class B van for a weekend](${buildOutdoorsyAffiliateUrl({ mode: "search", keywords: "class b camper van", subId: "md-forsale-rent" })}) *(sponsored)* · [Check Outdoorsy host earnings](${buildOutdoorsyAffiliateUrl({ mode: "list-your-rv", subId: "md-forsale-host" })}) *(sponsored)*.`,
+          `- *${OWNERSHIP_PARTNER_DISCLOSURE}*`,
+          "",
           "## Facebook Marketplace & Dealer Lot Spec Checker",
           `Use our interactive checker at [${ORIGIN}/for-sale#spec-checker](${ORIGIN}/for-sale#spec-checker) to benchmark any seller asking price against all ${vans.length} manufacturer-verified Class B baselines and copy 5 model-specific due-diligence questions:`,
           ...vans.map(
@@ -1016,6 +1038,7 @@ export function renderMarkdownForPath(
             `- **Certification & Financing Note:** ${builder.rviaNote}`,
             ...(builder.telephone ? [`- **Phone:** ${builder.telephone}`] : []),
             "",
+            ...renderBuilderOwnershipMarkdown(builder.name, builder.slug),
             "## Factory Class B Benchmarks to Cross-Shop",
             ...builder.linkedVerifiedModelIds.map(
               (id) => `- [${id}](${ORIGIN}/models/${id})`

@@ -31,6 +31,167 @@ export interface BlogPost {
 
 export const posts: BlogPost[] = [
   {
+    slug: "rent-camper-van-before-buying-or-list-on-outdoorsy-insurance-tax-math",
+    title:
+      "Renting a Camper Van Before Buying (or Listing Yours on Outdoorsy): Real Net Profit, IRS § 280A Tax Rules & Why Regular RV Insurance Voids Coverage",
+    seoTitle:
+      "Rent a Camper Van First or List on Outdoorsy: Profit, IRS § 280A & Insurance",
+    seoDescription:
+      "Why a $650 3-night camper van rental prevents a $30k+ Year-1 floorplan mistake, honest Outdoorsy host profit math, IRS Section 280A 14-day tax rules, and why standard RV policies prohibit rentals.",
+    excerpt:
+      "Spending $200,000+ on a camper van without sleeping in the layout for three cold nights is how buyers lose $30,000+ in Year-1 depreciation—and listing your own van on rental apps without rental-permitting insurance can cancel your policy. Here is which rigs you can actually rent first, honest Outdoorsy net profit math, and the IRS § 280A(g) 14-day dwelling-unit rule.",
+    category: "Buying Guide",
+    readTime: "10 min",
+    date: "2026-12-28",
+    updated: "2026-12-28",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/outdoorsy-camper-van-rental-profit-irs-280a-insurance-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Buyer and owner ledger comparing a $550–$850 3-night weekend test rental against $27,000–$40,000 Year-1 wrong-floorplan depreciation, IRS Section 280A(g) 14-day tax-free dwelling-unit threshold, 25-night net Outdoorsy host offset, standard RV policy sharing exclusions, and rental-permitting Roamly Agreed-Value coverage",
+      caption:
+        "Try-before-you-buy & Outdoorsy host ledger: $650 weekend layout testing vs. Year-1 depreciation, IRS § 280A(g) 14-day rules, realistic net host offset, and rental-permitting RV insurance.",
+    },
+    about: [
+      "class-b",
+      "org:outdoorsy",
+      "org:roamly",
+      "topic:peer-to-peer-rv-rental",
+      "topic:rv-insurance",
+    ],
+    mentions: [
+      "chassis:sprinter",
+      "chassis:transit",
+      "chassis:promaster",
+      "model:winnebago-revel",
+      "model:storyteller-overland-mode",
+      "model:winnebago-travato",
+      "model:winnebago-solis",
+      "model:winnebago-ekko-22a",
+      "model:aeonrv",
+      "model:remote-vans-oasis",
+      "topic:rvia-certification",
+      "topic:noah-certification",
+    ],
+    citations: [
+      {
+        name: "26 U.S.C. § 280A — Rental of Dwelling Units & Subsection (g) 14-Day Special Rule (Cornell LII)",
+        url: "https://www.law.cornell.edu/uscode/text/26/280A",
+      },
+      {
+        name: "Internal Revenue Service (IRS) — Publication 527: Residential Rental Property (Including RVs & Boats Used as Dwelling Units)",
+        url: "https://www.irs.gov/publications/p527",
+      },
+      {
+        name: "RV Industry Association (RVIA) — NFPA 1192 Recreational Vehicle Standards",
+        url: "https://www.rvia.org/standards-regulations",
+      },
+      {
+        name: "Roamly — Personal & Rental-Eligible RV Insurance Overview",
+        url: "https://www.roamly.com/insurance/personal/rv",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Renting a Camper Van Before Buying (or Listing Yours on Outdoorsy): Real Net Profit, IRS § 280A Tax Rules & Why Regular RV Insurance Voids Coverage",
+      description:
+        "Practical Class B and 4x4 camper van guide covering weekend try-before-you-buy rental checks (including honest comparable-chassis tests for factory-direct AEONrv and Remote Vans rigs), realistic 14-to-45-night Outdoorsy net host profit after fees and wear, IRS 26 U.S.C. § 280A(g) 14-day dwelling-unit rules, and why owners need rental-permitting Agreed-Value RV insurance.",
+      keywords: [
+        "rent camper van before buying",
+        "is renting out your camper van on Outdoorsy worth it",
+        "Outdoorsy camper van profit calculator",
+        "does RV insurance cover renting on Outdoorsy",
+        "Roamly RV insurance Outdoorsy",
+        "IRS Section 280A 14 day rule RV camper van",
+        "test drive Winnebago Revel Storyteller MODE",
+      ],
+    },
+  },
+  {
+    slug: "sprinter-camper-van-extended-warranty-windshield-roadside-insurance-guide",
+    title:
+      "Sprinter & Class B Camper Van Extended Warranties, $2,200 ADAS Windshields & Heavy Roadside Towing: What Actually Pays Out",
+    seoTitle:
+      "Camper Van Extended Warranty, Sprinter ADAS Glass & RV Towing Guide",
+    seoDescription:
+      "Why 12-month factory RV house warranties drop off years before Sprinter/Transit powertrain coverage—plus Magnuson-Moss VSC rules, $2,200 ADAS windshields, and heavy dually towing.",
+    excerpt:
+      "Mercedes, Ford, and Ram cover your drivetrain for five years—while Winnebago, Storyteller, Remote Vans, and Coachmen basic house warranties expire in 12 months. Here is how to evaluate motorhome Vehicle Service Contracts (VSC) without $4,000 dealer F&I markups, protect $2,200 heated ADAS windshields, and avoid 5-mile auto-club towing caps.",
+    category: "Systems & Gear",
+    readTime: "10 min",
+    date: "2026-12-28",
+    updated: "2026-12-28",
+    featured: true,
+    image: {
+      src: "/images/blog-covers/sprinter-camper-van-extended-warranty-adas-windshield-towing-chart.png",
+      width: 1600,
+      height: 900,
+      alt: "Engineering coverage ledger contrasting 3-to-5-year OEM Sprinter/Transit/Ram drivetrain warranties against 12-to-24-month RV house conversion drop-offs, Magnuson-Moss (15 U.S.C. § 2301) motorhome Vehicle Service Contracts, $1,800–$2,500 heated ADAS windshield recalibration, and 11,030–19,500 lb GVWR heavy RV roadside towing",
+      caption:
+        "Camper van protection ledger: 3–5 yr OEM chassis clocks vs. 12-month RV house drop-offs, motorhome VSC service plans, heated ADAS windshields, and heavy dually/Super C towing.",
+    },
+    about: [
+      "class-b",
+      "org:roamly",
+      "topic:rv-extended-warranty",
+      "topic:rv-insurance",
+      "chassis:sprinter",
+    ],
+    mentions: [
+      "chassis:transit",
+      "chassis:promaster",
+      "chassis:ram-5500",
+      "chassis:ford-super-duty",
+      "model:pleasure-way-ontour-22",
+      "model:grech-terreno",
+      "model:aeonrv",
+      "model:aeonrv-ext",
+      "model:winnebago-revel",
+      "model:storyteller-overland-mode",
+      "model:remote-vans-oasis",
+      "model:airstream-interstate-24glx",
+      "model:winnebago-arka-20z",
+      "topic:lifepo4",
+      "topic:gvwr-payload",
+    ],
+    citations: [
+      {
+        name: "15 U.S.C. § 2301 et seq. — Magnuson-Moss Warranty Act: Federal Definitions of Warranties vs. Service Contracts (Cornell LII)",
+        url: "https://www.law.cornell.edu/uscode/text/15/2301",
+      },
+      {
+        name: "RV Industry Association (RVIA) — NFPA 1192 Recreational Vehicle Appliance, Electrical & Plumbing Standards",
+        url: "https://www.rvia.org/standards-regulations",
+      },
+      {
+        name: "Roamly — RV Extended Warranty (Vehicle Service Contract) Coverage Overview",
+        url: "https://www.roamly.com/protection/rv/extended-warranty",
+      },
+      {
+        name: "Roamly — Specialized RV & Heavy Motorhome Roadside Assistance Overview",
+        url: "https://www.roamly.com/protection/rv/roadside-assistance",
+      },
+    ],
+    schema: {
+      "@type": "BlogPosting",
+      headline:
+        "Sprinter & Class B Camper Van Extended Warranties, $2,200 ADAS Windshields & Heavy Roadside Towing: What Actually Pays Out",
+      description:
+        "Verified comparison of factory RV conversion house warranties (12 months to 5 years across 37 Class B & 4x4 models) versus OEM Sprinter, Transit, and ProMaster chassis clocks—explaining Magnuson-Moss (15 U.S.C. § 2301) exclusionary motorhome Vehicle Service Contracts, $1,800–$2,500 heated ADAS windshield recalibration, and heavy-duty 11,030–19,500 lb GVWR RV roadside towing.",
+      keywords: [
+        "Class B camper van extended warranty",
+        "Mercedes Sprinter camper van extended warranty",
+        "Sprinter heated ADAS windshield replacement cost",
+        "best roadside assistance for Class B Sprinter van",
+        "RV vehicle service contract vs dealer extended warranty",
+        "used Class B RV extended warranty",
+        "Roamly extended warranty review",
+      ],
+    },
+  },
+  {
     slug: "aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper",
     title:
       'The "Yeti Cooler on Wheels": Why AEONrv Beats Every Steel Class B Van in Extreme Cold and Desert Heat',

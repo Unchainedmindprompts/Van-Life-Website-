@@ -5,10 +5,11 @@ export const article_rviaVsNoahCustomCamperVanInsuranceFinancingResale: PostCont
   intro:
     "A large share of $200,000 to $350,000 Class B and custom overland camper van buyers pay cash—so when a boutique shop says its builds are non-RVIA and ineligible for 20-year RV loans, cash buyers often shrug and move on. That shrug overlooks the real financial risk. When you finance a motorhome, the lender refuses to wire funds until your insurer issues an RV binder covering the full purchase price. When you pay cash, nobody audits your insurance policy until you file a claim—and in standard auto-insurance software, a 17-digit Mercedes-Benz Sprinter or Ford Transit VIN without second-stage RV documentation decodes as an empty $62,000 to $78,000 commercial cargo van. Here is how RVIA certification, turnkey system-builder invoicing, NOAH third-party inspection, and uncertified Bring-Your-Own-Van (BYOV) builds actually govern Agreed-Value insurance, 15-to-20-year RV financing, and your future resale buyer pool.",
   relatedSlugs: [
+    "rent-camper-van-before-buying-or-list-on-outdoorsy-insurance-tax-math",
+    "sprinter-camper-van-extended-warranty-windshield-roadside-insurance-guide",
     "premier-camper-van-system-builders-vs-mass-market-rv-quality",
     "cost-of-owning-a-class-b-van",
     "sportsmobile-vs-factory-class-b",
-    "field-van-vs-sportsmobile",
   ],
   blocks: [
     {
@@ -90,7 +91,7 @@ export const article_rviaVsNoahCustomCamperVanInsuranceFinancingResale: PostCont
       items: [
         "**Stated Value (The Depreciation Trap):** You state that the van and conversion cost `$205,000`, and your premium is priced off that stated ceiling. However, standard Stated Value policy language stipulates that at claim time the insurer pays **the lesser of** the stated amount **or** the depreciated Actual Cash Value (`ACV`) at the time of loss. Without NADA / J.D. Power factory Class B comps, an auto adjuster can depreciate custom shop labor and electronics sharply.",
         "**Agreed Value (The Gold Standard for $150k–$400k+ Rigs):** You and a specialized RV underwriter (such as [Roamly](https://www.roamly.com/learning-center/personal-rv-insurance), Progressive RV, National General, or Foremost) review the manufacturer window sticker or itemized professional builder invoice upfront and **sign a binding Agreed Value contract** (for example, `$224,900`). If the rig is totaled during the agreed term, the policy pays the exact `$224,900` agreed figure minus your deductible—zero post-crash cargo-VIN haggling.",
-        "**Full-Timer Liability vs. Weekend Recreational Policies:** Standard recreational RV policies assume vacation and weekend use. If you live and work from your van full-time (typically `150+` nights per year or using the van as your primary residence), verify that your policy carries a **Full-Timer RV endorsement** so personal liability coverage is not voided—see annual premium ranges in our [Class B Ownership Cost Guide](/blog/cost-of-owning-a-class-b-van).",
+        "**Full-Timer Liability & Peer-to-Peer Rental Endorsements:** Standard recreational RV policies assume vacation/weekend personal use and strictly exclude commercial sharing. If you live in your van full-time (`150+` nights/yr), verify a **Full-Timer RV endorsement** ([see annual premium ranges in our Class B Ownership Cost Guide](/blog/cost-of-owning-a-class-b-van)); if you plan to offset payments by renting your van on Outdoorsy even 10–14 days a year, verify a **rental-permitting Agreed-Value policy** first ([see our Outdoorsy Rental Profit, IRS § 280A & Insurance Guide](/blog/rent-camper-van-before-buying-or-list-on-outdoorsy-insurance-tax-math)).",
       ],
     },
     {

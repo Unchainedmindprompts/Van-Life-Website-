@@ -5,9 +5,9 @@ export const article_buyingA20212022UsedClassBWhatToCheck: PostContent = {
   "intro": "A 2021 or 2022 used Class B is not a yes or no question about an era. It is a checklist question about one specific van. Work in this order: run the van 17 character VIN at nhtsa.gov/recalls before you travel to see it, check for water damage before you check anything cosmetic, run every house system on every power source it can use, read the tire date codes instead of judging the tread, and read the service and recall records before you talk price. The named recall campaigns that can touch these model years are specific and checkable by VIN, and an open one is a free dealer remedy, not a dealbreaker. The vans to walk away from are the vans with water damage, old tires sold as good tires, and no records, and those exist in every model year. This article is the checklist. Our earlier article on [whether a COVID era used van is a smart buy](/blog/should-you-buy-a-covid-era-used-van) covers the era evidence itself: what actually went wrong, and why the trailer record is a poor predictor for vans.",
   "relatedSlugs": [
     "should-you-buy-a-covid-era-used-van",
+    "sprinter-camper-van-extended-warranty-windshield-roadside-insurance-guide",
     "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale",
     "rvia-vs-noah-custom-camper-van-insurance-financing-resale",
-    "class-b-van-buying-guide",
     "cost-of-owning-a-class-b-van"
   ],
   "blocks": [

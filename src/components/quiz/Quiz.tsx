@@ -25,6 +25,7 @@ import {
 } from "@/lib/buyer-dossier";
 import { useStarryInquirySubmit } from "@/lib/use-starry-inquiry";
 import VanVisualHeader from "@/components/VanVisualHeader";
+import OwnershipProtectionCard from "@/components/OwnershipProtectionCard";
 import { getVerifiedTelemetry } from "@/components/SpecTelemetry";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 import {
@@ -906,6 +907,9 @@ export default function Quiz() {
               </p>
             </div>
           </div>
+
+          {/* Weekend Test-Drive & Agreed-Value Insurance Check for #1 Matched Rig */}
+          <OwnershipProtectionCard variant="model" van={winner} />
 
           {/* Buying-Readiness & Pricing / Availability Card */}
           {(() => {

@@ -53,6 +53,7 @@ import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 import FloorplanAndScaleStudio from "@/components/FloorplanAndScaleStudio";
 import StreetPriceAndPdiCockpit from "@/components/StreetPriceAndPdiCockpit";
 import FeelFeltFoundPivotCard from "@/components/FeelFeltFoundPivotCard";
+import OwnershipProtectionCard from "@/components/OwnershipProtectionCard";
 import { getFeelFeltFoundPivotForModel } from "@/lib/partner-recommendations";
 import {
   getStreetPriceIntelligence,
@@ -837,6 +838,8 @@ export default async function ModelPage({
               campaign={`model-${slug}`}
             />
           )}
+
+          <OwnershipProtectionCard variant="model" van={van} />
 
           {/* Primary-Source Specification Ledger + Progressive <details> Cockpit Drawer */}
           <div>

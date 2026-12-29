@@ -33,6 +33,7 @@ import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 import ComparePersonalFitStrip from "@/components/garage/ComparePersonalFitStrip";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 import BuyerConciergeCard from "@/components/BuyerConciergeCard";
+import OwnershipProtectionCard from "@/components/OwnershipProtectionCard";
 
 function makerToOrgKey(maker: string): string {
   return `org:${maker
@@ -511,6 +512,13 @@ export default async function CompareMatchupPage({
               </div>
             </div>
           </div>
+
+          <OwnershipProtectionCard
+            variant="compare"
+            leftVan={leftVan}
+            rightVan={rightVan}
+            matchupSlug={def.slug}
+          />
 
           {/* ─── Alpine Stone Head-to-Head Specification Matrix + Progressive <details> Drawers ─── */}
           <div>

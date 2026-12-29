@@ -17,6 +17,7 @@ import VanVisualHeader from "@/components/VanVisualHeader";
 import { SpecMeterBar, getVerifiedTelemetry } from "@/components/SpecTelemetry";
 import BuilderInquiryForm from "@/components/BuilderInquiryForm";
 import ShowroomRigCard from "@/components/ShowroomRigCard";
+import OwnershipProtectionCard from "@/components/OwnershipProtectionCard";
 import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
 import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 import {
@@ -457,6 +458,12 @@ export default async function BuilderDossierPage({
               </div>
             </div>
           </div>
+
+          <OwnershipProtectionCard
+            variant="builder"
+            builderName={builder.name}
+            builderSlug={builder.slug}
+          />
         </div>
       </section>
 

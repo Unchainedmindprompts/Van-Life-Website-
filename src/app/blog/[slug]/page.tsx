@@ -4,6 +4,8 @@ import Link from "next/link";
 import FreeAppInviteCard from "@/components/garage/FreeAppInviteCard";
 import BuyerConciergeCard from "@/components/BuyerConciergeCard";
 import FeelFeltFoundPivotCard from "@/components/FeelFeltFoundPivotCard";
+import OwnershipProtectionCard from "@/components/OwnershipProtectionCard";
+import { getArticleOwnershipMode } from "@/lib/ownership-partners";
 import { getFeelFeltFoundPivotForArticle } from "@/lib/partner-recommendations";
 import { notFound } from "next/navigation";
 import { posts } from "@/lib/posts";
@@ -639,6 +641,18 @@ export default async function BlogPostPage({
               <FeelFeltFoundPivotCard
                 plan={articlePivot}
                 campaign={`blog-${post.slug}`}
+              />
+            ) : null;
+          })()}
+
+          {/* Context-Matched Ownership Insurance, Extended Warranty & Rental Conversion Card */}
+          {(() => {
+            const ownershipMode = getArticleOwnershipMode(post.slug);
+            return ownershipMode ? (
+              <OwnershipProtectionCard
+                variant="article"
+                mode={ownershipMode}
+                subId={`blog-${post.slug}`}
               />
             ) : null;
           })()}

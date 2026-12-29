@@ -11,6 +11,7 @@ import {
 } from "@/lib/schema";
 import ForSaleDirectory from "@/components/ForSaleDirectory";
 import MarketplaceSpecChecker from "@/components/MarketplaceSpecChecker";
+import OwnershipProtectionCard from "@/components/OwnershipProtectionCard";
 import PageHeroBanner from "@/components/PageHeroBanner";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import { SpecMeterBar, getVerifiedTelemetry } from "@/components/SpecTelemetry";
@@ -189,6 +190,9 @@ export default function ForSalePage() {
 
       {/* Active Partner Inventory (when listings > 0) + Simple Van Finder & Partner Invite */}
       <ForSaleDirectory listings={publicListings} />
+
+      {/* Pre-Purchase Insurance, Extended Warranty & Weekend Floorplan Test Due Diligence */}
+      <OwnershipProtectionCard variant="for-sale" />
 
       {/* Challenger Brand & Factory Baseline Cards on Daylight Chalk */}
       <section className="relative z-10 py-18 md:py-22 px-6 bg-chalk text-ink overflow-x-clip">

@@ -306,6 +306,11 @@ export const ENTITIES: Record<string, EntityDef> = {
     name: "Roamly",
     sameAs: ["https://www.roamly.com"],
   },
+  "org:outdoorsy": {
+    "@type": "Brand",
+    name: "Outdoorsy",
+    sameAs: ["https://www.outdoorsy.com"],
+  },
   "topic:rvia-certification": {
     "@type": "Thing",
     name: "RVIA certification (NFPA 1192)",
@@ -383,6 +388,16 @@ export const ENTITIES: Record<string, EntityDef> = {
       "https://www.wikidata.org/wiki/Q131313",
     ],
   },
+  "topic:peer-to-peer-rv-rental": {
+    "@type": "Thing",
+    name: "Peer-to-peer camper van rental, IRS Section 280A tax rules & commercial rental insurance",
+    sameAs: ["https://www.law.cornell.edu/uscode/text/26/280A"],
+  },
+  "topic:rv-extended-warranty": {
+    "@type": "Thing",
+    name: "Motorhome vehicle service contract (VSC), ADAS windshield calibration & heavy-duty RV roadside towing",
+    sameAs: ["https://www.law.cornell.edu/uscode/text/15/2301"],
+  },
 };
 
 const UNVERIFIED_MODEL_ENTITY_URLS: Record<string, string> = {
@@ -426,6 +441,8 @@ const TOPIC_ENTITY_URLS: Record<string, string> = {
   "flatbed-truck-camper": `${SITE_URL}/blog/rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper#topic-flatbed-truck-camper`,
   "thermal-bridging": `${SITE_URL}/blog/aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper#topic-thermal-bridging`,
   "heat-pump-efficiency": `${SITE_URL}/blog/aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper#topic-heat-pump-efficiency`,
+  "peer-to-peer-rv-rental": `${SITE_URL}/blog/rent-camper-van-before-buying-or-list-on-outdoorsy-insurance-tax-math#topic-peer-to-peer-rv-rental`,
+  "rv-extended-warranty": `${SITE_URL}/blog/sprinter-camper-van-extended-warranty-windshield-roadside-insurance-guide#topic-rv-extended-warranty`,
 };
 
 export function entityId(key: string): string {
@@ -442,6 +459,9 @@ export function entityId(key: string): string {
   if (kind === "org") {
     if (slug === "roamly") {
       return `${SITE_URL}/blog/rvia-vs-noah-custom-camper-van-insurance-financing-resale#brand-roamly`;
+    }
+    if (slug === "outdoorsy") {
+      return `${SITE_URL}/blog/rent-camper-van-before-buying-or-list-on-outdoorsy-insurance-tax-math#brand-outdoorsy`;
     }
     if (BUILDER_BACKED_ORG_SLUGS.has(slug)) {
       return `${SITE_URL}/builders/${slug}#brand`;
