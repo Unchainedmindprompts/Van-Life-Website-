@@ -25,9 +25,11 @@ function tierPillCls(tier: PersonalFitTier): string {
 export default function ComparePersonalFitStrip({
   modelIds,
   onLoadSavedModels,
+  visibility = "always",
 }: {
   modelIds: string[];
   onLoadSavedModels?: (ids: string[]) => void;
+  visibility?: "always" | "active-only" | "empty-only";
 }) {
   const {
     profile,
@@ -61,6 +63,9 @@ export default function ComparePersonalFitStrip({
 
   /* ── Compact Bar When Visitor Has No Profile Set Yet ── */
   if (!hasProfile || !profile) {
+    if (visibility === "active-only") {
+      return null;
+    }
     return (
       <div className="mb-8 bg-stone-card border border-ink/16 rounded-sm px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs">
         <div className="flex items-start md:items-center gap-3">
@@ -110,6 +115,10 @@ export default function ComparePersonalFitStrip({
         </div>
       </div>
     );
+  }
+
+  if (visibility === "empty-only") {
+    return null;
   }
 
   const evaluations = modelIds.map((id) =>

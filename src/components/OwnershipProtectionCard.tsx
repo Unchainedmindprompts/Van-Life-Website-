@@ -29,12 +29,21 @@ export type OwnershipCardProps =
       matchupSlug: string;
     }
   | {
+      variant: "compare-workbench";
+      vans: VanModel[];
+    }
+  | {
       variant: "builder";
       builderName: string;
       builderSlug: string;
     }
   | {
       variant: "for-sale";
+    }
+  | {
+      variant: "article-inline";
+      mode: "insurance-focus" | "rental-and-insurance" | "warranty-and-glass";
+      subId: string;
     }
   | {
       variant: "article";
@@ -322,6 +331,143 @@ export default function OwnershipProtectionCard(props: OwnershipCardProps) {
     );
   }
 
+  if (props.variant === "compare-workbench") {
+    const selectedVans = props.vans;
+    const roamlyInsUrl = buildRoamlyAffiliateUrl(
+      "rv-insurance",
+      "compare-workbench-ins"
+    );
+    const roamlyVscUrl = buildRoamlyAffiliateUrl(
+      "extended-warranty",
+      "compare-workbench-vsc"
+    );
+
+    return (
+      <section
+        aria-label="Pre-Purchase Insurance and Weekend Test-Drive Check for Selected Vans"
+        className="my-10 bg-stone-card text-ink border border-ink/14 border-t-[4px] border-t-alpine rounded-sm p-6 sm:p-8 shadow-2xs"
+      >
+        <div className="max-w-3xl mb-6">
+          <p className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-alpine mb-1.5">
+            Narrowed It Down to {selectedVans.length} Rigs?
+          </p>
+          <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-ink leading-tight mb-2">
+            Check Real Monthly Insurance &amp; Weekend-Test Before You Decide.
+          </h3>
+          <p className="text-sm text-ink-muted leading-relaxed">
+            Spec tables narrow the shortlist&mdash;these two quick checks show
+            what each rig really costs to insure and how the layout feels on an
+            overnight trip.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* Left: Roamly $0 2-Min Insurance Quote */}
+          <div className="lg:col-span-5 bg-chalk border border-ink/12 rounded-sm p-5 flex flex-col justify-between space-y-4">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-alpine">
+                  01 · Real Monthly Insurance
+                </span>
+                <span className="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-xs bg-alpine/12 border border-alpine/35 text-alpine">
+                  $0 · 2-Min Quote
+                </span>
+              </div>
+              <p className="text-sm text-ink-muted leading-relaxed">
+                Agreed-Value RV insurance rates vary noticeably between Sprinter
+                diesel, Ford Transit AWD, Ram ProMaster, and 4x4 trucks. Run a
+                free 2-minute Roamly quote so you don&apos;t guess on monthly
+                ownership cost.
+              </p>
+            </div>
+            <div className="space-y-2.5 pt-2">
+              <a
+                href={roamlyInsUrl}
+                {...OWNERSHIP_SPONSORED_LINK_PROPS}
+                className="block w-full text-center px-4 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase bg-alpine hover:bg-basalt text-chalk rounded-sm transition-colors"
+              >
+                Get Free 2-Min Roamly Insurance Quote ↗
+              </a>
+              <p className="text-xs text-ink-muted leading-relaxed">
+                Comparing used or out-of-warranty units?{" "}
+                <a
+                  href={roamlyVscUrl}
+                  {...OWNERSHIP_SPONSORED_LINK_PROPS}
+                  className="font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
+                >
+                  Check RV Extended Warranty (VSC) ↗
+                </a>
+              </p>
+            </div>
+          </div>
+
+          {/* Right: Outdoorsy Weekend Test for the Selected Rigs */}
+          <div className="lg:col-span-7 bg-chalk border border-ink/12 rounded-sm p-5 flex flex-col justify-between space-y-4">
+            <div className="space-y-2">
+              <span className="block font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-signal-ink">
+                02 · Weekend Layout Test on Outdoorsy
+              </span>
+              <p className="text-sm text-ink-muted leading-relaxed">
+                Rent your top pick (or a matching chassis footprint where
+                factory-direct rigs are rare) near your zip before signing a
+                $150k&ndash;$300k+ purchase order:
+              </p>
+            </div>
+
+            <div
+              className={`grid grid-cols-1 gap-3 ${
+                selectedVans.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"
+              }`}
+            >
+              {selectedVans.map((van) => {
+                const rental = getModelRentalGuidance(van);
+                const rentUrl = buildOutdoorsyAffiliateUrl({
+                  mode: "search",
+                  keywords: rental.searchKeywords,
+                  subId: `compare-wb-${van.id}`,
+                });
+                return (
+                  <div
+                    key={van.id}
+                    className="bg-stone-card border border-ink/12 rounded-sm p-3.5 flex flex-col justify-between gap-3"
+                  >
+                    <div>
+                      <span
+                        className={`inline-block font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-xs border mb-1.5 ${
+                          rental.availability === "exact-model"
+                            ? "bg-alpine/12 border-alpine/35 text-alpine"
+                            : "bg-sand-warm border-ink/14 text-ink-muted"
+                        }`}
+                      >
+                        {rental.availability === "exact-model"
+                          ? "Exact Model"
+                          : "Comparable Chassis"}
+                      </span>
+                      <p className="font-display font-bold uppercase text-base text-ink leading-tight">
+                        {formatVanName(van.maker, van.name)}
+                      </p>
+                    </div>
+                    <a
+                      href={rentUrl}
+                      {...OWNERSHIP_SPONSORED_LINK_PROPS}
+                      className="block w-full text-center px-3 py-2.5 font-display font-bold text-xs tracking-[0.12em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
+                    >
+                      Test on Outdoorsy ↗
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <p className="text-[11px] text-ink-muted/85 mt-5 pt-3 border-t border-ink/10 leading-relaxed">
+          {OWNERSHIP_PARTNER_DISCLOSURE}
+        </p>
+      </section>
+    );
+  }
+
   if (props.variant === "compare") {
     const { leftVan, rightVan, matchupSlug } = props;
     const leftName = formatVanName(leftVan.maker, leftVan.name);
@@ -350,106 +496,128 @@ export default function OwnershipProtectionCard(props: OwnershipCardProps) {
     return (
       <section
         aria-label={`Weekend Test-Drive and Insurance Comparison for ${leftName} vs. ${rightName}`}
-        className="mb-16 bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-2xl"
+        className="mb-14 bg-stone-card text-ink border border-ink/14 border-t-[4px] border-t-signal rounded-sm p-6 sm:p-8 shadow-2xs"
       >
-        <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
-        <div className="p-6 sm:p-8 space-y-6">
-          <div>
-            <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne mb-1.5">
-              Real-World Tiebreaker // Test The Footprint &amp; Insurance Spread
-            </p>
-            <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-chalk leading-tight">
-              Torn Between {leftVan.name} And {rightVan.name}? Spend ~$500
-              Testing Before Spending {leftVan.priceRange}.
-            </h3>
-          </div>
+        <div className="max-w-3xl mb-6">
+          <p className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-signal-ink mb-1.5">
+            Real-World Tiebreaker
+          </p>
+          <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-ink leading-tight mb-2">
+            Torn Between {leftVan.name} and {rightVan.name}?
+          </h3>
+          <p className="text-sm text-ink-muted leading-relaxed">
+            Spec sheets show tank gallons and battery kWh, not how two adults
+            move past each other at 6:00 AM or what monthly Agreed-Value
+            insurance actually costs.
+          </p>
+        </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-7 bg-basalt-deep border border-white/14 rounded-sm p-5 space-y-4">
-              <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-alpine-bright">
-                01 // Weekend Floorplan &amp; Chassis Test On Outdoorsy
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* Left: Weekend Test on Outdoorsy */}
+          <div className="lg:col-span-7 bg-chalk border border-ink/12 rounded-sm p-5 flex flex-col justify-between space-y-4">
+            <div className="space-y-1.5">
+              <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-signal-ink">
+                01 · Weekend Layout Test on Outdoorsy
               </p>
-              <p className="text-xs sm:text-sm text-chalk/85 leading-relaxed">
-                Spec sheets show tank gallons and battery kWh, not how two
-                adults and a dog move past each other in the aisle at 6:00 AM or
-                how each chassis handles highway crosswinds. Where an exact
-                boutique rig isn&apos;t on rental apps, we point you honestly to
-                the matching underlying chassis footprint:
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                Where an exact factory-direct rig rarely appears on rental apps,
+                we point you honestly to the matching chassis footprint:
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                <div className="border border-white/14 rounded-xs p-3.5 flex flex-col justify-between gap-3 bg-basalt/55">
-                  <div>
-                    <span className="inline-block font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 bg-white/10 text-champagne mb-1.5">
-                      {leftRental.badge}
-                    </span>
-                    <p className="font-display font-bold uppercase text-base text-chalk">
-                      {leftName}
-                    </p>
-                  </div>
-                  <a
-                    href={leftRentUrl}
-                    {...OWNERSHIP_SPONSORED_LINK_PROPS}
-                    className="block text-center px-3 py-2.5 font-display font-bold text-xs tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-xs transition-colors"
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="bg-stone-card border border-ink/12 rounded-sm p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <span
+                    className={`inline-block font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-xs border mb-1.5 ${
+                      leftRental.availability === "exact-model"
+                        ? "bg-alpine/12 border-alpine/35 text-alpine"
+                        : "bg-sand-warm border-ink/14 text-ink-muted"
+                    }`}
                   >
-                    {leftRental.ctaLabel} ↗
-                  </a>
+                    {leftRental.badge}
+                  </span>
+                  <p className="font-display font-bold uppercase text-base text-ink leading-snug">
+                    {leftName}
+                  </p>
                 </div>
+                <a
+                  href={leftRentUrl}
+                  {...OWNERSHIP_SPONSORED_LINK_PROPS}
+                  className="block text-center px-3 py-2.5 font-display font-bold text-xs tracking-[0.13em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
+                >
+                  {leftRental.ctaLabel} ↗
+                </a>
+              </div>
 
-                <div className="border border-white/14 rounded-xs p-3.5 flex flex-col justify-between gap-3 bg-basalt/55">
-                  <div>
-                    <span className="inline-block font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 bg-white/10 text-champagne mb-1.5">
-                      {rightRental.badge}
-                    </span>
-                    <p className="font-display font-bold uppercase text-base text-chalk">
-                      {rightName}
-                    </p>
-                  </div>
-                  <a
-                    href={rightRentUrl}
-                    {...OWNERSHIP_SPONSORED_LINK_PROPS}
-                    className="block text-center px-3 py-2.5 font-display font-bold text-xs tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-xs transition-colors"
+              <div className="bg-stone-card border border-ink/12 rounded-sm p-4 flex flex-col justify-between gap-3">
+                <div>
+                  <span
+                    className={`inline-block font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-xs border mb-1.5 ${
+                      rightRental.availability === "exact-model"
+                        ? "bg-alpine/12 border-alpine/35 text-alpine"
+                        : "bg-sand-warm border-ink/14 text-ink-muted"
+                    }`}
                   >
-                    {rightRental.ctaLabel} ↗
-                  </a>
+                    {rightRental.badge}
+                  </span>
+                  <p className="font-display font-bold uppercase text-base text-ink leading-snug">
+                    {rightName}
+                  </p>
                 </div>
+                <a
+                  href={rightRentUrl}
+                  {...OWNERSHIP_SPONSORED_LINK_PROPS}
+                  className="block text-center px-3 py-2.5 font-display font-bold text-xs tracking-[0.13em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
+                >
+                  {rightRental.ctaLabel} ↗
+                </a>
               </div>
             </div>
+          </div>
 
-            <div className="lg:col-span-5 bg-basalt-deep border border-white/14 rounded-sm p-5 flex flex-col justify-between space-y-4">
-              <div className="space-y-2.5">
-                <p className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne">
-                  02 // Agreed-Value Insurance &amp; VSC Check
+          {/* Right: Roamly $0 Insurance Quote */}
+          <div className="lg:col-span-5 bg-chalk border border-ink/12 rounded-sm p-5 flex flex-col justify-between space-y-4">
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-alpine">
+                  02 · Real Insurance Spread
                 </p>
-                <p className="text-xs sm:text-sm text-chalk/85 leading-relaxed">
-                  Insurance premiums and extended service contracts differ
-                  sharply across Sprinter diesel, Transit AWD, ProMaster gas,
-                  and Class 5 4x4 trucks. Run a free 2-minute Agreed-Value
-                  motorhome quote with Roamly before finalizing your budget.
-                </p>
+                <span className="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-xs bg-alpine/12 border border-alpine/35 text-alpine">
+                  $0 · 2-Min Quote
+                </span>
               </div>
-              <div className="space-y-2 pt-2 border-t border-white/12">
-                <a
-                  href={roamlyInsUrl}
-                  {...OWNERSHIP_SPONSORED_LINK_PROPS}
-                  className="block w-full text-center px-4 py-2.5 font-display font-bold text-xs tracking-[0.15em] uppercase bg-champagne hover:bg-chalk text-basalt-deep rounded-xs transition-colors"
-                >
-                  Free 2-Min Roamly Insurance Quote ↗
-                </a>
+              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                Insurance premiums and extended warranties differ sharply across
+                Sprinter diesel, Transit AWD, ProMaster gas, and 4x4 trucks.
+                Check a real Agreed-Value motorhome quote before finalizing your
+                budget.
+              </p>
+            </div>
+            <div className="space-y-2.5 pt-2">
+              <a
+                href={roamlyInsUrl}
+                {...OWNERSHIP_SPONSORED_LINK_PROPS}
+                className="block w-full text-center px-4 py-3 font-display font-bold text-xs tracking-[0.14em] uppercase bg-alpine hover:bg-basalt text-chalk rounded-sm transition-colors"
+              >
+                Free 2-Min Roamly Insurance Quote ↗
+              </a>
+              <p className="text-xs text-ink-muted leading-relaxed">
+                Buying used or past factory warranty?{" "}
                 <a
                   href={roamlyVscUrl}
                   {...OWNERSHIP_SPONSORED_LINK_PROPS}
-                  className="block w-full text-center px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider border border-white/20 hover:border-champagne text-champagne hover:text-chalk rounded-xs transition-colors"
+                  className="font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
                 >
                   Compare Extended Warranty (VSC) ↗
                 </a>
-              </div>
+              </p>
             </div>
           </div>
-
-          <p className="text-[11px] text-chalk/65 font-mono pt-2 border-t border-white/10 leading-relaxed">
-            {OWNERSHIP_PARTNER_DISCLOSURE}
-          </p>
         </div>
+
+        <p className="text-[11px] text-ink-muted/85 mt-5 pt-3 border-t border-ink/10 leading-relaxed">
+          {OWNERSHIP_PARTNER_DISCLOSURE}
+        </p>
       </section>
     );
   }
@@ -687,17 +855,73 @@ export default function OwnershipProtectionCard(props: OwnershipCardProps) {
     );
   }
 
-  // variant === "article"
+  if (props.variant === "article-inline") {
+    const { mode, subId } = props;
+    const roamlyInsUrl = buildRoamlyAffiliateUrl("rv-insurance", `${subId}-ins`);
+    const roamlyVscUrl = buildRoamlyAffiliateUrl(
+      "extended-warranty",
+      `${subId}-vsc`
+    );
+
+    const isWarranty = mode === "warranty-and-glass";
+    const ctaHref = isWarranty ? roamlyVscUrl : roamlyInsUrl;
+    const badgeText = isWarranty
+      ? "Skip Dealership F&I Markups"
+      : "$0 · Free 2-Min Quote";
+    const eyebrowText = isWarranty
+      ? "Quick Out-of-Warranty Reality Check"
+      : "Quick Monthly Cost Check";
+    const headlineText = isWarranty
+      ? "Price a Direct RV Extended Warranty (VSC) Before Paying Out of Pocket"
+      : "Don't Guess on Insurance—Check a Real Agreed-Value RV Quote";
+    const bodyText = isWarranty
+      ? "Most Class B coach warranties expire in 12–24 months—leaving hydronic heaters, lithium inverters, and $2,000+ ADAS windshields exposed. See direct online VSC rates in two minutes."
+      : "Standard auto policies often read a converted camper van VIN as an empty cargo van and cap interior build coverage. Checking a real Agreed-Value RV quote with Roamly takes 2 minutes and costs $0.";
+    const buttonText = isWarranty
+      ? "Check Direct RV Extended Warranty (VSC) ↗"
+      : "Get Free 2-Min Roamly RV Insurance Quote ↗";
+
+    return (
+      <aside
+        aria-label={headlineText}
+        className="my-10 bg-chalk border border-ink/14 border-l-[4px] border-l-alpine rounded-xl p-5 sm:p-6 shadow-2xs"
+      >
+        <div className="flex flex-wrap items-center gap-2.5 mb-2">
+          <span className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-alpine">
+            {eyebrowText}
+          </span>
+          <span className="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-xs bg-alpine/12 border border-alpine/35 text-alpine">
+            {badgeText}
+          </span>
+        </div>
+        <h3 className="font-display font-extrabold uppercase text-xl sm:text-2xl text-ink leading-tight mb-2">
+          {headlineText}
+        </h3>
+        <p className="text-sm text-ink-muted leading-relaxed mb-4">
+          {bodyText}
+        </p>
+        <a
+          href={ctaHref}
+          {...OWNERSHIP_SPONSORED_LINK_PROPS}
+          className="inline-flex items-center justify-center px-5 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.13em] uppercase bg-alpine hover:bg-basalt text-chalk rounded-lg transition-colors"
+        >
+          {buttonText}
+        </a>
+        <p className="text-[11px] text-ink-muted/85 mt-3.5 pt-2.5 border-t border-ink/10 leading-relaxed">
+          {OWNERSHIP_PARTNER_DISCLOSURE}
+        </p>
+      </aside>
+    );
+  }
+
+  // variant === "article" (Calm Daylight Style)
   const { mode, subId } = props;
   const roamlyInsUrl = buildRoamlyAffiliateUrl("rv-insurance", `${subId}-ins`);
   const roamlyVscUrl = buildRoamlyAffiliateUrl(
     "extended-warranty",
     `${subId}-vsc`
   );
-  const roamlyGlassUrl = buildRoamlyAffiliateUrl(
-    "windshield",
-    `${subId}-glass`
-  );
+  const roamlyGlassUrl = buildRoamlyAffiliateUrl("windshield", `${subId}-glass`);
   const roamlyRoadsideUrl = buildRoamlyAffiliateUrl(
     "roadside-assistance",
     `${subId}-roadside`
@@ -715,146 +939,161 @@ export default function OwnershipProtectionCard(props: OwnershipCardProps) {
   return (
     <section
       aria-label="Verified Ownership Insurance, Extended Warranty and Rental Tools"
-      className="my-12 relative overflow-hidden bg-basalt text-chalk border border-white/16 rounded-2xl p-6 sm:p-8 shadow-xl"
+      className="my-12 bg-chalk text-ink border border-ink/14 border-l-[4px] border-l-signal rounded-xl p-6 sm:p-7 shadow-xs"
     >
-      <div className="absolute top-0 inset-x-0 h-[3px] bg-signal" />
-
       {mode === "rental-and-insurance" && (
-        <div className="space-y-5">
-          <div>
-            <p className="font-mono text-[11px] font-semibold tracking-[0.22em] uppercase text-champagne mb-2">
-              Try Before You Buy &amp; Rental-Permitting RV Insurance
-            </p>
-            <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-chalk leading-tight">
-              Run Your Own Weekend Test-Drive Or Rental-Eligible Policy Numbers.
-            </h2>
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-signal-ink">
+              Try Before You Buy
+            </span>
+            <span className="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-xs bg-sand-warm border border-ink/14 text-ink-muted">
+              Weekend Test · Near Your ZIP
+            </span>
           </div>
-          <p className="text-sm text-chalk/85 leading-relaxed">
-            Whether you are spending ~$500–$750 to cold-test a camper van layout
-            before buying or checking whether a rental-permitting policy pencils
-            out on your own rig, use the direct partner links below:
+          <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-ink leading-tight">
+            Weekend-Test a Camper Van Layout Before Spending $150k+.
+          </h2>
+          <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+            Spending one weekend sleeping, cooking, and parking in a comparable
+            van near home tells you more than ten showroom walkthroughs.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="pt-1">
             <a
               href={outdoorsyRentUrl}
               {...OWNERSHIP_SPONSORED_LINK_PROPS}
-              className="text-center px-4 py-3 font-display font-bold text-xs tracking-wider uppercase bg-signal hover:bg-signal-hover text-white rounded-lg transition-colors"
+              className="inline-flex items-center justify-center px-5 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-lg transition-colors"
             >
-              Rent a Camper Van on Outdoorsy ↗
+              Browse Camper Vans Near You on Outdoorsy ↗
             </a>
+          </div>
+          <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            Planning to rent yours out or check ownership insurance?{" "}
             <a
               href={outdoorsyHostUrl}
               {...OWNERSHIP_SPONSORED_LINK_PROPS}
-              className="text-center px-4 py-3 font-display font-bold text-xs tracking-wider uppercase bg-basalt-deep hover:bg-basalt-mid border border-white/25 hover:border-champagne text-champagne rounded-lg transition-colors"
+              className="font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
             >
-              Estimate Outdoorsy Host Earnings ↗
-            </a>
+              Estimate Outdoorsy Owner Earnings ↗
+            </a>{" "}
+            &middot;{" "}
             <a
               href={roamlyInsUrl}
               {...OWNERSHIP_SPONSORED_LINK_PROPS}
-              className="text-center px-4 py-3 font-display font-bold text-xs tracking-wider uppercase bg-champagne hover:bg-chalk text-basalt-deep rounded-lg transition-colors"
+              className="font-semibold text-alpine hover:text-ink underline underline-offset-4"
             >
-              Free Roamly Rental-OK Quote ↗
+              Free 2-Min Roamly RV Insurance Quote ↗
             </a>
-          </div>
+          </p>
         </div>
       )}
 
       {mode === "warranty-and-glass" && (
-        <div className="space-y-5">
-          <div>
-            <p className="font-mono text-[11px] font-semibold tracking-[0.22em] uppercase text-champagne mb-2">
-              Out-Of-Warranty Mechanical, House-System, Glass &amp; Towing Quotes
-            </p>
-            <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-chalk leading-tight">
-              Compare Real Extended Warranty, ADAS Glass &amp; Heavy Towing
-              Rates.
-            </h2>
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-alpine">
+              Out-of-Warranty Protection Check
+            </span>
+            <span className="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-xs bg-alpine/12 border border-alpine/35 text-alpine">
+              $0 · Free 2-Min Quote
+            </span>
           </div>
-          <p className="text-sm text-chalk/85 leading-relaxed">
-            Skip finance-office markups at the dealership desk. You can price
-            standalone motorhome Vehicle Service Contracts (VSC), heated ADAS
-            Sprinter/Transit windshield protection, heavy-duty RV roadside
-            towing, and Agreed-Value RV insurance directly online in two
-            minutes:
+          <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-ink leading-tight">
+            Lock Agreed-Value Insurance &amp; Compare Direct Warranty Rates.
+          </h2>
+          <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+            Skip dealership finance-office markups. Check true Agreed-Value RV
+            insurance first, then price standalone extended service plans,
+            heated ADAS windshield coverage, and heavy-duty RV towing online.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <a
-              href={roamlyVscUrl}
-              {...OWNERSHIP_SPONSORED_LINK_PROPS}
-              className="text-center px-4 py-3 font-display font-bold text-xs tracking-wider uppercase bg-signal hover:bg-signal-hover text-white rounded-lg transition-colors"
-            >
-              Check Roamly Extended Warranty (VSC) ↗
-            </a>
+          <div className="pt-1">
             <a
               href={roamlyInsUrl}
               {...OWNERSHIP_SPONSORED_LINK_PROPS}
-              className="text-center px-4 py-3 font-display font-bold text-xs tracking-wider uppercase bg-champagne hover:bg-chalk text-basalt-deep rounded-lg transition-colors"
+              className="inline-flex items-center justify-center px-5 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase bg-alpine hover:bg-basalt text-chalk rounded-lg transition-colors"
             >
-              Free 2-Min Agreed-Value RV Insurance ↗
+              Get Free 2-Min Agreed-Value RV Quote (Roamly) ↗
             </a>
+          </div>
+          <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            Also worth pricing on older or heavily traveled rigs:{" "}
+            <a
+              href={roamlyVscUrl}
+              {...OWNERSHIP_SPONSORED_LINK_PROPS}
+              className="font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
+            >
+              RV Extended Warranty (VSC) ↗
+            </a>{" "}
+            &middot;{" "}
             <a
               href={roamlyGlassUrl}
               {...OWNERSHIP_SPONSORED_LINK_PROPS}
-              className="text-center px-4 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase bg-basalt-deep border border-white/22 hover:border-champagne text-champagne rounded-lg transition-colors"
+              className="font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
             >
-              ADAS Windshield Protection ↗
-            </a>
+              ADAS Windshield Cover ↗
+            </a>{" "}
+            &middot;{" "}
             <a
               href={roamlyRoadsideUrl}
               {...OWNERSHIP_SPONSORED_LINK_PROPS}
-              className="text-center px-4 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase bg-basalt-deep border border-white/22 hover:border-champagne text-champagne rounded-lg transition-colors"
+              className="font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
             >
-              Heavy-Duty RV Roadside Towing ↗
+              Heavy-Duty RV Towing ↗
             </a>
-          </div>
+          </p>
         </div>
       )}
 
       {mode === "insurance-focus" && (
-        <div className="space-y-5">
-          <div>
-            <p className="font-mono text-[11px] font-semibold tracking-[0.22em] uppercase text-champagne mb-2">
-              2-Minute Agreed-Value RV &amp; Custom Conversion Quote
-            </p>
-            <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-chalk leading-tight">
-              Check Real Agreed-Value Insurance &amp; Warranty Numbers For Your
-              Rig.
-            </h2>
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-alpine">
+              Custom &amp; High-Value RV Protection
+            </span>
+            <span className="font-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-xs bg-alpine/12 border border-alpine/35 text-alpine">
+              RVIA · NOAH · Documented Builds
+            </span>
           </div>
-          <p className="text-sm text-chalk/85 leading-relaxed">
-            Whether you are insuring an RVIA factory Class B, a turnkey system
-            build, or a NOAH-certified custom Sprinter—or comparing out-of-pocket
-            risk once a 12-month factory coach warranty expires—get a real
-            Agreed-Value quote before binding coverage on a standard auto form:
+          <h2 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-ink leading-tight">
+            Check Real Agreed-Value Insurance Before Picking Up Your Rig.
+          </h2>
+          <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+            Whether you are buying an RVIA factory Class B, a factory-direct
+            composite rig, or a documented custom build, run a free 2-minute
+            Agreed-Value quote before letting a standard auto policy treat your
+            VIN like an empty cargo van.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="pt-1">
             <a
               href={roamlyInsUrl}
               {...OWNERSHIP_SPONSORED_LINK_PROPS}
-              className="px-5 py-3 font-display font-bold text-xs tracking-wider uppercase bg-signal hover:bg-signal-hover text-white rounded-lg transition-colors"
+              className="inline-flex items-center justify-center px-5 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase bg-alpine hover:bg-basalt text-chalk rounded-lg transition-colors"
             >
               Get Free 2-Min Roamly RV Insurance Quote ↗
             </a>
+          </div>
+          <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            Want to protect older systems or test a layout first?{" "}
             <a
               href={roamlyVscUrl}
               {...OWNERSHIP_SPONSORED_LINK_PROPS}
-              className="px-5 py-3 font-display font-bold text-xs tracking-wider uppercase bg-basalt-deep border border-white/25 hover:border-champagne text-champagne rounded-lg transition-colors"
+              className="font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
             >
               Check Extended Warranty (VSC) ↗
-            </a>
+            </a>{" "}
+            &middot;{" "}
             <a
               href={outdoorsyRentUrl}
               {...OWNERSHIP_SPONSORED_LINK_PROPS}
-              className="px-5 py-3 font-display font-bold text-xs tracking-wider uppercase bg-basalt-deep border border-white/25 hover:border-champagne text-chalk rounded-lg transition-colors"
+              className="font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
             >
-              Rent-Test a Van on Outdoorsy ↗
+              Weekend-Test a Van on Outdoorsy ↗
             </a>
-          </div>
+          </p>
         </div>
       )}
 
-      <p className="text-[11px] text-chalk/65 font-mono mt-5 pt-3 border-t border-white/10 leading-relaxed">
+      <p className="text-[11px] text-ink-muted/85 mt-5 pt-3 border-t border-ink/10 leading-relaxed">
         {OWNERSHIP_PARTNER_DISCLOSURE}
       </p>
     </section>

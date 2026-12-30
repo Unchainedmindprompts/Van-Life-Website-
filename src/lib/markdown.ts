@@ -66,6 +66,7 @@ import {
   renderArticleOwnershipMarkdown,
   renderBuilderOwnershipMarkdown,
   renderCompareOwnershipMarkdown,
+  renderCompareWorkbenchOwnershipMarkdown,
   renderModelOwnershipMarkdown,
 } from "./ownership-partners";
 
@@ -386,6 +387,9 @@ export function renderMarkdownForPath(
             "## Complete Verified Specification Matrix",
             "",
             ...dynamicTables,
+            ...renderCompareWorkbenchOwnershipMarkdown(
+              requestedProfiles.map((p) => p.van)
+            ),
             nextStepFooter(),
           ].join("\n")
         ),
@@ -406,6 +410,7 @@ export function renderMarkdownForPath(
           "",
           `Interactive & Markdown URL format: \`${ORIGIN}/compare?vans=winnebago-revel,storyteller-overland-mode\` (supports 2 or 3 model slugs separated by commas, plus an interactive 20-year RV payment and aftermarket upfit-tax calculator).`,
           "",
+          ...renderCompareWorkbenchOwnershipMarkdown(),
           `## ${COMPARE_MATCHUPS.length} Dedicated Head-to-Head Comparisons`,
           ...COMPARE_MATCHUPS.map(
             (m) =>

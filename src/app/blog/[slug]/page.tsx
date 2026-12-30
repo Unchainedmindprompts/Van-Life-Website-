@@ -304,6 +304,31 @@ export default async function BlogPostPage({
   const publishedIso = toUtcIso8601(post.date);
   const modifiedIso = toUtcIso8601(post.updated ?? post.date);
   const faqs = content.blocks.find((b) => b.type === "faq-group")?.faqs ?? [];
+  const ownershipMode = getArticleOwnershipMode(post.slug);
+
+  // Pick one natural mid-article insertion point on long guides (never right after a heading)
+  const nonFaqEndIdx = content.blocks.findIndex((b) => b.type === "faq-group");
+  const bodyLength = nonFaqEndIdx === -1 ? content.blocks.length : nonFaqEndIdx;
+  let midArticleBlockIndex = -1;
+  if (bodyLength >= 6) {
+    const targetIdx = Math.max(2, Math.floor(bodyLength * 0.4));
+    const safeTypes = new Set(["p", "ul", "ol", "table", "callout"]);
+    for (let offset = 0; offset < bodyLength; offset++) {
+      const forward = targetIdx + offset;
+      if (
+        forward < bodyLength - 1 &&
+        safeTypes.has(content.blocks[forward].type)
+      ) {
+        midArticleBlockIndex = forward;
+        break;
+      }
+      const backward = targetIdx - offset;
+      if (backward >= 2 && safeTypes.has(content.blocks[backward].type)) {
+        midArticleBlockIndex = backward;
+        break;
+      }
+    }
+  }
 
   const jsonLd = buildPageGraph([
     {
@@ -592,6 +617,13 @@ export default async function BlogPostPage({
                       <SuspensionMatcher compact />
                     </div>
                   )}
+                {i === midArticleBlockIndex && (
+                  <OwnershipProtectionCard
+                    variant="article-inline"
+                    mode={ownershipMode}
+                    subId={`blog-${post.slug}-mid`}
+                  />
+                )}
               </div>
             ))}
           </article>
@@ -646,16 +678,11 @@ export default async function BlogPostPage({
           })()}
 
           {/* Context-Matched Ownership Insurance, Extended Warranty & Rental Conversion Card */}
-          {(() => {
-            const ownershipMode = getArticleOwnershipMode(post.slug);
-            return ownershipMode ? (
-              <OwnershipProtectionCard
-                variant="article"
-                mode={ownershipMode}
-                subId={`blog-${post.slug}`}
-              />
-            ) : null;
-          })()}
+          <OwnershipProtectionCard
+            variant="article"
+            mode={ownershipMode}
+            subId={`blog-${post.slug}`}
+          />
 
           {/* First-Person Buyer Questions & Builder Intros Strip */}
           <div className="my-12">

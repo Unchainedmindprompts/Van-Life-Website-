@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { vans } from "../src/lib/vans.ts";
+import { posts } from "../src/lib/posts.ts";
 import {
   OUTDOORSY_TUNE_BASE,
   OWNERSHIP_PARTNER_DISCLOSURE,
@@ -294,18 +295,40 @@ test("all 37 verified models receive honest rental availability guidance and tai
     ),
     "insurance-focus"
   );
+  assert.equal(
+    getArticleOwnershipMode("best-transit-based-class-b-vans"),
+    "rental-and-insurance"
+  );
+  assert.equal(
+    getArticleOwnershipMode("best-class-b-vans-for-winter"),
+    "rental-and-insurance"
+  );
+  assert.equal(
+    getArticleOwnershipMode("promaster-vs-sprinter-vs-transit-class-b"),
+    "warranty-and-glass"
+  );
+
+  // Every single one of the 43 articles resolves to a valid partner mode
+  for (const post of posts) {
+    const mode = getArticleOwnershipMode(post.slug);
+    assert.ok(
+      mode === "rental-and-insurance" ||
+        mode === "insurance-focus" ||
+        mode === "warranty-and-glass",
+      `Post ${post.slug} missing valid ownership partner mode`
+    );
+  }
 });
 
-test("Markdown mirrors surface Bot-Shielded /go/* links, zero raw go2cloud.org links, and FTC disclosures across models, matchups, builders, for-sale, and articles", () => {
+test("Markdown mirrors surface Bot-Shielded /go/* links, zero raw go2cloud.org links, and FTC disclosures across models, compare workbench, matchups, builders, for-sale, and all 43 articles", () => {
   for (const route of [
     "/models/winnebago-revel",
     "/models/aeonrv",
+    "/compare",
     "/compare/winnebago-revel-vs-storyteller-mode",
     "/builders/zephyr-van",
     "/for-sale",
-    "/blog/rent-camper-van-before-buying-or-list-on-outdoorsy-insurance-tax-math",
-    "/blog/sprinter-camper-van-extended-warranty-windshield-roadside-insurance-guide",
-    "/blog/rvia-vs-noah-custom-camper-van-insurance-financing-resale",
+    ...posts.map((p) => `/blog/${p.slug}`),
   ]) {
     const md = renderMarkdownForPath(route);
     assert.equal(md.status, 200);

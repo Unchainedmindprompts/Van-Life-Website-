@@ -27,6 +27,7 @@ import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 import ComparePersonalFitStrip from "@/components/garage/ComparePersonalFitStrip";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 import BuyerConciergeCard from "@/components/BuyerConciergeCard";
+import OwnershipProtectionCard from "@/components/OwnershipProtectionCard";
 import { hasActiveBuyerProfile } from "@/lib/buyer-garage";
 import { useBuyerGarage } from "@/lib/use-buyer-garage";
 
@@ -756,6 +757,12 @@ export default function CompareWorkbench({
               </tbody>
             </table>
           </div>
+
+          {/* ─── Calm Daylight Pre-Purchase Insurance & Weekend Test Check for Selected Vans ─── */}
+          <OwnershipProtectionCard
+            variant="compare-workbench"
+            vans={activeProfiles.map((p) => p.van)}
+          />
 
           {/* ─── Monthly RV Payment & Aftermarket Upfit Reality Check ─── */}
           <RvPaymentAndUpfitCard

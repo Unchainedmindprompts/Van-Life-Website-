@@ -502,34 +502,114 @@ export function renderCompareOwnershipMarkdown(
   ];
 }
 
+export function renderCompareWorkbenchOwnershipMarkdown(
+  selectedVans?: VanModel[]
+): string[] {
+  const roamlyIns = buildRoamlyAffiliateUrl(
+    "rv-insurance",
+    "md-compare-wb-ins"
+  );
+  const roamlyVsc = buildRoamlyAffiliateUrl(
+    "extended-warranty",
+    "md-compare-wb-vsc"
+  );
+  const rentalLines =
+    selectedVans && selectedVans.length > 0
+      ? selectedVans.map((van) => {
+          const rental = getModelRentalGuidance(van);
+          const url = buildOutdoorsyAffiliateUrl({
+            mode: "search",
+            keywords: rental.searchKeywords,
+            subId: `md-compare-wb-${van.id}`,
+          });
+          return `- **Weekend-Test ${formatVanName(van.maker, van.name)} (${rental.badge}):** [${rental.ctaLabel}](${url}) *(sponsored)*`;
+        })
+      : [
+          `- **Weekend-Test a Camper Van Before Buying (Outdoorsy):** [Browse Class B & AWD camper vans near you on Outdoorsy](${buildOutdoorsyAffiliateUrl({ mode: "search", keywords: "class b camper van", subId: "md-compare-wb-rent" })}) *(sponsored)*`,
+        ];
+
+  return [
+    "## Pre-Purchase Insurance & Weekend Rental Checks",
+    `- **Free 2-Minute Agreed-Value RV Insurance Quote (Roamly):** Insurance rates vary sharply across Sprinter diesel, Transit AWD, ProMaster gas, and 4x4 trucks. [Get a free 2-minute Roamly RV insurance quote](${roamlyIns}) *(sponsored)* · [Check RV Extended Warranty (VSC)](${roamlyVsc}) *(sponsored)*`,
+    ...rentalLines,
+    `- *${OWNERSHIP_PARTNER_DISCLOSURE}*`,
+    "",
+  ];
+}
+
 export type ArticleOwnershipMode =
   | "insurance-focus"
   | "rental-and-insurance"
   | "warranty-and-glass";
 
 const ARTICLE_OWNERSHIP_MAP: Record<string, ArticleOwnershipMode> = {
+  // Rental-and-insurance: buying roundups, layout/fit/sleeping/winter/water/4x4 decision guides
   "rent-camper-van-before-buying-or-list-on-outdoorsy-insurance-tax-math":
     "rental-and-insurance",
   "how-much-does-a-class-b-van-cost": "rental-and-insurance",
   "class-b-van-buying-guide": "rental-and-insurance",
   "class-b-vans-that-sleep-four": "rental-and-insurance",
+  "best-transit-based-class-b-vans": "rental-and-insurance",
+  "best-class-b-vans-for-winter": "rental-and-insurance",
+  "best-sprinter-awd-camper-vans": "rental-and-insurance",
+  "best-compact-4x4-class-c-rvs": "rental-and-insurance",
+  "best-ram-promaster-class-b-vans": "rental-and-insurance",
+  "best-class-b-vans-under-175k": "rental-and-insurance",
+  "best-camper-vans-for-remote-work-starlink-lithium-desks":
+    "rental-and-insurance",
+  "remote-vans-vs-winnebago-revel-vs-storyteller-mode": "rental-and-insurance",
+  "winnebago-ekko-22a-vs-23b-price-payload-buying-guide":
+    "rental-and-insurance",
+  "entegra-condor-vs-accolade-xt-4x4-price-buying-guide":
+    "rental-and-insurance",
+  "revel-vs-travato": "rental-and-insurance",
+  "solis-vs-sequence": "rental-and-insurance",
+  "will-a-class-b-van-fit-in-a-garage-door-height-shop-depth":
+    "rental-and-insurance",
+  "class-b-van-bathrooms-wet-bath-dry-bath": "rental-and-insurance",
+  "class-b-fresh-water-capacity-compared": "rental-and-insurance",
+  "class-b-vans-with-cassette-toilets": "rental-and-insurance",
+  "4x4-van-is-it-worth-it": "rental-and-insurance",
+
+  // Warranty-and-glass: used vans, chassis reliability/diesel, suspension & weight upkeep
   "sprinter-camper-van-extended-warranty-windshield-roadside-insurance-guide":
     "warranty-and-glass",
   "buying-a-2021-2022-used-class-b-what-to-check": "warranty-and-glass",
   "should-you-buy-a-covid-era-used-van": "warranty-and-glass",
   "diesel-vs-gas-camper-van-dpf-def-mountain-passes": "warranty-and-glass",
-  "rvia-vs-noah-custom-camper-van-insurance-financing-resale":
-    "insurance-focus",
+  "winnebago-boldt-review": "warranty-and-glass",
+  "storyteller-overland-mode-suspension": "warranty-and-glass",
+  "camper-van-weight-distribution-gvwr-driver-side-lean-cat-scale":
+    "warranty-and-glass",
+  "promaster-vs-sprinter-vs-transit-class-b": "warranty-and-glass",
+
+  // Insurance-focus: custom builds, factory-direct high-value rigs, RVIA/NOAH, ownership math
+  "rvia-vs-noah-custom-camper-van-insurance-financing-resale": "insurance-focus",
   "cost-of-owning-a-class-b-van": "insurance-focus",
   "sportsmobile-vs-factory-class-b": "insurance-focus",
   "factory-direct-camper-van-builders-vs-rv-dealers-vs-custom-art-vans":
     "insurance-focus",
+  "field-van-vs-sportsmobile": "insurance-focus",
+  "sportsmobile-review": "insurance-focus",
+  "premier-camper-van-system-builders-vs-mass-market-rv-quality":
+    "insurance-focus",
+  "why-remote-vans-builds-professional-off-grid-tools-not-rv-park-cruisers":
+    "insurance-focus",
+  "remote-vans-review": "insurance-focus",
+  "aeonrv-yeti-cooler-on-wheels-best-extreme-weather-winter-camper":
+    "insurance-focus",
+  "winnebago-arka-20z-vs-rugged-mountain-x12-x14-denali-3s-class-5-4x4":
+    "insurance-focus",
+  "rugged-mountain-denali-3s-vs-4x4-super-c-flatbed-truck-camper":
+    "insurance-focus",
+  "why-composite-box-rvs-are-outgrowing-steel-camper-vans": "insurance-focus",
+  "off-grid-power-systems-class-b": "insurance-focus",
 };
 
 export function getArticleOwnershipMode(
   postSlug: string
-): ArticleOwnershipMode | null {
-  return ARTICLE_OWNERSHIP_MAP[postSlug] ?? null;
+): ArticleOwnershipMode {
+  return ARTICLE_OWNERSHIP_MAP[postSlug] ?? "rental-and-insurance";
 }
 
 export function renderArticleOwnershipMarkdown(postSlug: string): string[] {

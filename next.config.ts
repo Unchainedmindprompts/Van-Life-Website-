@@ -204,7 +204,7 @@ const nextConfig: NextConfig = {
       },
       {
         source:
-          "/((?!api|go/|go$|_next/static|_next/image|images|favicon\\.ico|icon\\.png|apple-icon\\.png|logo\\.png|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|agent\\.json|agents\\.json|.*\\.(?:jpg|jpeg|png|webp|avif|svg|js)).*)",
+          "/((?!api|go/|go$|_vercel|_next/static|_next/image|images|favicon\\.ico|icon\\.png|apple-icon\\.png|logo\\.png|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|agent\\.json|agents\\.json|.*\\.(?:jpg|jpeg|png|webp|avif|svg|js)).*)",
         headers: [
           {
             key: "Vary",
