@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { ORIGIN } from "@/lib/business";
 
 const PUBLIC_ALLOW = ["/", "/api/og/", "/api/spec-card/", "/api/window-sticker/"];
+const PUBLIC_DISALLOW = ["/api/", "/go/"];
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -9,7 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: PUBLIC_ALLOW,
-        disallow: ["/api/"],
+        disallow: PUBLIC_DISALLOW,
       },
       {
         userAgent: [
@@ -18,6 +19,8 @@ export default function robots(): MetadataRoute.Robots {
           "ChatGPT-User",
           "ClaudeBot",
           "Claude-Web",
+          "Claude-User",
+          "Claude-SearchBot",
           "PerplexityBot",
           "Google-Extended",
           "Applebot",
@@ -27,9 +30,10 @@ export default function robots(): MetadataRoute.Robots {
           "DuckDuckBot",
           "Amazonbot",
           "Meta-ExternalAgent",
+          "Meta-WebIndexer",
         ],
         allow: PUBLIC_ALLOW,
-        disallow: ["/api/"],
+        disallow: PUBLIC_DISALLOW,
       },
     ],
     sitemap: `${ORIGIN}/sitemap.xml`,

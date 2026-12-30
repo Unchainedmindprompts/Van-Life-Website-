@@ -54,7 +54,7 @@ export const OWNERSHIP_SPONSORED_LINK_PROPS = {
 export const OWNERSHIP_PARTNER_DISCLOSURE =
   "Partner disclosure: StarryVan may earn a referral fee from Roamly or Outdoorsy if you request a free quote, book a test rental, or list an RV—at zero extra cost to you. Specifications and honest model limitations remain 100% independent.";
 
-function sanitizeSubId(raw: string): string {
+export function sanitizePartnerSubId(raw: string): string {
   return (
     raw
       .trim()
@@ -66,30 +66,60 @@ function sanitizeSubId(raw: string): string {
   );
 }
 
+export const ROAMLY_CLEAN_FALLBACK_URLS: Record<RoamlyProductTarget, string> = {
+  "rv-insurance": "https://www.roamly.com/rv-insurance",
+  "extended-warranty": "https://www.roamly.com/service-plan",
+  "roadside-assistance": "https://www.roamly.com/roadside-assistance",
+  windshield: "https://www.roamly.com/windshield",
+  "tire-wheel": "https://www.roamly.com/tire-wheel",
+  carshare: "https://www.roamly.com/carshare-insurance",
+};
+
 /**
- * Builds a verified Roamly Tune tracking link using official `url_id` targets so
- * `tid={transaction_id}` is always forwarded for Server-Postback conversion credit.
+ * Builds the underlying Tune / HasOffers tracking URL for Roamly (Offer #28) using
+ * official `url_id` targets so `tid={transaction_id}` is forwarded for Server-Postback
+ * conversion credit. Only invoked server-side after passing the `/go/roamly` Bot Shield.
  */
-export function buildRoamlyAffiliateUrl(
+export function buildRoamlyTuneDirectUrl(
   product: RoamlyProductTarget,
   subId: string
 ): string {
-  const cleanSub = sanitizeSubId(subId);
+  const cleanSub = sanitizePartnerSubId(subId);
   const urlId = ROAMLY_LANDING_URL_IDS[product];
   return `${ROAMLY_TUNE_BASE}&url_id=${urlId}&source=starryvan&aff_sub=${encodeURIComponent(cleanSub)}`;
 }
 
 /**
- * Builds a verified Outdoorsy Tune tracking link for general RV search, listing an RV,
- * or keyword-filtered model/chassis search while preserving `hotid={transaction_id}`
- * and `aff_sub={aff_sub}` server-postback macros.
+ * Clean non-affiliate Roamly landing URL served to bots, crawlers, link verifiers,
+ * and prefetch proxies so automated hits never pollute Tune click/EPC reports.
  */
-export function buildOutdoorsyAffiliateUrl(options: {
+export function buildRoamlyCleanUrl(product: RoamlyProductTarget): string {
+  return ROAMLY_CLEAN_FALLBACK_URLS[product];
+}
+
+/**
+ * Public first-party Bot-Shielded Roamly link rendered in HTML and Markdown across
+ * StarryVan (`https://starryvan.com/go/roamly?...`).
+ */
+export function buildRoamlyAffiliateUrl(
+  product: RoamlyProductTarget,
+  subId: string
+): string {
+  const cleanSub = sanitizePartnerSubId(subId);
+  return `https://starryvan.com/go/roamly?p=${encodeURIComponent(product)}&sub=${encodeURIComponent(cleanSub)}`;
+}
+
+/**
+ * Builds the underlying Tune / HasOffers tracking URL for Outdoorsy (Offer #2) while
+ * preserving `hotid={transaction_id}` and `aff_sub={aff_sub}` server-postback macros.
+ * Only invoked server-side after passing the `/go/outdoorsy` Bot Shield.
+ */
+export function buildOutdoorsyTuneDirectUrl(options: {
   mode: "search" | "list-your-rv";
   keywords?: string;
   subId: string;
 }): string {
-  const cleanSub = sanitizeSubId(options.subId);
+  const cleanSub = sanitizePartnerSubId(options.subId);
   if (options.mode === "list-your-rv") {
     return `${OUTDOORSY_TUNE_BASE}&url_id=${OUTDOORSY_LANDING_URL_IDS["list-your-rv"]}&source=starryvan&aff_sub=${encodeURIComponent(cleanSub)}`;
   }
@@ -103,6 +133,47 @@ export function buildOutdoorsyAffiliateUrl(options: {
   const macroDest = `https://www.outdoorsy.com/rv-search?keywords=${kwParam}&hotid={transaction_id}&offer_id=${OUTDOORSY_OFFER_ID}&cam=751&subcam=${TUNE_AFFILIATE_ID}&aff_sub={aff_sub}&utm_source=StarryVan&utm_medium=affiliate&utm_campaign=hasoffers`;
 
   return `${OUTDOORSY_TUNE_BASE}&source=starryvan&aff_sub=${encodeURIComponent(cleanSub)}&url=${encodeURIComponent(macroDest)}`;
+}
+
+/**
+ * Clean non-affiliate Outdoorsy landing URL served to bots, crawlers, link verifiers,
+ * and prefetch proxies so automated hits never pollute Tune click/EPC reports.
+ */
+export function buildOutdoorsyCleanUrl(options: {
+  mode: "search" | "list-your-rv";
+  keywords?: string;
+}): string {
+  if (options.mode === "list-your-rv") {
+    return "https://www.outdoorsy.com/list-your-rv";
+  }
+  const trimmedKeywords = options.keywords?.trim();
+  if (!trimmedKeywords) {
+    return "https://www.outdoorsy.com/rv-search";
+  }
+  const kwParam = encodeURIComponent(trimmedKeywords).replace(/%20/g, "+");
+  return `https://www.outdoorsy.com/rv-search?keywords=${kwParam}`;
+}
+
+/**
+ * Public first-party Bot-Shielded Outdoorsy link rendered in HTML and Markdown across
+ * StarryVan (`https://starryvan.com/go/outdoorsy?...`).
+ */
+export function buildOutdoorsyAffiliateUrl(options: {
+  mode: "search" | "list-your-rv";
+  keywords?: string;
+  subId: string;
+}): string {
+  const cleanSub = sanitizePartnerSubId(options.subId);
+  if (options.mode === "list-your-rv") {
+    return `https://starryvan.com/go/outdoorsy?m=list-your-rv&sub=${encodeURIComponent(cleanSub)}`;
+  }
+
+  const trimmedKeywords = options.keywords?.trim();
+  if (!trimmedKeywords) {
+    return `https://starryvan.com/go/outdoorsy?m=search&sub=${encodeURIComponent(cleanSub)}`;
+  }
+
+  return `https://starryvan.com/go/outdoorsy?m=search&kw=${encodeURIComponent(trimmedKeywords)}&sub=${encodeURIComponent(cleanSub)}`;
 }
 
 export type RentalAvailabilityKind = "exact-model" | "comparable-chassis";

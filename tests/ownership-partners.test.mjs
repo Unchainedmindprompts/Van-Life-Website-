@@ -11,16 +11,39 @@ import {
   ROAMLY_TUNE_BASE,
   TUNE_AFFILIATE_ID,
   buildOutdoorsyAffiliateUrl,
+  buildOutdoorsyTuneDirectUrl,
   buildRoamlyAffiliateUrl,
+  buildRoamlyTuneDirectUrl,
   getArticleOwnershipMode,
   getModelProtectionPlan,
   getModelRentalGuidance,
 } from "../src/lib/ownership-partners.ts";
+import {
+  classifyPartnerClickRequest,
+  resolvePartnerRedirect,
+} from "../src/lib/partner-bot-shield.ts";
 import { renderMarkdownForPath } from "../src/lib/markdown.ts";
 
 const ROOT = process.cwd();
 
-test("Roamly (offer_id=28) and Outdoorsy (offer_id=2) affiliate builders preserve aff_id=3143, official url_ids, and server-postback macros", () => {
+function mockReq(method, ua, extraHeaders = {}) {
+  const lower = Object.fromEntries(
+    Object.entries({ "user-agent": ua, ...extraHeaders }).map(([k, v]) => [
+      k.toLowerCase(),
+      v,
+    ])
+  );
+  return {
+    method,
+    headers: {
+      get(name) {
+        return lower[name.toLowerCase()] ?? null;
+      },
+    },
+  };
+}
+
+test("Roamly (offer_id=28) and Outdoorsy (offer_id=2) public builders emit Bot-Shielded /go/* links while direct builders preserve aff_id=3143, official url_ids, and server-postback macros", () => {
   assert.equal(TUNE_AFFILIATE_ID, "3143");
   assert.equal(
     ROAMLY_TUNE_BASE,
@@ -38,38 +61,64 @@ test("Roamly (offer_id=28) and Outdoorsy (offer_id=2) affiliate builders preserv
   for (const [product, expectedUrlId] of Object.entries(
     ROAMLY_LANDING_URL_IDS
   )) {
-    const url = buildRoamlyAffiliateUrl(product, "Model Winnebago Revel!");
-    assert.ok(url.startsWith(ROAMLY_TUNE_BASE));
-    assert.ok(url.includes(`&url_id=${expectedUrlId}&`));
-    assert.ok(url.includes("&source=starryvan&aff_sub=model-winnebago-revel"));
+    const publicUrl = buildRoamlyAffiliateUrl(product, "Model Winnebago Revel!");
+    assert.equal(
+      publicUrl,
+      `https://starryvan.com/go/roamly?p=${encodeURIComponent(product)}&sub=model-winnebago-revel`
+    );
+
+    const directUrl = buildRoamlyTuneDirectUrl(product, "Model Winnebago Revel!");
+    assert.ok(directUrl.startsWith(ROAMLY_TUNE_BASE));
+    assert.ok(directUrl.includes(`&url_id=${expectedUrlId}&`));
+    assert.ok(
+      directUrl.includes("&source=starryvan&aff_sub=model-winnebago-revel")
+    );
   }
 
-  const hostUrl = buildOutdoorsyAffiliateUrl({
+  const hostPublic = buildOutdoorsyAffiliateUrl({
     mode: "list-your-rv",
     subId: "blog-host",
   });
   assert.equal(
-    hostUrl,
+    hostPublic,
+    "https://starryvan.com/go/outdoorsy?m=list-your-rv&sub=blog-host"
+  );
+  assert.equal(
+    buildOutdoorsyTuneDirectUrl({ mode: "list-your-rv", subId: "blog-host" }),
     "https://outdoorsyinc.go2cloud.org/aff_c?offer_id=2&aff_id=3143&url_id=11&source=starryvan&aff_sub=blog-host"
   );
 
-  const generalSearchUrl = buildOutdoorsyAffiliateUrl({
+  const generalSearchPublic = buildOutdoorsyAffiliateUrl({
     mode: "search",
     subId: "forsale-hub",
   });
   assert.equal(
-    generalSearchUrl,
+    generalSearchPublic,
+    "https://starryvan.com/go/outdoorsy?m=search&sub=forsale-hub"
+  );
+  assert.equal(
+    buildOutdoorsyTuneDirectUrl({ mode: "search", subId: "forsale-hub" }),
     "https://outdoorsyinc.go2cloud.org/aff_c?offer_id=2&aff_id=3143&url_id=51&source=starryvan&aff_sub=forsale-hub"
   );
 
-  const keywordSearchUrl = buildOutdoorsyAffiliateUrl({
+  const keywordSearchPublic = buildOutdoorsyAffiliateUrl({
     mode: "search",
     keywords: "winnebago revel",
     subId: "model-revel",
   });
-  assert.ok(keywordSearchUrl.startsWith(OUTDOORSY_TUNE_BASE));
-  assert.ok(keywordSearchUrl.includes("aff_sub=model-revel"));
-  const parsed = new URL(keywordSearchUrl);
+  assert.equal(
+    keywordSearchPublic,
+    "https://starryvan.com/go/outdoorsy?m=search&kw=winnebago%20revel&sub=model-revel"
+  );
+
+  const keywordSearchDirect = buildOutdoorsyTuneDirectUrl({
+    mode: "search",
+    keywords: "winnebago revel",
+    subId: "model-revel",
+  });
+  assert.ok(keywordSearchDirect.startsWith(OUTDOORSY_TUNE_BASE));
+  assert.ok(keywordSearchDirect.includes("aff_sub=model-revel"));
+  const parsed = new URL(keywordSearchDirect);
   const deepTarget = parsed.searchParams.get("url") ?? "";
   assert.ok(
     deepTarget.startsWith(
@@ -81,18 +130,124 @@ test("Roamly (offer_id=28) and Outdoorsy (offer_id=2) affiliate builders preserv
   assert.ok(deepTarget.includes("aff_sub={aff_sub}"));
 });
 
-test("all 37 verified models receive honest rental availability guidance and tailored Roamly protection plans", () => {
+test("Bot Shield forwards real human desktop/mobile/in-app browsers to Tune and shields Tune from crawlers, AI bots, HEAD probes, and prefetches", () => {
+  const humanUAs = [
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/345.0.698756432 Mobile/15E148 Safari/604.1",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22C152 [FBAN/FBIOS;FBAV/492.0.0.45.106]",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0",
+  ];
+
+  for (const ua of humanUAs) {
+    const req = mockReq("GET", ua);
+    const c = classifyPartnerClickRequest(req);
+    assert.equal(c.isBot, false, `Expected human browser for UA: ${ua}`);
+
+    const roamlyRes = resolvePartnerRedirect(
+      "roamly",
+      new URLSearchParams("p=rv-insurance&sub=model-revel-ins"),
+      req
+    );
+    assert.equal(roamlyRes.isBot, false);
+    assert.equal(
+      roamlyRes.destinationUrl,
+      "https://outdoorsyinc.go2cloud.org/aff_c?offer_id=28&aff_id=3143&url_id=28&source=starryvan&aff_sub=model-revel-ins"
+    );
+
+    const outdoorsyRes = resolvePartnerRedirect(
+      "outdoorsy",
+      new URLSearchParams("m=search&kw=winnebago+revel&sub=model-revel-rent"),
+      req
+    );
+    assert.equal(outdoorsyRes.isBot, false);
+    assert.ok(
+      outdoorsyRes.destinationUrl.startsWith(
+        "https://outdoorsyinc.go2cloud.org/aff_c?offer_id=2&aff_id=3143"
+      )
+    );
+  }
+
+  const botCases = [
+    mockReq(
+      "HEAD",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    ),
+    mockReq(
+      "GET",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      { "sec-purpose": "prefetch" }
+    ),
+    mockReq(
+      "GET",
+      "Mozilla/5.0 (compatible; Meta-WebIndexer/1.1; +https://developers.facebook.com/docs/sharing/webmasters/crawler)"
+    ),
+    mockReq(
+      "GET",
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)"
+    ),
+    mockReq(
+      "GET",
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot"
+    ),
+    mockReq(
+      "GET",
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot"
+    ),
+    mockReq(
+      "GET",
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +Claude-User@anthropic.com)"
+    ),
+    mockReq("GET", "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"),
+    mockReq("GET", "Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)"),
+    mockReq("GET", "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)"),
+    mockReq("GET", "curl/8.7.1"),
+    mockReq("GET", ""),
+  ];
+
+  for (const req of botCases) {
+    const roamlyRes = resolvePartnerRedirect(
+      "roamly",
+      new URLSearchParams("p=extended-warranty&sub=model-revel-vsc"),
+      req
+    );
+    assert.equal(roamlyRes.isBot, true);
+    assert.equal(roamlyRes.destinationUrl, "https://www.roamly.com/service-plan");
+    assert.ok(!roamlyRes.destinationUrl.includes("go2cloud.org"));
+
+    const outdoorsyRes = resolvePartnerRedirect(
+      "outdoorsy",
+      new URLSearchParams("m=search&kw=winnebago+revel&sub=model-revel-rent"),
+      req
+    );
+    assert.equal(outdoorsyRes.isBot, true);
+    assert.equal(
+      outdoorsyRes.destinationUrl,
+      "https://www.outdoorsy.com/rv-search?keywords=winnebago+revel"
+    );
+    assert.ok(!outdoorsyRes.destinationUrl.includes("go2cloud.org"));
+  }
+});
+
+test("all 37 verified models receive honest rental availability guidance and tailored Bot-Shielded Roamly protection plans", () => {
   for (const van of vans) {
     const rental = getModelRentalGuidance(van);
     const protection = getModelProtectionPlan(van, "model");
     assert.ok(rental.headline.length >= 20);
     assert.ok(rental.explanation.length >= 40);
     assert.ok(rental.searchKeywords.trim().length >= 3);
-    assert.ok(protection.insuranceUrl.includes("offer_id=28&aff_id=3143"));
-    assert.ok(protection.warrantyUrl.includes("url_id=25"));
+    assert.ok(
+      protection.insuranceUrl.startsWith(
+        "https://starryvan.com/go/roamly?p=rv-insurance&sub="
+      )
+    );
+    assert.ok(
+      protection.warrantyUrl.startsWith(
+        "https://starryvan.com/go/roamly?p=extended-warranty&sub="
+      )
+    );
   }
 
-  // Rentable factory staples use exact-model
   assert.equal(
     getModelRentalGuidance(vans.find((v) => v.id === "winnebago-revel"))
       .availability,
@@ -104,7 +259,6 @@ test("all 37 verified models receive honest rental availability guidance and tai
     "exact-model"
   );
 
-  // Factory-direct & Class 5 expedition rigs state honestly that exact rentals are rare
   for (const directId of [
     "aeonrv",
     "aeonrv-ext",
@@ -122,7 +276,6 @@ test("all 37 verified models receive honest rental availability guidance and tai
     );
   }
 
-  // High-intent ownership & buying articles map cleanly
   assert.equal(
     getArticleOwnershipMode(
       "rent-camper-van-before-buying-or-list-on-outdoorsy-insurance-tax-math"
@@ -143,7 +296,7 @@ test("all 37 verified models receive honest rental availability guidance and tai
   );
 });
 
-test("Markdown mirrors surface sponsored Roamly/Outdoorsy links and FTC disclosures across models, matchups, builders, for-sale, and articles", () => {
+test("Markdown mirrors surface Bot-Shielded /go/* links, zero raw go2cloud.org links, and FTC disclosures across models, matchups, builders, for-sale, and articles", () => {
   for (const route of [
     "/models/winnebago-revel",
     "/models/aeonrv",
@@ -157,8 +310,12 @@ test("Markdown mirrors surface sponsored Roamly/Outdoorsy links and FTC disclosu
     const md = renderMarkdownForPath(route);
     assert.equal(md.status, 200);
     assert.ok(
-      md.body.includes("outdoorsyinc.go2cloud.org/aff_c?offer_id="),
-      `${route} Markdown missing Tune affiliate URL`
+      md.body.includes("https://starryvan.com/go/"),
+      `${route} Markdown missing Bot-Shielded /go/ partner URL`
+    );
+    assert.ok(
+      !md.body.includes("go2cloud.org"),
+      `${route} Markdown leaked raw go2cloud.org URL`
     );
     assert.ok(
       md.body.includes("*(sponsored)*"),
@@ -171,7 +328,7 @@ test("Markdown mirrors surface sponsored Roamly/Outdoorsy links and FTC disclosu
   }
 });
 
-test("every built HTML go2cloud.org link carries rel='sponsored noopener noreferrer' (when built)", (t) => {
+test("built HTML leaks zero raw go2cloud.org links and every /go/* partner link carries rel='sponsored noopener noreferrer' (when built)", (t) => {
   const buildAppDir = path.join(ROOT, ".next/server/app");
   if (!fs.existsSync(buildAppDir)) {
     t.skip(".next/server/app not present yet");
@@ -191,35 +348,40 @@ test("every built HTML go2cloud.org link carries rel='sponsored noopener norefer
   }
 
   let sponsoredLinkCount = 0;
-  const anchorRe = /<a\s+[^>]*href="https:\/\/outdoorsyinc\.go2cloud\.org\/[^"]*"[^>]*>/gi;
+  const shieldAnchorRe =
+    /<a\s+[^>]*href="https:\/\/starryvan\.com\/go\/(?:roamly|outdoorsy)\?[^"]*"[^>]*>/gi;
 
   for (const file of walkHtml(buildAppDir)) {
     const rel = path.relative(buildAppDir, file);
     const html = fs.readFileSync(file, "utf8");
-    const matches = html.match(anchorRe) ?? [];
+    assert.ok(
+      !html.includes("outdoorsyinc.go2cloud.org"),
+      `${rel} leaked raw outdoorsyinc.go2cloud.org URL in built HTML`
+    );
+    const matches = html.match(shieldAnchorRe) ?? [];
     for (const tag of matches) {
       sponsoredLinkCount++;
       assert.match(
         tag,
         /rel="sponsored noopener noreferrer"/,
-        `${rel} go2cloud.org link missing rel="sponsored noopener noreferrer": ${tag}`
+        `${rel} /go/ partner link missing rel="sponsored noopener noreferrer": ${tag}`
       );
       assert.match(
         tag,
         /target="_blank"/,
-        `${rel} go2cloud.org link missing target="_blank": ${tag}`
+        `${rel} /go/ partner link missing target="_blank": ${tag}`
       );
     }
     if (matches.length > 0) {
       assert.ok(
         html.includes("StarryVan may earn a referral fee from Roamly or Outdoorsy"),
-        `${rel} rendered go2cloud.org affiliate link without visible FTC disclosure`
+        `${rel} rendered /go/ partner link without visible FTC disclosure`
       );
     }
   }
 
   assert.ok(
     sponsoredLinkCount >= 200,
-    `Expected >= 200 verified sponsored go2cloud.org anchors across built HTML, found ${sponsoredLinkCount}`
+    `Expected >= 200 verified sponsored /go/ partner anchors across built HTML, found ${sponsoredLinkCount}`
   );
 });

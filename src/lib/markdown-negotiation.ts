@@ -12,6 +12,8 @@ export function isNegotiablePath(pathname: string): boolean {
   if (
     pathname.startsWith("/api/") ||
     pathname === "/api" ||
+    pathname === "/go" ||
+    pathname.startsWith("/go/") ||
     pathname === "/v" ||
     pathname.startsWith("/v/") ||
     pathname.startsWith("/_next/") ||
