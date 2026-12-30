@@ -7,16 +7,22 @@ import {
 export default function FeelFeltFoundPivotCard({
   plan,
   campaign,
+  embedded = false,
 }: {
   plan: FeelFeltFoundPivotPlan;
   campaign: string;
+  embedded?: boolean;
 }) {
   return (
     <section
       aria-label="Direct and Repeatable System Builder Alternatives"
-      className="my-12 bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-2xl"
+      className={
+        embedded
+          ? "bg-basalt text-chalk overflow-hidden"
+          : "my-12 bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-2xl"
+      }
     >
-      <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+      {!embedded && <div className="h-[3px] w-full bg-signal" aria-hidden="true" />}
       <div className="p-6 sm:p-8 space-y-6">
         <div>
           <div className="inline-flex items-center gap-3 mb-2.5">

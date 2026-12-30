@@ -864,14 +864,14 @@ export function renderMarkdownForPath(
       body: frontmatter(
         {
           title:
-            "Camper Van Factory Price & Spec Lookup + Vans For Sale | Starry Van",
-          description: `Look up real factory MSRP, lithium battery kWh, water tank sizes, roof height, and four-season plumbing across ${vans.length} Class B and 4x4 camper vans.`,
+            "Before You Buy a Camper Van: Spec Lookup, RV Insurance & Test Rentals | Starry Van",
+          description: `Independent pre-purchase checks across ${vans.length} Class B and 4x4 camper vans: verify real factory MSRP and specs, check free 2-minute Agreed-Value RV insurance, and weekend-test a layout before wiring money.`,
           canonical: `${ORIGIN}/for-sale`,
         },
         [
-          "# Camper Van Factory Price & Spec Lookup + Vans For Sale",
+          "# Before You Buy a Camper Van Anywhere (Spec Lookup, Insurance & Test Rentals)",
           "",
-          "Every turnkey Class B van and open custom-builder slot on StarryVan is standardized across six camper-van fundamentals generic classifieds omit: normalized lithium kWh, garage-door height & bumper length, interior standing room, fresh/gray/toilet architecture, 4-season plumbing, and drivetrain.",
+          "StarryVan does not sell vans or take dealer kickbacks. Use these 3 independent pre-purchase checks before wiring money to any dealer or private seller: (1) check real factory specs and MSRP, (2) run a free 2-minute Agreed-Value RV insurance and used-warranty quote, and (3) weekend-test a comparable layout near you.",
           "",
           ...inventoryLines,
           "## Pre-Purchase Insurance, Extended Warranty & Weekend Test-Drive Checks",

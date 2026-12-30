@@ -32,7 +32,6 @@ import VanVisualHeader, {
 } from "@/components/VanVisualHeader";
 import CrossoverTradeoffBanner from "@/components/CrossoverTradeoffBanner";
 import {
-  SpecMeterBar,
   SpecPillRow,
   getVerifiedTelemetry,
 } from "@/components/SpecTelemetry";
@@ -46,14 +45,13 @@ import {
 } from "@/lib/spec-receipt";
 import { getMatchupsForModel } from "@/lib/compare-matchups";
 import { getPayloadProfile } from "@/lib/payload-calculator";
-import ClippedScrollWindow from "@/components/kinetic/ClippedScrollWindow";
-import SideGlideShowcase from "@/components/kinetic/SideGlideShowcase";
 import PersonalFitReceiptCard from "@/components/garage/PersonalFitReceiptCard";
 import SaveToGarageButton from "@/components/garage/SaveToGarageButton";
 import FloorplanAndScaleStudio from "@/components/FloorplanAndScaleStudio";
 import StreetPriceAndPdiCockpit from "@/components/StreetPriceAndPdiCockpit";
 import FeelFeltFoundPivotCard from "@/components/FeelFeltFoundPivotCard";
 import OwnershipProtectionCard from "@/components/OwnershipProtectionCard";
+import BuyerConciergeCard from "@/components/BuyerConciergeCard";
 import { getFeelFeltFoundPivotForModel } from "@/lib/partner-recommendations";
 import {
   getStreetPriceIntelligence,
@@ -270,13 +268,21 @@ export default async function ModelPage({
   const matchingListings = getListingsForModel(slug);
 
   const occcNumeral = payload?.publishedOcccLbs
-    ? `${payload.publishedOcccLbs.toLocaleString("en-US")} LB`
+    ? `${payload.publishedOcccLbs.toLocaleString("en-US")} lb`
     : payload
-      ? `~${payload.defaultStickerOcccLbs.toLocaleString("en-US")} LB`
-      : "VERIFY VIN";
+      ? `~${payload.defaultStickerOcccLbs.toLocaleString("en-US")} lb`
+      : "Verify VIN";
   const occcCaption = payload?.publishedOcccLbs
     ? "Published Payload"
     : "Est. Sticker OCCC";
+
+  const streetBandLabel = priceIntel
+    ? priceIntel.estimatedStreetLowUsd === priceIntel.estimatedStreetHighUsd
+      ? `$${priceIntel.estimatedStreetLowUsd.toLocaleString("en-US")}`
+      : `$${priceIntel.estimatedStreetLowUsd.toLocaleString("en-US")}–$${priceIntel.estimatedStreetHighUsd.toLocaleString("en-US")}`
+    : undefined;
+
+  const totalLedgerSpecCount = specRows.length + (startingPrice ? 1 : 0);
 
   const headlineProps = ["freshWaterGal", "sleeps", "exteriorLength", "gvwr"]
     .map((key) => {
@@ -444,12 +450,12 @@ export default async function ModelPage({
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      {/* ─── Band 1: Sculpted Basalt-Obsidian Showroom Crown + 4-Cell Monumental Cockpit Strip ─── */}
-      <header className="relative z-10 bg-basalt-deep text-chalk border-b border-white/14 pt-28 pb-14 md:pt-34 md:pb-16 px-6">
-        <div className="max-w-7xl mx-auto">
+      {/* ─── Band 1: Calm Editorial Hero + Clean 4-Number Glance Strip ─── */}
+      <header className="relative z-10 bg-basalt-deep text-chalk border-b border-white/14 pt-28 pb-12 md:pt-34 md:pb-14 px-6">
+        <div className="max-w-6xl mx-auto">
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-chalk/70 mb-6"
+            className="flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase text-chalk/65 mb-6"
           >
             <Link href="/" className="hover:text-champagne transition-colors">
               Home
@@ -465,26 +471,25 @@ export default async function ModelPage({
             <span className="text-champagne font-semibold">{displayName}</span>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left Column: Showroom Monument, Tagline, Answer-First Intro & Quick Actions */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Column: Title, Plain-English Summary & 2 Calm Actions */}
             <div className="lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-3 mb-4">
-                <span className="w-10 h-[3px] bg-signal shrink-0" aria-hidden="true" />
+              <div className="flex flex-wrap items-center gap-2.5 mb-4">
                 <span
-                  className={`font-mono text-[10px] font-semibold tracking-[0.2em] uppercase px-2.5 py-1 border ${
+                  className={`font-mono text-[10px] font-semibold tracking-[0.16em] uppercase px-2.5 py-1 border ${
                     isCrossoverTruck
                       ? "bg-signal/15 border-signal text-champagne"
-                      : "bg-basalt border-white/18 text-chalk/90"
+                      : "bg-basalt border-white/18 text-chalk/85"
                   }`}
                 >
                   {wingLabel}
                 </span>
                 {van.orderStatus === "production-hiatus" && (
-                  <span className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase px-2.5 py-1 border bg-amber-950/75 border-amber-500/80 text-amber-300">
+                  <span className="font-mono text-[10px] font-semibold tracking-[0.14em] uppercase px-2.5 py-1 border bg-amber-950/75 border-amber-500/80 text-amber-300">
                     Production Hiatus — Orders Paused
                   </span>
                 )}
-                <span className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne">
+                <span className="font-mono text-xs font-semibold tracking-[0.16em] uppercase text-champagne">
                   MY{ledger.modelYear} · {van.maker}
                 </span>
               </div>
@@ -500,11 +505,11 @@ export default async function ModelPage({
                 )}
 
               <div className="flex flex-wrap items-end justify-between gap-4 mb-3">
-                <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl md:text-6xl text-chalk leading-[0.94] tracking-tight">
+                <h1 className="font-display font-extrabold uppercase text-4xl sm:text-5xl md:text-6xl text-chalk leading-[0.95] tracking-tight">
                   {displayName}
                 </h1>
                 <div className="bg-basalt border border-white/15 px-4 py-2 rounded-sm">
-                  <span className="block font-mono text-[10px] tracking-[0.18em] uppercase text-chalk/60">
+                  <span className="block font-mono text-[10px] tracking-[0.16em] uppercase text-chalk/60">
                     Verified Base MSRP
                   </span>
                   <span className="block font-mono font-bold text-lg sm:text-xl text-champagne">
@@ -543,7 +548,7 @@ export default async function ModelPage({
                 />
               </div>
 
-              <p className="article-intro text-chalk/90 text-base md:text-lg leading-relaxed border-l-[3px] border-signal pl-5 mb-7">
+              <p className="article-intro text-chalk/90 text-base md:text-lg leading-relaxed border-l-[3px] border-signal pl-5 mb-7 max-w-2xl">
                 <RichText text={content.intro} />
               </p>
 
@@ -554,7 +559,7 @@ export default async function ModelPage({
                       ? `/compare/${modelMatchups[0].slug}`
                       : `/compare?vans=${slug},${comparePartner}`
                   }
-                  className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg shadow-black/35"
+                  className="px-6 py-3.5 text-xs sm:text-sm font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg shadow-black/30"
                 >
                   Compare Side-by-Side &rarr;
                 </Link>
@@ -563,26 +568,13 @@ export default async function ModelPage({
                   surface="dark"
                   showOpenLink
                 />
-                <CopySpecReceiptButton receiptText={specReceipt} />
-                <Link
-                  href={`/systems/payload-calculator?model=${slug}`}
-                  className="px-4 py-3 text-xs font-display font-bold tracking-[0.15em] uppercase bg-basalt hover:bg-basalt-mid border border-white/20 hover:border-champagne text-chalk rounded-sm transition-colors"
-                >
-                  Payload &amp; Water Math
-                </Link>
-                <Link
-                  href={`/for-sale?model=${slug}#buyer-alert`}
-                  className="px-4 py-3 text-xs font-display font-bold tracking-[0.15em] uppercase bg-basalt hover:bg-basalt-mid border border-white/20 hover:border-champagne text-chalk rounded-sm transition-colors"
-                >
-                  Set Buyer Alert
-                </Link>
               </div>
             </div>
 
-            {/* Right Column: Sculpted Basalt Monolith Stage */}
+            {/* Right Column: Clean Photo Stage (Zero Meter-Bar Clutter) */}
             <div className="lg:col-span-5 bg-basalt border border-white/15 rounded-sm overflow-hidden shadow-2xl">
               <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
-              <div className="p-4 sm:p-5">
+              <div className="p-3.5 sm:p-4">
                 <VanVisualHeader
                   modelId={slug}
                   fallbackChassis={van.chassis}
@@ -591,79 +583,44 @@ export default async function ModelPage({
                   showCaption
                   className="rounded-xs overflow-hidden border border-white/12"
                 />
-
-                <div className="mt-4 pt-4 border-t border-white/12 space-y-3">
-                  <SpecMeterBar
-                    label="Verified Base Price"
-                    icon="price"
-                    valueText={van.priceRange}
-                    numericValue={telemetry.priceUsd}
-                    maxValue={isCrossoverTruck ? 510000 : 315000}
-                    tone="earth"
-                    surface="dark"
-                  />
-                  <SpecMeterBar
-                    label="House Power"
-                    icon="power"
-                    valueText={telemetry.batteryShort}
-                    numericValue={telemetry.batteryKwh}
-                    maxValue={17}
-                    tone="forest"
-                    surface="dark"
-                  />
-                  <SpecMeterBar
-                    label="Fresh Water"
-                    icon="water"
-                    valueText={telemetry.freshShort}
-                    numericValue={telemetry.freshGal}
-                    maxValue={isCrossoverTruck ? 120 : 40}
-                    tone="forest"
-                    surface="dark"
-                  />
-                </div>
               </div>
             </div>
           </div>
 
-          {/* ─── 4-Cell Monumental Cockpit Strip ─── */}
-          <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 border border-white/16 bg-basalt rounded-sm overflow-hidden">
-            <div className="p-5 border-b lg:border-b-0 border-r border-white/14">
-              <div className="flex items-center justify-between gap-2 mb-1">
-                <span className="font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-chalk/60">
-                  01 // {occcCaption}
-                </span>
-                <span className="font-mono text-[10px] font-bold uppercase px-1.5 py-0.5 bg-alpine/30 text-alpine-bright">
-                  OCCC
-                </span>
-              </div>
-              <span className="block font-display font-extrabold text-3xl sm:text-4xl text-chalk leading-none tracking-tight">
+          {/* ─── Clean 4-Number Glance Strip ─── */}
+          <div className="mt-9 grid grid-cols-2 lg:grid-cols-4 border border-white/14 bg-basalt rounded-sm overflow-hidden">
+            <div className="p-4 sm:p-5 border-b lg:border-b-0 border-r border-white/12">
+              <span className="block font-mono text-[10px] font-semibold tracking-[0.14em] uppercase text-chalk/60 mb-1">
+                {occcCaption}
+              </span>
+              <span className="block font-display font-extrabold text-2xl sm:text-3xl text-chalk leading-none tracking-tight">
                 {occcNumeral}
               </span>
-              <span className="block font-mono text-[11px] text-champagne/85 mt-1.5 truncate">
-                GVWR: {payload?.gvwrDisplay ?? "See ledger"}
+              <span className="block font-mono text-[11px] text-champagne/80 mt-1.5 truncate">
+                GVWR: {payload?.gvwrDisplay ?? "See specs"}
               </span>
             </div>
 
-            <div className="p-5 border-b lg:border-b-0 lg:border-r border-white/14">
-              <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-chalk/60 mb-1">
-                02 // House Lithium / Bank
+            <div className="p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-white/12">
+              <span className="block font-mono text-[10px] font-semibold tracking-[0.14em] uppercase text-chalk/60 mb-1">
+                House Battery
               </span>
-              <span className="block font-display font-extrabold text-3xl sm:text-4xl text-chalk leading-none tracking-tight truncate">
+              <span className="block font-display font-extrabold text-2xl sm:text-3xl text-chalk leading-none tracking-tight truncate">
                 {telemetry.batteryShort}
               </span>
-              <span className="block font-mono text-[11px] text-champagne/85 mt-1.5">
+              <span className="block font-mono text-[11px] text-champagne/80 mt-1.5">
                 {telemetry.batteryKwh && telemetry.batteryKwh >= 8
                   ? "Off-grid A/C capable"
                   : "Shore / generator A/C"}
               </span>
             </div>
 
-            <div className="p-5 border-r border-white/14">
-              <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-chalk/60 mb-1">
-                03 // 4-Season Plumbing
+            <div className="p-4 sm:p-5 border-r border-white/12">
+              <span className="block font-mono text-[10px] font-semibold tracking-[0.14em] uppercase text-chalk/60 mb-1">
+                Winter Rating
               </span>
               <span
-                className={`block font-display font-extrabold text-3xl sm:text-4xl leading-none tracking-tight uppercase ${
+                className={`block font-display font-extrabold text-2xl sm:text-3xl leading-none tracking-tight uppercase ${
                   van.winterRating === "Four-season"
                     ? "text-alpine-bright"
                     : "text-chalk"
@@ -671,24 +628,20 @@ export default async function ModelPage({
               >
                 {van.winterRating}
               </span>
-              <span className="block font-mono text-[11px] text-champagne/85 mt-1.5 truncate">
-                Fresh: {telemetry.freshShort} (
-                {payload && payload.fullFreshWaterLbs > 0
-                  ? `${payload.fullFreshWaterLbs} lbs full`
-                  : "verified"}
-                )
+              <span className="block font-mono text-[11px] text-champagne/80 mt-1.5 truncate">
+                Fresh water: {telemetry.freshShort}
               </span>
             </div>
 
-            <div className="p-5">
-              <span className="block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-chalk/60 mb-1">
-                04 // Exterior Length &amp; Bay
+            <div className="p-4 sm:p-5">
+              <span className="block font-mono text-[10px] font-semibold tracking-[0.14em] uppercase text-chalk/60 mb-1">
+                Exterior Length
               </span>
-              <span className="block font-display font-extrabold text-3xl sm:text-4xl text-chalk leading-none tracking-tight truncate">
+              <span className="block font-display font-extrabold text-2xl sm:text-3xl text-chalk leading-none tracking-tight truncate">
                 {visualSpec.lengthLabel}
               </span>
-              <span className="block font-mono text-[11px] text-champagne/85 mt-1.5">
-                {visualSpec.garageRefFeet}-Ft Garage / Shop Door Ref
+              <span className="block font-mono text-[11px] text-champagne/80 mt-1.5">
+                {visualSpec.garageRefFeet}-ft garage door ref
               </span>
             </div>
           </div>
@@ -703,414 +656,466 @@ export default async function ModelPage({
         />
       )}
 
-      {/* ─── Band 2: Daylight Desert Chalk Editorial Review & Sculpted Basalt Monolith Callouts ─── */}
-      <section className="relative z-10 bg-chalk text-ink border-b border-ink/14 py-16 md:py-22 px-6 overflow-x-clip">
-        <div className="max-w-5xl mx-auto">
-          <div className="mb-10">
-            <PersonalFitReceiptCard modelId={slug} />
+      {/* ─── Band 2: Calm Plain-English Buying Guide on Daylight Chalk ─── */}
+      <section className="relative z-10 bg-chalk text-ink border-b border-ink/12 py-14 md:py-20 px-6">
+        <div className="max-w-4xl mx-auto">
+          {/* Returning visitors with a saved profile see their personal fit right away; first-time visitors go straight to the 30-Second Buyer Verdict */}
+          <div className="empty:hidden mb-10">
+            <PersonalFitReceiptCard modelId={slug} visibility="active-only" />
           </div>
 
-          <FloorplanAndScaleStudio
-            modelName={displayName}
-            sleepsDisplay={van.sleepsDisplay}
-            geometry={floorplanGeometry}
-          />
-
-          <div className="inline-flex items-center gap-3 mb-3">
-            <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
-            <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-              01 // Real-World Buyer Fit &amp; Pricing Reality
-            </span>
-          </div>
-
-          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl md:text-5xl text-ink leading-[0.96] mb-5">
-            Who is the {van.name} for?
-          </h2>
-
-          <div className="space-y-4 text-ink/90 text-base md:text-lg leading-relaxed max-w-4xl">
-            {content.whoFor.map((para, i) => (
-              <p key={i}>
-                <RichText text={para} />
-              </p>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap gap-2.5 my-7">
-            {van.bestFor.map((item, i) => (
-              <span
-                key={i}
-                className="inline-flex items-center gap-2 bg-stone-card border border-ink/16 rounded-sm px-3.5 py-2 text-ink text-sm font-medium shadow-2xs"
-              >
-                <span className="font-mono text-signal-ink font-bold">+</span>
-                <span>{item}</span>
+          {/* ─── 1. 30-Second Buyer Verdict ─── */}
+          <div className="mb-12">
+            <div className="inline-flex items-center gap-3 mb-2.5">
+              <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+              <span className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-signal-ink">
+                30-Second Buyer Verdict
               </span>
-            ))}
-          </div>
+            </div>
 
-          {/* Sculpted Basalt Monoliths: Strengths vs. Trade-Offs */}
-          <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-ink mt-14 mb-6">
-            Where does the {van.name} shine, and where does it compromise?
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-14">
-            <SideGlideShowcase direction="left" distancePx={48}>
-              <div className="bg-basalt text-chalk border border-white/14 rounded-sm overflow-hidden h-full shadow-xl">
-                <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
-                <div className="p-6 sm:p-7">
-                  <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne mb-4">
-                    Who It Fits // Verified Strengths
-                  </p>
-                  <ul className="space-y-3.5">
-                    {van.highlights.map((item, i) => (
-                      <li
-                        key={i}
-                        className="flex gap-3 text-chalk/90 text-sm sm:text-base leading-relaxed"
-                      >
-                        <span className="font-mono text-alpine-bright font-bold mt-0.5 shrink-0">
-                          +
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </SideGlideShowcase>
+            <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl md:text-[42px] text-ink leading-[0.98] mb-4">
+              Is the {van.name} Right for You?
+            </h2>
 
-            <SideGlideShowcase direction="right" distancePx={48}>
-              <div className="bg-basalt text-chalk border border-white/14 rounded-sm overflow-hidden h-full shadow-xl">
-                <div className="h-[3px] w-full bg-champagne" aria-hidden="true" />
-                <div className="p-6 sm:p-7">
-                  <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-chalk/65 mb-4">
-                    Who Should Pass // Honest Trade-Offs
-                  </p>
-                  <ul className="space-y-3.5">
-                    {van.considerations.map((item, i) => (
-                      <li
-                        key={i}
-                        className="flex gap-3 text-chalk/85 text-sm sm:text-base leading-relaxed"
-                      >
-                        <span className="font-mono text-signal font-bold mt-0.5 shrink-0">
-                          &ndash;
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </SideGlideShowcase>
-          </div>
-
-          {/* Pricing Story on Alpine Stone */}
-          <div className="bg-stone-card border border-ink/14 rounded-sm overflow-hidden shadow-xs mb-14">
-            <div className="h-[3px] w-16 bg-signal" aria-hidden="true" />
-            <div className="p-6 sm:p-8">
-              <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-signal-ink mb-2">
-                MSRP vs. Real Out-the-Door Sticker
-              </p>
-              <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-ink mb-4">
-                What does the {van.name} actually cost?
-              </h2>
-              <div className="space-y-4 text-ink/90 text-base leading-relaxed">
-                <p>
-                  <RichText text={content.priceStory} />
+            {/* Quick Price Reality Callout */}
+            <div className="bg-stone-card border border-ink/14 rounded-sm px-5 py-4 mb-7 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span className="block font-mono text-[10px] font-semibold tracking-[0.16em] uppercase text-ink-muted">
+                  Real Price Reality
+                </span>
+                <p className="text-sm sm:text-base text-ink font-medium mt-0.5">
+                  Base MSRP <strong className="font-mono">{van.priceRange}</strong>
+                  {streetBandLabel && (
+                    <>
+                      {" "}
+                      &middot; Typical street range{" "}
+                      <strong className="font-mono text-signal-ink">
+                        {streetBandLabel}
+                      </strong>
+                    </>
+                  )}
                 </p>
-                <p>
-                  <RichText text={van.priceNote} /> See how it compares line by
-                  line in our{" "}
-                  <Link
-                    href={`/compare?vans=${slug},${comparePartner}`}
-                    className="text-signal-ink font-semibold underline hover:text-ink"
+              </div>
+              {priceIntel && (
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-xs bg-sand-warm border border-ink/14 text-ink">
+                  {priceIntel.architectureBadge}
+                </span>
+              )}
+            </div>
+
+            {/* Calm Daylight Who It Fits vs. Who Should Skip It */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+              <div className="bg-stone-card border border-ink/14 border-t-[3px] border-t-alpine rounded-sm p-6 shadow-2xs">
+                <p className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-alpine mb-4">
+                  Who It Fits
+                </p>
+                <ul className="space-y-3">
+                  {van.highlights.map((item, i) => (
+                    <li
+                      key={i}
+                      className="flex gap-2.5 text-ink/90 text-sm sm:text-[15px] leading-relaxed"
+                    >
+                      <span className="font-mono text-alpine font-bold mt-0.5 shrink-0">
+                        +
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="bg-stone-card border border-ink/14 border-t-[3px] border-t-signal rounded-sm p-6 shadow-2xs">
+                <p className="font-mono text-xs font-bold tracking-[0.16em] uppercase text-signal-ink mb-4">
+                  Who Should Skip It
+                </p>
+                <ul className="space-y-3">
+                  {van.considerations.map((item, i) => (
+                    <li
+                      key={i}
+                      className="flex gap-2.5 text-ink/85 text-sm sm:text-[15px] leading-relaxed"
+                    >
+                      <span className="font-mono text-signal-ink font-bold mt-0.5 shrink-0">
+                        &ndash;
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Plain-English Editorial Overview */}
+            <div className="space-y-4 text-ink/90 text-base md:text-[17px] leading-relaxed max-w-3xl">
+              {content.whoFor.map((para, i) => (
+                <p key={i}>
+                  <RichText text={para} />
+                </p>
+              ))}
+            </div>
+
+            {van.bestFor.length > 0 && (
+              <div className="flex flex-wrap gap-2 mt-6">
+                {van.bestFor.map((item, i) => (
+                  <span
+                    key={i}
+                    className="inline-flex items-center gap-1.5 bg-stone-card border border-ink/14 rounded-sm px-3 py-1.5 text-ink text-xs sm:text-sm font-medium"
                   >
-                    interactive side-by-side comparison
-                  </Link>
-                  .
-                </p>
+                    <span className="font-mono text-alpine font-bold">+</span>
+                    <span>{item}</span>
+                  </span>
+                ))}
               </div>
+            )}
+          </div>
+
+          {/* ─── Contextual Prompt #1: Weekend Test-Drive Right Next to Layout & Fit ─── */}
+          <OwnershipProtectionCard variant="model-rental" van={van} />
+
+          {/* Expandable Drawer #1: Interactive Floorplan & Garage Fit Check */}
+          <details className="cockpit-drawer mb-14 bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-2xs">
+            <summary className="cursor-pointer select-none px-5 py-4 flex items-center justify-between gap-4 hover:bg-sand-warm/45 transition-colors">
+              <div>
+                <span className="block font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-signal-ink">
+                  Interactive Tool &middot; Floorplan &amp; Garage Check
+                </span>
+                <span className="block font-display font-bold uppercase text-lg sm:text-xl text-ink mt-0.5">
+                  Inspect Day / Night Cabin Layout &amp; {visualSpec.garageRefFeet}-Ft Door Fit ({visualSpec.lengthLabel})
+                </span>
+              </div>
+              <span
+                aria-hidden="true"
+                className="cockpit-plus inline-block font-mono text-2xl leading-none text-signal-ink transition-transform duration-200 shrink-0"
+              >
+                +
+              </span>
+            </summary>
+            <FloorplanAndScaleStudio
+              modelName={displayName}
+              sleepsDisplay={van.sleepsDisplay}
+              geometry={floorplanGeometry}
+              embedded
+            />
+          </details>
+
+          {/* ─── 2. Real Price & Ownership Cost ─── */}
+          <div className="mb-8 pt-10 border-t border-ink/12">
+            <div className="inline-flex items-center gap-3 mb-2.5">
+              <span className="w-8 h-[3px] bg-alpine" aria-hidden="true" />
+              <span className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-alpine">
+                Real Cost &amp; Protection
+              </span>
+            </div>
+            <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-ink leading-[0.98] mb-4">
+              What Does the {van.name} Actually Cost?
+            </h2>
+            <div className="space-y-4 text-ink/90 text-base md:text-[17px] leading-relaxed max-w-3xl">
+              <p>
+                <RichText text={content.priceStory} />
+              </p>
+              <p>
+                <RichText text={van.priceNote} /> See how it compares line by
+                line in our{" "}
+                <Link
+                  href={`/compare?vans=${slug},${comparePartner}`}
+                  className="text-signal-ink font-semibold underline underline-offset-4 hover:text-ink"
+                >
+                  interactive side-by-side comparison
+                </Link>
+                .
+              </p>
             </div>
           </div>
 
-          {priceIntel && <StreetPriceAndPdiCockpit intel={priceIntel} />}
+          {/* ─── Contextual Prompt #2: Free $0 2-Min RV Insurance Check Right Next to Price ─── */}
+          <OwnershipProtectionCard variant="model-insurance" van={van} />
 
-          {pivotPlan && (
-            <FeelFeltFoundPivotCard
-              plan={pivotPlan}
-              campaign={`model-${slug}`}
-            />
+          {/* Expandable Drawer #2: Street-Price Upgrade Estimator & PDI Checklist */}
+          {priceIntel && (
+            <details className="cockpit-drawer mb-14 bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-2xs">
+              <summary className="cursor-pointer select-none px-5 py-4 flex items-center justify-between gap-4 hover:bg-sand-warm/45 transition-colors">
+                <div>
+                  <span className="block font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-alpine">
+                    Interactive Tool &middot; Pricing &amp; Lot Checklist
+                  </span>
+                  <span className="block font-display font-bold uppercase text-lg sm:text-xl text-ink mt-0.5">
+                    Estimate Trail-Ready Upgrades &amp; Lot Inspection Checklist (4 Checks)
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="cockpit-plus inline-block font-mono text-2xl leading-none text-signal-ink transition-transform duration-200 shrink-0"
+                >
+                  +
+                </span>
+              </summary>
+              <StreetPriceAndPdiCockpit
+                intel={priceIntel}
+                showConcierge={false}
+                embedded
+              />
+            </details>
           )}
 
-          <OwnershipProtectionCard variant="model" van={van} />
-
-          {/* Primary-Source Specification Ledger + Progressive <details> Cockpit Drawer */}
-          <div>
-            <div className="inline-flex items-center gap-3 mb-3">
-              <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-                02 // Primary-Source Fact Ledger
-              </span>
-            </div>
-            <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-ink mb-3">
-              What are the {van.name}&apos;s verified specifications?
-            </h2>
-            <p className="text-ink-muted leading-relaxed mb-6 text-sm md:text-base max-w-3xl">
-              Every figure below is the manufacturer&apos;s published number,
-              recorded in our fact ledger with its primary source. Where a
-              figure comes from a dealer sticker because the manufacturer omits
-              it, the source column states that openly.
-            </p>
-
-            {/* Core Decision Specs Table */}
-            <div className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-xs">
-              <div className="bg-basalt text-chalk px-5 py-3 flex items-center justify-between">
-                <span className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-champagne">
-                  Core Platform &amp; Off-Grid Specs
-                </span>
-                <span className="font-mono text-[11px] text-chalk/70">
-                  Verified {formatDate(content.verifiedDate)}
-                </span>
+          {/* ─── 3. Full Primary-Source Spec Ledger (100% SSR HTML Inside Calm Drawer) ─── */}
+          <div className="pt-10 border-t border-ink/12 mb-12">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+              <div>
+                <div className="inline-flex items-center gap-3 mb-2">
+                  <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
+                  <span className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-signal-ink">
+                    Verified Specs &amp; Sources
+                  </span>
+                </div>
+                <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-ink leading-[0.98]">
+                  Full {van.name} Specification Ledger
+                </h2>
+                <p className="text-ink-muted text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+                  Verified {formatDate(content.verifiedDate)} against{" "}
+                  {van.maker}&apos;s published specifications, with every source
+                  linked openly.
+                </p>
               </div>
-              <table className="w-full text-sm">
-                <tbody className="divide-y divide-ink/10">
-                  {startingPrice && (
-                    <tr className="bg-sand-warm/55">
-                      <td className="py-3.5 px-5 text-ink font-semibold w-2/5 align-top">
-                        Starting price
-                      </td>
-                      <td className="py-3.5 px-5 font-mono font-bold text-ink align-top">
-                        ${startingPrice.toLocaleString("en-US")}
-                        <span className="block font-sans text-xs font-normal text-ink-muted mt-0.5">
-                          Base MSRP, before options
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-5 text-right align-top">
-                        <a
-                          href={priceSourceUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-xs font-semibold text-signal-ink hover:text-ink underline whitespace-nowrap"
-                        >
-                          {priceIsManufacturer
-                            ? `${van.maker} ↗`
-                            : "Dealer listing ↗"}
-                        </a>
-                      </td>
-                    </tr>
-                  )}
-                  {coreSpecRows.map(({ key, label, attr }, idx) => (
-                    <tr
-                      key={key}
-                      className={
-                        idx % 2 === 0 ? "bg-stone-card" : "bg-chalk/65"
-                      }
-                    >
-                      <td className="py-3 px-5 text-ink-muted font-medium align-top">
-                        {label}
-                      </td>
-                      <td className="py-3 px-5 text-ink font-semibold align-top">
-                        {formatValue(attr)}
-                      </td>
-                      <td className="py-3 px-5 text-right align-top">
-                        <a
-                          href={attr.sourceUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-xs font-semibold text-signal-ink hover:text-ink underline whitespace-nowrap"
-                        >
-                          {isManufacturerSource(attr.sourceType)
-                            ? `${van.maker} ↗`
-                            : "Dealer listing ↗"}
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <Link
+                  href={`/systems/payload-calculator?model=${slug}`}
+                  className="px-3.5 py-2 text-xs font-display font-bold tracking-[0.12em] uppercase bg-stone-card hover:bg-sand-warm border border-ink/20 text-ink rounded-sm transition-colors"
+                >
+                  Payload Math &rarr;
+                </Link>
+                <CopySpecReceiptButton receiptText={specReceipt} surface="light" />
+              </div>
             </div>
 
-            {/* Extended Hardware & Audit Notes inside Server-Rendered <details> Cockpit Drawer */}
-            {(extendedSpecRows.length > 0 ||
-              dealerSourced.length > 0 ||
-              ledgerNotes.length > 0 ||
-              ledger.conflicts.length > 0) && (
-              <details className="cockpit-drawer mt-4 bg-stone-card border border-ink/18 rounded-sm overflow-hidden shadow-2xs">
-                <summary className="cursor-pointer select-none px-5 py-4 bg-basalt text-chalk flex items-center justify-between gap-3">
+            <details className="cockpit-drawer bg-stone-card border border-ink/18 rounded-sm overflow-hidden shadow-2xs">
+              <summary className="cursor-pointer select-none px-5 py-4 bg-basalt text-chalk flex items-center justify-between gap-3">
+                <div>
+                  <span className="block font-mono text-xs font-semibold tracking-[0.16em] uppercase text-champagne">
+                    Open Complete Primary-Source Spec Ledger ({totalLedgerSpecCount} Verified Specs)
+                  </span>
+                  <span className="block text-xs text-chalk/70 mt-0.5">
+                    Chassis, GVWR, water tanks, lithium power, winter hardware, warranties &amp; manufacturer links
+                  </span>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="cockpit-plus inline-block font-mono text-2xl leading-none text-signal transition-transform duration-200 shrink-0"
+                >
+                  +
+                </span>
+              </summary>
+
+              <div>
+                <table className="w-full text-sm">
+                  <tbody className="divide-y divide-ink/10">
+                    {startingPrice && (
+                      <tr className="bg-sand-warm/55">
+                        <td className="py-3.5 px-5 text-ink font-semibold w-2/5 align-top">
+                          Starting price
+                        </td>
+                        <td className="py-3.5 px-5 font-mono font-bold text-ink align-top">
+                          ${startingPrice.toLocaleString("en-US")}
+                          <span className="block font-sans text-xs font-normal text-ink-muted mt-0.5">
+                            Base MSRP, before options
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-5 text-right align-top">
+                          <a
+                            href={priceSourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-mono text-xs font-semibold text-signal-ink hover:text-ink underline whitespace-nowrap"
+                          >
+                            {priceIsManufacturer
+                              ? `${van.maker} ↗`
+                              : "Dealer listing ↗"}
+                          </a>
+                        </td>
+                      </tr>
+                    )}
+                    {coreSpecRows.map(({ key, label, attr }, idx) => (
+                      <tr
+                        key={key}
+                        className={
+                          idx % 2 === 0 ? "bg-stone-card" : "bg-chalk/65"
+                        }
+                      >
+                        <td className="py-3 px-5 text-ink-muted font-medium align-top">
+                          {label}
+                        </td>
+                        <td className="py-3 px-5 text-ink font-semibold align-top">
+                          {formatValue(attr)}
+                        </td>
+                        <td className="py-3 px-5 text-right align-top">
+                          <a
+                            href={attr.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-mono text-xs font-semibold text-signal-ink hover:text-ink underline whitespace-nowrap"
+                          >
+                            {isManufacturerSource(attr.sourceType)
+                              ? `${van.maker} ↗`
+                              : "Dealer listing ↗"}
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                    {extendedSpecRows.map(({ key, label, attr }, idx) => (
+                      <tr
+                        key={key}
+                        className={
+                          (coreSpecRows.length + idx) % 2 === 0
+                            ? "bg-stone-card"
+                            : "bg-chalk/65"
+                        }
+                      >
+                        <td className="py-3 px-5 text-ink-muted font-medium align-top">
+                          {label}
+                        </td>
+                        <td className="py-3 px-5 text-ink font-semibold align-top">
+                          {formatValue(attr)}
+                        </td>
+                        <td className="py-3 px-5 text-right align-top">
+                          <a
+                            href={attr.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-mono text-xs font-semibold text-signal-ink hover:text-ink underline whitespace-nowrap"
+                          >
+                            {isManufacturerSource(attr.sourceType)
+                              ? `${van.maker} ↗`
+                              : "Dealer listing ↗"}
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+
+                <div className="p-5 space-y-2 text-xs text-ink-muted bg-chalk/60 border-t border-ink/12">
+                  <p className="font-mono font-semibold text-ink">
+                    Specs verified {formatDate(content.verifiedDate)} against{" "}
+                    {van.maker}&apos;s published data.
+                  </p>
+                  {dealerSourced.length > 0 && (
+                    <p className="leading-relaxed">
+                      Honesty note: {van.maker} does not publish a figure for{" "}
+                      {dealerSourced
+                        .map((r) => r.label.toLowerCase())
+                        .join(", ")}
+                      . The value shown comes from dealer spec sheets and is
+                      labeled as such, never presented as a manufacturer figure.
+                    </p>
+                  )}
+                  {ledgerNotes.map((a) => (
+                    <p key={a.attribute} className="leading-relaxed">
+                      {a.note}
+                    </p>
+                  ))}
+                  {ledger.conflicts
+                    .filter((c) => Boolean(c.note))
+                    .map((c) => (
+                      <p
+                        key={`conflict-${c.attribute}`}
+                        className="leading-relaxed"
+                      >
+                        Source conflict log ({c.attribute}): {c.note}
+                      </p>
+                    ))}
+                </div>
+              </div>
+            </details>
+
+            {pivotPlan && (
+              <details className="cockpit-drawer mt-4 bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-2xs">
+                <summary className="cursor-pointer select-none px-5 py-4 flex items-center justify-between gap-4 hover:bg-sand-warm/45 transition-colors">
                   <div>
-                    <span className="block font-mono text-xs font-semibold tracking-[0.18em] uppercase text-champagne">
-                      Open Extended Engineering &amp; Electrical Hardware Ledger (
-                      {extendedSpecRows.length} Additional Specs)
+                    <span className="block font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-signal-ink">
+                      Factory-Direct &amp; Builder Alternatives
                     </span>
-                    <span className="block text-xs text-chalk/70 mt-0.5">
-                      Inverter, solar, alternator charging, tires, ground
-                      clearance, warranties &amp; primary-source conflict logs
+                    <span className="block font-display font-bold uppercase text-lg sm:text-xl text-ink mt-0.5">
+                      Compare 3 Verified Alternatives to the {van.name}
                     </span>
                   </div>
                   <span
                     aria-hidden="true"
-                    className="cockpit-plus inline-block font-mono text-xl leading-none text-signal transition-transform duration-200 shrink-0"
+                    className="cockpit-plus inline-block font-mono text-2xl leading-none text-signal-ink transition-transform duration-200 shrink-0"
                   >
                     +
                   </span>
                 </summary>
-
-                <div>
-                  {extendedSpecRows.length > 0 && (
-                    <table className="w-full text-sm border-b border-ink/12">
-                      <tbody className="divide-y divide-ink/10">
-                        {extendedSpecRows.map(({ key, label, attr }, idx) => (
-                          <tr
-                            key={key}
-                            className={
-                              idx % 2 === 0 ? "bg-stone-card" : "bg-chalk/65"
-                            }
-                          >
-                            <td className="py-3 px-5 text-ink-muted font-medium w-2/5 align-top">
-                              {label}
-                            </td>
-                            <td className="py-3 px-5 text-ink font-semibold align-top">
-                              {formatValue(attr)}
-                            </td>
-                            <td className="py-3 px-5 text-right align-top">
-                              <a
-                                href={attr.sourceUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="font-mono text-xs font-semibold text-signal-ink hover:text-ink underline whitespace-nowrap"
-                              >
-                                {isManufacturerSource(attr.sourceType)
-                                  ? `${van.maker} ↗`
-                                  : "Dealer listing ↗"}
-                              </a>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
-
-                  <div className="p-5 space-y-2 text-xs text-ink-muted bg-chalk/60">
-                    <p className="font-mono font-semibold text-ink">
-                      Specs verified {formatDate(content.verifiedDate)} against{" "}
-                      {van.maker}&apos;s published data.
-                    </p>
-                    {dealerSourced.length > 0 && (
-                      <p className="leading-relaxed">
-                        Honesty note: {van.maker} does not publish a figure for{" "}
-                        {dealerSourced
-                          .map((r) => r.label.toLowerCase())
-                          .join(", ")}
-                        . The value shown comes from dealer spec sheets and is
-                        labeled as such, never presented as a manufacturer
-                        figure.
-                      </p>
-                    )}
-                    {ledgerNotes.map((a) => (
-                      <p key={a.attribute} className="leading-relaxed">
-                        {a.note}
-                      </p>
-                    ))}
-                    {ledger.conflicts
-                      .filter((c) => Boolean(c.note))
-                      .map((c) => (
-                        <p
-                          key={`conflict-${c.attribute}`}
-                          className="leading-relaxed"
-                        >
-                          Source conflict log ({c.attribute}): {c.note}
-                        </p>
-                      ))}
-                  </div>
-                </div>
+                <FeelFeltFoundPivotCard
+                  plan={pivotPlan}
+                  campaign={`model-${slug}`}
+                  embedded
+                />
               </details>
             )}
+          </div>
+
+          {/* First-time visitors who scroll down can optionally set their 60-second Personal Fit profile here */}
+          <div className="empty:hidden">
+            <PersonalFitReceiptCard modelId={slug} visibility="empty-only" />
           </div>
         </div>
       </section>
 
-      {/* ─── Band 3: Mid-Page Clipped Panoramic Scroll Window ─── */}
-      <ClippedScrollWindow
-        imageSrc={
-          isCrossoverTruck
-            ? "/images/heroes/sportsmobile-canyon-hero-4k.webp"
-            : "/images/heroes/sprinter-open-doors-meadow-hero.webp"
-        }
-        imageAlt={
-          isCrossoverTruck
-            ? "Off-grid 4x4 expedition rig camped below desert canyon cliffs"
-            : "High-roof camper van overlooking a sunlit mountain meadow"
-        }
-        objectPosition="center 52%"
-        minHeightClassName="min-h-[420px] md:min-h-[500px]"
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-3 mb-3">
-              <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
-                03 // Test Real Passenger &amp; Water Physics
-              </span>
-            </div>
-            <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-chalk leading-[0.95] mb-4 drop-shadow-[0_3px_14px_rgba(0,0,0,0.8)]">
-              Put The {van.name} On Our{" "}
-              <span className="text-champagne">Payload &amp; Rivalry Bench.</span>
-            </h2>
-            <p className="text-chalk/90 text-base sm:text-lg leading-relaxed max-w-2xl mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
-              Check how two to four passengers, full fresh water at 8.34
-              lbs/gallon, and rear hitch bikes fit inside {displayName}&apos;s{" "}
-              {payload?.gvwrDisplay ?? "GVWR"} ceiling—or stack it head-to-head
-              against its closest rivals.
+      {/* ─── Band 3: Calm Comparisons, FAQs, Direct Questions & Related Guides ─── */}
+      <section className="relative z-10 bg-sand-warm/45 text-ink py-14 md:py-20 px-6">
+        <div className="max-w-4xl mx-auto space-y-14">
+          {/* Direct Comparisons & Payload Bench */}
+          <div className="bg-stone-card border border-ink/14 rounded-sm p-6 sm:p-8 shadow-2xs">
+            <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-signal-ink mb-2">
+              Compare &amp; Check Payload
             </p>
+            <h2 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-ink leading-tight mb-3">
+              Compare the {van.name} Side by Side
+            </h2>
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed mb-5 max-w-2xl">
+              See how passengers, full fresh water, and gear fit inside{" "}
+              {displayName}&apos;s {payload?.gvwrDisplay ?? "GVWR"} limit, or
+              stack it directly against its closest rivals.
+            </p>
+
+            {modelMatchups.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
+                {modelMatchups.map((m) => (
+                  <Link
+                    key={m.slug}
+                    href={`/compare/${m.slug}`}
+                    className="flex items-center justify-between gap-2 bg-chalk border border-ink/14 hover:border-signal px-4 py-3 font-display font-bold text-base uppercase tracking-wide text-ink hover:text-signal-ink rounded-xs transition-colors"
+                  >
+                    <span>{m.shortLabel}</span>
+                    <span className="font-mono text-signal-ink shrink-0">
+                      &rarr;
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            )}
+
             <div className="flex flex-wrap gap-3">
               <Link
                 href={`/systems/payload-calculator?model=${slug}`}
-                className="px-6 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-xl shadow-black/40"
+                className="px-5 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors"
               >
                 Run {van.name} Payload Math &rarr;
               </Link>
               <Link
                 href={`/compare?vans=${slug},${comparePartner}`}
-                className="px-6 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-basalt-deep/85 hover:bg-basalt border border-chalk/35 hover:border-champagne text-chalk hover:text-champagne rounded-sm backdrop-blur-xs transition-colors"
+                className="px-5 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase bg-chalk hover:bg-sand-warm border border-ink/20 text-ink rounded-sm transition-colors"
               >
-                Open 3-Rig Spec Matrix
+                Open 3-Rig Compare Tool
               </Link>
             </div>
           </div>
 
-          {modelMatchups.length > 0 && (
-            <div className="lg:col-span-5 bg-basalt/92 backdrop-blur-md border border-white/18 rounded-sm overflow-hidden shadow-2xl">
-              <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
-              <div className="p-6">
-                <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne mb-4">
-                  Direct Head-to-Head Comparisons
-                </p>
-                <div className="space-y-2.5">
-                  {modelMatchups.map((m) => (
-                    <Link
-                      key={m.slug}
-                      href={`/compare/${m.slug}`}
-                      className="flex items-center justify-between gap-2 bg-basalt-deep/85 border border-white/14 hover:border-signal px-4 py-3 font-display font-bold text-base uppercase tracking-wide text-chalk hover:text-champagne transition-colors"
-                    >
-                      <span>{m.shortLabel}</span>
-                      <span className="font-mono text-signal shrink-0">
-                        &rarr;
-                      </span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </ClippedScrollWindow>
-
-      {/* ─── Band 4: Daylight Chalk FAQs, Buyer Alert Monolith & Related Field Guides ─── */}
-      <section className="relative z-10 bg-chalk text-ink py-16 md:py-22 px-6">
-        <div className="max-w-5xl mx-auto space-y-14">
+          {/* Frequently Asked Questions (All Visible in SSR HTML) */}
           {content.faqs.length > 0 && (
             <div>
-              <div className="inline-flex items-center gap-3 mb-3">
+              <div className="inline-flex items-center gap-3 mb-2.5">
                 <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
-                <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-                  04 // Verified Buyer Q&amp;A
+                <span className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-signal-ink">
+                  Common Questions
                 </span>
               </div>
               <h2 className="font-display font-extrabold uppercase text-3xl sm:text-4xl text-ink mb-6">
@@ -1134,81 +1139,52 @@ export default async function ModelPage({
             </div>
           )}
 
-          {/* Sculpted Basalt Monolith: In-Stock Units & Priority Buyer Alerts */}
-          <div className="bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-xl">
-            <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
-            <div className="p-6 sm:p-8">
-              <p className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne mb-2">
-                In-Stock Units &amp; Priority Buyer Alerts
+          {/* Active Verified Listings (Reveals Automatically Only When Real Units Exist) */}
+          {matchingListings.length > 0 && (
+            <div className="bg-stone-card border border-ink/14 rounded-sm p-6 sm:p-8 shadow-2xs">
+              <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-alpine mb-2">
+                Verified In-Stock Units
               </p>
-              <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-chalk mb-3">
-                Shopping for a new, demo, or pre-owned {displayName}?
+              <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-ink mb-4">
+                Active {displayName} Listings on StarryVan
               </h3>
-
-              {matchingListings.length > 0 ? (
-                <div className="space-y-3 my-5">
-                  {matchingListings.map((item) => (
-                    <Link
-                      key={item.slug}
-                      href={`/for-sale/${item.slug}`}
-                      className="block bg-basalt-deep border border-white/15 hover:border-signal rounded-sm p-4 transition-colors"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-display font-bold text-lg text-chalk">
-                          {item.title} ({item.location.city},{" "}
-                          {item.location.state})
-                        </span>
-                        <span className="font-mono font-bold text-sm text-champagne">
-                          {item.priceLabel} &rarr;
-                        </span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-chalk/80 text-sm sm:text-base leading-relaxed mb-6 max-w-3xl">
-                  No verified {displayName} units are currently active on
-                  StarryVan—we never pad model pages with fake inventory.
-                  Register a free Priority Buyer Alert to get notified when a
-                  verified new, dealer demo, or pre-owned {van.name} is listed,
-                  or audit any Facebook Marketplace unit against our factory
-                  ledger.
-                </p>
-              )}
-
-              <div className="flex flex-wrap gap-3">
-                <Link
-                  href={`/for-sale?model=${slug}#buyer-alert`}
-                  className="inline-block px-6 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
-                >
-                  Set {van.name} Buyer Alert &rarr;
-                </Link>
-                <Link
-                  href="/for-sale#spec-checker"
-                  className="inline-block px-5 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase border border-white/25 hover:border-champagne text-chalk hover:text-champagne rounded-sm transition-colors"
-                >
-                  FB Marketplace Spec Checker
-                </Link>
-                <Link
-                  href="/find-my-van"
-                  className="inline-block px-5 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.16em] uppercase border border-white/25 hover:border-champagne text-chalk hover:text-champagne rounded-sm transition-colors"
-                >
-                  Take 11-Question Match Quiz
-                </Link>
-                <Link
-                  href="/sell"
-                  className="inline-flex items-center px-3 py-3 font-mono text-xs tracking-wider uppercase text-champagne hover:text-chalk underline"
-                >
-                  Have One to Sell? List Free
-                </Link>
+              <div className="space-y-3">
+                {matchingListings.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={`/for-sale/${item.slug}`}
+                    className="block bg-chalk border border-ink/15 hover:border-signal rounded-sm p-4 transition-colors"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-display font-bold text-lg text-ink">
+                        {item.title} ({item.location.city},{" "}
+                        {item.location.state})
+                      </span>
+                      <span className="font-mono font-bold text-sm text-signal-ink">
+                        {item.priceLabel} &rarr;
+                      </span>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
-          </div>
+          )}
 
+          {/* Calm Direct Buyer Question & Handoff Anchor (#buyer-concierge) */}
+          <BuyerConciergeCard
+            modelSlug={slug}
+            modelDisplayName={displayName}
+            streetBandLabel={streetBandLabel}
+            sourceRoute={`/models/${slug}`}
+            defaultExpanded={false}
+            defaultIntent="vetted-fulfillment-match"
+          />
+
+          {/* Related Field Guides */}
           {related.length > 0 && (
             <div>
-              <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink mb-4">
-                05 // Related Field Guides
+              <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-signal-ink mb-4">
+                Related Buying Guides
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {related.map((rel) =>
@@ -1223,7 +1199,7 @@ export default async function ModelPage({
                         className="h-[3px] w-12 group-hover:w-full bg-signal transition-all duration-500"
                       />
                       <div className="p-5">
-                        <span className="inline-block font-mono text-[10px] font-semibold tracking-[0.18em] uppercase px-2.5 py-0.5 mb-3 text-champagne bg-basalt">
+                        <span className="inline-block font-mono text-[10px] font-semibold tracking-[0.16em] uppercase px-2.5 py-0.5 mb-3 text-champagne bg-basalt">
                           {rel.category}
                         </span>
                         <span className="block font-display font-extrabold uppercase text-xl text-ink group-hover:text-signal-ink transition-colors leading-snug">

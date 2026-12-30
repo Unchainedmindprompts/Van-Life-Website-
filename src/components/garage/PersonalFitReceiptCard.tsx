@@ -28,9 +28,11 @@ function tierBadgeStyle(tier: PersonalFitTier): string {
 export default function PersonalFitReceiptCard({
   modelId,
   listing,
+  visibility = "always",
 }: {
   modelId?: string;
   listing?: VanListing;
+  visibility?: "always" | "active-only" | "empty-only";
 }) {
   const {
     profile,
@@ -70,6 +72,9 @@ export default function PersonalFitReceiptCard({
 
   /* ── Quiet, Single-Line Bar When Visitor Has Not Set Preferences Yet ── */
   if (!evaluation || !profile) {
+    if (visibility === "active-only") {
+      return null;
+    }
     return (
       <div
         id="personal-fit"
@@ -106,6 +111,10 @@ export default function PersonalFitReceiptCard({
         </div>
       </div>
     );
+  }
+
+  if (visibility === "empty-only") {
+    return null;
   }
 
   const chips = summarizeSavedProfileChips(profile);

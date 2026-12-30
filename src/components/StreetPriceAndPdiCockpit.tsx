@@ -10,8 +10,12 @@ function fmtUsd(n: number): string {
 
 export default function StreetPriceAndPdiCockpit({
   intel,
+  showConcierge = true,
+  embedded = false,
 }: {
   intel: StreetPriceIntelligence;
+  showConcierge?: boolean;
+  embedded?: boolean;
 }) {
   const [selectedAddOns, setSelectedAddOns] = useState<Record<string, boolean>>(
     () => {
@@ -49,11 +53,19 @@ export default function StreetPriceAndPdiCockpit({
   );
 
   return (
-    <div className="mb-14 space-y-6">
+    <div className={embedded ? "space-y-5" : "mb-14 space-y-6"}>
       {/* ─── 3-Band Street-Price & Trail-Ready Cost Configurator ─── */}
-      <div className="bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-xl">
-        <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
-        <div className="p-6 sm:p-7">
+      <div
+        className={
+          embedded
+            ? "bg-basalt text-chalk overflow-hidden"
+            : "bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-xl"
+        }
+      >
+        {!embedded && (
+          <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+        )}
+        <div className="p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-white/14">
             <div>
               <p className="font-mono text-[10px] font-bold tracking-[0.22em] uppercase text-champagne mb-1">
@@ -177,22 +189,28 @@ export default function StreetPriceAndPdiCockpit({
           </div>
 
           {/* Inline Buyer Questions & Builder Intros Strip */}
-          <div className="mt-6">
-            <BuyerConciergeCard
-              modelSlug={intel.modelId}
-              modelDisplayName={intel.displayName}
-              streetBandLabel={streetBandLabel}
-              selectedAddOnLabels={selectedAddOnLabels}
-              sourceRoute={`/models/${intel.modelId}`}
-              defaultExpanded={false}
-              defaultIntent="vetted-fulfillment-match"
-            />
-          </div>
+          {showConcierge && (
+            <div className="mt-6">
+              <BuyerConciergeCard
+                modelSlug={intel.modelId}
+                modelDisplayName={intel.displayName}
+                streetBandLabel={streetBandLabel}
+                selectedAddOnLabels={selectedAddOnLabels}
+                sourceRoute={`/models/${intel.modelId}`}
+                defaultExpanded={false}
+                defaultIntent="vetted-fulfillment-match"
+              />
+            </div>
+          )}
         </div>
       </div>
 
       {/* ─── Progressive <details> Lot-Ready Pre-Delivery Inspection (PDI) Checklist ─── */}
-      <details className="group bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-xs">
+      <details
+        className={`group bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-xs ${
+          embedded ? "mx-5 mb-5 sm:mx-7 sm:mb-7" : ""
+        }`}
+      >
         <summary className="cursor-pointer list-none px-6 py-4 flex items-center justify-between gap-4 hover:bg-sand-warm/50 transition-colors">
           <div>
             <span className="block font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-signal-ink">

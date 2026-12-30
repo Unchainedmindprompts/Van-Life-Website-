@@ -7,9 +7,7 @@ import { formatVanName } from "@/lib/vans";
 import VanVisualHeader from "@/components/VanVisualHeader";
 import {
   SpecIcon,
-  SpecMeterBar,
   SpecPillRow,
-  getVerifiedTelemetry,
   type SpecIconKind,
 } from "@/components/SpecTelemetry";
 
@@ -213,11 +211,6 @@ export default function MarketplaceSpecChecker() {
     [options, selectedId]
   );
 
-  const telemetry = useMemo(
-    () => getVerifiedTelemetry(current.id),
-    [current.id]
-  );
-
   const parsedAsking = useMemo(() => {
     const digits = askingInput.replace(/[^0-9]/g, "");
     if (!digits) return null;
@@ -337,34 +330,34 @@ export default function MarketplaceSpecChecker() {
   return (
     <section
       id="spec-checker"
-      className="relative z-10 py-18 md:py-22 px-6 bg-sand-warm text-ink border-b border-ink/14 scroll-mt-20"
+      className="relative z-10 py-14 md:py-18 px-6 bg-sand-warm/60 text-ink border-b border-ink/14 scroll-mt-20"
     >
-      <div className="max-w-6xl mx-auto">
-        <div className="max-w-3xl mb-10">
-          <div className="inline-flex items-center gap-3 mb-3">
+      <div className="max-w-5xl mx-auto">
+        <div className="max-w-3xl mb-8">
+          <div className="inline-flex items-center gap-3 mb-2.5">
             <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
-            <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-              Instant Factory Price &amp; Spec Lookup
+            <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-signal-ink">
+              Step 1 · Factory Spec &amp; Street-Price Check
             </p>
           </div>
-          <h2 className="font-display font-extrabold uppercase text-3xl md:text-5xl text-ink leading-[0.96] mb-3">
-            Looking At A Van Listing? Pull Its Real Factory Specs &amp; MSRP.
+          <h2 className="font-display font-extrabold uppercase text-3xl md:text-4xl text-ink leading-[0.98] mb-2.5">
+            Check Real Factory Specs &amp; Asking Price.
           </h2>
           <p className="text-ink-muted text-sm md:text-base leading-relaxed">
-            Pick any model below and enter an optional asking price to see how
-            it compares to factory MSRP—along with the real battery capacity,
-            tank sizes, roof height, and winter setup.
+            Pick any model and type in a dealer or private seller&apos;s asking
+            price to see how it compares to real factory MSRP&mdash;plus the
+            exact battery, tank, and roof height specs to verify.
           </p>
         </div>
 
-        {/* Tactical Basalt + Alpine Stone Instrument Cockpit */}
-        <div className="bg-stone-card border border-ink/18 rounded-sm overflow-hidden shadow-2xl">
-          {/* Basalt Input Controls Crown */}
+        {/* Clean Lookup Instrument */}
+        <div className="bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-lg">
+          {/* Input Bar */}
           <div className="bg-basalt text-chalk">
             <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
-            <div className="p-6 md:p-7 grid grid-cols-1 md:grid-cols-12 gap-5">
+            <div className="p-5 md:p-6 grid grid-cols-1 md:grid-cols-12 gap-4">
               <label className="md:col-span-7 block">
-                <span className="block font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne mb-2">
+                <span className="block font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-champagne mb-2">
                   1. Choose a Van Model
                 </span>
                 <select
@@ -396,7 +389,7 @@ export default function MarketplaceSpecChecker() {
               </label>
 
               <label className="md:col-span-5 block">
-                <span className="block font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne mb-2">
+                <span className="block font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-champagne mb-2">
                   2. Asking Price (Optional)
                 </span>
                 <input
@@ -411,30 +404,30 @@ export default function MarketplaceSpecChecker() {
             </div>
           </div>
 
-          <div className="p-6 md:p-8">
-            {/* Visual Header + Price Verdict Readout */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-8">
+          <div className="p-5 md:p-7">
+            {/* Visual Header + Clean Price Verdict */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch mb-7">
               <div className="lg:col-span-5">
                 <VanVisualHeader
                   modelId={current.id}
                   aspect="16/10"
-                  className="rounded-sm overflow-hidden border border-ink/16 shadow-xs"
+                  className="rounded-sm overflow-hidden border border-ink/14"
                 />
               </div>
 
               <div
                 className={`lg:col-span-7 rounded-sm border p-5 sm:p-6 flex flex-col justify-between ${
                   priceDelta?.tone === "savings"
-                    ? "bg-alpine/10 border-alpine/45"
+                    ? "bg-alpine/10 border-alpine/40"
                     : priceDelta?.tone === "above"
-                      ? "bg-signal/10 border-signal/45"
-                      : "bg-chalk/80 border-ink/16"
+                      ? "bg-signal/10 border-signal/40"
+                      : "bg-chalk/80 border-ink/14"
                 }`}
               >
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <p className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-signal-ink">
-                      Verified Baseline (Checked {current.verifiedDate})
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <p className="font-mono text-[11px] font-semibold tracking-[0.14em] uppercase text-signal-ink">
+                      Verified Baseline ({current.verifiedDate})
                     </p>
                     <SpecPillRow
                       surface="light"
@@ -459,88 +452,54 @@ export default function MarketplaceSpecChecker() {
                       ? priceDelta.headline
                       : current.baselinePriceLabel}
                   </p>
-                  <p className="text-xs sm:text-sm text-ink-muted mt-1.5 leading-relaxed">
+                  <p className="text-sm text-ink-muted mt-2 leading-relaxed">
                     {priceDelta ? priceDelta.detail : current.baselinePriceNote}
                   </p>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-5 pt-4 border-t border-ink/12">
-                    <SpecMeterBar
-                      label="House Power"
-                      icon="power"
-                      valueText={telemetry.batteryShort}
-                      numericValue={telemetry.batteryKwh}
-                      maxValue={17}
-                      tone="forest"
-                      surface="light"
-                    />
-                    <SpecMeterBar
-                      label="Fresh Water"
-                      icon="water"
-                      valueText={telemetry.freshShort}
-                      numericValue={telemetry.freshGal}
-                      maxValue={120}
-                      tone="forest"
-                      surface="light"
-                    />
-                    <SpecMeterBar
-                      label="Base Price"
-                      icon="price"
-                      valueText={
-                        current.baselinePriceUsd
-                          ? `$${current.baselinePriceUsd.toLocaleString("en-US")}`
-                          : "Used Only"
-                      }
-                      numericValue={current.baselinePriceUsd}
-                      maxValue={510000}
-                      tone="earth"
-                      surface="light"
-                    />
-                  </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2.5 mt-5">
-                  <button
-                    type="button"
-                    onClick={handleSendToConcierge}
-                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
-                  >
-                    {sanityCheckCtaLabel}
-                  </button>
+                <div className="flex flex-wrap items-center gap-3 mt-5 pt-4 border-t border-ink/10">
                   <Link
                     href={current.compareHref}
-                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors"
+                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors"
                   >
                     Compare Rivals &rarr;
                   </Link>
                   <Link
                     href={current.dossierHref}
-                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-stone-card hover:bg-chalk border border-ink/25 text-ink rounded-sm transition-colors"
+                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.14em] uppercase bg-stone-card hover:bg-chalk border border-ink/20 text-ink rounded-sm transition-colors"
                   >
                     {current.dossierLabel}
                   </Link>
+                  <button
+                    type="button"
+                    onClick={handleSendToConcierge}
+                    className="text-xs font-semibold text-signal-ink hover:text-ink underline underline-offset-4 cursor-pointer ml-auto"
+                  >
+                    {sanityCheckCtaLabel}
+                  </button>
                 </div>
               </div>
             </div>
 
             {/* 6 Key Factory Specs */}
             <div className="mb-6">
-              <h3 className="font-mono font-semibold text-xs tracking-[0.2em] uppercase text-ink-muted mb-3">
-                Key Factory Specs to Check Before You Buy
+              <h3 className="font-mono font-semibold text-xs tracking-[0.16em] uppercase text-ink-muted mb-3">
+                Key Factory Specs to Verify
               </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                 {specTiles.map((tile) => (
                   <div
                     key={tile.title}
-                    className="bg-chalk/75 border border-ink/14 rounded-sm p-4"
+                    className="bg-chalk/80 border border-ink/12 rounded-sm p-3.5"
                   >
-                    <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-1">
+                    <p className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] uppercase text-signal-ink mb-1">
                       <SpecIcon
                         kind={tile.icon}
                         className="w-3.5 h-3.5 text-signal-ink"
                       />
                       <span>{tile.title}</span>
                     </p>
-                    <p className="text-xs md:text-sm text-ink font-medium leading-snug">
+                    <p className="text-xs sm:text-sm text-ink font-medium leading-snug">
                       {tile.value}
                     </p>
                   </div>
@@ -548,51 +507,40 @@ export default function MarketplaceSpecChecker() {
               </div>
             </div>
 
-            {/* Expandable Messenger Script Cockpit Drawer */}
-            <div className="rounded-sm border border-white/15 bg-basalt text-chalk overflow-hidden">
-              <div className="p-4 md:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="text-xs text-chalk/80">
-                  <span className="font-mono font-bold uppercase tracking-wider text-champagne">
-                    5 Smart Questions to Ask the Seller
-                  </span>{" "}
-                  — Tailored to {current.shortName}&apos;s battery, floor plan,
+            {/* Clean Expandable Seller Questions Drawer */}
+            <div className="rounded-sm border border-ink/16 bg-chalk overflow-hidden">
+              <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="text-xs sm:text-sm text-ink-muted">
+                  <strong className="font-display font-bold uppercase tracking-wide text-ink mr-1.5">
+                    5 Smart Questions to Ask the Seller:
+                  </strong>
+                  Tailored to {current.shortName}&apos;s battery, floor plan,
                   and service checkpoints.
                 </div>
-                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={handleCopyQuestions}
-                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-champagne/45 text-champagne rounded-sm transition-colors cursor-pointer"
-                  >
-                    {copied
-                      ? "Copied For Messenger ✓"
-                      : "Copy 5 Questions For Seller"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleSendToConcierge}
-                    className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
-                  >
-                    {sanityCheckCtaLabel}
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyQuestions}
+                  className="px-4 py-2 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors cursor-pointer shrink-0"
+                >
+                  {copied ? "Copied Questions ✓" : "Copy 5 Questions"}
+                </button>
               </div>
 
-              <details className="cockpit-drawer border-t border-white/12">
-                <summary className="cursor-pointer select-none px-5 py-3 flex items-center justify-between gap-2 font-mono text-xs font-semibold tracking-[0.16em] uppercase text-champagne hover:text-chalk">
-                  <span>Open &amp; Inspect All 5 Seller Questions</span>
+              <details className="cockpit-drawer border-t border-ink/12">
+                <summary className="cursor-pointer select-none px-4 py-3 flex items-center justify-between gap-2 font-mono text-xs font-semibold tracking-[0.14em] uppercase text-signal-ink hover:text-ink">
+                  <span>View All 5 Seller Questions</span>
                   <span
                     aria-hidden="true"
-                    className="cockpit-plus inline-block font-mono text-lg leading-none text-signal transition-transform duration-200"
+                    className="cockpit-plus inline-block font-mono text-lg leading-none text-signal-ink transition-transform duration-200"
                   >
                     +
                   </span>
                 </summary>
-                <ul className="space-y-2 text-sm text-chalk/85 leading-relaxed px-5 pb-5 pt-2">
+                <ul className="space-y-2 text-sm text-ink/90 leading-relaxed px-4 pb-4 pt-1">
                   {current.questions.map((q) => (
                     <li
                       key={q}
-                      className="bg-basalt-deep border border-white/12 rounded-xs px-4 py-3"
+                      className="bg-stone-card border border-ink/12 rounded-xs px-4 py-3"
                     >
                       {q}
                     </li>

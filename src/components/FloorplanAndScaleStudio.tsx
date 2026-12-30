@@ -18,10 +18,12 @@ export default function FloorplanAndScaleStudio({
   modelName,
   sleepsDisplay,
   geometry,
+  embedded = false,
 }: {
   modelName: string;
   sleepsDisplay: string;
   geometry: FloorplanGeometry;
+  embedded?: boolean;
 }) {
   const [tab, setTab] = useState<StudioTab>("floorplan");
   const [timeMode, setTimeMode] = useState<CabinTimeMode>("day");
@@ -57,8 +59,14 @@ export default function FloorplanAndScaleStudio({
   const coachW = svgLen - cabW;
 
   return (
-    <div className="mb-14 bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-2xl">
-      <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+    <div
+      className={
+        embedded
+          ? "bg-basalt text-chalk"
+          : "mb-14 bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-2xl"
+      }
+    >
+      {!embedded && <div className="h-[3px] w-full bg-signal" aria-hidden="true" />}
       <div className="p-5 sm:p-7">
         {/* Studio Header & Mode Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b border-white/14">

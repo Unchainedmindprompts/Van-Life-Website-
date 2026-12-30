@@ -15,6 +15,14 @@ export type OwnershipCardProps =
       van: VanModel;
     }
   | {
+      variant: "model-rental";
+      van: VanModel;
+    }
+  | {
+      variant: "model-insurance";
+      van: VanModel;
+    }
+  | {
       variant: "compare";
       leftVan: VanModel;
       rightVan: VanModel;
@@ -35,6 +43,137 @@ export type OwnershipCardProps =
     };
 
 export default function OwnershipProtectionCard(props: OwnershipCardProps) {
+  if (props.variant === "model-rental") {
+    const { van } = props;
+    const displayName = formatVanName(van.maker, van.name);
+    const rental = getModelRentalGuidance(van);
+    const rentalUrl = buildOutdoorsyAffiliateUrl({
+      mode: "search",
+      keywords: rental.searchKeywords,
+      subId: `model-${van.id}-rent`,
+    });
+
+    return (
+      <aside
+        aria-label={`Try Before You Buy Weekend Rental for ${displayName}`}
+        className="my-8 bg-stone-card border border-ink/14 border-l-[4px] border-l-signal rounded-sm p-6 sm:p-7 shadow-2xs"
+      >
+        <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
+          <span className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-signal-ink">
+            Try Before You Buy
+          </span>
+          <span
+            className={`font-mono text-[10px] font-semibold tracking-[0.12em] uppercase px-2 py-0.5 rounded-xs border ${
+              rental.availability === "exact-model"
+                ? "bg-alpine/12 border-alpine/35 text-alpine"
+                : "bg-sand-warm border-ink/18 text-ink-muted"
+            }`}
+          >
+            {rental.badge}
+          </span>
+        </div>
+
+        <h3 className="font-display font-extrabold uppercase text-2xl sm:text-[26px] text-ink leading-tight mb-2.5">
+          {rental.headline}
+        </h3>
+
+        <p className="text-sm sm:text-base text-ink-muted leading-relaxed mb-5 max-w-3xl">
+          {rental.explanation}
+        </p>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href={rentalUrl}
+            {...OWNERSHIP_SPONSORED_LINK_PROPS}
+            className="inline-flex items-center justify-center px-5 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
+          >
+            {rental.ctaLabel} ↗
+          </a>
+          <Link
+            href="/blog/rent-camper-van-before-buying-or-list-on-outdoorsy-insurance-tax-math"
+            className="text-xs sm:text-sm font-medium text-ink-muted hover:text-ink underline underline-offset-4"
+          >
+            Rental math &amp; owner tax rules &rarr;
+          </Link>
+        </div>
+
+        <p className="text-[11px] text-ink-muted/80 mt-4 pt-3 border-t border-ink/10 leading-relaxed">
+          {OWNERSHIP_PARTNER_DISCLOSURE}
+        </p>
+      </aside>
+    );
+  }
+
+  if (props.variant === "model-insurance") {
+    const { van } = props;
+    const displayName = formatVanName(van.maker, van.name);
+    const protection = getModelProtectionPlan(van, "model");
+    const isHeavyTruck =
+      van.chassis.toLowerCase().includes("5500") ||
+      van.chassis.toLowerCase().includes("f-550") ||
+      van.chassis.toLowerCase().includes("f-600") ||
+      van.chassis.toLowerCase().includes("f-350");
+
+    return (
+      <aside
+        aria-label={`Free 2-Minute RV Insurance and Warranty Quote for ${displayName}`}
+        className="my-8 bg-stone-card border border-ink/14 border-l-[4px] border-l-alpine rounded-sm p-6 sm:p-7 shadow-2xs"
+      >
+        <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
+          <span className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-alpine">
+            Real Monthly Cost Check
+          </span>
+          <span className="font-mono text-[10px] font-semibold tracking-[0.12em] uppercase px-2 py-0.5 rounded-xs bg-alpine/12 border border-alpine/35 text-alpine">
+            $0 · Free 2-Min Quote
+          </span>
+        </div>
+
+        <h3 className="font-display font-extrabold uppercase text-2xl sm:text-[26px] text-ink leading-tight mb-2.5">
+          Check Real Agreed-Value RV Insurance on a {van.name}
+        </h3>
+
+        <p className="text-sm sm:text-base text-ink-muted leading-relaxed mb-5 max-w-3xl">
+          {protection.insuranceSummary}
+        </p>
+
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href={protection.insuranceUrl}
+            {...OWNERSHIP_SPONSORED_LINK_PROPS}
+            className="inline-flex items-center justify-center px-5 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase bg-alpine hover:bg-basalt text-chalk rounded-sm transition-colors"
+          >
+            Get Free 2-Min Roamly RV Insurance Quote ↗
+          </a>
+        </div>
+
+        <p className="text-xs sm:text-sm text-ink-muted leading-relaxed mt-4">
+          Shopping used or past the 12&ndash;24 month factory coach warranty?{" "}
+          <a
+            href={protection.warrantyUrl}
+            {...OWNERSHIP_SPONSORED_LINK_PROPS}
+            className="font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
+          >
+            Check RV Extended Warranty (VSC) ↗
+          </a>{" "}
+          &middot;{" "}
+          <a
+            href={protection.windshieldUrl}
+            {...OWNERSHIP_SPONSORED_LINK_PROPS}
+            className="font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
+          >
+            {isHeavyTruck
+              ? "Heavy-Duty RV Towing ↗"
+              : "ADAS Windshield Cover ↗"}
+          </a>
+        </p>
+
+        <p className="text-[11px] text-ink-muted/80 mt-4 pt-3 border-t border-ink/10 leading-relaxed">
+          {OWNERSHIP_PARTNER_DISCLOSURE}
+        </p>
+      </aside>
+    );
+  }
+
   if (props.variant === "model") {
     const { van } = props;
     const displayName = formatVanName(van.maker, van.name);
@@ -422,117 +561,125 @@ export default function OwnershipProtectionCard(props: OwnershipCardProps) {
 
     return (
       <section
+        id="buyer-protection"
         aria-label="Pre-Purchase Insurance, Extended Warranty and Rental Due Diligence"
-        className="relative z-10 bg-basalt-deep text-chalk border-y border-white/14 py-14 md:py-18 px-6"
+        className="relative z-10 bg-chalk text-ink border-b border-ink/14 py-16 md:py-20 px-6 scroll-mt-20"
       >
-        <div className="max-w-7xl mx-auto space-y-6">
-          <div>
-            <div className="inline-flex items-center gap-3 mb-2">
-              <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
-              <p className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-champagne">
-                Used &amp; Turnkey Buyer Protection // Before You Wire Closing
-                Funds
+        <div className="max-w-5xl mx-auto space-y-8">
+          <div className="max-w-3xl">
+            <div className="inline-flex items-center gap-3 mb-2.5">
+              <span className="w-8 h-[3px] bg-alpine" aria-hidden="true" />
+              <p className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-alpine">
+                Steps 2 &amp; 3 · Protect Yourself Before Wiring Money
               </p>
             </div>
-            <h2 className="font-display font-extrabold uppercase text-3xl md:text-4xl text-chalk leading-[0.96]">
-              Three Costly Mistakes Private-Party &amp; Dealer Buyers Avoid
-              Here.
+            <h2 className="font-display font-extrabold uppercase text-3xl md:text-4xl text-ink leading-[0.98] mb-3">
+              Check Real Insurance &amp; Test the Layout Before You Commit.
             </h2>
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+              Once a listing&apos;s specs and price check out above, these two
+              quick steps protect you from the biggest surprises private-party
+              and dealer buyers run into.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <div className="bg-basalt border border-white/14 rounded-sm p-6 flex flex-col justify-between space-y-4">
-              <div className="space-y-2.5">
-                <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-alpine-bright">
-                  01 // Agreed-Value Motorhome Policy
-                </span>
-                <h3 className="font-display font-extrabold uppercase text-xl text-chalk">
-                  Lock Full Replacement Value—Not Cargo-VIN ACV
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Step 2: Roamly Agreed-Value RV Insurance & Used Extended Warranty */}
+            <div className="bg-stone-card border border-ink/14 border-t-[4px] border-t-alpine rounded-sm p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xs">
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-alpine">
+                    Step 2 · Insurance &amp; Warranty
+                  </span>
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-xs bg-alpine/12 border border-alpine/35 text-alpine">
+                    $0 · Free 2-Min Quote
+                  </span>
+                </div>
+                <h3 className="font-display font-extrabold uppercase text-2xl text-ink leading-tight">
+                  Get a Real Agreed-Value RV Insurance Quote
                 </h3>
-                <p className="text-xs sm:text-sm text-chalk/80 leading-relaxed">
-                  Paying cash for a used Sprinter, Transit, or custom build?
-                  Regular auto policies often decode the 17-digit VIN as a bare
-                  cargo van. Check a free 2-minute Agreed-Value RV quote with
-                  Roamly before pickup.
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  Regular auto insurance often treats a converted $200k camper
+                  van VIN like an empty cargo van and caps the interior build.
+                  Run a free 2-minute Agreed-Value quote with Roamly before
+                  pickup&mdash;it costs $0 and won&apos;t lock you in.
                 </p>
               </div>
-              <a
-                href={roamlyInsUrl}
-                {...OWNERSHIP_SPONSORED_LINK_PROPS}
-                className="block w-full text-center px-4 py-3 font-display font-bold text-xs tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-xs transition-colors"
-              >
-                Get Free Roamly Insurance Quote ↗
-              </a>
-            </div>
 
-            <div className="bg-basalt border border-white/14 rounded-sm p-6 flex flex-col justify-between space-y-4">
-              <div className="space-y-2.5">
-                <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-champagne">
-                  02 // Expired 12–24 Mo Coach Warranties
-                </span>
-                <h3 className="font-display font-extrabold uppercase text-xl text-chalk">
-                  Price Used-Van Extended Warranty &amp; ADAS Glass
-                </h3>
-                <p className="text-xs sm:text-sm text-chalk/80 leading-relaxed">
-                  Most 2021–2024 Class B vans are past their 1-to-2-year house
-                  warranty—leaving hydronic heaters, inverters, and $2,000+
-                  heated Sprinter ADAS windshields out of pocket. Compare
-                  service-plan and glass coverage upfront.
+              <div className="space-y-3.5 pt-2">
+                <a
+                  href={roamlyInsUrl}
+                  {...OWNERSHIP_SPONSORED_LINK_PROPS}
+                  className="block w-full text-center px-5 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase bg-alpine hover:bg-basalt text-chalk rounded-sm transition-colors"
+                >
+                  Get Free 2-Min Roamly Insurance Quote ↗
+                </a>
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  Buying a used 2021&ndash;2024 van past factory warranty?{" "}
+                  <a
+                    href={roamlyVscUrl}
+                    {...OWNERSHIP_SPONSORED_LINK_PROPS}
+                    className="font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
+                  >
+                    Check Extended Warranty (VSC) ↗
+                  </a>{" "}
+                  &middot;{" "}
+                  <a
+                    href={roamlyGlassUrl}
+                    {...OWNERSHIP_SPONSORED_LINK_PROPS}
+                    className="font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
+                  >
+                    ADAS Windshield Cover ↗
+                  </a>
                 </p>
-              </div>
-              <div className="space-y-2">
-                <a
-                  href={roamlyVscUrl}
-                  {...OWNERSHIP_SPONSORED_LINK_PROPS}
-                  className="block w-full text-center px-4 py-2.5 font-display font-bold text-xs tracking-[0.15em] uppercase bg-champagne hover:bg-chalk text-basalt-deep rounded-xs transition-colors"
-                >
-                  Check RV Extended Warranty (VSC) ↗
-                </a>
-                <a
-                  href={roamlyGlassUrl}
-                  {...OWNERSHIP_SPONSORED_LINK_PROPS}
-                  className="block w-full text-center px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider border border-white/20 hover:border-champagne text-champagne rounded-xs transition-colors"
-                >
-                  ADAS Windshield &amp; Roadside ↗
-                </a>
               </div>
             </div>
 
-            <div className="bg-basalt border border-white/14 rounded-sm p-6 flex flex-col justify-between space-y-4">
-              <div className="space-y-2.5">
-                <span className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-alpine-bright">
-                  03 // Weekend Floorplan Test Or Rental Offset
-                </span>
-                <h3 className="font-display font-extrabold uppercase text-xl text-chalk">
-                  Rent The Layout First—Or Offset Payments
+            {/* Step 3: Outdoorsy Weekend Test-Drive Before Buying */}
+            <div className="bg-stone-card border border-ink/14 border-t-[4px] border-t-signal rounded-sm p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xs">
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-bold tracking-[0.16em] uppercase text-signal-ink">
+                    Step 3 · Weekend Reality Check
+                  </span>
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-xs bg-sand-warm border border-ink/16 text-ink-muted">
+                    Rent Near Your ZIP
+                  </span>
+                </div>
+                <h3 className="font-display font-extrabold uppercase text-2xl text-ink leading-tight">
+                  Rent-Test a Comparable Van Before You Buy
                 </h3>
-                <p className="text-xs sm:text-sm text-chalk/80 leading-relaxed">
-                  Before flying across the country for a used Revel, Storyteller,
-                  Travato, Solis, or EKKO, rent one locally for a weekend on
-                  Outdoorsy—or check real owner payout rates if you plan to rent
-                  yours 14+ days a year.
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  Before flying across the country for a Revel, Storyteller,
+                  Travato, Solis, or EKKO, rent a similar layout near you for
+                  one weekend on Outdoorsy. Two nights on the road tells you
+                  more than ten showroom walkthroughs.
                 </p>
               </div>
-              <div className="space-y-2">
+
+              <div className="space-y-3.5 pt-2">
                 <a
                   href={outdoorsySearchUrl}
                   {...OWNERSHIP_SPONSORED_LINK_PROPS}
-                  className="block w-full text-center px-4 py-2.5 font-display font-bold text-xs tracking-[0.15em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-white/25 hover:border-signal text-chalk rounded-xs transition-colors"
+                  className="block w-full text-center px-5 py-3.5 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
                 >
                   Browse Camper Vans on Outdoorsy ↗
                 </a>
-                <a
-                  href={outdoorsyListUrl}
-                  {...OWNERSHIP_SPONSORED_LINK_PROPS}
-                  className="block w-full text-center px-3 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider border border-white/20 hover:border-champagne text-champagne rounded-xs transition-colors"
-                >
-                  Check Outdoorsy Owner Earnings ↗
-                </a>
+                <p className="text-xs text-ink-muted leading-relaxed">
+                  Thinking about renting your van out to help cover payments?{" "}
+                  <a
+                    href={outdoorsyListUrl}
+                    {...OWNERSHIP_SPONSORED_LINK_PROPS}
+                    className="font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
+                  >
+                    Estimate Outdoorsy Owner Earnings ↗
+                  </a>
+                </p>
               </div>
             </div>
           </div>
 
-          <p className="text-[11px] text-chalk/65 font-mono pt-2 border-t border-white/10 leading-relaxed">
+          <p className="text-xs text-ink-muted/85 leading-relaxed">
             {OWNERSHIP_PARTNER_DISCLOSURE}
           </p>
         </div>

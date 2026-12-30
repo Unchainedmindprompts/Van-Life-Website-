@@ -405,8 +405,8 @@ export default function ForSaleDirectory({
     "w-full bg-chalk border border-ink/20 rounded-sm px-3.5 py-2.5 text-ink text-sm placeholder:text-ink-muted/60 focus:border-signal focus:outline-none";
 
   return (
-    <section className="relative z-10 py-14 md:py-20 px-6 bg-chalk text-ink border-b border-ink/14">
-      <div className="max-w-7xl mx-auto">
+    <section className="relative z-10 py-14 md:py-18 px-6 bg-sand-warm/45 text-ink border-b border-ink/12">
+      <div className="max-w-5xl mx-auto">
         {/* Auto-Hidden Sculpted Basalt 6-Spec Command Bar & Active Listings (Reveals Automatically When listings.length > 0) */}
         {listings.length > 0 && (
           <>
@@ -659,28 +659,29 @@ export default function ForSaleDirectory({
           </>
         )}
 
-        {/* Clean Van Availability Request (#buyer-alert) + Partner With StarryVan Panel */}
+        {/* Optional Van Availability Request (#buyer-alert) + Calm Independence Note */}
         <div
           id="buyer-alert"
           ref={buyerAlertRef}
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start scroll-mt-24"
         >
-          {/* Left: Simple, Plain-English Van Finder Form */}
-          <div className="lg:col-span-7 bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-md">
+          {/* Left: Optional Plain-English Van Finder Form */}
+          <div className="lg:col-span-7 bg-stone-card border border-ink/14 rounded-sm overflow-hidden shadow-xs">
             <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
-            <div className="p-6 md:p-8">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-basalt text-champagne font-mono text-[10px] font-semibold tracking-[0.18em] uppercase mb-3">
-                In-Stock Vans &amp; Custom Builds
+            <div className="p-6 md:p-7">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-sand-warm border border-ink/14 text-ink font-mono text-[10px] font-semibold tracking-[0.14em] uppercase mb-3">
+                {listings.length > 0
+                  ? "Can't Find Your Spec?"
+                  : "Optional Helper · 0 Fake Listings"}
               </div>
 
-              <h2 className="font-display font-extrabold uppercase text-3xl md:text-4xl text-ink leading-[0.96] mb-3">
+              <h2 className="font-display font-extrabold uppercase text-3xl text-ink leading-[0.98] mb-2.5">
                 Looking for a Specific Van?
               </h2>
               <p className="text-ink-muted text-sm leading-relaxed mb-6">
-                Tell us which model you&apos;re interested in and where
-                you&apos;re located. When a matching in-stock van or build spot
-                is available through one of our dealer or custom-builder
-                partners, we&apos;ll help connect you.
+                {listings.length > 0
+                  ? "Tell us which model you're trying to track down and where you're located. We'll follow up by email if a verified match or open build slot turns up."
+                  : "StarryVan currently lists 0 vehicles on site—we never pad this page with fake dealer stock. Leave the model you're watching below if you want an email heads-up when a verified rig or builder slot opens."}
               </p>
 
               {alertStatus === "sent" ? (
@@ -992,74 +993,61 @@ export default function ForSaleDirectory({
             </div>
           </div>
 
-          {/* Right: Welcoming Partner & Inventory Panel for Dealers, Builders & Brands */}
-          <div className="lg:col-span-5 bg-basalt text-chalk border border-white/15 rounded-sm overflow-hidden shadow-2xl">
-            <div className="h-[3px] w-full bg-champagne" aria-hidden="true" />
-            <div className="p-6 md:p-8">
-              <p className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne mb-2">
-                For Dealers, Builders &amp; Overland Brands
+          {/* Right: Calm Independence & Transparency Card */}
+          <div className="lg:col-span-5 bg-stone-card border border-ink/14 rounded-sm overflow-hidden shadow-2xs">
+            <div className="h-[3px] w-full bg-alpine" aria-hidden="true" />
+            <div className="p-6 md:p-7 space-y-4">
+              <p className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-alpine">
+                Why This Page Isn&apos;t a Dealer Lot
               </p>
-              <h3 className="font-display font-extrabold uppercase text-2xl md:text-3xl text-chalk leading-tight mb-3">
-                Feature Your Vans or Gear on StarryVan
+              <h3 className="font-display font-extrabold uppercase text-2xl text-ink leading-tight">
+                No Fake Stock. No Dealer Call Lists.
               </h3>
-              <p className="text-chalk/80 text-sm leading-relaxed mb-5">
-                Get your in-stock inventory, custom build openings, or camper
-                van hardware directly in front of shoppers actively comparing
-                Class B and 4x4 models:
+              <p className="text-ink-muted text-sm leading-relaxed">
+                Most RV listing sites sell your phone number to five dealerships
+                the second you click &ldquo;Get Price.&rdquo; StarryVan stays
+                independent:
               </p>
 
-              <ul className="space-y-4 text-sm text-chalk/85 mb-6">
-                <li className="flex gap-3">
-                  <span className="font-mono text-champagne font-bold shrink-0">
-                    01
+              <ul className="space-y-3 text-sm text-ink/90">
+                <li className="flex gap-2.5">
+                  <span className="font-mono text-alpine font-bold shrink-0">
+                    +
                   </span>
                   <span>
-                    <strong className="text-chalk">
-                      RV Dealers &amp; Specialty Lots:
-                    </strong>{" "}
-                    Move units sitting on your lot faster by matching ready
-                    buyers with the exact model and floor plan they are already
-                    researching.
+                    Every factory price, battery, water tank, and roof height
+                    traces straight to the manufacturer.
                   </span>
                 </li>
-                <li className="flex gap-3">
-                  <span className="font-mono text-champagne font-bold shrink-0">
-                    02
+                <li className="flex gap-2.5">
+                  <span className="font-mono text-alpine font-bold shrink-0">
+                    +
                   </span>
                   <span>
-                    <strong className="text-chalk">
-                      Custom Van &amp; 4x4 Builders:
-                    </strong>{" "}
-                    Showcase completed demo rigs and open Sprinter, Transit,
-                    ProMaster, or expedition truck production spots.
+                    Your note goes straight to our inbox&mdash;never sold to a
+                    lead broker.
                   </span>
                 </li>
-                <li className="flex gap-3">
-                  <span className="font-mono text-champagne font-bold shrink-0">
-                    03
+                <li className="flex gap-2.5">
+                  <span className="font-mono text-alpine font-bold shrink-0">
+                    +
                   </span>
                   <span>
-                    <strong className="text-chalk">
-                      Overland Gear &amp; Upgrade Brands:
-                    </strong>{" "}
-                    Feature lithium power systems, suspension kits, wheels,
-                    racks, and accessories inside high-intent buying guides.
+                    We only publish on-site vans when a real rig or build slot
+                    is verified.
                   </span>
                 </li>
               </ul>
 
-              <div className="flex flex-col gap-2.5 pt-2">
+              <div className="pt-3 border-t border-ink/12 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span className="text-ink-muted">
+                  Dealer or builder with real stock?
+                </span>
                 <Link
                   href="/sell"
-                  className="block w-full text-center px-5 py-3.5 text-xs font-display font-bold tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
+                  className="font-display font-bold uppercase tracking-[0.12em] text-signal-ink hover:text-ink underline underline-offset-4"
                 >
-                  List Inventory or Partner With Us &rarr;
-                </Link>
-                <Link
-                  href="/contact"
-                  className="block w-full text-center px-5 py-3 text-xs font-display font-bold tracking-[0.16em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-white/20 text-chalk rounded-sm transition-colors"
-                >
-                  Advertising &amp; Brand Inquiries &rarr;
+                  List a Verified Rig &rarr;
                 </Link>
               </div>
             </div>
