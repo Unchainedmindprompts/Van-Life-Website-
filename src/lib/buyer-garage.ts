@@ -761,7 +761,7 @@ export function evaluateModelPersonalFit(
           weight: 80,
           label: `Short Base Unplugged A/C Window (${tel.batteryShort})`,
           detail:
-            "Base lithium bank covers ~2–4 hours of unplugged A/C; option the expanded factory lithium upgrade if pets rest inside solo.",
+            "Base lithium bank covers ~2–4 hours of unplugged A/C; option the expanded factory lithium upgrade if pets wait inside the van at stops.",
         });
       } else {
         watchOuts.push({

@@ -408,8 +408,8 @@ export const steps: Step[] = [
       },
       {
         id: "unplugged-ac-safety",
-        label: "Pets ever rest inside solo (Unplugged A/C critical)",
-        sub: "Trailheads, grocery stops, or National Parks—demands high-capacity lithium A/C & thermal safety",
+        label: "Pets wait inside the van at stops (Battery A/C critical)",
+        sub: "Trailheads, grocery runs, or National Parks—needs strong lithium battery A/C & thermal safety",
         scores: {
           "grech-terreno": 5,
           "remote-vans-friday": 5,
