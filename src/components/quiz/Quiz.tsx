@@ -290,15 +290,15 @@ export default function Quiz() {
           <div className="bg-basalt text-chalk">
             <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
             <div className="px-6 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3">
-              <span className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne">
-                00 / Expedition Rig Configurator
+              <span className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-champagne">
+                Find Your Best Van Match
               </span>
               <div className="flex flex-wrap gap-2">
-                <span className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-alpine-bright bg-alpine/30 border border-alpine-bright/40 px-2.5 py-0.5">
-                  Pet &amp; Budget Constraints
+                <span className="font-mono text-[10px] font-bold tracking-[0.14em] uppercase text-alpine-bright bg-alpine/30 border border-alpine-bright/40 px-2.5 py-0.5">
+                  About 60 Seconds
                 </span>
-                <span className="font-mono text-[10px] font-semibold tracking-[0.16em] uppercase text-chalk/80 bg-basalt-deep border border-white/15 px-2.5 py-0.5">
-                  60 Sec · Ungated
+                <span className="font-mono text-[10px] font-semibold tracking-[0.14em] uppercase text-chalk/80 bg-basalt-deep border border-white/15 px-2.5 py-0.5">
+                  No Email Needed
                 </span>
               </div>
             </div>
@@ -306,15 +306,14 @@ export default function Quiz() {
 
           <div className="p-6 sm:p-10">
             <h2 className="font-display font-extrabold uppercase text-3xl sm:text-5xl text-ink leading-[0.95] mb-4">
-              Dial In Your Chassis, Terrain, Crew, Pets &amp;{" "}
-              <span className="text-signal-ink">Real Budget Ceiling.</span>
+              Tell Us How You Travel &amp;{" "}
+              <span className="text-signal-ink">What You Want to Spend.</span>
             </h2>
             <p className="text-ink-muted text-base md:text-lg leading-relaxed mb-8 max-w-2xl">
-              Answer eleven quick questions—covering your roads, Mercedes vs.
-              Ford/Ram dealership preference, Gas vs. Diesel driving habits,
-              sleeping berths, furry travel companions, winter plans, bathroom
-              needs, and budget ceiling—to rank all {vans.length}{" "}
-              manufacturer-verified rigs.
+              Answer eleven quick questions about your trips, roads, gas vs.
+              diesel driving, sleeping space, pets, winter plans, and
+              budget&mdash;so you get an honest two-van shortlist worth seeing
+              in person instead of scrolling {vans.length} different models.
             </p>
 
             {hasActiveBuyerProfile(savedProfile) && (
@@ -346,8 +345,8 @@ export default function Quiz() {
 
             {/* Tactile Vehicle Scope Selector */}
             <div className="mb-8">
-              <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-signal-ink mb-3">
-                Select Platform Scope
+              <p className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-signal-ink mb-3">
+                Which Types of Rigs Would You Consider?
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {SCOPE_OPTIONS.map((opt) => {
@@ -392,12 +391,12 @@ export default function Quiz() {
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="px-8 py-4 font-display font-bold text-sm sm:text-base tracking-[0.18em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg cursor-pointer"
+                className="px-8 py-4 font-display font-bold text-sm sm:text-base tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors shadow-lg cursor-pointer"
               >
-                Launch {steps.length}-Step Matcher &rarr;
+                Start {steps.length}-Question Quiz &rarr;
               </button>
               <p className="font-mono text-xs text-ink-muted">
-                Instant ranking · Zero email gate
+                Instant results · No sign-up required
               </p>
             </div>
           </div>
@@ -430,24 +429,29 @@ export default function Quiz() {
       .find((s) => s.id === "timeline")
       ?.options.find((o) => o.id === answers["timeline"])?.label;
 
+    const hasAnyFitCaution =
+      chassisAssessment?.status === "caution" ||
+      powertrainAssessment?.status === "caution" ||
+      petAssessment?.status === "caution";
+
     return (
-      <section className="relative z-10 bg-chalk text-ink px-6 py-16 md:py-22">
+      <section className="relative z-10 bg-chalk text-ink px-6 py-14 md:py-20">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8">
             <div className="inline-flex items-center gap-3 mb-2">
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
-              <span className="font-mono text-xs font-semibold tracking-[0.22em] uppercase text-signal-ink">
-                12 / Verified Build Recommendation
+              <span className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-signal-ink">
+                Your Quiz Results
               </span>
               <span className="w-8 h-[3px] bg-signal" aria-hidden="true" />
             </div>
             <h2 className="font-display font-extrabold uppercase text-4xl sm:text-5xl text-ink leading-[0.95] mb-2">
-              Your #1 Engineered Match.
+              Here Is Your #1 Match.
             </h2>
             {(budgetLabel || timelineLabel) && (
               <p className="font-mono text-xs text-ink-muted uppercase tracking-wider">
-                Configured for
-                {budgetLabel ? ` ${budgetLabel}` : ""}
+                Matched to your answers
+                {budgetLabel ? ` · ${budgetLabel}` : ""}
                 {timelineLabel ? ` · ${timelineLabel}` : ""}
               </p>
             )}
@@ -478,45 +482,41 @@ export default function Quiz() {
             })}
           </div>
 
-          {/* Saved to My Garage + 1-Click Share With Spouse / Friend Banner */}
-          <div className="mb-6 bg-basalt text-chalk border border-white/16 rounded-sm overflow-hidden shadow-lg">
-            <div className="h-[3px] w-full bg-alpine-bright" aria-hidden="true" />
-            <div className="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <p className="font-mono text-[10px] font-bold tracking-[0.18em] uppercase text-alpine-bright">
-                  Profile &amp; Top 2 Matches Saved To My Garage
-                </p>
-                <p className="text-xs text-chalk/80 mt-0.5">
-                  Every model and listing now shows your tailored{" "}
-                  <strong className="text-chalk">2 Wins + 2 Watch-Outs</strong>.
-                  Share this shortlist with your partner or friend in one tap:
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={async () => {
-                    const url = getShareUrl([winner.id, runnerUp.id]);
-                    try {
-                      await navigator.clipboard.writeText(url);
-                      setShareCopied(true);
-                      setTimeout(() => setShareCopied(false), 2500);
-                    } catch {
-                      window.prompt("Share this link with your partner:", url);
-                    }
-                  }}
-                  className="px-4 py-2.5 text-xs font-display font-bold tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors cursor-pointer"
-                >
-                  {shareCopied ? "Partner Link Copied ✓" : "Share With Partner"}
-                </button>
-                <button
-                  type="button"
-                  onClick={openMyGarageDrawer}
-                  className="px-3.5 py-2.5 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt-deep hover:bg-basalt-mid border border-white/20 text-champagne rounded-sm transition-colors cursor-pointer"
-                >
-                  My Garage ({totalSavedCount})
-                </button>
-              </div>
+          {/* Calm Saved Shortlist + Share With Partner Strip */}
+          <div className="mb-6 bg-stone-card text-ink border border-ink/15 rounded-sm px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="font-mono text-[11px] font-bold tracking-[0.15em] uppercase text-alpine">
+                Shortlist Saved On This Device
+              </p>
+              <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
+                Shopping with a spouse or travel partner? Send them your top 2
+                matches in one click:
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={async () => {
+                  const url = getShareUrl([winner.id, runnerUp.id]);
+                  try {
+                    await navigator.clipboard.writeText(url);
+                    setShareCopied(true);
+                    setTimeout(() => setShareCopied(false), 2500);
+                  } catch {
+                    window.prompt("Share this link with your partner:", url);
+                  }
+                }}
+                className="px-4 py-2 text-xs font-display font-bold tracking-[0.14em] uppercase bg-basalt hover:bg-signal text-chalk rounded-sm transition-colors cursor-pointer"
+              >
+                {shareCopied ? "Link Copied ✓" : "Share Shortlist"}
+              </button>
+              <button
+                type="button"
+                onClick={openMyGarageDrawer}
+                className="px-3.5 py-2 text-xs font-display font-bold tracking-[0.14em] uppercase bg-chalk hover:bg-sand-warm border border-ink/18 text-ink rounded-sm transition-colors cursor-pointer"
+              >
+                My Garage ({totalSavedCount})
+              </button>
             </div>
           </div>
 
@@ -580,7 +580,7 @@ export default function Quiz() {
               className="border-b border-ink/14"
             />
 
-            {/* 4-Cell Monumental Cockpit Numerals */}
+            {/* 4-Cell Quick-Glance Summary */}
             <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-ink/14 bg-chalk/65">
               <div className="p-4 border-b sm:border-b-0 border-r border-ink/12">
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-ink-muted">
@@ -592,7 +592,7 @@ export default function Quiz() {
               </div>
               <div className="p-4 border-b sm:border-b-0 sm:border-r border-ink/12">
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                  House Power
+                  House Battery
                 </span>
                 <span className="block font-display font-extrabold text-2xl text-ink uppercase mt-0.5 truncate">
                   {winnerTel.batteryShort}
@@ -600,7 +600,7 @@ export default function Quiz() {
               </div>
               <div className="p-4 border-r border-ink/12">
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                  Thermal Grade
+                  Winter Rating
                 </span>
                 <span className="block font-display font-extrabold text-2xl text-alpine uppercase mt-0.5">
                   {winner.winterRating}
@@ -608,7 +608,7 @@ export default function Quiz() {
               </div>
               <div className="p-4">
                 <span className="block font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                  Berths &amp; Bath
+                  Sleeps
                 </span>
                 <span className="block font-display font-extrabold text-xl text-ink uppercase mt-0.5 truncate">
                   Sleeps {winner.sleepingCapacity}
@@ -620,14 +620,14 @@ export default function Quiz() {
             </div>
 
             <div className="p-6 sm:p-7 border-b border-ink/12">
-              <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-signal-ink mb-3">
-                Why This Rig Fits Your Configuration
+              <p className="font-mono text-xs font-semibold tracking-[0.16em] uppercase text-alpine mb-3">
+                Why It Fits How You Travel
               </p>
               <ul className="space-y-2.5">
                 {reasons.map((r) => (
                   <li
                     key={r}
-                    className="flex gap-2.5 text-sm sm:text-base text-ink"
+                    className="flex gap-2.5 text-sm sm:text-base text-ink leading-relaxed"
                   >
                     <span className="font-mono text-alpine font-bold mt-0.5 shrink-0">
                       +
@@ -638,180 +638,16 @@ export default function Quiz() {
               </ul>
             </div>
 
-            {/* Chassis & Service-Network Audit Block */}
-            {chassisAssessment && (
-              <div className="p-6 sm:p-7 border-b border-ink/12 bg-chalk/75 text-ink relative overflow-hidden">
-                <div
-                  aria-hidden="true"
-                  className={`absolute top-0 left-0 h-[3px] w-24 ${
-                    chassisAssessment.status === "caution"
-                      ? "bg-signal"
-                      : "bg-alpine"
-                  }`}
-                />
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-signal-ink">
-                    Chassis &amp; Service-Network Fit
-                  </p>
-                  <span
-                    className={`font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border ${
-                      chassisAssessment.status === "caution"
-                        ? "bg-signal/15 border-signal text-signal-ink"
-                        : "bg-alpine/15 border-alpine/40 text-alpine"
-                    }`}
-                  >
-                    {chassisAssessment.badge}
-                  </span>
-                </div>
-                <p className="text-sm text-ink leading-relaxed">
-                  {chassisAssessment.serviceAndPlatformNote}
-                </p>
-                {chassisAssessment.conflictNote && (
-                  <p className="mt-2.5 rounded-lg bg-stone-card border-l-[3px] border-signal px-3.5 py-2.5 text-xs text-ink font-medium leading-relaxed">
-                    {chassisAssessment.conflictNote}
-                  </p>
-                )}
-                <div className="mt-3 pt-2.5 border-t border-ink/10 font-mono text-xs">
-                  <Link
-                    href="/blog/promaster-vs-sprinter-vs-transit-class-b"
-                    className="text-signal-ink underline decoration-signal underline-offset-3 hover:text-signal"
-                  >
-                    Compare Sprinter vs. Ford Transit AWD vs. Ram ProMaster Service &amp; Specs &rarr;
-                  </Link>
-                </div>
-              </div>
-            )}
-
-            {/* Gas vs. Diesel, Mountain Passes & Everyday Driving Fit Block */}
-            {powertrainAssessment && (
-              <div className="p-6 sm:p-7 border-b border-ink/12 bg-stone-card text-ink relative overflow-hidden">
-                <div
-                  aria-hidden="true"
-                  className={`absolute top-0 left-0 h-[3px] w-24 ${
-                    powertrainAssessment.status === "caution"
-                      ? "bg-signal"
-                      : "bg-alpine"
-                  }`}
-                />
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                  <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-signal-ink">
-                    Gas vs. Diesel &amp; Mountain-Pass Fit
-                  </p>
-                  <span
-                    className={`font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border ${
-                      powertrainAssessment.status === "caution"
-                        ? "bg-signal/15 border-signal text-signal-ink"
-                        : "bg-alpine/15 border-alpine/40 text-alpine"
-                    }`}
-                  >
-                    {powertrainAssessment.badge}
-                  </span>
-                </div>
-                <div className="space-y-2 text-sm text-ink leading-relaxed">
-                  <p>
-                    <strong className="font-semibold">
-                      Short-Trip vs. Highway Duty Cycle:{" "}
-                    </strong>
-                    {powertrainAssessment.dutyCycleNote}
-                  </p>
-                  <p>
-                    <strong className="font-semibold">
-                      Altitude, MPG &amp; Resale:{" "}
-                    </strong>
-                    {powertrainAssessment.altitudeAndResaleNote}
-                  </p>
-                </div>
-                {powertrainAssessment.conflictNote && (
-                  <p className="mt-3 rounded-lg bg-chalk border-l-[3px] border-signal px-3.5 py-2.5 text-xs text-ink font-medium leading-relaxed">
-                    {powertrainAssessment.conflictNote}
-                  </p>
-                )}
-                <div className="flex flex-wrap gap-4 mt-3.5 pt-3 border-t border-ink/10 font-mono text-xs">
-                  {powertrainAssessment.showRegenProtocolLink && (
-                    <Link
-                      href="/blog/diesel-vs-gas-camper-van-dpf-def-mountain-passes#dpf-regen-routine"
-                      className="text-signal-ink font-semibold underline decoration-signal decoration-2 underline-offset-3 hover:text-signal"
-                    >
-                      Driving Short Errands in a Diesel? How to Mix In Highway Clean-Out Drives &rarr;
-                    </Link>
-                  )}
-                  <Link
-                    href="/blog/diesel-vs-gas-camper-van-dpf-def-mountain-passes"
-                    className="text-ink-muted underline decoration-ink/30 underline-offset-3 hover:text-signal-ink"
-                  >
-                    Plain-English Diesel vs. Gas Buyer&apos;s Guide &rarr;
-                  </Link>
-                </div>
-              </div>
-            )}
-
-            {/* Pet Safety & Furry-Friend Comfort Cockpit Block */}
-            {petAssessment && (
-              <div className="p-6 sm:p-7 border-b border-ink/12 bg-basalt text-chalk relative overflow-hidden">
-                <div
-                  aria-hidden="true"
-                  className={`absolute top-0 left-0 h-[3px] w-24 ${
-                    petAssessment.status === "caution"
-                      ? "bg-signal"
-                      : "bg-alpine-bright"
-                  }`}
-                />
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne">
-                    Pet Safety &amp; Furry-Friend Comfort Audit
-                  </p>
-                  <span
-                    className={`font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border ${
-                      petAssessment.status === "caution"
-                        ? "bg-signal/20 border-signal text-champagne"
-                        : petAssessment.status === "moderate"
-                          ? "bg-basalt-deep border-champagne/50 text-champagne"
-                          : "bg-alpine/35 border-alpine-bright/60 text-alpine-bright"
-                    }`}
-                  >
-                    {petAssessment.badge}
-                  </span>
-                </div>
-
-                <div className="space-y-2.5 text-sm text-chalk/90 leading-relaxed">
-                  <p>
-                    <strong className="text-chalk font-semibold">
-                      Unplugged A/C &amp; Thermal Safety:{" "}
-                    </strong>
-                    {petAssessment.climateNote}
-                  </p>
-                  <p>
-                    <strong className="text-chalk font-semibold">
-                      Cabin Space, Tie-Downs &amp; Paw Washdown:{" "}
-                    </strong>
-                    {petAssessment.spaceAndSafetyNote}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-4 mt-4 pt-3 border-t border-white/12 font-mono text-xs">
-                  <Link
-                    href="/systems/off-grid-power-kits"
-                    className="text-champagne underline decoration-signal underline-offset-3 hover:text-signal"
-                  >
-                    Size 48V Pet A/C Battery Runtime &rarr;
-                  </Link>
-                  <Link
-                    href={`/systems/payload-calculator?model=${winner.id}`}
-                    className="text-champagne underline decoration-signal underline-offset-3 hover:text-signal"
-                  >
-                    Check Dog + Water OCCC Payload &rarr;
-                  </Link>
-                </div>
-              </div>
-            )}
-
-            <div className="p-6 sm:p-7 border-b border-ink/12 bg-chalk/45">
-              <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-ink-muted mb-3">
-                Trade-Offs To Weigh Before Touring One
+            <div className="p-6 sm:p-7 border-b border-ink/12 bg-chalk/55">
+              <p className="font-mono text-xs font-semibold tracking-[0.16em] uppercase text-signal-ink mb-3">
+                Things to Keep in Mind When You Look at One
               </p>
               <ul className="space-y-2">
-                {winner.considerations.map((c) => (
-                  <li key={c} className="flex gap-2.5 text-sm text-ink-muted">
+                {winner.considerations.slice(0, 3).map((c) => (
+                  <li
+                    key={c}
+                    className="flex gap-2.5 text-sm text-ink-muted leading-relaxed"
+                  >
                     <span className="font-mono text-signal-ink font-bold mt-0.5 shrink-0">
                       &ndash;
                     </span>
@@ -819,34 +655,21 @@ export default function Quiz() {
                   </li>
                 ))}
               </ul>
-              <p className="font-mono text-[11px] text-ink-muted mt-4">
-                Price basis: {winner.priceNote} Verified {winner.verifiedDate}{" "}
-                against{" "}
-                <a
-                  href={winner.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-signal-ink underline hover:text-ink"
-                >
-                  {winner.maker}
-                </a>
-                .
-              </p>
             </div>
 
-            {/* Primary & Referral CTAs */}
-            <div className="p-6 sm:p-7 flex flex-col sm:flex-row flex-wrap items-center gap-3">
+            {/* Primary Exploration Buttons — Learn More About the Van First */}
+            <div className="p-6 sm:p-7 flex flex-col sm:flex-row flex-wrap items-center gap-3 border-b border-ink/12">
               <Link
                 href={`/models/${winner.id}`}
-                className="w-full sm:flex-1 text-center px-5 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
+                className="w-full sm:flex-1 text-center px-5 py-3.5 font-display font-bold text-sm tracking-[0.15em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
               >
-                View Full {winner.name} Specs &rarr;
+                Explore the {winner.name} Guide &rarr;
               </Link>
               <Link
                 href={`/compare?vans=${winner.id},${runnerUp.id}`}
-                className="w-full sm:flex-1 text-center px-5 py-3.5 font-display font-bold text-sm tracking-[0.16em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors"
+                className="w-full sm:flex-1 text-center px-5 py-3.5 font-display font-bold text-sm tracking-[0.15em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors"
               >
-                Compare Winner vs. Runner-Up
+                Compare #1 vs. #2 Side-by-Side
               </Link>
               <SaveToGarageButton
                 modelId={winner.id}
@@ -854,6 +677,134 @@ export default function Quiz() {
                 className="w-full sm:w-auto justify-center"
               />
             </div>
+
+            {/* Optional Deep-Dive Drawer: Engine, Dealership Service & Pet Fit (Hidden by Default so Screen Stays Calm) */}
+            {(chassisAssessment || powertrainAssessment || petAssessment) && (
+              <details className="cockpit-drawer bg-chalk/75">
+                <summary className="cursor-pointer select-none px-6 py-4 flex items-center justify-between gap-3 hover:bg-sand-warm/45 transition-colors">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="font-display font-bold uppercase text-base sm:text-lg text-ink">
+                      How It Fits Your Engine, Dealership &amp; Pet Answers
+                    </span>
+                    {hasAnyFitCaution && (
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-xs bg-signal/15 border border-signal/40 text-signal-ink">
+                        1+ Watch-Out Inside
+                      </span>
+                    )}
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="cockpit-plus inline-block font-mono text-2xl leading-none text-signal-ink transition-transform duration-200 shrink-0"
+                  >
+                    +
+                  </span>
+                </summary>
+
+                <div className="divide-y divide-ink/12 border-t border-ink/12">
+                  {chassisAssessment && (
+                    <div className="p-6 text-ink">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <p className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-signal-ink">
+                          Dealership &amp; Chassis Fit
+                        </p>
+                        <span
+                          className={`font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border ${
+                            chassisAssessment.status === "caution"
+                              ? "bg-signal/15 border-signal text-signal-ink"
+                              : "bg-alpine/15 border-alpine/40 text-alpine"
+                          }`}
+                        >
+                          {chassisAssessment.badge}
+                        </span>
+                      </div>
+                      <p className="text-sm text-ink-muted leading-relaxed">
+                        {chassisAssessment.serviceAndPlatformNote}
+                      </p>
+                      {chassisAssessment.conflictNote && (
+                        <p className="mt-2.5 rounded-sm bg-stone-card border-l-[3px] border-signal px-3.5 py-2.5 text-xs text-ink font-medium leading-relaxed">
+                          {chassisAssessment.conflictNote}
+                        </p>
+                      )}
+                      <div className="mt-2.5 text-xs">
+                        <Link
+                          href="/blog/promaster-vs-sprinter-vs-transit-class-b"
+                          className="font-semibold text-signal-ink underline underline-offset-3 hover:text-ink"
+                        >
+                          Sprinter vs. Ford Transit AWD vs. Ram ProMaster guide &rarr;
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+
+                  {powertrainAssessment && (
+                    <div className="p-6 text-ink">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <p className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-signal-ink">
+                          Gas vs. Diesel Driving Fit
+                        </p>
+                        <span
+                          className={`font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border ${
+                            powertrainAssessment.status === "caution"
+                              ? "bg-signal/15 border-signal text-signal-ink"
+                              : "bg-alpine/15 border-alpine/40 text-alpine"
+                          }`}
+                        >
+                          {powertrainAssessment.badge}
+                        </span>
+                      </div>
+                      <div className="space-y-2 text-sm text-ink-muted leading-relaxed">
+                        <p>{powertrainAssessment.dutyCycleNote}</p>
+                        <p>{powertrainAssessment.altitudeAndResaleNote}</p>
+                      </div>
+                      {powertrainAssessment.conflictNote && (
+                        <p className="mt-2.5 rounded-sm bg-stone-card border-l-[3px] border-signal px-3.5 py-2.5 text-xs text-ink font-medium leading-relaxed">
+                          {powertrainAssessment.conflictNote}
+                        </p>
+                      )}
+                      <div className="flex flex-wrap gap-4 mt-2.5 text-xs">
+                        {powertrainAssessment.showRegenProtocolLink && (
+                          <Link
+                            href="/blog/diesel-vs-gas-camper-van-dpf-def-mountain-passes#dpf-regen-routine"
+                            className="font-semibold text-signal-ink underline underline-offset-3 hover:text-ink"
+                          >
+                            How to mix in highway clean-out drives on a diesel &rarr;
+                          </Link>
+                        )}
+                        <Link
+                          href="/blog/diesel-vs-gas-camper-van-dpf-def-mountain-passes"
+                          className="text-ink-muted underline underline-offset-3 hover:text-ink"
+                        >
+                          Plain-English Diesel vs. Gas guide &rarr;
+                        </Link>
+                      </div>
+                    </div>
+                  )}
+
+                  {petAssessment && (
+                    <div className="p-6 text-ink">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <p className="font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-alpine">
+                          Pet Comfort &amp; Off-Grid A/C
+                        </p>
+                        <span
+                          className={`font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded border ${
+                            petAssessment.status === "caution"
+                              ? "bg-signal/15 border-signal text-signal-ink"
+                              : "bg-alpine/15 border-alpine/40 text-alpine"
+                          }`}
+                        >
+                          {petAssessment.badge}
+                        </span>
+                      </div>
+                      <div className="space-y-2 text-sm text-ink-muted leading-relaxed">
+                        <p>{petAssessment.climateNote}</p>
+                        <p>{petAssessment.spaceAndSafetyNote}</p>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </details>
+            )}
           </div>
 
           {/* Runner-up Card */}
@@ -863,7 +814,7 @@ export default function Quiz() {
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-ink-muted">
-                    #2 Runner-Up Alternative
+                    #2 Close Second
                   </p>
                   <span className="font-mono text-[9px] font-semibold tracking-[0.16em] uppercase px-2 py-0.5 bg-chalk border border-ink/14 text-ink">
                     {VEHICLE_TYPE_LABELS[runnerUp.vehicleType]}
@@ -879,7 +830,7 @@ export default function Quiz() {
                     href={`/models/${runnerUp.id}`}
                     className="font-display font-bold text-xs tracking-[0.16em] uppercase text-signal-ink hover:text-ink"
                   >
-                    View {runnerUp.name} Specs &rarr;
+                    Explore {runnerUp.name} Guide &rarr;
                   </Link>
                 </div>
               </div>
@@ -908,10 +859,10 @@ export default function Quiz() {
             </div>
           </div>
 
-          {/* Weekend Test-Drive & Agreed-Value Insurance Check for #1 Matched Rig */}
-          <OwnershipProtectionCard variant="model" van={winner} />
+          {/* Where Can You See, Touch & Drive One In Person? */}
+          <OwnershipProtectionCard variant="quiz-experience" van={winner} />
 
-          {/* Buying-Readiness & Pricing / Availability Card */}
+          {/* Optional Email / Question Drawer (Collapsed by Default Unless Sent, Zero CRM Tier Jargon) */}
           {(() => {
             const effectiveTimeline =
               timelineOverride ?? inferQuizTimeline(answers);
@@ -932,48 +883,50 @@ export default function Quiz() {
               { id: "vetted-pre-owned", label: "Vetted Used" },
               { id: "have-quote-to-audit", label: "Check a Quote" },
             ];
-            const submitLabel = isTierA
-              ? "Check Availability & Real Pricing →"
-              : isTierB
-                ? "Save Match & Check Build-Slot Lead Times →"
-                : "Email My Match Breakdown + Used Rig Alerts →";
+            const submitLabel = "Email My Match Notes & Answers →";
             const inputCls =
               "w-full px-3.5 py-2.5 rounded-sm bg-basalt-deep border border-white/20 text-chalk placeholder:text-chalk/40 text-sm focus:outline-none focus:border-signal";
 
             return (
-              <div className="mt-6 bg-basalt text-chalk border border-white/15 rounded-sm overflow-hidden shadow-xl">
-                <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
-                <div className="p-6 sm:p-7">
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                    <p className="font-mono text-[10px] font-semibold tracking-[0.2em] uppercase text-alpine-bright">
-                      Free Price &amp; Availability Check &middot; Zero Dealer
-                      Spam
-                    </p>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-xs bg-alpine/30 border border-alpine-bright/50 text-alpine-bright">
-                      {readinessTier}
+              <details
+                open={subState === "sent" || subState === "error"}
+                className="cockpit-drawer mt-6 bg-stone-card border border-ink/16 rounded-sm overflow-hidden shadow-2xs"
+              >
+                <summary className="cursor-pointer select-none px-6 py-5 flex items-center justify-between gap-4 hover:bg-sand-warm/45 transition-colors">
+                  <div>
+                    <span className="block font-mono text-[11px] font-semibold tracking-[0.16em] uppercase text-alpine">
+                      Optional &middot; Zero Dealer Spam
+                    </span>
+                    <span className="block font-display font-bold uppercase text-xl sm:text-2xl text-ink mt-0.5">
+                      Email Yourself These Matches or Ask Us a Question
                     </span>
                   </div>
-                  <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-chalk mb-2">
-                    Save Your Match &amp; Check Real Pricing or Build Slots
-                  </h3>
-                  <p className="text-chalk/80 text-sm leading-relaxed mb-5">
-                    Save your{" "}
+                  <span
+                    aria-hidden="true"
+                    className="cockpit-plus inline-block font-mono text-2xl leading-none text-signal-ink transition-transform duration-200 shrink-0"
+                  >
+                    +
+                  </span>
+                </summary>
+
+                <div className="bg-basalt text-chalk border-t border-ink/14 p-6 sm:p-7">
+                  <p className="text-chalk/85 text-sm leading-relaxed mb-5">
+                    Want your{" "}
                     <strong className="text-chalk">
-                      {formatVanName(winner.maker, winner.name)} vs.{" "}
+                      {formatVanName(winner.maker, winner.name)} &amp;{" "}
                       {formatVanName(runnerUp.maker, runnerUp.name)}
                     </strong>{" "}
-                    match breakdown&mdash;or check available regional inventory,
-                    custom build-slot lead times, and real street pricing. Your
-                    details stay with StarryVan and are never shared with
-                    dealership call lists.
+                    notes in your inbox&mdash;or have a specific question about
+                    home garage height, regional builders, or a listing you
+                    found? Your note stays strictly with StarryVan and is never
+                    shared with dealership call lists.
                   </p>
 
                   {subState === "sent" ? (
                     <div className="bg-basalt-deep border border-alpine-bright/50 rounded-sm p-5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <p className="font-mono text-alpine-bright font-semibold text-sm">
-                          Request Received ({readinessTier}) ✓ Logged for{" "}
-                          {email.trim()}.
+                          Sent ✓ Saved for {email.trim()}.
                         </p>
                         {submittedDossier && (
                           <button
@@ -1002,8 +955,8 @@ export default function Quiz() {
                       </div>
                       <p className="text-xs text-chalk/80 leading-relaxed">
                         {isTierA || isTierB
-                          ? "Our team will review your #1 & #2 matches, payload/pet profile, and regional availability within 1–2 business days."
-                          : "Your match breakdown and Used Rig Alerts preferences are logged—zero sales calls."}
+                          ? "We received your note and will reply within 1–2 business days."
+                          : "Your match notes and alert preferences are saved—zero sales calls."}
                       </p>
                     </div>
                   ) : (
@@ -1025,7 +978,7 @@ export default function Quiz() {
                       {/* 3-Pill Buying Window Selector */}
                       <div>
                         <span className="block font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne mb-2">
-                          01 // Buying Window *
+                          Where Are You In Your Search?
                         </span>
                         <div className="grid grid-cols-3 gap-2">
                           {(
@@ -1058,7 +1011,7 @@ export default function Quiz() {
                       {/* 4-Pill Purchase Path Selector */}
                       <div>
                         <span className="block font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-champagne mb-2">
-                          02 // Purchase Path *
+                          What Are You Leaning Toward?
                         </span>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                           {quizPathOptions.map((opt) => {
@@ -1213,7 +1166,7 @@ export default function Quiz() {
                     </form>
                   )}
                 </div>
-              </div>
+              </details>
             );
           })()}
 
@@ -1223,7 +1176,7 @@ export default function Quiz() {
               onClick={handleRestart}
               className="font-display font-bold text-xs tracking-[0.18em] uppercase text-ink-muted hover:text-signal-ink underline underline-offset-4 cursor-pointer"
             >
-              Retake Configurator
+              Retake Quiz
             </button>
             <Link
               href="/compare"
@@ -1247,12 +1200,12 @@ export default function Quiz() {
         {/* Crisp Multi-Step Progress Track in Campfire Signal Orange */}
         <div className="bg-basalt text-chalk px-6 pt-5 pb-4">
           <div className="flex justify-between items-center mb-3">
-            <span className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-champagne">
-              Step {String(step).padStart(2, "0")} /{" "}
+            <span className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-champagne">
+              Question {String(step).padStart(2, "0")} of{" "}
               {String(steps.length).padStart(2, "0")}
             </span>
-            <span className="font-mono text-xs font-bold tracking-[0.2em] uppercase text-signal">
-              {Math.round(progress)}% Configured
+            <span className="font-mono text-xs font-bold tracking-[0.18em] uppercase text-signal">
+              {Math.round(progress)}% Complete
             </span>
           </div>
           <div className="w-full bg-basalt-deep h-[3px] overflow-hidden">
@@ -1332,7 +1285,7 @@ export default function Quiz() {
                   : "bg-sand-warm text-ink-muted/60 cursor-not-allowed"
               }`}
             >
-              {step === steps.length ? "Reveal My Match →" : "Continue →"}
+              {step === steps.length ? "See My Best Matches →" : "Next Question →"}
             </button>
           </div>
         </div>

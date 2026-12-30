@@ -870,13 +870,13 @@ export function renderMarkdownForPath(
         {
           title:
             "Before You Buy a Camper Van: Spec Lookup, RV Insurance & Test Rentals | Starry Van",
-          description: `Independent pre-purchase checks across ${vans.length} Class B and 4x4 camper vans: verify real factory MSRP and specs, check free 2-minute Agreed-Value RV insurance, and weekend-test a layout before wiring money.`,
+          description: `Independent pre-purchase checks across ${vans.length} Class B and 4x4 camper vans: verify real factory MSRP and specs, check free 2-minute Agreed-Value RV insurance, and weekend-test a layout before you buy.`,
           canonical: `${ORIGIN}/for-sale`,
         },
         [
           "# Before You Buy a Camper Van Anywhere (Spec Lookup, Insurance & Test Rentals)",
           "",
-          "StarryVan does not sell vans or take dealer kickbacks. Use these 3 independent pre-purchase checks before wiring money to any dealer or private seller: (1) check real factory specs and MSRP, (2) run a free 2-minute Agreed-Value RV insurance and used-warranty quote, and (3) weekend-test a comparable layout near you.",
+          "StarryVan does not sell vans or take dealer kickbacks. Use these 3 independent pre-purchase checks before buying from any dealer or private seller: (1) check real factory specs and MSRP, (2) run a free 2-minute Agreed-Value RV insurance and used-warranty quote, and (3) weekend-test a comparable layout near you.",
           "",
           ...inventoryLines,
           "## Pre-Purchase Insurance, Extended Warranty & Weekend Test-Drive Checks",

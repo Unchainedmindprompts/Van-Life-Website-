@@ -21,7 +21,7 @@ const HERO_ALT =
 export const metadata: Metadata = buildPageMetadata({
   title:
     "Before You Buy a Camper Van: Spec Lookup, RV Insurance & Test Rentals | Starry Van",
-  description: `Independent pre-purchase checks across ${vans.length} Class B and 4x4 camper vans: verify real factory MSRP and specs, check free 2-minute Agreed-Value RV insurance, and weekend-test a layout before wiring money.`,
+  description: `Independent pre-purchase checks across ${vans.length} Class B and 4x4 camper vans: verify real factory MSRP and specs, check free 2-minute Agreed-Value RV insurance, and weekend-test a layout before you buy.`,
   path: "/for-sale",
   image: "/images/heroes/sprinter-desert-mtb-hero-og-1200x630.jpg",
   imageAlt: HERO_ALT,
@@ -167,14 +167,14 @@ export default function ForSalePage() {
             <p>
               Compare every listing against real factory MSRP, check Agreed-Value
               RV insurance in 2 minutes, and verify battery, water, and garage
-              clearance before wiring funds.
+              clearance before you buy.
             </p>
           ) : (
             <p>
               StarryVan doesn&apos;t sell vans or take dealer kickbacks. Use
-              these 3 free checks to verify factory specs, lock real RV
-              insurance, and weekend-test a layout before wiring money to any
-              dealer or private seller.
+              these 3 free checks to verify factory specs, check real RV
+              insurance, and weekend-test a layout before buying from any dealer
+              or private seller.
             </p>
           )
         }

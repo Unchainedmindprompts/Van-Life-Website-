@@ -11,11 +11,6 @@ import {
   websiteRef,
 } from "@/lib/schema";
 
-const CLASS_B_COUNT = vans.filter((v) => v.vehicleType === "class-b-van").length;
-const CROSSOVER_COUNT = vans.filter(
-  (v) => v.vehicleType === "crossover-truck"
-).length;
-
 const PAGE_TITLE = `Find My Van | ${steps.length}-Question Class B & 4x4 Crossover Match Quiz | Starry Van`;
 const PAGE_DESCRIPTION = `Answer eleven plain-English questions about your roads, Sprinter vs. Ford/Ram dealership preference, Gas vs. Diesel driving habits, sleeping berths, pets & furry friends, winter camping, and budget ceiling to get matched across ${vans.length} manufacturer-verified Class B camper vans and 4x4 crossovers & expedition trucks.`;
 const HERO_ALT =
@@ -79,9 +74,9 @@ export default function FindMyVanPage() {
       />
       <PageHeroBanner
         breadcrumbLabel="Find My Van"
-        eyebrow={`01 / ${steps.length} Questions · Chassis, Diesel/Gas & Pet-Safe`}
-        title="Configure Your Class B Or 4x4 Expedition Match."
-        subtitle={`Filter ${vans.length} manufacturer-verified rigs (${CLASS_B_COUNT} Class B vans + ${CROSSOVER_COUNT} zero-slide 4x4 crossovers & expedition trucks) by chassis, Gas vs. Diesel driving habits, terrain, sleeping berths, furry companions, winter plumbing, and real budget ceilings.`}
+        eyebrow={`${steps.length} Quick Questions · No Email Required`}
+        title="Find the Camper Van That Fits How You Travel."
+        subtitle={`Answer ${steps.length} simple questions about your trips, roads, family & pets, winter plans, and budget—we'll narrow ${vans.length} Class B vans and 4x4 RVs down to the two worth seeing in person.`}
         imageSrc="/images/heroes/sprinter-twilight-horizon-hero.webp"
         imageAlt={HERO_ALT}
         objectPosition="left 55%"

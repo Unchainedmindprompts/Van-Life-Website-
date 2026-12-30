@@ -340,7 +340,7 @@ export function getModelRentalGuidance(van: VanModel): ModelRentalGuidance {
       availability: "comparable-chassis",
       badge: "Honest Rental Reality · Direct 51V Sprinter",
       headline: `Remote Vans Are Rare on Rental Apps—Weekend-Test the 19' 6" Sprinter 144 AWD Footprint`,
-      explanation: `Owners of 51V ${displayName} rigs rarely rent them out. Before wiring ${van.priceRange} direct, rent any 19' 6" Mercedes-Benz Sprinter 144 AWD camper van (such as a Revel or Storyteller MODE) for 3 nights—if two people and your gear love the nimble 144" cabin, you can order your Remote Van knowing the footprint fits; if it feels tight, you just saved a $40,000 Year-1 mistake.`,
+      explanation: `Owners of 51V ${displayName} rigs rarely rent them out. Before placing an order for a ${van.priceRange} build, rent any 19' 6" Mercedes-Benz Sprinter 144 AWD camper van (such as a Revel or Storyteller MODE) for 3 nights—if two people and your gear love the nimble 144" cabin, you can order your Remote Van knowing the footprint fits; if it feels tight, you learned that in a weekend instead of after delivery.`,
       searchKeywords: "sprinter 144 awd",
       ctaLabel: "Test a Sprinter 144 AWD Van on Outdoorsy",
     };

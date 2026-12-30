@@ -23,6 +23,10 @@ export type OwnershipCardProps =
       van: VanModel;
     }
   | {
+      variant: "quiz-experience";
+      van: VanModel;
+    }
+  | {
       variant: "compare";
       leftVan: VanModel;
       rightVan: VanModel;
@@ -183,6 +187,142 @@ export default function OwnershipProtectionCard(props: OwnershipCardProps) {
     );
   }
 
+  if (props.variant === "quiz-experience") {
+    const { van } = props;
+    const displayName = formatVanName(van.maker, van.name);
+    const rental = getModelRentalGuidance(van);
+    const protection = getModelProtectionPlan(van, "quiz");
+    const rentalUrl = buildOutdoorsyAffiliateUrl({
+      mode: "search",
+      keywords: rental.searchKeywords,
+      subId: `quiz-${van.id}-rent`,
+    });
+
+    return (
+      <section
+        aria-label={`Where to See, Touch and Drive a ${displayName}`}
+        className="mt-8 bg-stone-card text-ink border border-ink/16 rounded-sm overflow-hidden shadow-xs"
+      >
+        <div className="h-[3px] w-full bg-signal" aria-hidden="true" />
+        <div className="p-6 sm:p-8 space-y-6">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2.5 mb-2">
+              <span className="w-7 h-[3px] bg-signal" aria-hidden="true" />
+              <p className="font-mono text-xs font-semibold tracking-[0.18em] uppercase text-signal-ink">
+                See, Touch &amp; Feel It In Person
+              </p>
+            </div>
+            <h3 className="font-display font-extrabold uppercase text-2xl sm:text-3xl text-ink leading-[0.98] mb-2.5">
+              Where Can You Step Inside &amp; Experience a {van.name}?
+            </h3>
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
+              Specs on a screen only tell half the story&mdash;standing in the
+              aisle, testing the bed length, and driving it on a real highway
+              tells you the rest. Here are the two best ways to experience one
+              with zero sales pressure:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {/* Option 1: Step inside & rent-test near you on Outdoorsy */}
+            <div className="bg-chalk border border-ink/14 border-t-[3px] border-t-signal rounded-sm p-5 sm:p-6 flex flex-col justify-between space-y-4">
+              <div className="space-y-2.5">
+                <span className="font-mono text-[11px] font-bold tracking-[0.15em] uppercase text-signal-ink">
+                  01 &middot; Drive &amp; Sleep In One Near You
+                </span>
+                <h4 className="font-display font-extrabold uppercase text-xl text-ink leading-tight">
+                  {rental.availability === "exact-model"
+                    ? `Try a Real ${van.name} for a Weekend`
+                    : "Try a Similar-Size Rig Near Your ZIP"}
+                </h4>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  {rental.availability === "exact-model"
+                    ? `Private owners rent out real ${displayName} vans on Outdoorsy. Spending two nights in one near your town is the easiest way to test the bed, wet bath, and driving feel firsthand.`
+                    : `Because ${displayName} is built in smaller numbers, local dealer lots rarely have one sitting open. Renting a comparable ${rental.searchKeywords} layout near you on Outdoorsy lets you feel the real cabin size and driving position in person first.`}
+                </p>
+              </div>
+              <div>
+                <a
+                  href={rentalUrl}
+                  {...OWNERSHIP_SPONSORED_LINK_PROPS}
+                  className="block w-full text-center px-4 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase bg-signal hover:bg-signal-hover text-chalk rounded-sm transition-colors"
+                >
+                  {rental.availability === "exact-model"
+                    ? `See ${van.name} Rentals Near You ↗`
+                    : "See Comparable Rentals Near You ↗"}
+                </a>
+              </div>
+            </div>
+
+            {/* Option 2: Full visual guide + official manufacturer showroom / dealer locator */}
+            <div className="bg-chalk border border-ink/14 border-t-[3px] border-t-basalt rounded-sm p-5 sm:p-6 flex flex-col justify-between space-y-4">
+              <div className="space-y-2.5">
+                <span className="font-mono text-[11px] font-bold tracking-[0.15em] uppercase text-ink-muted">
+                  02 &middot; Photos, Floorplans &amp; Showrooms
+                </span>
+                <h4 className="font-display font-extrabold uppercase text-xl text-ink leading-tight">
+                  See Cabin Layout &amp; {van.maker} Locations
+                </h4>
+                <p className="text-sm text-ink-muted leading-relaxed">
+                  Read our plain-English {van.name} guide (with interactive
+                  day/night floorplan scale), or visit {van.maker}&apos;s
+                  official page for factory photo galleries, walkthroughs, and
+                  their nearest dealer or factory tour.
+                </p>
+              </div>
+              <div className="space-y-2.5">
+                <Link
+                  href={`/models/${van.id}`}
+                  className="block w-full text-center px-4 py-3 font-display font-bold text-xs sm:text-sm tracking-[0.14em] uppercase bg-basalt hover:bg-basalt-mid text-chalk rounded-sm transition-colors"
+                >
+                  Read Our Full {van.name} Guide &rarr;
+                </Link>
+                <a
+                  href={van.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-center text-xs font-semibold text-signal-ink hover:text-ink underline underline-offset-4"
+                >
+                  Visit {van.maker}&apos;s Official Site &amp; Dealer Locator ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Soft, zero-pressure early-budgeting insurance note */}
+          <div className="bg-chalk/80 border border-ink/12 rounded-sm px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+              <strong className="text-ink">
+                Curious what monthly insurance runs on a {van.priceRange} rig?
+              </strong>{" "}
+              Check a free 2-minute RV estimate with Roamly anytime ($0, no
+              commitment &middot;{" "}
+              <a
+                href={protection.warrantyUrl}
+                {...OWNERSHIP_SPONSORED_LINK_PROPS}
+                className="text-signal-ink hover:text-ink underline underline-offset-3"
+              >
+                used-van warranty info ↗
+              </a>
+              ).
+            </p>
+            <a
+              href={protection.insuranceUrl}
+              {...OWNERSHIP_SPONSORED_LINK_PROPS}
+              className="inline-flex items-center justify-center px-4 py-2.5 font-display font-bold text-xs tracking-[0.13em] uppercase bg-alpine hover:bg-basalt text-chalk rounded-sm transition-colors shrink-0"
+            >
+              Free 2-Min Insurance Estimate ↗
+            </a>
+          </div>
+
+          <p className="text-[11px] text-ink-muted/80 pt-2 border-t border-ink/10 leading-relaxed">
+            {OWNERSHIP_PARTNER_DISCLOSURE}
+          </p>
+        </div>
+      </section>
+    );
+  }
+
   if (props.variant === "model") {
     const { van } = props;
     const displayName = formatVanName(van.maker, van.name);
@@ -213,11 +353,11 @@ export default function OwnershipProtectionCard(props: OwnershipCardProps) {
                 aria-hidden="true"
               />
               <p className="font-mono text-[11px] font-semibold tracking-[0.2em] uppercase text-champagne">
-                Smart Pre-Purchase Due Diligence // Avoid $40k Year-1 Regret
+                See It In Person &amp; Check Ownership Costs
               </p>
             </div>
             <h2 className="font-display font-extrabold uppercase text-2xl sm:text-3xl md:text-4xl text-chalk leading-[0.98]">
-              Two 5-Minute Checks Before Wiring Funds On A {van.name}.
+              Test-Drive a {van.name} &amp; Check Monthly Insurance.
             </h2>
           </div>
 
@@ -738,7 +878,7 @@ export default function OwnershipProtectionCard(props: OwnershipCardProps) {
             <div className="inline-flex items-center gap-3 mb-2.5">
               <span className="w-8 h-[3px] bg-alpine" aria-hidden="true" />
               <p className="font-mono text-xs font-semibold tracking-[0.2em] uppercase text-alpine">
-                Steps 2 &amp; 3 · Protect Yourself Before Wiring Money
+                Steps 2 &amp; 3 · Before You Shake Hands on a Deal
               </p>
             </div>
             <h2 className="font-display font-extrabold uppercase text-3xl md:text-4xl text-ink leading-[0.98] mb-3">
