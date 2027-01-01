@@ -22,6 +22,8 @@ function handleRedirect(
       partner: resolution.partner,
       target: resolution.targetLabel,
       subId: resolution.subId,
+      country: request.headers.get("x-vercel-ip-country") ?? "",
+      secFetchSite: request.headers.get("sec-fetch-site") ?? "",
       referer: request.headers.get("referer") ?? "",
     })
   );

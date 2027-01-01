@@ -141,7 +141,14 @@ test("Bot Shield forwards real human desktop/mobile/in-app browsers to Tune and 
   ];
 
   for (const ua of humanUAs) {
-    const req = mockReq("GET", ua);
+    const req = mockReq("GET", ua, {
+      accept:
+        "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "sec-fetch-site": "same-origin",
+      "sec-fetch-mode": "navigate",
+      "sec-fetch-dest": "document",
+      "x-vercel-ip-country": "US",
+    });
     const c = classifyPartnerClickRequest(req);
     assert.equal(c.isBot, false, `Expected human browser for UA: ${ua}`);
 
@@ -204,7 +211,62 @@ test("Bot Shield forwards real human desktop/mobile/in-app browsers to Tune and 
     mockReq("GET", "Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)"),
     mockReq("GET", "curl/8.7.1"),
     mockReq("GET", ""),
+    // Stealth proxy scraper from Singapore/Brazil with valid Chrome UA + Sec-Fetch
+    mockReq(
+      "GET",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      {
+        accept: "text/html,application/xhtml+xml",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "navigate",
+        "sec-fetch-dest": "document",
+        "x-vercel-ip-country": "SG",
+      }
+    ),
+    // U.S. datacenter scraper forging Referer: https://www.google.com/
+    mockReq(
+      "GET",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      {
+        accept: "text/html,application/xhtml+xml",
+        "sec-fetch-site": "none",
+        "sec-fetch-mode": "navigate",
+        "sec-fetch-dest": "document",
+        referer: "https://www.google.com/",
+        "x-vercel-ip-country": "US",
+      }
+    ),
+    // Raw Python/Go HTTP scraper spoofing modern Chrome UA without Sec-Fetch-Mode
+    mockReq(
+      "GET",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      {
+        "x-vercel-ip-country": "US",
+      }
+    ),
+    // Background CORS/script probe rather than top-level browser navigation
+    mockReq(
+      "GET",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      {
+        accept: "*/*",
+        "sec-fetch-site": "cross-site",
+        "sec-fetch-mode": "cors",
+        "x-vercel-ip-country": "US",
+      }
+    ),
   ];
+
+  // Canadian human shopper and legacy iOS Safari (no Sec-Fetch-Mode) still pass cleanly
+  const canadianSafari = mockReq(
+    "GET",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 15_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.6.6 Mobile/15E148 Safari/604.1",
+    {
+      accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "x-vercel-ip-country": "CA",
+    }
+  );
+  assert.equal(classifyPartnerClickRequest(canadianSafari).isBot, false);
 
   for (const req of botCases) {
     const roamlyRes = resolvePartnerRedirect(
