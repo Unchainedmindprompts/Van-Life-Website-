@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import WebMcpBridge from "@/components/WebMcpBridge";
+import PartnerClickVerifier from "@/components/PartnerClickVerifier";
 import { BUSINESS, ORIGIN } from "@/lib/business";
 import "./globals.css";
 
@@ -91,6 +92,7 @@ export default function RootLayout({
           src="https://classic.avantlink.com/affiliate_app_confirm.php?mode=js&authResponse=d450d5839112b0515da9434f0edba9ad8652ccca"
         />
         <WebMcpBridge />
+        <PartnerClickVerifier />
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />

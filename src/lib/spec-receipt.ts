@@ -76,8 +76,29 @@ export interface ModelSeoMeta {
   description: string;
 }
 
+const MODEL_SERP_OVERRIDES: Record<
+  string,
+  { coreTitle: string; description: string }
+> = {
+  "winnebago-arka-20z": {
+    coreTitle: "2027 Winnebago ARKA 20Z: $331,863+ MSRP, Price & Specs",
+    description:
+      '2027 Winnebago ARKA 20Z price & specs: $331,863+ base MSRP (~$298k–$315k street; ~$320k–$345k Overland 41"), Ram 5500 4x4, 60 gal water & 8.4–16.8 kWh verdict.',
+  },
+  "storyteller-overland-mode": {
+    coreTitle: "2026 Storyteller Overland MODE: $192,206 Price & Specs",
+    description:
+      "2026 Storyteller Overland MODE ($192,206 see-through price): Sprinter 144 AWD, 8.4 kWh M-Power lithium, 37 gal cabin water, payload & Revel vs MODE verdict.",
+  },
+  "storyteller-gxv-hilt": {
+    coreTitle: "2026 Storyteller Overland GXV HILT: $505,222 4x4 Specs",
+    description:
+      "2026 Storyteller Overland GXV HILT ($505,222 see-through price): Ram 5500 4x4 Cummins, 120 gal water, 16.8 kWh M-Power lithium, carbon-kevlar cabin & specs.",
+  },
+};
+
 /**
- * High-CTR ~58–66 char SERP <title> and ~140–158 char meta description leading with
+ * High-CTR ~58–68 char SERP <title> and ~140–162 char meta description leading with
  * buyer query name, verified priceRange, street-vs-MSRP band, water, and lithium kWh.
  */
 export function buildModelSeoMeta(slug: string): ModelSeoMeta | null {
@@ -98,12 +119,15 @@ export function buildModelSeoMeta(slug: string): ModelSeoMeta | null {
         ? "AWD"
         : "";
 
+  const override = MODEL_SERP_OVERRIDES[slug];
+
   const coreTitle =
-    van.orderStatus === "production-hiatus"
+    override?.coreTitle ??
+    (van.orderStatus === "production-hiatus"
       ? `${year} ${serpName}: ${van.priceRange} Specs (Paused)`
       : driveTag
         ? `${year} ${serpName}: ${van.priceRange} ${driveTag} Specs`
-        : `${year} ${serpName}: ${van.priceRange} Specs & Price`;
+        : `${year} ${serpName}: ${van.priceRange} Specs & Price`);
 
   const webPageName =
     van.orderStatus === "production-hiatus"
@@ -119,7 +143,9 @@ export function buildModelSeoMeta(slug: string): ModelSeoMeta | null {
     priceBasis = `${van.priceRange} direct`;
   }
 
-  const description = `${year} ${serpName} (${priceBasis}): ${van.drive}, ${telemetry.freshShort} water, ${telemetry.batteryShort} power, ${van.bathroom.toLowerCase()} & real payload trade-offs.`;
+  const description =
+    override?.description ??
+    `${year} ${serpName} (${priceBasis}): ${van.drive}, ${telemetry.freshShort} water, ${telemetry.batteryShort} power, ${van.bathroom.toLowerCase()} & real payload trade-offs.`;
 
   return {
     title: `${coreTitle} | Starry Van`,

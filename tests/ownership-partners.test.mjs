@@ -23,6 +23,11 @@ import {
   classifyPartnerClickRequest,
   resolvePartnerRedirect,
 } from "../src/lib/partner-bot-shield.ts";
+import {
+  PARTNER_CLICK_COOKIE_NAME,
+  PARTNER_CLICK_COOKIE_SCOPE,
+  createPartnerClickProof,
+} from "../src/lib/partner-click-proof.ts";
 import { renderMarkdownForPath } from "../src/lib/markdown.ts";
 
 const ROOT = process.cwd();
@@ -140,6 +145,9 @@ test("Bot Shield forwards real human desktop/mobile/in-app browsers to Tune and 
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0",
   ];
 
+  const nowSec = Math.floor(Date.now() / 1000);
+  const validCookieHeader = `${PARTNER_CLICK_COOKIE_NAME}=${createPartnerClickProof(PARTNER_CLICK_COOKIE_SCOPE, nowSec)}`;
+
   for (const ua of humanUAs) {
     const req = mockReq("GET", ua, {
       accept:
@@ -148,14 +156,23 @@ test("Bot Shield forwards real human desktop/mobile/in-app browsers to Tune and 
       "sec-fetch-mode": "navigate",
       "sec-fetch-dest": "document",
       "x-vercel-ip-country": "US",
+      cookie: validCookieHeader,
     });
-    const c = classifyPartnerClickRequest(req);
+    const c = classifyPartnerClickRequest(req, { subId: "model-revel-ins" });
     assert.equal(c.isBot, false, `Expected human browser for UA: ${ua}`);
 
+    const roamlyProof = createPartnerClickProof("model-revel-ins", nowSec);
     const roamlyRes = resolvePartnerRedirect(
       "roamly",
-      new URLSearchParams("p=rv-insurance&sub=model-revel-ins"),
-      req
+      new URLSearchParams(`p=rv-insurance&sub=model-revel-ins&v=${roamlyProof}`),
+      mockReq("GET", ua, {
+        accept:
+          "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "navigate",
+        "sec-fetch-dest": "document",
+        "x-vercel-ip-country": "US",
+      })
     );
     assert.equal(roamlyRes.isBot, false);
     assert.equal(
@@ -255,15 +272,67 @@ test("Bot Shield forwards real human desktop/mobile/in-app browsers to Tune and 
         "x-vercel-ip-country": "US",
       }
     ),
+    // U.S. residential proxy scraper hitting bare SSR /go/* URL with real Chrome headers but zero human click proof
+    mockReq(
+      "GET",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      {
+        accept: "text/html,application/xhtml+xml",
+        "sec-fetch-site": "same-origin",
+        "sec-fetch-mode": "navigate",
+        "sec-fetch-dest": "document",
+        referer: "https://starryvan.com/models/winnebago-revel",
+        "x-vercel-ip-country": "US",
+      }
+    ),
+    // U.S. residential proxy scraper sending impossible Sec-Fetch-Site: none + non-empty Referer
+    mockReq(
+      "GET",
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+      {
+        accept: "text/html,application/xhtml+xml",
+        "sec-fetch-site": "none",
+        "sec-fetch-mode": "navigate",
+        "sec-fetch-dest": "document",
+        referer: "https://starryvan.com/",
+        "x-vercel-ip-country": "US",
+        cookie: validCookieHeader,
+      }
+    ),
   ];
 
-  // Canadian human shopper and legacy iOS Safari (no Sec-Fetch-Mode) still pass cleanly
+  // Verify specific Bot Shield v3 rejection reasons on U.S. proxy scraper patterns
+  assert.equal(
+    classifyPartnerClickRequest(botCases[botCases.length - 2], {
+      subId: "model-revel-vsc",
+    }).reason,
+    "missing_human_click_proof"
+  );
+  assert.equal(
+    classifyPartnerClickRequest(botCases[botCases.length - 1], {
+      subId: "model-revel-vsc",
+    }).reason,
+    "forged_sec_fetch_referer"
+  );
+  // Expired proof token (> 10 minutes old) is also rejected
+  const expiredProof = createPartnerClickProof("model-revel-vsc", nowSec - 900);
+  assert.equal(
+    classifyPartnerClickRequest(botCases[botCases.length - 2], {
+      subId: "model-revel-vsc",
+      proofParam: expiredProof,
+      nowSec,
+    }).reason,
+    "missing_human_click_proof"
+  );
+
+  // Canadian human shopper and legacy iOS Safari (no Sec-Fetch-Mode) still pass cleanly with human click proof
   const canadianSafari = mockReq(
     "GET",
     "Mozilla/5.0 (iPhone; CPU iPhone OS 15_8 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.6.6 Mobile/15E148 Safari/604.1",
     {
       accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
       "x-vercel-ip-country": "CA",
+      cookie: validCookieHeader,
     }
   );
   assert.equal(classifyPartnerClickRequest(canadianSafari).isBot, false);

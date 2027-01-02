@@ -40,7 +40,7 @@ import {
   getListingBySlug,
 } from "./listings";
 import { BUILDERS, getBuilderBySlug } from "./builders";
-import { resolveBrandHubData } from "./brands";
+import { buildBrandSeoMeta, resolveBrandHubData } from "./brands";
 import {
   POWER_KITS,
   POWER_KIT_CITATIONS,
@@ -1403,13 +1403,14 @@ export function renderMarkdownForPath(
         brand.websiteUrl,
         `brand-${brand.slug}-md`
       );
+      const brandSeo = buildBrandSeoMeta(brand);
 
       return {
         status: 200,
         body: frontmatter(
           {
-            title: `${brand.name} Camper Vans & 4x4 RVs: Verified Specs, Pricing & Comparisons | Starry Van`,
-            description: `${brand.name} (${brand.headquarters}): ${brand.priceBandHeadline}, ${brand.rviaStatus}, ${brand.chassisPlatforms}, verified specs & buyer alternatives.`,
+            title: brandSeo.title,
+            description: brandSeo.description,
             canonical: `${ORIGIN}/brands/${brand.slug}`,
             headquarters: brand.headquarters,
             channel_type: brand.channelType,

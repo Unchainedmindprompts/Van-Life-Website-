@@ -25,6 +25,10 @@ function handleRedirect(
       country: request.headers.get("x-vercel-ip-country") ?? "",
       secFetchSite: request.headers.get("sec-fetch-site") ?? "",
       referer: request.headers.get("referer") ?? "",
+      hasProof: Boolean(
+        request.nextUrl.searchParams.get("v") ||
+          request.headers.get("cookie")?.includes("sv_pclk=")
+      ),
     })
   );
 

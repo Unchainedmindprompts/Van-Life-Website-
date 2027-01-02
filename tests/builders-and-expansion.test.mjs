@@ -21,6 +21,7 @@ import {
   buildReasons,
 } from "../src/lib/quiz.ts";
 import { BUILDERS, getBuilderBySlug } from "../src/lib/builders.ts";
+import { BRAND_HUBS, buildBrandSeoMeta } from "../src/lib/brands.ts";
 import { buildPageGraph, ORGANIZATION_ID } from "../src/lib/schema.ts";
 import { ORIGIN } from "../src/lib/business.ts";
 import {
@@ -395,6 +396,26 @@ test("all 28 static /compare/[matchup] dossiers and 37 model SERP titles / 5-lin
     vans.length,
     "every model must resolve a 100% unique Product/OG image URL"
   );
+
+  // Targeted Page-1 SERP CTR hooks for ARKA 20Z and Storyteller Overland
+  const arkaSeo = buildModelSeoMeta("winnebago-arka-20z");
+  assert.match(arkaSeo.title, /MSRP/i);
+  assert.match(arkaSeo.title, /Price/i);
+  const modeSeo = buildModelSeoMeta("storyteller-overland-mode");
+  assert.match(modeSeo.title, /Storyteller Overland MODE/);
+  assert.match(modeSeo.title, /Price & Specs/);
+
+  for (const brand of BRAND_HUBS) {
+    const bSeo = buildBrandSeoMeta(brand);
+    assert.ok(
+      bSeo.title.length <= 68,
+      `Brand hub ${brand.slug} SERP title too long (${bSeo.title.length}): ${bSeo.title}`
+    );
+    assert.ok(
+      bSeo.description.length <= 172,
+      `Brand hub ${brand.slug} SERP description too long (${bSeo.description.length}): ${bSeo.description}`
+    );
+  }
 });
 
 test("11-question Find My Van quiz evaluates pet travel, unplugged 48V A/C safety, and AGM pet-safety cautions accurately", () => {

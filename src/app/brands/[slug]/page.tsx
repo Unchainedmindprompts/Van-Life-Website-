@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   BRAND_HUBS,
+  buildBrandSeoMeta,
   resolveBrandHubData,
 } from "@/lib/brands";
 import { formatVanName } from "@/lib/vans";
@@ -35,16 +36,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const resolved = resolveBrandHubData(slug);
   if (!resolved) return {};
-  const { brand, verifiedModels } = resolved;
-
-  const countNote =
-    verifiedModels.length > 0
-      ? `${verifiedModels.length} Verified Model${verifiedModels.length === 1 ? "" : "s"}, `
-      : "";
+  const { brand } = resolved;
+  const seo = buildBrandSeoMeta(brand);
 
   return buildPageMetadata({
-    title: `${brand.name} Camper Vans & 4x4 RVs: ${countNote}Specs & Pricing | Starry Van`,
-    description: `${brand.name} (${brand.headquarters}): ${brand.priceBandHeadline}, ${brand.rviaStatus}, ${brand.chassisPlatforms}, verified specs & buyer alternatives.`,
+    title: seo.title,
+    description: seo.description,
     path: `/brands/${brand.slug}`,
     image: "/images/heroes/sprinter-sunset-pines-camp-hero-og-1200x630.jpg",
     imageAlt: `${brand.name} camper vans and 4x4 RVs specification and pricing overview on Starry Van`,

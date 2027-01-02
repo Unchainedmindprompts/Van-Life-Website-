@@ -8,6 +8,10 @@ import {
   sanitizePartnerSubId,
   type RoamlyProductTarget,
 } from "./ownership-partners";
+import {
+  PARTNER_CLICK_QUERY_PARAM,
+  hasValidPartnerClickProof,
+} from "./partner-click-proof";
 
 const KNOWN_BOT_UA_RE =
   /(?:bot\b|crawler|spider|slurp|archiver|indexer|headlesschrome|phantomjs|playwright|puppeteer|selenium|webdriver|prefetch-proxy|chrome-privacy-preserving|lighthouse|pagespeed|gtmetrix|pingdom|uptimerobot|statuscake|datadog|newrelic|ahrefs|semrush|mj12|dotbot|rogerbot|screaming\s*frog|sitebulb|deepcrawl|lumar|bytespider|petalbot|yandex|baiduspider|sogou|duckduck|duckassist|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-web|claude-user|claude-searchbot|anthropic-ai|perplexity|cohere-ai|amazonbot|applebot|googleother|google-extended|google-inspectiontool|storebot-google|adsbot-google|mediapartners-google|apis-google|feedfetcher-google|google-read-aloud|google-safety|facebookexternalhit|facebot|meta-externalagent|meta-webindexer|twitterbot|linkedinbot|slackbot|discordbot|telegrambot|whatsapp|pinterest|embedly|quora\s*link\s*preview|vkshare|w3c_validator|ccbot|diffbot|omgili|youbot|exasearch|exauser|shapbot|brightbot|python-requests|python-httpx|aiohttp|go-http-client|axios|undici|node-fetch|okhttp|scrapy|colly|curl-impersonate|\bcompatible;|\+https?:\/\/)/i;
@@ -44,12 +48,20 @@ export interface PartnerClickClassification {
     | "platform_bot_header"
     | "non_target_country"
     | "external_referer"
+    | "forged_sec_fetch_referer"
     | "invalid_sec_fetch"
     | "non_html_accept"
     | "missing_or_non_mozilla_ua"
     | "known_bot_ua"
     | "missing_browser_engine"
-    | "spoofed_ua_missing_sec_fetch";
+    | "spoofed_ua_missing_sec_fetch"
+    | "missing_human_click_proof";
+}
+
+export interface PartnerClickProofCheckOptions {
+  subId?: string;
+  proofParam?: string | null;
+  nowSec?: number;
 }
 
 export interface RequestLike {
@@ -65,7 +77,8 @@ export interface RequestLike {
  * and spoofed-UA HTTP clients never hit Tune (`go2cloud.org`).
  */
 export function classifyPartnerClickRequest(
-  req: RequestLike
+  req: RequestLike,
+  proofOptions?: PartnerClickProofCheckOptions
 ): PartnerClickClassification {
   if (req.method.toUpperCase() !== "GET") {
     return { isBot: true, reason: "non_get_method" };
@@ -103,7 +116,8 @@ export function classifyPartnerClickRequest(
     return { isBot: true, reason: "non_target_country" };
   }
 
-  if (!isAllowedPartnerReferer(req.headers.get("referer"))) {
+  const rawReferer = req.headers.get("referer");
+  if (!isAllowedPartnerReferer(rawReferer)) {
     return { isBot: true, reason: "external_referer" };
   }
 
@@ -115,6 +129,12 @@ export function classifyPartnerClickRequest(
   const secFetchSite = req.headers.get("sec-fetch-site")?.trim().toLowerCase();
   if (secFetchSite === "cross-site") {
     return { isBot: true, reason: "invalid_sec_fetch" };
+  }
+
+  // Real browsers never send Sec-Fetch-Site: none alongside a non-empty Referer;
+  // residential proxy scrapers forging Referer: https://starryvan.com/ routinely do.
+  if (secFetchSite === "none" && rawReferer && rawReferer.trim().length > 0) {
+    return { isBot: true, reason: "forged_sec_fetch_referer" };
   }
 
   const secFetchDest = req.headers.get("sec-fetch-dest")?.trim().toLowerCase();
@@ -161,6 +181,17 @@ export function classifyPartnerClickRequest(
     return { isBot: true, reason: "spoofed_ua_missing_sec_fetch" };
   }
 
+  if (
+    !hasValidPartnerClickProof({
+      subId: proofOptions?.subId ?? "starryvan",
+      proofParam: proofOptions?.proofParam ?? null,
+      cookieHeader: req.headers.get("cookie"),
+      nowSec: proofOptions?.nowSec,
+    })
+  ) {
+    return { isBot: true, reason: "missing_human_click_proof" };
+  }
+
   return { isBot: false, reason: "human_browser" };
 }
 
@@ -194,8 +225,11 @@ export function resolvePartnerRedirect(
   req: RequestLike
 ): PartnerRedirectResolution {
   const partnerNormalized = partnerParam.trim().toLowerCase();
-  const classification = classifyPartnerClickRequest(req);
   const subId = sanitizePartnerSubId(searchParams.get("sub") ?? "starryvan");
+  const classification = classifyPartnerClickRequest(req, {
+    subId,
+    proofParam: searchParams.get(PARTNER_CLICK_QUERY_PARAM),
+  });
 
   if (partnerNormalized === "roamly") {
     const rawProduct = (searchParams.get("p") ?? "rv-insurance").trim().toLowerCase();

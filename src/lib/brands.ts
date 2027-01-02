@@ -452,13 +452,13 @@ export const BRAND_HUBS: BrandHubProfile[] = [
     headquarters: "Birmingham, Alabama",
     channelType: "See-Through MSRP Dealer Network",
     rviaStatus: "RVIA Certified (NFPA 1192)",
-    priceBandHeadline: "$192,206 – $448,336 See-Through Pricing",
+    priceBandHeadline: "$192,206 – $505,222 See-Through Pricing",
     chassisPlatforms: "Mercedes-Benz Sprinter 144 AWD · Ram 5500 4x4 Cummins (GXV HILT)",
     overview:
-      "Storyteller Overland helped pioneer high-output 48V M-Power (Lithionics) lithium systems in production AWD Sprinter 144 camper vans with its MODE lineup, alongside the carbon-kevlar Ram 5500 4x4 GXV HILT expedition truck.",
+      "Storyteller Overland helped pioneer high-output 48V M-Power (Lithionics) lithium systems in production AWD Sprinter 144 camper vans with its MODE lineup (starting at $192,206 on the Classic MODE OG alongside Stealth, Beast, Crew, and XO trims), plus the $505,222 carbon-kevlar Ram 5500 4x4 GXV HILT expedition truck.",
     buyingPosture:
-      "Storyteller enforces national See-Through pricing across its dealer network on current-year MODE vans ($192,206 on the Classic MODE OG) and backs builds with RVIA certification.",
-    verifiedDate: "2026-12-22",
+      "Storyteller enforces national See-Through pricing across its dealer network on current-year MODE vans ($192,206 on the Classic MODE OG) and GXV HILT builds ($505,222), backed by official RVIA certification.",
+    verifiedDate: "2027-01-02",
     websiteUrl: "https://storytelleroverland.com",
     pivotModelSlug: "storyteller-overland-mode",
     faqs: [
@@ -882,9 +882,9 @@ export const BRAND_HUBS: BrandHubProfile[] = [
     pivotModelSlug: "storyteller-gxv-hilt",
     faqs: [
       {
-        question: "What are the closest $200k–$450k alternatives to an EarthRoamer LTi?",
+        question: "What are the closest $200k–$505k alternatives to an EarthRoamer LTi?",
         answer:
-          "In the sub-$450,000 tier, the Storyteller GXV HILT ($448,336 on Ram 5500), Rossmönster Baja Trail ($230k–$430k), Supertramp Megatron flatbed, and a turnkey Class 5 4x4 truck with an RVIA Rugged Mountain Denali 3S (~$195k–$220k combined) deliver true 2-speed 4WD low-range off-grid capability.",
+          "In the $200,000 to $505,000 tier, the Storyteller GXV HILT ($505,222 on Ram 5500), Winnebago ARKA 20Z ($331,863+ MSRP / ~$298k–$345k street), Rossmönster Baja Trail ($230k–$430k), Supertramp Megatron flatbed, and a turnkey Class 5 4x4 truck with an RVIA Rugged Mountain Denali 3S (~$195k–$220k combined) deliver true 2-speed 4WD low-range off-grid capability.",
       },
       {
         question: "Does EarthRoamer sell through RV dealers?",
@@ -960,5 +960,45 @@ export function resolveBrandHubData(slug: string): ResolvedBrandHubData | null {
     unverifiedMarketModels,
     matchups,
     relatedPosts,
+  };
+}
+
+export interface BrandSeoMeta {
+  title: string;
+  description: string;
+}
+
+/**
+ * Concise ~50–64 char SERP <title> and ~135–165 char meta description for
+ * `/brands/[slug]` hubs so Google never truncates brand titles at 80–91 chars.
+ */
+export function buildBrandSeoMeta(brand: BrandHubProfile): BrandSeoMeta {
+  if (brand.slug === "storyteller-overland") {
+    return {
+      title: "Storyteller Overland 2026 Prices, Specs & Models | Starry Van",
+      description:
+        "Storyteller Overland 2026 guide: Sprinter AWD MODE ($192,206+) & Ram 5500 4x4 GXV HILT ($505,222) verified prices, 48V M-Power lithium, payload & alternatives.",
+    };
+  }
+  if (brand.slug === "aeonrv") {
+    return {
+      title: "AEONrv 2026 Prices, Specs & R-15 AWD Models | Starry Van",
+      description:
+        'AEONrv 2026 factory-direct guide: 22\' AEONrv ($229,500) & 23\' 6" AEONrv EXT ($239,500) Ford Transit AWD R-15 composite specs, payload, water & EKKO comparison.',
+    };
+  }
+
+  const shortPlatforms = brand.chassisPlatforms
+    .split(" · ")
+    .slice(0, 2)
+    .join(" & ");
+  let description = `${brand.name} 2026 lineup (${brand.priceBandHeadline}): ${shortPlatforms}, ${brand.rviaStatus}, verified specs & top buyer alternatives.`;
+  if (description.length > 168) {
+    description = `${brand.name} 2026 lineup (${brand.priceBandHeadline}): verified camper van & 4x4 RV specs, payload, pricing & buyer alternatives.`;
+  }
+
+  return {
+    title: `${brand.name} 2026 Prices, Specs & Models | Starry Van`,
+    description,
   };
 }
